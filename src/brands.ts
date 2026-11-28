@@ -12,7 +12,6 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Schwarzenbek"
  },
  "korsch": {
-  "logo": "logos/korsch.png",
   "name": "KORSCH",
   "country": "ألمانيا",
   "city": "برلين",
