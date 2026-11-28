@@ -12,6 +12,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Schwarzenbek"
  },
  "korsch": {
+  "logo": "logos/korsch.jpg",
   "name": "KORSCH",
   "country": "ألمانيا",
   "city": "برلين",
@@ -607,6 +608,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Loveland, Colorado"
  },
  "lovibond": {
+  "logo": "logos/lovibond.jpg",
   "name": "Lovibond (Tintometer)",
   "country": "ألمانيا",
   "city": "دورتموند",
@@ -1309,6 +1311,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Columbus, Indiana"
  },
  "fgwilson": {
+  "logo": "logos/fgwilson.jpg",
   "name": "FG Wilson",
   "country": "المملكة المتحدة",
   "city": "لارن، أيرلندا الشمالية",
