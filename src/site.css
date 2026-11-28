@@ -446,3 +446,14 @@ a:hover { text-decoration: underline; }
 .empstrip-pending { display: inline-block; font-size: 13px; color: #9fc1dd; }
 .empstrip-slots { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 .empstrip-slot { flex: 1 1 150px; border: 1.5px dashed #3f6b99; border-radius: 10px; padding: 16px 10px; text-align: center; color: #7fa5c8; font-size: 13px; }
+
+/* APIs section */
+.api-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin: 14px 0 26px; }
+.api-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; background: #fff; color: #12233d; border-radius: 14px; padding: 18px 12px 14px; text-decoration: none; box-shadow: 0 1px 3px rgba(2,10,25,.25); transition: transform .12s ease, box-shadow .12s ease; }
+.api-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(2,10,25,.35); }
+.api-card-icon { font-size: 34px; line-height: 1; background: #eef4ff; border-radius: 12px; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+.api-card-name { font-size: 14px; font-weight: 700; }
+.api-card-cas { font-size: 11px; color: #6b7c96; }
+.api-card-price { font-size: 15px; font-weight: 800; color: #0a7d4f; }
+.api-card-price-req { font-size: 12px; font-weight: 600; color: #8a6d1d; background: #fdf3d7; border-radius: 999px; padding: 3px 10px; }
+.api-price-inline { color: #0a7d4f; }

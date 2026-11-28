@@ -4,6 +4,7 @@ import { departments, Dept } from './data';
 import { brands, Brand } from './brands';
 import { companies, companyCountries } from './companies';
 import { boards, roleFamilies, employerContact, featuredSlots } from './jobs';
+import { apis, apiGroups, apiMakers } from './apis';
 import newsJson from './news.json';
 type Lang = 'en' | 'ar';
 
@@ -45,6 +46,7 @@ const deptIcons: Record<string, string> = {
   utilities: '💧',
   companies: '🏢',
   jobs: '💼',
+  apis: '⚗️',
 };
 
 const strings = {
@@ -53,6 +55,7 @@ const strings = {
     navHome: 'Home',
     navCompanies: 'Companies',
     navJobs: 'Jobs',
+    navApis: 'APIs',
     tickerLabel: 'Industry news',
     heroTag: 'Bilingual directory · verified brands · updated regularly',
     heroTitleA: 'Pharmandi',
@@ -73,6 +76,18 @@ const strings = {
     careersNote: 'Verified manually from each company\u2019s own website. If a page changes, send a note and it gets fixed.',
     boardsHeading: 'Live searches on the job boards',
     typicalTitles: 'Typical titles',
+    apisTileName: 'Active ingredients (APIs)',
+    apisTileBlurb: 'Raw material prices from public wholesale listings, with source and date, plus the big manufacturers.',
+    apisCount: (n: string) => `${n} materials`,
+    priceOnRequest: 'Price on request',
+    priceDisclaimer: 'Prices are public wholesale listings (mostly Indian suppliers on IndiaMART) in Indian rupees per kg, shown as published with source and date. They are indicative, not a purchase offer, and change with the market. No verified public price means we show "price on request" instead of guessing.',
+    makersHeading: 'Major manufacturers (quote only)',
+    listingLabel: 'Public listing',
+    checkedLabel: 'Price checked',
+    sellersHeading: 'Sellers & suppliers',
+    supplierFallback: 'Verified IndiaMART supplier',
+    groupAll: 'All groups',
+    noPriceCallout: 'No verified public wholesale price is published for this material. Request a quote from the major manufacturers below; a price appears here once a public source is found.',
     employersTitle: 'For employers',
     employersText: 'Hiring technicians, pharmacists or chemists? Put your openings in front of a pharma-only audience: equipment buyers, engineers and pharmacists across Egypt and the Gulf.',
     employersCta: 'Post a job with us',
@@ -116,6 +131,7 @@ const strings = {
     navHome: 'الرئيسية',
     navCompanies: 'الشركات',
     navJobs: 'التوظيف',
+    navApis: 'المواد الفعالة',
     tickerLabel: 'أخبار الصناعة',
     heroTag: 'دليل ثنائي اللغة · ماركات موثقة · يتحدث باستمرار',
     heroTitleA: 'فارماندي',
@@ -136,6 +152,18 @@ const strings = {
     careersNote: 'موثقة يدويًا من الموقع الرسمي لكل شركة. لو صفحة اتغيرت، ابعت ملاحظة وتتصلح فورًا.',
     boardsHeading: 'بحث حي على مواقع التوظيف',
     typicalTitles: 'المسميات الشائعة',
+    apisTileName: 'المواد الفعالة (APIs)',
+    apisTileBlurb: 'أسعار الخامات من إعلانات بيع جملة منشورة، بالمصدر والتاريخ، إلى جانب كبار المصنعين.',
+    apisCount: (n: string) => `${n} مادة`,
+    priceOnRequest: 'السعر عند الطلب',
+    priceDisclaimer: 'الأسعار إعلانات بيع جملة منشورة (معظمها موردون هنود على IndiaMART) بالروبية الهندية للكيلو، معروضة كما نُشرت بالمصدر والتاريخ. هي استرشادية وليست عرض بيع، وتتغير مع السوق. وعند تعذر إيجاد سعر منشور موثق نظهر «السعر عند الطلب» بدل التخمين.',
+    makersHeading: 'كبار المصنعين (سعر عند الطلب)',
+    listingLabel: 'إعلان منشور',
+    checkedLabel: 'تاريخ مراجعة السعر',
+    sellersHeading: 'البائعون والموردون',
+    supplierFallback: 'مورد موثق على IndiaMART',
+    groupAll: 'كل المجموعات',
+    noPriceCallout: 'لم نجد سعر جملة منشورًا موثقًا لهذه المادة. يمكن طلب عرض سعر من كبار المصنعين أدناه، وسيظهر السعر هنا عند توفر مصدر منشور.',
     employersTitle: 'لأصحاب الشركات',
     employersText: 'بتدوّر على فنيين أو صيادلة أو كيميائيين؟ انشر وظايفك قدام جمهور متخصص في الدواء بس: مهندسين وصيادلة ومسؤولي شراء في مصر والخليج.',
     employersCta: 'انشر وظيفة معانا',
@@ -176,7 +204,7 @@ const strings = {
   },
 } as const;
 
-type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string } | { page: 'jobs'; family?: string; q?: string };
+type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string } | { page: 'jobs'; family?: string; q?: string } | { page: 'apis'; api?: string };
 
 function parseRoute(hash: string): Route {
   const m = hash.match(/^#\/dept\/([a-z]+)(?:\/([^/?]+))?(?:\/([^/?]+))?(?:\?q=(.*))?$/);
@@ -185,6 +213,8 @@ function parseRoute(hash: string): Route {
   if (cm) return { page: 'companies', q: cm[1] ? decodeURIComponent(cm[1]) : undefined };
   const jm = hash.match(/^#\/jobs(?:\/([a-z-]+))?(?:\?q=(.*))?$/);
   if (jm) return { page: 'jobs', family: jm[1], q: jm[2] ? decodeURIComponent(jm[2]) : undefined };
+  const am = hash.match(/^#\/apis(?:\/([a-z-]+))?$/);
+  if (am) return { page: 'apis', api: am[1] };
   return { page: 'home' };
 }
 
@@ -269,6 +299,17 @@ function CategoryBar({ lang }: { lang: Lang }) {
       })),
     },
     {
+      id: 'apis',
+      icon: deptIcons.apis,
+      name: t.apisTileName,
+      href: '#/apis',
+      items: apis.map((a) => ({
+        label: lang === 'ar' ? a.nameAr : a.nameEn,
+        sub: a.price ? a.price.text : t.priceOnRequest,
+        href: `#/apis/${a.id}`,
+      })),
+    },
+    {
       id: 'companies',
       icon: deptIcons.companies,
       name: t.companiesTileName,
@@ -338,6 +379,7 @@ function Nav({ lang, route, onLang }: { lang: Lang; route: Route; onLang: (l: La
             {lang === 'ar' ? d.nameAr : d.nameEn}
           </a>
         ))}
+        <a className={`site-nav-link${route.page === 'apis' ? ' is-active' : ''}`} href="#/apis">{t.navApis}</a>
         <a className={`site-nav-link${route.page === 'jobs' ? ' is-active' : ''}`} href="#/jobs">{t.navJobs}</a>
         <a className={`site-nav-link${route.page === 'companies' ? ' is-active' : ''}`} href="#/companies">{t.navCompanies}</a>
       </div>
@@ -354,6 +396,7 @@ export function App() {
   const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash));
   const [query, setQuery] = useState(() => { const r = parseRoute(window.location.hash); return ('q' in r && r.q) || ''; });
   const [country, setCountry] = useState('all');
+  const [apiGroup, setApiGroup] = useState('all');
 
   useEffect(() => {
     const onHash = () => {
@@ -446,6 +489,12 @@ export function App() {
                 <span className="tile-icon" aria-hidden="true">{deptIcons.jobs}</span>
                 <strong className="tile-name">{t.jobsTileName}</strong>
                 <span className="tile-count">{t.jobsFamilies(num(roleFamilies.length))}</span>
+                <span className="tile-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
+              </a>
+              <a className="tile tile-companies" href="#/apis">
+                <span className="tile-icon" aria-hidden="true">{deptIcons.apis}</span>
+                <strong className="tile-name">{t.apisTileName}</strong>
+                <span className="tile-count">{t.apisCount(num(apis.length))}</span>
                 <span className="tile-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
               </a>
               <a className="tile tile-companies" href="#/companies">
@@ -669,6 +718,100 @@ export function App() {
                 ))}
               </div>
               <p className="news-note">{t.careersNote}</p>
+            </>
+          );
+        })()}
+
+        {route.page === 'apis' && (() => {
+          const chev = lang === 'ar' ? '\u2039' : '\u203a';
+          const backArrow = lang === 'ar' ? '\u2192' : '\u2190';
+          const api = apis.find((x) => x.id === route.api);
+          if (api) {
+            const grp = apiGroups.find((g) => g.id === api.group);
+            return (
+              <>
+                <a className="back-link" href="#/apis">{backArrow} {t.apisTileName}</a>
+                <header className="dept-head">
+                  <span className="tile-icon" aria-hidden="true">{grp?.icon}</span>
+                  <div>
+                    <h1 className="dept-title">{lang === 'ar' ? api.nameAr : api.nameEn}</h1>
+                    <p className="dept-blurb">CAS {api.cas} · {lang === 'ar' ? grp?.nameAr : grp?.nameEn}</p>
+                  </div>
+                </header>
+                {!api.price && <Callout title={t.priceOnRequest}>{t.noPriceCallout}</Callout>}
+                <h2 className="site-h2">{t.sellersHeading}</h2>
+                <div className="picker">
+                  {api.price && (
+                    <a className="picker-row" href={api.price.url} target="_blank" rel="noreferrer">
+                      <span className="picker-tile mono" aria-hidden="true">{monogram(api.price.seller ?? 'IndiaMART')}</span>
+                      <span className="picker-name">{api.price.seller ?? t.supplierFallback}</span>
+                      <span className="picker-sub"><strong className="api-price-inline">{api.price.text}</strong>{' · '}{lang === 'ar' ? api.price.sellerCityAr : api.price.sellerCity}{' · '}{t.checkedLabel} {api.price.accessed}</span>
+                      <span className="picker-chev" aria-hidden="true">\u2197</span>
+                    </a>
+                  )}
+                  {apiMakers.map((m) => (
+                    <a key={m.name} className="picker-row" href={m.site} target="_blank" rel="noreferrer">
+                      <span className="picker-tile mono" aria-hidden="true">{monogram(m.name)}</span>
+                      <span className="picker-name">{m.name}</span>
+                      <span className="picker-sub">{(FLAGS[m.countryEn] ?? '') + ' '}{lang === 'ar' ? m.country : m.countryEn}{' · '}{t.priceOnRequest}</span>
+                      <span className="picker-chev" aria-hidden="true">\u2197</span>
+                    </a>
+                  ))}
+                </div>
+                <p className="news-note">{t.priceDisclaimer}</p>
+              </>
+            );
+          }
+          const filteredApis = apis.filter((x) => (apiGroup === 'all' || x.group === apiGroup) && (!q || norm(`${x.nameEn} ${x.nameAr} ${x.cas}`).includes(q)));
+          return (
+            <>
+              <a className="back-link" href="#/">{backArrow} {t.back}</a>
+              <header className="dept-head">
+                <span className="tile-icon" aria-hidden="true">{deptIcons.apis}</span>
+                <div>
+                  <h1 className="dept-title">{t.apisTileName} <span className="phc-dept-count">{t.apisCount(num(apis.length))}</span></h1>
+                  <p className="dept-blurb">{t.apisTileBlurb}</p>
+                </div>
+              </header>
+              <Callout title={t.listingLabel}>{t.priceDisclaimer}</Callout>
+              <div className="phc-tools">
+                <TextField label={t.searchCompanies} value={query} onChange={setQuery} />
+                <div className="phc-chips" role="tablist" aria-label={lang === 'ar' ? '\u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0627\u062a' : 'Groups'}>
+                  <button type="button" className={`phc-chip${apiGroup === 'all' ? ' is-selected' : ''}`} onClick={() => setApiGroup('all')}>{t.groupAll}</button>
+                  {apiGroups.map((g) => (
+                    <button key={g.id} type="button" className={`phc-chip${apiGroup === g.id ? ' is-selected' : ''}`} onClick={() => setApiGroup(g.id)}>
+                      {g.icon} {lang === 'ar' ? g.nameAr : g.nameEn}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {filteredApis.length === 0 && <Callout title={t.noResults}>{t.noResultsCompanies}</Callout>}
+              <div className="api-grid">
+                {filteredApis.map((x) => {
+                  const g = apiGroups.find((gg) => gg.id === x.group);
+                  return (
+                    <a key={x.id} className="api-card" href={`#/apis/${x.id}`}>
+                      <span className="api-card-icon" aria-hidden="true">{g?.icon}</span>
+                      <strong className="api-card-name">{lang === 'ar' ? x.nameAr : x.nameEn}</strong>
+                      <span className="api-card-cas" dir="ltr">CAS {x.cas}</span>
+                      {x.price
+                        ? <span className="api-card-price" dir="ltr">{x.price.text}</span>
+                        : <span className="api-card-price-req">{t.priceOnRequest}</span>}
+                    </a>
+                  );
+                })}
+              </div>
+              <h2 className="site-h2">{t.makersHeading}</h2>
+              <div className="picker">
+                {apiMakers.map((m) => (
+                  <a key={m.name} className="picker-row" href={m.site} target="_blank" rel="noreferrer">
+                    <span className="picker-tile mono" aria-hidden="true">{monogram(m.name)}</span>
+                    <span className="picker-name">{m.name}</span>
+                    <span className="picker-sub">{(FLAGS[m.countryEn] ?? '') + ' '}{lang === 'ar' ? m.country : m.countryEn}{' · '}{t.priceOnRequest}</span>
+                    <span className="picker-chev" aria-hidden="true">\u2197</span>
+                  </a>
+                ))}
+              </div>
             </>
           );
         })()}
