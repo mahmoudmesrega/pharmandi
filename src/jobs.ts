@@ -100,3 +100,10 @@ export const roleFamilies: RoleFamily[] = [
     titlesEn: 'Planner, storekeeper, procurement officer',
   },
 ];
+
+// Employer inquiries: no verified public contact address for the site yet.
+// When Mahmoud supplies the address (email or WhatsApp), set it here and the
+// "post a job" CTA becomes a live mailto/link automatically.
+export const employerContact = '';
+
+export const featuredSlots = [1, 2, 3];
