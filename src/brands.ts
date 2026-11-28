@@ -176,7 +176,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Granges-Paccot"
  },
  "russellfinex": {
-  "logo": "logos/russellfinex.png",
+  "logo": "logos/russellfinex.jpg",
   "name": "Russell Finex",
   "country": "المملكة المتحدة",
   "site": "https://www.russellfinex.com",
@@ -296,7 +296,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Stuhr"
  },
  "gerteis": {
-  "logo": "logos/gerteis.png",
+  "logo": "logos/gerteis.svg",
   "name": "Gerteis",
   "country": "سويسرا",
   "city": "يونا",
@@ -336,7 +336,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Santa Clara, California"
  },
  "waters": {
-  "logo": "logos/waters.png",
+  "logo": "logos/waters.svg",
   "name": "Waters",
   "country": "الولايات المتحدة",
   "city": "ميلفورد، ماساتشوستس",
@@ -368,7 +368,7 @@ export const brands: Record<string, Brand> = {
   "shopSrc": "thermofisher.com /store cart links (bot-403 but live for users)",
  },
  "sotax": {
-  "logo": "logos/sotax.jpg",
+  "logo": "logos/sotax.svg",
   "name": "SOTAX",
   "country": "سويسرا",
   "city": "آش",
@@ -433,7 +433,7 @@ export const brands: Record<string, Brand> = {
   "shopSrc": "metrohm.com regional shop links usa-shop/canada-shop (200)",
  },
  "mt": {
-  "logo": "logos/mt.png",
+  "logo": "logos/mt.svg",
   "name": "Mettler Toledo",
   "country": "سويسرا",
   "city": "غرايفنزي",
@@ -485,7 +485,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Tuttlingen"
  },
  "memmert": {
-  "logo": "logos/memmert.svg",
+  "logo": "logos/memmert.png",
   "name": "Memmert",
   "country": "ألمانيا",
   "city": "شفاباخ",
@@ -867,7 +867,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Belfast"
  },
  "kuka": {
-  "logo": "logos/kuka.jpg",
+  "logo": "logos/kuka.png",
   "name": "KUKA",
   "country": "ألمانيا",
   "city": "أوجسبورج",
@@ -887,7 +887,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Zurich"
  },
  "fanuc": {
-  "logo": "logos/fanuc.png",
+  "logo": "logos/fanuc.svg",
   "name": "FANUC",
   "country": "اليابان",
   "city": "أوشينو، ياماناشي",
@@ -907,7 +907,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Kariya, Aichi"
  },
  "jungheinrich": {
-  "logo": "logos/jungheinrich.jpg",
+  "logo": "logos/jungheinrich.svg",
   "name": "Jungheinrich",
   "country": "ألمانيا",
   "city": "هامبورج",
@@ -959,7 +959,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Barcelona"
  },
  "minebea": {
-  "logo": "logos/minebea.png",
+  "logo": "logos/minebea.svg",
   "name": "Minebea Intec",
   "country": "ألمانيا",
   "city": "هامبورج",
@@ -1033,7 +1033,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Bassersdorf"
  },
  "vaisala": {
-  "logo": "logos/vaisala.png",
+  "logo": "logos/vaisala.svg",
   "name": "Vaisala",
   "country": "فنلندا",
   "city": "فانتا",
@@ -1137,7 +1137,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Parma"
  },
  "spirax": {
-  "logo": "logos/spirax.png",
+  "logo": "logos/spirax.svg",
   "name": "Spirax Sarco (Spirax Group)",
   "country": "المملكة المتحدة",
   "city": "تشيلتنهام",
@@ -1187,7 +1187,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Neukirchen-Vluyn"
  },
  "camfil": {
-  "logo": "logos/camfil.png",
+  "logo": "logos/camfil.svg",
   "name": "Camfil",
   "country": "السويد",
   "city": "ستوكهولم",
@@ -1197,7 +1197,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Stockholm"
  },
  "bosch": {
-  "logo": "logos/bosch.webp",
+  "logo": "logos/bosch.svg",
   "name": "Bosch",
   "country": "ألمانيا",
   "city": "جرلينجن",
@@ -1217,7 +1217,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Stockholm (Nacka)"
  },
  "kaeser": {
-  "logo": "logos/kaeser.png",
+  "logo": "logos/kaeser.svg",
   "name": "Kaeser Kompressoren",
   "country": "ألمانيا",
   "city": "كوبورج",
