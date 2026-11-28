@@ -11,12 +11,15 @@ const FEEDS = [
   { source: 'هابي جورنال', sourceAr: 'هابي جورنال', url: 'https://hapijournal.com/feed/', take: 3, scan: 60 },
   { source: 'Daily News Egypt', sourceAr: 'ديلي نيوز إيجيبت', url: 'https://www.dailynewssegypt.com/feed/', take: 2, scan: 60 },
   { source: 'المواطن', sourceAr: 'المواطن', url: 'https://www.almowaten.net/feed/', take: 2, scan: 60 },
+  { source: 'سكاي نيوز عربية', sourceAr: 'سكاي نيوز عربية', url: 'https://www.skynewsarabia.com/rss', take: 2, scan: 64, titleOnly: true },
+  { source: 'CNN بالعربية', sourceAr: 'CNN بالعربية', url: 'https://arabic.cnn.com/rss', take: 2, scan: 40, titleOnly: true },
 ];
 
 // Pharma / drug-industry keywords, Arabic + English.
 const KEYWORDS = [
   'دواء', 'أدوية', 'ادوية', 'صيدل', 'لقاح', 'تطعيم', 'هيئة الدواء', 'تصنيع دوائي', 'فارما',
   'pharma', 'drug', 'medicine', 'medication', 'vaccine', 'FDA', 'Egyptian Drug Authority', 'عقار',
+  'دوائية', 'لقاحات', 'الدواء', 'الأدوية', 'صناعة الدواء', 'تسعيرة', 'صيدلية',
 ];
 
 // Parse Arabic-locale pubDates like "السبت، 28 نوفمبر 2026 04:00 م".
@@ -31,7 +34,11 @@ const parseDate = (raw) => {
   if (m[6] === 'ص' && h === 12) h = 0;
   return new Date(Date.UTC(+m[3], AR_MONTHS[m[2]] ?? 0, +m[1], h - 2, +m[5])); // feed times are Cairo (UTC+2)
 };
-const matches = (t) => { const s = t.toLowerCase(); return KEYWORDS.some((k) => s.includes(k.toLowerCase())); };
+const AR_BOUND = (k) => new RegExp(`(^|[^\\u0621-\\u064A])${k}([^\\u0621-\\u064A]|$)`);
+const matches = (t) => {
+  const s = t.toLowerCase();
+  return KEYWORDS.some((k) => /[\u0621-\u064A]/.test(k) ? AR_BOUND(k.toLowerCase()).test(s) : s.includes(k.toLowerCase()));
+};
 
 const UA = 'Mozilla/5.0';
 const MAX_AGE_DAYS = 45;
@@ -80,6 +87,6 @@ const seen = new Set();
 const unique = items.filter((it) => { const k = it.title.slice(0, 40); if (seen.has(k)) return false; seen.add(k); return true; });
 
 unique.sort((a, b) => b.date.localeCompare(a.date));
-const out = { generatedAt: new Date().toISOString(), items: unique.slice(0, 12).map(({ _desc, ...it }) => it) };
+const out = { generatedAt: new Date().toISOString(), items: unique.slice(0, 14).map(({ _desc, ...it }) => it) };
 writeFileSync(new URL('../src/news.json', import.meta.url), JSON.stringify(out, null, 2));
 console.log(`news.json: ${out.items.length} items, newest ${out.items[0]?.date}`);
