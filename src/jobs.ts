@@ -107,3 +107,54 @@ export const roleFamilies: RoleFamily[] = [
 export const employerContact = '';
 
 export const featuredSlots = [1, 2, 3];
+
+export type JobPost = {
+  id: string;
+  family: string;
+  titleEn: string;
+  titleAr: string;
+  companyEn: string;
+  companyAr: string;
+  cityEn: string;
+  cityAr: string;
+  applyUrl: string;
+  verified: string;
+};
+
+export const jobPosts: JobPost[] = [
+  {
+    id: 'eva-prod-specialist', family: 'production',
+    titleEn: 'Production Specialist', titleAr: 'أخصائي إنتاج',
+    companyEn: 'Eva Pharma', companyAr: 'إيفا فارما',
+    cityEn: 'Egypt', cityAr: 'مصر',
+    applyUrl: 'https://apply.workable.com/eva-pharma/j/E57D4AFE61/', verified: '2026-11-28',
+  },
+  {
+    id: 'eva-qc-specialist', family: 'quality',
+    titleEn: 'Quality Control Specialist', titleAr: 'أخصائي كنترول QC',
+    companyEn: 'Eva Pharma', companyAr: 'إيفا فارما',
+    cityEn: 'Egypt', cityAr: 'مصر',
+    applyUrl: 'https://apply.workable.com/j/61D746D893', verified: '2026-11-28',
+  },
+  {
+    id: 'eva-qa-section-head', family: 'quality',
+    titleEn: 'Vaccine Quality Assurance Section Head', titleAr: 'رئيس قسم ضمان الجودة للقاحات',
+    companyEn: 'Eva Pharma', companyAr: 'إيفا فارما',
+    cityEn: 'Egypt', cityAr: 'مصر',
+    applyUrl: 'https://apply.workable.com/j/52349BAB04', verified: '2026-11-28',
+  },
+  {
+    id: 'hikma-rd-pharmacist', family: 'rd',
+    titleEn: 'Research & Development Pharmacist', titleAr: 'صيدلي بحث وتطوير',
+    companyEn: 'Hikma Pharmaceuticals', companyAr: 'هيكما فارما',
+    cityEn: 'Giza', cityAr: 'الجيزة',
+    applyUrl: 'https://hikma12.jobs.hr.cloud.sap/job/Giza-Research-&-Development-Pharmacist-Giza/1439239933/', verified: '2026-11-28',
+  },
+  {
+    id: 'hikma-medrep-chc', family: 'sales',
+    titleEn: 'Medical Representative - CHC', titleAr: 'مندوب طبي CHC',
+    companyEn: 'Hikma Pharmaceuticals', companyAr: 'هيكما فارما',
+    cityEn: 'Giza', cityAr: 'الجيزة',
+    applyUrl: 'https://hikma12.jobs.hr.cloud.sap/job/Giza-Medical-Representative-CHC/1461071133/', verified: '2026-11-28',
+  },
+];

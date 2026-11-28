@@ -3,7 +3,7 @@ import { Callout, Caption, TextField } from './components';
 import { departments, Dept } from './data';
 import { brands, Brand } from './brands';
 import { companies, companyCountries } from './companies';
-import { boards, roleFamilies, employerContact, featuredSlots } from './jobs';
+import { boards, roleFamilies, employerContact, featuredSlots, jobPosts } from './jobs';
 import { apis, apiGroups, apiMakers, usdText, FX } from './apis';
 import newsJson from './news.json';
 type Lang = 'en' | 'ar';
@@ -76,11 +76,13 @@ const strings = {
     jobsTileBlurb: 'Pharma hiring in Egypt and the Gulf: live searches on the big job boards plus official company careers pages.',
     jobsFamilies: (n: string) => `${n} role families`,
     jobsCalloutTitle: 'How this section works',
-    jobsCallout: 'No listings are copied here. Each role family opens live searches on Wuzzuf, Forasna, LinkedIn, Bayt and Naukrigulf, so results are always fresh. The company careers pages below are verified by hand from each company\u2019s official website.',
+    jobsCallout: 'Hand-picked openings with official apply links, each verified on the date shown. The live board searches and company careers pages below cover everything else.',
     roleFamiliesHeading: 'Browse by role family',
     careersHeading: 'Official careers pages',
     careersNote: 'Verified manually from each company\u2019s own website. If a page changes, send a note and it gets fixed.',
     boardsHeading: 'Live searches on the job boards',
+    openingsHeading: 'Latest verified openings',
+    openingVerified: 'Link verified',
     typicalTitles: 'Typical titles',
     apisTileName: 'Active ingredients (APIs)',
     apisTileBlurb: 'Raw material prices from public wholesale listings, with source and date, plus the big manufacturers.',
@@ -152,11 +154,13 @@ const strings = {
     jobsTileBlurb: 'وظائف الدواء في مصر والخليج: بحث حي على مواقع التوظيف الكبيرة + صفحات التوظيف الرسمية للشركات.',
     jobsFamilies: (n: string) => `${n} مجالات`,
     jobsCalloutTitle: 'إزاي يشتغل القسم ده',
-    jobsCallout: 'مفيش وظائف منقولة هنا. كل مجال بيفتح بحث حي على وظف وفرصنا ولينكدإن وبيت وNaukrigulf، فالنتايج دايمًا محدّثة. وصفحات التوظيف الرسمية تحت موثقة يدويًا من الموقع الرسمي لكل شركة.',
+    jobsCallout: 'وظايف مختارة بلينكات التقديم الرسمية، كل واحدة متأكدين منها في التاريخ المكتوب. وتحت هتلاقي بحث حي على مواقع التوظيف الكبيرة وصفحات التوظيف الرسمية للشركات.',
     roleFamiliesHeading: 'اختار مجال الوظيفة',
     careersHeading: 'صفحات التوظيف الرسمية للشركات',
     careersNote: 'موثقة يدويًا من الموقع الرسمي لكل شركة. لو صفحة اتغيرت، ابعت ملاحظة وتتصلح فورًا.',
     boardsHeading: 'بحث حي على مواقع التوظيف',
+    openingsHeading: 'أحدث الوظايف الموثقة',
+    openingVerified: 'اللينك اتأكد',
     typicalTitles: 'المسميات الشائعة',
     apisTileName: 'المواد الفعالة (APIs)',
     apisTileBlurb: 'أسعار الخامات من إعلانات بيع جملة منشورة، بالمصدر والتاريخ، إلى جانب كبار المصنعين.',
@@ -610,6 +614,17 @@ export function App() {
                 </div>
               </header>
               <Callout title={t.jobsCalloutTitle}>{t.jobsCallout}</Callout>
+              <h2 className="site-h2">{t.openingsHeading}</h2>
+              <div className="picker">
+                {jobPosts.map((j) => (
+                  <a key={j.id} className="picker-row" href={j.applyUrl} target="_blank" rel="noreferrer">
+                    <span className="picker-tile mono" aria-hidden="true">{monogram(j.companyEn)}</span>
+                    <span className="picker-name">{lang === 'ar' ? j.titleAr : j.titleEn}</span>
+                    <span className="picker-sub">{lang === 'ar' ? j.companyAr : j.companyEn}{' \u00b7 '}{lang === 'ar' ? j.cityAr : j.cityEn}{' \u00b7 '}{t.openingVerified} {j.verified}</span>
+                    <span className="picker-chev" aria-hidden="true">\u2197</span>
+                  </a>
+                ))}
+              </div>
               <h2 className="site-h2">{t.roleFamiliesHeading}</h2>
               <div className="picker">
                 {roleFamilies.map((f) => (
