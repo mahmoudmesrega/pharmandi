@@ -1,4 +1,4 @@
-export type Brand = { name: string; country: string; countryEn: string; city?: string; cityEn?: string; site: string; email?: string; contact?: string; egAgent?: string };
+export type Brand = { name: string; country: string; countryEn: string; city?: string; cityEn?: string; site: string; email?: string; contact?: string; egAgent?: string; shop?: string; shopSrc?: string };
 export const brands: Record<string, Brand> = {
  "fette": {
   "name": "Fette Compacting",
@@ -81,7 +81,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.syntegon.com",
   "email": "info@syntegon.com",
   "countryEn": "Germany",
-  "cityEn": "Stuttgart"
+  "cityEn": "Stuttgart",
+  "shop": "https://www.syntegon.com/services/mysyntegon-webshop/",
+  "shopSrc": "syntegon.com homepage mySyntegon webshop link (200)",
  },
  "mg2": {
   "name": "MG2",
@@ -215,7 +217,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.pharmatechnology.be",
   "contact": "https://www.pharmatechnology.be",
   "countryEn": "Belgium",
-  "cityEn": "Thines"
+  "cityEn": "Thines",
+  "shop": "https://www.pharmatechnology.be/shop/",
+  "shopSrc": "pharmatechnology.be /shop link (200, equipment listed)",
  },
  "ceia": {
   "name": "CEIA",
@@ -323,7 +327,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.thermofisher.com",
   "contact": "https://corporate.thermofisher.com/us/en/index/contact-us.html",
   "countryEn": "United States",
-  "cityEn": "Waltham, Massachusetts"
+  "cityEn": "Waltham, Massachusetts",
+  "shop": "https://www.thermofisher.com/store",
+  "shopSrc": "thermofisher.com /store cart links (bot-403 but live for users)",
  },
  "sotax": {
   "name": "SOTAX",
@@ -351,7 +357,9 @@ export const brands: Record<string, Brand> = {
   "contact": "https://www.distekinc.com/contact",
   "egAgent": "Atef Habib Rizk & Co. — القاهرة — amoun@arizk.com",
   "countryEn": "United States",
-  "cityEn": "North Brunswick, New Jersey"
+  "cityEn": "North Brunswick, New Jersey",
+  "shop": "https://www.distekinc.com/shop/",
+  "shopSrc": "distekinc.com /shop link (200)",
  },
  "pharmatest": {
   "name": "Pharma Test",
@@ -378,7 +386,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.metrohm.com",
   "contact": "https://www.metrohm.com/en/company/how-to-find-us.html",
   "countryEn": "Switzerland",
-  "cityEn": "Herisau"
+  "cityEn": "Herisau",
+  "shop": "https://usa-shop.metrohm.com/",
+  "shopSrc": "metrohm.com regional shop links usa-shop/canada-shop (200)",
  },
  "mt": {
   "name": "Mettler Toledo",
@@ -405,7 +415,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.sartorius.com",
   "email": "info@sartorius.com",
   "countryEn": "Germany",
-  "cityEn": "Göttingen"
+  "cityEn": "Göttingen",
+  "shop": "https://shop.sartorius.com",
+  "shopSrc": "sartorius.com eShop link (200)",
  },
  "ohaus": {
   "name": "OHAUS",
@@ -477,7 +489,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.hannainst.com",
   "contact": "https://hannainst.com/contact-us/",
   "countryEn": "United States",
-  "cityEn": "Woonsocket, Rhode Island"
+  "cityEn": "Woonsocket, Rhode Island",
+  "shop": "https://www.hannainst.com/",
+  "shopSrc": "hannainst.com runs BigCommerce storefront with add-to-cart+prices",
  },
  "evident": {
   "name": "Evident (Olympus)",
@@ -495,7 +509,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.leica-microsystems.com",
   "contact": "https://www.leica-microsystems.com",
   "countryEn": "Germany",
-  "cityEn": "Wetzlar"
+  "cityEn": "Wetzlar",
+  "shop": "https://www.leica-microsystems.com/shop/",
+  "shopSrc": "leica-microsystems.com /shop link (200)",
  },
  "zeiss": {
   "name": "ZEISS",
@@ -641,7 +657,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.herma.com",
   "contact": "https://www.herma.com",
   "countryEn": "Germany",
-  "cityEn": "Filderstadt"
+  "cityEn": "Filderstadt",
+  "shop": "https://www.herma.com/label/online-shop/",
+  "shopSrc": "herma.com online-shop link (200, labels)",
  },
  "krones": {
   "name": "Krones",
@@ -695,7 +713,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.videojet.com",
   "contact": "https://www.videojet.com/us/homepage/about-us/contact-us.html",
   "countryEn": "United States",
-  "cityEn": "Waltham, Massachusetts"
+  "cityEn": "Waltham, Massachusetts",
+  "shop": "https://shop.videojet.com/",
+  "shopSrc": "videojet.com shop link fluids+parts (200)",
  },
  "domino": {
   "name": "Domino Printing",
@@ -805,7 +825,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.jungheinrich.com",
   "contact": "https://www.jungheinrich.com",
   "countryEn": "Germany",
-  "cityEn": "Hamburg"
+  "cityEn": "Hamburg",
+  "shop": "https://www.jh-profishop.de/",
+  "shopSrc": "jungheinrich.com profishop link (200, Germany)",
  },
  "linde-mh": {
   "name": "Linde Material Handling",
@@ -868,7 +890,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.liebherr.com",
   "contact": "https://www.liebherr.com",
   "countryEn": "Switzerland",
-  "cityEn": "Bulle"
+  "cityEn": "Bulle",
+  "shop": "https://www.liebherrshopusa.com/",
+  "shopSrc": "liebherr.com links liebherrshopusa.com (200, US only)",
  },
  "bmedical": {
   "name": "B Medical Systems",
@@ -895,7 +919,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.elpro.com",
   "contact": "https://www.elpro.com/en/about-us/office-switzerland",
   "countryEn": "Switzerland",
-  "cityEn": "Buchs"
+  "cityEn": "Buchs",
+  "shop": "https://ch.shop.elpro.com/",
+  "shopSrc": "elpro.com shop link (200)",
  },
  "rotronic": {
   "name": "Rotronic",
@@ -913,7 +939,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.vaisala.com",
   "contact": "https://www.vaisala.com",
   "countryEn": "Finland",
-  "cityEn": "Vantaa"
+  "cityEn": "Vantaa",
+  "shop": "https://store.vaisala.com",
+  "shopSrc": "vaisala.com Buy online link store.vaisala.com (200)",
  },
  "zebra": {
   "name": "Zebra Technologies",
@@ -958,7 +986,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.bwt.com",
   "contact": "https://www.bwt.com",
   "countryEn": "Austria",
-  "cityEn": "Mondsee"
+  "cityEn": "Mondsee",
+  "shop": "https://www.bwt.com/en/customer-service/service-onlineshop/",
+  "shopSrc": "bwt.com service-onlineshop link (200)",
  },
  "stilmas": {
   "name": "Stilmas",
@@ -1120,7 +1150,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.steris.com",
   "contact": "https://www.steris.com",
   "countryEn": "United States",
-  "cityEn": "Mentor, Ohio"
+  "cityEn": "Mentor, Ohio",
+  "shop": "https://shop.steris.com/",
+  "shopSrc": "steris.com ORDER ONLINE shop link (200)",
  },
  "alfalaval": {
   "name": "Alfa Laval",
@@ -1129,7 +1161,9 @@ export const brands: Record<string, Brand> = {
   "site": "https://www.alfalaval.com",
   "contact": "https://www.alfalaval.com",
   "countryEn": "Sweden",
-  "cityEn": "Lund"
+  "cityEn": "Lund",
+  "shop": "https://shop.alfalaval.com/",
+  "shopSrc": "alfalaval.com webshop link (200)",
  },
  "caterpillar": {
   "name": "Caterpillar",
