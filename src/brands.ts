@@ -353,7 +353,6 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Kyoto"
  },
  "thermo": {
-  "logo": "logos/thermo.png",
   "name": "Thermo Fisher Scientific",
   "country": "الولايات المتحدة",
   "city": "والثام، ماساتشوستس",
@@ -408,7 +407,6 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Hainburg"
  },
  "copley": {
-  "logo": "logos/copley.png",
   "name": "Copley Scientific",
   "country": "المملكة المتحدة",
   "city": "نوتنغهام",

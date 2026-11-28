@@ -132,7 +132,6 @@ export const apis: Api[] = [
 
 // Major global API manufacturers — verified official sites, all quote-only.
 export const apiMakers = [
-  { name: 'TAPI (Teva API)', country: 'إسرائيل', countryEn: 'Israel', site: 'https://www.teva-api.com/' },
   { name: "Divi's Laboratories", country: 'الهند', countryEn: 'India', site: 'https://www.divislabs.com/' },
   { name: "Dr. Reddy's API", country: 'الهند', countryEn: 'India', site: 'https://www.drreddys.com/' },
   { name: 'Aurobindo Pharma', country: 'الهند', countryEn: 'India', site: 'https://www.aurobindo.com/' },

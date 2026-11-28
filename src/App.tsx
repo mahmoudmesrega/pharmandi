@@ -33,7 +33,7 @@ const FLAG_CODE: Record<string, string> = {
   'United Kingdom': 'gb', 'Japan': 'jp', 'Sweden': 'se', 'Canada': 'ca',
   'China': 'cn', 'Spain': 'es', 'Austria': 'at', 'Belgium': 'be',
   'Singapore': 'sg', 'Netherlands': 'nl', 'Luxembourg': 'lu', 'Ireland': 'ie',
-  'France': 'fr', 'Finland': 'fi', 'India': 'in', 'Israel': 'il', 'South Korea': 'kr',
+  'France': 'fr', 'Finland': 'fi', 'India': 'in', 'South Korea': 'kr',
 };
 
 function Flag({ en, inline }: { en: string; inline?: boolean }) {
