@@ -604,7 +604,7 @@ export function App() {
                       <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>
                       <span className="picker-name">{b.name}</span>
                       <span className="picker-sub">{lang === 'ar' ? b.noteAr : b.noteEn}</span>
-                      <span className="picker-chev" aria-hidden="true">\u2197</span>
+                      <span className="picker-chev" aria-hidden="true">↗</span>
                     </a>
                   ))}
                 </div>
@@ -664,7 +664,7 @@ export function App() {
                     <span className="picker-tile mono" aria-hidden="true">{monogram(c.en)}</span>
                     <span className="picker-name">{lang === 'ar' ? c.name : c.en}</span>
                     <span className="picker-sub">{(FLAGS[c.countryEn] ?? '') + ' '}{lang === 'ar' ? `${c.country} \u00b7 ${c.city}` : `${c.countryEn} \u00b7 ${c.cityEn}`}</span>
-                    <span className="picker-chev" aria-hidden="true">\u2197</span>
+                    <span className="picker-chev" aria-hidden="true">↗</span>
                   </a>
                 ))}
               </div>
