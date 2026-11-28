@@ -621,7 +621,7 @@ export function App() {
                     <span className="picker-tile mono" aria-hidden="true">{monogram(j.companyEn)}</span>
                     <span className="picker-name">{lang === 'ar' ? j.titleAr : j.titleEn}</span>
                     <span className="picker-sub">{lang === 'ar' ? j.companyAr : j.companyEn}{' \u00b7 '}{lang === 'ar' ? j.cityAr : j.cityEn}{' \u00b7 '}{t.openingVerified} {j.verified}</span>
-                    <span className="picker-chev" aria-hidden="true">\u2197</span>
+                    <span className="picker-chev" aria-hidden="true">↗</span>
                   </a>
                 ))}
               </div>
