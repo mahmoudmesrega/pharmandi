@@ -3,6 +3,7 @@ import { Callout, Caption, TextField } from './components';
 import { departments, Dept } from './data';
 import { brands, Brand } from './brands';
 import { companies, companyCountries } from './companies';
+import { boards, roleFamilies } from './jobs';
 import newsJson from './news.json';
 type Lang = 'en' | 'ar';
 
@@ -43,6 +44,7 @@ const deptIcons: Record<string, string> = {
   warehouse: '🏬',
   utilities: '💧',
   companies: '🏢',
+  jobs: '💼',
 };
 
 const strings = {
@@ -50,6 +52,7 @@ const strings = {
     siteName: 'Pharmandi',
     navHome: 'Home',
     navCompanies: 'Companies',
+    navJobs: 'Jobs',
     tickerLabel: 'Industry news',
     heroTag: 'Bilingual directory · verified brands · updated regularly',
     heroTitleA: 'Pharmandi',
@@ -60,6 +63,16 @@ const strings = {
     statBrands: 'verified brands',
     sectionsHeading: 'Browse the directory',
     companiesTileName: 'Pharma companies',
+    jobsTileName: 'Jobs',
+    jobsTileBlurb: 'Pharma hiring in Egypt and the Gulf: live searches on the big job boards plus official company careers pages.',
+    jobsFamilies: (n: string) => `${n} role families`,
+    jobsCalloutTitle: 'How this section works',
+    jobsCallout: 'No listings are copied here. Each role family opens live searches on Wuzzuf, Forasna, LinkedIn, Bayt and Naukrigulf, so results are always fresh. The company careers pages below are verified by hand from each company\u2019s official website.',
+    roleFamiliesHeading: 'Browse by role family',
+    careersHeading: 'Official careers pages',
+    careersNote: 'Verified manually from each company\u2019s own website. If a page changes, send a note and it gets fixed.',
+    boardsHeading: 'Live searches on the job boards',
+    typicalTitles: 'Typical titles',
     companiesTileBlurb: 'Real manufacturers across 16 countries to send your CV to.',
     machines: (n: string) => `${n} machines`,
     companiesCount: (n: string) => `${n} companies`,
@@ -96,6 +109,7 @@ const strings = {
     siteName: 'فارماندي',
     navHome: 'الرئيسية',
     navCompanies: 'الشركات',
+    navJobs: 'التوظيف',
     tickerLabel: 'أخبار الصناعة',
     heroTag: 'دليل ثنائي اللغة · ماركات موثقة · يتحدث باستمرار',
     heroTitleA: 'فارماندي',
@@ -106,6 +120,16 @@ const strings = {
     statBrands: 'ماركة موثقة',
     sectionsHeading: 'تصفح أقسام الدليل',
     companiesTileName: 'شركات الأدوية',
+    jobsTileName: 'التوظيف',
+    jobsTileBlurb: 'وظائف الدواء في مصر والخليج: بحث حي على مواقع التوظيف الكبيرة + صفحات التوظيف الرسمية للشركات.',
+    jobsFamilies: (n: string) => `${n} مجالات`,
+    jobsCalloutTitle: 'إزاي يشتغل القسم ده',
+    jobsCallout: 'مفيش وظائف منقولة هنا. كل مجال بيفتح بحث حي على وظف وفرصنا ولينكدإن وبيت وNaukrigulf، فالنتايج دايمًا محدّثة. وصفحات التوظيف الرسمية تحت موثقة يدويًا من الموقع الرسمي لكل شركة.',
+    roleFamiliesHeading: 'اختار مجال الوظيفة',
+    careersHeading: 'صفحات التوظيف الرسمية للشركات',
+    careersNote: 'موثقة يدويًا من الموقع الرسمي لكل شركة. لو صفحة اتغيرت، ابعت ملاحظة وتتصلح فورًا.',
+    boardsHeading: 'بحث حي على مواقع التوظيف',
+    typicalTitles: 'المسميات الشائعة',
     companiesTileBlurb: 'شركات تصنيع حقيقية في ١٦ دولة لتقدّم لها بسيرتك.',
     machines: (n: string) => `${n} معدة`,
     companiesCount: (n: string) => `${n} شركة`,
@@ -140,13 +164,15 @@ const strings = {
   },
 } as const;
 
-type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string };
+type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string } | { page: 'jobs'; family?: string; q?: string };
 
 function parseRoute(hash: string): Route {
   const m = hash.match(/^#\/dept\/([a-z]+)(?:\/([^/?]+))?(?:\/([^/?]+))?(?:\?q=(.*))?$/);
   if (m && departments.some((d) => d.id === m![1])) return { page: 'dept', id: m![1], country: m![2], brand: m![3], q: m![4] ? decodeURIComponent(m![4]) : undefined };
   const cm = hash.match(/^#\/companies(?:\?q=(.*))?$/);
   if (cm) return { page: 'companies', q: cm[1] ? decodeURIComponent(cm[1]) : undefined };
+  const jm = hash.match(/^#\/jobs(?:\/([a-z-]+))?(?:\?q=(.*))?$/);
+  if (jm) return { page: 'jobs', family: jm[1], q: jm[2] ? decodeURIComponent(jm[2]) : undefined };
   return { page: 'home' };
 }
 
@@ -220,6 +246,17 @@ function CategoryBar({ lang }: { lang: Lang }) {
       })),
     })),
     {
+      id: 'jobs',
+      icon: deptIcons.jobs,
+      name: t.jobsTileName,
+      href: '#/jobs',
+      items: roleFamilies.map((f) => ({
+        label: lang === 'ar' ? f.nameAr : f.nameEn,
+        sub: lang === 'ar' ? f.titlesAr.split('\u060c')[0] : f.titlesEn.split(',')[0],
+        href: `#/jobs/${f.id}`,
+      })),
+    },
+    {
       id: 'companies',
       icon: deptIcons.companies,
       name: t.companiesTileName,
@@ -289,6 +326,7 @@ function Nav({ lang, route, onLang }: { lang: Lang; route: Route; onLang: (l: La
             {lang === 'ar' ? d.nameAr : d.nameEn}
           </a>
         ))}
+        <a className={`site-nav-link${route.page === 'jobs' ? ' is-active' : ''}`} href="#/jobs">{t.navJobs}</a>
         <a className={`site-nav-link${route.page === 'companies' ? ' is-active' : ''}`} href="#/companies">{t.navCompanies}</a>
       </div>
       <div className="phc-lang">
@@ -392,6 +430,12 @@ export function App() {
                   <span className="tile-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
                 </a>
               ))}
+              <a className="tile tile-companies" href="#/jobs">
+                <span className="tile-icon" aria-hidden="true">{deptIcons.jobs}</span>
+                <strong className="tile-name">{t.jobsTileName}</strong>
+                <span className="tile-count">{t.jobsFamilies(num(roleFamilies.length))}</span>
+                <span className="tile-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
+              </a>
               <a className="tile tile-companies" href="#/companies">
                 <span className="tile-icon" aria-hidden="true">{deptIcons.companies}</span>
                 <strong className="tile-name">{t.companiesTileName}</strong>
@@ -521,6 +565,86 @@ export function App() {
                   </a>
                 ))}
               </div>
+            </>
+          );
+        })()}
+
+        {route.page === 'jobs' && (() => {
+          const fam = roleFamilies.find((f) => f.id === route.family);
+          const chev = lang === 'ar' ? '\u2039' : '\u203a';
+          const backArrow = lang === 'ar' ? '\u2192' : '\u2190';
+          const careers = companies.filter((c) => c.careers && (country === 'all' || c.country === country) && (!q || norm(`${c.name} ${c.en} ${c.city} ${c.cityEn}`).includes(q)));
+          if (fam) {
+            return (
+              <>
+                <a className="back-link" href="#/jobs">{backArrow} {t.jobsTileName}</a>
+                <header className="dept-head">
+                  <span className="tile-icon" aria-hidden="true">{fam.icon}</span>
+                  <div>
+                    <h1 className="dept-title">{lang === 'ar' ? fam.nameAr : fam.nameEn}</h1>
+                    <p className="dept-blurb">{t.typicalTitles}: {lang === 'ar' ? fam.titlesAr : fam.titlesEn}</p>
+                  </div>
+                </header>
+                <h2 className="site-h2">{t.boardsHeading}</h2>
+                <div className="picker">
+                  {boards.map((b) => (
+                    <a key={b.id} className="picker-row" href={b.url(fam.qEn, fam.qAr, fam.slug)} target="_blank" rel="noreferrer">
+                      <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>
+                      <span className="picker-name">{b.name}</span>
+                      <span className="picker-sub">{lang === 'ar' ? b.noteAr : b.noteEn}</span>
+                      <span className="picker-chev" aria-hidden="true">\u2197</span>
+                    </a>
+                  ))}
+                </div>
+              </>
+            );
+          }
+          return (
+            <>
+              <a className="back-link" href="#/">{backArrow} {t.back}</a>
+              <header className="dept-head">
+                <span className="tile-icon" aria-hidden="true">{deptIcons.jobs}</span>
+                <div>
+                  <h1 className="dept-title">{t.jobsTileName}</h1>
+                  <p className="dept-blurb">{t.jobsTileBlurb}</p>
+                </div>
+              </header>
+              <Callout title={t.jobsCalloutTitle}>{t.jobsCallout}</Callout>
+              <h2 className="site-h2">{t.roleFamiliesHeading}</h2>
+              <div className="picker">
+                {roleFamilies.map((f) => (
+                  <a key={f.id} className="picker-row" href={`#/jobs/${f.id}`}>
+                    <span className="picker-tile" aria-hidden="true">{f.icon}</span>
+                    <span className="picker-name">{lang === 'ar' ? f.nameAr : f.nameEn}</span>
+                    <span className="picker-sub">{lang === 'ar' ? f.titlesAr.split('\u060c')[0] : f.titlesEn.split(',')[0]}</span>
+                    <span className="picker-chev" aria-hidden="true">{chev}</span>
+                  </a>
+                ))}
+              </div>
+              <h2 className="site-h2">{t.careersHeading}</h2>
+              <div className="phc-tools">
+                <TextField label={t.searchCompanies} value={query} onChange={setQuery} />
+                <div className="phc-chips" role="tablist" aria-label={lang === 'ar' ? '\u0627\u0644\u062f\u0648\u0644' : 'Countries'}>
+                  <button type="button" className={`phc-chip${country === 'all' ? ' is-selected' : ''}`} onClick={() => setCountry('all')}>{t.allCountries}</button>
+                  {companyCountries.map((c) => (
+                    <button key={c} type="button" className={`phc-chip${country === c ? ' is-selected' : ''}`} onClick={() => setCountry(c)}>
+                      {(FLAGS[countryEn[c]] ?? '') + ' '}{lang === 'ar' ? c : countryEn[c]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {careers.length === 0 && <Callout title={t.noResults}>{t.noResultsCompanies}</Callout>}
+              <div className="picker">
+                {careers.map((c) => (
+                  <a key={c.en} className="picker-row" href={c.careers} target="_blank" rel="noreferrer">
+                    <span className="picker-tile mono" aria-hidden="true">{monogram(c.en)}</span>
+                    <span className="picker-name">{lang === 'ar' ? c.name : c.en}</span>
+                    <span className="picker-sub">{(FLAGS[c.countryEn] ?? '') + ' '}{lang === 'ar' ? `${c.country} \u00b7 ${c.city}` : `${c.countryEn} \u00b7 ${c.cityEn}`}</span>
+                    <span className="picker-chev" aria-hidden="true">\u2197</span>
+                  </a>
+                ))}
+              </div>
+              <p className="news-note">{t.careersNote}</p>
             </>
           );
         })()}
