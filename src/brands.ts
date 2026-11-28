@@ -1,7 +1,6 @@
 export type Brand = { logo?: string; name: string; country: string; countryEn: string; city?: string; cityEn?: string; site: string; email?: string; contact?: string; egAgent?: string; shop?: string; shopSrc?: string };
 export const brands: Record<string, Brand> = {
  "fette": {
-  "logo": "logos/fette.svg",
   "name": "Fette Compacting",
   "country": "ألمانيا",
   "city": "شفارتسنبك",
