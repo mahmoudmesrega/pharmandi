@@ -1,6 +1,7 @@
 export type Brand = { logo?: string; name: string; country: string; countryEn: string; city?: string; cityEn?: string; site: string; email?: string; contact?: string; egAgent?: string; shop?: string; shopSrc?: string };
 export const brands: Record<string, Brand> = {
  "fette": {
+  "logo": "logos/fette.jpg",
   "name": "Fette Compacting",
   "country": "ألمانيا",
   "city": "شفارتسنبك",
@@ -324,6 +325,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Lieboch"
  },
  "agilent": {
+  "logo": "logos/agilent.svg",
   "name": "Agilent",
   "country": "الولايات المتحدة",
   "city": "سانتا كلارا، كاليفورنيا",
@@ -353,6 +355,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Kyoto"
  },
  "thermo": {
+  "logo": "logos/thermo.svg",
   "name": "Thermo Fisher Scientific",
   "country": "الولايات المتحدة",
   "city": "والثام، ماساتشوستس",
@@ -407,6 +410,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Hainburg"
  },
  "copley": {
+  "logo": "logos/copley.svg",
   "name": "Copley Scientific",
   "country": "المملكة المتحدة",
   "city": "نوتنغهام",
@@ -574,6 +578,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Oberkochen"
  },
  "esco": {
+  "logo": "logos/esco.jpg",
   "name": "Esco Lifesciences",
   "country": "سنغافورة",
   "site": "https://www.escolifesciences.com",
@@ -581,6 +586,7 @@ export const brands: Record<string, Brand> = {
   "countryEn": "Singapore"
  },
  "telstar": {
+  "logo": "logos/telstar.svg",
   "name": "Telstar (Azbil)",
   "country": "إسبانيا",
   "city": "تيراسا، برشلونة",
@@ -797,6 +803,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Cambridge"
  },
  "markem-imaje": {
+  "logo": "logos/markem-imaje.png",
   "name": "Markem-Imaje",
   "country": "سويسرا",
   "city": "جنيف",
@@ -837,6 +844,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Shanghai"
  },
  "bonfiglioli-eng": {
+  "logo": "logos/bonfiglioli-eng.svg",
   "name": "Bonfiglioli Engineering",
   "country": "إيطاليا",
   "city": "فيرارا",
@@ -887,6 +895,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Oshino, Yamanashi"
  },
  "toyota-mh": {
+  "logo": "logos/toyota-mh.svg",
   "name": "Toyota Material Handling (Toyota Industries)",
   "country": "اليابان",
   "city": "كارييا، آيتشي",
@@ -908,6 +917,7 @@ export const brands: Record<string, Brand> = {
   "shopSrc": "jungheinrich.com profishop link (200, Germany)",
  },
  "linde-mh": {
+  "logo": "logos/linde-mh.svg",
   "name": "Linde Material Handling",
   "country": "ألمانيا",
   "city": "أشافنبورج",
@@ -957,6 +967,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Hamburg"
  },
  "haier-bio": {
+  "logo": "logos/haier-bio.png",
   "name": "Haier Biomedical",
   "country": "الصين",
   "city": "تشينجداو",
@@ -1062,6 +1073,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Bologna"
  },
  "sap": {
+  "logo": "logos/sap.svg",
   "name": "SAP",
   "country": "ألمانيا",
   "city": "فالدورف",
@@ -1253,6 +1265,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Zug"
  },
  "steris": {
+  "logo": "logos/steris.png",
   "name": "STERIS",
   "country": "الولايات المتحدة",
   "city": "مينتور، أوهايو",
@@ -1376,6 +1389,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Ahmedabad"
  },
  "changsung": {
+  "logo": "logos/changsung.png",
   "name": "Changsung Softgel",
   "country": "كوريا الجنوبية",
   "city": "بوتشون",
