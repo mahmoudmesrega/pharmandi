@@ -693,12 +693,12 @@ export function App() {
                 <a className="back-link" href="#/apis">{backArrow} {t.apisTileName}</a>
                 <header className="dept-head">
                   {api.photo
-                    ? <img className="machine-photo" src={`${import.meta.env.BASE_URL}${api.photo}`} alt={lang === 'ar' ? api.nameAr : api.nameEn} />
+                    ? <span className="mach-hero" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${api.photo}`} alt="" /></span>
                     : <span className="tile-icon" aria-hidden="true">{grp?.icon}</span>}
                   <div>
                     <h1 className="dept-title">{lang === 'ar' ? api.nameAr : api.nameEn}</h1>
                     <p className="dept-blurb">CAS {api.cas} · {lang === 'ar' ? grp?.nameAr : grp?.nameEn}</p>
-                    {api.creditEn && <p className="machine-credit">{lang === 'ar' ? api.creditAr : api.creditEn}</p>}
+                    {api.creditEn && <p className="mach-credit">{lang === 'ar' ? api.creditAr : api.creditEn}</p>}
                   </div>
                 </header>
                 {!api.price && <Callout title={t.priceOnRequest}>{t.noPriceCallout}</Callout>}
