@@ -746,7 +746,7 @@ export function App() {
                       <span className="picker-tile mono" aria-hidden="true">{monogram(api.price.seller ?? 'IndiaMART')}</span>
                       <span className="picker-name">{api.price.seller ?? t.supplierFallback}</span>
                       <span className="picker-sub"><strong className="api-price-inline">{api.price.text}</strong>{' · '}{lang === 'ar' ? api.price.sellerCityAr : api.price.sellerCity}{' · '}{t.checkedLabel} {api.price.accessed}</span>
-                      <span className="picker-chev" aria-hidden="true">\u2197</span>
+                      <span className="picker-chev" aria-hidden="true">↗</span>
                     </a>
                   )}
                   {apiMakers.map((m) => (
@@ -754,7 +754,7 @@ export function App() {
                       <span className="picker-tile mono" aria-hidden="true">{monogram(m.name)}</span>
                       <span className="picker-name">{m.name}</span>
                       <span className="picker-sub">{(FLAGS[m.countryEn] ?? '') + ' '}{lang === 'ar' ? m.country : m.countryEn}{' · '}{t.priceOnRequest}</span>
-                      <span className="picker-chev" aria-hidden="true">\u2197</span>
+                      <span className="picker-chev" aria-hidden="true">↗</span>
                     </a>
                   ))}
                 </div>
@@ -808,7 +808,7 @@ export function App() {
                     <span className="picker-tile mono" aria-hidden="true">{monogram(m.name)}</span>
                     <span className="picker-name">{m.name}</span>
                     <span className="picker-sub">{(FLAGS[m.countryEn] ?? '') + ' '}{lang === 'ar' ? m.country : m.countryEn}{' · '}{t.priceOnRequest}</span>
-                    <span className="picker-chev" aria-hidden="true">\u2197</span>
+                    <span className="picker-chev" aria-hidden="true">↗</span>
                   </a>
                 ))}
               </div>
