@@ -29,6 +29,17 @@ export const apiGroups: ApiGroup[] = [
 
 const D = '2026-11-28';
 
+// USD conversion of published INR listing prices. Rate verified 2026-11-28.
+export const FX = { inrPerUsd: 92.98, sourceEn: 'HDFC Sky market report', sourceAr: 'تقرير HDFC Sky', date: '2026-11-28' };
+
+export function usdText(inrText: string): string {
+  const n = Number(inrText.replace(/[^0-9.]/g, ''));
+  if (!n) return '';
+  const usd = n / FX.inrPerUsd;
+  const r = usd >= 10 ? Math.round(usd) : Math.round(usd * 10) / 10;
+  return `≈ $${r}/kg`;
+}
+
 export const apis: Api[] = [
   {
     id: 'paracetamol', nameEn: 'Paracetamol (Acetaminophen)', nameAr: 'باراسيتامول', cas: '103-90-2', group: 'analgesics',

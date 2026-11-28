@@ -4,7 +4,7 @@ import { departments, Dept } from './data';
 import { brands, Brand } from './brands';
 import { companies, companyCountries } from './companies';
 import { boards, roleFamilies, employerContact, featuredSlots } from './jobs';
-import { apis, apiGroups, apiMakers } from './apis';
+import { apis, apiGroups, apiMakers, usdText, FX } from './apis';
 import newsJson from './news.json';
 type Lang = 'en' | 'ar';
 
@@ -80,7 +80,7 @@ const strings = {
     apisTileBlurb: 'Raw material prices from public wholesale listings, with source and date, plus the big manufacturers.',
     apisCount: (n: string) => `${n} materials`,
     priceOnRequest: 'Price on request',
-    priceDisclaimer: 'Prices are public wholesale listings (mostly Indian suppliers on IndiaMART) in Indian rupees per kg, shown as published with source and date. They are indicative, not a purchase offer, and change with the market. No verified public price means we show "price on request" instead of guessing.',
+    priceDisclaimer: `Prices are public wholesale listings from Indian suppliers on IndiaMART, converted to US dollars at 1 USD = ${FX.inrPerUsd} INR (${FX.sourceEn}, ${FX.date}). Figures are approximate, per kg, indicative only and not a purchase offer; market prices move daily. The original rupee price and the check date appear on each material page. No verified public price means we show "price on request" instead of guessing.`,
     makersHeading: 'Major manufacturers (quote only)',
     listingLabel: 'Public listing',
     checkedLabel: 'Price checked',
@@ -156,7 +156,7 @@ const strings = {
     apisTileBlurb: 'أسعار الخامات من إعلانات بيع جملة منشورة، بالمصدر والتاريخ، إلى جانب كبار المصنعين.',
     apisCount: (n: string) => `${n} مادة`,
     priceOnRequest: 'السعر عند الطلب',
-    priceDisclaimer: 'الأسعار إعلانات بيع جملة منشورة (معظمها موردون هنود على IndiaMART) بالروبية الهندية للكيلو، معروضة كما نُشرت بالمصدر والتاريخ. هي استرشادية وليست عرض بيع، وتتغير مع السوق. وعند تعذر إيجاد سعر منشور موثق نظهر «السعر عند الطلب» بدل التخمين.',
+    priceDisclaimer: `الأسعار إعلانات بيع جملة منشورة لموردين هنود على IndiaMART، محوّلة إلى الدولار الأمريكي بسعر 1 دولار = ${FX.inrPerUsd} روبية (${FX.sourceAr}، ${FX.date}). الأرقام تقريبية للكيلو، استرشادية وليست عرض بيع، وتتغير مع السوق يوميًا. السعر الأصلي بالروبية وتاريخ المراجعة على صفحة كل مادة. وعند تعذر إيجاد سعر منشور موثق نظهر «السعر عند الطلب» بدل التخمين.`,
     makersHeading: 'كبار المصنعين (سعر عند الطلب)',
     listingLabel: 'إعلان منشور',
     checkedLabel: 'تاريخ مراجعة السعر',
@@ -305,7 +305,7 @@ function CategoryBar({ lang }: { lang: Lang }) {
       href: '#/apis',
       items: apis.map((a) => ({
         label: lang === 'ar' ? a.nameAr : a.nameEn,
-        sub: a.price ? a.price.text : t.priceOnRequest,
+        sub: a.price ? usdText(a.price.text) : t.priceOnRequest,
         href: `#/apis/${a.id}`,
       })),
     },
@@ -745,7 +745,7 @@ export function App() {
                     <a className="picker-row" href={api.price.url} target="_blank" rel="noreferrer">
                       <span className="picker-tile mono" aria-hidden="true">{monogram(api.price.seller ?? 'IndiaMART')}</span>
                       <span className="picker-name">{api.price.seller ?? t.supplierFallback}</span>
-                      <span className="picker-sub"><strong className="api-price-inline">{api.price.text}</strong>{' · '}{lang === 'ar' ? api.price.sellerCityAr : api.price.sellerCity}{' · '}{t.checkedLabel} {api.price.accessed}</span>
+                      <span className="picker-sub"><strong className="api-price-inline" dir="ltr">{usdText(api.price.text)}</strong>{' '}<span className="api-inr" dir="ltr">({api.price.text})</span>{' · '}{lang === 'ar' ? api.price.sellerCityAr : api.price.sellerCity}{' · '}{t.checkedLabel} {api.price.accessed}</span>
                       <span className="picker-chev" aria-hidden="true">↗</span>
                     </a>
                   )}
@@ -795,7 +795,7 @@ export function App() {
                       <strong className="api-card-name">{lang === 'ar' ? x.nameAr : x.nameEn}</strong>
                       <span className="api-card-cas" dir="ltr">CAS {x.cas}</span>
                       {x.price
-                        ? <span className="api-card-price" dir="ltr">{x.price.text}</span>
+                        ? <span className="api-card-price" dir="ltr">{usdText(x.price.text)}</span>
                         : <span className="api-card-price-req">{t.priceOnRequest}</span>}
                     </a>
                   );
