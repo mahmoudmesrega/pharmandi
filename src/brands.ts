@@ -877,7 +877,7 @@ export const brands: Record<string, Brand> = {
   "cityEn": "Augsburg"
  },
  "abb": {
-  "logo": "logos/abb.png",
+  "logo": "logos/abb.svg",
   "name": "ABB",
   "country": "سويسرا",
   "city": "زيورخ",
@@ -991,7 +991,7 @@ export const brands: Record<string, Brand> = {
   "shopSrc": "liebherr.com links liebherrshopusa.com (200, US only)",
  },
  "bmedical": {
-  "logo": "logos/bmedical.png",
+  "logo": "logos/bmedical.svg",
   "name": "B Medical Systems",
   "country": "لوكسمبورج",
   "city": "هوسينجن",
