@@ -1,4 +1,4 @@
-export type Item = { nameAr: string; nameEn: string; detailAr: string; detailEn: string; brandIds: string[] };
+export type Item = { nameAr: string; nameEn: string; detailAr: string; detailEn: string; brandIds: string[]; photo?: string; creditAr?: string; creditEn?: string };
 export type Dept = { id: string; nameAr: string; nameEn: string; blurbAr: string; blurbEn: string; photo?: 'tabletPress' | 'hplc' | 'coldStore' | 'cip'; creditAr?: string; creditEn?: string; items: Item[] };
 
 export const departments: Dept[] = [
@@ -14,7 +14,7 @@ export const departments: Dept[] = [
     items: [
       { nameAr: 'خلاط هاي شير', nameEn: 'High Shear Mixer Granulator', detailAr: 'خلط وتحبيب البودرة بالسائل الرابط قبل الكبس.', detailEn: 'Mixes and granulates powder with the binder solution before tableting.', brandIds: ['gea', 'diosna', 'glatt', 'bohle', 'acg'] },
       { nameAr: 'مجفف فلويد بيد', nameEn: 'Fluid Bed Dryer/Processor', detailAr: 'تجفيف الحبيبات وتحبيبها وتغليفها في فرن هواء معلق.', detailEn: 'Dries, granulates and coats granules in a suspended air stream.', brandIds: ['glatt', 'gea', 'syntegon', 'freund', 'acg'] },
-      { nameAr: 'مكبس أقراص دوار', nameEn: 'Rotary Tablet Press', detailAr: 'كبس الحبيبات في أقراص بسرعات إنتاج عالية.', detailEn: 'Compresses granules into tablets at high production speeds.', brandIds: ['fette', 'korsch', 'romaco', 'ima', 'acg', 'cadmach'] },
+      { nameAr: 'مكبس أقراص دوار', nameEn: 'Rotary Tablet Press', detailAr: 'كبس الحبيبات في أقراص بسرعات إنتاج عالية.', detailEn: 'Compresses granules into tablets at high production speeds.',  photo: 'machines/tablet-press.jpg', creditAr: 'مكبس أقراص دوار أثناء التشغيل، جامعة توبنجن. تصوير Robin Müller، رخصة CC BY-SA 3.0، عبر Wikimedia Commons', creditEn: 'A rotary tablet press in operation, University of Tübingen. Photo by Robin Müller, CC BY-SA 3.0, via Wikimedia Commons', brandIds: ['fette', 'korsch', 'romaco', 'ima', 'acg', 'cadmach'] },
       { nameAr: 'ماكينة تعبئة كبسولات', nameEn: 'Capsule Filling Machine', detailAr: 'تعبئة البودرة أو الحبيبات داخل كبسولات جيلاتين.', detailEn: 'Fills powder or pellets into gelatin capsules.', brandIds: ['syntegon', 'ima', 'mg2', 'hoefliger', 'acg'] },
       { nameAr: 'وحدة تغليف أقراص', nameEn: 'Tablet Coating System', detailAr: 'تغليف الأقراص بطبقة فيلم أو سكر في أحواض مثقبة.', detailEn: 'Coats tablets with a film or sugar layer in perforated pans.', brandIds: ['ohara', 'thomas', 'gea', 'glatt', 'acg', 'cadmach'] },
       { nameAr: 'مطحنة', nameEn: 'Mill', detailAr: 'تجانس حجم الحبيبات والبودرة بالطحن أو التقطيع.', detailEn: 'Evens out granule and powder size by milling or cutting.', brandIds: ['fitzpatrick', 'quadro', 'frewitt'] },
@@ -42,7 +42,7 @@ export const departments: Dept[] = [
     creditAr: 'جهاز HPLC من طراز UltiMate 3000. تصوير Nadine90، رخصة CC BY-SA 3.0، عبر Wikimedia Commons',
     creditEn: 'An UltiMate 3000 HPLC system. Photo by Nadine90, CC BY-SA 3.0, via Wikimedia Commons',
     items: [
-      { nameAr: 'جهاز كروماتوغرافيا سائلة', nameEn: 'HPLC/UPLC', detailAr: 'التحليل الكمي والنوعي للمواد الفعالة والشوائب.', detailEn: 'Quantitative and qualitative analysis of active ingredients and impurities.', brandIds: ['agilent', 'waters', 'shimadzu', 'thermo'] },
+      { nameAr: 'جهاز كروماتوغرافيا سائلة', nameEn: 'HPLC/UPLC', detailAr: 'التحليل الكمي والنوعي للمواد الفعالة والشوائب.', detailEn: 'Quantitative and qualitative analysis of active ingredients and impurities.',  photo: 'machines/hplc.jpg', creditAr: 'جهاز HPLC من طراز UltiMate 3000. تصوير Nadine90، رخصة CC BY-SA 3.0، عبر Wikimedia Commons', creditEn: 'An UltiMate 3000 HPLC system. Photo by Nadine90, CC BY-SA 3.0, via Wikimedia Commons', brandIds: ['agilent', 'waters', 'shimadzu', 'thermo'] },
       { nameAr: 'جهاز كروماتوغرافيا غازية', nameEn: 'Gas Chromatograph (GC)', detailAr: 'تحليل المذيبات المتبقية والمكونات المتطايرة.', detailEn: 'Analyzes residual solvents and volatile components.', brandIds: ['agilent', 'shimadzu', 'thermo', 'revvity'] },
       { nameAr: 'جهاز اختبار الذوبان', nameEn: 'Dissolution Tester', detailAr: 'قياس معدل ذوبان القرص أو الكبسولة في وسط الاختبار.', detailEn: 'Measures the release rate of a tablet or capsule in the test medium.', brandIds: ['sotax', 'erweka', 'distek', 'agilent'] },
       { nameAr: 'جهاز اختبار التفكك', nameEn: 'Disintegration Tester', detailAr: 'قياس زمن تفكك الأقراص والكبسولات في السوائل.', detailEn: 'Measures how long tablets and capsules take to disintegrate in liquid.', brandIds: ['erweka', 'sotax', 'pharmatest'] },

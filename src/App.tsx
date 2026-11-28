@@ -447,7 +447,9 @@ export function App() {
               <>
                 <a className="back-link" href={`#/dept/${dept.id}/m${mIdx}`}>{backArrow} {lang === 'ar' ? machine.nameAr : machine.nameEn}</a>
                 <header className="brand-head">
-                  <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>
+                  {b.logo
+                    ? <span className="picker-tile logo-tile" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${b.logo}`} alt="" /></span>
+                    : <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>}
                   <div>
                     <h1 className="dept-title">{b.name}</h1>
                     <p className="brand-sub"><Flag en={b.countryEn} inline />{lang === 'ar' ? b.country : b.countryEn}{b.city ? ` \u00b7 ${lang === 'ar' ? b.city : (b.cityEn ?? b.city)}` : ''}</p>
@@ -506,10 +508,13 @@ export function App() {
               <>
                 <a className="back-link" href={`#/dept/${dept.id}`}>{backArrow} {lang === 'ar' ? dept.nameAr : dept.nameEn}</a>
                 <header className="dept-head">
-                  <span className="tile-icon" aria-hidden="true">{deptIcons[dept.id]}</span>
+                  {machine.photo
+                    ? <span className="mach-hero" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${machine.photo}`} alt="" /></span>
+                    : <span className="tile-icon" aria-hidden="true">{deptIcons[dept.id]}</span>}
                   <div>
                     <h1 className="dept-title">{lang === 'ar' ? machine.nameAr : machine.nameEn} <span className="phc-dept-count">{t.brandsCount(num(machine.brandIds.length))}</span></h1>
                     <p className="dept-blurb">{lang === 'ar' ? machine.detailAr : machine.detailEn}</p>
+                    {machine.creditEn && <p className="mach-credit">{lang === 'ar' ? machine.creditAr : machine.creditEn}</p>}
                   </div>
                 </header>
                 {groups.map((g) => (
@@ -518,7 +523,9 @@ export function App() {
                     <div className="picker">
                       {g.rows.map(({ id, b }) => (
                         <a key={id} className="picker-row" href={`#/dept/${dept.id}/m${mIdx}/${id}`}>
-                          <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>
+                          {b.logo
+                            ? <span className="picker-tile logo-tile" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${b.logo}`} alt="" loading="lazy" /></span>
+                            : <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>}
                           <span className="picker-name">{b.name}</span>
                           <span className="picker-sub">{lang === 'ar' ? (b.city ?? '') : (b.cityEn ?? b.city ?? '')}</span>
                           <span className="picker-chev" aria-hidden="true">{chev}</span>
@@ -548,7 +555,9 @@ export function App() {
               <div className="picker">
                 {machines.map(({ it, i }) => (
                   <a key={i} className="picker-row" href={`#/dept/${dept.id}/m${i}`}>
-                    <span className="picker-tile" aria-hidden="true">{'\u2699\ufe0f'}</span>
+                    {it.photo
+                      ? <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${it.photo}`} alt="" loading="lazy" /></span>
+                      : <span className="picker-tile" aria-hidden="true">{'\u2699\ufe0f'}</span>}
                     <span className="picker-name">{lang === 'ar' ? it.nameAr : it.nameEn}</span>
                     <span className="picker-sub">{lang === 'ar' ? it.detailAr : it.detailEn}</span>
                     <span className="picker-count">{t.brandsCount(num(it.brandIds.length))}</span>
