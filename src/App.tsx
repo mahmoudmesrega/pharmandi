@@ -92,6 +92,9 @@ const strings = {
     makersHeading: 'Major manufacturers (quote only)',
     listingLabel: 'Public listing',
     checkedLabel: 'Price checked',
+    benchmarkLabel: 'Global trade benchmark',
+    benchmarkNote: 'average of recorded import/export shipments, not a quote',
+    egSupplierLabel: 'Egyptian supplier',
     sellersHeading: 'Sellers & suppliers',
     supplierFallback: 'Verified IndiaMART supplier',
     groupAll: 'All groups',
@@ -170,6 +173,9 @@ const strings = {
     makersHeading: 'كبار المصنعين (سعر عند الطلب)',
     listingLabel: 'إعلان منشور',
     checkedLabel: 'تاريخ مراجعة السعر',
+    benchmarkLabel: 'متوسط التجارة العالمية',
+    benchmarkNote: 'متوسط شحنات استيراد وتصدير موثقة، مش عرض سعر',
+    egSupplierLabel: 'مورد مصري',
     sellersHeading: 'البائعون والموردون',
     supplierFallback: 'مورد موثق على IndiaMART',
     groupAll: 'كل المجموعات',
@@ -686,10 +692,13 @@ export function App() {
               <>
                 <a className="back-link" href="#/apis">{backArrow} {t.apisTileName}</a>
                 <header className="dept-head">
-                  <span className="tile-icon" aria-hidden="true">{grp?.icon}</span>
+                  {api.photo
+                    ? <img className="machine-photo" src={`${import.meta.env.BASE_URL}${api.photo}`} alt={lang === 'ar' ? api.nameAr : api.nameEn} />
+                    : <span className="tile-icon" aria-hidden="true">{grp?.icon}</span>}
                   <div>
                     <h1 className="dept-title">{lang === 'ar' ? api.nameAr : api.nameEn}</h1>
                     <p className="dept-blurb">CAS {api.cas} · {lang === 'ar' ? grp?.nameAr : grp?.nameEn}</p>
+                    {api.creditEn && <p className="machine-credit">{lang === 'ar' ? api.creditAr : api.creditEn}</p>}
                   </div>
                 </header>
                 {!api.price && <Callout title={t.priceOnRequest}>{t.noPriceCallout}</Callout>}
@@ -700,6 +709,22 @@ export function App() {
                       <span className="picker-tile mono" aria-hidden="true">{monogram(api.price.seller ?? 'IndiaMART')}</span>
                       <span className="picker-name">{api.price.seller ?? t.supplierFallback}</span>
                       <span className="picker-sub"><strong className="api-price-inline" dir="ltr">{usdText(api.price.text)}</strong>{' '}<span className="api-inr" dir="ltr">({api.price.text})</span>{' · '}{lang === 'ar' ? api.price.sellerCityAr : api.price.sellerCity}{' · '}{t.checkedLabel} {api.price.accessed}</span>
+                      <span className="picker-chev" aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {api.benchmark && (
+                    <a className="picker-row" href={api.benchmark.url} target="_blank" rel="noreferrer">
+                      <span className="picker-tile mono" aria-hidden="true">PO</span>
+                      <span className="picker-name">{t.benchmarkLabel} · Pharmaoffer</span>
+                      <span className="picker-sub"><strong className="api-price-inline" dir="ltr">≈ ${api.benchmark.usdKg}/kg</strong>{' · '}{lang === 'ar' ? api.benchmark.periodAr : api.benchmark.period}{' · '}{t.benchmarkNote}</span>
+                      <span className="picker-chev" aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {api.egSupplier && (
+                    <a className="picker-row" href={api.egSupplier.url} target="_blank" rel="noreferrer">
+                      <span className="picker-tile mono" aria-hidden="true">{monogram(api.egSupplier.name)}</span>
+                      <span className="picker-name">{api.egSupplier.name}</span>
+                      <span className="picker-sub"><Flag en="Egypt" inline />{lang === 'ar' ? api.egSupplier.cityAr : api.egSupplier.city}{' · '}{t.egSupplierLabel}{' · '}{t.priceOnRequest}</span>
                       <span className="picker-chev" aria-hidden="true">↗</span>
                     </a>
                   )}
