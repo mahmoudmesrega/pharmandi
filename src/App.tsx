@@ -25,16 +25,22 @@ const countryEn: Record<string, string> = {
   'الجزائر': 'Algeria', 'تونس': 'Tunisia', 'تركيا': 'Turkey', 'ألمانيا': 'Germany', 'سويسرا': 'Switzerland', 'الهند': 'India',
 };
 
-const FLAGS: Record<string, string> = {
-  'Egypt': '\ud83c\uddea\ud83c\uddec', 'Saudi Arabia': '\ud83c\uddf8\ud83c\udde6', 'UAE': '\ud83c\udde6\ud83c\uddea', 'Qatar': '\ud83c\uddf6\ud83c\udde6',
-  'Jordan': '\ud83c\uddef\ud83c\uddf4', 'Oman': '\ud83c\uddf4\ud83c\uddf2', 'Kuwait': '\ud83c\uddf0\ud83c\uddfc', 'Bahrain': '\ud83c\udde7\ud83c\udded',
-  'Morocco': '\ud83c\uddf2\ud83c\udde6', 'Algeria': '\ud83c\udde9\ud83c\uddff', 'Tunisia': '\ud83c\uddf9\ud83c\uddf3', 'Turkey': '\ud83c\uddf9\ud83c\uddf7',
-  'Germany': '\ud83c\udde9\ud83c\uddea', 'Switzerland': '\ud83c\udde8\ud83c\udded', 'Italy': '\ud83c\uddee\ud83c\uddf9', 'United States': '\ud83c\uddfa\ud83c\uddf8',
-  'United Kingdom': '\ud83c\uddec\ud83c\udde7', 'Japan': '\ud83c\uddef\ud83c\uddf5', 'Sweden': '\ud83c\uddf8\ud83c\uddea', 'Canada': '\ud83c\udde8\ud83c\udde6',
-  'China': '\ud83c\udde8\ud83c\uddf3', 'Spain': '\ud83c\uddea\ud83c\uddf8', 'Austria': '\ud83c\udde6\ud83c\uddf9', 'Belgium': '\ud83c\udde7\ud83c\uddea',
-  'Singapore': '\ud83c\uddf8\ud83c\uddec', 'Netherlands': '\ud83c\uddf3\ud83c\uddf1', 'Luxembourg': '\ud83c\uddf1\ud83c\uddfa', 'Ireland': '\ud83c\uddee\ud83c\uddea',
-  'France': '\ud83c\uddeb\ud83c\uddf7', 'Finland': '\ud83c\uddeb\ud83c\uddee', 'India': '\ud83c\uddee\ud83c\uddf3', 'Israel': '\ud83c\uddee\ud83c\uddf1', 'South Korea': '\ud83c\uddf0\ud83c\uddf7',
+const FLAG_CODE: Record<string, string> = {
+  'Egypt': 'eg', 'Saudi Arabia': 'sa', 'UAE': 'ae', 'Qatar': 'qa',
+  'Jordan': 'jo', 'Oman': 'om', 'Kuwait': 'kw', 'Bahrain': 'bh',
+  'Morocco': 'ma', 'Algeria': 'dz', 'Tunisia': 'tn', 'Turkey': 'tr',
+  'Germany': 'de', 'Switzerland': 'ch', 'Italy': 'it', 'United States': 'us',
+  'United Kingdom': 'gb', 'Japan': 'jp', 'Sweden': 'se', 'Canada': 'ca',
+  'China': 'cn', 'Spain': 'es', 'Austria': 'at', 'Belgium': 'be',
+  'Singapore': 'sg', 'Netherlands': 'nl', 'Luxembourg': 'lu', 'Ireland': 'ie',
+  'France': 'fr', 'Finland': 'fi', 'India': 'in', 'Israel': 'il', 'South Korea': 'kr',
 };
+
+function Flag({ en, inline }: { en: string; inline?: boolean }) {
+  const code = FLAG_CODE[en];
+  if (!code) return null;
+  return <img className={inline ? 'flag-inline' : 'flag-img'} src={`${import.meta.env.BASE_URL}flags/${code}.svg`} alt={en} loading="lazy" />;
+}
 const ctryKey = (en: string) => en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const monogram = (name: string) => name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '\u2022';
 
@@ -272,98 +278,6 @@ function Ticker({ lang }: { lang: Lang }) {
 }
 
 
-function CategoryBar({ lang }: { lang: Lang }) {
-  const t = strings[lang];
-  const [open, setOpen] = useState<string | null>(null);
-  const cats = [
-    ...departments.map((d) => ({
-      id: d.id,
-      icon: deptIcons[d.id],
-      name: lang === 'ar' ? d.nameAr : d.nameEn,
-      href: `#/dept/${d.id}`,
-      items: d.items.map((it) => ({
-        label: lang === 'ar' ? it.nameAr : it.nameEn,
-        sub: lang === 'ar' ? it.nameEn : it.nameAr,
-        href: `#/dept/${d.id}?q=${encodeURIComponent(it.nameEn)}`,
-      })),
-    })),
-    {
-      id: 'jobs',
-      icon: deptIcons.jobs,
-      name: t.jobsTileName,
-      href: '#/jobs',
-      items: roleFamilies.map((f) => ({
-        label: lang === 'ar' ? f.nameAr : f.nameEn,
-        sub: lang === 'ar' ? f.titlesAr.split('\u060c')[0] : f.titlesEn.split(',')[0],
-        href: `#/jobs/${f.id}`,
-      })),
-    },
-    {
-      id: 'apis',
-      icon: deptIcons.apis,
-      name: t.apisTileName,
-      href: '#/apis',
-      items: apis.map((a) => ({
-        label: lang === 'ar' ? a.nameAr : a.nameEn,
-        sub: a.price ? usdText(a.price.text) : t.priceOnRequest,
-        href: `#/apis/${a.id}`,
-      })),
-    },
-    {
-      id: 'companies',
-      icon: deptIcons.companies,
-      name: t.companiesTileName,
-      href: '#/companies',
-      items: companies.map((c) => ({
-        label: lang === 'ar' ? c.name : c.en,
-        sub: lang === 'ar' ? `${c.country} · ${c.city}` : `${c.countryEn} · ${c.cityEn}`,
-        href: `#/companies?q=${encodeURIComponent(c.en)}`,
-      })),
-    },
-  ];
-  const current = cats.find((c) => c.id === open);
-  return (
-    <div className="catbar" onMouseLeave={() => setOpen(null)}>
-      <div className="catbar-row" role="menubar">
-        {cats.map((c) => (
-          <div key={c.id} className={`catbar-item${open === c.id ? ' is-open' : ''}`} onMouseEnter={() => setOpen(c.id)}>
-            <button
-              type="button"
-              className="catbar-btn"
-              aria-expanded={open === c.id}
-              onClick={() => {
-                if (window.matchMedia('(hover: hover)').matches) {
-                  window.location.hash = c.href;
-                } else {
-                  setOpen(open === c.id ? null : c.id);
-                }
-              }}
-            >
-              <span className="catbar-icon" aria-hidden="true">{c.icon}</span>
-              <span className="catbar-name">{c.name}</span>
-              <span className="catbar-caret" aria-hidden="true">▾</span>
-            </button>
-          </div>
-        ))}
-      </div>
-      {current && (
-        <div className="catpanel">
-          <a className="catpanel-head" href={current.href}>
-            {current.name} <span className="catpanel-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
-          </a>
-          <div className="catpanel-grid">
-            {current.items.map((it, i) => (
-              <a key={i} className="catpanel-link" href={it.href}>
-                <span className="catpanel-label">{it.label}</span>
-                <span className="catpanel-sub">{it.sub}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 function Nav({ lang, route, onLang }: { lang: Lang; route: Route; onLang: (l: Lang) => void }) {
   const t = strings[lang];
@@ -472,7 +386,6 @@ export function App() {
               <span className="hero-tag">{t.heroTag}</span>
               <h1 className="hero-title">{t.heroTitleA} <span className="hero-title-b">{t.heroTitleB}</span></h1>
               <p className="hero-intro">{t.intro}</p>
-              <CategoryBar lang={lang} />
             </section>
 
             <h2 className="site-h2">{t.sectionsHeading}</h2>
@@ -522,27 +435,29 @@ export function App() {
         )}
 
         {route.page === 'dept' && dept && (() => {
-          const group = route.country ? deptGroups.find((g) => ctryKey(g.en) === route.country) : undefined;
-          const brow = group && route.brand ? group.rows.find((r) => r.id === route.brand) : undefined;
           const chev = lang === 'ar' ? '\u2039' : '\u203a';
           const backArrow = lang === 'ar' ? '\u2192' : '\u2190';
-          if (brow && group) {
-            const b = brow.brand;
+          const mIdx = route.country && /^m\d+$/.test(route.country) ? Number(route.country.slice(1)) : undefined;
+          const machine = mIdx !== undefined ? dept.items[mIdx] : undefined;
+          const bdet = machine && route.brand ? brands[route.brand] : undefined;
+          if (machine && bdet) {
+            const b = bdet;
+            const machinesOfBrand = dept.items.filter((it) => it.brandIds.includes(route.brand!));
             return (
               <>
-                <a className="back-link" href={`#/dept/${dept.id}/${ctryKey(group.en)}`}>{backArrow} {lang === 'ar' ? group.ar : group.en}</a>
+                <a className="back-link" href={`#/dept/${dept.id}/m${mIdx}`}>{backArrow} {lang === 'ar' ? machine.nameAr : machine.nameEn}</a>
                 <header className="brand-head">
                   <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>
                   <div>
                     <h1 className="dept-title">{b.name}</h1>
-                    <p className="brand-sub">{(FLAGS[b.countryEn] ?? '') + ' '}{lang === 'ar' ? b.country : b.countryEn}{b.city ? ` \u00b7 ${lang === 'ar' ? b.city : (b.cityEn ?? b.city)}` : ''}</p>
+                    <p className="brand-sub"><Flag en={b.countryEn} inline />{lang === 'ar' ? b.country : b.countryEn}{b.city ? ` \u00b7 ${lang === 'ar' ? b.city : (b.cityEn ?? b.city)}` : ''}</p>
                   </div>
                 </header>
                 <h2 className="site-h2">{t.machinesLabel}</h2>
                 <div className="picker">
-                  {brow.machines.map((m, i) => (
+                  {machinesOfBrand.map((m, i) => (
                     <div key={i} className="picker-row picker-row-static">
-                      <span className="picker-name">{lang === 'ar' ? m.ar : m.en}</span>
+                      <span className="picker-name">{lang === 'ar' ? m.nameAr : m.nameEn}</span>
                     </div>
                   ))}
                 </div>
@@ -552,7 +467,7 @@ export function App() {
                     <a href={b.site} target="_blank" rel="noreferrer">{t.buyStepSite}</a>
                     {(b.email || b.contact) && (
                       <>
-                        <span className="howbuy-sep" aria-hidden="true">{backArrow === '\u2192' ? '\u2190' : '\u2192'}</span>
+                        <span className="howbuy-sep" aria-hidden="true">{'\u2190'}</span>
                         {b.email
                           ? <a href={`mailto:${b.email}`} dir="ltr">{t.buyStepQuote}: {b.email}</a>
                           : <a href={b.contact} target="_blank" rel="noreferrer">{t.buyStepQuote}</a>}
@@ -560,14 +475,14 @@ export function App() {
                     )}
                     {b.egAgent && (
                       <>
-                        <span className="howbuy-sep" aria-hidden="true">{backArrow === '\u2192' ? '\u2190' : '\u2192'}</span>
+                        <span className="howbuy-sep" aria-hidden="true">{'\u2190'}</span>
                         <span className="howbuy-agent">{t.egAgent}{b.egAgent}</span>
                       </>
                     )}
                     {b.shop
                       ? (
                         <>
-                          <span className="howbuy-sep" aria-hidden="true">{backArrow === '\u2192' ? '\u2190' : '\u2192'}</span>
+                          <span className="howbuy-sep" aria-hidden="true">{'\u2190'}</span>
                           <a className="howbuy-shop" href={b.shop} target="_blank" rel="noreferrer">{t.buyStepShop}</a>
                         </>
                       )
@@ -577,51 +492,66 @@ export function App() {
               </>
             );
           }
-          if (group) {
+          if (machine) {
+            const byCountry = new Map<string, { ar: string; en: string; rows: { id: string; b: Brand }[] }>();
+            for (const id of machine.brandIds) {
+              const b = brands[id];
+              if (!b) continue;
+              if (!byCountry.has(b.countryEn)) byCountry.set(b.countryEn, { ar: b.country, en: b.countryEn, rows: [] });
+              byCountry.get(b.countryEn)!.rows.push({ id, b });
+            }
+            const groups = [...byCountry.values()].sort((x, y) => y.rows.length - x.rows.length || x.en.localeCompare(y.en));
+            for (const g of groups) g.rows.sort((x, y) => x.b.name.localeCompare(y.b.name));
             return (
               <>
                 <a className="back-link" href={`#/dept/${dept.id}`}>{backArrow} {lang === 'ar' ? dept.nameAr : dept.nameEn}</a>
                 <header className="dept-head">
-                  <span className="picker-tile flag" aria-hidden="true">{FLAGS[group.en] ?? '\ud83c\udff3\ufe0f'}</span>
+                  <span className="tile-icon" aria-hidden="true">{deptIcons[dept.id]}</span>
                   <div>
-                    <h1 className="dept-title">{lang === 'ar' ? group.ar : group.en} <span className="phc-dept-count">{t.brandsCount(num(group.rows.length))}</span></h1>
+                    <h1 className="dept-title">{lang === 'ar' ? machine.nameAr : machine.nameEn} <span className="phc-dept-count">{t.brandsCount(num(machine.brandIds.length))}</span></h1>
+                    <p className="dept-blurb">{lang === 'ar' ? machine.detailAr : machine.detailEn}</p>
                   </div>
                 </header>
-                <div className="phc-tools">
-                  <TextField label={t.searchDept} value={query} onChange={setQuery} />
-                </div>
-                <div className="picker">
-                  {group.rows.map((r) => (
-                    <a key={r.id} className="picker-row" href={`#/dept/${dept.id}/${ctryKey(group.en)}/${r.id}`}>
-                      <span className="picker-tile mono" aria-hidden="true">{monogram(r.brand.name)}</span>
-                      <span className="picker-name">{r.brand.name}</span>
-                      <span className="picker-sub">{lang === 'ar' ? (r.brand.city ?? '') : (r.brand.cityEn ?? r.brand.city ?? '')}</span>
-                      <span className="picker-chev" aria-hidden="true">{chev}</span>
-                    </a>
-                  ))}
-                </div>
+                {groups.map((g) => (
+                  <section key={g.en}>
+                    <h3 className="site-h3"><Flag en={g.en} inline /> {lang === 'ar' ? g.ar : g.en} <span className="phc-dept-count">{t.brandsCount(num(g.rows.length))}</span></h3>
+                    <div className="picker">
+                      {g.rows.map(({ id, b }) => (
+                        <a key={id} className="picker-row" href={`#/dept/${dept.id}/m${mIdx}/${id}`}>
+                          <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>
+                          <span className="picker-name">{b.name}</span>
+                          <span className="picker-sub">{lang === 'ar' ? (b.city ?? '') : (b.cityEn ?? b.city ?? '')}</span>
+                          <span className="picker-chev" aria-hidden="true">{chev}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </section>
+                ))}
               </>
             );
           }
+          const machines = dept.items.map((it, i) => ({ it, i })).filter(({ it }) => !q || norm(`${it.nameEn} ${it.nameAr} ${it.detailEn} ${it.detailAr} ${it.brandIds.map((x) => brands[x]?.name ?? '').join(' ')}`).includes(q));
           return (
             <>
               <a className="back-link" href="#/">{backArrow} {t.back}</a>
               <header className="dept-head">
                 <span className="tile-icon" aria-hidden="true">{deptIcons[dept.id]}</span>
                 <div>
-                  <h1 className="dept-title">{lang === 'ar' ? dept.nameAr : dept.nameEn} <span className="phc-dept-count">{t.brandsCount(num(deptBrandTotal))}</span></h1>
+                  <h1 className="dept-title">{lang === 'ar' ? dept.nameAr : dept.nameEn} <span className="phc-dept-count">{t.machines(num(dept.items.length))}</span></h1>
+                  <p className="dept-blurb">{lang === 'ar' ? dept.blurbAr : dept.blurbEn}</p>
                 </div>
               </header>
               <div className="phc-tools">
                 <TextField label={t.searchDept} value={query} onChange={setQuery} />
               </div>
-              {deptGroups.length === 0 && <Callout title={t.noResults}>{t.noResultsEquip}</Callout>}
+              {machines.length === 0 && <Callout title={t.noResults}>{t.noResultsEquip}</Callout>}
               <div className="picker">
-                {deptGroups.map((g) => (
-                  <a key={g.en} className="picker-row" href={`#/dept/${dept.id}/${ctryKey(g.en)}`}>
-                    <span className="picker-tile flag" aria-hidden="true">{FLAGS[g.en] ?? '\ud83c\udff3\ufe0f'}</span>
-                    <span className="picker-name">{lang === 'ar' ? g.ar : g.en}</span>
-                    <span className="picker-count">{t.brandsCount(num(g.rows.length))}</span>
+                {machines.map(({ it, i }) => (
+                  <a key={i} className="picker-row" href={`#/dept/${dept.id}/m${i}`}>
+                    <span className="picker-tile" aria-hidden="true">{'\u2699\ufe0f'}</span>
+                    <span className="picker-name">{lang === 'ar' ? it.nameAr : it.nameEn}</span>
+                    <span className="picker-sub">{lang === 'ar' ? it.detailAr : it.detailEn}</span>
+                    <span className="picker-count">{t.brandsCount(num(it.brandIds.length))}</span>
                     <span className="picker-chev" aria-hidden="true">{chev}</span>
                   </a>
                 ))}
@@ -701,7 +631,7 @@ export function App() {
                   <button type="button" className={`phc-chip${country === 'all' ? ' is-selected' : ''}`} onClick={() => setCountry('all')}>{t.allCountries}</button>
                   {companyCountries.map((c) => (
                     <button key={c} type="button" className={`phc-chip${country === c ? ' is-selected' : ''}`} onClick={() => setCountry(c)}>
-                      {(FLAGS[countryEn[c]] ?? '') + ' '}{lang === 'ar' ? c : countryEn[c]}
+                      <Flag en={countryEn[c]} inline />{lang === 'ar' ? c : countryEn[c]}
                     </button>
                   ))}
                 </div>
@@ -712,7 +642,7 @@ export function App() {
                   <a key={c.en} className="picker-row" href={c.careers} target="_blank" rel="noreferrer">
                     <span className="picker-tile mono" aria-hidden="true">{monogram(c.en)}</span>
                     <span className="picker-name">{lang === 'ar' ? c.name : c.en}</span>
-                    <span className="picker-sub">{(FLAGS[c.countryEn] ?? '') + ' '}{lang === 'ar' ? `${c.country} \u00b7 ${c.city}` : `${c.countryEn} \u00b7 ${c.cityEn}`}</span>
+                    <span className="picker-sub"><Flag en={c.countryEn} inline />{lang === 'ar' ? `${c.country} \u00b7 ${c.city}` : `${c.countryEn} \u00b7 ${c.cityEn}`}</span>
                     <span className="picker-chev" aria-hidden="true">↗</span>
                   </a>
                 ))}
@@ -753,7 +683,7 @@ export function App() {
                     <a key={m.name} className="picker-row" href={m.site} target="_blank" rel="noreferrer">
                       <span className="picker-tile mono" aria-hidden="true">{monogram(m.name)}</span>
                       <span className="picker-name">{m.name}</span>
-                      <span className="picker-sub">{(FLAGS[m.countryEn] ?? '') + ' '}{lang === 'ar' ? m.country : m.countryEn}{' · '}{t.priceOnRequest}</span>
+                      <span className="picker-sub"><Flag en={m.countryEn} inline />{lang === 'ar' ? m.country : m.countryEn}{' · '}{t.priceOnRequest}</span>
                       <span className="picker-chev" aria-hidden="true">↗</span>
                     </a>
                   ))}
@@ -807,7 +737,7 @@ export function App() {
                   <a key={m.name} className="picker-row" href={m.site} target="_blank" rel="noreferrer">
                     <span className="picker-tile mono" aria-hidden="true">{monogram(m.name)}</span>
                     <span className="picker-name">{m.name}</span>
-                    <span className="picker-sub">{(FLAGS[m.countryEn] ?? '') + ' '}{lang === 'ar' ? m.country : m.countryEn}{' · '}{t.priceOnRequest}</span>
+                    <span className="picker-sub"><Flag en={m.countryEn} inline />{lang === 'ar' ? m.country : m.countryEn}{' · '}{t.priceOnRequest}</span>
                     <span className="picker-chev" aria-hidden="true">↗</span>
                   </a>
                 ))}
@@ -833,7 +763,7 @@ export function App() {
                 <button type="button" className={`phc-chip${country === 'all' ? ' is-selected' : ''}`} onClick={() => setCountry('all')}>{t.allCountries}</button>
                 {companyCountries.map((c) => (
                   <button key={c} type="button" className={`phc-chip${country === c ? ' is-selected' : ''}`} onClick={() => setCountry(c)}>
-                    {(FLAGS[countryEn[c]] ?? '') + ' '}{lang === 'ar' ? c : countryEn[c]}
+                    <Flag en={countryEn[c]} inline />{lang === 'ar' ? c : countryEn[c]}
                   </button>
                 ))}
               </div>
