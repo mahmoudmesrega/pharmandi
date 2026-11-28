@@ -33,7 +33,7 @@ const FLAGS: Record<string, string> = {
   'United Kingdom': '\ud83c\uddec\ud83c\udde7', 'Japan': '\ud83c\uddef\ud83c\uddf5', 'Sweden': '\ud83c\uddf8\ud83c\uddea', 'Canada': '\ud83c\udde8\ud83c\udde6',
   'China': '\ud83c\udde8\ud83c\uddf3', 'Spain': '\ud83c\uddea\ud83c\uddf8', 'Austria': '\ud83c\udde6\ud83c\uddf9', 'Belgium': '\ud83c\udde7\ud83c\uddea',
   'Singapore': '\ud83c\uddf8\ud83c\uddec', 'Netherlands': '\ud83c\uddf3\ud83c\uddf1', 'Luxembourg': '\ud83c\uddf1\ud83c\uddfa', 'Ireland': '\ud83c\uddee\ud83c\uddea',
-  'France': '\ud83c\uddeb\ud83c\uddf7', 'Finland': '\ud83c\uddeb\ud83c\uddee', 'India': '\ud83c\uddee\ud83c\uddf3', 'South Korea': '\ud83c\uddf0\ud83c\uddf7',
+  'France': '\ud83c\uddeb\ud83c\uddf7', 'Finland': '\ud83c\uddeb\ud83c\uddee', 'India': '\ud83c\uddee\ud83c\uddf3', 'Israel': '\ud83c\uddee\ud83c\uddf1', 'South Korea': '\ud83c\uddf0\ud83c\uddf7',
 };
 const ctryKey = (en: string) => en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const monogram = (name: string) => name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '\u2022';
