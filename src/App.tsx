@@ -23,6 +23,19 @@ const countryEn: Record<string, string> = {
   'الجزائر': 'Algeria', 'تونس': 'Tunisia', 'تركيا': 'Turkey', 'ألمانيا': 'Germany', 'سويسرا': 'Switzerland', 'الهند': 'India',
 };
 
+const FLAGS: Record<string, string> = {
+  'Egypt': '\ud83c\uddea\ud83c\uddec', 'Saudi Arabia': '\ud83c\uddf8\ud83c\udde6', 'UAE': '\ud83c\udde6\ud83c\uddea', 'Qatar': '\ud83c\uddf6\ud83c\udde6',
+  'Jordan': '\ud83c\uddef\ud83c\uddf4', 'Oman': '\ud83c\uddf4\ud83c\uddf2', 'Kuwait': '\ud83c\uddf0\ud83c\uddfc', 'Bahrain': '\ud83c\udde7\ud83c\udded',
+  'Morocco': '\ud83c\uddf2\ud83c\udde6', 'Algeria': '\ud83c\udde9\ud83c\uddff', 'Tunisia': '\ud83c\uddf9\ud83c\uddf3', 'Turkey': '\ud83c\uddf9\ud83c\uddf7',
+  'Germany': '\ud83c\udde9\ud83c\uddea', 'Switzerland': '\ud83c\udde8\ud83c\udded', 'Italy': '\ud83c\uddee\ud83c\uddf9', 'United States': '\ud83c\uddfa\ud83c\uddf8',
+  'United Kingdom': '\ud83c\uddec\ud83c\udde7', 'Japan': '\ud83c\uddef\ud83c\uddf5', 'Sweden': '\ud83c\uddf8\ud83c\uddea', 'Canada': '\ud83c\udde8\ud83c\udde6',
+  'China': '\ud83c\udde8\ud83c\uddf3', 'Spain': '\ud83c\uddea\ud83c\uddf8', 'Austria': '\ud83c\udde6\ud83c\uddf9', 'Belgium': '\ud83c\udde7\ud83c\uddea',
+  'Singapore': '\ud83c\uddf8\ud83c\uddec', 'Netherlands': '\ud83c\uddf3\ud83c\uddf1', 'Luxembourg': '\ud83c\uddf1\ud83c\uddfa', 'Ireland': '\ud83c\uddee\ud83c\uddea',
+  'France': '\ud83c\uddeb\ud83c\uddf7', 'Finland': '\ud83c\uddeb\ud83c\uddee', 'India': '\ud83c\uddee\ud83c\uddf3', 'South Korea': '\ud83c\uddf0\ud83c\uddf7',
+};
+const ctryKey = (en: string) => en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const monogram = (name: string) => name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || '\u2022';
+
 const deptIcons: Record<string, string> = {
   production: '🏭',
   quality: '🔬',
@@ -56,6 +69,7 @@ const strings = {
     back: 'All sections',
     searchDept: 'Search a brand, machine or country',
     brandsCount: (n: string) => `${n} brands`,
+    machinesLabel: 'Machines in this directory',
     searchCompanies: 'Search a company or city',
     all: 'All',
     allCountries: 'All countries',
@@ -101,6 +115,7 @@ const strings = {
     back: 'كل الأقسام',
     searchDept: 'ابحث عن ماركة أو معدة أو دولة',
     brandsCount: (n: string) => `${n} ماركة`,
+    machinesLabel: 'الماكينات في هذا القسم',
     searchCompanies: 'ابحث عن شركة أو مدينة',
     all: 'الكل',
     allCountries: 'كل الدول',
@@ -125,11 +140,11 @@ const strings = {
   },
 } as const;
 
-type Route = { page: 'home' } | { page: 'dept'; id: string; q?: string } | { page: 'companies'; q?: string };
+type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string };
 
 function parseRoute(hash: string): Route {
-  const m = hash.match(/^#\/dept\/([a-z]+)(?:\?q=(.*))?$/);
-  if (m && departments.some((d) => d.id === m![1])) return { page: 'dept', id: m![1], q: m![2] ? decodeURIComponent(m![2]) : undefined };
+  const m = hash.match(/^#\/dept\/([a-z]+)(?:\/([^/?]+))?(?:\/([^/?]+))?(?:\?q=(.*))?$/);
+  if (m && departments.some((d) => d.id === m![1])) return { page: 'dept', id: m![1], country: m![2], brand: m![3], q: m![4] ? decodeURIComponent(m![4]) : undefined };
   const cm = hash.match(/^#\/companies(?:\?q=(.*))?$/);
   if (cm) return { page: 'companies', q: cm[1] ? decodeURIComponent(cm[1]) : undefined };
   return { page: 'home' };
@@ -163,9 +178,13 @@ function BrandCard({ id, lang }: { id: string; lang: Lang }) {
 function Ticker({ lang }: { lang: Lang }) {
   const t = strings[lang];
   if (news.items.length === 0) return null;
+  // Repeat the items inside each half so one half is always much wider than the
+  // viewport: translateX(-50%) then loops seamlessly with no gaps or jumps.
+  const repeats = Math.max(1, Math.ceil(10 / news.items.length));
+  const seq = Array.from({ length: repeats }, () => news.items).flat();
   const row = (key: string) => (
     <div className="tk-track" key={key} aria-hidden={key === 'b'}>
-      {news.items.map((it, i) => (
+      {seq.map((it, i) => (
         <a key={i} className="tk-item" href={it.link} target="_blank" rel="noreferrer" tabIndex={key === 'b' ? -1 : 0}>
           <span className="tk-src">{lang === 'ar' ? it.sourceAr : it.source}</span>
           <span className="tk-title">{it.title}</span>
@@ -173,11 +192,12 @@ function Ticker({ lang }: { lang: Lang }) {
       ))}
     </div>
   );
+  const duration = seq.length * 14; // roughly constant scroll speed
   return (
     <div className="tk-bar">
       <span className="tk-label">{t.tickerLabel}</span>
       <div className="tk-viewport">
-        <div className="tk-marquee">{row('a')}{row('b')}</div>
+        <div className="tk-marquee" style={{ animationDuration: `${duration}s` }}>{row('a')}{row('b')}</div>
       </div>
     </div>
   );
@@ -312,12 +332,12 @@ export function App() {
 
   const deptGroups = useMemo(() => {
     if (!dept) return [];
-    const byBrand = new Map<string, { brand: Brand; machines: { ar: string; en: string }[] }>();
+    const byBrand = new Map<string, { id: string; brand: Brand; machines: { ar: string; en: string }[] }>();
     for (const it of dept.items) {
       for (const id of it.brandIds) {
         const b = brands[id];
         if (!b) continue;
-        if (!byBrand.has(id)) byBrand.set(id, { brand: b, machines: [] });
+        if (!byBrand.has(id)) byBrand.set(id, { id, brand: b, machines: [] });
         byBrand.get(id)!.machines.push({ ar: it.nameAr, en: it.nameEn });
       }
     }
@@ -396,63 +416,114 @@ export function App() {
           </>
         )}
 
-        {route.page === 'dept' && dept && (
-          <>
-            <a className="back-link" href="#/">{lang === 'ar' ? '→' : '←'} {t.back}</a>
-            <header className="dept-head">
-              <span className="tile-icon" aria-hidden="true">{deptIcons[dept.id]}</span>
-              <div>
-                <h1 className="dept-title">{lang === 'ar' ? dept.nameAr : dept.nameEn} <span className="phc-dept-count">{t.brandsCount(num(deptBrandTotal))}</span></h1>
-              </div>
-            </header>
-            <div className="phc-tools">
-              <TextField label={t.searchDept} value={query} onChange={setQuery} />
-            </div>
-            {deptGroups.length === 0 && <Callout title={t.noResults}>{t.noResultsEquip}</Callout>}
-            {deptGroups.map((g) => (
-              <section key={g.en} className="ctry">
-                <h2 className="ctry-name">{lang === 'ar' ? g.ar : g.en} <span className="ctry-count">{t.brandsCount(num(g.rows.length))}</span></h2>
-                <div className="ctry-rows">
-                  {g.rows.map((r) => (
-                    <div key={r.brand.name} className="ctry-row">
-                      <div className="ctry-row-main">
-                        <strong className="ctry-brand">{r.brand.name}</strong>
-                        <span className="ctry-city">{lang === 'ar' ? r.brand.city : (r.brand.cityEn ?? r.brand.city)}</span>
-                      </div>
-                      <span className="ctry-machines">{r.machines.map((m) => lang === 'ar' ? m.ar : m.en).join(lang === 'ar' ? '، ' : ', ')}</span>
-                      <div className="howbuy">
-                        <span className="howbuy-title">{t.howToBuy}:</span>
-                        <a href={r.brand.site} target="_blank" rel="noreferrer">{t.buyStepSite}</a>
-                        {(r.brand.email || r.brand.contact) && (
-                          <>
-                            <span className="howbuy-sep" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
-                            {r.brand.email
-                              ? <a href={`mailto:${r.brand.email}`} dir="ltr">{t.buyStepQuote}: {r.brand.email}</a>
-                              : <a href={r.brand.contact} target="_blank" rel="noreferrer">{t.buyStepQuote}</a>}
-                          </>
-                        )}
-                        {r.brand.egAgent && (
-                          <>
-                            <span className="howbuy-sep" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
-                            <span className="howbuy-agent">{t.egAgent}{r.brand.egAgent}</span>
-                          </>
-                        )}
-                        {r.brand.shop
-                          ? (
-                            <>
-                              <span className="howbuy-sep" aria-hidden="true">{lang === 'ar' ? '←' : '→'}</span>
-                              <a className="howbuy-shop" href={r.brand.shop} target="_blank" rel="noreferrer">{t.buyStepShop}</a>
-                            </>
-                          )
-                          : <span className="howbuy-quote">{t.priceQuote}</span>}
-                      </div>
+        {route.page === 'dept' && dept && (() => {
+          const group = route.country ? deptGroups.find((g) => ctryKey(g.en) === route.country) : undefined;
+          const brow = group && route.brand ? group.rows.find((r) => r.id === route.brand) : undefined;
+          const chev = lang === 'ar' ? '\u2039' : '\u203a';
+          const backArrow = lang === 'ar' ? '\u2192' : '\u2190';
+          if (brow && group) {
+            const b = brow.brand;
+            return (
+              <>
+                <a className="back-link" href={`#/dept/${dept.id}/${ctryKey(group.en)}`}>{backArrow} {lang === 'ar' ? group.ar : group.en}</a>
+                <header className="brand-head">
+                  <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>
+                  <div>
+                    <h1 className="dept-title">{b.name}</h1>
+                    <p className="brand-sub">{(FLAGS[b.countryEn] ?? '') + ' '}{lang === 'ar' ? b.country : b.countryEn}{b.city ? ` \u00b7 ${lang === 'ar' ? b.city : (b.cityEn ?? b.city)}` : ''}</p>
+                  </div>
+                </header>
+                <h2 className="site-h2">{t.machinesLabel}</h2>
+                <div className="picker">
+                  {brow.machines.map((m, i) => (
+                    <div key={i} className="picker-row picker-row-static">
+                      <span className="picker-name">{lang === 'ar' ? m.ar : m.en}</span>
                     </div>
                   ))}
                 </div>
-              </section>
-            ))}
-          </>
-        )}
+                <h2 className="site-h2">{t.howToBuy}</h2>
+                <div className="picker">
+                  <div className="picker-row picker-row-static howbuy">
+                    <a href={b.site} target="_blank" rel="noreferrer">{t.buyStepSite}</a>
+                    {(b.email || b.contact) && (
+                      <>
+                        <span className="howbuy-sep" aria-hidden="true">{backArrow === '\u2192' ? '\u2190' : '\u2192'}</span>
+                        {b.email
+                          ? <a href={`mailto:${b.email}`} dir="ltr">{t.buyStepQuote}: {b.email}</a>
+                          : <a href={b.contact} target="_blank" rel="noreferrer">{t.buyStepQuote}</a>}
+                      </>
+                    )}
+                    {b.egAgent && (
+                      <>
+                        <span className="howbuy-sep" aria-hidden="true">{backArrow === '\u2192' ? '\u2190' : '\u2192'}</span>
+                        <span className="howbuy-agent">{t.egAgent}{b.egAgent}</span>
+                      </>
+                    )}
+                    {b.shop
+                      ? (
+                        <>
+                          <span className="howbuy-sep" aria-hidden="true">{backArrow === '\u2192' ? '\u2190' : '\u2192'}</span>
+                          <a className="howbuy-shop" href={b.shop} target="_blank" rel="noreferrer">{t.buyStepShop}</a>
+                        </>
+                      )
+                      : <span className="howbuy-quote">{t.priceQuote}</span>}
+                  </div>
+                </div>
+              </>
+            );
+          }
+          if (group) {
+            return (
+              <>
+                <a className="back-link" href={`#/dept/${dept.id}`}>{backArrow} {lang === 'ar' ? dept.nameAr : dept.nameEn}</a>
+                <header className="dept-head">
+                  <span className="picker-tile flag" aria-hidden="true">{FLAGS[group.en] ?? '\ud83c\udff3\ufe0f'}</span>
+                  <div>
+                    <h1 className="dept-title">{lang === 'ar' ? group.ar : group.en} <span className="phc-dept-count">{t.brandsCount(num(group.rows.length))}</span></h1>
+                  </div>
+                </header>
+                <div className="phc-tools">
+                  <TextField label={t.searchDept} value={query} onChange={setQuery} />
+                </div>
+                <div className="picker">
+                  {group.rows.map((r) => (
+                    <a key={r.id} className="picker-row" href={`#/dept/${dept.id}/${ctryKey(group.en)}/${r.id}`}>
+                      <span className="picker-tile mono" aria-hidden="true">{monogram(r.brand.name)}</span>
+                      <span className="picker-name">{r.brand.name}</span>
+                      <span className="picker-sub">{lang === 'ar' ? (r.brand.city ?? '') : (r.brand.cityEn ?? r.brand.city ?? '')}</span>
+                      <span className="picker-chev" aria-hidden="true">{chev}</span>
+                    </a>
+                  ))}
+                </div>
+              </>
+            );
+          }
+          return (
+            <>
+              <a className="back-link" href="#/">{backArrow} {t.back}</a>
+              <header className="dept-head">
+                <span className="tile-icon" aria-hidden="true">{deptIcons[dept.id]}</span>
+                <div>
+                  <h1 className="dept-title">{lang === 'ar' ? dept.nameAr : dept.nameEn} <span className="phc-dept-count">{t.brandsCount(num(deptBrandTotal))}</span></h1>
+                </div>
+              </header>
+              <div className="phc-tools">
+                <TextField label={t.searchDept} value={query} onChange={setQuery} />
+              </div>
+              {deptGroups.length === 0 && <Callout title={t.noResults}>{t.noResultsEquip}</Callout>}
+              <div className="picker">
+                {deptGroups.map((g) => (
+                  <a key={g.en} className="picker-row" href={`#/dept/${dept.id}/${ctryKey(g.en)}`}>
+                    <span className="picker-tile flag" aria-hidden="true">{FLAGS[g.en] ?? '\ud83c\udff3\ufe0f'}</span>
+                    <span className="picker-name">{lang === 'ar' ? g.ar : g.en}</span>
+                    <span className="picker-count">{t.brandsCount(num(g.rows.length))}</span>
+                    <span className="picker-chev" aria-hidden="true">{chev}</span>
+                  </a>
+                ))}
+              </div>
+            </>
+          );
+        })()}
 
         {route.page === 'companies' && (
           <>
@@ -471,7 +542,7 @@ export function App() {
                 <button type="button" className={`phc-chip${country === 'all' ? ' is-selected' : ''}`} onClick={() => setCountry('all')}>{t.allCountries}</button>
                 {companyCountries.map((c) => (
                   <button key={c} type="button" className={`phc-chip${country === c ? ' is-selected' : ''}`} onClick={() => setCountry(c)}>
-                    {lang === 'ar' ? c : countryEn[c]}
+                    {(FLAGS[countryEn[c]] ?? '') + ' '}{lang === 'ar' ? c : countryEn[c]}
                   </button>
                 ))}
               </div>

@@ -1209,5 +1209,61 @@ export const brands: Record<string, Brand> = {
   "contact": "https://www.nicomac.com/en",
   "countryEn": "Italy",
   "cityEn": "Milan"
+ },
+"tofflon": {
+  "name": "Tofflon",
+  "country": "الصين",
+  "city": "شنغهاي",
+  "site": "https://en.tofflon.com/",
+  "email": "info@tofflon.com",
+  "contact": "https://en.tofflon.com/api/contact.html?type=",
+  "countryEn": "China",
+  "cityEn": "Shanghai"
+ },
+ "truking": {
+  "name": "Truking",
+  "country": "الصين",
+  "city": "تشانغشا",
+  "site": "https://www.truking.com/en/",
+  "email": "marketing@truking.com",
+  "countryEn": "China",
+  "cityEn": "Changsha"
+ },
+ "shinva": {
+  "name": "Shinva",
+  "country": "الصين",
+  "city": "زيبو",
+  "site": "https://www.shinva.com/",
+  "email": "sales@shinva.com",
+  "countryEn": "China",
+  "cityEn": "Zibo"
+ },
+ "acg": {
+  "name": "ACG",
+  "country": "الهند",
+  "city": "مومباي",
+  "site": "https://www.acg-world.com/",
+  "email": "info@acg-world.com",
+  "contact": "https://www.acg-world.com/contact",
+  "countryEn": "India",
+  "cityEn": "Mumbai"
+ },
+ "cadmach": {
+  "name": "Cadmach",
+  "country": "الهند",
+  "city": "أحمد أباد",
+  "site": "https://www.cadmach.com/",
+  "countryEn": "India",
+  "cityEn": "Ahmedabad"
+ },
+ "changsung": {
+  "name": "Changsung Softgel",
+  "country": "كوريا الجنوبية",
+  "city": "بوتشون",
+  "site": "https://www.cssoftgel.com/",
+  "email": "master@softgel.kr",
+  "contact": "https://www.cssoftgel.com/contact-us.html",
+  "countryEn": "South Korea",
+  "cityEn": "Pocheon"
  }
 };
