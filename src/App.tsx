@@ -3,7 +3,7 @@ import { Callout, Caption, TextField } from './components';
 import { departments, Dept } from './data';
 import { brands, Brand } from './brands';
 import { companies, companyCountries } from './companies';
-import { boards, roleFamilies } from './jobs';
+import { boards, roleFamilies, employerContact, featuredSlots } from './jobs';
 import newsJson from './news.json';
 type Lang = 'en' | 'ar';
 
@@ -73,6 +73,12 @@ const strings = {
     careersNote: 'Verified manually from each company\u2019s own website. If a page changes, send a note and it gets fixed.',
     boardsHeading: 'Live searches on the job boards',
     typicalTitles: 'Typical titles',
+    employersTitle: 'For employers',
+    employersText: 'Hiring technicians, pharmacists or chemists? Put your openings in front of a pharma-only audience: equipment buyers, engineers and pharmacists across Egypt and the Gulf.',
+    employersCta: 'Post a job with us',
+    employersPending: 'Employer contact channel opens with the site\u2019s official contact address.',
+    featuredTitle: 'Featured employers',
+    featuredPlaceholder: 'Your company here',
     companiesTileBlurb: 'Real manufacturers across 16 countries to send your CV to.',
     machines: (n: string) => `${n} machines`,
     companiesCount: (n: string) => `${n} companies`,
@@ -130,6 +136,12 @@ const strings = {
     careersNote: 'موثقة يدويًا من الموقع الرسمي لكل شركة. لو صفحة اتغيرت، ابعت ملاحظة وتتصلح فورًا.',
     boardsHeading: 'بحث حي على مواقع التوظيف',
     typicalTitles: 'المسميات الشائعة',
+    employersTitle: 'لأصحاب الشركات',
+    employersText: 'بتدوّر على فنيين أو صيادلة أو كيميائيين؟ انشر وظايفك قدام جمهور متخصص في الدواء بس: مهندسين وصيادلة ومسؤولي شراء في مصر والخليج.',
+    employersCta: 'انشر وظيفة معانا',
+    employersPending: 'قناة التواصل مع الشركات هتتفتح مع العنوان الرسمي للموقع.',
+    featuredTitle: 'شركات مميزة',
+    featuredPlaceholder: 'شركتك هنا',
     companiesTileBlurb: 'شركات تصنيع حقيقية في ١٦ دولة لتقدّم لها بسيرتك.',
     machines: (n: string) => `${n} معدة`,
     companiesCount: (n: string) => `${n} شركة`,
@@ -620,6 +632,18 @@ export function App() {
                     <span className="picker-chev" aria-hidden="true">{chev}</span>
                   </a>
                 ))}
+              </div>
+              <h2 className="site-h2">{t.employersTitle}</h2>
+              <div className="empstrip">
+                <p className="empstrip-text">{t.employersText}</p>
+                {employerContact
+                  ? <a className="empstrip-cta" href={`mailto:${employerContact}`}>{t.employersCta}</a>
+                  : <span className="empstrip-pending">{t.employersPending}</span>}
+                <div className="empstrip-slots" aria-label={t.featuredTitle}>
+                  {featuredSlots.map((n) => (
+                    <span key={n} className="empstrip-slot">{t.featuredPlaceholder}</span>
+                  ))}
+                </div>
               </div>
               <h2 className="site-h2">{t.careersHeading}</h2>
               <div className="phc-tools">
