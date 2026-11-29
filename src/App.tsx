@@ -6,6 +6,7 @@ import { companies, companyCountries } from './companies';
 import { boards, roleFamilies, jobPosts } from './jobs';
 import { apis, apiGroups, apiMakers, usdText, FX } from './apis';
 import newsJson from './news.json';
+import { AuthSection } from './auth';
 type Lang = 'en' | 'ar';
 
 type NewsItem = { titleAr: string; titleEn: string; link: string; source: string; sourceAr: string; date: string };
@@ -364,9 +365,12 @@ function Nav({ lang, route, onLang }: { lang: Lang; route: Route; onLang: (l: La
         <a className={`site-nav-link${route.page === 'companies' ? ' is-active' : ''}`} href="#/companies">{t.navCompanies}</a>
         <a className={`site-nav-link${route.page === 'news' ? ' is-active' : ''}`} href="#/news">{t.navNews}</a>
       </div>
-      <div className="phc-lang">
-        <button type="button" className={`phc-lang-btn${lang === 'en' ? ' is-selected' : ''}`} onClick={() => onLang('en')}>EN</button>
-        <button type="button" className={`phc-lang-btn${lang === 'ar' ? ' is-selected' : ''}`} onClick={() => onLang('ar')}>عربي</button>
+      <div className="site-nav-right">
+        <AuthSection lang={lang} />
+        <div className="phc-lang">
+          <button type="button" className={`phc-lang-btn${lang === 'en' ? ' is-selected' : ''}`} onClick={() => onLang('en')}>EN</button>
+          <button type="button" className={`phc-lang-btn${lang === 'ar' ? ' is-selected' : ''}`} onClick={() => onLang('ar')}>عربي</button>
+        </div>
       </div>
     </nav>
   );
