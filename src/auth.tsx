@@ -1,4 +1,5 @@
 import { useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 
 export type AuthUser = {
   name: string;
@@ -185,7 +186,7 @@ export function AuthSection({ lang }: { lang: 'en' | 'ar' }) {
         {t.signIn}
         {authIsDemo && <span className="auth-demo-badge">{allowDemo ? t.demoBadge : t.soonBadge}</span>}
       </button>
-      {modalOpen && (
+      {modalOpen && createPortal(
         <div className="auth-modal-backdrop" onClick={() => setModalOpen(false)}>
           <div className="auth-modal" role="dialog" aria-modal="true" dir={lang === 'ar' ? 'rtl' : 'ltr'} onClick={(e) => e.stopPropagation()}>
             <h3 className="auth-modal-title">{allowDemo ? t.demoTitle : t.inactiveTitle}</h3>
@@ -210,7 +211,7 @@ export function AuthSection({ lang }: { lang: 'en' | 'ar' }) {
             </div>
           </div>
         </div>
-      )}
+      , document.body)}
     </>
   );
 }
