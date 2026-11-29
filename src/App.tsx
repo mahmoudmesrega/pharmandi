@@ -359,6 +359,7 @@ function Nav({ lang, route, onLang }: { lang: Lang; route: Route; onLang: (l: La
           </a>
         ))}
         <a className={`site-nav-link${route.page === 'apis' ? ' is-active' : ''}`} href="#/apis">{t.navApis}</a>
+        <a className={`site-nav-link${route.page === 'market' ? ' is-active' : ''}`} href="#/market">{t.navMarket}</a>
         <a className={`site-nav-link${route.page === 'jobs' ? ' is-active' : ''}`} href="#/jobs">{t.navJobs}</a>
         <a className={`site-nav-link${route.page === 'companies' ? ' is-active' : ''}`} href="#/companies">{t.navCompanies}</a>
         <a className={`site-nav-link${route.page === 'news' ? ' is-active' : ''}`} href="#/news">{t.navNews}</a>
@@ -452,34 +453,40 @@ export function App() {
               <span className="home-side-title">{t.sectionsHeading}</span>
               {departments.map((d) => (
                 <a key={d.id} className="side-row" href={`#/dept/${d.id}`}>
-                  <span className="side-icon" aria-hidden="true">{deptIcons[d.id]}</span>
+                  <span className="side-photo" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos[d.id]}`} alt="" loading="lazy" /></span>
                   <span className="side-name">{lang === 'ar' ? d.nameAr : d.nameEn}</span>
                   <span className="side-count">{t.machines(num(d.items.length))}</span>
                   <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
                 </a>
               ))}
               <a className="side-row" href="#/jobs">
-                <span className="side-icon" aria-hidden="true">{deptIcons.jobs}</span>
+                <span className="side-photo" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos.jobs}`} alt="" loading="lazy" /></span>
                 <span className="side-name">{t.jobsTileName}</span>
                 <span className="side-count">{t.jobsFamilies(num(roleFamilies.length))}</span>
                 <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
               </a>
               <a className="side-row" href="#/apis">
-                <span className="side-icon" aria-hidden="true">{deptIcons.apis}</span>
+                <span className="side-photo" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos.apis}`} alt="" loading="lazy" /></span>
                 <span className="side-name">{t.apisTileName}</span>
                 <span className="side-count">{t.apisCount(num(apis.length))}</span>
                 <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
               </a>
               <a className="side-row" href="#/companies">
-                <span className="side-icon" aria-hidden="true">{deptIcons.companies}</span>
+                <span className="side-photo" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos.companies}`} alt="" loading="lazy" /></span>
                 <span className="side-name">{t.companiesTileName}</span>
                 <span className="side-count">{t.companiesCount(num(companies.length))}</span>
                 <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
               </a>
               <a className="side-row" href="#/news">
-                <span className="side-icon" aria-hidden="true">{deptIcons.news}</span>
+                <span className="side-photo" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos.news}`} alt="" loading="lazy" /></span>
                 <span className="side-name">{t.newsTileName}</span>
                 <span className="side-count">{t.newsCount(num(news.items.length))}</span>
+                <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
+              </a>
+              <a className="side-row" href="#/market">
+                <span className="side-photo" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos.market}`} alt="" loading="lazy" /></span>
+                <span className="side-name">{t.marketTileName}</span>
+                <span className="side-count">{t.machines(num(total))}</span>
                 <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
               </a>
             </aside>
