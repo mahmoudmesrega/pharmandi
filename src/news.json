@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T17:10:39.768Z",
+  "generatedAt": "2026-11-29T17:14:51.284Z",
   "items": [
     {
       "titleAr": "«الرعاية الصحية» توقع مذكرة تفاهم مع «إليكسير فارما» لدعم علاج التصلب المتعدد",
@@ -8,14 +8,6 @@
       "source": "جريدة البورصة",
       "sourceAr": "جريدة البورصة",
       "date": "2026-11-29T16:01:44.000Z"
-    },
-    {
-      "titleAr": "«إيبي» عقار كوري ينافس عمالقة أدوية التخسيس",
-      "titleEn": "“Epi” is a Korean drug that competes with the giants of weight loss medications",
-      "link": "https://news.google.com/rss/articles/CBMixwNBVV95cUxNcG1fM0RpTmpwWnlCOEQ2cmk0cHV4M2ZwUGFPNGMyZ19pYnR3TUVxd25NWXFPUGx2WmphNXVzMjdpSU1UZ3lXX01RRUtDcUNMOFJvOEp1dDVZNUI5dmpQdG5iTlIzajRad3hoOFhNQU1tRnpXc0FVUHd3QjZYUUIyNGZ5QWlhZDJKSWpxTU52b1BQYkVEZzdnRVdkVkN1a281NDhqRU1zQXpOTjBYMDF6NUpyRkx4bDFCTk5hdlRMX3A3ZllZajN1YzRrS0ZNV0M2Mlo3cE92S19sTHk1b2dDdTBISUNpaDNWbTJkV0ZwWS04cEhfeUFRUWJ6bGg0ZjM0N1RuNks3aF9PTE1QVFZOdTd5eDFlXzVsMXFWdkRLSFdZUURrWDJnRzFNTC1KSHBoV0FMYXE5RWJUV3dBcGhpeW9oV3daa1ZQNkFsOVNkYmtOaDBSOHBFTU1kVjJSV3hBampxZTF2VlRtcTVZS0pueDJtUUdNMEdfdmo2WVh4c1diUFlYR2NEWWdfUXVyNExTVElmY3FrNXNPR01NUllnQWJELUN6ckpEUnVpWGlqM0N4N0pKaXlHQTFqNVd4aGZ0TUtITDVOYw?oc=5",
-      "source": "صحيفة الخليج",
-      "sourceAr": "صحيفة الخليج",
-      "date": "2026-11-29T14:39:26.000Z"
     },
     {
       "titleAr": "ملف.. معادلة التسعير الجديدة تحدّ من تقلب هوامش ربحية شركات الأدوية",
@@ -90,12 +82,12 @@
       "date": "2026-11-29T11:44:00.000Z"
     },
     {
-      "titleAr": "هيئة الدواء المصرية تستقبل زيارة متابعة دورية لنظام إدارة الجودة وفقًا للمواصفة الدولية ISO 9001:2015",
-      "titleEn": "The Egyptian Medicines Authority receives a periodic follow-up visit to the quality management system in accordance with the international standard ISO 9001:2015",
-      "link": "https://news.google.com/rss/articles/CBMi6gZBVV95cUxQTWY1TFl5TVhiT3FRaVcyUWFLaDljakxUVHJ5WHNlMksydUxzcGRVTi0xdlVLTTJwaTJSdjBrV19KVURja0s4bG9HQklSaENobXlUOUhzQlgzcGVBVkhhTHBiN0NvdlVld0FJMGtIRG1BdXVabURfTThwckdibWJWdzBQMXpId3AzVzMwNGpWMGJvSGxIVWNwenp1WlpnbTBZc3Q2VVJoZFFNaTlVdjRSdzNlNW5HZ2dXMV8zR240STNOdURqWGlqNF9jWDhvT200MmtOa1R2bE9QUUE3RWQ5My1NT0NhUnNpdzNFX0p1N3BQcmN1UDJsdnJHb1pkblplY1Rwc1Zic2pKZzBmcFUxR2NBUXRxbDE4dEtOX05Jd0gzTmJuVnVaeDRHRDVPU1dhdVM4VkVYT3RmbzIwU2wxZ3VLdUwxbWFuY0dsSDdTMkRLWHY3UlNWaUtoSV9RaWl5eVRHZWUyYm04WC1MOG5JLUR3a3VaMGNUZV9OR3Z6NzA4WHFScmo5MVpxQTFMSXp1R0xCbUh2Q05nbjJpdWFBZHJMcmVCY0VSM2lCSng4a0RnY2ZkbXBvNldPMS1LWWZyOG04QTc2M1Y2RVNBQUVmaWJ3SGMydmNUNEFTMVktYUdhQURqX1p3c3ZoQnJwUjBHREFZUVFaRlp0bzJXTTREdVJvMm5ad1V3U3VtY0ltUDU4SGlrSlJkLU9PYVRsT1ZIUjlIS2Y2eEdtdzFxSV9JckxGQnZlMFBOU2NLbEstUmRZUm1tLUM0SnpQSmdOVXhIWm02MmZRakRmWnBLSFpILW5JTFBzY1pudEw3QWpIWWl3Q2ZESjI5am9uZlM2dml0bEh0Qk5BVmxLeHpfVjlma3BEckpUWkZRVndLYzNMTlhOQ1V2dFIxQ05DRlFZRklSZzlJckhtbEE2OGdNb2hHdWlDak9XemxYcHlFYjYxRVIwMGlFUEdSWWxXX1JLY25rWTRWSnFyYk1yYVo4X1dBRVR2ZHcyaWhMTV9RbWtxczdhT2ljUDFPZFdqdHZlV09QZVVGdVJfR3oydy1wOHFSWjVKdVB0dE1DXzBDYzNyZTVYNVhJZkUyaHpNTnhLdlhVV1gyTlNHcUJiWVFld0pwSk5KY3UyUFZUOUpOdUpjN05hX1Z5U19JWXpB?oc=5",
-      "source": "هيئة الدواء المصرية",
-      "sourceAr": "هيئة الدواء المصرية",
-      "date": "2026-11-29T11:43:13.000Z"
+      "titleAr": "مباشر | مصر تخطط لإنشاء 4 مصانع أدوية في أفريقيا باستثمارات تصل إلى 120 مليون دولار",
+      "titleEn": "Live | Egypt plans to establish 4 pharmaceutical factories in Africa with investments amounting to $120 million",
+      "link": "https://news.google.com/rss/articles/CBMiuARBVV95cUxPZlhlcnZBckVzRnU1Z3Bma0dCWlEwd1NXVEdpZkg2WkJJclZDMlV2Uzlfb1NGdnBqcnFUcHFLS1Jaa3F1TDFqN1JXVFc4alFxdldQUEtqa210R3RyenR4MTF0bWg3WUFUTl9tYmdxYWpTTzJYU3ZnX3VDRTNCRUxqVHV4RGdwMW4za0ZNWGtZXzBoRGZmeVd6TlcxbzE3LUY3Z1ZWUTlYUzB3VVJKSG1WVnBOMGlkVXZJMHp6V0cxSmJUWnJRTE8ydkVSVkVOTURKclJScTNQaXJBVGlXNmVVZURGWXVXTzFlanpUX3ZDSEpLVUVNX2xzWTliS1MyU1dDNnFzcnZwYWdNNDlnUEN0SkVZNC0xOE1aYVlIREpNeFdGT0NkNU14SUN1TzdFeGlJNV9vb0xhcnNfRThmUjhpSHJjRzNUX1ZKalFiaU93dGw2Ny1wcUJIQWxZdlZFek5aYk9UUjR0TjNrSWNla1BKUXpORTYzclFqcU5Banh4NkUxMU5qcTk5bmVVVTFlUHJMdUY3SFlnNlVtTU0wX0lvWHY5UVg0c3Bib2ZQcEx0cV9HRmNwdHVoU24zUlRuYW5sVEN1UzlZdm1veGZLRWdLcXotcE40ODQ1Q1ZJdVVhc3lsUG1EcjE2Ty10aWtKbWxZdzJIbEVab2VtMjFWSnhXNmpCTnloRXhTZkVLakRhbk9sZjlBZklwdlpKel9Hel9BLW5BcmQxUzBBSmNrczNIUXlIQkwxNlJx?oc=5",
+      "source": "Mubasher",
+      "sourceAr": "Mubasher",
+      "date": "2026-11-29T11:33:49.000Z"
     },
     {
       "titleAr": "رئيس هيئة الدواء المصرية يفتتح ورشة عمل متخصصة للصحفيين بالتعاون مع منظمة الصحة العالمية",
@@ -103,7 +95,15 @@
       "link": "https://news.google.com/rss/articles/CBMi3AZBVV95cUxPNjNfY1RXNWx5WUEyUHMyQ24yZE9Qd3djalE5SGt4WlJnczd2cmo0UGVkWkpic3BEXzhBRHU0a2R0T0s3VmFSekJNaUVBVGlwRml4aWNhb3E5Qm5iVHhFNlUwTnlucHRrYmVJUnU5WlItV3hUcW9sd19BT2ppTzdOc1MycXZIRXBMcnZFT3ZYV2hwZ1dEYTdYQnpOVDFxd1gyNnlOVGVMMWJXOWpBRmdFWjV6SmFGRzZQanc3QTRVcDlxT0RzRkFfZF9EUlNJZFVqLWdiQ3dNaWhuYkFaUHhtZFdSQUo0MzdTcVRrRkRTNXFweVVYRko3RGdRdVVvVk5PZjVEcE81OFBDNURoNUNpVVFrYXhZRzdNUU1Yd1B3RGtiR1Q3eUZOVlo4Y2ZWZDZyd1hEZlp3REtNMk11bFBhTGpOcVduMzdrdkhkQUJvM0pBZ2FGUl9HLUFMT1lFWVhnbVdrbE9EU2stdWE1TVM4ckNSMEZPeUttajl2UjFYbHBVTE5ZSW9tbXlUOU5CSy05TGNGY3BFNG4zU3hqZFhFT2ZnS1A1bkg4M2VHSHJRSVJETlZOaTlOT05fUEF4bEtvTUtPR193WUV1b05uU01zS2MwQUh2LXBCRlREUXVHa0hJMktOamxkenBNaG5jbGxtTl9yXzc2N1NCdEdGaWJxand1YnhEZFRLZGp4WWZjclZfRXZ6UDIzc1lYcnZmejlQVFhCRUhsRXoyd0c0bFpFZUduU0xfY3JIMHdTcjNLUFA5QndXeEZPNVRtRmlyX1JBUjVWbDFGajRLVVhkZ2xZNFBnRWZjMUZJaFNsNll6WXBieXM0dHRQOW9WRHg5WjZFUTEyQURSUXk4SDd6ZXE4MmpScFV4dlROMm9CSDQwdDlxbWtsQ3BXWkphRkJoYTZUUkwyZUE4MzdySHprNTY4X2lQYXpnVnFOV0psUHFWU2d2Q0pYSnpjb1Z4azd0QllxeHhhaUl4bjk5ZnpHRzhYb2VaenRmREdNWXQ2SFVjVkwxMkRtXzJkNk1TM0JNMmhtanhDZUFIcWY3YzlDMHRodkV1WGxtOHFNSGJPZEZvWXM5NFZEaVpPV01OdVpVQWR6WFlxSEZqcWtHZmM3VzZmSjdZZXNjc2FjN1lwWA?oc=5",
       "source": "هيئة الدواء المصرية",
       "sourceAr": "هيئة الدواء المصرية",
-      "date": "2026-11-29T11:12:19.000Z"
+      "date": "2026-11-29T11:12:54.000Z"
+    },
+    {
+      "titleAr": "أستاذ بالقومي للبحوث: النباتات الطبية قد تتداخل مع أدوية القلب والضغط والسكر",
+      "titleEn": "Professor at the National Research Institute: Medicinal plants may interfere with heart, blood pressure, and diabetes medications",
+      "link": "https://news.google.com/rss/articles/CBMihwRBVV95cUxNT0NFX3pwOWFiTjR6a2NjeGczekIxTmNLZE5FVDAzSmZuMVV2UWJmWjdmeHNXSzJZdE12TDhPT0VvY2ZpMFRuMlBtOEJ2c0pUNm1UN19idy1hYTZzeW1YLVNBR0U4eEI3NDB1aVlGUHYxZkhwN05JVmUxTnl1cEpRQjZMSERQTVBhQ0kwSVNIQWpzbDNVaUg3S3JfTUUzRVFoZTA1N0tyOW1teV9GMHh2SFByNTFoLS1zdllWMnRITHZGSjFXWUlvWXhLcUNBUnFaRm1fWEFqY01KQTFubFpCUVJQWnFrUnZpTkkxX1NOWG9uQUh6SDM4UlNWU3drZVlJaldfT19RbXdNampIRlhhTkVUcURvX2U5Ykk1Zk90SGotelk1SG9KRGZRNTNGYXBEM1Rlb1F0R3pqR0dnNG14VkNKeUdWXzFqdzk3aW9neUpIVG8tU2d4Y1dtRW5NNUpMcDlUTmphZnhBWlVjY2JCbjlGY212YXJzMHVRMDVfVW1SdlFDMlFzMm5abldlOVFmREQzT0FOTnRvcU13TjVJcERwekpuRjg2RzlCMEJUS2NLa3VYcXdkTzktbUZUajVpYTRKTzNHeG1VWmlTOFE1NmpCaUhybU5STmw0Q242UWRIdzFzQlNhV1RxampnbW45NkpLZnNCQkF5YXBvU052enZnQkVEeVnSAYIEQVVfeXFMTWxPZHVCV2JsVW90dnhnS1huMmtHdnpXazU4VXFzZVJ3bG1lbEl2VXJBY1pQaXRHbE9LdVF4ZWdBandNWnNHWGRVamItSjZGaWJhSWRFc1FEaGNidW1rdVRiWUc2NmV2NF9XOS1mdkFZdWxtXzFKQ3M5N1lmcS1LUmxJLXlyMmNSUWx1MllXWVNuN0lyYkt5Y3g4LTIyLTd6bXJZbmx6azlYdV9zVXJSSjFNS1JIYS1rX1NPYmc1TEhWb3VYWklrSkJTR0JMZ0hXeG1wV2FaNG9TWWdmdGFwcU5kQlZfVVNqU2xUWlF2Wi1Cam9vM3ZTZ3FTTWdGbV84Ri1qSEpTcVhONHZvc09McEZ2NkVTbnZRc3JzMkhMaHYzZFNKUmFYaUUwTDlHVzdGUU1JWjVlaEFETFI2MF9rRlYyUlJzU25WYkxrTXMyWEprWklON3p2Q1E5WlFzeDNyQ0x4OWMxOWhuOS1URDVYT1loX0x1bG8tMGdXbEN3QndScnB2MXNTRlgtaWs5em1HdTVvX09IdzdjLWdVTDVsakI5U3YzbGlwZ2R6b3NXNWxraWI3U19VaXhKZVRHZW5LZXR6bnUycHlOMXBaVUMxMGNwMW1RVWFUajFXeG5QX1pTYno3ZkczU1lwYTZSVjlwZVNodW5fclowNEhQUlBQaTJpZw?oc=5",
+      "source": "اليوم السابع",
+      "sourceAr": "اليوم السابع",
+      "date": "2026-11-29T11:00:00.000Z"
     },
     {
       "titleAr": "حدث في أوغندا .. إطلاق أول تجربة سريرية أفريقية للقاح جديد ضد سلالة نادرة من فيروس الإيبولا - صوت الأمة",
@@ -112,6 +112,14 @@
       "source": "اخبارك نت",
       "sourceAr": "اخبارك نت",
       "date": "2026-11-29T10:40:53.000Z"
+    },
+    {
+      "titleAr": "كشف طبي لـ 491 مريضًا وصرف أدوية بالمجان لـ 419 حالة في قافلة جامعة أسيوط",
+      "titleEn": "Medical examination for 491 patients and free medication dispensing for 419 cases in the Assiut University convoy",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8yVjA1SVd3eGNKNldoMlBUb3RWNUJMM2c3eWlSVFRsdzFLMm9hNWd2bW04RDEwRHVZQ2xCY3hQREdhTm9LbHNjc1JnODA3c3BLYlIxUUZYYmVqVFAyU3pz?oc=5",
+      "source": "المصري اليوم",
+      "sourceAr": "المصري اليوم",
+      "date": "2026-11-29T09:43:00.000Z"
     },
     {
       "titleAr": "تسهيلات تنظيمية وتوطين الصناعة.. خطة هيئة الدواء لتعزيز توافر الأدوية في مصر (تفاصيل)",
@@ -138,6 +146,14 @@
       "date": "2026-11-29T08:55:00.000Z"
     },
     {
+      "titleAr": "ضبط مصنع جبن ومخزن أدوية دون ترخيص والتحفظ على 3 أطنان زيت فاسد بالمنيا",
+      "titleEn": "A cheese factory and a drug store were seized without a license, and 3 tons of spoiled oil were seized in Minya",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYnVfM3dUNi0wWjQ4MzhYb3RpYUpxRkh3VXdIWllTVnZjYjFkdUItbjdlc1NMTmRoQ3VzZ1RYQ3ZKdEtySG9rMUJxZkp2aEZkajR4ajVSU2d0MFJ5TlRfbmxldEVGM2lKVzV0dXE0YTlpSW1NSTBtVDVNM2pNd2VpZ3h3c1hfTlRyZmpFNjlJMkRsMWY5WkIxSHM4SUhCbjg1aHYzMVU0RQ?oc=5",
+      "source": "بوابة الشروق",
+      "sourceAr": "بوابة الشروق",
+      "date": "2026-11-29T08:16:37.000Z"
+    },
+    {
       "titleAr": "\"الدواء\" المصرية تبحث مع «إيلي ليلي» و«إيفا فارما» تعزيز التعاون وتوطين الصناعة",
       "titleEn": "The Egyptian Pharmaceutical Company is discussing with Eli Lilly and Eva Pharma to enhance cooperation and localize the industry",
       "link": "https://news.google.com/rss/articles/CBMi0gRBVV95cUxQSkNCSkhUVWNMbUNkOU5CbGtKVGFPbmdMWGNaUWZiNHBTQk80MXJiRzFMOGJkVkRyaEM0WFdPRG5XZWMwY0lfMWstSXBqMzVTU2x4Sl91RUhGV2ZmaDJ1RUt2TUJmTkVKZC1maW9XZTlIQVZ1cURRNWNHTzVxamF5cnNHNzhrX3lRaDB2OUN2WnNyWXVPU3NtUUk1bUZ2N1FBSmJxZ3B6MnFYZHduSzlobmxmTlhkeXluWDF2TWFkcENlRV9mTmFNRnRBeS1BZjdVMzNURnVGSS1xemJPeXFGQlUwOG1ubFl6V0VKWVVsczRudHRnTEUwcmF2Q1dJa3dYQkVXYnJpZnlVbkFkVlJtVE5zTEwxTVdnVTdmXzQ1cUtMdnRRRm5yQmhnLTZUaDg4VDNCNFRqaHhKZW9nOG55ZWtxQWdmNDFSZkl5UGF2anNRdkZwWWZFYWQ4cU8zamcwc3hLQldKTjllbUNKZjFLZjZoS1c0NjJ2bU1nWVRjUDhtdUQtNUYtanc5OC1DbmxyWVpqbTZyNEJ5MzR2c3IxdlIwcHlqZm11dlZaR253UTI3YUZRYlBOdmtOZFd4M2pLN2NuaFBURDZPVHZKVDB1VklzZW02aVJKYmUxSEFwNHFLT2lWS2x3Y2JGM2xvYVNNQVN0eGNnSXN5R01LZV96SlFDU2t4UDFKbm9LeVRlczNKejBrbHRsenVLamRCMkdEZVI5bmc0UEVWR0JDTGtkaXVZMEJhbTRFT2EySnduR0hLUkc1YUN6TTJ6UE9MNWt1Q3c?oc=5",
@@ -146,36 +162,12 @@
       "date": "2026-11-29T06:21:35.000Z"
     },
     {
-      "titleAr": "تحذر الصناعة من أن أمام أوروبا ما بين خمس إلى سبع سنوات للحفاظ على الاستثمار الدوائي",
-      "titleEn": "Europe has five to seven years to keep pharma investment, industry warns",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTmQwYXh6LWdWSUsxOEZ1MkkwdEVyeDF2X1NneVRxZ2tyT3VJcUN0R1ZJM01hSW1fNVJmSlQ3SUp3cV93aUVvVGNOLVZTdFBkWjRwcGtNME1nUXh1dXhvdEZNRjFfb2V6LUN4S2xCZHBGSmo3SHh5eXhHOGRCb0xZUDlzTWMxZ0JjbUhCNERPX096anhvZ05zckFNOTExMlFGeUllUm01TGR2dw?oc=5",
-      "source": "EU Perspectives",
-      "sourceAr": "EU Perspectives",
-      "date": "2026-11-28T16:31:51.000Z"
-    },
-    {
       "titleAr": "شيرين حلمي: ضمانات الشراء شرط لتوسع صناعة الدواء المصرية في أفريقيا",
       "titleEn": "Sherine Helmy: Purchase guarantees are a condition for the expansion of the Egyptian pharmaceutical industry in Africa",
       "link": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxNQ01qTkFTYnM1Vmh5cW5ib3Z5VHhBY2huZkNWMGpBemNYcWY3VlVDRnhNV2FPMWdIaklQMjdmOHNIVEZKRjRUNkNnTmxFTlhnNmlGNFVYcV9IV3ZDbTEydVFldDBJY0I5Xzc5SlFubEc3dFdPdl92MHlFR2pSekVLemoyaVFPc3RUTml5SG00eFA2Mk16cEtzZ2stVUdNN0hrN19jN05yNEhPaGcxYVlMSlVrSDBFWW50dEFpejVlSFBYTUpROEkybzh3WTZNaGpJWnNmWFUyR3VhWTZCUG9QVHA3ekpSenk3NlV1ckV5QTJMazlWN1RmRWFxRVlteFhxZDM3QVljVVRaRzJ4LXNqU0V5WUYzQnFVM3ZOd0swU01jZGhELTNQOTYxR0hTZmtSRlVlUjZSVDRLQVFvV3MwMEtFbXBiYlZMd20zTVZjNXQwNi1B?oc=5",
       "source": "جريدة حابي",
       "sourceAr": "جريدة حابي",
       "date": "2026-11-28T15:00:03.000Z"
-    },
-    {
-      "titleAr": "التصديري للأدوية: نستهدف إنشاء 4 مصانع أدوية في دول أفريقية لتعزيز نفاذ المنتجات المصرية للأسواق",
-      "titleEn": "Pharmaceutical Export: We aim to establish 4 pharmaceutical factories in African countries to enhance market access for Egyptian products",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVkl6a0ZrSzJTY2VvWkxyWHBlWGxnU0JNLWdCTHB4TGVORHJZTXRwMDk0QWVHcTRwYkZsZm9DcEdBNFp0RXEwMTBuSl9EWnB2YWxwWThwcDhKWXZFX1I3Y1FOX0FwMEF0TmVpVnZyYTM3TDBIVVFjOG5RZXN4ZWhJZVFZZGY4Y0Z1S3ROVFhWZnJaQzdIdUJxamlIazhTVTJjeUpteHZ4QQ?oc=5",
-      "source": "بوابة الشروق",
-      "sourceAr": "بوابة الشروق",
-      "date": "2026-11-28T14:07:33.000Z"
-    },
-    {
-      "titleAr": "مباشر | مبيعات الأدوية في مصر ترتفع 14% إلى 275 مليار جنيه خلال 10 أشهر",
-      "titleEn": "Live | Pharmaceutical sales in Egypt rise 14% to 275 billion pounds within 10 months",
-      "link": "https://news.google.com/rss/articles/CBMiwwNBVV95cUxPdjJONkp4b19GbldfVXd0ME94MmpLZkw2WTRCbXdoV1A5TW1ocER3bzB2ek9sUHJaLUwtbDRJM2gySUlUUHBJRWxqZG5fTkFvSEVYSndYUHlQVlZ0UElwTmRYVVU5elFDenFKaXBCT3BvdkhvN21rdkpxdFA2eS0ySzVLOUNzbnh4U0Uxc3JDZDhyME9xemhxR1JXOElOSU9xZnE4ZG9FZ1VGSXZydC1RN29xUHZWcjRUUXhfTmZ5VEkwdktocUZlV0IyaFFJUFQyWWYtQU9oYmJHNzV4Z1N6RlBnUzFaSnRWc3dnN1JIWFJCODBoZlVXUDdDYkFldDZwbVRYZ1dYOTY2dkQ4eFl3UGxuaXAyUy1XeFdlUWRnVnl4blV1TURtQkh1Q0hfUWF4Q2RIVnYtMVhic1BDWGdjOFN4SDJtVmp1UjliRFJVeERkUVQ1QXpjamszdlFJTnNjalNmcGYzdmU4dVdOQ0ZOMzBKT1UwSVRQc0drUE9reGFQdFZub3kwX2EwanNseVZQSG91MDdFa2pOeTZiU29PQ1JJeW8yeFRJdDM2UmZZcGhTWjBIUUl4eU5ZQ0YwVW9UUjVB?oc=5",
-      "source": "Mubasher",
-      "sourceAr": "Mubasher",
-      "date": "2026-11-28T11:12:51.000Z"
     },
     {
       "titleAr": "تقول صناعة الأدوية الجديدة في الاتحاد الأوروبي إنها \"فرصة ضائعة\"",
@@ -192,6 +184,14 @@
       "source": "Pharmaceutical Technology",
       "sourceAr": "فارماسيوتيكال تكنولوجي",
       "date": "2026-11-27T15:47:07.000Z"
+    },
+    {
+      "titleAr": "ماذا تعني موافقة إدارة الأغذية والعقاقير (FDA) لشركة Alnylam Pharmaceuticals (ALNY) للمساهمين",
+      "titleEn": "What Alnylam Pharmaceuticals (ALNY)'s FDA Drug Approval Means For Shareholders",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYzJ4UDg5RWhfeXFPNmRLeWJ3WHlpN0JQeFRTUGxvd3FXcjBhaHNxOUl4VDlwc2EzcXVPejdoV3lHb0ZOcEE4MHMtczBSRjdQVW1rd3lUNzB3UWlsSm9jYndaZmNWVDhqNkhPYkhLVmE0NnFVajBlTV9NOXFNSUhJUTU2LTU1VXM0b3d6UXdNWFBTQXNtQmdQd1BsYmJZUVU?oc=5",
+      "source": "Yahoo Finance",
+      "sourceAr": "Yahoo Finance",
+      "date": "2026-11-26T19:10:56.000Z"
     }
   ]
 }

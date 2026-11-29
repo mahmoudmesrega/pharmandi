@@ -604,7 +604,7 @@ export function App() {
                     <a key={i} className="picker-row" href={`#/dept/${dept.id}/m${i}`}>
                       {it.photo
                         ? <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${it.photo}`} alt="" loading="lazy" /></span>
-                        : <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos[dept.id]}`} alt="" loading="lazy" /></span>}
+                        : null}
                       <span className="picker-name">{lang === 'ar' ? it.nameAr : it.nameEn}</span>
                       <span className="picker-sub">{lang === 'ar' ? it.detailAr : it.detailEn}</span>
                       <span className="picker-count">{t.brandsCount(num(it.brandIds.length))}</span>
@@ -630,7 +630,7 @@ export function App() {
                 <header className="dept-head">
                   {machine.photo
                     ? <span className="mach-hero" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${machine.photo}`} alt="" /></span>
-                    : <span className="mach-hero" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos[dept.id]}`} alt="" /></span>}
+                    : null}
                   <div>
                     <h1 className="dept-title">{lang === 'ar' ? machine.nameAr : machine.nameEn} <span className="phc-dept-count">{t.brandsCount(num(machine.brandIds.length))}</span></h1>
                     <p className="dept-blurb">{lang === 'ar' ? machine.detailAr : machine.detailEn}</p>
@@ -695,7 +695,7 @@ export function App() {
                   <a key={i} className="picker-row" href={`#/dept/${dept.id}/m${i}`}>
                     {it.photo
                       ? <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${it.photo}`} alt="" loading="lazy" /></span>
-                      : <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos[dept.id]}`} alt="" loading="lazy" /></span>}
+                      : null}
                     <span className="picker-name">{lang === 'ar' ? it.nameAr : it.nameEn}</span>
                     <span className="picker-sub">{lang === 'ar' ? it.detailAr : it.detailEn}</span>
                     <span className="picker-count">{t.brandsCount(num(it.brandIds.length))}</span>
@@ -860,7 +860,7 @@ export function App() {
                       <a key={`${d.id}-${i}`} className="picker-row" href={`#/dept/${d.id}/m${i}`}>
                         {it.photo
                           ? <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${it.photo}`} alt="" loading="lazy" /></span>
-                          : <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos[d.id]}`} alt="" loading="lazy" /></span>}
+                          : null}
                         <span className="picker-name">{lang === 'ar' ? it.nameAr : it.nameEn}</span>
                         <span className="picker-sub">{lang === 'ar' ? d.nameAr : d.nameEn}</span>
                         <span className="picker-chev" aria-hidden="true">{lang === 'ar' ? '\u2039' : '\u203a'}</span>
@@ -939,7 +939,7 @@ export function App() {
                 <header className="dept-head">
                   {mMachine.photo
                     ? <span className="mach-hero" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${mMachine.photo}`} alt="" /></span>
-                    : <span className="mach-hero" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos[mDept.id]}`} alt="" /></span>}
+                    : null}
                   <div>
                     <h1 className="dept-title">{lang === 'ar' ? mMachine.nameAr : mMachine.nameEn}</h1>
                     <p className="dept-blurb">{lang === 'ar' ? mMachine.detailAr : mMachine.detailEn}</p>
@@ -995,7 +995,7 @@ export function App() {
                     <a key={i} className="picker-row" href={`#/market/${mDept.id}/m${i}`}>
                       {it.photo
                         ? <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${it.photo}`} alt="" loading="lazy" /></span>
-                        : <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos[mDept.id]}`} alt="" loading="lazy" /></span>}
+                        : null}
                       <span className="picker-name">{lang === 'ar' ? it.nameAr : it.nameEn}</span>
                       <span className="picker-sub">{lang === 'ar' ? it.detailAr : it.detailEn}</span>
                       <span className="picker-count">{t.brandsCount(num(it.brandIds.length))}</span>
