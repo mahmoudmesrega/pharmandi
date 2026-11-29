@@ -13,10 +13,10 @@ export type AuthUser = {
 // is empty the site runs in demo mode: the full sign-in UI works against a
 // local demo visitor, so the experience can be reviewed before connecting.
 const FIREBASE_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: '',
+  apiKey: 'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',
+  authDomain: 'pharmandi.firebaseapp.com',
+  projectId: 'pharmandi',
+  appId: '1:375769849911:web:0da01b6d391659d022dfb2',
 };
 
 export const authIsDemo = !FIREBASE_CONFIG.apiKey;
