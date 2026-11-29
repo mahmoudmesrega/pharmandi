@@ -55,6 +55,20 @@ const deptIcons: Record<string, string> = {
   jobs: '💼',
   apis: '⚗️',
   news: '📰',
+  market: '🛒',
+};
+
+const sectionPhotos: Record<string, string> = {
+  production: 'machines/tablet-press.jpg',
+  quality: 'machines/hplc.jpg',
+  packaging: 'machines/blister.jpg',
+  warehouse: 'machines/racking.jpg',
+  utilities: 'machines/autoclave.jpg',
+  jobs: 'sections/jobs.jpg',
+  apis: 'apis/paracetamol.jpg',
+  companies: 'sections/companies.jpg',
+  news: 'sections/news.jpg',
+  market: 'sections/market.jpg',
 };
 
 const strings = {
@@ -65,6 +79,22 @@ const strings = {
     navJobs: 'Jobs',
     navApis: 'APIs',
     navNews: 'News',
+    navMarket: 'Market',
+    marketTileName: 'Equipment market',
+    searchPlaceholder: 'Search machines, brands, materials, companies…',
+    searchButton: 'Search',
+    searchHeading: 'Search results',
+    groupMachines: 'Machines',
+    groupBrands: 'Brands',
+    groupApis: 'Materials',
+    groupCompanies: 'Companies',
+    requestPrice: 'Request price',
+    marketCalloutTitle: 'New and used equipment',
+    marketCallout: 'Pick a machine: request the price of a new one from its official brand, or search live listings of used ones on the global marketplaces. Direct listings from Egyptian factories come next — anything published here gets verified first.',
+    marketNewHeading: 'New · from the official brand',
+    marketUsedHeading: 'Used · live search on global marketplaces',
+    marketUsedNote: 'These links open a live search on the original marketplaces. Pharmandi does not sell and does not guarantee any listing — verify with the seller directly.',
+    photosCredit: 'Section photos: cleanroom workers (CC0) · Marbiopharm plant by Svtk44 (CC BY-SA 4.0) · Zhongyuan plant by Windmemories (CC BY-SA 4.0) · used-machinery yard by Michael Trolove (CC BY-SA 2.0), via Wikimedia Commons.',
     tickerLabel: 'Industry news',
     heroTag: 'Bilingual directory · verified brands · updated regularly',
     heroTitleA: 'Pharmandi',
@@ -147,6 +177,22 @@ const strings = {
     navJobs: 'التوظيف',
     navApis: 'المواد الفعالة',
     navNews: 'الأخبار',
+    navMarket: 'السوق',
+    marketTileName: 'سوق المعدات',
+    searchPlaceholder: 'ابحث عن معدة أو ماركة أو مادة أو شركة…',
+    searchButton: 'ابحث',
+    searchHeading: 'نتائج البحث',
+    groupMachines: 'المعدات',
+    groupBrands: 'الماركات',
+    groupApis: 'المواد الفعالة',
+    groupCompanies: 'الشركات',
+    requestPrice: 'اطلب السعر',
+    marketCalloutTitle: 'معدات جديدة ومستعملة',
+    marketCallout: 'اختار المعدة: اطلب سعر الجديد من ماركتها الرسمية، أو ابحث في إعلانات المستعمل على المنصات العالمية. وقريبًا إعلانات مباشرة من مصانع مصرية، وأي إعلان هيتنشر هنا هيتوثق الأول.',
+    marketNewHeading: 'جديد · من الماركة الرسمية',
+    marketUsedHeading: 'مستعمل · بحث حي على المنصات العالمية',
+    marketUsedNote: 'الروابط بتفتح بحث حي على المنصات الأصلية. فارماندي لا يبيع ولا يضمن أي إعلان، اتأكد بنفسك وتعامل مع البائع مباشرة.',
+    photosCredit: 'صور الأقسام: عمال غرفة نظيفة (CC0) · مصنع ماربيوفارم، تصوير Svtk44 (CC BY-SA 4.0) · مصنع جونغ يوان، تصوير Windmemories (CC BY-SA 4.0) · ساحة معدات مستعملة، تصوير Michael Trolove (CC BY-SA 2.0)، عبر Wikimedia Commons.',
     tickerLabel: 'أخبار الصناعة',
     heroTag: 'دليل ثنائي اللغة · ماركات موثقة · يتحدث باستمرار',
     heroTitleA: 'فارماندي',
@@ -224,7 +270,7 @@ const strings = {
   },
 } as const;
 
-type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string } | { page: 'jobs'; family?: string; countryKey?: string; q?: string } | { page: 'apis'; api?: string } | { page: 'news' };
+type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string } | { page: 'jobs'; family?: string; countryKey?: string; q?: string } | { page: 'apis'; api?: string } | { page: 'news' } | { page: 'market'; deptId?: string; mIdx?: string } | { page: 'search'; q?: string };
 
 function parseRoute(hash: string): Route {
   const m = hash.match(/^#\/dept\/([a-z]+)(?:\/([^/?]+))?(?:\/([^/?]+))?(?:\?q=(.*))?$/);
@@ -234,6 +280,10 @@ function parseRoute(hash: string): Route {
   const jm = hash.match(/^#\/jobs(?:\/(family|country)\/([a-z0-9-]+))?(?:\?q=(.*))?$/);
   if (jm) return { page: 'jobs', family: jm[1] === 'family' ? jm[2] : undefined, countryKey: jm[1] === 'country' ? jm[2] : undefined, q: jm[3] ? decodeURIComponent(jm[3]) : undefined };
   if (hash === '#/news') return { page: 'news' };
+  const mm = hash.match(/^#\/market(?:\/([a-z]+)(?:\/(m\d+))?)?$/);
+  if (mm) return { page: 'market', deptId: mm[1], mIdx: mm[2] };
+  const sm = hash.match(/^#\/search(?:\?q=(.*))?$/);
+  if (sm) return { page: 'search', q: sm[1] ? decodeURIComponent(sm[1]) : '' };
   const am = hash.match(/^#\/apis(?:\/([a-z-]+))?$/);
   if (am) return { page: 'apis', api: am[1] };
   return { page: 'home' };
@@ -439,6 +489,10 @@ export function App() {
                 <h1 className="hero-title">{t.heroTitleA} <span className="hero-title-b">{t.heroTitleB}</span></h1>
                 <p className="hero-intro">{t.intro}</p>
               </section>
+              <form className="home-search" onSubmit={(e) => { e.preventDefault(); if (norm(query)) window.location.hash = `#/search?q=${encodeURIComponent(query)}`; }}>
+                <input type="search" className="home-search-input" placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} />
+                <button type="submit" className="home-search-btn">{t.searchButton}</button>
+              </form>
               <Callout title={t.appCalloutTitle}>{t.appCallout}</Callout>
             </div>
           </div>
@@ -532,14 +586,16 @@ export function App() {
                     <h3 className="site-h3"><Flag en={g.en} inline /> {lang === 'ar' ? g.ar : g.en} <span className="phc-dept-count">{t.brandsCount(num(g.rows.length))}</span></h3>
                     <div className="picker">
                       {g.rows.map(({ id, b }) => (
-                        <a key={id} className="picker-row" href={`#/dept/${dept.id}/m${mIdx}/${id}`}>
-                          {b.logo
-                            ? <span className="picker-tile logo-tile" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${b.logo}`} alt="" loading="lazy" /></span>
-                            : <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>}
-                          <span className="picker-name">{b.name}</span>
-                          <span className="picker-sub">{lang === 'ar' ? (b.city ?? '') : (b.cityEn ?? b.city ?? '')}</span>
-                          <span className="picker-chev" aria-hidden="true">{chev}</span>
-                        </a>
+                        <div key={id} className="picker-row picker-row-split">
+                          <a className="picker-row-main" href={`#/dept/${dept.id}/m${mIdx}/${id}`}>
+                            {b.logo
+                              ? <span className="picker-tile logo-tile" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${b.logo}`} alt="" loading="lazy" /></span>
+                              : <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>}
+                            <span className="picker-name">{b.name}</span>
+                            <span className="picker-sub">{lang === 'ar' ? (b.city ?? '') : (b.cityEn ?? b.city ?? '')}</span>
+                          </a>
+                          <a className="price-btn" href={b.contact ?? (b.email ? `mailto:${b.email}` : b.site)} target="_blank" rel="noreferrer">{t.requestPrice}</a>
+                        </div>
                       ))}
                     </div>
                   </section>
@@ -686,6 +742,214 @@ export function App() {
                     <span className="picker-tile flag" aria-hidden="true"><Flag en={g.en} /></span>
                     <span className="picker-name">{lang === 'ar' ? g.ar : g.en}</span>
                     <span className="picker-count">{t.companiesInCountry(num(g.rows.length))}</span>
+                    <span className="picker-chev" aria-hidden="true">{chev}</span>
+                  </a>
+                ))}
+              </div>
+            </>
+          );
+        })()}
+
+        {route.page === 'search' && (() => {
+          const backArrow = lang === 'ar' ? '\u2192' : '\u2190';
+          const machineRows = departments.flatMap((d) => d.items.map((it, i) => ({ d, it, i })))
+            .filter(({ it }) => q && norm(`${it.nameEn} ${it.nameAr} ${it.detailEn} ${it.detailAr} ${it.brandIds.map((x) => brands[x]?.name ?? '').join(' ')}`).includes(q));
+          const brandRows = Object.keys(brands)
+            .filter((id) => q && norm(`${brands[id].name} ${brands[id].country} ${brands[id].countryEn}`).includes(q))
+            .map((id) => {
+              let link = '#/companies';
+              for (const d of departments) {
+                const i = d.items.findIndex((it) => it.brandIds.includes(id));
+                if (i >= 0) { link = `#/dept/${d.id}/m${i}/${id}`; break; }
+              }
+              return { id, b: brands[id], link };
+            });
+          const apiRows = apis.filter((x) => q && norm(`${x.nameEn} ${x.nameAr} ${x.cas}`).includes(q));
+          const companyRows = companies.filter((c) => q && norm(`${c.name} ${c.en} ${c.country} ${c.countryEn} ${c.city} ${c.cityEn}`).includes(q));
+          const empty = !machineRows.length && !brandRows.length && !apiRows.length && !companyRows.length;
+          return (
+            <>
+              <a className="back-link" href="#/">{backArrow} {t.back}</a>
+              <header className="dept-head">
+                <span className="tile-icon" aria-hidden="true">🔎</span>
+                <div>
+                  <h1 className="dept-title">{t.searchHeading}</h1>
+                </div>
+              </header>
+              <div className="phc-tools">
+                <TextField label={t.searchPlaceholder} value={query} onChange={setQuery} />
+              </div>
+              {q && empty && <Callout title={t.noResults}>{t.noResultsEquip}</Callout>}
+              {machineRows.length > 0 && (
+                <>
+                  <h2 className="site-h2">{t.groupMachines}</h2>
+                  <div className="picker">
+                    {machineRows.map(({ d, it, i }) => (
+                      <a key={`${d.id}-${i}`} className="picker-row" href={`#/dept/${d.id}/m${i}`}>
+                        {it.photo
+                          ? <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${it.photo}`} alt="" loading="lazy" /></span>
+                          : <span className="picker-tile" aria-hidden="true">{'\u2699\ufe0f'}</span>}
+                        <span className="picker-name">{lang === 'ar' ? it.nameAr : it.nameEn}</span>
+                        <span className="picker-sub">{lang === 'ar' ? d.nameAr : d.nameEn}</span>
+                        <span className="picker-chev" aria-hidden="true">{lang === 'ar' ? '\u2039' : '\u203a'}</span>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+              {brandRows.length > 0 && (
+                <>
+                  <h2 className="site-h2">{t.groupBrands}</h2>
+                  <div className="picker">
+                    {brandRows.map(({ id, b, link }) => (
+                      <a key={id} className="picker-row" href={link}>
+                        {b.logo
+                          ? <span className="picker-tile logo-tile" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${b.logo}`} alt="" loading="lazy" /></span>
+                          : <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>}
+                        <span className="picker-name">{b.name}</span>
+                        <span className="picker-sub"><Flag en={b.countryEn} inline />{lang === 'ar' ? b.country : b.countryEn}</span>
+                        <span className="picker-chev" aria-hidden="true">{lang === 'ar' ? '\u2039' : '\u203a'}</span>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+              {apiRows.length > 0 && (
+                <>
+                  <h2 className="site-h2">{t.groupApis}</h2>
+                  <div className="picker">
+                    {apiRows.map((x) => (
+                      <a key={x.id} className="picker-row" href={`#/apis/${x.id}`}>
+                        <span className="picker-tile mono" aria-hidden="true">{monogram(x.nameEn)}</span>
+                        <span className="picker-name">{lang === 'ar' ? x.nameAr : x.nameEn}</span>
+                        <span className="picker-sub" dir="ltr">CAS {x.cas}</span>
+                        <span className="picker-chev" aria-hidden="true">{lang === 'ar' ? '\u2039' : '\u203a'}</span>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+              {companyRows.length > 0 && (
+                <>
+                  <h2 className="site-h2">{t.groupCompanies}</h2>
+                  <div className="picker">
+                    {companyRows.map((c) => (
+                      <a key={c.en} className="picker-row" href={`#/companies?q=${encodeURIComponent(lang === 'ar' ? c.name : c.en)}`}>
+                        <span className="picker-tile mono" aria-hidden="true">{monogram(c.en)}</span>
+                        <span className="picker-name">{lang === 'ar' ? c.name : c.en}</span>
+                        <span className="picker-sub"><Flag en={countryEn[c.country]} inline />{lang === 'ar' ? `${c.country} · ${c.city}` : `${c.countryEn} · ${c.cityEn}`}</span>
+                        <span className="picker-chev" aria-hidden="true">{lang === 'ar' ? '\u2039' : '\u203a'}</span>
+                      </a>
+                    ))}
+                  </div>
+                </>
+              )}
+            </>
+          );
+        })()}
+
+        {route.page === 'market' && (() => {
+          const chev = lang === 'ar' ? '\u2039' : '\u203a';
+          const backArrow = lang === 'ar' ? '\u2192' : '\u2190';
+          const mDept = route.deptId ? departments.find((d) => d.id === route.deptId) : undefined;
+          const mMachine = mDept && route.mIdx && /^m\d+$/.test(route.mIdx) ? mDept.items[Number(route.mIdx.slice(1))] : undefined;
+          const priceLink = (b: Brand) => b.contact ?? (b.email ? `mailto:${b.email}` : b.site);
+          if (mDept && mMachine) {
+            const mIdxN = Number(route.mIdx!.slice(1));
+            const usedLinks = [
+              { name: 'Exapro', noteAr: 'معدات صناعية مستعملة · بحث حي', noteEn: 'Used industrial machinery · live search', url: `https://www.exapro.com/product-search/?text=${encodeURIComponent(mMachine.nameEn)}` },
+              { name: 'Machinio', noteAr: 'معدات مستعملة من تجار حول العالم', noteEn: 'Used equipment from dealers worldwide', url: `https://www.machinio.com/listings?search=${encodeURIComponent(mMachine.nameEn)}` },
+              { name: 'LabX', noteAr: 'معدات معامل وأجهزة علمية مستعملة', noteEn: 'Used lab and scientific equipment', url: `https://www.labx.com/search?q=${encodeURIComponent(mMachine.nameEn)}` },
+            ];
+            return (
+              <>
+                <a className="back-link" href={`#/market/${mDept.id}`}>{backArrow} {lang === 'ar' ? mDept.nameAr : mDept.nameEn}</a>
+                <header className="dept-head">
+                  {mMachine.photo
+                    ? <span className="mach-hero" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${mMachine.photo}`} alt="" /></span>
+                    : <span className="tile-icon" aria-hidden="true">{deptIcons[mDept.id]}</span>}
+                  <div>
+                    <h1 className="dept-title">{lang === 'ar' ? mMachine.nameAr : mMachine.nameEn}</h1>
+                    <p className="dept-blurb">{lang === 'ar' ? mMachine.detailAr : mMachine.detailEn}</p>
+                    {mMachine.creditEn && <p className="mach-credit">{lang === 'ar' ? mMachine.creditAr : mMachine.creditEn}</p>}
+                  </div>
+                </header>
+                <h2 className="site-h2">{t.marketNewHeading}</h2>
+                <div className="picker">
+                  {mMachine.brandIds.map((id) => {
+                    const b = brands[id];
+                    if (!b) return null;
+                    return (
+                      <div key={id} className="picker-row picker-row-split">
+                        <a className="picker-row-main" href={`#/dept/${mDept.id}/m${mIdxN}/${id}`}>
+                          {b.logo
+                            ? <span className="picker-tile logo-tile" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${b.logo}`} alt="" loading="lazy" /></span>
+                            : <span className="picker-tile mono" aria-hidden="true">{monogram(b.name)}</span>}
+                          <span className="picker-name">{b.name}</span>
+                          <span className="picker-sub"><Flag en={b.countryEn} inline />{lang === 'ar' ? b.country : b.countryEn}</span>
+                        </a>
+                        <a className="price-btn" href={priceLink(b)} target="_blank" rel="noreferrer">{t.requestPrice}</a>
+                      </div>
+                    );
+                  })}
+                </div>
+                <h2 className="site-h2">{t.marketUsedHeading}</h2>
+                <div className="picker">
+                  {usedLinks.map((u) => (
+                    <a key={u.name} className="picker-row" href={u.url} target="_blank" rel="noreferrer">
+                      <span className="picker-tile mono" aria-hidden="true">{monogram(u.name)}</span>
+                      <span className="picker-name">{u.name}</span>
+                      <span className="picker-sub">{lang === 'ar' ? u.noteAr : u.noteEn}</span>
+                      <span className="picker-chev" aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+                <p className="news-note">{t.marketUsedNote}</p>
+              </>
+            );
+          }
+          if (mDept) {
+            return (
+              <>
+                <a className="back-link" href="#/market">{backArrow} {t.marketTileName}</a>
+                <header className="dept-head">
+                  <span className="tile-icon" aria-hidden="true">{deptIcons[mDept.id]}</span>
+                  <div>
+                    <h1 className="dept-title">{lang === 'ar' ? mDept.nameAr : mDept.nameEn} <span className="phc-dept-count">{t.machines(num(mDept.items.length))}</span></h1>
+                  </div>
+                </header>
+                <div className="picker">
+                  {mDept.items.map((it, i) => (
+                    <a key={i} className="picker-row" href={`#/market/${mDept.id}/m${i}`}>
+                      {it.photo
+                        ? <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${it.photo}`} alt="" loading="lazy" /></span>
+                        : <span className="picker-tile" aria-hidden="true">{'\u2699\ufe0f'}</span>}
+                      <span className="picker-name">{lang === 'ar' ? it.nameAr : it.nameEn}</span>
+                      <span className="picker-sub">{lang === 'ar' ? it.detailAr : it.detailEn}</span>
+                      <span className="picker-count">{t.brandsCount(num(it.brandIds.length))}</span>
+                      <span className="picker-chev" aria-hidden="true">{chev}</span>
+                    </a>
+                  ))}
+                </div>
+              </>
+            );
+          }
+          return (
+            <>
+              <a className="back-link" href="#/">{backArrow} {t.back}</a>
+              <header className="dept-head">
+                <span className="tile-icon" aria-hidden="true">{deptIcons.market}</span>
+                <div>
+                  <h1 className="dept-title">{t.marketTileName} <span className="phc-dept-count">{t.machines(num(total))}</span></h1>
+                </div>
+              </header>
+              <Callout title={t.marketCalloutTitle}>{t.marketCallout}</Callout>
+              <div className="picker">
+                {departments.map((d) => (
+                  <a key={d.id} className="picker-row" href={`#/market/${d.id}`}>
+                    <span className="picker-tile mach-thumb" aria-hidden="true"><img src={`${import.meta.env.BASE_URL}${sectionPhotos[d.id]}`} alt="" loading="lazy" /></span>
+                    <span className="picker-name">{lang === 'ar' ? d.nameAr : d.nameEn}</span>
+                    <span className="picker-count">{t.machines(num(d.items.length))}</span>
                     <span className="picker-chev" aria-hidden="true">{chev}</span>
                   </a>
                 ))}
@@ -879,7 +1143,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="site-footer">{t.closing}</footer>
+      <footer className="site-footer">{t.closing}<br /><span className="footer-credit">{t.photosCredit}</span></footer>
     </div>
   );
 }
