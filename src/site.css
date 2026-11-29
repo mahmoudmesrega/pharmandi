@@ -579,3 +579,5 @@ a:hover { text-decoration: underline; }
   cursor: pointer; font-family: inherit; text-decoration: underline;
 }
 .auth-cancel:hover { color: var(--text); }
+
+.auth-modal-note { font-size: 12px; opacity: 0.85; border-top: 1px solid var(--line); padding-top: 10px; }
