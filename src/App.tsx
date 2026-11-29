@@ -3,13 +3,14 @@ import { Callout, Caption, TextField } from './components';
 import { departments, Dept } from './data';
 import { brands, Brand } from './brands';
 import { companies, companyCountries } from './companies';
-import { boards, roleFamilies, employerContact, featuredSlots, jobPosts } from './jobs';
+import { boards, roleFamilies, jobPosts } from './jobs';
 import { apis, apiGroups, apiMakers, usdText, FX } from './apis';
 import newsJson from './news.json';
 type Lang = 'en' | 'ar';
 
-type NewsItem = { title: string; link: string; source: string; sourceAr: string; date: string };
+type NewsItem = { titleAr: string; titleEn: string; link: string; source: string; sourceAr: string; date: string };
 const news = newsJson as { generatedAt: string; items: NewsItem[] };
+const newsTitle = (it: NewsItem, lang: Lang) => (lang === 'ar' ? it.titleAr || it.titleEn : it.titleEn || it.titleAr);
 
 const norm = (s: string) => s
   .toLowerCase()
@@ -53,6 +54,7 @@ const deptIcons: Record<string, string> = {
   companies: '🏢',
   jobs: '💼',
   apis: '⚗️',
+  news: '📰',
 };
 
 const strings = {
@@ -62,6 +64,7 @@ const strings = {
     navCompanies: 'Companies',
     navJobs: 'Jobs',
     navApis: 'APIs',
+    navNews: 'News',
     tickerLabel: 'Industry news',
     heroTag: 'Bilingual directory · verified brands · updated regularly',
     heroTitleA: 'Pharmandi',
@@ -99,12 +102,12 @@ const strings = {
     supplierFallback: 'Verified IndiaMART supplier',
     groupAll: 'All groups',
     noPriceCallout: 'No verified public wholesale price is published for this material. Request a quote from the major manufacturers below; a price appears here once a public source is found.',
-    employersTitle: 'For employers',
-    employersText: 'Hiring technicians, pharmacists or chemists? Put your openings in front of a pharma-only audience: equipment buyers, engineers and pharmacists across Egypt and the Gulf.',
-    employersCta: 'Post a job with us',
-    employersPending: 'Employer contact channel opens with the site\u2019s official contact address.',
-    featuredTitle: 'Featured employers',
-    featuredPlaceholder: 'Your company here',
+    newsTileName: 'News',
+    newsCount: (n: string) => `${n} headlines`,
+    jobsCountriesHeading: 'Company careers pages by country',
+    companiesInCountry: (n: string) => `${n} companies`,
+    familyOpenings: 'Verified openings in this family',
+    careersInCountry: 'Official careers and application pages of companies in this country.',
     companiesTileBlurb: 'Real manufacturers across 16 countries to send your CV to.',
     machines: (n: string) => `${n} machines`,
     companiesCount: (n: string) => `${n} companies`,
@@ -143,6 +146,7 @@ const strings = {
     navCompanies: 'الشركات',
     navJobs: 'التوظيف',
     navApis: 'المواد الفعالة',
+    navNews: 'الأخبار',
     tickerLabel: 'أخبار الصناعة',
     heroTag: 'دليل ثنائي اللغة · ماركات موثقة · يتحدث باستمرار',
     heroTitleA: 'فارماندي',
@@ -180,12 +184,12 @@ const strings = {
     supplierFallback: 'مورد موثق على IndiaMART',
     groupAll: 'كل المجموعات',
     noPriceCallout: 'لم نجد سعر جملة منشورًا موثقًا لهذه المادة. يمكن طلب عرض سعر من كبار المصنعين أدناه، وسيظهر السعر هنا عند توفر مصدر منشور.',
-    employersTitle: 'لأصحاب الشركات',
-    employersText: 'بتدوّر على فنيين أو صيادلة أو كيميائيين؟ انشر وظايفك قدام جمهور متخصص في الدواء بس: مهندسين وصيادلة ومسؤولي شراء في مصر والخليج.',
-    employersCta: 'انشر وظيفة معانا',
-    employersPending: 'قناة التواصل مع الشركات هتتفتح مع العنوان الرسمي للموقع.',
-    featuredTitle: 'شركات مميزة',
-    featuredPlaceholder: 'شركتك هنا',
+    newsTileName: 'الأخبار',
+    newsCount: (n: string) => `${n} خبر`,
+    jobsCountriesHeading: 'صفحات التوظيف الرسمية حسب الدولة',
+    companiesInCountry: (n: string) => `${n} شركة`,
+    familyOpenings: 'وظايف موثقة في المجال ده',
+    careersInCountry: 'صفحات التوظيف والتقديم الرسمية للشركات في الدولة دي.',
     companiesTileBlurb: 'شركات تصنيع حقيقية في ١٦ دولة لتقدّم لها بسيرتك.',
     machines: (n: string) => `${n} معدة`,
     companiesCount: (n: string) => `${n} شركة`,
@@ -220,15 +224,16 @@ const strings = {
   },
 } as const;
 
-type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string } | { page: 'jobs'; family?: string; q?: string } | { page: 'apis'; api?: string };
+type Route = { page: 'home' } | { page: 'dept'; id: string; country?: string; brand?: string; q?: string } | { page: 'companies'; q?: string } | { page: 'jobs'; family?: string; countryKey?: string; q?: string } | { page: 'apis'; api?: string } | { page: 'news' };
 
 function parseRoute(hash: string): Route {
   const m = hash.match(/^#\/dept\/([a-z]+)(?:\/([^/?]+))?(?:\/([^/?]+))?(?:\?q=(.*))?$/);
   if (m && departments.some((d) => d.id === m![1])) return { page: 'dept', id: m![1], country: m![2], brand: m![3], q: m![4] ? decodeURIComponent(m![4]) : undefined };
   const cm = hash.match(/^#\/companies(?:\?q=(.*))?$/);
   if (cm) return { page: 'companies', q: cm[1] ? decodeURIComponent(cm[1]) : undefined };
-  const jm = hash.match(/^#\/jobs(?:\/([a-z-]+))?(?:\?q=(.*))?$/);
-  if (jm) return { page: 'jobs', family: jm[1], q: jm[2] ? decodeURIComponent(jm[2]) : undefined };
+  const jm = hash.match(/^#\/jobs(?:\/(family|country)\/([a-z0-9-]+))?(?:\?q=(.*))?$/);
+  if (jm) return { page: 'jobs', family: jm[1] === 'family' ? jm[2] : undefined, countryKey: jm[1] === 'country' ? jm[2] : undefined, q: jm[3] ? decodeURIComponent(jm[3]) : undefined };
+  if (hash === '#/news') return { page: 'news' };
   const am = hash.match(/^#\/apis(?:\/([a-z-]+))?$/);
   if (am) return { page: 'apis', api: am[1] };
   return { page: 'home' };
@@ -271,7 +276,7 @@ function Ticker({ lang }: { lang: Lang }) {
       {seq.map((it, i) => (
         <a key={i} className="tk-item" href={it.link} target="_blank" rel="noreferrer" tabIndex={key === 'b' ? -1 : 0}>
           <span className="tk-src">{lang === 'ar' ? it.sourceAr : it.source}</span>
-          <span className="tk-title">{it.title}</span>
+          <span className="tk-title">{newsTitle(it, lang)}</span>
         </a>
       ))}
     </div>
@@ -306,6 +311,7 @@ function Nav({ lang, route, onLang }: { lang: Lang; route: Route; onLang: (l: La
         <a className={`site-nav-link${route.page === 'apis' ? ' is-active' : ''}`} href="#/apis">{t.navApis}</a>
         <a className={`site-nav-link${route.page === 'jobs' ? ' is-active' : ''}`} href="#/jobs">{t.navJobs}</a>
         <a className={`site-nav-link${route.page === 'companies' ? ' is-active' : ''}`} href="#/companies">{t.navCompanies}</a>
+        <a className={`site-nav-link${route.page === 'news' ? ' is-active' : ''}`} href="#/news">{t.navNews}</a>
       </div>
       <div className="phc-lang">
         <button type="button" className={`phc-lang-btn${lang === 'en' ? ' is-selected' : ''}`} onClick={() => onLang('en')}>EN</button>
@@ -391,57 +397,51 @@ export function App() {
 
       <main className="site-main">
         {route.page === 'home' && (
-          <>
-            <section className="hero">
-              <span className="hero-tag">{t.heroTag}</span>
-              <h1 className="hero-title">{t.heroTitleA} <span className="hero-title-b">{t.heroTitleB}</span></h1>
-              <p className="hero-intro">{t.intro}</p>
-            </section>
-
-            <h2 className="site-h2">{t.sectionsHeading}</h2>
-            <div className="tile-grid">
+          <div className="home-layout">
+            <aside className="home-side" aria-label={t.sectionsHeading}>
+              <span className="home-side-title">{t.sectionsHeading}</span>
               {departments.map((d) => (
-                <a key={d.id} className={`tile tile-${d.id}`} href={`#/dept/${d.id}`}>
-                  <span className="tile-icon" aria-hidden="true">{deptIcons[d.id]}</span>
-                  <strong className="tile-name">{lang === 'ar' ? d.nameAr : d.nameEn}</strong>
-                  <span className="tile-count">{t.machines(num(d.items.length))}</span>
-                  <span className="tile-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
+                <a key={d.id} className="side-row" href={`#/dept/${d.id}`}>
+                  <span className="side-icon" aria-hidden="true">{deptIcons[d.id]}</span>
+                  <span className="side-name">{lang === 'ar' ? d.nameAr : d.nameEn}</span>
+                  <span className="side-count">{t.machines(num(d.items.length))}</span>
+                  <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
                 </a>
               ))}
-              <a className="tile tile-companies" href="#/jobs">
-                <span className="tile-icon" aria-hidden="true">{deptIcons.jobs}</span>
-                <strong className="tile-name">{t.jobsTileName}</strong>
-                <span className="tile-count">{t.jobsFamilies(num(roleFamilies.length))}</span>
-                <span className="tile-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
+              <a className="side-row" href="#/jobs">
+                <span className="side-icon" aria-hidden="true">{deptIcons.jobs}</span>
+                <span className="side-name">{t.jobsTileName}</span>
+                <span className="side-count">{t.jobsFamilies(num(roleFamilies.length))}</span>
+                <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
               </a>
-              <a className="tile tile-companies" href="#/apis">
-                <span className="tile-icon" aria-hidden="true">{deptIcons.apis}</span>
-                <strong className="tile-name">{t.apisTileName}</strong>
-                <span className="tile-count">{t.apisCount(num(apis.length))}</span>
-                <span className="tile-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
+              <a className="side-row" href="#/apis">
+                <span className="side-icon" aria-hidden="true">{deptIcons.apis}</span>
+                <span className="side-name">{t.apisTileName}</span>
+                <span className="side-count">{t.apisCount(num(apis.length))}</span>
+                <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
               </a>
-              <a className="tile tile-companies" href="#/companies">
-                <span className="tile-icon" aria-hidden="true">{deptIcons.companies}</span>
-                <strong className="tile-name">{t.companiesTileName}</strong>
-                <span className="tile-count">{t.companiesCount(num(companies.length))}</span>
-                <span className="tile-open">{t.open} {lang === 'ar' ? '←' : '→'}</span>
+              <a className="side-row" href="#/companies">
+                <span className="side-icon" aria-hidden="true">{deptIcons.companies}</span>
+                <span className="side-name">{t.companiesTileName}</span>
+                <span className="side-count">{t.companiesCount(num(companies.length))}</span>
+                <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
               </a>
+              <a className="side-row" href="#/news">
+                <span className="side-icon" aria-hidden="true">{deptIcons.news}</span>
+                <span className="side-name">{t.newsTileName}</span>
+                <span className="side-count">{t.newsCount(num(news.items.length))}</span>
+                <span className="side-chev" aria-hidden="true">{lang === 'ar' ? '‹' : '›'}</span>
+              </a>
+            </aside>
+            <div className="home-body">
+              <section className="hero">
+                <span className="hero-tag">{t.heroTag}</span>
+                <h1 className="hero-title">{t.heroTitleA} <span className="hero-title-b">{t.heroTitleB}</span></h1>
+                <p className="hero-intro">{t.intro}</p>
+              </section>
+              <Callout title={t.appCalloutTitle}>{t.appCallout}</Callout>
             </div>
-
-            <h2 className="site-h2">{t.newsHeading}</h2>
-            <div className="news-grid">
-              {news.items.slice(0, 6).map((it, i) => (
-                <a key={i} className="news-card" href={it.link} target="_blank" rel="noreferrer">
-                  <span className="news-src">{lang === 'ar' ? it.sourceAr : it.source}</span>
-                  <span className="news-title">{it.title}</span>
-                  <span className="news-date">{new Date(it.date).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' })}</span>
-                </a>
-              ))}
-            </div>
-            <p className="news-note">{t.newsNote(newsDate)}</p>
-
-            <Callout title={t.appCalloutTitle}>{t.appCallout}</Callout>
-          </>
+          </div>
         )}
 
         {route.page === 'dept' && dept && (() => {
@@ -580,11 +580,23 @@ export function App() {
         })()}
 
         {route.page === 'jobs' && (() => {
-          const fam = roleFamilies.find((f) => f.id === route.family);
-          const chev = lang === 'ar' ? '\u2039' : '\u203a';
-          const backArrow = lang === 'ar' ? '\u2192' : '\u2190';
-          const careers = companies.filter((c) => c.careers && (country === 'all' || c.country === country) && (!q || norm(`${c.name} ${c.en} ${c.city} ${c.cityEn}`).includes(q)));
+          const chev = lang === 'ar' ? '‹' : '›';
+          const backArrow = lang === 'ar' ? '→' : '←';
+          const fam = route.family ? roleFamilies.find((f) => f.id === route.family) : undefined;
+          const careersByCountry = companyCountries
+            .map((c) => ({ ar: c, en: countryEn[c], rows: companies.filter((x) => x.country === c && x.careers) }))
+            .filter((g) => g.en && g.rows.length > 0)
+            .sort((a, b) => b.rows.length - a.rows.length || a.en.localeCompare(b.en));
+          const openingRow = (j: (typeof jobPosts)[number]) => (
+            <a key={j.id} className="picker-row" href={j.applyUrl} target="_blank" rel="noreferrer">
+              <span className="picker-tile mono" aria-hidden="true">{monogram(j.companyEn)}</span>
+              <span className="picker-name">{lang === 'ar' ? j.titleAr : j.titleEn}</span>
+              <span className="picker-sub">{lang === 'ar' ? j.companyAr : j.companyEn}{' · '}{lang === 'ar' ? j.cityAr : j.cityEn}{' · '}{t.openingVerified} {j.verified}</span>
+              <span className="picker-chev" aria-hidden="true">↗</span>
+            </a>
+          );
           if (fam) {
+            const famJobs = jobPosts.filter((j) => j.family === fam.id);
             return (
               <>
                 <a className="back-link" href="#/jobs">{backArrow} {t.jobsTileName}</a>
@@ -595,6 +607,12 @@ export function App() {
                     <p className="dept-blurb">{t.typicalTitles}: {lang === 'ar' ? fam.titlesAr : fam.titlesEn}</p>
                   </div>
                 </header>
+                {famJobs.length > 0 && (
+                  <>
+                    <h2 className="site-h2">{t.familyOpenings}</h2>
+                    <div className="picker">{famJobs.map(openingRow)}</div>
+                  </>
+                )}
                 <h2 className="site-h2">{t.boardsHeading}</h2>
                 <div className="picker">
                   {boards.map((b) => (
@@ -609,6 +627,34 @@ export function App() {
               </>
             );
           }
+          if (route.countryKey) {
+            const grp = careersByCountry.find((g) => ctryKey(g.en) === route.countryKey);
+            if (grp) {
+              return (
+                <>
+                  <a className="back-link" href="#/jobs">{backArrow} {t.jobsTileName}</a>
+                  <header className="dept-head">
+                    <span className="picker-tile flag" aria-hidden="true"><Flag en={grp.en} /></span>
+                    <div>
+                      <h1 className="dept-title">{lang === 'ar' ? grp.ar : grp.en} <span className="phc-dept-count">{t.companiesInCountry(num(grp.rows.length))}</span></h1>
+                      <p className="dept-blurb">{t.careersInCountry}</p>
+                    </div>
+                  </header>
+                  <div className="picker">
+                    {grp.rows.map((c) => (
+                      <a key={c.en} className="picker-row" href={c.careers} target="_blank" rel="noreferrer">
+                        <span className="picker-tile mono" aria-hidden="true">{monogram(c.en)}</span>
+                        <span className="picker-name">{lang === 'ar' ? c.name : c.en}</span>
+                        <span className="picker-sub">{lang === 'ar' ? c.city : c.cityEn}</span>
+                        <span className="picker-chev" aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                  <p className="news-note">{t.careersNote}</p>
+                </>
+              );
+            }
+          }
           return (
             <>
               <a className="back-link" href="#/">{backArrow} {t.back}</a>
@@ -621,63 +667,54 @@ export function App() {
               </header>
               <Callout title={t.jobsCalloutTitle}>{t.jobsCallout}</Callout>
               <h2 className="site-h2">{t.openingsHeading}</h2>
-              <div className="picker">
-                {jobPosts.map((j) => (
-                  <a key={j.id} className="picker-row" href={j.applyUrl} target="_blank" rel="noreferrer">
-                    <span className="picker-tile mono" aria-hidden="true">{monogram(j.companyEn)}</span>
-                    <span className="picker-name">{lang === 'ar' ? j.titleAr : j.titleEn}</span>
-                    <span className="picker-sub">{lang === 'ar' ? j.companyAr : j.companyEn}{' \u00b7 '}{lang === 'ar' ? j.cityAr : j.cityEn}{' \u00b7 '}{t.openingVerified} {j.verified}</span>
-                    <span className="picker-chev" aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </div>
+              <div className="picker">{jobPosts.map(openingRow)}</div>
               <h2 className="site-h2">{t.roleFamiliesHeading}</h2>
               <div className="picker">
                 {roleFamilies.map((f) => (
-                  <a key={f.id} className="picker-row" href={`#/jobs/${f.id}`}>
+                  <a key={f.id} className="picker-row" href={`#/jobs/family/${f.id}`}>
                     <span className="picker-tile" aria-hidden="true">{f.icon}</span>
                     <span className="picker-name">{lang === 'ar' ? f.nameAr : f.nameEn}</span>
-                    <span className="picker-sub">{lang === 'ar' ? f.titlesAr.split('\u060c')[0] : f.titlesEn.split(',')[0]}</span>
+                    <span className="picker-sub">{lang === 'ar' ? f.titlesAr.split('،')[0] : f.titlesEn.split(',')[0]}</span>
                     <span className="picker-chev" aria-hidden="true">{chev}</span>
                   </a>
                 ))}
               </div>
-              <h2 className="site-h2">{t.employersTitle}</h2>
-              <div className="empstrip">
-                <p className="empstrip-text">{t.employersText}</p>
-                {employerContact
-                  ? <a className="empstrip-cta" href={`mailto:${employerContact}`}>{t.employersCta}</a>
-                  : <span className="empstrip-pending">{t.employersPending}</span>}
-                <div className="empstrip-slots" aria-label={t.featuredTitle}>
-                  {featuredSlots.map((n) => (
-                    <span key={n} className="empstrip-slot">{t.featuredPlaceholder}</span>
-                  ))}
-                </div>
-              </div>
-              <h2 className="site-h2">{t.careersHeading}</h2>
-              <div className="phc-tools">
-                <TextField label={t.searchCompanies} value={query} onChange={setQuery} />
-                <div className="phc-chips" role="tablist" aria-label={lang === 'ar' ? '\u0627\u0644\u062f\u0648\u0644' : 'Countries'}>
-                  <button type="button" className={`phc-chip${country === 'all' ? ' is-selected' : ''}`} onClick={() => setCountry('all')}>{t.allCountries}</button>
-                  {companyCountries.map((c) => (
-                    <button key={c} type="button" className={`phc-chip${country === c ? ' is-selected' : ''}`} onClick={() => setCountry(c)}>
-                      <Flag en={countryEn[c]} inline />{lang === 'ar' ? c : countryEn[c]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              {careers.length === 0 && <Callout title={t.noResults}>{t.noResultsCompanies}</Callout>}
+              <h2 className="site-h2">{t.jobsCountriesHeading}</h2>
               <div className="picker">
-                {careers.map((c) => (
-                  <a key={c.en} className="picker-row" href={c.careers} target="_blank" rel="noreferrer">
-                    <span className="picker-tile mono" aria-hidden="true">{monogram(c.en)}</span>
-                    <span className="picker-name">{lang === 'ar' ? c.name : c.en}</span>
-                    <span className="picker-sub"><Flag en={c.countryEn} inline />{lang === 'ar' ? `${c.country} \u00b7 ${c.city}` : `${c.countryEn} \u00b7 ${c.cityEn}`}</span>
-                    <span className="picker-chev" aria-hidden="true">↗</span>
+                {careersByCountry.map((g) => (
+                  <a key={g.en} className="picker-row" href={`#/jobs/country/${ctryKey(g.en)}`}>
+                    <span className="picker-tile flag" aria-hidden="true"><Flag en={g.en} /></span>
+                    <span className="picker-name">{lang === 'ar' ? g.ar : g.en}</span>
+                    <span className="picker-count">{t.companiesInCountry(num(g.rows.length))}</span>
+                    <span className="picker-chev" aria-hidden="true">{chev}</span>
                   </a>
                 ))}
               </div>
-              <p className="news-note">{t.careersNote}</p>
+            </>
+          );
+        })()}
+
+        {route.page === 'news' && (() => {
+          const backArrow = lang === 'ar' ? '→' : '←';
+          return (
+            <>
+              <a className="back-link" href="#/">{backArrow} {t.back}</a>
+              <header className="dept-head">
+                <span className="tile-icon" aria-hidden="true">{deptIcons.news}</span>
+                <div>
+                  <h1 className="dept-title">{t.newsTileName} <span className="phc-dept-count">{t.newsCount(num(news.items.length))}</span></h1>
+                  <p className="dept-blurb">{t.newsNote(newsDate)}</p>
+                </div>
+              </header>
+              <div className="news-grid">
+                {news.items.map((it, i) => (
+                  <a key={i} className="news-card" href={it.link} target="_blank" rel="noreferrer">
+                    <span className="news-src">{lang === 'ar' ? it.sourceAr : it.source}</span>
+                    <span className="news-title">{newsTitle(it, lang)}</span>
+                    <span className="news-date">{new Date(it.date).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'short' })}</span>
+                  </a>
+                ))}
+              </div>
             </>
           );
         })()}
