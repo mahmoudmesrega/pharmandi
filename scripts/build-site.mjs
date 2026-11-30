@@ -10,7 +10,7 @@ try { items = JSON.parse(readFileSync(root + 'src/news.json', 'utf8')).items ?? 
 // English display names for Arabic-named sources (English mode must not show Arabic).
 const SRC_EN = { 'اليوم السابع - صحة وطب': 'Youm7 - Health', 'اليوم السابع - اقتصاد وبورصة': 'Youm7 - Economy', 'اليوم السابع': 'Youm7', 'جريدة البورصة': 'Al Borsa News', 'هابي جورنال': 'Happy Journal', 'المواطن': 'Almowaten', 'الوطن': 'Elwatan News', 'مباشر': 'Mubasher', 'سكاي نيوز عربية': 'Sky News Arabia', 'CNN بالعربية': 'CNN Arabic', 'هيئة الدواء المصرية': 'Egyptian Drug Authority', 'العربية': 'Al Arabiya', 'المصري اليوم': 'Al-Masry Al-Youm' };
 const enSrc = (x) => (/[\u0600-\u06FF]/.test(x) ? (SRC_EN[x] ?? x) : x);
-const news = items.map((n) => ({ en: n.titleEn, ar: n.titleAr, de: n.titleDe || n.titleEn, link: n.link, src: enSrc(n.source), srcAr: n.sourceAr }));
+const news = items.map((n) => ({ en: n.titleEn, ar: n.titleAr, de: n.titleDe || n.titleEn, link: n.link, date: n.date, src: enSrc(n.source), srcAr: n.sourceAr }));
 const safe = JSON.stringify(news).replace(/</g, '\\u003c');
 let html = readFileSync(root + 'dist/index.html', 'utf8');
 const re = /\/\*NEWS_START\*\/[\s\S]*?\/\*NEWS_END\*\//;
