@@ -130,7 +130,10 @@ for (const it of unique.slice(0, MAX_ITEMS)) {
   } catch (e) { console.warn('translate failed:', e.message); }
   if (!titleAr) titleAr = it.title;
   if (!titleEn) titleEn = it.title;
-  finalItems.push({ titleAr, titleEn, link: it.link, source: it.source, sourceAr: it.sourceAr, date: it.date });
+  let titleDe = '';
+  try { titleDe = await translate(titleEn, 'de'); } catch (e) { console.warn('de translate failed:', e.message); }
+  if (!titleDe) titleDe = titleEn;
+  finalItems.push({ titleAr, titleEn, titleDe, link: it.link, source: it.source, sourceAr: it.sourceAr, date: it.date });
   await sleep(250);
 }
 
