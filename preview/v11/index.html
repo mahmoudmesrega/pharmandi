@@ -295,6 +295,58 @@
     .tile.wide{grid-column:span 1}
     .tile{min-height:160px}
   }
+
+  /* ---------- merged homepage: navy header / closing soon / shop tiles ---------- */
+  header.top{background:var(--teal);border-bottom:0}
+  header.top .wordmark{color:#fff}
+  header.top .wordmark span{color:#9ec2ec}
+  header.top .burger{border-color:rgba(255,255,255,.45);background:transparent;color:#fff}
+  header.top .searchbox{flex:1 1 auto;max-width:640px;background:#fff;border:0;border-radius:999px;
+    box-shadow:0 2px 12px rgba(4,20,44,.22);padding:5px}
+  header.top .searchbox .btn{border-radius:999px}
+  header.top nav.main{margin:0;padding:0 0 10px;background:var(--teal)}
+  header.top nav.main a{color:#e8f0f9}
+  header.top nav.main a:hover{background:rgba(255,255,255,.15);color:#fff}
+  header.top .lang-toggle{border-color:rgba(255,255,255,.5);background:transparent}
+  header.top .lang-toggle button{color:#cfe0f2}
+  header.top .lang-toggle button.on{background:#fff;color:var(--teal-deep)}
+  header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
+  header.top .sell-btn{background:#fff;border-color:#fff;color:var(--teal-deep)}
+  .closing-panel{background:#edf2f8;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .closing-badge{display:inline-flex;align-items:center;gap:7px;background:#c2261b;color:#fff;
+    font-weight:800;font-size:.85rem;border-radius:999px;padding:5px 14px}
+  .closing-item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .closing-item:last-child{border-bottom:0;padding-bottom:2px}
+  .closing-item img{width:88px;height:70px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line)}
+  .closing-item h3{margin:0;font-size:1rem;line-height:1.3}
+  .closing-item .cmeta{color:var(--ink-2);font-size:.86rem;font-weight:600;margin:2px 0}
+  .closing-item .cprice{font-weight:800;color:var(--teal-deep)}
+  .closing-item .count{color:#c2261b;font-weight:800;font-size:.9rem;white-space:nowrap}
+  .closing-all{display:inline-block;margin-top:14px;font-weight:800;color:var(--teal-deep)}
+  .shop-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .shop-tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .2s ease}
+  .shop-tile:hover{border-color:var(--teal)}
+  .shop-tile .ph{aspect-ratio:4/3;overflow:hidden;background:var(--surface-2)}
+  .shop-tile .ph img{width:100%;height:100%;object-fit:cover}
+  .shop-tile .bd{padding:12px 10px 14px;text-align:center}
+  .shop-tile h3{margin:0;font-size:.97rem;font-weight:800;color:var(--teal-deep)}
+  .shop-tile p{margin:2px 0 0;color:var(--ink-2);font-size:.85rem;font-weight:700;min-height:1.25em}
+  .mfr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .mfr-tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 12px;
+    text-align:center;text-decoration:none;color:var(--ink);transition:border-color .2s ease}
+  .mfr-tile:hover{border-color:var(--teal)}
+  .mfr-tile b{display:block;font-size:1.3rem;font-weight:800;color:var(--teal-deep)}
+  .mfr-tile span{color:var(--ink-2);font-weight:700;font-size:.88rem}
+  @media (max-width:1080px){
+    .shop-grid{grid-template-columns:repeat(3,1fr)}
+    .mfr-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    header.top .topbar{flex-wrap:wrap}
+    header.top .searchbox{order:6;flex:1 1 100%;max-width:none}
+    .shop-grid{grid-template-columns:repeat(2,1fr)}
+  }
 </style>
 </head>
 <body>
@@ -304,27 +356,32 @@
     <div class="topbar">
       <button class="burger" id="burger" aria-label="Menu">☰</button>
       <a class="wordmark" href="#top">Pharma<span>ndi</span></a>
-      <nav class="main" id="mainnav">
-        <a href="#marketplace" data-i18n="nav_market">Marketplace</a>
-        <a href="#production" data-i18n="nav_production">Production</a>
-        <a href="#quality" data-i18n="nav_quality">Quality</a>
-        <a href="#supplies" data-i18n="nav_supplies">Supplies &amp; Parts</a>
-        <a href="#companies" data-i18n="nav_companies">Companies</a>
-        <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
-        <a href="#apis" data-i18n="nav_apis">APIs</a>
-        <a href="#approvals" data-i18n="nav_approvals">Approvals</a>
-        <a href="#news" data-i18n="nav_news">News</a>
-      </nav>
+      <div class="searchbox">
+        <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
+        <button class="btn" id="search-btn" data-i18n="search">Search</button>
+        <div class="search-results" id="search-results"></div>
+      </div>
       <div class="top-actions">
         <div class="lang-toggle" role="group" aria-label="Language">
           <button id="lang-en" class="on">EN</button>
           <button id="lang-ar">عربي</button>
         </div>
-        <button class="btn ghost open-postad" style="white-space:nowrap"><span data-i18n="post_ad">Post an ad</span></button>
+        <button class="btn sell-btn open-postad" data-adtype="machine" style="white-space:nowrap"><span data-i18n="sell_btn">Sell</span></button>
         <span class="avatar-chip" id="avatar-chip"><span class="dot" id="avatar-dot">M</span></span>
         <button class="btn" id="signin-btn"><span class="signin-txt" data-i18n="signin">Sign in</span><span aria-hidden="true">→</span></button>
       </div>
     </div>
+    <nav class="main" id="mainnav">
+      <a href="#marketplace" data-i18n="nav_market">Marketplace</a>
+      <a href="#production" data-i18n="nav_production">Production</a>
+      <a href="#quality" data-i18n="nav_quality">Quality</a>
+      <a href="#supplies" data-i18n="nav_supplies">Supplies &amp; Parts</a>
+      <a href="#companies" data-i18n="nav_companies">Companies</a>
+      <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
+      <a href="#apis" data-i18n="nav_apis">APIs</a>
+      <a href="#approvals" data-i18n="nav_approvals">Approvals</a>
+      <a href="#news" data-i18n="nav_news">News</a>
+    </nav>
   </div>
   <div class="ticker" aria-label="Latest news">
     <div class="ticker-track" id="ticker-track"></div>
@@ -338,11 +395,6 @@
       <div>
         <h1 data-i18n="hero_h">Everything a pharma factory needs, <em>in one place</em></h1>
         <p class="lead" data-i18n="hero_p">A marketplace first: buy and sell production machines — new and used, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.</p>
-        <div class="searchbox">
-          <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
-          <button class="btn" id="search-btn" data-i18n="search">Search</button>
-          <div class="search-results" id="search-results"></div>
-        </div>
         <div class="hero-actions">
           <a class="btn" href="#featured" data-i18n="browse_machines">Browse Machines</a>
           <button class="btn ghost open-postad" data-adtype="machine"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="sell_machine">Sell a Machine</span></button>
@@ -354,9 +406,11 @@
           <span><span class="ck">✓</span><span data-i18n="trust_gmp">ISO &amp; GMP Certified</span></span>
         </div>
       </div>
-      <div class="hero-img">
-        <img src="machines/tablet-press.jpg" alt="Rotary tablet press machine in a pharmaceutical factory" />
-      </div>
+      <aside class="closing-panel">
+        <span class="closing-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="closing_h">Closing soon</span></span>
+        <div id="closing-list"></div>
+        <a class="closing-all" href="#marketplace"><span data-i18n="closing_all">View all machines</span> <span aria-hidden="true">→</span></a>
+      </aside>
     </div>
   </div>
 
@@ -374,14 +428,21 @@
     </div>
   </section>
 
-  <!-- BROWSE EQUIPMENT CATEGORIES -->
+  <!-- SHOP BY PHARMA CATEGORY + TOP MANUFACTURERS -->
   <section id="categories" style="padding-top:10px">
     <div class="wrap">
-      <div class="cat-head">
-        <h2 data-i18n="cat_h">Browse Equipment Categories</h2>
-        <p data-i18n="cat_p">Explore categories trusted by pharmaceutical manufacturers worldwide.</p>
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="shop_h">Shop by pharma category</h2>
+        </div>
       </div>
-      <div class="cat-grid" id="cat-grid"></div>
+      <div class="shop-grid" id="shop-grid"></div>
+      <div class="sec-head" style="margin-top:38px">
+        <div>
+          <h2 data-i18n="mfr_h">Top manufacturers on Pharmandi</h2>
+        </div>
+      </div>
+      <div class="mfr-grid" id="mfr-grid"></div>
     </div>
   </section>
 
@@ -998,9 +1059,9 @@ var LANG = 'en';
 var I18N = {
   en:{nav_market:'Marketplace',nav_supplies:'Supplies & Parts',nav_production:'Production',nav_quality:'Quality',nav_companies:'Companies',nav_jobs:'Jobs',nav_apis:'APIs',nav_rnd:'R&D',nav_news:'News',signin:'Sign in',nav_approvals:'Approvals',post_ad:'Post an ad',post_machine_ad:'Post a machine ad',post_job_ad:'Post a job ad',verified:'Verified',pending_badge:'Pending approval',published_badge:'Published',
     approvals_h:'Post an ad — with owner approval',approvals_h_ar:'',approvals_p:'Companies post their own job and machine ads. The first ad from a new company is reviewed by the site owner before it appears. Once a company is verified, its next ads publish immediately — and the owner can remove any ad at any time.',flow1_t:'Company submits',flow1_p:'A job (e.g. needs technicians) or a machine for the Marketplace — new or used, price in USD.',flow2_t:'Owner reviews first ad',flow2_p:'Status: Pending approval. It stays hidden from the public until the owner checks the company is real and approves it.',flow3_t:'Verified = instant',flow3_p:'After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.',demo_note:'Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them. Israel is excluded from all country lists.',demo_note2:'Demo only — not saved permanently. First ad from a new company needs owner approval.',pending_h:'Pending approval',pending_p:'Owner view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.',published_h:'Published ads — owner can remove anytime',published_p:'Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.',approve:'Approve & verify company',reject:'Reject',remove_ad:'Remove ad',no_pending:'No ads waiting for approval right now.',no_published:'No published ads to manage.',postad_p:'For companies only. Jobs go to Pharmandi\u2019s own board. Machines go to the Marketplace (machines only, price in USD).',ad_type:'Ad type',ad_type_job:'Job ad — hiring',ad_type_machine:'Marketplace — machine',ad_cond:'Machine condition',company_name:'Company name',contact_label:'Contact (email or phone)',ad_title:'Ad title',ad_desc:'Description',ad_location:'Location',ad_price:'Price (USD) — machines only',ad_submit:'Submit ad',postad_hint:'Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals — post again with the same company name and it will publish instantly as Verified.',pending_msg:'Pending approval — thank you. Your first ad from this company is waiting for the site owner to verify the company. It is NOT public yet. Once approved, this company becomes Verified and later ads publish instantly.',published_msg:'Published instantly — your company is Verified, so this ad is now live in public listings.',job_label:'Job',machine_label:'Machine',
-    hero_h:'Everything a pharma factory needs, <em>in one place</em>',hero_p:'A marketplace first: buy and sell production machines — new and used, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.',browse_machines:'Browse Machines',sell_machine:'Sell a Machine',feat_h:'Featured Machines',feat_p:'Hand-picked from the Marketplace — new from official makers and dealers, used directly from factories. Every card shows condition, country and a USD price.',feat_all:'See all machines',
+    hero_h:'Everything a pharma factory needs, <em>in one place</em>',hero_p:'A marketplace first: buy and sell production machines — new and used, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.',browse_machines:'Browse Machines',sell_machine:'Sell a Machine',feat_h:'Recently added machines',feat_p:'Hand-picked from the Marketplace — new from official makers and dealers, used directly from factories. Every card shows condition, country and a USD price.',feat_all:'See all machines',
     search_ph:'Search equipment, brands, machines…',search:'Search',stat_machines:'Machines listed',stat_companies:'Companies',stat_countries:'Countries',
-    explore_cat:'Explore Categories',join_brand:'Join as Verified Brand',trust_verified:'Verified Manufacturers',trust_gmp:'ISO & GMP Certified',
+    explore_cat:'Explore Categories',join_brand:'Join as Verified Brand',trust_verified:'Verified sellers',trust_gmp:'ISO & GMP Certified',
     cat_h:'Browse Equipment Categories',cat_p:'Explore categories trusted by pharmaceutical manufacturers worldwide.',
     cat_mixers:'Mixers & Blenders',cat_capsule:'Capsule Fillers',cat_presses:'Tablet Presses',cat_filtration:'Sterile Filtration',cat_packaging:'Packaging Line',cat_dryers:'Dryers',
     tile_market:'Machines only — new & used, priced in USD',tile_production:'Lines & machines by country → brand → model',tile_quality:'Lab equipment & IPC, in one place',tile_supplies:'Wipes, bags, filters, punches & dies',tile_companies:'Browse & learn everything about each company',tile_jobs:'Pharmandi\u2019s own job board',tile_apis:'Supplier directory — price per kg by country',tile_rnd:'Formulation & research services',tile_news:'Egypt & Arab pharma, daily',
@@ -1023,12 +1084,15 @@ var I18N = {
     apply_p:'Your application goes straight to the company, inside Pharmandi.',ap_name:'Full name',ap_msg:'Short cover note',ap_send:'Send application',
     welcome:'Welcome back — you are signed in.',sent:'Application sent to',ref:'Reference',
     part_note_machine:'Complete machine, ready for installation.',part_note_punch:'Punch set only — hardened tool steel, EU / TSM standard.',part_note_dies:'Die set only — matched to your tablet shape & size.',part_note_hopper:'Feed hopper only — stainless steel, GMP finish.',
-    no_results:'No matches — try a machine, API or company name.'},
+    no_results:'No matches — try a machine, API or company name.',
+    sell_btn:'Sell',closing_h:'Closing soon',closes_in:'Closes in',closing_all:'View all machines',
+    shop_h:'Shop by pharma category',tile_fbd:'Fluid Bed Dryers',tile_reactors:'Reactors',tile_lab:'Lab Equipment',
+    machines_word:'machines',items_word:'items',mfr_h:'Top manufacturers on Pharmandi'},
   ar:{nav_market:'الماركت بليس',nav_supplies:'المستلزمات وقطع الغيار',nav_production:'الإنتاج',nav_quality:'الجودة',nav_companies:'الشركات',nav_jobs:'الوظائف',nav_apis:'المواد الفعالة',nav_rnd:'البحث والتطوير',nav_news:'الأخبار',signin:'تسجيل الدخول',nav_approvals:'الموافقات',post_ad:'انشر إعلان',post_machine_ad:'انشر إعلان ماكينة',post_job_ad:'انشر إعلان وظيفة',verified:'موثقة',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
     approvals_h:'انشر إعلان — بموافقة صاحب الموقع',approvals_h_ar:'الموافقات',approvals_p:'الشركات تنشر إعلاناتها بنفسها: وظائف وماكينات. أول إعلان من أي شركة جديدة يراجعه صاحب الموقع قبل ما يظهر. وبعد توثيق الشركة، إعلاناتها اللي بعد كده تنزل على طول — وصاحب الموقع يقدر يشيل أي إعلان في أي وقت.',flow1_t:'الشركة تبعت الإعلان',flow1_p:'وظيفة (مثلاً محتاجة فنيين) أو ماكينة للماركت بليس — جديدة أو مستعملة، والسعر بالدولار.',flow2_t:'صاحب الموقع يراجع أول إعلان',flow2_p:'الحالة: بانتظار الموافقة. الإعلان يفضل مخفي عن الجمهور لحد ما صاحب الموقع يتأكد إن الشركة حقيقية ويوافق.',flow3_t:'الموثقة تنشر فوراً',flow3_p:'بعد الموافقة الشركة تاخد شارة موثقة، وإعلاناتها الجاية تنزل على طول من غير انتظار.',demo_note:'نموذج تجريبي فقط: الإعلانات اللي تبعتها هنا محفوظة في جلسة الصفحة دي بس ومش بتتسجل بشكل دائم. تحديث الصفحة يمسحها. إسرائيل مستبعدة من كل قوائم الدول.',demo_note2:'تجريبي فقط — مش بيتحفظ بشكل دائم. أول إعلان من شركة جديدة يحتاج موافقة صاحب الموقع.',pending_h:'بانتظار الموافقة',pending_p:'عرض صاحب الموقع — الإعلانات دي لسه مش ظاهرة في الوظائف ولا الماركت بليس. وافق عشان تنشر وتوثّق الشركة، أو ارفض عشان تتلغي.',published_h:'الإعلانات المنشورة — صاحب الموقع يقدر يشيل أي إعلان',published_p:'كل إعلان وظيفة أو ماكينة شغال دلوقتي. الشيل من هنا يخفيه من لوحة الوظائف / الماركت بليس على طول في التجربة دي.',approve:'موافقة وتوثيق الشركة',reject:'رفض',remove_ad:'شيل الإعلان',no_pending:'مفيش إعلانات مستنية موافقة دلوقتي.',no_published:'مفيش إعلانات منشورة للإدارة.',postad_p:'للشركات فقط. الوظائف تروح لوحة وظائف فارماندي نفسها. والماكينات تروح الماركت بليس (مكن بس، السعر بالدولار).',ad_type:'نوع الإعلان',ad_type_job:'إعلان وظيفة — تعيين',ad_type_machine:'ماركت بليس — ماكينة',ad_cond:'حالة الماكينة',company_name:'اسم الشركة',contact_label:'التواصل (إيميل أو تليفون)',ad_title:'عنوان الإعلان',ad_desc:'الوصف',ad_location:'المكان',ad_price:'السعر (دولار) — للماكينات فقط',ad_submit:'ابعت الإعلان',postad_hint:'جرّب في التجربة دي: اكتب اسم شركة جديدة عشان تشوف «بانتظار الموافقة»، وبعدين وافق عليها من قسم الموافقات تحت — وانشر تاني بنفس اسم الشركة وهتلاقيه نزل على طول كشركة موثقة.',pending_msg:'بانتظار الموافقة — شكراً لك. أول إعلان من الشركة دي مستني صاحب الموقع يوثّق الشركة. الإعلان لسه مش ظاهر للجمهور. بعد الموافقة الشركة هتبقى موثقة وإعلاناتها الجاية هتنزل فوراً.',published_msg:'نزل على طول — شركتك موثقة، فالإعلان ده بقى ظاهر دلوقتي في القوائم العامة.',job_label:'وظيفة',machine_label:'ماكينة',
-    hero_h:'كل ما يحتاجه مصنع الأدوية، <em>في مكان واحد</em>',hero_p:'الماركت بليس أولاً: بيع وشراء ماكينات الإنتاج — جديدة ومستعملة، والأسعار بالدولار — بالإضافة لأجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.',browse_machines:'تصفح الماكينات',sell_machine:'بيع ماكينة',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماركت بليس — جديد من الشركات والوكلاء الرسميين، ومستعمل مباشرة من المصانع. كل كارت فيه الحالة والدولة والسعر بالدولار.',feat_all:'عرض كل الماكينات',
+    hero_h:'كل ما يحتاجه مصنع الأدوية، <em>في مكان واحد</em>',hero_p:'الماركت بليس أولاً: بيع وشراء ماكينات الإنتاج — جديدة ومستعملة، والأسعار بالدولار — بالإضافة لأجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.',browse_machines:'تصفح الماكينات',sell_machine:'بيع ماكينة',feat_h:'أحدث الماكينات المضافة',feat_p:'مختارات من الماركت بليس — جديد من الشركات والوكلاء الرسميين، ومستعمل مباشرة من المصانع. كل كارت فيه الحالة والدولة والسعر بالدولار.',feat_all:'عرض كل الماكينات',
     search_ph:'ابحث عن معدات أو ماركات أو ماكينات…',search:'بحث',stat_machines:'ماكينة مدرجة',stat_companies:'شركة',stat_countries:'دولة',
-    explore_cat:'استكشف الفئات',join_brand:'انضم كماركة موثّقة',trust_verified:'مصنّعون موثّقون',trust_gmp:'معتمد ISO و GMP',
+    explore_cat:'استكشف الفئات',join_brand:'انضم كماركة موثّقة',trust_verified:'بائعون موثّقون',trust_gmp:'معتمد ISO و GMP',
     cat_h:'تصفح فئات المعدات',cat_p:'استكشف الفئات التي تثق بها مصانع الأدوية حول العالم.',
     cat_mixers:'الخلاطات والمازجات',cat_capsule:'ماكينات تعبئة الكبسولات',cat_presses:'مكابس الأقراص',cat_filtration:'الترشيح المعقّم',cat_packaging:'خطوط التغليف',cat_dryers:'المجففات',
     tile_market:'مكن بس — جديد ومستعمل، بالدولار',tile_production:'خطوط وماكينات حسب الدولة ← الماركة ← الموديل',tile_quality:'أجهزة معامل و IPC في مكان واحد',tile_supplies:'وايبس وأكياس وفلاتر وبنش ودايز',tile_companies:'تصفح واعرف كل حاجة عن كل شركة',tile_jobs:'لوحة وظائف فارماندي نفسها',tile_apis:'دليل مورّدين — السعر للكيلو حسب الدولة',tile_rnd:'خدمات تركيبات وأبحاث',tile_news:'أدوية مصر والوطن العربي، يومياً',
@@ -1051,7 +1115,10 @@ var I18N = {
     apply_p:'طلبك يصل للشركة مباشرة، داخل فارماندي.',ap_name:'الاسم بالكامل',ap_msg:'نبذة قصيرة',ap_send:'إرسال الطلب',
     welcome:'أهلاً بعودتك — تم تسجيل دخولك.',sent:'تم إرسال الطلب إلى',ref:'الرقم المرجعي',
     part_note_machine:'ماكينة كاملة، جاهزة للتركيب.',part_note_punch:'طقم بنش فقط — صلب مقوّى، معيار EU / TSM.',part_note_dies:'طقم دايز فقط — مطابق لشكل وحجم أقراصك.',part_note_hopper:'هوبر تغذية فقط — استانلس بتشطيب GMP.',
-    no_results:'لا توجد نتائج — جرّب اسم ماكينة أو مادة فعالة أو شركة.'}
+    no_results:'لا توجد نتائج — جرّب اسم ماكينة أو مادة فعالة أو شركة.',
+    sell_btn:'بيع',closing_h:'يُغلق قريباً',closes_in:'يُغلق خلال',closing_all:'عرض كل الماكينات',
+    shop_h:'تسوّق حسب فئة الأدوية',tile_fbd:'مجففات الطبقة المميعة',tile_reactors:'المفاعلات',tile_lab:'أجهزة المعامل',
+    machines_word:'ماكينة',items_word:'جهاز',mfr_h:'أهم المصنّعين على فارماندي'}
 };
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
@@ -1066,7 +1133,7 @@ function applyLang(){
   var ph = document.querySelectorAll('[data-i18n-ph]');
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); if(I18N[LANG][k2]) ph[j].setAttribute('placeholder', I18N[LANG][k2]); }
   renderTicker(); renderCountries(); renderBrands(); renderModels();
-  renderCats(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
+  renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
   renderCompanies(); renderJobs(); renderApiCountryOptions(); renderApis(); renderNews(); renderApprovals();
 }
 document.getElementById('lang-en').addEventListener('click', function(){ LANG='en'; applyLang(); });
@@ -1239,6 +1306,65 @@ function renderCats(){
     var title = I18N[LANG][c.key], sub = I18N[other][c.key];
     return '<a class="cat-card" href="'+c.target+'"><div class="ph"><img src="'+c.img+'" alt="'+I18N.en[c.key]+'" loading="lazy" /></div>' +
       '<div class="bd"><h3>'+title+'</h3><p>'+sub+'</p></div></a>';
+  }).join('');
+}
+
+/* ================= CLOSING SOON / SHOP CATEGORIES / MANUFACTURERS ================= */
+function renderClosing(){
+  var box=document.getElementById('closing-list'); if(!box) return;
+  var times={'fette':'02:14:33','romaco':'01:07:12'};
+  var html='';
+  MARKET.forEach(function(m){
+    var key=null;
+    if(m.name.en.indexOf('Fette 2090i')===0) key='fette';
+    else if(m.name.en.indexOf('Romaco Noack')===0) key='romaco';
+    if(!key) return;
+    var co=findCountry(m.code);
+    html += '<div class="closing-item"><img src="'+m.img+'" alt="'+m.name.en+'" loading="lazy" />' +
+      '<div><h3>'+m.name[LANG]+'</h3>' +
+      '<div class="cmeta">'+countryName(co)+(m.year?' · '+m.year:'')+'</div>' +
+      '<div><span class="cprice">'+fmtUSD(m.price)+'</span> &nbsp;<span class="count">'+t('closes_in')+' '+times[key]+'</span></div></div></div>';
+  });
+  box.innerHTML=html;
+}
+function countType(tp){
+  var n=0;
+  Object.keys(CATALOG).forEach(function(c){ CATALOG[c].forEach(function(b){
+    b.models.forEach(function(m){ if(m.type===tp) n++; }); }); });
+  return n;
+}
+function renderShopCats(){
+  var box=document.getElementById('shop-grid'); if(!box) return;
+  var tiles=[
+    {k:'cat_presses',  img:'machines/tablet-press.jpg',    target:'#production', n:countType('press'),   unit:'machines_word'},
+    {k:'cat_capsule',  img:'machines/capsule-filling.jpg',        target:'#production', n:countType('capsule'), unit:'machines_word'},
+    {k:'tile_fbd',     img:'machines/freeze-dryer.jpg',       target:'#production', n:null,                   unit:'machines_word'},
+    {k:'tile_reactors',img:'machines/biosafety.jpg', target:'#production', n:null,                   unit:'machines_word'},
+    {k:'tile_lab',     img:'machines/hplc.jpg',          target:'#quality',    n:LAB.length,             unit:'items_word'}
+  ];
+  box.innerHTML=tiles.map(function(x){
+    var cnt = x.n ? '<p>'+x.n+' '+t(x.unit)+'</p>' : '<p></p>';
+    return '<a class="shop-tile" href="'+x.target+'"><div class="ph"><img src="'+x.img+'" alt="'+I18N.en[x.k]+'" loading="lazy" /></div>' +
+      '<div class="bd"><h3>'+t(x.k)+'</h3>'+cnt+'</div></a>';
+  }).join('');
+}
+function countBrandExact(name){
+  var n=0;
+  Object.keys(CATALOG).forEach(function(c){ CATALOG[c].forEach(function(b){
+    if(b.name===name) n += b.models.length; }); });
+  return n;
+}
+function renderMfrs(){
+  var box=document.getElementById('mfr-grid'); if(!box) return;
+  var brands=[
+    {label:'IMA',   n:countBrandExact('IMA Group')},
+    {label:'Fette', n:countBrandExact('Fette Compacting')},
+    {label:'Bosch', n:0},
+    {label:'Glatt', n:0}
+  ];
+  box.innerHTML=brands.map(function(b){
+    return '<a class="mfr-tile" href="#production"><b>'+b.label+'</b>' +
+      (b.n ? '<span>'+b.n+' '+t('models_word')+'</span>' : '<span></span>') + '</a>';
   }).join('');
 }
 
