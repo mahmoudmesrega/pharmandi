@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Pharmandi — Pharmaceutical Industry, All in One Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#ffffff; --surface:#ffffff; --surface-2:#ffffff; --ink:#0a1e3c; --ink-2:#44597a;
+    --line:#d7e0ec; --teal:#0b3a6e; --teal-deep:#082a52; --teal-soft:#f4f6f8;
+    --amber:#e8a13a; --radius:14px; --shadow:0 10px 30px rgba(8,35,75,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.55}
+  [dir="rtl"] body, body.ar{font-family:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif}
+  img{max-width:100%;display:block}
+  a{color:var(--teal-deep)}
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .wordmark{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .wordmark span{color:var(--teal)}
+  nav.main{display:flex;gap:4px;margin-inline-start:12px;flex-wrap:wrap}
+  nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:9px 13px;border-radius:9px}
+  nav.main a:hover{background:var(--teal-soft)}
+  .top-actions{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+  .lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .lang-toggle button{border:0;background:transparent;padding:6px 14px;font-weight:700;color:var(--ink-2)}
+  .lang-toggle button.on{background:var(--teal);color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1.5px solid var(--teal);
+    background:var(--teal);color:#fff;font-weight:700;padding:9px 18px;text-decoration:none;font-size:.95rem}
+  .btn.ghost{background:transparent;color:var(--teal-deep)}
+  .btn:hover{filter:brightness(1.06)}
+  .burger{display:none;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;
+    width:44px;height:44px;font-size:1.25rem;color:var(--ink)}
+  .avatar-chip{display:none;align-items:center;gap:8px;font-weight:700}
+  .avatar-chip .dot{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-weight:800}
+
+  /* ---------- ticker ---------- */
+  .ticker{background:#ffffff;color:var(--teal-deep);overflow:hidden;position:relative;border-top:1px solid var(--line)}
+  .ticker-track{display:flex;gap:0;width:max-content;animation:tick 240s linear infinite;padding:8px 0}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{color:var(--teal-deep);font-size:.88rem;font-weight:600;
+    padding:2px 26px;white-space:nowrap;border-inline-end:1px solid var(--line)}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  [dir="rtl"] .ticker-track{animation-name:tickr}
+  @keyframes tickr{from{transform:translateX(0)}to{transform:translateX(50%)}}
+  @media (prefers-reduced-motion: reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto}}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);
+    padding:clamp(28px,5vw,64px) 0 clamp(24px,4vw,48px);align-items:center;position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;inset-inline-end:-5%;top:4%;width:47%;height:92%;
+    background:#ffffff;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;opacity:.7}
+  .hero h1{font-size:clamp(1.9rem,4.2vw,3.2rem);line-height:1.12;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero p.lead{color:var(--ink-2);font-size:clamp(1rem,1.4vw,1.15rem);margin:0 0 22px;max-width:34rem}
+  .searchbox{display:flex;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+    padding:6px;box-shadow:var(--shadow);position:relative;max-width:36rem}
+  .searchbox input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 12px;min-width:0}
+  .searchbox input:focus{outline:none}
+  .search-results{position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:none;z-index:30}
+  .search-results.open{display:block}
+  .search-results button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:transparent;
+    padding:12px 14px;text-align:start;color:var(--ink);font-weight:600}
+  .search-results button:hover{background:var(--teal-soft)}
+  .search-results .tag{font-size:.72rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);
+    border-radius:6px;padding:2px 8px;text-transform:uppercase;letter-spacing:.04em}
+  .stats{display:flex;gap:clamp(18px,3vw,40px);margin-top:26px;flex-wrap:wrap}
+  .stats div b{display:block;font-size:1.6rem;font-weight:800;color:var(--teal-deep)}
+  .stats div span{color:var(--ink-2);font-size:.9rem;font-weight:600}
+  .hero-img{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .hero-actions .btn{padding:12px 22px;font-size:1rem}
+  .trust-row{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:22px;color:var(--ink-2);
+    font-size:.9rem;font-weight:700}
+  .trust-row span{display:inline-flex;align-items:center;gap:7px}
+  .trust-row .ck{flex:none;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-size:.68rem}
+
+  /* ---------- categories (mockup) ---------- */
+  .cat-head{text-align:center;max-width:46rem;margin:0 auto 24px}
+  .cat-head h2{font-size:clamp(1.5rem,2.8vw,2.1rem);margin:0;font-weight:800;letter-spacing:-.01em;color:var(--teal-deep)}
+  .cat-head p{margin:6px 0 0;color:var(--ink-2)}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .cat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 4px 16px rgba(8,35,75,.06);text-decoration:none;color:var(--ink);
+    display:flex;flex-direction:column;transition:border-color .2s ease}
+  .cat-card:hover{border-color:var(--teal)}
+  .cat-card .ph{aspect-ratio:16/10;overflow:hidden;background:var(--surface-2)}
+  .cat-card .ph img{width:100%;height:100%;object-fit:cover}
+  .cat-card .bd{padding:16px 18px 18px;text-align:center}
+  .cat-card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--teal-deep)}
+  .cat-card p{margin:3px 0 0;color:var(--ink-2);font-size:.9rem;font-weight:600}
+
+  /* ---------- tiles ---------- */
+  section{padding:clamp(26px,4vw,52px) 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.45rem,2.6vw,2rem);margin:0;font-weight:800;letter-spacing:-.01em}
+  .sec-head p{margin:4px 0 0;color:var(--ink-2);max-width:44rem}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tile{position:relative;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;
+    min-height:190px;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
+  .tile::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(to top,rgba(4,20,44,.84),rgba(4,20,44,.12) 60%)}
+  .tile:hover img{transform:scale(1.05)}
+  .tile .t-in{padding:16px}
+  .tile h3{margin:0;font-size:1.2rem;font-weight:800}
+  .tile p{margin:2px 0 0;font-size:.88rem;opacity:.92}
+  .tile.wide{grid-column:span 2}
+
+  /* ---------- explorer ---------- */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:clamp(18px,3vw,30px)}
+  .steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .steps .st{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink-2);font-size:.92rem}
+  .steps .st .n{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.85rem}
+  .steps .st.on{color:var(--teal-deep)}
+  .steps .st.on .n{background:var(--teal);border-color:var(--teal);color:#fff}
+  .steps .arr{color:var(--line);align-self:center}
+  .step-label{font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-deep);margin:18px 0 10px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--surface);
+    border-radius:999px;padding:8px 16px 8px 10px;font-weight:700;color:var(--ink)}
+  [dir="rtl"] .chip{padding:8px 10px 8px 16px}
+  .chip img{width:30px;height:21px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+  .chip:hover{border-color:var(--teal)}
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .brand{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--surface);
+    border-radius:14px;padding:14px;text-align:start;color:var(--ink);width:100%}
+  .brand:hover{border-color:var(--teal)}
+  .brand.on{border-color:var(--teal);background:var(--teal-soft)}
+  .brand .mono{width:48px;height:48px;border-radius:12px;background:var(--teal-soft);color:var(--teal-deep);
+    display:grid;place-items:center;font-weight:800;font-size:1.05rem;flex:none;border:1px solid var(--line)}
+  .brand.on .mono{background:var(--teal);color:#fff}
+  .brand b{display:block;font-size:1rem}
+  .brand small{color:var(--ink-2);font-weight:600}
+  .part-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+  .part{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-weight:700;color:var(--ink)}
+  .part.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .model-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 4px 16px rgba(8,35,75,.06);display:flex;flex-direction:column}
+  .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--surface-2)}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{margin:0;font-size:1.02rem;font-weight:800}
+  .card p{margin:0;color:var(--ink-2);font-size:.9rem}
+  .card .meta{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .price{font-weight:800;color:var(--teal-deep)}
+  .mini{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+  .link-btn{border:0;background:none;color:var(--teal-deep);font-weight:800;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
+  .empty-note{color:var(--ink-2);font-weight:600;padding:8px 0}
+
+  /* ---------- generic grids ---------- */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .flagline{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.85rem;color:var(--ink-2)}
+  .flagline img{width:24px;height:17px;object-fit:cover;border-radius:3px;border:1px solid var(--line)}
+  .pill{display:inline-block;background:var(--teal-soft);color:var(--teal-deep);font-weight:700;font-size:.78rem;
+    border-radius:999px;padding:3px 10px}
+  .split{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(18px,3vw,36px);align-items:center}
+  .split .ph{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .split .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .checklist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .checklist li{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;font-weight:600}
+  .checklist .ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-size:.8rem;margin-top:1px}
+  .checklist small{display:block;color:var(--ink-2);font-weight:500}
+
+  /* ---------- jobs ---------- */
+  .job{display:flex;flex-direction:column;gap:5px}
+  .job .co{display:flex;align-items:center;gap:10px}
+  .job .mono{width:40px;height:40px;border-radius:10px;background:var(--teal-soft);color:var(--teal-deep);
+    display:grid;place-items:center;font-weight:800;border:1px solid var(--line);flex:none}
+
+  /* ---------- api ---------- */
+  .api-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .api-tools select{font:inherit;font-weight:600;border:1.5px solid var(--line);border-radius:10px;
+    background:var(--surface);color:var(--ink);padding:8px 12px}
+  .seller{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+
+  /* ---------- news ---------- */
+  .news-card h3{font-size:1rem;line-height:1.45}
+  .news-card h3 a{color:inherit;text-decoration:none}.news-card h3 a:hover{text-decoration:underline}
+  .news-card .src{font-size:.8rem;color:var(--ink-2);font-weight:700}
+
+  /* ---------- dialogs ---------- */
+  dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);
+    padding:0;max-width:min(480px,92vw);width:100%;box-shadow:var(--shadow)}
+  dialog::backdrop{background:rgba(4,18,40,.48)}
+  .dlg-in{padding:24px}
+  .dlg-in h3{margin:0 0 6px;font-size:1.3rem;font-weight:800}
+  .dlg-in p{color:var(--ink-2);margin:0 0 16px}
+  .dlg-in label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+  .dlg-in input,.dlg-in textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;
+    padding:10px 12px;background:var(--bg);color:var(--ink)}
+  .dlg-in .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1.5px solid var(--line);
+    background:var(--surface);color:var(--ink);border-radius:10px;padding:11px;font-weight:700}
+  .gbtn:hover{background:var(--surface-2)}
+  .or{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:.85rem;font-weight:700;margin:16px 0 2px}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .x{position:absolute;top:10px;inset-inline-end:10px;border:0;background:transparent;font-size:1.3rem;color:var(--ink-2);width:40px;height:40px}
+  .buy-steps{list-style:none;counter-reset:bs;margin:0;padding:0;display:grid;gap:12px}
+  .buy-steps li{display:flex;gap:12px;font-weight:600}
+  .buy-steps .bn{counter-increment:bs;flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);
+    color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+  .buy-steps .bn::before{content:counter(bs)}
+  .done-msg{display:none;background:var(--teal-soft);border-radius:12px;padding:14px;font-weight:700;color:var(--teal-deep)}
+
+  /* ---------- marketplace & supplies ---------- */
+  .badge{display:inline-block;font-weight:800;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;
+    border-radius:6px;padding:3px 9px;color:#fff}
+  .badge.new{background:var(--teal)} .badge.used{background:var(--amber);color:#3a2703}
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .filter-row .part.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .note-box{background:var(--teal-soft);border-radius:14px;padding:16px 18px;font-weight:600;color:var(--ink)}
+  .note-box b{color:var(--teal-deep)}
+  .subhead{font-size:1.15rem;font-weight:800;margin:26px 0 6px}
+  .subhead-p{color:var(--ink-2);margin:0 0 14px;max-width:46rem}
+
+  /* ---------- post ad & approvals ---------- */
+  .verified-badge{display:inline-flex;align-items:center;gap:5px;background:#f4f6f8;color:#0b3a6e;font-weight:800;font-size:.72rem;border-radius:999px;padding:3px 9px;border:1px solid #c3d4ea}
+  .status-badge{display:inline-block;font-weight:800;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 9px}
+  .status-pending{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+  .status-published{background:var(--teal-soft);color:var(--teal-deep);border:1px solid var(--line)}
+  .flow-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .flow-step{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .flow-step b{display:flex;align-items:center;gap:8px;font-size:.95rem}
+  .flow-step b i{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.85rem;flex:none}
+  .flow-step p{margin:8px 0 0;color:var(--ink-2);font-size:.9rem}
+  .admin-list{display:grid;gap:12px}
+  .admin-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--surface);display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+  .admin-card h4{margin:0;font-size:1rem}
+  .admin-card p{margin:4px 0;color:var(--ink-2);font-size:.9rem}
+  .admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn.small{padding:7px 14px;font-size:.88rem}
+  .btn.danger{background:#b42318;border-color:#b42318;color:#fff}
+  .btn.success{background:#0b3a6e;border-color:#0b3a6e;color:#fff}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .form-grid .full{grid-column:1/-1}
+  .dlg-wide{max-width:min(620px,94vw)}
+  .dlg-in select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+  .demo-note{background:#fff7e6;border:1px solid #fde68a;color:#7a4a00;border-radius:12px;padding:12px 14px;font-weight:700;font-size:.88rem}
+
+  @media (max-width:760px){.flow-steps{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--line);background:var(--surface);margin-top:20px}
+  .foot{display:flex;gap:22px;flex-wrap:wrap;padding:26px 0;align-items:flex-start;justify-content:space-between}
+  .foot nav{display:flex;gap:16px;flex-wrap:wrap}
+  .foot nav a{color:var(--ink-2);text-decoration:none;font-weight:600;padding:6px 2px}
+  .foot small{color:var(--ink-2)}
+
+  @media (max-width:1080px){
+    .tiles,.grid4,.brand-grid,.model-grid{grid-template-columns:repeat(2,1fr)}
+    .grid3,.cat-grid{grid-template-columns:repeat(2,1fr)}
+    .tile.wide{grid-column:span 2}
+  }
+  @media (max-width:760px){
+    .wordmark{font-size:1.2rem}
+    .lang-toggle button{padding:6px 9px}
+    .top-actions{gap:7px}
+    #signin-btn{padding:8px 11px}
+    nav.main{display:none;position:absolute;top:100%;inset-inline:0;background:var(--surface);
+      border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px 16px;gap:2px}
+    nav.main.open{display:flex}
+    nav.main a{padding:12px 10px}
+    .burger{display:grid;place-items:center}
+    header.top .wrap{position:relative}
+    .hero{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .signin-txt{display:none}
+  }
+  @media (max-width:520px){
+    .tiles,.grid4,.grid3,.cat-grid,.brand-grid,.model-grid{grid-template-columns:1fr}
+    .tile.wide{grid-column:span 1}
+    .tile{min-height:160px}
+  }
+
+  /* v12 */
+  nav.main{flex-wrap:nowrap;gap:2px;margin-inline-start:8px}
+  nav.main a{font-size:.9rem;padding:8px 10px;white-space:nowrap}
+  .top-actions{flex-shrink:0}
+  #signin-btn,.open-postad{white-space:nowrap}
+  .topbar{gap:12px}
+  .ph.nophoto{display:grid;place-items:center;background:linear-gradient(135deg,#eef3f9,#dde7f2);color:#5a7090;text-align:center;padding:12px}
+  .ph.nophoto span{font-weight:700;font-size:.85rem;letter-spacing:.02em}
+  .ph.nophoto svg{display:block;margin:0 auto 6px;opacity:.55}
+  .badge.sample{background:#eef1f5;color:#44597a;border:1px solid #cfd8e8}
+  .view-hidden{display:none !important}
+  nav.main a.cur{background:var(--teal);color:#fff}
+  @media (max-width:1240px){ nav.main a{font-size:.85rem;padding:7px 7px} .wordmark{font-size:1.35rem} }
+  footer .foot{padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px)}
+  .illus-tag{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);border:1px solid #cfd8e8;border-radius:999px;font-size:.7rem;font-weight:700;color:#44597a;padding:2px 9px}
+  [dir=rtl] .illus-tag{right:auto;left:8px}
+  .comp-search input{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;font-family:inherit}
+  .comp-tools{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-bottom:16px}
+  .comp-tools .comp-search{flex:1;min-width:240px}
+  .comp-dd{position:relative}
+  .comp-dd-btn{display:flex;align-items:center;gap:10px;height:100%;min-width:240px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
+  .comp-dd-btn .lbl{flex:1;display:flex;align-items:center;gap:8px}
+  .comp-dd-btn img,.comp-dd-menu img{width:22px;height:15px;object-fit:cover;border-radius:2px}
+  .comp-dd-btn .arr{transition:transform .15s}
+  .comp-dd.open .arr{transform:rotate(180deg)}
+  .comp-dd-menu{display:none;position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:100%;max-height:340px;overflow:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(8,35,75,.16);padding:6px;z-index:50}
+  .comp-dd.open .comp-dd-menu{display:block}
+  .comp-dd-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;background:transparent;border-radius:8px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;white-space:nowrap}
+  .comp-dd-menu button:hover{background:var(--teal-soft)}
+  .comp-dd-menu button.sel{background:var(--teal-soft);color:var(--teal-deep);font-weight:800}
+  .comp-count{color:var(--ink-2);font-weight:600;margin-bottom:10px}
+  .chips .chip img{width:20px;height:14px;object-fit:cover;border-radius:2px}
+  .co-card .bd{padding:18px;gap:8px}
+  .co-card h3{font-size:1.05rem}
+  .co-card .co-sub{color:var(--ink-2);font-size:.85rem}
+  .co-card .co-loc{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:.92rem}
+  .co-card .co-loc img{width:20px;height:14px;object-fit:cover;border-radius:2px}
+  .co-card .co-links{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+  .co-card .co-links a{font-weight:700;color:var(--teal-deep);word-break:break-all}
+  .co-card .co-none{color:var(--ink-2);font-size:.88rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <a class="wordmark" href="#top">Pharma<span>ndi</span></a>
+      <nav class="main" id="mainnav">
+        <a href="#marketplace" data-i18n="nav_market">Marketplace</a>
+        <a href="#production" data-i18n="nav_production">Production</a>
+        <a href="#quality" data-i18n="nav_quality">Quality</a>
+        <a href="#supplies" data-i18n="nav_supplies">Supplies &amp; Parts</a>
+        <a href="#companies" data-i18n="nav_companies">Companies</a>
+        <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
+        <a href="#apis" data-i18n="nav_apis">APIs</a>
+        <a href="#news" data-i18n="nav_news">News</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="lang-en" class="on">EN</button>
+          <button id="lang-ar">عربي</button>
+        </div>
+        <button class="btn ghost open-postad" style="white-space:nowrap"><span data-i18n="post_ad">Post an ad</span></button>
+        <span class="avatar-chip" id="avatar-chip"><span class="dot" id="avatar-dot">M</span></span>
+        <button class="btn" id="signin-btn"><span class="signin-txt" data-i18n="signin">Sign in</span><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-label="Latest news">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1 data-i18n="hero_h">Everything a pharma factory needs, <em>in one place</em></h1>
+        <p class="lead" data-i18n="hero_p">A marketplace first: buy and sell used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.</p>
+        <div class="searchbox">
+          <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
+          <button class="btn" id="search-btn" data-i18n="search">Search</button>
+          <div class="search-results" id="search-results"></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn" href="#marketplace" data-i18n="browse_machines">Browse Machines</a>
+          <button class="btn ghost open-postad" data-adtype="machine"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="sell_machine">Sell a Machine</span></button>
+        </div>
+        <div class="trust-row">
+          <span><span class="ck">✓</span><span><b>75</b>&nbsp;<span data-i18n="stat_companies">Companies</span></span></span>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="machines/tablet-press.jpg" alt="Rotary tablet press machine in a pharmaceutical factory" />
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED MACHINES -->
+  <section id="featured" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="feat_h">Featured Machines</h2>
+          <p data-i18n="feat_p">Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.</p>
+        </div>
+        <a class="btn ghost" href="#marketplace" data-i18n="feat_all">See all machines</a>
+      </div>
+      <div class="grid4" id="feat-grid"></div>
+    </div>
+  </section>
+
+  <!-- BROWSE EQUIPMENT CATEGORIES -->
+  <section id="categories" style="padding-top:10px">
+    <div class="wrap">
+      <div class="cat-head">
+        <h2 data-i18n="cat_h">Browse Equipment Categories</h2>
+        <p data-i18n="cat_p">Explore categories trusted by pharmaceutical manufacturers worldwide.</p>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </section>
+
+  <!-- TILES -->
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="tiles">
+        <a class="tile" href="#marketplace">
+          <img src="machines/tablet-press.jpg" alt="Rotary tablet press machine in a factory" />
+          <div class="t-in"><h3 data-i18n="nav_market">Marketplace</h3><p data-i18n="tile_market">Used machines only, priced in USD</p></div>
+        </a>
+        <a class="tile" href="#production">
+          <img src="machines/blister.jpg" alt="Blister packaging machine producing tablet packs" />
+          <div class="t-in"><h3 data-i18n="nav_production">Production</h3><p data-i18n="tile_production">Lines &amp; machines by country → brand → model</p></div>
+        </a>
+        <a class="tile" href="#quality">
+          <img src="machines/hplc.jpg" alt="Quality control analyst weighing a sample in a pharmaceutical laboratory" />
+          <div class="t-in"><h3 data-i18n="nav_quality">Quality</h3><p data-i18n="tile_quality">Lab equipment &amp; IPC, in one place</p></div>
+        </a>
+        <a class="tile" href="#supplies">
+          <img src="machines/mill.jpg" alt="Tablet press punches and dies tooling set" />
+          <div class="t-in"><h3 data-i18n="nav_supplies">Supplies &amp; Parts</h3><p data-i18n="tile_supplies">Wipes, bags, filters, punches &amp; dies</p></div>
+        </a>
+        <a class="tile" href="#apis">
+          <img src="apis/paracetamol.jpg" alt="White active pharmaceutical ingredient powder in a glass dish" />
+          <div class="t-in"><h3>APIs</h3><p data-i18n="tile_apis">Supplier directory — price per kg by country</p></div>
+        </a>
+        <a class="tile" href="#companies">
+          <img src="machines/biosafety.jpg" alt="Pharmaceutical factory cleanroom" />
+          <div class="t-in"><h3 data-i18n="nav_companies">Companies</h3><p data-i18n="tile_companies">Browse &amp; learn everything about each company</p></div>
+        </a>
+        <a class="tile" href="#jobs">
+          <img src="sections/news.jpg" alt="Scientist pipetting samples in a laboratory" />
+          <div class="t-in"><h3 data-i18n="nav_jobs">Jobs</h3><p data-i18n="tile_jobs">Pharmandi's own job board</p></div>
+        </a>
+        <a class="tile" href="#news">
+          <img src="machines/capsule-filling.jpg" alt="Capsule filling machine in production" />
+          <div class="t-in"><h3 data-i18n="nav_news">News</h3><p data-i18n="tile_news">Egypt &amp; Arab pharma, daily</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETPLACE -->
+  <section id="marketplace">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="mkt_h">Marketplace — machines only</h2>
+          <p data-i18n="mkt_p">Buy and sell used production machines and lines, listed directly by factories. Prices are shown only when a seller publishes one; otherwise ask for a quote.</p>
+        </div>
+        <button class="btn open-postad" data-adtype="machine"><span data-i18n="post_machine_ad">Post a machine ad</span> +</button>
+      </div>
+      <div class="grid4" id="mkt-grid"></div>
+      <div class="note-box" style="margin-top:18px" data-i18n="mkt_note"><b>Used has its own home:</b> used machines live only here in the Marketplace — with photos, year, running condition and seller location — so buyers find price and condition fast, without digging through the company directory. Used listings marked Example are placeholders, not real machines for sale.</div>
+    </div>
+  </section>
+
+  <!-- PRODUCTION EXPLORER -->
+  <section id="production">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="prod_h">Production machines — directory</h2>
+          <p data-i18n="prod_p">This is the directory: browse every maker by country, then brand, then model, and learn everything about it — and choose the part you need: the full machine, punches, dies or a hopper. To buy a used machine, head to the Marketplace.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="steps">
+          <span class="st on" id="st1"><span class="n">1</span><span data-i18n="step_country">Country</span></span>
+          <span class="arr">›</span>
+          <span class="st" id="st2"><span class="n">2</span><span data-i18n="step_brand">Brand</span></span>
+          <span class="arr">›</span>
+          <span class="st" id="st3"><span class="n">3</span><span data-i18n="step_model">Model &amp; part</span></span>
+        </div>
+
+        <div class="step-label" data-i18n="step_country">Country</div>
+        <div class="chips" id="country-chips"></div>
+
+        <div class="step-label" data-i18n="step_brand">Brand</div>
+        <div class="brand-grid" id="brand-grid"></div>
+
+        <div class="step-label" data-i18n="step_part">Part type</div>
+        <div class="part-row" id="part-row">
+          <button class="part on" data-part="machine" data-i18n="part_machine">Full machine</button>
+          <button class="part" data-part="punch" data-i18n="part_punch">Punches</button>
+          <button class="part" data-part="dies" data-i18n="part_dies">Dies</button>
+          <button class="part" data-part="hopper" data-i18n="part_hopper">Hopper</button>
+        </div>
+
+        <div class="step-label" data-i18n="step_model">Model &amp; part</div>
+        <div class="model-grid" id="model-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section id="quality">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="qual_h">Quality — lab equipment &amp; IPC</h2>
+          <p data-i18n="qual_p">Everything the quality side of a factory runs on: QC laboratory instruments in one group, and IPC — in-process control instruments used on the production floor — in its own group.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div class="ph"><img src="machines/hplc.jpg" alt="Analyst in a pharmaceutical quality control laboratory" /></div>
+        <div>
+          <ul class="checklist">
+            <li><span class="ck">✓</span><span><span data-i18n="q1">Assay &amp; purity by HPLC / UPLC</span><small data-i18n="q1s">Identity, assay and related substances for APIs and finished products.</small></span></li>
+            <li><span class="ck">✓</span><span><span data-i18n="q2">Dissolution &amp; disintegration testing</span><small data-i18n="q2s">Tablets and capsules tested to pharmacopoeia methods.</small></span></li>
+            <li><span class="ck">✓</span><span><span data-i18n="q3">Microbiology &amp; sterility</span><small data-i18n="q3s">Bioburden, endotoxin and sterility testing for sterile lines.</small></span></li>
+            <li><span class="ck">✓</span><span><span data-i18n="q4">Stability studies</span><small data-i18n="q4s">Long-term and accelerated chambers, ICH conditions.</small></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="subhead" data-i18n="lab_h">Laboratory equipment</h3>
+      <p class="subhead-p" data-i18n="lab_p">Analytical and QC instruments — browse by type, then brand and model, the same way as production machines.</p>
+      <div class="grid4" id="lab-grid"></div>
+
+      <h3 class="subhead" data-i18n="ipc_h">IPC — in-process control</h3>
+      <p class="subhead-p" data-i18n="ipc_p">Instruments that check the product while it is being made, on the line: weight, hardness, metal detection and visual inspection.</p>
+      <div class="grid4" id="ipc-grid"></div>
+
+      <div class="note-box" style="margin-top:18px" data-i18n="qual_note"><b>Lab equipment lives here, in Quality:</b> laboratory instruments are browsed in this section only — they are not sold in the machines Marketplace.</div>
+    </div>
+  </section>
+
+  <!-- SUPPLIES & SPARE PARTS -->
+  <section id="supplies">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="sup_h">Supplies &amp; spare parts</h2>
+          <p data-i18n="sup_p">The everyday consumables a factory keeps reordering — cleanroom wipes and gauze for machine cleaning, sterile bags, filters — plus the spare parts machines wear out: punches, dies, screens and hoppers.</p>
+        </div>
+      </div>
+      <div class="grid4" id="supply-grid"></div>
+    </div>
+  </section>
+
+  <!-- COMPANIES -->
+  <section id="companies">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="comp_h">Pharma companies</h2>
+          <p data-i18n="comp_p2">Real medicine manufacturers across 16 countries to send your CV to.</p>
+        </div>
+      </div>
+      <div class="note-box" style="margin-bottom:16px" data-i18n="comp_note">Real medicine manufacturers (not distributors) across 16 countries. Emails and links are taken from each company's official website; where a company publishes no verified email, its official application or contact page is linked instead.</div>
+      <div class="comp-tools">
+        <div class="comp-search"><input id="comp-q" type="search" data-i18n-ph="comp_search" placeholder="Search a company or city" autocomplete="off" /></div>
+        <div class="comp-dd" id="comp-dd"></div>
+      </div>
+      <div class="comp-count" id="comp-count"></div>
+      <div class="grid3" id="company-grid"></div>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section id="jobs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="jobs_h">Jobs</h2>
+          <p data-i18n="jobs_p">Posted directly on Pharmandi by the companies themselves — apply here, no outside job sites.</p>
+        </div>
+        <button class="btn open-postad" data-adtype="job"><span data-i18n="post_job_ad">Post a job ad</span> +</button>
+      </div>
+      <div class="grid3" id="job-grid"></div>
+    </div>
+  </section>
+
+  <!-- POST AN AD + APPROVALS -->
+  <section id="approvals" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2><span data-i18n="approvals_h">Post an ad — with owner approval</span> · <span data-i18n="approvals_h_ar">الموافقات</span></h2>
+          <p data-i18n="approvals_p">Companies post their own job and machine ads. The first ad from a new company is reviewed by the site owner before it appears. Once a company is verified, its next ads publish immediately — and the owner can remove any ad at any time.</p>
+        </div>
+        <button class="btn open-postad"><span data-i18n="post_ad">Post an ad</span> · <span>انشر إعلان</span></button>
+      </div>
+
+      <div class="flow-steps">
+        <div class="flow-step"><b><i>1</i><span data-i18n="flow1_t">Company submits</span></b><p data-i18n="flow1_p">A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.</p></div>
+        <div class="flow-step"><b><i>2</i><span data-i18n="flow2_t">Owner reviews first ad</span></b><p data-i18n="flow2_p">Status: Pending approval. It stays hidden from the public until the owner checks the company is real and approves it.</p></div>
+        <div class="flow-step"><b><i>3</i><span data-i18n="flow3_t">Verified = instant</span></b><p data-i18n="flow3_p">After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.</p></div>
+      </div>
+
+      <div class="demo-note" data-i18n="demo_note">Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them. Israel is excluded from all country lists.</div>
+
+      <h3 class="subhead" style="margin-top:28px"><span data-i18n="pending_h">Pending approval</span> <span class="status-badge status-pending" id="pending-count">0</span></h3>
+      <p class="subhead-p" data-i18n="pending_p">Owner view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.</p>
+      <div class="admin-list" id="pending-list"></div>
+
+      <h3 class="subhead" data-i18n="published_h">Published ads — owner can remove anytime</h3>
+      <p class="subhead-p" data-i18n="published_p">Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.</p>
+      <div class="admin-list" id="published-list"></div>
+    </div>
+  </section>
+
+  <!-- APIS -->
+  <section id="apis">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="api_h">APIs &amp; raw materials</h2>
+          <p data-i18n="api_p">Real powder, named sellers, and prices quoted in USD. Filter sellers by country to compare India, China, Egypt and more.</p>
+        </div>
+        <div class="api-tools">
+          <label for="api-country" class="mini" data-i18n="api_filter">Seller country</label>
+          <select id="api-country">
+            <option value="all" data-i18n="api_all">All countries</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3" id="api-grid"></div>
+    </div>
+  </section>
+
+  <!-- R&D -->
+  <section id="rnd">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="rnd_h">Research &amp; development</h2>
+          <p data-i18n="rnd_p">Formulation development, bioequivalence and technology transfer — from lab bench to production line.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <ul class="checklist">
+            <li><span class="ck">✓</span><span><span data-i18n="r1">Formulation development</span><small data-i18n="r1s">Tablets, capsules, syrups and sterile products, lab to pilot scale.</small></span></li>
+            <li><span class="ck">✓</span><span><span data-i18n="r2">Bioequivalence studies</span><small data-i18n="r2s">Study design and accredited centres across Egypt and the region.</small></span></li>
+            <li><span class="ck">✓</span><span><span data-i18n="r3">Scale-up &amp; tech transfer</span><small data-i18n="r3s">Process validation batches and documentation for registration files.</small></span></li>
+          </ul>
+        </div>
+        <div class="ph"><img src="sections/news.jpg" alt="Scientist pipetting into test tubes during pharmaceutical research" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="news_h">Pharma news</h2>
+          <p data-i18n="news_p">Factories, medicines and markets across Egypt and the Arab world, updated daily.</p>
+        </div>
+      </div>
+      <div class="grid3" id="news-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="wordmark" href="#top" style="font-size:1.3rem">Pharma<span>ndi</span></a>
+      <br /><small data-i18n="foot_note">Equipment, people and jobs for the pharmaceutical industry.</small>
+    </div>
+    <nav>
+      <a href="#marketplace" data-i18n="nav_market">Marketplace</a>
+      <a href="#production" data-i18n="nav_production">Production</a>
+      <a href="#quality" data-i18n="nav_quality">Quality</a>
+      <a href="#supplies" data-i18n="nav_supplies">Supplies &amp; Parts</a>
+      <a href="#companies" data-i18n="nav_companies">Companies</a>
+      <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
+      <a href="#apis">APIs</a>
+      <a href="#rnd" data-i18n="nav_rnd">R&amp;D</a>
+      <a href="#approvals" data-i18n="nav_approvals">Approvals</a>
+      <a href="#news" data-i18n="nav_news">News</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- SIGN IN -->
+<dialog id="signin-dlg" aria-labelledby="signin-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="signin-title" data-i18n="signin_h">Welcome to Pharmandi</h3>
+    <p data-i18n="signin_p">One tap with Google, or use your email.</p>
+    <button class="gbtn" id="google-btn">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      <span data-i18n="google_btn">Continue with Google</span>
+    </button>
+    <div class="or"><span data-i18n="or">or</span></div>
+    <form id="email-form" method="dialog">
+      <label for="em" data-i18n="email">Email</label>
+      <input id="em" type="email" required autocomplete="email" />
+      <label for="pw" data-i18n="password">Password</label>
+      <input id="pw" type="password" required autocomplete="current-password" />
+      <div class="row">
+        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="signin">Sign in</button>
+      </div>
+    </form>
+    <div class="done-msg" id="signin-done" style="margin-top:16px"></div>
+  </div>
+</dialog>
+
+<!-- BUY -->
+<dialog id="buy-dlg" aria-labelledby="buy-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="buy-title">—</h3>
+    <p data-i18n="buy_p">Buying goes through the manufacturer's official site. Here is exactly how it works:</p>
+    <ol class="buy-steps">
+      <li><span class="bn"></span><span data-i18n="buy1">Open the official company page for this model.</span></li>
+      <li><span class="bn"></span><span data-i18n="buy2">Request a quotation — model, quantity and delivery country.</span></li>
+      <li><span class="bn"></span><span data-i18n="buy3">You receive a proforma invoice in USD with shipping and installation terms.</span></li>
+      <li><span class="bn"></span><span data-i18n="buy4">Pay by bank transfer, then the machine is crated and shipped to your port.</span></li>
+    </ol>
+    <div class="row">
+      <a class="btn" id="buy-link" href="#" target="_blank" rel="noopener" style="flex:1;justify-content:center" data-i18n="buy_btn">Open official site</a>
+      <button class="btn ghost" data-close data-i18n="close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- POST AN AD -->
+<dialog id="postad-dlg" class="dlg-wide" aria-labelledby="postad-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="postad-title"><span data-i18n="post_ad">Post an ad</span> · انشر إعلان</h3>
+    <p data-i18n="postad_p">For companies only. Jobs go to Pharmandi's own board. Machines go to the Marketplace (machines only, price in USD).</p>
+    <div class="demo-note" data-i18n="demo_note2">Demo only — not saved permanently. First ad from a new company needs owner approval.</div>
+    <form id="postad-form" method="dialog">
+      <div class="form-grid">
+        <div>
+          <label for="pa-type" data-i18n="ad_type">Ad type</label>
+          <select id="pa-type">
+            <option value="job" data-i18n="ad_type_job">Job ad — hiring</option>
+            <option value="machine" data-i18n="ad_type_machine">Marketplace — machine</option>
+          </select>
+        </div>
+        <div id="pa-cond-wrap" style="display:none">
+          <label for="pa-cond" data-i18n="ad_cond">Machine condition</label>
+          <select id="pa-cond">
+            <option value="used" data-i18n="mkt_used">Used</option>
+          </select>
+        </div>
+        <div>
+          <label for="pa-company" data-i18n="company_name">Company name</label>
+          <input id="pa-company" required placeholder="e.g. Eva Pharma / Delta Packaging" autocomplete="organization" />
+        </div>
+        <div>
+          <label for="pa-contact" data-i18n="contact_label">Contact (email or phone)</label>
+          <input id="pa-contact" required placeholder="hr@company.com · +20…" autocomplete="email" />
+        </div>
+        <div class="full">
+          <label for="pa-title" data-i18n="ad_title">Ad title</label>
+          <input id="pa-title" required placeholder="e.g. Maintenance Technicians needed / Fette press for sale" />
+        </div>
+        <div class="full">
+          <label for="pa-desc" data-i18n="ad_desc">Description</label>
+          <textarea id="pa-desc" rows="3" required placeholder="Requirements, experience, machine specs, year, condition…"></textarea>
+        </div>
+        <div>
+          <label for="pa-location" data-i18n="ad_location">Location</label>
+          <input id="pa-location" required placeholder="Cairo, Egypt" />
+        </div>
+        <div id="pa-price-wrap" style="display:none">
+          <label for="pa-price" data-i18n="ad_price">Price (USD) — machines only</label>
+          <input id="pa-price" type="number" min="0" step="1" placeholder="45000" />
+        </div>
+      </div>
+      <p class="mini" style="margin-top:12px" data-i18n="postad_hint">Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals below — post again with the same company name and it will publish instantly as Verified.</p>
+      <div class="row">
+        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="ad_submit">Submit ad</button>
+        <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
+      </div>
+    </form>
+    <div class="done-msg" id="postad-done" style="margin-top:16px"></div>
+  </div>
+</dialog>
+
+<!-- APPLY -->
+<dialog id="apply-dlg" aria-labelledby="apply-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="apply-title">—</h3>
+    <p data-i18n="apply_p">Your application goes straight to the company, inside Pharmandi.</p>
+    <form id="apply-form" method="dialog">
+      <label for="ap-name" data-i18n="ap_name">Full name</label>
+      <input id="ap-name" required autocomplete="name" />
+      <label for="ap-email" data-i18n="email">Email</label>
+      <input id="ap-email" type="email" required autocomplete="email" />
+      <label for="ap-msg" data-i18n="ap_msg">Short cover note</label>
+      <textarea id="ap-msg" rows="3"></textarea>
+      <div class="row">
+        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="ap_send">Send application</button>
+      </div>
+    </form>
+    <div class="done-msg" id="apply-done" style="margin-top:16px"></div>
+  </div>
+</dialog>
+
+<script>
+/* ================= DATA ================= */
+var COUNTRIES = [
+  {code:'cn', en:'China',       ar:'الصين'},
+  {code:'it', en:'Italy',       ar:'إيطاليا'},
+  {code:'de', en:'Germany',     ar:'ألمانيا'},
+  {code:'in', en:'India',       ar:'الهند'},
+  {code:'eg', en:'Egypt',       ar:'مصر'},
+  {code:'us', en:'United States', ar:'أمريكا'},
+  {code:'ch', en:'Switzerland', ar:'سويسرا'},
+  {code:'jp', en:'Japan',       ar:'اليابان'},
+  {code:'kr', en:'South Korea', ar:'كوريا الجنوبية'},
+  {code:'es', en:'Spain',       ar:'إسبانيا'}
+];
+function countryName(c){ return LANG==='ar' ? c.ar : c.en; }
+function findCountry(code){ for(var i=0;i<COUNTRIES.length;i++) if(COUNTRIES[i].code===code) return COUNTRIES[i]; return COUNTRIES[0]; }
+
+/* Equipment catalogue: country -> brands -> models (real makers & well-known model lines) */
+var CATALOG = {
+  cn:[
+    {name:'Tianfeng Pharmaceutical Machinery', mono:'TF', models:[
+      {name:'ZP45A Rotary Tablet Press', type:'press', cap:'Up to 243,000 tablets/hour · 100 kN max pressure'},
+      {name:'HSZP Rotary Tablet Press', type:'press', cap:'Pre-pressure & main pressure · GMP design'}]},
+    {name:'Shanghai Tianhe Machinery', mono:'TH', models:[
+      {name:'THZP-37 Rotary Tablet Press', type:'press', cap:'Mid-speed production press for round & shaped tablets'},
+      {name:'THDP Single Punch Press', type:'press', cap:'Lab & pilot batches, single station'}]},
+    {name:'Rich Packing', mono:'RP', models:[
+      {name:'DPP-250 Blister Packaging Machine', type:'blister', cap:'Alu-PVC / Alu-Alu blister lines'},
+      {name:'NJP-1200 Automatic Capsule Filler', type:'capsule', cap:'Up to 72,000 capsules/hour'}]}
+  ],
+  it:[
+    {name:'IMA Group', mono:'IMA', url:'https://www.ima.it', models:[
+      {name:'IMA Active PREXIMA 300', type:'press', cap:'Rotary tablet press, up to 306,000 tablets/hour'},
+      {name:'IMA Safe Capsule Filling', type:'capsule', cap:'High-containment capsule filling & inspection'}]},
+    {name:'Marchesini Group', mono:'MG', url:'https://www.marchesini.com', models:[
+      {name:'Marchesini MA Series Blister Line', type:'blister', cap:'Blister forming, filling & cartoning in one line'},
+      {name:'Marchesini Integra 220', type:'blister', cap:'Robotic blister packaging line'}]},
+    {name:'Romaco', mono:'RO', url:'https://www.romaco.com', models:[
+      {name:'Romaco Kilian KTP 720X', type:'press', cap:'High-speed rotary press, up to 1,020,000 tablets/hour'},
+      {name:'Romaco Noack Blister Machines', type:'blister', cap:'Flexible blister packaging for small & large batches'}]}
+  ],
+  de:[
+    {name:'Fette Compacting', mono:'FC', url:'https://www.fette-compacting.com', models:[
+      {name:'Fette 2090i Tablet Press', type:'press', cap:'Wash-in-place rotary press for fast changeovers'},
+      {name:'Fette FE55 Tablet Press', type:'press', cap:'Up to 616,000 tablets/hour, multi-layer capable'}]},
+    {name:'Syntegon', mono:'SY', url:'https://www.syntegon.com', models:[
+      {name:'Syntegon GKF 2600 Capsule Filler', type:'capsule', cap:'High-speed filling with containment options'},
+      {name:'Syntegon TPR 500 Tablet Press', type:'press', cap:'Up to 564,000 tablets/hour'}]},
+    {name:'GEA', mono:'GEA', url:'https://www.gea.com', models:[
+      {name:'GEA MODUL Q Tablet Press', type:'press', cap:'Exchangeable compression modules, contained production'},
+      {name:'GEA Granulation Line', type:'line', cap:'High-shear granulation to fluid-bed drying'}]}
+  ],
+  in:[
+    {name:'Cadmach Machinery', mono:'CM', models:[
+      {name:'Cadmach Cadpress Rotary Press', type:'press', cap:'Single & double rotary presses for pharma production'},
+      {name:'Cadmach Blister Pack Line', type:'blister', cap:'Alu-Alu & Alu-PVC blister packaging'}]},
+    {name:'ACG', mono:'ACG', url:'https://www.acg-world.com', models:[
+      {name:'ACG Protab Tablet Press', type:'press', cap:'Contained, wash-in-place tablet compression'},
+      {name:'ACG AF Series Capsule Filler', type:'capsule', cap:'Automatic capsule filling up to 400,000/hour'}]},
+    {name:'Karnavati Engineering', mono:'KE', models:[
+      {name:'Karnavati Riddhi Rotary Press', type:'press', cap:'Production rotary tablet presses, D & B tooling'},
+      {name:'Karnavati Capsule Filling Line', type:'capsule', cap:'Semi & fully automatic capsule filling'}]}
+  ],
+  eg:[
+    {name:'Eva Pharma', mono:'EV', url:'https://www.evapharma.com', maker:true, models:[
+      {name:'Solid Dosage Production Line', type:'line', cap:'Tablets & capsules plant, Giza — equipment enquiries via Pharmandi'},
+      {name:'Sterile Filling Line', type:'line', cap:'Aseptic filling suites — equipment enquiries via Pharmandi'}]},
+    {name:'EIPICO', mono:'EI', url:'https://www.eipico.com.eg', maker:true, models:[
+      {name:'Cephalosporin Plant Lines', type:'line', cap:'Dedicated beta-lactam production — enquiries via Pharmandi'},
+      {name:'Blister & Cartoning Lines', type:'blister', cap:'High-volume packaging halls, 10th of Ramadan City'}]}
+  ],
+  us:[
+    {name:'Natoli Engineering', mono:'NA', url:'https://www.natoli.com', models:[
+      {name:'Natoli NP-RD30 Rotary Press', type:'press', cap:'R&D and small-batch rotary tablet press'},
+      {name:'Natoli Tablet Press Tooling', type:'tooling', cap:'Punches & dies manufactured to EU / TSM standards'}]},
+    {name:'Elizabeth Scheu & Kniss', mono:'ES', models:[
+      {name:'Scheu & Kniss Rotary Press Parts', type:'tooling', cap:'OEM punches, dies & press spare parts'},
+      {name:'Scheu & Kniss Rebuilt Presses', type:'press', cap:'Factory-rebuilt rotary tablet presses'}]}
+  ],
+  ch:[
+    {name:'Frewitt', mono:'FR', url:'https://www.frewitt.com', models:[
+      {name:'Frewitt ConWitt Conical Mill', type:'line', cap:'Gentle milling & sieving of dry powders'},
+      {name:'Frewitt HammerWitt', type:'line', cap:'Hammer milling for APIs and excipients'}]}
+  ],
+  jp:[
+    {name:'Freund Corporation', mono:'FC', url:'https://www.freund.co.jp', models:[
+      {name:'Freund Granuformer', type:'line', cap:'Continuous granulation & drying system'},
+      {name:'Freund Film Coating Systems', type:'line', cap:'Pan coating for tablets, aqueous & solvent'}]}
+  ],
+  kr:[
+    {name:'Sejong Pharmatech', mono:'SJ', models:[
+      {name:'Sejong Capsule Filler', type:'capsule', cap:'Automatic capsule filling, GMP design'},
+      {name:'Sejong Blister Machine', type:'blister', cap:'Compact Alu-PVC blister packaging'}]}
+  ],
+  es:[
+    {name:'IMA Iberica / Volpak', mono:'VO', models:[
+      {name:'Volpak Pouching Lines', type:'line', cap:'Flexible pouch packaging for pharma & healthcare'},
+      {name:'IMA Tea & Pharma Packaging', type:'blister', cap:'Cartoning & end-of-line packaging'}]}
+  ]
+};
+var TYPE_IMG = { press:'machines/tablet-press.jpg', blister:'machines/blister.jpg',
+  capsule:'machines/capsule-filling.jpg', line:'machines/biosafety.jpg', tooling:'machines/mill.jpg' };
+var PART_IMG = { machine:null, punch:'machines/mill.jpg', dies:'machines/mill.jpg', hopper:'machines/mixer-granulator.jpg' };
+
+var COMPANIES = [
+  {name:'Eva Pharma', mono:'EV', code:'eg', kind:{en:'Drug manufacturer', ar:'شركة أدوية'}, note:{en:'One of Egypt\u2019s largest makers — solids, sterile and oncology plants.', ar:'من أكبر شركات الأدوية في مصر — مصانع أقراص ومحاليل معقمة وأورام.'}},
+  {name:'Sigma Pharmaceutical', mono:'SI', code:'eg', kind:{en:'Drug manufacturer', ar:'شركة أدوية'}, note:{en:'Egyptian manufacturer known for analgesics and consumer health brands.', ar:'شركة مصرية معروفة بالمسكنات ومنتجات الصحة العامة.'}},
+  {name:'EIPICO', mono:'EI', code:'eg', kind:{en:'Drug manufacturer', ar:'شركة أدوية'}, note:{en:'Egyptian International Pharmaceutical Industries — antibiotics specialist, 10th of Ramadan City.', ar:'الشركة المصرية الدولية للصناعات الدوائية — متخصصة في المضادات الحيوية، العاشر من رمضان.'}},
+  {name:'Amoun Pharmaceutical', mono:'AM', code:'eg', kind:{en:'Drug manufacturer', ar:'شركة أدوية'}, note:{en:'Large Egyptian producer exporting across Africa and the Middle East.', ar:'شركة مصرية كبيرة تصدّر لأفريقيا والشرق الأوسط.'}},
+  {name:'IMA Group', mono:'IMA', code:'it', kind:{en:'Equipment maker', ar:'مصنّع معدات'}, note:{en:'Italian leader in tablet presses, capsule fillers and packaging lines.', ar:'شركة إيطالية رائدة في مكابس الأقراص وماكينات الكبسولات وخطوط التغليف.'}},
+  {name:'Fette Compacting', mono:'FC', code:'de', kind:{en:'Equipment maker', ar:'مصنّع معدات'}, note:{en:'German specialist in high-speed rotary tablet presses.', ar:'شركة ألمانية متخصصة في مكابس الأقراص الدوارة عالية السرعة.'}},
+  {name:'ACG', mono:'ACG', code:'in', kind:{en:'Equipment & capsules', ar:'معدات وكبسولات'}, note:{en:'Indian group for capsule machines, empty capsules and presses.', ar:'مجموعة هندية لماكينات الكبسولات والكبسولات الفارغة والمكابس.'}},
+  {name:'Tianfeng', mono:'TF', code:'cn', kind:{en:'Equipment maker', ar:'مصنّع معدات'}, note:{en:'Chinese maker of rotary tablet presses for every scale.', ar:'شركة صينية لمكابس الأقراص الدوارة بكل الأحجام.'}}
+];
+
+var JOBS = [
+  {title:{en:'Production Manager — Solid Dosage', ar:'مدير إنتاج — أشكال صلبة'}, co:'Eva Pharma', mono:'EV', code:'eg', city:{en:'Giza, Egypt', ar:'الجيزة، مصر'}, type:{en:'Full-time', ar:'دوام كامل'}},
+  {title:{en:'QC Analyst — HPLC', ar:'محلل جودة — HPLC'}, co:'EIPICO', mono:'EI', code:'eg', city:{en:'10th of Ramadan, Egypt', ar:'العاشر من رمضان، مصر'}, type:{en:'Full-time', ar:'دوام كامل'}},
+  {title:{en:'Validation Engineer', ar:'مهندس تحقق (Validation)'}, co:'Sigma Pharmaceutical', mono:'SI', code:'eg', city:{en:'Quesna, Egypt', ar:'قويسنا، مصر'}, type:{en:'Full-time', ar:'دوام كامل'}},
+  {title:{en:'Maintenance Technician — Tablet Presses', ar:'فني صيانة — مكابس أقراص'}, co:'Amoun Pharmaceutical', mono:'AM', code:'eg', city:{en:'El Obour, Egypt', ar:'العبور، مصر'}, type:{en:'Shifts', ar:'ورديات'}},
+  {title:{en:'R&D Formulation Scientist', ar:'باحث تطوير تركيبات'}, co:'Eva Pharma', mono:'EV', code:'eg', city:{en:'Cairo, Egypt', ar:'القاهرة، مصر'}, type:{en:'Full-time', ar:'دوام كامل'}},
+  {title:{en:'Regulatory Affairs Specialist', ar:'أخصائي شؤون تنظيمية'}, co:'Hikma Pharmaceuticals', mono:'HI', code:'eg', city:{en:'Cairo, Egypt', ar:'القاهرة، مصر'}, type:{en:'Hybrid', ar:'هجين'}}
+];
+
+var APIS = [
+  {name:'Paracetamol (Acetaminophen)', cas:'CAS 103-90-2', sellers:[['in','Granules India'],['cn','Hebei Jiheng'],['eg','EIPICO']]},
+  {name:'Ibuprofen', cas:'CAS 15687-27-1', sellers:[['in','IOL Chemicals'],['cn','Shandong Xinhua'],['us','BASF (US plant)']]},
+  {name:'Amoxicillin Trihydrate', cas:'CAS 61336-70-7', sellers:[['in','Aurobindo Pharma'],['cn','Zhuhai United Labs'],['eg','EIPICO']]},
+  {name:'Metformin HCl', cas:'CAS 1115-70-4', sellers:[['in','Exemed Pharma'],['cn','Shouguang Fukang'],['eg','Amoun Pharmaceutical']]},
+  {name:'Omeprazole', cas:'CAS 73590-58-6', sellers:[['in','Biocon'],['es','Esteve'],['cn','Zhejiang Huahai']]},
+  {name:'Ciprofloxacin', cas:'CAS 85721-33-1', sellers:[['in','Aurobindo Pharma'],['cn','Zhejiang Guobang'],['eg','Sigma Pharmaceutical']]}
+];
+
+/*NEWS_START*/var NEWS = [];/*NEWS_END*/
+
+/* Marketplace: machines only — new from makers/dealers, used from factories (sample listings) */
+var MARKET = [
+  {cond:'used', feat:true, img:'machines/press-effervescent.jpg', code:'eg', price:null,
+   name:{en:'Kilian S250 — rotary tablet press', ar:'Kilian S250 — مكبس أقراص دوّار'},
+   meta:{en:'Used · tooling included · Cairo, Egypt', ar:'مستعمل · شامل البنش والدايز · القاهرة، مصر'}},
+  {cond:'used', img:'machines/palletizer.jpg', code:'eg', price:null,
+   name:{en:'Uhlmann UPS 4 — blister packaging line', ar:'Uhlmann UPS 4 — خط تعبئة بليستر'},
+   meta:{en:'Used · Alu-PVC · Alexandria, Egypt', ar:'مستعمل · ألو-PVC · الإسكندرية، مصر'}},
+  {cond:'used', img:null, code:'eg', price:null,
+   name:{en:'Bosch GKF 800 — automatic capsule filler', ar:'Bosch GKF 800 — ماكينة تعبئة كبسولات أوتوماتيك'},
+   meta:{en:'Used · serviced · 6th of October City, Egypt', ar:'مستعمل · صيانة كاملة · مدينة 6 أكتوبر، مصر'}},
+  {cond:'used', feat:true, img:null, code:'eg', price:68500, year:2019,
+   name:{en:'Fette 2090i — rotary tablet press', ar:'Fette 2090i — مكبس أقراص دوّار'},
+   meta:{en:'Used · running in production · Giza, Egypt', ar:'مستعمل · شغّال في الإنتاج · الجيزة، مصر'}},
+  {cond:'used', feat:true, img:'machines/blister.jpg', code:'eg', price:34000, year:2017,
+   name:{en:'Romaco Noack — blister machine', ar:'Romaco Noack — ماكينة بليستر'},
+   meta:{en:'Used · good condition, format parts included · 10th of Ramadan, Egypt', ar:'مستعمل · حالة جيدة، قطع الغيار الخاصة بالفورمات مرفقة · العاشر من رمضان، مصر'}},
+  {cond:'used', img:null, code:'eg', price:21000, year:2016,
+   name:{en:'Sejong — automatic capsule filler', ar:'Sejong — ماكينة تعبئة كبسولات أوتوماتيك'},
+   meta:{en:'Used · serviced before sale · El Obour, Egypt', ar:'مستعمل · صيانة كاملة قبل البيع · العبور، مصر'}},
+  {cond:'used', feat:true, img:null, code:'eg', price:96000, year:2020,
+   name:{en:'Sterile vial filling line — complete', ar:'خط تعبئة فيال معقم — كامل'},
+   meta:{en:'Used · full line, still installed · Badr City, Egypt', ar:'مستعمل · خط كامل، ما زال مركّباً · مدينة بدر، مصر'}}
+];
+
+/* Hero categories (mockup): title in current language, other language as subtitle */
+var CATS = [
+  {key:'cat_mixers',    img:'machines/blender.jpg',      target:'#production'},
+  {key:'cat_capsule',   img:'machines/capsule-filling.jpg',       target:'#production'},
+  {key:'cat_presses',   img:'machines/press-effervescent.jpg',   target:'#production'},
+  {key:'cat_filtration',img:'machines/biosafety.jpg', target:'#quality'},
+  {key:'cat_packaging', img:'machines/palletizer.jpg',        target:'#production'},
+  {key:'cat_dryers',    img:'machines/freeze-dryer.jpg',      target:'#production'}
+];
+
+/* Quality: laboratory equipment + IPC groups */
+var LAB = [
+  {img:'machines/hplc.jpg', name:{en:'HPLC / UPLC Systems', ar:'أجهزة HPLC / UPLC'}, note:{en:'Assay, purity and related substances.', ar:'التركيز والنقاء والشوائب.'}},
+  {img:'machines/dissolution.jpg', name:{en:'Dissolution Testers', ar:'أجهزة اختبار الذوبان'}, note:{en:'Tablets & capsules to pharmacopoeia methods.', ar:'أقراص وكبسولات بطرق دستور الأدوية.'}},
+  {img:'machines/uvvis.jpg', name:{en:'UV-Vis Spectrophotometers', ar:'أجهزة المطياف UV-Vis'}, note:{en:'Identity and assay for raw materials.', ar:'الهوية والتركيز للمواد الخام.'}},
+  {img:'machines/incubator.jpg', name:{en:'Stability Chambers', ar:'غرف الثبات'}, note:{en:'ICH long-term & accelerated conditions.', ar:'شروط ICH طويلة الأجل ومسرّعة.'}}
+];
+var IPC = [
+  {img:'machines/balance.jpg', name:{en:'Tablet Hardness Testers', ar:'أجهزة قياس صلابة الأقراص'}, note:{en:'Hardness, thickness and weight on the line.', ar:'الصلابة والسمك والوزن على الخط.'}},
+  {img:null, name:{en:'Friability & Disintegration', ar:'التفتت والتفكك'}, note:{en:'In-process checks beside the press.', ar:'فحوصات أثناء الإنتاج بجانب المكبس.'}},
+  {img:null, name:{en:'Metal Detectors & Checkweighers', ar:'كشف المعادن ووزن العبوات'}, note:{en:'Rejects contaminated or underweight packs.', ar:'يرفض العبوات الملوثة أو ناقصة الوزن.'}},
+  {img:null, name:{en:'Vision Inspection Systems', ar:'أنظمة الفحص بالكاميرات'}, note:{en:'Print, fill and defect inspection at line speed.', ar:'فحص الطباعة والتعبئة والعيوب بسرعة الخط.'}}
+];
+
+/* Supplies & spare parts */
+var SUPPLIES = [
+  {img:'machines/racking.jpg', name:{en:'Cleanroom wipes & gauze', ar:'وايبس وشاش التنظيف'}, note:{en:'Lint-free wipes and gauze for cleaning machines and cleanrooms between batches.', ar:'وايبس وشاش بدون وبر لتنظيف الماكينات وغرف النظافة بين التشغيلات.'}},
+  {img:'machines/palletizer.jpg', name:{en:'Sterile bags & packaging', ar:'أكياس وتغليف معقم'}, note:{en:'Sterile and cleanroom bags, liners and packaging film for product contact.', ar:'أكياس معقمة وأكياس غرف نظافة وأفلام تغليف ملامسة للمنتج.'}},
+  {img:'machines/sifter.jpg', name:{en:'Filters — HEPA & process', ar:'فلاتر — HEPA وتشغيل'}, note:{en:'HEPA filters for cleanrooms, plus liquid and air process filters.', ar:'فلاتر HEPA لغرف النظافة، وفلاتر سوائل وهواء للتشغيل.'}},
+  {img:'machines/mill.jpg', name:{en:'Punches, dies, screens & hoppers', ar:'بنش ودايز وشاشات وهوبر'}, note:{en:'Press tooling and wear parts, EU / TSM standard, matched to your machine and tablet shape.', ar:'أدوات المكابس وقطع التآكل، معيار EU / TSM، مطابقة لماكينتك وشكل أقراصك.'}}
+];
+
+/* ================= I18N ================= */
+var LANG = 'en';
+var I18N = {
+  en:{nav_market:'Marketplace',nav_supplies:'Supplies & Parts',nav_production:'Production',nav_quality:'Quality',nav_companies:'Companies',nav_jobs:'Jobs',nav_apis:'APIs',nav_rnd:'R&D',nav_news:'News',signin:'Sign in',nav_approvals:'Approvals',post_ad:'Post an ad',post_machine_ad:'Post a machine ad',post_job_ad:'Post a job ad',verified:'Verified',pending_badge:'Pending approval',published_badge:'Published',
+    approvals_h:'Post an ad — with owner approval',approvals_h_ar:'',approvals_p:'Companies post their own job and machine ads. The first ad from a new company is reviewed by the site owner before it appears. Once a company is verified, its next ads publish immediately — and the owner can remove any ad at any time.',flow1_t:'Company submits',flow1_p:'A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.',flow2_t:'Owner reviews first ad',flow2_p:'Status: Pending approval. It stays hidden from the public until the owner checks the company is real and approves it.',flow3_t:'Verified = instant',flow3_p:'After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.',demo_note:'Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them. Israel is excluded from all country lists.',demo_note2:'Demo only — not saved permanently. First ad from a new company needs owner approval.',pending_h:'Pending approval',pending_p:'Owner view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.',published_h:'Published ads — owner can remove anytime',published_p:'Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.',approve:'Approve & verify company',reject:'Reject',remove_ad:'Remove ad',no_pending:'No ads waiting for approval right now.',no_published:'No published ads to manage.',postad_p:'For companies only. Jobs go to Pharmandi\u2019s own board. Machines go to the Marketplace (machines only, price in USD).',ad_type:'Ad type',ad_type_job:'Job ad — hiring',ad_type_machine:'Marketplace — machine',ad_cond:'Machine condition',company_name:'Company name',contact_label:'Contact (email or phone)',ad_title:'Ad title',ad_desc:'Description',ad_location:'Location',ad_price:'Price (USD) — machines only',ad_submit:'Submit ad',postad_hint:'Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals — post again with the same company name and it will publish instantly as Verified.',pending_msg:'Pending approval — thank you. Your first ad from this company is waiting for the site owner to verify the company. It is NOT public yet. Once approved, this company becomes Verified and later ads publish instantly.',published_msg:'Published instantly — your company is Verified, so this ad is now live in public listings.',job_label:'Job',machine_label:'Machine',
+    hero_h:'Everything a pharma factory needs, <em>in one place</em>',hero_p:'A marketplace first: buy and sell used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.',browse_machines:'Browse Machines',sell_machine:'Sell a Machine',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
+    search_ph:'Search equipment, brands, machines…',search:'Search',stat_machines:'Machines listed',stat_companies:'Companies',stat_countries:'Countries',
+    explore_cat:'Explore Categories',join_brand:'Join as Verified Brand',trust_verified:'Verified Manufacturers',trust_gmp:'ISO & GMP Certified',
+    cat_h:'Browse Equipment Categories',cat_p:'Explore categories trusted by pharmaceutical manufacturers worldwide.',
+    cat_mixers:'Mixers & Blenders',cat_capsule:'Capsule Fillers',cat_presses:'Tablet Presses',cat_filtration:'Sterile Filtration',cat_packaging:'Packaging Line',cat_dryers:'Dryers',
+    tile_market:'Used machines only, priced in USD',tile_production:'Lines & machines by country → brand → model',tile_quality:'Lab equipment & IPC, in one place',tile_supplies:'Wipes, bags, filters, punches & dies',tile_companies:'Browse & learn everything about each company',tile_jobs:'Pharmandi\u2019s own job board',tile_apis:'Supplier directory — price per kg by country',tile_rnd:'Formulation & research services',tile_news:'Egypt & Arab pharma, daily',
+    mkt_h:'Marketplace — machines only',mkt_p:'Buy and sell used production machines and lines, listed directly by factories. Prices are shown only when a seller publishes one; otherwise ask for a quote.',mkt_all:'All machines',mkt_new:'New',mkt_used:'Used',mkt_note:'<b>Used has its own home:</b> used machines live only here in the Marketplace — with photos, year, running condition and seller location — so buyers find price and condition fast, without digging through the company directory. Used listings marked Example are placeholders, not real machines for sale.',mkt_view:'View & contact seller',mkt_year:'Year',
+    prod_h:'Production machines — directory',prod_p:'This is the directory: browse every maker by country, then brand, then model, and learn everything about it — and choose the part you need: the full machine, punches, dies or a hopper. To buy a used machine, head to the Marketplace.',
+    step_country:'Country',step_brand:'Brand',step_model:'Model & part',step_part:'Part type',part_machine:'Full machine',part_punch:'Punches',part_dies:'Dies',part_hopper:'Hopper',
+    price_req:'Price on request · USD',how_buy:'How to buy',models_word:'models',
+    qual_h:'Quality — lab equipment & IPC',qual_p:'Everything the quality side of a factory runs on: QC laboratory instruments in one group, and IPC — in-process control instruments used on the production floor — in its own group.',
+    lab_h:'Laboratory equipment',lab_p:'Analytical and QC instruments — browse by type, then brand and model, the same way as production machines.',ipc_h:'IPC — in-process control',ipc_p:'Instruments that check the product while it is being made, on the line: weight, hardness, metal detection and visual inspection.',qual_note:'<b>Lab equipment lives here, in Quality:</b> laboratory instruments are browsed in this section only — they are not sold in the machines Marketplace.',browse:'Browse makers',sup_h:'Supplies & spare parts',sup_p:'The everyday consumables a factory keeps reordering — cleanroom wipes and gauze for cleaning machines, sterile bags, filters — plus the spare parts machines wear out: punches, dies, screens and hoppers.',
+    q1:'Assay & purity by HPLC / UPLC',q1s:'Identity, assay and related substances for APIs and finished products.',q2:'Dissolution & disintegration testing',q2s:'Tablets and capsules tested to pharmacopoeia methods.',q3:'Microbiology & sterility',q3s:'Bioburden, endotoxin and sterility testing for sterile lines.',q4:'Stability studies',q4s:'Long-term and accelerated chambers, ICH conditions.',
+    comp_h:'Pharma companies',comp_p2:'Real medicine manufacturers across 16 countries to send your CV to.',comp_note:'Real medicine manufacturers (not distributors) across 16 countries. Emails and links are taken from each company\u2019s official website; where a company publishes no verified email, its official application or contact page is linked instead.',comp_search:'Search a company or city',comp_all:'All countries',comp_n:'companies',comp_site:'Official website',comp_contact:'Contact page',comp_apply:'Official application page',comp_noemail:'No verified email on its website. Use its official application page.',comp_none:'No company matches your search.',comp_p:'Drug manufacturers and equipment makers, with a strong bench of Egyptian companies.',
+    jobs_h:'Jobs',jobs_p:'Posted directly on Pharmandi by the companies themselves — apply here, no outside job sites.',apply:'Apply',
+    api_h:'APIs & raw materials',api_p:'APIs stay a supplier directory of their own — not the machines marketplace. Real powder, named sellers, and a price per kg in USD quoted per order, with a certificate of analysis and a minimum quantity. Filter sellers by country: India, China, Egypt and more.',api_filter:'Seller country',api_all:'All countries',sellers:'Sellers',quote:'Request USD quote',
+    rnd_h:'Research & development',rnd_p:'Formulation development, bioequivalence and technology transfer — from lab bench to production line.',
+    r1:'Formulation development',r1s:'Tablets, capsules, syrups and sterile products, lab to pilot scale.',r2:'Bioequivalence studies',r2s:'Study design and accredited centres across Egypt and the region.',r3:'Scale-up & tech transfer',r3s:'Process validation batches and documentation for registration files.',
+    news_h:'Pharma news',news_p:'Factories, medicines and markets across Egypt and the Arab world, updated daily.',sample:'Sample headline',
+    foot_note:'Everything a pharmaceutical factory needs, in one place.',
+    signin_h:'Welcome to Pharmandi',signin_p:'One tap with Google, or use your email.',google_btn:'Continue with Google',or:'or',email:'Email',password:'Password',close:'Close',
+    buy_p:'Buying goes through the manufacturer\u2019s official site. Here is exactly how it works:',buy1:'Open the official company page for this model.',buy2:'Request a quotation — model, quantity and delivery country.',buy3:'You receive a proforma invoice in USD with shipping and installation terms.',buy4:'Pay by bank transfer, then the machine is crated and shipped to your port.',buy_btn:'Open official site',
+    apply_p:'Your application goes straight to the company, inside Pharmandi.',ap_name:'Full name',ap_msg:'Short cover note',ap_send:'Send application',
+    welcome:'Welcome back — you are signed in.',sent:'Application sent to',ref:'Reference',
+    part_note_machine:'Complete machine, ready for installation.',part_note_punch:'Punch set only — hardened tool steel, EU / TSM standard.',part_note_dies:'Die set only — matched to your tablet shape & size.',part_note_hopper:'Feed hopper only — stainless steel, GMP finish.',
+    no_results:'No matches — try a machine, API or company name.'},
+  ar:{nav_market:'الماركت بليس',nav_supplies:'المستلزمات وقطع الغيار',nav_production:'الإنتاج',nav_quality:'الجودة',nav_companies:'الشركات',nav_jobs:'الوظائف',nav_apis:'المواد الفعالة',nav_rnd:'البحث والتطوير',nav_news:'الأخبار',signin:'تسجيل الدخول',nav_approvals:'الموافقات',post_ad:'انشر إعلان',post_machine_ad:'انشر إعلان ماكينة',post_job_ad:'انشر إعلان وظيفة',verified:'موثقة',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
+    approvals_h:'انشر إعلان — بموافقة صاحب الموقع',approvals_h_ar:'الموافقات',approvals_p:'الشركات تنشر إعلاناتها بنفسها: وظائف وماكينات. أول إعلان من أي شركة جديدة يراجعه صاحب الموقع قبل ما يظهر. وبعد توثيق الشركة، إعلاناتها اللي بعد كده تنزل على طول — وصاحب الموقع يقدر يشيل أي إعلان في أي وقت.',flow1_t:'الشركة تبعت الإعلان',flow1_p:'وظيفة (مثلاً محتاجة فنيين) أو ماكينة مستعملة للماركت بليس، والسعر بالدولار.',flow2_t:'صاحب الموقع يراجع أول إعلان',flow2_p:'الحالة: بانتظار الموافقة. الإعلان يفضل مخفي عن الجمهور لحد ما صاحب الموقع يتأكد إن الشركة حقيقية ويوافق.',flow3_t:'الموثقة تنشر فوراً',flow3_p:'بعد الموافقة الشركة تاخد شارة موثقة، وإعلاناتها الجاية تنزل على طول من غير انتظار.',demo_note:'نموذج تجريبي فقط: الإعلانات اللي تبعتها هنا محفوظة في جلسة الصفحة دي بس ومش بتتسجل بشكل دائم. تحديث الصفحة يمسحها. إسرائيل مستبعدة من كل قوائم الدول.',demo_note2:'تجريبي فقط — مش بيتحفظ بشكل دائم. أول إعلان من شركة جديدة يحتاج موافقة صاحب الموقع.',pending_h:'بانتظار الموافقة',pending_p:'عرض صاحب الموقع — الإعلانات دي لسه مش ظاهرة في الوظائف ولا الماركت بليس. وافق عشان تنشر وتوثّق الشركة، أو ارفض عشان تتلغي.',published_h:'الإعلانات المنشورة — صاحب الموقع يقدر يشيل أي إعلان',published_p:'كل إعلان وظيفة أو ماكينة شغال دلوقتي. الشيل من هنا يخفيه من لوحة الوظائف / الماركت بليس على طول في التجربة دي.',approve:'موافقة وتوثيق الشركة',reject:'رفض',remove_ad:'شيل الإعلان',no_pending:'مفيش إعلانات مستنية موافقة دلوقتي.',no_published:'مفيش إعلانات منشورة للإدارة.',postad_p:'للشركات فقط. الوظائف تروح لوحة وظائف فارماندي نفسها. والماكينات تروح الماركت بليس (مكن بس، السعر بالدولار).',ad_type:'نوع الإعلان',ad_type_job:'إعلان وظيفة — تعيين',ad_type_machine:'ماركت بليس — ماكينة',ad_cond:'حالة الماكينة',company_name:'اسم الشركة',contact_label:'التواصل (إيميل أو تليفون)',ad_title:'عنوان الإعلان',ad_desc:'الوصف',ad_location:'المكان',ad_price:'السعر (دولار) — للماكينات فقط',ad_submit:'ابعت الإعلان',postad_hint:'جرّب في التجربة دي: اكتب اسم شركة جديدة عشان تشوف «بانتظار الموافقة»، وبعدين وافق عليها من قسم الموافقات تحت — وانشر تاني بنفس اسم الشركة وهتلاقيه نزل على طول كشركة موثقة.',pending_msg:'بانتظار الموافقة — شكراً لك. أول إعلان من الشركة دي مستني صاحب الموقع يوثّق الشركة. الإعلان لسه مش ظاهر للجمهور. بعد الموافقة الشركة هتبقى موثقة وإعلاناتها الجاية هتنزل فوراً.',published_msg:'نزل على طول — شركتك موثقة، فالإعلان ده بقى ظاهر دلوقتي في القوائم العامة.',job_label:'وظيفة',machine_label:'ماكينة',
+    hero_h:'كل ما يحتاجه مصنع الأدوية، <em>في مكان واحد</em>',hero_p:'الماركت بليس أولاً: بيع وشراء ماكينات الإنتاج المستعملة، والأسعار بالدولار — بالإضافة لأجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.',browse_machines:'تصفح الماكينات',sell_machine:'بيع ماكينة',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماكينات المستعملة في الماركت بليس، معروضة مباشرة من المصانع. كل كارت فيه الحالة والدولة.',feat_all:'عرض كل الماكينات',
+    search_ph:'ابحث عن معدات أو ماركات أو ماكينات…',search:'بحث',stat_machines:'ماكينة مدرجة',stat_companies:'شركة',stat_countries:'دولة',
+    explore_cat:'استكشف الفئات',join_brand:'انضم كماركة موثّقة',trust_verified:'مصنّعون موثّقون',trust_gmp:'معتمد ISO و GMP',
+    cat_h:'تصفح فئات المعدات',cat_p:'استكشف الفئات التي تثق بها مصانع الأدوية حول العالم.',
+    cat_mixers:'الخلاطات والمازجات',cat_capsule:'ماكينات تعبئة الكبسولات',cat_presses:'مكابس الأقراص',cat_filtration:'الترشيح المعقّم',cat_packaging:'خطوط التغليف',cat_dryers:'المجففات',
+    tile_market:'ماكينات مستعملة بس، بالدولار',tile_production:'خطوط وماكينات حسب الدولة ← الماركة ← الموديل',tile_quality:'أجهزة معامل و IPC في مكان واحد',tile_supplies:'وايبس وأكياس وفلاتر وبنش ودايز',tile_companies:'تصفح واعرف كل حاجة عن كل شركة',tile_jobs:'لوحة وظائف فارماندي نفسها',tile_apis:'دليل مورّدين — السعر للكيلو حسب الدولة',tile_rnd:'خدمات تركيبات وأبحاث',tile_news:'أدوية مصر والوطن العربي، يومياً',
+    mkt_h:'الماركت بليس — مكن بس',mkt_p:'بيع وشراء ماكينات وخطوط الإنتاج المستعملة، معروضة مباشرة من المصانع. السعر بيظهر بس لما البائع ينشره، غير كده اطلب عرض سعر.',mkt_all:'كل الماكينات',mkt_new:'جديد',mkt_used:'مستعمل',mkt_note:'<b>المستعمل له مكانه لوحده:</b> الماكينات المستعملة موجودة هنا فقط في الماركت بليس — بصور وسنة الصنع وحالة التشغيل ومكان البائع — عشان اللي بيشتري يلاقي السعر والحالة بسرعة، من غير ما يدوّخ في دليل الشركات. الإعلانات المعروضة نماذج لهذا النموذج.',mkt_view:'عرض وتواصل مع البائع',mkt_year:'سنة الصنع',
+    prod_h:'ماكينات الإنتاج — الدليل',prod_p:'ده الدليل: تصفح كل شركة حسب الدولة، ثم الماركة، ثم الموديل، واعرف عنها كل حاجة — واختر القطعة التي تحتاجها: الماكينة كاملة، أو البنش، أو الدايز، أو الهوبر. ولو عاوز تشتري ماكينة مستعملة بعينها، روح الماركت بليس.',
+    step_country:'الدولة',step_brand:'الماركة',step_model:'الموديل والقطعة',step_part:'نوع القطعة',part_machine:'الماكينة كاملة',part_punch:'البنش',part_dies:'الدايز',part_hopper:'الهوبر',
+    price_req:'السعر عند الطلب · دولار',how_buy:'طريقة الشراء',models_word:'موديل',
+    qual_h:'الجودة — أجهزة المعامل والـ IPC',qual_p:'كل ما تشتغل به الجودة في المصنع: أجهزة معامل مراقبة الجودة في مجموعة، والـ IPC — أجهزة القياس أثناء الإنتاج على الخط — في مجموعة لوحدها.',
+    lab_h:'أجهزة المعامل',lab_p:'أجهزة التحليل ومراقبة الجودة — تصفح حسب النوع، ثم الماركة والموديل، بنفس طريقة ماكينات الإنتاج.',ipc_h:'الـ IPC — القياس أثناء الإنتاج',ipc_p:'أجهزة تفحص المنتج وهو بيتصنّع على الخط: الوزن والصلابة وكشف المعادن والفحص بالكاميرات.',qual_note:'<b>أجهزة المعامل مكانها هنا، في الجودة:</b> أجهزة المعامل تُتصفح في هذا القسم فقط — ولا تُباع في ماركت بليس المكن.',browse:'تصفح الشركات',sup_h:'المستلزمات وقطع الغيار',sup_p:'المستلزمات اللي المصنع بيطلبها على طول — وايبس وشاش تنظيف الماكينات، وأكياس معقمة، وفلاتر — وقطع الغيار اللي الماكينات بتستهلكها: بنش ودايز وشاشات وهوبر.',
+    q1:'التحليل والنقاء بـ HPLC / UPLC',q1s:'الهوية والتركيز والشوائب للمواد الفعالة والمنتجات النهائية.',q2:'اختبارات الذوبان والتفكك',q2s:'أقراص وكبسولات تُختبر بطرق دستور الأدوية.',q3:'الميكروبيولوجي والتعقيم',q3s:'اختبارات الحمل الميكروبي والسموم والتعقيم للخطوط المعقمة.',q4:'دراسات الثبات',q4s:'غرف ثبات طويلة الأجل ومسرّعة بشروط ICH.',
+    comp_h:'شركات الأدوية',comp_p2:'شركات تصنيع حقيقية في ١٦ دولة تقدّم لها بسيرتك.',comp_note:'شركات تصنيع أدوية حقيقية (مش موزعين) في ١٦ دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ ولو الشركة مش ناشرة بريد موثّق بيظهر رابط صفحة التقديم أو التواصل الرسمية.',comp_search:'ابحث عن شركة أو مدينة',comp_all:'كل الدول',comp_n:'شركة',comp_site:'الموقع الرسمي',comp_contact:'صفحة التواصل',comp_apply:'صفحة التقديم الرسمية',comp_noemail:'مفيش بريد موثّق على موقعها. استخدم صفحة التقديم الرسمية.',comp_none:'مفيش شركة مطابقة لبحثك.',comp_p:'شركات أدوية ومصنّعو معدات، مع حضور قوي للشركات المصرية.',
+    jobs_h:'الوظائف',jobs_p:'الشركات تنشر هنا مباشرة على فارماندي — قدّم من هنا، بدون مواقع توظيف خارجية.',apply:'قدّم الآن',
+    api_h:'المواد الفعالة والخامات',api_p:'المواد الفعالة تفضل دليل مورّدين لوحدها — مش في ماركت بليس المكن. بودرة حقيقية وبائعون بأسمائهم، والسعر للكيلو بالدولار يتحدد حسب الطلب، مع شهادة تحليل وحد أدنى للكمية. صفِّ البائعين حسب الدولة: الهند والصين ومصر وغيرها.',api_filter:'دولة البائع',api_all:'كل الدول',sellers:'البائعون',quote:'اطلب عرض سعر بالدولار',
+    rnd_h:'البحث والتطوير',rnd_p:'تطوير التركيبات والتكافؤ الحيوي ونقل التكنولوجيا — من المعمل إلى خط الإنتاج.',
+    r1:'تطوير التركيبات',r1s:'أقراص وكبسولات وشراب ومنتجات معقمة، من المعمل إلى النطاق التجريبي.',r2:'دراسات التكافؤ الحيوي',r2s:'تصميم الدراسات ومراكز معتمدة في مصر والمنطقة.',r3:'التصعيد ونقل التكنولوجيا',r3s:'تشغيلات تحقق من العملية ومستندات ملفات التسجيل.',
+    news_h:'أخبار الدواء',news_p:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً.',sample:'عنوان تجريبي',
+    foot_note:'كل ما يحتاجه مصنع الأدوية، في مكان واحد.',
+    signin_h:'أهلاً بك في فارماندي',signin_p:'بضغطة واحدة بجوجل، أو بإيميلك.',google_btn:'المتابعة بجوجل',or:'أو',email:'الإيميل',password:'كلمة المرور',close:'إغلاق',
+    buy_p:'الشراء يتم عبر الموقع الرسمي للشركة المصنّعة. الخطوات بالظبط:',buy1:'افتح صفحة الشركة الرسمية لهذا الموديل.',buy2:'اطلب عرض سعر — الموديل والكمية ودولة التسليم.',buy3:'يصلك عرض سعر (Proforma) بالدولار شامل الشحن وشروط التركيب.',buy4:'ادفع بتحويل بنكي، ثم تُعبّأ الماكينة وتُشحن إلى مينائك.',buy_btn:'افتح الموقع الرسمي',
+    apply_p:'طلبك يصل للشركة مباشرة، داخل فارماندي.',ap_name:'الاسم بالكامل',ap_msg:'نبذة قصيرة',ap_send:'إرسال الطلب',
+    welcome:'أهلاً بعودتك — تم تسجيل دخولك.',sent:'تم إرسال الطلب إلى',ref:'الرقم المرجعي',
+    part_note_machine:'ماكينة كاملة، جاهزة للتركيب.',part_note_punch:'طقم بنش فقط — صلب مقوّى، معيار EU / TSM.',part_note_dies:'طقم دايز فقط — مطابق لشكل وحجم أقراصك.',part_note_hopper:'هوبر تغذية فقط — استانلس بتشطيب GMP.',
+    no_results:'لا توجد نتائج — جرّب اسم ماكينة أو مادة فعالة أو شركة.'}
+};
+function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('ar', LANG==='ar');
+  document.getElementById('lang-en').classList.toggle('on', LANG==='en');
+  document.getElementById('lang-ar').classList.toggle('on', LANG==='ar');
+  var els = document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-i18n'); if(I18N[LANG][k]) els[i].innerHTML = I18N[LANG][k]; }
+  var ph = document.querySelectorAll('[data-i18n-ph]');
+  for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); if(I18N[LANG][k2]) ph[j].setAttribute('placeholder', I18N[LANG][k2]); }
+  renderTicker(); renderCountries(); renderBrands(); renderModels();
+  renderCats(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
+  renderCompanies(); renderJobs(); renderApiCountryOptions(); renderApis(); renderNews(); renderApprovals();
+}
+document.getElementById('lang-en').addEventListener('click', function(){ LANG='en'; applyLang(); });
+document.getElementById('lang-ar').addEventListener('click', function(){ LANG='ar'; applyLang(); });
+
+/* ================= TICKER ================= */
+function renderTicker(){
+  var html='';
+  for(var r=0;r<2;r++) for(var i=0;i<NEWS.length;i++)
+    html += '<span><a href="'+NEWS[i].link+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + (LANG==='ar' ? NEWS[i].ar : NEWS[i].en) + '</a></span>';
+  document.getElementById('ticker-track').innerHTML = html;
+}
+
+/* ================= EXPLORER ================= */
+var selCountry='it', selBrand=0, selPart='machine';
+function renderCountries(){
+  var html='';
+  COUNTRIES.forEach(function(c){
+    if(!CATALOG[c.code]) return;
+    html += '<button class="chip'+(selCountry===c.code?' on':'')+'" data-country="'+c.code+'">' +
+      '<img src="flags/'+c.code+'.svg" alt="" />' + countryName(c) + '</button>';
+  });
+  var box=document.getElementById('country-chips'); box.innerHTML=html;
+  var btns=box.querySelectorAll('[data-country]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
+    selCountry=this.getAttribute('data-country'); selBrand=0; renderCountries(); renderBrands(); renderModels();
+  });
+}
+function renderBrands(){
+  var brands=CATALOG[selCountry]||[];
+  if(selBrand>=brands.length) selBrand=0;
+  var html='';
+  brands.forEach(function(b,i){
+    html += '<button class="brand'+(selBrand===i?' on':'')+'" data-brand="'+i+'">' +
+      '<span class="mono">'+b.mono+'</span><span><b>'+b.name+'</b><small>'+b.models.length+' '+t('models_word')+'</small></span></button>';
+  });
+  var box=document.getElementById('brand-grid'); box.innerHTML=html;
+  var btns=box.querySelectorAll('[data-brand]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
+    selBrand=parseInt(this.getAttribute('data-brand'),10); renderBrands(); renderModels();
+  });
+  document.getElementById('st2').classList.add('on');
+}
+var partBtns=document.querySelectorAll('#part-row .part');
+for(var p=0;p<partBtns.length;p++) partBtns[p].addEventListener('click', function(){
+  selPart=this.getAttribute('data-part');
+  for(var q=0;q<partBtns.length;q++) partBtns[q].classList.toggle('on', partBtns[q]===this);
+  renderModels();
+});
+function renderModels(){
+  var brands=CATALOG[selCountry]||[]; var brand=brands[selBrand]; if(!brand) return;
+  var noteKey='part_note_'+selPart;
+  var html=''; var seenImg={};
+  brand.models.forEach(function(m){
+    var img = PART_IMG[selPart] || TYPE_IMG[m.type] || TYPE_IMG.line;
+    if(seenImg[img]) img=null; else seenImg[img]=1;
+    html += '<article class="card">'+ph(img,m.name+' — '+brand.name)+
+      '<div class="bd"><h3>'+m.name+'</h3><p>'+m.cap+'</p><p class="mini">'+t(noteKey)+'</p>' +
+      '<div class="meta"><span class="price">'+t('price_req')+'</span>' +
+      '<button class="link-btn" data-buy="'+brand.name+'|'+m.name+'|'+(brand.url||'')+'">'+t('how_buy')+'</button></div></div></article>';
+  });
+  var box=document.getElementById('model-grid'); box.innerHTML=html;
+  document.getElementById('st3').classList.add('on');
+  var buys=box.querySelectorAll('[data-buy]');
+  for(var i=0;i<buys.length;i++) buys[i].addEventListener('click', function(){
+    var parts=this.getAttribute('data-buy').split('|');
+    openBuy(parts[0], parts[1], parts[2]);
+  });
+}
+
+/* ================= AD APPROVAL SYSTEM (demo, in-memory only) ================= */
+var verifiedCompanies={};
+['Eva Pharma','EIPICO','Sigma Pharmaceutical','Amoun Pharmaceutical','IMA Group','Fette Compacting','ACG','Tianfeng'].forEach(function(n){ verifiedCompanies[n.toLowerCase()]=n; });
+var userAds=[]; var adSeq=1;
+var removedSeed={}; // keys like 'market-0','job-2'
+function normCo(s){ return (s||'').trim().toLowerCase(); }
+function isVerified(name){ return !!verifiedCompanies[normCo(name)]; }
+function verifiedBadge(name){ return isVerified(name) ? ' <span class="verified-badge">✓ '+t('verified')+'</span>' : ''; }
+function monoFrom(name){ var p=(name||'?').trim().split(/\s+/); var m=''; for(var i=0;i<p.length&&i<2;i++) m+=p[i].charAt(0).toUpperCase(); return m||'?'; }
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ================= MARKETPLACE / QUALITY / SUPPLIES ================= */
+var mktFilter='all';
+function illus(alt){
+  var a=(alt||'').toLowerCase(), k='gear';
+  if(/tablet press|press/.test(a)) k='press';
+  else if(/blister|packag|bag|pack/.test(a)) k='pack';
+  else if(/capsule|filler|vial|filling/.test(a)) k='fill';
+  else if(/filter|wipe|gauze|punch|die|screen|hopper|supplies/.test(a)) k='part';
+  else if(/friab|disinteg|metal|vision|inspect|detector|check|tester|hardness/.test(a)) k='inst';
+  var N='#0b3a6e', B='#5b8fc9', L='#cfe0f3', W='#ffffff', A='#e8a13a', g='';
+  if(k==='press') g='<rect x="70" y="150" width="180" height="16" rx="4" fill="'+N+'"/><rect x="95" y="60" width="130" height="90" rx="8" fill="'+B+'"/><rect x="120" y="40" width="80" height="30" rx="6" fill="'+N+'"/><circle cx="160" cy="112" r="26" fill="'+L+'"/><circle cx="160" cy="112" r="10" fill="'+W+'"/><rect x="108" y="128" width="18" height="22" fill="'+W+'" opacity=".6"/>';
+  else if(k==='pack') g='<rect x="40" y="120" width="240" height="34" rx="6" fill="'+N+'"/><rect x="60" y="70" width="90" height="50" rx="6" fill="'+B+'"/><rect x="170" y="85" width="80" height="35" rx="6" fill="'+L+'"/><circle cx="195" cy="102" r="7" fill="'+A+'"/><circle cx="222" cy="102" r="7" fill="'+A+'"/><circle cx="249" cy="102" r="0" fill="'+A+'"/><rect x="75" y="82" width="60" height="8" rx="3" fill="'+W+'" opacity=".7"/>';
+  else if(k==='fill') g='<rect x="85" y="150" width="150" height="14" rx="4" fill="'+N+'"/><rect x="110" y="55" width="100" height="95" rx="8" fill="'+B+'"/><rect x="135" y="40" width="50" height="22" rx="5" fill="'+N+'"/><rect x="146" y="100" width="28" height="44" rx="14" fill="'+W+'"/><rect x="146" y="100" width="28" height="22" rx="11" fill="'+A+'"/>';
+  else if(k==='part') g='<circle cx="160" cy="105" r="46" fill="'+B+'"/><circle cx="160" cy="105" r="22" fill="'+W+'"/><g fill="'+N+'"><rect x="152" y="46" width="16" height="22" rx="3"/><rect x="152" y="142" width="16" height="22" rx="3"/><rect x="101" y="97" width="22" height="16" rx="3"/><rect x="197" y="97" width="22" height="16" rx="3"/></g>';
+  else if(k==='inst') g='<rect x="75" y="60" width="170" height="105" rx="10" fill="'+B+'"/><rect x="90" y="75" width="100" height="50" rx="6" fill="'+L+'"/><path d="M98 112 L120 96 L140 106 L168 84 L182 92" stroke="'+N+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="215" cy="85" r="9" fill="'+W+'"/><circle cx="215" cy="115" r="9" fill="'+A+'"/><rect x="90" y="138" width="140" height="10" rx="4" fill="'+N+'"/>';
+  else g='<circle cx="140" cy="105" r="38" fill="'+B+'"/><circle cx="140" cy="105" r="15" fill="'+W+'"/><circle cx="205" cy="80" r="22" fill="'+N+'"/><circle cx="205" cy="80" r="8" fill="'+W+'"/><rect x="60" y="160" width="200" height="10" rx="4" fill="'+N+'"/>';
+  return '<svg viewBox="0 0 320 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><rect width="320" height="210" fill="#eaf1f9"/>'+g+'</svg>';
+}
+function stockPhoto(alt){
+  var a=(alt||'').toLowerCase(), L;
+  if(/vial|steril|biosafety|filtration/.test(a) && /line|vial|filtration/.test(a)) L=['machines/biosafety.jpg'];
+  else if(/tablet press|press/.test(a)) L=['machines/tablet-press.jpg','machines/press-effervescent.jpg'];
+  else if(/blister|packag|pack line|palletiz/.test(a)) L=['machines/palletizer.jpg','machines/blister.jpg'];
+  else if(/capsule|filler|filling/.test(a)) L=['machines/capsule-filling.jpg'];
+  else if(/friab|disinteg|metal|vision|inspect|detector|check|tester|hardness/.test(a)) L=['machines/balance.jpg','machines/microscope.jpg','machines/hplc.jpg'];
+  else if(/filter|wipe|gauze|bag|punch|die|screen|hopper|supplies/.test(a)) L=['machines/sifter.jpg','machines/mill.jpg','machines/racking.jpg','machines/biosafety.jpg'];
+  else L=['machines/mixer-granulator.jpg','machines/kneader.jpg','machines/blender.jpg'];
+  var h=0; for(var k=0;k<a.length;k++) h=(h*31+a.charCodeAt(k))>>>0;
+  return L[h%L.length];
+}
+function ph(img,alt,label){
+  img = img || stockPhoto(alt);
+  return '<div class="ph"><img src="'+img+'" alt="'+esc(alt)+'" loading="lazy" /></div>';
+}
+function fmtUSD(n){ return '$' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function machineCard(m){
+  var co=findCountry(m.code);
+  var price = t('price_req');
+  var badge = m.cond==='new' ? '<span class="badge new">'+t('mkt_new')+'</span>' : '<span class="badge used">'+t('mkt_used')+'</span>';
+  if(m.cond==='used') badge += ' <span class="badge sample">'+(LANG==='ar'?'مثال توضيحي':'Example listing')+'</span>';
+  var year = '';
+  return '<article class="card">'+ph(m.img,m.name.en)+
+    '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge+'</div>' +
+    '<h3>'+m.name[LANG]+'</h3><p>'+m.meta[LANG]+'</p>' +
+    '<span class="flagline">'+flagImg(m.code)+countryName(co)+'</span>'+year +
+    '<div class="meta"><span class="price">'+price+'</span>' +
+    '<button class="link-btn" data-mktbuy="'+m.name.en+'">'+t('mkt_view')+'</button></div></div></article>';
+}
+function renderFeatured(){
+  var box=document.getElementById('feat-grid'); if(!box) return;
+  var html='';
+  MARKET.forEach(function(m,idx){
+    if(!m.feat || removedSeed['market-'+idx]) return;
+    html += machineCard(m);
+  });
+  box.innerHTML=html;
+  var btns=box.querySelectorAll('[data-mktbuy]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
+    openBuy(t('nav_market'), this.getAttribute('data-mktbuy'), '');
+  });
+}
+function renderMarket(){
+  var box=document.getElementById('mkt-grid'); if(!box) return;
+  var html='';
+  MARKET.forEach(function(m,idx){
+    if(removedSeed['market-'+idx]) return;
+    if(mktFilter!=='all' && m.cond!==mktFilter) return;
+    html += machineCard(m);
+  });
+  userAds.forEach(function(a){
+    if(a.status!=='published'||a.kind!=='machine') return;
+    if(mktFilter!=='all' && a.cond!==mktFilter) return;
+    var badge2 = a.cond==='new' ? '<span class="badge new">'+t('mkt_new')+'</span>' : '<span class="badge used">'+t('mkt_used')+'</span>';
+    var price2 = a.price ? fmtUSD(a.price) : t('price_req');
+    html += '<article class="card">'+ph(null,a.title)+
+      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+verifiedBadge(a.company)+'</div>' +
+      '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p><p class="mini">'+esc(a.company)+' · '+esc(a.location)+'</p>' +
+      '<div class="meta"><span class="price">'+price2+'</span><button class="link-btn" data-mktbuy="'+esc(a.title)+'">'+t('mkt_view')+'</button></div></div></article>';
+  });
+  if(!html) html='<p class="empty-note">'+t('no_results')+'</p>';
+  box.innerHTML=html;
+  var btns=box.querySelectorAll('[data-mktbuy]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
+    openBuy(t('nav_market'), this.getAttribute('data-mktbuy'), '');
+  });
+}
+var mktBtns=document.querySelectorAll('#mkt-filter .part');
+for(var mf=0;mf<mktBtns.length;mf++) mktBtns[mf].addEventListener('click', function(){
+  mktFilter=this.getAttribute('data-mkt');
+  for(var q=0;q<mktBtns.length;q++) mktBtns[q].classList.toggle('on', mktBtns[q]===this);
+  renderMarket();
+});
+function equipCard(x){
+  return '<article class="card">'+ph(x.img,x.name.en)+
+    '<div class="bd"><h3>'+x.name[LANG]+'</h3><p>'+x.note[LANG]+'</p>' +
+    '<div class="meta"><a class="link-btn" href="#production" style="text-decoration:underline">'+t('browse')+'</a></div></div></article>';
+}
+function renderLabIpc(){
+  var lab=document.getElementById('lab-grid'), ipc=document.getElementById('ipc-grid');
+  if(lab) lab.innerHTML = LAB.map(equipCard).join('');
+  if(ipc) ipc.innerHTML = IPC.map(equipCard).join('');
+}
+function renderSupplies(){
+  var box=document.getElementById('supply-grid'); if(!box) return;
+  var html='';
+  SUPPLIES.forEach(function(s){
+    html += '<article class="card">'+ph(s.img,s.name.en)+
+      '<div class="bd"><h3>'+s.name[LANG]+'</h3><p>'+s.note[LANG]+'</p>' +
+      '<div class="meta"><span class="price">USD</span><button class="link-btn" data-supply="'+s.name.en+'">'+t('quote')+'</button></div></div></article>';
+  });
+  box.innerHTML=html;
+  var qs=box.querySelectorAll('[data-supply]');
+  for(var i=0;i<qs.length;i++) qs[i].addEventListener('click', function(){
+    openBuy(t('nav_supplies'), this.getAttribute('data-supply'), '');
+  });
+}
+
+/* ================= HERO CATEGORIES ================= */
+function renderCats(){
+  var box=document.getElementById('cat-grid'); if(!box) return;
+  var other = LANG==='ar' ? 'en' : 'ar';
+  box.innerHTML = CATS.map(function(c){
+    var title = I18N[LANG][c.key], sub = I18N[other][c.key];
+    return '<a class="cat-card" href="'+c.target+'"><div class="ph"><img src="'+c.img+'" alt="'+I18N.en[c.key]+'" loading="lazy" /></div>' +
+      '<div class="bd"><h3>'+title+'</h3><p>'+sub+'</p></div></a>';
+  }).join('');
+}
+
+/* ================= COMPANIES / JOBS / APIS / NEWS ================= */
+function flagImg(code){ return '<img src="flags/'+code+'.svg" alt="" />'; }
+var DIR_COMPANIES = [{"name":"إيبيكو","en":"EIPICO","country":"مصر","countryEn":"Egypt","city":"العاشر من رمضان","cityEn":"10th of Ramadan City","email":"eipico@eipico.com.eg","src":"eipico.com.eg contact","code":"eg"},{"name":"أمون","en":"Amoun Pharmaceutical","country":"مصر","countryEn":"Egypt","city":"العبور","cityEn":"Obour City","careers":"https://www.amoun.com/careers/","code":"eg"},{"name":"فاركو","en":"Pharco Pharmaceuticals","country":"مصر","countryEn":"Egypt","city":"الإسكندرية (العامرية)","cityEn":"Alexandria (Amreya)","email":"HR@pharco-corp.com","src":"pharco.com contact","code":"eg"},{"name":"إيفا فارما","en":"Eva Pharma","country":"مصر","countryEn":"Egypt","city":"العاشر من رمضان","cityEn":"10th of Ramadan City","careers":"https://evapharma.com/careers","code":"eg"},{"name":"راميدا","en":"Rameda","country":"مصر","countryEn":"Egypt","city":"السادس من أكتوبر","cityEn":"6th of October City","email":"info@rameda.com","src":"rameda.com (footer)","code":"eg"},{"name":"سيديكو","en":"SEDICO","country":"مصر","countryEn":"Egypt","city":"السادس من أكتوبر","cityEn":"6th of October City","email":"info@sedicopharma.com","src":"sedicopharma.com contact","code":"eg"},{"name":"أدويا","en":"Adwia Pharmaceuticals","country":"مصر","countryEn":"Egypt","city":"القاهرة الجديدة","cityEn":"New Cairo","email":"adwia@adwia.com","src":"adwia.com contact","code":"eg"},{"name":"ممفيس","en":"Memphis Pharmaceuticals","country":"مصر","countryEn":"Egypt","city":"القاهرة (الأميرية)","cityEn":"Cairo (Amiriya)","email":"memphis@memphis.com.eg","src":"memphis.com.eg","code":"eg"},{"name":"سيد CID","en":"CID (Chemical Industries Development)","country":"مصر","countryEn":"Egypt","city":"الجيزة (أبو رواش)","cityEn":"Giza (Abu Rawash)","email":"ahmed.fayyad@cid-pharma.com","src":"cid-pharma.com","code":"eg"},{"name":"جلوبال نابي","en":"Global Napi Pharmaceuticals","country":"مصر","countryEn":"Egypt","city":"السادس من أكتوبر","cityEn":"6th of October City","email":"jobs@globalnapi.com","src":"globalnapi.com contact","code":"eg"},{"name":"كيميفارم","en":"Chemipharm","country":"مصر","countryEn":"Egypt","city":"السادس من أكتوبر","cityEn":"6th of October City","email":"info@chemipharm.com","src":"chemipharm.net","code":"eg"},{"name":"ميباكو","en":"Mepaco","country":"مصر","countryEn":"Egypt","city":"القاهرة","cityEn":"Cairo","email":"mepaco@mepaco-pharma.net","src":"mepaco-pharma.net contact","code":"eg"},{"name":"هيكما مصر","en":"Hikma Pharmaceuticals Egypt","country":"مصر","countryEn":"Egypt","city":"برج العرب، الإسكندرية","cityEn":"Borg El Arab, Alexandria","careers":"https://www.hikma.com/careers/roles-at-hikma/","code":"eg"},{"name":"بورج","en":"Borg Pharmaceutical Industries","country":"مصر","countryEn":"Egypt","city":"برج العرب، الإسكندرية","cityEn":"Borg El Arab, Alexandria","careers":"https://www.borg-pharma.com/career/","code":"eg"},{"name":"سيجما","en":"Sigma Pharmaceutical Industries","country":"مصر","countryEn":"Egypt","city":"السادس من أكتوبر","cityEn":"6th of October City","site":"https://sigma-pharm.com/","contact":"https://sigma-pharm.com/contact-us/","src":"sigma-pharm.com contact-us (HQ First Industrial Zone, 6th October)","code":"eg"},{"name":"مينافارم","en":"Minapharm Pharmaceuticals","country":"مصر","countryEn":"Egypt","city":"القاهرة (مصر الجديدة) — المصنع: العاشر من رمضان","cityEn":"Cairo (Heliopolis) — plant: 10th of Ramadan","site":"https://www.minapharm.com/","careers":"https://www.minapharm.com/Careers/career-opportunities","src":"minapharm.com careers page","code":"eg"},{"name":"مارسيرل","en":"Marcyrl Pharmaceutical Industries","country":"مصر","countryEn":"Egypt","city":"العبور","cityEn":"Obour City","site":"https://marcyrl.com/","src":"marcyrl.com official (under maintenance); city per Pharmacompass","code":"eg"},{"name":"دلتا فارما","en":"Delta Pharma","country":"مصر","countryEn":"Egypt","city":"العاشر من رمضان","cityEn":"10th of Ramadan City","site":"https://deltapharma.eg/","careers":"https://deltapharma.eg/join-us/","src":"deltapharma.eg join-us","code":"eg"},{"name":"يوتوبيا","en":"Utopia Pharmaceuticals","country":"مصر","countryEn":"Egypt","city":"العاشر من رمضان","cityEn":"10th of Ramadan City","site":"https://www.utopiapharma.com/","contact":"https://www.utopiapharma.com/contact-us","src":"utopiapharma.com contact-us (Plot 2, Industrial Zone A7)","code":"eg"},{"name":"أكتوبر فارما","en":"October Pharma","country":"مصر","countryEn":"Egypt","city":"السادس من أكتوبر","cityEn":"6th of October City","site":"https://octoberpharma.com/","src":"octoberpharma.com official (under construction)","code":"eg"},{"name":"النيل للأدوية","en":"Nile Pharmaceuticals (Nile Pharma)","country":"مصر","countryEn":"Egypt","city":"القاهرة (الأميرية)","cityEn":"Cairo (Amiriya)","site":"https://nilepharma.com.eg/","contact":"https://nilepharma.com.eg/contact/","src":"nilepharma.com.eg contact (5 El-Sawah Sq, Amiriya)","code":"eg"},{"name":"المصرية الدولية للأدوية (EIP)","en":"EIP (Egyptian International Pharmaceuticals)","country":"مصر","countryEn":"Egypt","city":"العاشر من رمضان","cityEn":"10th of Ramadan City","site":"https://eipgp.com/","src":"eipgp.com (Block 180, 3rd zone, 10th of Ramadan)","code":"eg"},{"name":"أبيكس فارما","en":"Apex Pharma","country":"مصر","countryEn":"Egypt","city":"القاهرة الجديدة","cityEn":"New Cairo","site":"https://apexpharmaeg.com/","careers":"https://apexpharmaeg.com/talents-hub/","src":"apexpharmaeg.com talents-hub","code":"eg"},{"name":"الشركة العربية للأدوية (أدكو)","en":"ADCO (Arabian Drug Company)","country":"مصر","countryEn":"Egypt","city":"القاهرة (الأميرية)","cityEn":"Cairo (Amiriya)","site":"https://www.adcopharma-eg.com/","src":"adcopharma-eg.com; address 5 Al-Masanie St, Amiriya","code":"eg"},{"name":"سبيماكو","en":"SPIMACO","country":"السعودية","countryEn":"Saudi Arabia","city":"الرياض","cityEn":"Riyadh","email":"jobs@spimaco.sa","src":"spimaco.com.sa contact","code":"sa"},{"name":"جمجوم فارما","en":"Jamjoom Pharma","country":"السعودية","countryEn":"Saudi Arabia","city":"جدة","cityEn":"Jeddah","email":"info@jamjoompharma.com","src":"jamjoompharma.com careers","code":"sa"},{"name":"تبوك","en":"Tabuk Pharmaceuticals","country":"السعودية","countryEn":"Saudi Arabia","city":"تبوك","cityEn":"Tabuk","email":"info@tabukpharmaceuticals.com","src":"tabukpharmaceuticals.com contacts","code":"sa"},{"name":"الرياض فارما","en":"Riyadh Pharma","country":"السعودية","countryEn":"Saudi Arabia","city":"الرياض","cityEn":"Riyadh","email":"Ask@riyadhpharma.com","src":"riyadhpharma.com career","code":"sa"},{"name":"أجا فارما","en":"AJA Pharma","country":"السعودية","countryEn":"Saudi Arabia","city":"الرياض (المصنع: حائل)","cityEn":"Riyadh (plant: Hail)","email":"info@ajapharma.com","src":"ajapharma.com contact","code":"sa"},{"name":"أفالون فارما","en":"Avalon Pharma","country":"السعودية","countryEn":"Saudi Arabia","city":"الرياض","cityEn":"Riyadh","email":"info@avalon.com.sa","src":"avalonpharmaceutical.com contact","code":"sa"},{"name":"سدير فارما","en":"Sudair Pharma","country":"السعودية","countryEn":"Saudi Arabia","city":"مدينة سدير","cityEn":"Sudair City","email":"info@sudairpharma.com","src":"sudairpharma.com","code":"sa"},{"name":"ساجا","en":"Saja Pharmaceuticals","country":"السعودية","countryEn":"Saudi Arabia","city":"الرياض","cityEn":"Riyadh","careers":"https://www.sajapharma.com/jobs/","code":"sa"},{"name":"بي إس آي","en":"Pharmaceutical Solutions Industry (PSI)","country":"السعودية","countryEn":"Saudi Arabia","city":"جدة","cityEn":"Jeddah","careers":"http://psiltd.com/career-form/","code":"sa"},{"name":"جلفار","en":"Julphar (Gulf Pharmaceutical Industries)","country":"الإمارات","countryEn":"UAE","city":"رأس الخيمة","cityEn":"Ras Al Khaimah","careers":"https://careers.julphar.net/","code":"ae"},{"name":"نيوفارما","en":"Neopharma","country":"الإمارات","countryEn":"UAE","city":"أبوظبي (مصفح)","cityEn":"Abu Dhabi (Mussafah)","email":"neopharma@neopharma.com","src":"neopharma.com contact","code":"ae"},{"name":"جلوبال فارما","en":"Globalpharma","country":"الإمارات","countryEn":"UAE","city":"دبي","cityEn":"Dubai","email":"careers@globalpharma.ae","src":"globalpharma.ae careers","code":"ae"},{"name":"ميدفارما","en":"Medpharma","country":"الإمارات","countryEn":"UAE","city":"الشارقة","cityEn":"Sharjah","careers":"https://www.medpharma.ae/join-our-team/","code":"ae"},{"name":"قطر فارما","en":"Qatar Pharma","country":"قطر","countryEn":"Qatar","city":"الدوحة","cityEn":"Doha","email":"info@qatarpharma.org","src":"qatarpharma.org contact","code":"qa"},{"name":"كيو بي آي","en":"Qatar Pharmaceutical Industries (QPI)","country":"قطر","countryEn":"Qatar","city":"الدوحة","cityEn":"Doha","email":"info@qpi-qa.com","src":"qpi-qa.com contact","code":"qa"},{"name":"ميناريني","en":"Menarini","country":"إيطاليا","countryEn":"Italy","city":"فلورنسا","cityEn":"Florence","careers":"https://www.menarini.com/it-it/carriere.html","code":"it"},{"name":"كيزي","en":"Chiesi Farmaceutici","country":"إيطاليا","countryEn":"Italy","city":"بارما","cityEn":"Parma","careers":"https://careers.chiesi.com/","code":"it"},{"name":"ريكورداتي","en":"Recordati","country":"إيطاليا","countryEn":"Italy","city":"ميلانو","cityEn":"Milan","careers":"https://careers.recordati.com/","code":"it"},{"name":"زامبون","en":"Zambon","country":"إيطاليا","countryEn":"Italy","city":"ميلانو","cityEn":"Milan","careers":"https://career.zambon.com/","code":"it"},{"name":"أنجليني فارما","en":"Angelini Pharma","country":"إيطاليا","countryEn":"Italy","city":"روما","cityEn":"Rome","careers":"https://www.angelinipharma.com/careers/working-with-us/","code":"it"},{"name":"ألفا سيجما","en":"Alfasigma","country":"إيطاليا","countryEn":"Italy","city":"بولونيا","cityEn":"Bologna","careers":"https://www.alfasigma.com/careers/","code":"it"},{"name":"دومبيه","en":"Dompé","country":"إيطاليا","countryEn":"Italy","city":"ميلانو","cityEn":"Milan","careers":"https://www.dompe.com/it/careers/","code":"it"},{"name":"إيتالفارماكو","en":"Italfarmaco","country":"إيطاليا","countryEn":"Italy","city":"ميلانو","cityEn":"Milan","careers":"https://www.italfarmaco.it/lavora-con-noi/","code":"it"},{"name":"إبسا","en":"IBSA","country":"إيطاليا","countryEn":"Italy","city":"لودي","cityEn":"Lodi","careers":"https://www.ibsagroup.com/it/people-careers.html","code":"it"},{"name":"كيدريون","en":"Kedrion Biopharma","country":"إيطاليا","countryEn":"Italy","city":"لوكا","cityEn":"Lucca","careers":"https://careers.kedrion.com/","code":"it"},{"name":"هيكما","en":"Hikma Pharmaceuticals","country":"الأردن","countryEn":"Jordan","city":"عمّان","cityEn":"Amman","site":"https://www.hikma.com","careers":"https://www.hikma.com/careers/","src":"hikma.com careers (200)","code":"jo"},{"name":"دار الدواء","en":"Dar Al Dawa","country":"الأردن","countryEn":"Jordan","city":"عمّان","cityEn":"Amman","site":"https://www.dadgroup.com","careers":"https://www.dadgroup.com/careers/","src":"dadgroup.com careers (200)","code":"jo"},{"name":"الجزيرة للصناعات الدوائية JPM","en":"Jordanian Pharmaceutical Manufacturing (JPM)","country":"الأردن","countryEn":"Jordan","city":"عمّان","cityEn":"Amman","site":"https://www.jpm.com.jo","contact":"https://www.jpm.com.jo/en/contact-us","src":"jpm.com.jo homepage","code":"jo"},{"name":"شركة عمّان للصناعات الدوائية","en":"Amman Pharmaceutical Industries","country":"الأردن","countryEn":"Jordan","city":"سحاب، عمّان","cityEn":"Sahab, Amman","site":"https://ammanpharma.com","email":"BD@ammanpharma.com","careers":"https://ammanpharma.com/en/careers","src":"ammanpharma.com contact+careers","code":"jo"},{"name":"حياة للصناعات الدوائية","en":"Hayat Pharmaceutical Industries","country":"الأردن","countryEn":"Jordan","city":"عمّان","cityEn":"Amman","site":"https://www.hayat-pharma.com","src":"hayat-pharma.com (address on page)","code":"jo"},{"name":"إن بي آي","en":"National Pharmaceutical Industries (NPI)","country":"عُمان","countryEn":"Oman","city":"الرسيل الصناعية","cityEn":"Rusayl Industrial Estate","site":"https://npioman.om","email":"info@npioman.om","src":"npioman.om footer","code":"om"},{"name":"كسبيكو","en":"Kuwait Saudi Pharmaceutical Industries (KSPICO)","country":"الكويت","countryEn":"Kuwait","city":"صبحان الصناعية","cityEn":"Subhan Industrial Area","site":"https://www.kspico.com","src":"kspico.com address","code":"kw"},{"name":"البحرين فارما","en":"Bahrain Pharma","country":"البحرين","countryEn":"Bahrain","city":"الحد","cityEn":"Hidd","site":"https://www.bahrain-pharma.com","email":"bd@bahrain-pharma.com","src":"bahrain-pharma.com contact page","code":"bh"},{"name":"كوبر فارما","en":"Cooper Pharma","country":"المغرب","countryEn":"Morocco","city":"الدار البيضاء","cityEn":"Casablanca","site":"https://www.cooperpharma.ma","email":"contact@cooperpharma.ma","src":"cooperpharma.ma contact","code":"ma"},{"name":"سوثيما","en":"Sothema","country":"المغرب","countryEn":"Morocco","city":"بوسكورة (الدار البيضاء)","cityEn":"Bouskoura (Casablanca)","site":"https://www.sothema.com","contact":"https://www.sothema.com/contact/","src":"sothema.com","code":"ma"},{"name":"فارماغريب","en":"Pharmaghreb","country":"الجزائر","countryEn":"Algeria","city":"حيدرة، الجزائر العاصمة","cityEn":"Hydra, Algiers","site":"https://pharmaghreb.dz","email":"info@pharmaghreb.dz","src":"pharmaghreb.dz contact","code":"dz"},{"name":"ميديس","en":"Medis","country":"تونس","countryEn":"Tunisia","city":"نابل","cityEn":"Nabeul","site":"https://www.medis.com.tn","email":"contact@labomedis.com","src":"medis.com.tn contact","code":"tn"},{"name":"ترياك","en":"Teriak","country":"تونس","countryEn":"Tunisia","city":"جبل الوسط (تونس)","cityEn":"Jebel Ouest (Tunis)","site":"https://www.teriak.com","email":"teriak@teriak.com","src":"teriak.com contact page","code":"tn"},{"name":"يونيميد","en":"Unimed","country":"تونس","countryEn":"Tunisia","city":"سوسة","cityEn":"Sousse","site":"https://www.unimed.com.tn","careers":"https://www.unimed.com.tn/nous-rejoindre/","src":"unimed.com.tn","code":"tn"},{"name":"عبدي إبراهيم","en":"Abdi İbrahim","country":"تركيا","countryEn":"Turkey","city":"إسطنبول","cityEn":"Istanbul","site":"https://www.abdiibrahim.com.tr","careers":"https://www.abdiibrahim.com.tr/en/career","src":"abdiibrahim.com.tr career (200)","code":"tr"},{"name":"ديفا","en":"Deva Holding","country":"تركيا","countryEn":"Turkey","city":"إسطنبول","cityEn":"Istanbul","site":"https://www.deva.com.tr","contact":"https://www.deva.com.tr/en/contact","src":"deva.com.tr contact (200)","code":"tr"},{"name":"بيليم إيلاج","en":"Bilim İlaç","country":"تركيا","countryEn":"Turkey","city":"إسطنبول","cityEn":"Istanbul","site":"https://www.bilimilac.com.tr","careers":"https://www.bilimilac.com.tr/en/careers","src":"bilimilac.com.tr careers (200)","code":"tr"},{"name":"ستادا","en":"STADA","country":"ألمانيا","countryEn":"Germany","city":"باد فيلبل","cityEn":"Bad Vilbel","site":"https://www.stada.com","careers":"https://www.stada.com/career","src":"stada.com/career (200)","code":"de"},{"name":"باير","en":"Bayer","country":"ألمانيا","countryEn":"Germany","city":"ليفركوزن","cityEn":"Leverkusen","site":"https://www.bayer.com","careers":"https://www.bayer.com/en/careers","src":"bayer.com/en/careers (fetched)","code":"de"},{"name":"بوهرنغر إنغلهايم","en":"Boehringer Ingelheim","country":"ألمانيا","countryEn":"Germany","city":"إنغلهايم","cityEn":"Ingelheim","site":"https://www.boehringer-ingelheim.com","careers":"https://www.boehringer-ingelheim.com/careers","src":"boehringer-ingelheim.com/careers (200)","code":"de"},{"name":"ميرك","en":"Merck KGaA","country":"ألمانيا","countryEn":"Germany","city":"دارمشتات","cityEn":"Darmstadt","site":"https://www.merckgroup.com","careers":"https://www.merckgroup.com/en/careers","src":"merckgroup.com careers path exists (403 to bots only)","code":"de"},{"name":"نوفارتس","en":"Novartis","country":"سويسرا","countryEn":"Switzerland","city":"بازل","cityEn":"Basel","site":"https://www.novartis.com","careers":"https://www.novartis.com/careers","src":"novartis.com/careers (200)","code":"ch"},{"name":"روش","en":"Roche","country":"سويسرا","countryEn":"Switzerland","city":"بازل","cityEn":"Basel","site":"https://www.roche.com","careers":"https://www.roche.com/careers","src":"roche.com/careers (200)","code":"ch"},{"name":"صن فارما","en":"Sun Pharma","country":"الهند","countryEn":"India","city":"مومباي","cityEn":"Mumbai","site":"https://sunpharma.com","careers":"https://sunpharma.com/careers","src":"sunpharma.com/careers (200)","code":"in"},{"name":"سيبلا","en":"Cipla","country":"الهند","countryEn":"India","city":"مومباي","cityEn":"Mumbai","site":"https://www.cipla.com","careers":"https://www.cipla.com/careers","src":"cipla.com/careers (200)","code":"in"},{"name":"دكتور ريديز","en":"Dr. Reddy's Laboratories","country":"الهند","countryEn":"India","city":"حيدر أباد","cityEn":"Hyderabad","site":"https://www.drreddys.com","careers":"https://careers.drreddys.com/","src":"careers.drreddys.com exists (403 to bots only)","code":"in"}];
+var compCountry='all', compQ='';
+function compNorm(x){ return (x||'').toLowerCase(); }
+function flagTag(code){ return '<img src="flags/'+code+'.svg" alt="" />'; }
+function renderCompDD(){
+  var box=document.getElementById('comp-dd'); if(!box) return;
+  var seen=[], items=[], cur=null;
+  DIR_COMPANIES.forEach(function(c){ if(seen.indexOf(c.countryEn)<0){ seen.push(c.countryEn); items.push(c); } if(c.countryEn===compCountry) cur=c; });
+  var label = compCountry==='all' ? t('comp_all') : (LANG==='ar'?cur.country:cur.countryEn);
+  var lead = compCountry==='all' ? '' : flagTag(cur.code);
+  var menu='<button type="button" data-cc="all" class="'+(compCountry==='all'?'sel':'')+'">'+t('comp_all')+'</button>';
+  items.forEach(function(c){ menu+='<button type="button" data-cc="'+esc(c.countryEn)+'" class="'+(compCountry===c.countryEn?'sel':'')+'">'+flagTag(c.code)+esc(LANG==='ar'?c.country:c.countryEn)+'</button>'; });
+  var wasOpen=box.classList.contains('open');
+  box.innerHTML='<button type="button" class="comp-dd-btn" id="comp-dd-btn" aria-haspopup="listbox" aria-expanded="'+wasOpen+'"><span class="lbl">'+lead+esc(label)+'</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
+  document.getElementById('comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); });
+  var bs=box.querySelectorAll('[data-cc]');
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ compCountry=this.getAttribute('data-cc'); box.classList.remove('open'); renderCompanies(); });
+}
+document.addEventListener('click', function(e){ var d=document.getElementById('comp-dd'); if(d && !d.contains(e.target)) d.classList.remove('open'); });
+function renderCompanies(){
+  renderCompDD();
+  var q=compNorm(compQ.trim());
+  var list=DIR_COMPANIES.filter(function(c){
+    if(compCountry!=='all' && c.countryEn!==compCountry) return false;
+    if(!q) return true;
+    return compNorm(c.name+' '+c.en+' '+c.country+' '+c.countryEn+' '+c.city+' '+c.cityEn+' '+(c.email||'')).indexOf(q)>-1;
+  });
+  var cnt=document.getElementById('comp-count'); if(cnt) cnt.textContent=list.length+' '+t('comp_n');
+  var html='';
+  list.forEach(function(c){
+    var title=LANG==='ar'?c.name:c.en, sub=LANG==='ar'?c.en:c.name;
+    var links='';
+    if(c.site) links+='<a href="'+esc(c.site)+'" target="_blank" rel="noopener">'+t('comp_site')+'</a>';
+    if(c.email) links+='<a href="mailto:'+esc(c.email)+'" dir="ltr">'+esc(c.email)+'</a>';
+    else if(!c.contact && !c.careers) links+='<span class="co-none">'+t('comp_noemail')+'</span>';
+    if(c.contact) links+='<a href="'+esc(c.contact)+'" target="_blank" rel="noopener">'+t('comp_contact')+'</a>';
+    if(c.careers) links+='<a href="'+esc(c.careers)+'" target="_blank" rel="noopener">'+t('comp_apply')+'</a>';
+    html+='<article class="card co-card"><div class="bd"><h3>'+esc(title)+'</h3><span class="co-sub">'+esc(sub)+'</span>'+
+      '<div class="co-loc"><img src="flags/'+c.code+'.svg" alt="" />'+esc(LANG==='ar'?c.country+' · '+c.city:c.countryEn+' · '+c.cityEn)+'</div>'+
+      '<div class="co-links">'+links+'</div></div></article>';
+  });
+  if(!html) html='<p class="empty-note">'+t('comp_none')+'</p>';
+  document.getElementById('company-grid').innerHTML=html;
+}
+var compInput=document.getElementById('comp-q');
+if(compInput) compInput.addEventListener('input', function(){ compQ=this.value; renderCompanies(); });
+function renderJobs(){
+  var html='';
+  JOBS.forEach(function(jb,i){
+    if(removedSeed['job-'+i]) return;
+    var co=findCountry(jb.code);
+    html += '<article class="card job"><div class="bd" style="padding:18px">' +
+      '<div class="co"><span class="mono">'+jb.mono+'</span><div><h3 style="font-size:.98rem">'+jb.co+verifiedBadge(jb.co)+'</h3>' +
+      '<span class="flagline">'+flagImg(jb.code)+jb.city[LANG]+'</span></div></div>' +
+      '<h3>'+jb.title[LANG]+'</h3>' +
+      '<div class="meta"><span class="pill">'+jb.type[LANG]+'</span>' +
+      '<button class="btn" data-apply="'+i+'" style="padding:7px 16px">'+t('apply')+'</button></div></div></article>';
+  });
+  userAds.forEach(function(a){
+    if(a.status!=='published'||a.kind!=='job') return;
+    html += '<article class="card job"><div class="bd" style="padding:18px">' +
+      '<div class="co"><span class="mono">'+monoFrom(a.company)+'</span><div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
+      '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p>' +
+      '<div class="meta"><span class="pill">'+t('job_label')+'</span><span class="mini">'+esc(a.contact)+'</span></div></div></article>';
+  });
+  var box=document.getElementById('job-grid'); box.innerHTML=html;
+  var btns=box.querySelectorAll('[data-apply]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
+    openApply(JOBS[parseInt(this.getAttribute('data-apply'),10)]);
+  });
+}
+function renderApiCountryOptions(){
+  var sel=document.getElementById('api-country'); var cur=sel.value||'all';
+  var used={}; APIS.forEach(function(a){ a.sellers.forEach(function(s){ used[s[0]]=true; }); });
+  var html='<option value="all">'+t('api_all')+'</option>';
+  COUNTRIES.forEach(function(c){ if(used[c.code]) html+='<option value="'+c.code+'">'+countryName(c)+'</option>'; });
+  sel.innerHTML=html; sel.value = (cur==='all'||used[cur]) ? cur : 'all';
+}
+function renderApis(){
+  var f=document.getElementById('api-country').value||'all';
+  var html='';
+  APIS.forEach(function(a){
+    var sellers=a.sellers.filter(function(s){ return f==='all'||s[0]===f; });
+    if(!sellers.length) return;
+    var sh='';
+    sellers.forEach(function(s){ var co=findCountry(s[0]);
+      sh+='<span class="flagline">'+flagImg(s[0])+s[1]+' · '+countryName(co)+'</span>'; });
+    html += '<article class="card"><div class="ph"><img src="apis/paracetamol.jpg" alt="'+a.name+' powder" loading="lazy" /></div>' +
+      '<div class="bd"><h3>'+a.name+'</h3><p class="mini">'+a.cas+' · USP / BP grade</p>' +
+      '<p style="font-weight:700;font-size:.85rem;margin-top:6px">'+t('sellers')+'</p><div class="seller">'+sh+'</div>' +
+      '<div class="meta"><span class="price">USD</span><button class="link-btn" data-quote="'+a.name+'">'+t('quote')+'</button></div></div></article>';
+  });
+  if(!html) html='<p class="empty-note">'+t('no_results')+'</p>';
+  var box=document.getElementById('api-grid'); box.innerHTML=html;
+  var qs=box.querySelectorAll('[data-quote]');
+  for(var i=0;i<qs.length;i++) qs[i].addEventListener('click', function(){
+    openBuy(t('quote'), this.getAttribute('data-quote'), '');
+  });
+}
+document.getElementById('api-country').addEventListener('change', renderApis);
+function renderNews(){
+  var html='';
+  if(!NEWS.length) html='<p class="muted">'+(LANG==='ar'?'الأخبار غير متاحة حالياً.':'News is temporarily unavailable.')+'</p>';
+  NEWS.forEach(function(n){
+    html += '<article class="card news-card"><div class="bd" style="padding:18px">' +
+      '<h3><a href="'+n.link+'" target="_blank" rel="noopener">'+(LANG==='ar'?n.ar:n.en)+'</a></h3>' +
+      '<div class="meta"><span class="src">'+(LANG==='ar'?n.srcAr:n.src)+'</span></div></div></article>';
+  });
+  document.getElementById('news-grid').innerHTML=html;
+}
+
+/* ================= APPROVALS PANEL ================= */
+function renderApprovals(){
+  var pl=document.getElementById('pending-list'); if(!pl) return;
+  var pub=document.getElementById('published-list');
+  var pending=userAds.filter(function(a){ return a.status==='pending'; });
+  var cnt=document.getElementById('pending-count'); if(cnt) cnt.textContent=pending.length+' · '+t('pending_badge');
+  if(!pending.length){ pl.innerHTML='<p class="empty-note">'+t('no_pending')+'</p>'; }
+  else{
+    pl.innerHTML=pending.map(function(a){
+      var kindLbl = a.kind==='job'?t('job_label'):t('machine_label')+(a.cond?' · '+(a.cond==='new'?t('mkt_new'):t('mkt_used')):'');
+      var priceTxt = a.kind==='machine'&&a.price ? ' · '+fmtUSD(a.price) : '';
+      return '<div class="admin-card"><div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="status-badge status-pending">'+t('pending_badge')+'</span><span class="pill">'+kindLbl+priceTxt+'</span></div><h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+' · '+esc(a.contact)+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small success" data-approve="'+a.id+'">'+t('approve')+'</button><button class="btn small danger" data-reject="'+a.id+'">'+t('reject')+'</button></div></div>';
+    }).join('');
+  }
+  // published management: seeds + user published
+  var pubHtml='';
+  MARKET.forEach(function(m,idx){ if(removedSeed['market-'+idx]) return;
+    pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+t('machine_label')+'</span><h4 style="margin-top:8px">'+m.name[LANG]+'</h4><p>'+m.meta[LANG]+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-seed="market-'+idx+'">'+t('remove_ad')+'</button></div></div>'; });
+  JOBS.forEach(function(jb,idx){ if(removedSeed['job-'+idx]) return;
+    pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+t('job_label')+'</span><h4 style="margin-top:8px">'+jb.title[LANG]+'</h4><p>'+jb.co+verifiedBadge(jb.co)+' · '+jb.city[LANG]+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-seed="job-'+idx+'">'+t('remove_ad')+'</button></div></div>'; });
+  userAds.forEach(function(a){ if(a.status!=='published') return;
+    var kl=a.kind==='job'?t('job_label'):t('machine_label');
+    pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+kl+'</span>'+verifiedBadge(a.company)+'<h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+(a.price?' · '+fmtUSD(a.price):'')+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-user="'+a.id+'">'+t('remove_ad')+'</button></div></div>'; });
+  if(!pubHtml) pubHtml='<p class="empty-note">'+t('no_published')+'</p>';
+  if(pub) pub.innerHTML=pubHtml;
+  // wire buttons
+  var ap=pl.querySelectorAll('[data-approve]'); for(var i=0;i<ap.length;i++) ap[i].addEventListener('click',function(){ approveAd(parseInt(this.getAttribute('data-approve'),10)); });
+  var rj=pl.querySelectorAll('[data-reject]'); for(var j=0;j<rj.length;j++) rj[j].addEventListener('click',function(){ rejectAd(parseInt(this.getAttribute('data-reject'),10)); });
+  if(pub){ var rs=pub.querySelectorAll('[data-remove-seed]'); for(var k=0;k<rs.length;k++) rs[k].addEventListener('click',function(){ removedSeed[this.getAttribute('data-remove-seed')]=true; renderFeatured(); renderMarket(); renderJobs(); renderApprovals(); });
+    var ru=pub.querySelectorAll('[data-remove-user]'); for(var l=0;l<ru.length;l++) ru[l].addEventListener('click',function(){ removeUserAd(parseInt(this.getAttribute('data-remove-user'),10)); }); }
+}
+function approveAd(id){ for(var i=0;i<userAds.length;i++) if(userAds[i].id===id){ userAds[i].status='published'; verifiedCompanies[normCo(userAds[i].company)]=userAds[i].company; } renderMarket(); renderJobs(); renderCompanies(); renderApprovals();  }
+function rejectAd(id){ userAds=userAds.filter(function(a){ return a.id!==id; }); renderApprovals(); }
+function removeUserAd(id){ userAds=userAds.filter(function(a){ return a.id!==id; }); renderMarket(); renderJobs(); renderApprovals(); }
+
+/* ================= DIALOGS ================= */
+function wireDialog(id){
+  var d=document.getElementById(id);
+  var closers=d.querySelectorAll('[data-close]');
+  for(var i=0;i<closers.length;i++) closers[i].addEventListener('click', function(){ d.close(); });
+  d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
+  return d;
+}
+var signinDlg=wireDialog('signin-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg');
+function syncPostadFields(){
+  var isMachine=document.getElementById('pa-type').value==='machine';
+  document.getElementById('pa-cond-wrap').style.display=isMachine?'block':'none';
+  document.getElementById('pa-price-wrap').style.display=isMachine?'block':'none';
+  document.getElementById('pa-price').required=isMachine;
+}
+document.getElementById('pa-type').addEventListener('change', syncPostadFields);
+var openBtns=document.querySelectorAll('.open-postad');
+for(var ob=0;ob<openBtns.length;ob++) openBtns[ob].addEventListener('click', function(){
+  var preset=this.getAttribute('data-adtype'); if(preset) document.getElementById('pa-type').value=preset;
+  document.getElementById('postad-done').style.display='none'; syncPostadFields(); postadDlg.showModal();
+});
+document.getElementById('postad-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var kind=document.getElementById('pa-type').value;
+  var company=document.getElementById('pa-company').value.trim();
+  var ad={id:adSeq++, kind:kind, company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cond:kind==='machine'?document.getElementById('pa-cond').value:null, price:kind==='machine'?(parseInt(document.getElementById('pa-price').value,10)||null):null, status: isVerified(company)?'published':'pending'};
+  userAds.push(ad);
+  var m=document.getElementById('postad-done'); m.style.display='block';
+  if(ad.status==='published'){ m.innerHTML='✓ <b>'+t('published_badge')+'</b> — '+t('published_msg'); renderMarket(); renderJobs(); }
+  else { m.innerHTML='⏳ <b>'+t('pending_badge')+' / Pending approval</b> — '+t('pending_msg'); }
+  renderApprovals(); renderCompanies();
+  this.reset(); syncPostadFields();
+});
+document.getElementById('signin-btn').addEventListener('click', function(){ signinDlg.showModal(); });
+function signedIn(){
+  signinDlg.close();
+  document.getElementById('signin-btn').style.display='none';
+  var chip=document.getElementById('avatar-chip'); chip.style.display='inline-flex';
+}
+document.getElementById('google-btn').addEventListener('click', function(){
+  var m=document.getElementById('signin-done'); m.style.display='block'; m.textContent=t('welcome');
+  setTimeout(signedIn, 700);
+});
+document.getElementById('email-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var m=document.getElementById('signin-done'); m.style.display='block'; m.textContent=t('welcome');
+  setTimeout(signedIn, 700);
+});
+function openBuy(brand, model, url){
+  document.getElementById('buy-title').textContent = model + ' — ' + brand;
+  var link=document.getElementById('buy-link');
+  if(url){ link.href=url; link.style.display='inline-flex'; } else { link.style.display='none'; }
+  buyDlg.showModal();
+}
+var currentJob=null;
+function openApply(job){
+  currentJob=job;
+  document.getElementById('apply-title').textContent = job.title[LANG] + ' — ' + job.co;
+  document.getElementById('apply-done').style.display='none';
+  applyDlg.showModal();
+}
+document.getElementById('apply-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ref='PH-' + Math.floor(100000 + Math.random()*900000);
+  var m=document.getElementById('apply-done'); m.style.display='block';
+  m.textContent = t('sent') + ' ' + (currentJob?currentJob.co:'') + ' · ' + t('ref') + ': ' + ref;
+});
+
+/* ================= SEARCH ================= */
+var INDEX=[];
+Object.keys(CATALOG).forEach(function(code){ CATALOG[code].forEach(function(b){ b.models.forEach(function(m){
+  INDEX.push({label:b.name+' — '+m.name, tag:'Machine', target:'#production'}); }); }); });
+DIR_COMPANIES.forEach(function(c){ INDEX.push({label:c.en, tag:'Company', target:'#companies'}); });
+APIS.forEach(function(a){ INDEX.push({label:a.name, tag:'API', target:'#apis'}); });
+JOBS.forEach(function(j){ INDEX.push({label:j.title.en+' — '+j.co, tag:'Job', target:'#jobs'}); });
+MARKET.forEach(function(m){ INDEX.push({label:m.name.en, tag:'Marketplace', target:'#marketplace'}); });
+LAB.forEach(function(x){ INDEX.push({label:x.name.en, tag:'Lab', target:'#quality'}); });
+IPC.forEach(function(x){ INDEX.push({label:x.name.en, tag:'IPC', target:'#quality'}); });
+SUPPLIES.forEach(function(s){ INDEX.push({label:s.name.en, tag:'Supplies', target:'#supplies'}); });
+CATS.forEach(function(c){ INDEX.push({label:I18N.en[c.key], tag:'Category', target:c.target}); });
+var searchInput=document.getElementById('search'), searchBox=document.getElementById('search-results');
+function doSearch(){
+  var q=searchInput.value.trim().toLowerCase();
+  if(q.length<2){ searchBox.classList.remove('open'); return; }
+  var hits=INDEX.filter(function(x){ return x.label.toLowerCase().indexOf(q)>-1; }).slice(0,7);
+  if(!hits.length){ searchBox.innerHTML='<button type="button">'+t('no_results')+'</button>'; }
+  else searchBox.innerHTML=hits.map(function(h){
+    return '<button type="button" data-target="'+h.target+'"><span class="tag">'+h.tag+'</span>'+h.label+'</button>'; }).join('');
+  searchBox.classList.add('open');
+  var btns=searchBox.querySelectorAll('[data-target]');
+  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
+    searchBox.classList.remove('open');
+    location.hash=this.getAttribute('data-target');
+  });
+}
+searchInput.addEventListener('input', doSearch);
+document.getElementById('search-btn').addEventListener('click', doSearch);
+document.addEventListener('click', function(e){ if(!e.target.closest('.searchbox')) searchBox.classList.remove('open'); });
+
+/* ================= NAV (mobile) ================= */
+document.getElementById('burger').addEventListener('click', function(){
+  document.getElementById('mainnav').classList.toggle('open');
+});
+var navLinks=document.querySelectorAll('#mainnav a');
+for(var n=0;n<navLinks.length;n++) navLinks[n].addEventListener('click', function(){
+  document.getElementById('mainnav').classList.remove('open');
+});
+
+/* ================= INIT ================= */
+applyLang();
+
+/* ================= VIEWS (one section at a time) ================= */
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','approvals','apis','rnd','news'];
+(function(){
+  var main=document.getElementById('top'); var kids=[].slice.call(main.children);
+  kids.forEach(function(k){ k.setAttribute('data-view', (k.id && VIEWS.indexOf(k.id)>-1) ? k.id : 'home'); });
+})();
+function currentView(){ var h=(location.hash||'').replace('#',''); return VIEWS.indexOf(h)>-1 ? h : 'home'; }
+function showView(){
+  var v=currentView();
+  var kids=document.querySelectorAll('#top > [data-view]');
+  for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
+  var links=document.querySelectorAll('nav.main a');
+  for(var j=0;j<links.length;j++) links[j].classList.toggle('cur', links[j].getAttribute('href')==='#'+v);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', showView);
+showView();
+
+</script>
+</body>
+</html>
