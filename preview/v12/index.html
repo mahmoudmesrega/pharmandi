@@ -946,10 +946,10 @@ var NEWS = [
 
 /* Marketplace: machines only — new from makers/dealers, used from factories (sample listings) */
 var MARKET = [
-  {cond:'used', feat:true, img:null, code:'eg', price:null,
+  {cond:'used', feat:true, img:'machines/press-effervescent.jpg', code:'eg', price:null,
    name:{en:'Kilian S250 — rotary tablet press', ar:'Kilian S250 — مكبس أقراص دوّار'},
    meta:{en:'Used · tooling included · Cairo, Egypt', ar:'مستعمل · شامل البنش والدايز · القاهرة، مصر'}},
-  {cond:'used', img:null, code:'eg', price:null,
+  {cond:'used', img:'machines/palletizer.jpg', code:'eg', price:null,
    name:{en:'Uhlmann UPS 4 — blister packaging line', ar:'Uhlmann UPS 4 — خط تعبئة بليستر'},
    meta:{en:'Used · Alu-PVC · Alexandria, Egypt', ar:'مستعمل · ألو-PVC · الإسكندرية، مصر'}},
   {cond:'used', img:null, code:'eg', price:null,
@@ -995,10 +995,10 @@ var IPC = [
 
 /* Supplies & spare parts */
 var SUPPLIES = [
-  {img:null, name:{en:'Cleanroom wipes & gauze', ar:'وايبس وشاش التنظيف'}, note:{en:'Lint-free wipes and gauze for cleaning machines and cleanrooms between batches.', ar:'وايبس وشاش بدون وبر لتنظيف الماكينات وغرف النظافة بين التشغيلات.'}},
-  {img:null, name:{en:'Sterile bags & packaging', ar:'أكياس وتغليف معقم'}, note:{en:'Sterile and cleanroom bags, liners and packaging film for product contact.', ar:'أكياس معقمة وأكياس غرف نظافة وأفلام تغليف ملامسة للمنتج.'}},
-  {img:null, name:{en:'Filters — HEPA & process', ar:'فلاتر — HEPA وتشغيل'}, note:{en:'HEPA filters for cleanrooms, plus liquid and air process filters.', ar:'فلاتر HEPA لغرف النظافة، وفلاتر سوائل وهواء للتشغيل.'}},
-  {img:null, name:{en:'Punches, dies, screens & hoppers', ar:'بنش ودايز وشاشات وهوبر'}, note:{en:'Press tooling and wear parts, EU / TSM standard, matched to your machine and tablet shape.', ar:'أدوات المكابس وقطع التآكل، معيار EU / TSM، مطابقة لماكينتك وشكل أقراصك.'}}
+  {img:'machines/racking.jpg', name:{en:'Cleanroom wipes & gauze', ar:'وايبس وشاش التنظيف'}, note:{en:'Lint-free wipes and gauze for cleaning machines and cleanrooms between batches.', ar:'وايبس وشاش بدون وبر لتنظيف الماكينات وغرف النظافة بين التشغيلات.'}},
+  {img:'machines/palletizer.jpg', name:{en:'Sterile bags & packaging', ar:'أكياس وتغليف معقم'}, note:{en:'Sterile and cleanroom bags, liners and packaging film for product contact.', ar:'أكياس معقمة وأكياس غرف نظافة وأفلام تغليف ملامسة للمنتج.'}},
+  {img:'machines/sifter.jpg', name:{en:'Filters — HEPA & process', ar:'فلاتر — HEPA وتشغيل'}, note:{en:'HEPA filters for cleanrooms, plus liquid and air process filters.', ar:'فلاتر HEPA لغرف النظافة، وفلاتر سوائل وهواء للتشغيل.'}},
+  {img:'machines/mill.jpg', name:{en:'Punches, dies, screens & hoppers', ar:'بنش ودايز وشاشات وهوبر'}, note:{en:'Press tooling and wear parts, EU / TSM standard, matched to your machine and tablet shape.', ar:'أدوات المكابس وقطع التآكل، معيار EU / TSM، مطابقة لماكينتك وشكل أقراصك.'}}
 ];
 
 /* ================= I18N ================= */
@@ -1174,9 +1174,21 @@ function illus(alt){
   else g='<circle cx="140" cy="105" r="38" fill="'+B+'"/><circle cx="140" cy="105" r="15" fill="'+W+'"/><circle cx="205" cy="80" r="22" fill="'+N+'"/><circle cx="205" cy="80" r="8" fill="'+W+'"/><rect x="60" y="160" width="200" height="10" rx="4" fill="'+N+'"/>';
   return '<svg viewBox="0 0 320 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><rect width="320" height="210" fill="#eaf1f9"/>'+g+'</svg>';
 }
+function stockPhoto(alt){
+  var a=(alt||'').toLowerCase(), L;
+  if(/vial|steril|biosafety|filtration/.test(a) && /line|vial|filtration/.test(a)) L=['machines/biosafety.jpg'];
+  else if(/tablet press|press/.test(a)) L=['machines/tablet-press.jpg','machines/press-effervescent.jpg'];
+  else if(/blister|packag|pack line|palletiz/.test(a)) L=['machines/palletizer.jpg','machines/blister.jpg'];
+  else if(/capsule|filler|filling/.test(a)) L=['machines/capsule-filling.jpg'];
+  else if(/friab|disinteg|metal|vision|inspect|detector|check|tester|hardness/.test(a)) L=['machines/balance.jpg','machines/microscope.jpg','machines/hplc.jpg'];
+  else if(/filter|wipe|gauze|bag|punch|die|screen|hopper|supplies/.test(a)) L=['machines/sifter.jpg','machines/mill.jpg','machines/racking.jpg','machines/biosafety.jpg'];
+  else L=['machines/mixer-granulator.jpg','machines/kneader.jpg','machines/blender.jpg'];
+  var h=0; for(var k=0;k<a.length;k++) h=(h*31+a.charCodeAt(k))>>>0;
+  return L[h%L.length];
+}
 function ph(img,alt,label){
-  if(img) return '<div class="ph"><img src="'+img+'" alt="'+esc(alt)+'" loading="lazy" /></div>';
-  return '<div class="ph nophoto" style="position:relative;padding:0">'+illus(alt)+'<span class="illus-tag">'+(LANG==='ar'?'رسم توضيحي':'Illustration')+'</span></div>';
+  img = img || stockPhoto(alt);
+  return '<div class="ph"><img src="'+img+'" alt="'+esc(alt)+'" loading="lazy" /></div>';
 }
 function fmtUSD(n){ return '$' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function machineCard(m){
