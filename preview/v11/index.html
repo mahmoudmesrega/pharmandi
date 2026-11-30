@@ -997,6 +997,33 @@ var NEWS = [
    tag:{en:'Region · Sterile', ar:'المنطقة · معقمات'}}
 ];
 
+/* Live news: fetched from news.json (auto-updated daily by the news workflow).
+   Relative path on purpose — works both at preview/v11/ and at the site root.
+   LIVE_NEWS stays null until a good fetch lands, so the NEWS samples above
+   remain the fallback (fetch fails / bad JSON / empty items). Cached once:
+   language switches just re-render from it, they never re-fetch. */
+var LIVE_NEWS = null;
+function newsTitle(item){ return LANG==='ar' ? (item.titleAr || item.titleEn) : (item.titleEn || item.titleAr); }
+function newsSource(item){ return LANG==='ar' ? (item.sourceAr || item.source) : item.source; }
+function fmtNewsDate(iso){
+  try{
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return '';
+    return d.toLocaleDateString(LANG==='ar' ? 'ar-EG' : 'en-GB', {day:'numeric', month:'short', year:'numeric'});
+  }catch(e){ return ''; }
+}
+function loadLiveNews(){
+  if(typeof fetch !== 'function') return;
+  fetch('news.json').then(function(r){
+    if(!r.ok) throw new Error('news.json HTTP ' + r.status);
+    return r.json();
+  }).then(function(data){
+    if(!data || !Array.isArray(data.items) || !data.items.length) return;
+    LIVE_NEWS = data.items;
+    renderNews(); renderTicker();
+  }).catch(function(){ /* keep the sample fallback */ });
+}
+
 /* Marketplace: machines only — new from makers/dealers, used from factories (sample listings) */
 var MARKET = [
   {cond:'new', feat:true, img:'machines/tablet-press.jpg', code:'it', price:null,
@@ -1142,8 +1169,14 @@ document.getElementById('lang-ar').addEventListener('click', function(){ LANG='a
 /* ================= TICKER ================= */
 function renderTicker(){
   var html='';
-  for(var r=0;r<2;r++) for(var i=0;i<NEWS.length;i++)
-    html += '<span>' + (LANG==='ar' ? NEWS[i].ar : NEWS[i].en) + '</span>';
+  var items = (LIVE_NEWS && LIVE_NEWS.length) ? LIVE_NEWS : null;
+  if(items){
+    for(var r=0;r<2;r++) for(var i=0;i<items.length;i++)
+      html += '<span>' + esc(newsTitle(items[i])) + '</span>';
+  }else{
+    for(var r2=0;r2<2;r2++) for(var i2=0;i2<NEWS.length;i2++)
+      html += '<span>' + (LANG==='ar' ? NEWS[i2].ar : NEWS[i2].en) + '</span>';
+  }
   document.getElementById('ticker-track').innerHTML = html;
 }
 
@@ -1444,11 +1477,24 @@ function renderApis(){
 document.getElementById('api-country').addEventListener('change', renderApis);
 function renderNews(){
   var html='';
-  NEWS.forEach(function(n){
-    html += '<article class="card news-card"><div class="bd" style="padding:18px">' +
-      '<span class="pill">'+n.tag[LANG]+'</span><h3>'+(LANG==='ar'?n.ar:n.en)+'</h3>' +
-      '<div class="meta"><span class="src">'+t('sample')+'</span></div></div></article>';
-  });
+  if(LIVE_NEWS && LIVE_NEWS.length){
+    /* Real auto-updated news: first 6, newest first (news.json is already newest-first).
+       Title in the current language, source language-appropriately, short date,
+       title links to the story. No "sample" label on real news. */
+    LIVE_NEWS.slice(0,6).forEach(function(n){
+      var src = newsSource(n);
+      var dt = n.date ? fmtNewsDate(n.date) : '';
+      html += '<article class="card news-card"><div class="bd" style="padding:18px">' +
+        '<h3><a href="'+esc(n.link||'#')+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+esc(newsTitle(n))+'</a></h3>' +
+        '<div class="meta"><span class="src">'+esc(src||'')+(dt?' · '+esc(dt):'')+'</span></div></div></article>';
+    });
+  }else{
+    NEWS.forEach(function(n){
+      html += '<article class="card news-card"><div class="bd" style="padding:18px">' +
+        '<span class="pill">'+n.tag[LANG]+'</span><h3>'+(LANG==='ar'?n.ar:n.en)+'</h3>' +
+        '<div class="meta"><span class="src">'+t('sample')+'</span></div></div></article>';
+    });
+  }
   document.getElementById('news-grid').innerHTML=html;
 }
 
@@ -1598,6 +1644,7 @@ for(var n=0;n<navLinks.length;n++) navLinks[n].addEventListener('click', functio
 
 /* ================= INIT ================= */
 applyLang();
+loadLiveNews();
 </script>
 </body>
 </html>
