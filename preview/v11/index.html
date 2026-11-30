@@ -1104,7 +1104,7 @@ var I18N = {
     api_h:'APIs & raw materials',api_p:'APIs stay a supplier directory of their own — not the machines marketplace. Real powder, named sellers, and a price per kg in USD quoted per order, with a certificate of analysis and a minimum quantity. Filter sellers by country: India, China, Egypt and more.',api_filter:'Seller country',api_all:'All countries',sellers:'Sellers',quote:'Request USD quote',
     rnd_h:'Research & development',rnd_p:'Formulation development, bioequivalence and technology transfer — from lab bench to production line.',
     r1:'Formulation development',r1s:'Tablets, capsules, syrups and sterile products, lab to pilot scale.',r2:'Bioequivalence studies',r2s:'Study design and accredited centres across Egypt and the region.',r3:'Scale-up & tech transfer',r3s:'Process validation batches and documentation for registration files.',
-    news_h:'Pharma news',news_p:'Factories, medicines and markets across Egypt and the Arab world, updated daily. Headlines below are samples for this prototype; the live site carries dated stories from named Egyptian and Arab sources.',sample:'Sample headline',
+    news_h:'Pharma news',news_p:'Factories, medicines and markets across Egypt and the Arab world, updated daily from named sources.',news_p_sample:'Factories, medicines and markets across Egypt and the Arab world, updated daily. Headlines below are samples.',sample:'Sample headline',
     foot_note:'Everything a pharmaceutical factory needs, in one place.',
     signin_h:'Welcome to Pharmandi',signin_p:'One tap with Google, or use your email.',google_btn:'Continue with Google',or:'or',email:'Email',password:'Password',close:'Close',
     buy_p:'Buying goes through the manufacturer\u2019s official site. Here is exactly how it works:',buy1:'Open the official company page for this model.',buy2:'Request a quotation — model, quantity and delivery country.',buy3:'You receive a proforma invoice in USD with shipping and installation terms.',buy4:'Pay by bank transfer, then the machine is crated and shipped to your port.',buy_btn:'Open official site',
@@ -1135,7 +1135,7 @@ var I18N = {
     api_h:'المواد الفعالة والخامات',api_p:'المواد الفعالة تفضل دليل مورّدين لوحدها — مش في ماركت بليس المكن. بودرة حقيقية وبائعون بأسمائهم، والسعر للكيلو بالدولار يتحدد حسب الطلب، مع شهادة تحليل وحد أدنى للكمية. صفِّ البائعين حسب الدولة: الهند والصين ومصر وغيرها.',api_filter:'دولة البائع',api_all:'كل الدول',sellers:'البائعون',quote:'اطلب عرض سعر بالدولار',
     rnd_h:'البحث والتطوير',rnd_p:'تطوير التركيبات والتكافؤ الحيوي ونقل التكنولوجيا — من المعمل إلى خط الإنتاج.',
     r1:'تطوير التركيبات',r1s:'أقراص وكبسولات وشراب ومنتجات معقمة، من المعمل إلى النطاق التجريبي.',r2:'دراسات التكافؤ الحيوي',r2s:'تصميم الدراسات ومراكز معتمدة في مصر والمنطقة.',r3:'التصعيد ونقل التكنولوجيا',r3s:'تشغيلات تحقق من العملية ومستندات ملفات التسجيل.',
-    news_h:'أخبار الدواء',news_p:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً. العناوين التالية نماذج لهذا النموذج؛ الموقع الحي ينشر أخباراً مؤرخة من مصادر مصرية وعربية معروفة.',sample:'عنوان تجريبي',
+    news_h:'أخبار الدواء',news_p:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً من مصادر معروفة.',news_p_sample:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً. العناوين التالية نماذج تجريبية.',sample:'عنوان تجريبي',
     foot_note:'كل ما يحتاجه مصنع الأدوية، في مكان واحد.',
     signin_h:'أهلاً بك في فارماندي',signin_p:'بضغطة واحدة بجوجل، أو بإيميلك.',google_btn:'المتابعة بجوجل',or:'أو',email:'الإيميل',password:'كلمة المرور',close:'إغلاق',
     buy_p:'الشراء يتم عبر الموقع الرسمي للشركة المصنّعة. الخطوات بالظبط:',buy1:'افتح صفحة الشركة الرسمية لهذا الموديل.',buy2:'اطلب عرض سعر — الموديل والكمية ودولة التسليم.',buy3:'يصلك عرض سعر (Proforma) بالدولار شامل الشحن وشروط التركيب.',buy4:'ادفع بتحويل بنكي، ثم تُعبّأ الماكينة وتُشحن إلى مينائك.',buy_btn:'افتح الموقع الرسمي',
@@ -1496,6 +1496,11 @@ function renderNews(){
     });
   }
   document.getElementById('news-grid').innerHTML=html;
+  /* Intro text follows whichever source actually rendered: live news.json
+     items get the "updated daily from named sources" line; the sample
+     fallback keeps a note that the headlines shown are samples. */
+  var intro=document.querySelector('[data-i18n="news_p"]');
+  if(intro) intro.textContent = (LIVE_NEWS && LIVE_NEWS.length) ? t('news_p') : t('news_p_sample');
 }
 
 /* ================= APPROVALS PANEL ================= */
