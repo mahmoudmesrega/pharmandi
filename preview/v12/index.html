@@ -310,6 +310,8 @@
   nav.main a.cur{background:var(--teal);color:#fff}
   @media (max-width:1240px){ nav.main a{font-size:.85rem;padding:7px 7px} .wordmark{font-size:1.35rem} }
   footer .foot{padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px)}
+  .illus-tag{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);border:1px solid #cfd8e8;border-radius:999px;font-size:.7rem;font-weight:700;color:#44597a;padding:2px 9px}
+  [dir=rtl] .illus-tag{right:auto;left:8px}
 </style>
 </head>
 <body>
@@ -1163,9 +1165,25 @@ function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').repla
 
 /* ================= MARKETPLACE / QUALITY / SUPPLIES ================= */
 var mktFilter='all';
+function illus(alt){
+  var a=(alt||'').toLowerCase(), k='gear';
+  if(/tablet press|press/.test(a)) k='press';
+  else if(/blister|packag|bag|pack/.test(a)) k='pack';
+  else if(/capsule|filler|vial|filling/.test(a)) k='fill';
+  else if(/filter|wipe|gauze|punch|die|screen|hopper|supplies/.test(a)) k='part';
+  else if(/friab|disinteg|metal|vision|inspect|detector|check|tester|hardness/.test(a)) k='inst';
+  var N='#0b3a6e', B='#5b8fc9', L='#cfe0f3', W='#ffffff', A='#e8a13a', g='';
+  if(k==='press') g='<rect x="70" y="150" width="180" height="16" rx="4" fill="'+N+'"/><rect x="95" y="60" width="130" height="90" rx="8" fill="'+B+'"/><rect x="120" y="40" width="80" height="30" rx="6" fill="'+N+'"/><circle cx="160" cy="112" r="26" fill="'+L+'"/><circle cx="160" cy="112" r="10" fill="'+W+'"/><rect x="108" y="128" width="18" height="22" fill="'+W+'" opacity=".6"/>';
+  else if(k==='pack') g='<rect x="40" y="120" width="240" height="34" rx="6" fill="'+N+'"/><rect x="60" y="70" width="90" height="50" rx="6" fill="'+B+'"/><rect x="170" y="85" width="80" height="35" rx="6" fill="'+L+'"/><circle cx="195" cy="102" r="7" fill="'+A+'"/><circle cx="222" cy="102" r="7" fill="'+A+'"/><circle cx="249" cy="102" r="0" fill="'+A+'"/><rect x="75" y="82" width="60" height="8" rx="3" fill="'+W+'" opacity=".7"/>';
+  else if(k==='fill') g='<rect x="85" y="150" width="150" height="14" rx="4" fill="'+N+'"/><rect x="110" y="55" width="100" height="95" rx="8" fill="'+B+'"/><rect x="135" y="40" width="50" height="22" rx="5" fill="'+N+'"/><rect x="146" y="100" width="28" height="44" rx="14" fill="'+W+'"/><rect x="146" y="100" width="28" height="22" rx="11" fill="'+A+'"/>';
+  else if(k==='part') g='<circle cx="160" cy="105" r="46" fill="'+B+'"/><circle cx="160" cy="105" r="22" fill="'+W+'"/><g fill="'+N+'"><rect x="152" y="46" width="16" height="22" rx="3"/><rect x="152" y="142" width="16" height="22" rx="3"/><rect x="101" y="97" width="22" height="16" rx="3"/><rect x="197" y="97" width="22" height="16" rx="3"/></g>';
+  else if(k==='inst') g='<rect x="75" y="60" width="170" height="105" rx="10" fill="'+B+'"/><rect x="90" y="75" width="100" height="50" rx="6" fill="'+L+'"/><path d="M98 112 L120 96 L140 106 L168 84 L182 92" stroke="'+N+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="215" cy="85" r="9" fill="'+W+'"/><circle cx="215" cy="115" r="9" fill="'+A+'"/><rect x="90" y="138" width="140" height="10" rx="4" fill="'+N+'"/>';
+  else g='<circle cx="140" cy="105" r="38" fill="'+B+'"/><circle cx="140" cy="105" r="15" fill="'+W+'"/><circle cx="205" cy="80" r="22" fill="'+N+'"/><circle cx="205" cy="80" r="8" fill="'+W+'"/><rect x="60" y="160" width="200" height="10" rx="4" fill="'+N+'"/>';
+  return '<svg viewBox="0 0 320 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><rect width="320" height="210" fill="#eaf1f9"/>'+g+'</svg>';
+}
 function ph(img,alt,label){
   if(img) return '<div class="ph"><img src="'+img+'" alt="'+esc(alt)+'" loading="lazy" /></div>';
-  return '<div class="ph nophoto"><div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span>'+(LANG==='ar'?'الصورة قريباً':'Photo coming soon')+'</span></div></div>';
+  return '<div class="ph nophoto" style="position:relative;padding:0">'+illus(alt)+'<span class="illus-tag">'+(LANG==='ar'?'رسم توضيحي':'Illustration')+'</span></div>';
 }
 function fmtUSD(n){ return '$' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function machineCard(m){
