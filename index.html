@@ -1207,7 +1207,7 @@ function renderTicker(){
     html += '<span><a href="'+NEWS[i].link+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + (LANG==='ar' ? NEWS[i].ar : (LANG==='de' ? (NEWS[i].de||NEWS[i].en) : NEWS[i].en)) + '</a></span>';
   var tt=document.getElementById('ticker-track'); tt.innerHTML = html;
   /* slow, readable speed: about 45 pixels per second whatever the number of headlines */
-  var half=tt.scrollWidth/2; if(half>0) tt.style.animationDuration=Math.round(half/45)+'s';
+  var fit=function(){var h=tt.scrollWidth/2; if(h>0) tt.style.animationDuration=Math.round(h/45)+'s';}; fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); window.addEventListener('load',fit);
 }
 
 /* ================= EXPLORER ================= */
