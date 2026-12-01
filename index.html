@@ -62,7 +62,7 @@
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   [dir="rtl"] .ticker-track{animation-name:tickr}
   @keyframes tickr{from{transform:translateX(0)}to{transform:translateX(50%)}}
-  @media (prefers-reduced-motion: reduce){.ticker-track{animation:none;flex-wrap:wrap;width:auto}}
+  /* The ticker stays one thin scrolling line even when the phone asks for reduced motion (the owner asked for a slow scrolling ticker). */
 
   /* ---------- hero ---------- */
   .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);
