@@ -103,6 +103,7 @@ async function translate(text, tl) {
   return (data?.[0] ?? []).map((seg) => seg?.[0] ?? '').join('').trim();
 }
 
+import { ogImage } from './news-images.mjs';
 const results = await Promise.allSettled(FEEDS.map(fetchFeed));
 const items = results.flatMap((r, i) => {
   if (r.status === 'rejected') { console.warn('feed failed:', r.reason.message); return []; }
@@ -133,7 +134,7 @@ for (const it of unique.slice(0, MAX_ITEMS)) {
   let titleDe = '';
   try { titleDe = await translate(titleEn, 'de'); } catch (e) { console.warn('de translate failed:', e.message); }
   if (!titleDe) titleDe = titleEn;
-  finalItems.push({ titleAr, titleEn, titleDe, link: it.link, source: it.source, sourceAr: it.sourceAr, date: it.date });
+  finalItems.push({ titleAr, titleEn, titleDe, link: it.link, source: it.source, sourceAr: it.sourceAr, date: it.date, image: await ogImage(it.link) });
   await sleep(250);
 }
 

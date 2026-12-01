@@ -1,0 +1,33 @@
+PASS BE adapter loads with emulator config
+PASS UI sign-up creates a real auth account | uid=y3qaMyh5fh79DXIB3pohQH3intSt
+PASS owner bell hidden for normal user
+PASS profile doc stored in Firestore
+PASS own request create ok
+PASS own application create ok
+PASS favorites saved
+PASS pending ad created by user | id=GiJBrw5mmnIUDcALNXi0
+PASS user cannot create ad as published
+PASS user cannot approve own ad
+PASS user cannot write verified companies | ERR:permission-denied
+PASS user not admin
+PASS visitor: uid empty after sign-out
+PASS visitor cannot read alice requests
+PASS visitor cannot read alice profile
+PASS visitor loads only published ads (pending hidden) | OK:[]
+PASS visitor cannot approve
+PASS bob cannot read alice requests
+PASS bob cannot read alice profile
+PASS bob cannot read alice lists
+PASS bob cannot delete alice ad
+PASS admin before grant: not admin
+PASS admin doc written out-of-band (stands in for console)
+PASS admin with UNVERIFIED email is not admin
+PASS unverified admin cannot approve
+PASS verification email was issued by Auth
+PASS verified admin: isAdmin true
+PASS owner bell visible for admin
+PASS admin can approve alice ad
+PASS visitor now sees the approved ad | OK:[{"title":"Pending job","company":"Acme","ownerUid":"y3qaMyh5fh79DXIB3pohQH3intSt","ts":1796100769493,"status":"publishe
+PASS visitor cannot write verified companies | ERR:permission-denied
+
+31 pass, 0 fail

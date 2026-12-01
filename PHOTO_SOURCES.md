@@ -11,3 +11,12 @@
 | Pallet Racking | machines/racking.jpg | File:Modern warehouse with pallet rack storage system.jpg | Axisadman | CC BY-SA 3.0 |
 | Air Compressor | machines/compressor.jpg | File:Elang Compressors Display.jpg | Elanggroup | CC BY-SA 4.0 |
 | Palletizer | machines/palletizer.jpg | File:Collaborative-Palletizer-AAA20-RAAS-Universal Robot.jpg | CollaborativePalletizer | CC BY-SA 4.0 |
+
+## News images (decision, 1 Dec 2026)
+News cards show source tiles, not publisher images. The feeds expose each publisher's og:image, but the publishers' terms (for example pharmaceutical-technology.com/terms-and-conditions, pharmatimes.com/terms_and_conditions) allow personal use only and require permission to reuse content, so no reuse right is established. The code that shows them is kept and only runs when the build is started with NEWS_IMAGES=1, which should be set only for a source whose permission is grounded.
+
+## Supplies / spare-part images (1 Dec 2026)
+- supplies/wipes.jpg: "Polypropylene Clean Room Wipe and Blue Nitrile Glove - 1.jpg" by BlueThunderTechnologies, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Polypropylene_Clean_Room_Wipe_and_Blue_Nitrile_Glove_-_1.jpg
+- supplies/hepa.jpg: "Rectangular air purifier HEPA filter & activated carbon filter.jpg" by Home Air Quality Guides, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Rectangular_air_purifier_HEPA_filter_%26_activated_carbon_filter.jpg (a household air-purifier HEPA filter, shown as an example of HEPA filter media).
+- Sterile bags and punches/dies: no matching openly licensed photo found on Wikimedia Commons, so these cards show a labelled "No photo provided" tile.
+- All seed Supplies and spare-part cards carry an "Example listing" badge.
