@@ -1,0 +1,76 @@
+rules_version = '2';
+// DRAFT for project "pharmandi" (Spark plan). Not deployed. Rules tested in the emulator (see test.mjs).
+// Admin = a signed-in, email-verified account whose UID has a document in /admins (created by hand in the console).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Nobody can create or edit admins from the site. Console only.
+    match /admins/{uid} { allow read: if isSelf(uid); allow write: if false; }
+
+    // Private per-user data: profile, favorites, cart, quote drafts. Only that user.
+    match /users/{uid} {
+      allow read, write: if isSelf(uid);
+      match /{sub=**} { allow read, write: if isSelf(uid); }
+    }
+
+    // Ads: public can read only published ads. Poster sees and deletes their own. Only admin approves.
+    match /ads/{adId} {
+      allow read: if resource.data.status == 'published' || isSelf(resource.data.ownerUid) || isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update: if isAdmin();
+      allow delete: if isSelf(resource.data.ownerUid) || isAdmin();
+    }
+
+    // Job applications: the applicant and the admin can read. Nobody edits. Applicant can withdraw.
+    // CV files are not covered: Storage needs the Blaze plan.
+    match /applications/{appId} {
+      allow read: if isSelf(resource.data.applicantUid) || isAdmin();
+      allow create: if signedIn() && request.resource.data.applicantUid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isSelf(resource.data.applicantUid) || isAdmin();
+    }
+
+    // Quote requests: same shape as applications. Delivery to sellers is not part of these rules.
+    match /requests/{reqId} {
+      allow read: if isSelf(resource.data.requesterUid) || isAdmin();
+      allow create: if signedIn() && request.resource.data.requesterUid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isSelf(resource.data.requesterUid) || isAdmin();
+    }
+
+    // Visit counters: one doc per UTC day. Anyone (no sign-in) may add exactly one view per write.
+    // Only the admin can read. No personal data is stored. Limit: a script could still add bogus counts.
+    match /stats/{day} {
+      function okShape(d) {
+        return d.keys().hasOnly(['day','views','visits','pages','src'])
+          && d.day == day
+          && day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && d.pages.keys().size() <= 40
+          && d.get('src', {}).keys().size() <= 60;
+      }
+      allow read: if isAdmin();
+      allow create: if okShape(request.resource.data)
+        && request.resource.data.views == 1
+        && request.resource.data.visits in [0, 1];
+      allow update: if okShape(request.resource.data)
+        && request.resource.data.views == resource.data.views + 1
+        && request.resource.data.visits in [resource.data.visits, resource.data.visits + 1];
+      allow delete: if false;
+    }
+
+    // Verified companies list: public read, admin write.
+    match /companies/{key} { allow read: if true; allow write: if isAdmin(); }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

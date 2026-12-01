@@ -4,7 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>Pharmandi — Pharmaceutical Industry, All in One Place</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -200,6 +203,21 @@
   .seller{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 
   /* ---------- news ---------- */
+  .news-card{display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .news-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,58,110,.14)}
+  .news-card .nimg{aspect-ratio:16/9;background:#e9eef5;overflow:hidden}
+  .news-card .nimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .news-card .nph,.ndlg-ph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0b3a6e,#1d5fa8);letter-spacing:.2px}
+  .news-card .bd{flex:1}
+  #sl-prev .tn{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  #sl-prev .tn img{width:100%;height:100%;object-fit:cover}
+  #sl-prev .tn button{position:absolute;top:2px;inset-inline-end:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;line-height:1;cursor:pointer}
+  .badge.spare{background:#e8f1fb;color:#0b3a6e}
+  .ndlg-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin:6px 0 12px;background:#e9eef5}
+  .ndlg-ph{border-radius:12px;margin:6px 0 12px}
+  #news-dlg h3{font-size:1.15rem;line-height:1.5;margin:4px 0 6px}
+  #news-dlg .nmeta{color:var(--ink-2);font-size:.85rem;font-weight:600;margin-bottom:8px}
+  #news-dlg .nnote{color:var(--ink-2);font-size:.82rem;margin:8px 0 14px}
   .news-card h3{font-size:1rem;line-height:1.45}
   .news-card h3 a{color:inherit;text-decoration:none}.news-card h3 a:hover{text-decoration:underline}
   .news-card .src{font-size:.8rem;color:var(--ink-2);font-weight:700}
@@ -259,8 +277,79 @@
   .btn.success{background:#0b3a6e;border-color:#0b3a6e;color:#fff}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   .form-grid .full{grid-column:1/-1}
+  .bell{position:relative;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:0}
+  .bell:hover{background:rgba(255,255,255,.12)}
+  .bell-n{position:absolute;top:-5px;inset-inline-end:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d92d20;color:#fff;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #0b3a73}
+  .bell.zero .bell-n{display:none}
+  .cart-btn{position:relative;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:0}
+  .cart-btn:hover{background:rgba(255,255,255,.12)}
+  .cart-btn .bell-n{background:var(--teal)}
+  .cart-btn.zero .bell-n{display:none}
+  .avatar-chip{background:transparent;border:0;padding:0;cursor:pointer;min-height:0;color:inherit}
+  .avatar-chip .dot{border:2px solid rgba(255,255,255,.7)}
+  .acct{position:relative;display:flex;align-items:center}
+  .acct-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:240px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(8,35,75,.25);padding:8px;z-index:120}
+  .acct-menu.open{display:block}
+  .acct-who{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+  .acct-who span{color:var(--ink-2);font-size:.85rem;font-weight:600}
+  .acct-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;border-radius:9px;padding:10px 12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
+  .acct-menu button:hover{background:var(--teal-soft)}
+  .acct-menu button i{font-style:normal;background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:1px 9px;font-size:.8rem}
+  .acct-menu button.out{color:#b42318;border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:6px}
+  .fav-btn{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#475467;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);min-height:0;z-index:2}
+  .fav-btn.on{color:#d92d20}
+  .fav-btn.on svg{fill:#d92d20}
+  .card{position:relative}
+  .ud-item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+  .ud-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:var(--teal-soft)}
+  .ud-item .t{flex:1;min-width:0}
+  .ud-item .t b{display:block;font-size:.95rem}
+  .ud-item .t span{color:var(--ink-2);font-size:.82rem}
+  .ud-total{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--line);padding-top:12px;margin:14px 0;font-weight:800}
+  .ud-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .owner-drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100vw);background:var(--surface);box-shadow:-10px 0 40px rgba(8,35,75,.25);z-index:200;padding:18px 18px 40px;overflow:auto;transform:translateX(105%);transition:transform .25s}
+  [dir="rtl"] .owner-drawer{transform:translateX(-105%);box-shadow:10px 0 40px rgba(8,35,75,.25)}
+  .owner-drawer.open{transform:none}
+  html,body{overflow-x:clip}
+  .od-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .od-head h3{margin:0}
+  .od-sub{margin:18px 0 8px;display:flex;gap:8px;align-items:center}
   .dlg-wide{max-width:min(620px,94vw)}
+  .dlg-in select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink)}
+  .up-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
+  .up-btn{cursor:pointer;margin:0}
+  #pa-logo-prev{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+  .job .mono.has-img{padding:0;overflow:hidden;background:#fff;border:1px solid var(--line)}
+  .job .mono.has-img img{width:100%;height:100%;object-fit:cover}
   .dlg-in select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+  .auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 0;font-size:.88rem}
+  .auth-links a{color:var(--teal-deep);font-weight:700}
+  .acct-menu .mi,.acct-menu .big-dot,.acct-grp{display:none}
+  .acct-menu button span{flex:1}
+  /* style B: grouped list with icons */
+  .acct[data-v="b"] .acct-menu{min-width:290px;padding:10px}
+  .acct[data-v="b"] .acct-grp{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:10px 12px 4px}
+  .acct[data-v="b"] .acct-menu .mi{display:block;flex:none;color:var(--teal-deep)}
+  .acct[data-v="b"] .acct-menu button.out{border:1.5px solid #f1b7b0;border-radius:10px;margin-top:10px;justify-content:center;color:#b42318}
+  .acct[data-v="b"] .acct-menu button.out span{flex:none}
+  .acct[data-v="b"] .acct-menu button.out .mi{color:#b42318}
+  /* style C: side panel with tiles */
+  .acct[data-v="c"] .acct-menu{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(340px,92vw);border-radius:0;border:0;padding:0;overflow:auto;box-shadow:-10px 0 40px rgba(8,35,75,.3);flex-direction:column}
+  .acct[data-v="c"] .acct-menu.open{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:10px;padding:0 14px 16px}
+  .acct[data-v="c"] .acct-who{grid-column:1/-1;background:var(--navy,#0a3a6e);color:#fff;margin:0 -14px 6px;padding:26px 18px 20px;border:0;align-items:flex-start;gap:4px}
+  .acct[data-v="c"] .acct-who span{color:#cfe0f3}
+  .acct[data-v="c"] .acct-who .big-dot{display:inline-flex;width:56px;height:56px;border-radius:50%;background:#fff;color:#0b3a6e;font-size:1.6rem;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+  .acct[data-v="c"] .acct-menu>button{flex-direction:column;justify-content:center;text-align:center;gap:6px;margin:0;width:auto;min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px 8px;position:relative}
+  .acct[data-v="c"] .acct-menu>button span{flex:none;font-size:.9rem}
+  .acct[data-v="c"] .acct-menu .mi{display:block;color:var(--teal-deep);width:24px;height:24px}
+  .acct[data-v="c"] .acct-menu button i{position:absolute;top:8px;inset-inline-end:8px}
+  .acct[data-v="c"] .acct-menu button.out{grid-column:1/-1;flex-direction:row;justify-content:center;color:#b42318;border-color:#f1b7b0;margin:8px 0 0;padding:12px}
+  .acct[data-v="c"] .acct-menu button.out .mi{color:#b42318;width:18px;height:18px}
+  html[data-be] .demo-auth{display:none}
+  .acct-field{margin-bottom:10px}
+  #ud-body label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+  #ud-body input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  #ud-body input:disabled{background:#f1f4f8;color:var(--ink-2)}
   .demo-note{background:#fff7e6;border:1px solid #fde68a;color:#7a4a00;border-radius:12px;padding:12px 14px;font-weight:700;font-size:.88rem}
 
   @media (max-width:760px){.flow-steps{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
@@ -306,6 +395,10 @@
   .ph.nophoto{display:grid;place-items:center;background:linear-gradient(135deg,#eef3f9,#dde7f2);color:#5a7090;text-align:center;padding:12px}
   .ph.nophoto span{font-weight:700;font-size:.85rem;letter-spacing:.02em}
   .ph.nophoto svg{display:block;margin:0 auto 6px;opacity:.55}
+  .ph.noimg{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#eef2f8,#eef2f8 12px,#e4eaf3 12px,#e4eaf3 24px);color:#44597a;text-align:center;padding:12px;font-size:13px;font-weight:600}
+  .st-range{display:flex;gap:8px;margin:6px 0}.st-range button{border:1px solid #cfd8e8;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.st-range button.on{background:#0b2a55;color:#fff;border-color:#0b2a55}
+  .st-tiles{display:flex;gap:10px;margin:8px 0}.st-tiles>div{flex:1;background:#eef2f8;border-radius:12px;padding:10px 12px}.st-tiles b{display:block;font-size:24px}.st-tiles span{font-size:12px;color:#44597a}
+  .st-h{margin:12px 0 4px;font-size:13px}.st-row{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.st-k{flex:0 0 38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st-bar{flex:1;height:8px;background:#e4eaf3;border-radius:4px;overflow:hidden}.st-bar i{display:block;height:100%;background:#2b6cb0}
   .badge.sample{background:#eef1f5;color:#44597a;border:1px solid #cfd8e8}
   .view-hidden{display:none !important}
   nav.main a.cur{background:var(--teal);color:#fff}
@@ -391,7 +484,7 @@
   }
   @media (max-width:760px){
     header.top .topbar{flex-wrap:wrap}
-    header.top .searchbox{order:6;flex:1 1 100%;max-width:none}
+    header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
     .shop-grid{grid-template-columns:repeat(2,1fr)}
   }
 
@@ -419,8 +512,24 @@
       </div>
       <div class="top-actions">
         <div class="comp-dd lang-dd" id="lang-dd"></div>
-        <span class="avatar-chip" id="avatar-chip"><span class="dot" id="avatar-dot">M</span></span>
-        <button class="btn" id="signin-btn"><span class="signin-txt" data-i18n="signin">Sign in</span><span aria-hidden="true">→</span></button>
+        <button class="bell" id="owner-bell" type="button" style="display:none" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-n" id="bell-n">0</span></button>
+        <button class="cart-btn" id="cart-btn" type="button" style="display:none" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="bell-n" id="cart-n">0</span></button>
+        <div class="acct" id="acct" data-v="a">
+          <button class="avatar-chip" id="avatar-chip" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account"><span class="dot" id="avatar-dot">M</span></button>
+          <div class="acct-menu" id="acct-menu" role="menu">
+            <div class="acct-who"><span class="big-dot" id="acct-big">M</span><b id="acct-name">—</b><span id="acct-email"></span></div>
+            <div class="acct-grp" data-i18n="acct_grp1">My account</div>
+            <button type="button" role="menuitem" id="acct-profile"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="acct_profile">My profile</span></button>
+            <button type="button" role="menuitem" id="acct-reqs"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span data-i18n="acct_reqs">My requests</span><i id="acct-reqs-n">0</i></button>
+            <button type="button" role="menuitem" id="acct-ads"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span data-i18n="acct_ads">My ads</span><i id="acct-ads-n">0</i></button>
+            <button type="button" role="menuitem" id="acct-apps"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></svg><span data-i18n="acct_apps">My applications</span><i id="acct-apps-n">0</i></button>
+            <div class="acct-grp" data-i18n="acct_grp2">Saved and cart</div>
+            <button type="button" role="menuitem" id="acct-fav"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span data-i18n="acct_fav">Favorites</span><i id="acct-fav-n">0</i></button>
+            <button type="button" role="menuitem" id="acct-cart"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span data-i18n="acct_cart">Cart</span><i id="acct-cart-n">0</i></button>
+            <button type="button" role="menuitem" id="acct-out" class="out"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="signout">Sign out</span></button>
+          </div>
+        </div>
+        <button class="btn" id="signin-btn"><span class="signin-txt" data-i18n="signin">Sign in</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;vertical-align:-2px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
       </div>
     </div>
     <nav class="main" id="mainnav">
@@ -431,7 +540,6 @@
       <a href="#companies" data-i18n="nav_companies">Companies</a>
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
-      <a href="#approvals" data-i18n="nav_approvals">Approvals</a>
       <a href="#news" data-i18n="nav_news">News</a>
     </nav>
   </div>
@@ -542,7 +650,16 @@
           <h2 data-i18n="mkt_h">Marketplace — machines only</h2>
           <p data-i18n="mkt_p">Used production machines and lines, listed directly by factories. Prices are shown only when a seller publishes one; otherwise ask for a quote.</p>
         </div>
-        <button class="btn open-postad" data-adtype="machine"><span data-i18n="post_machine_ad">Post a machine ad</span> +</button>
+        <button class="btn open-sell" type="button"><span data-i18n="sell_btn">Post a listing</span> +</button>
+      </div>
+      <div class="part-row" id="mkt-cat">
+        <button type="button" class="part on" data-cat="all" data-i18n="mkt_cat_all">All</button>
+        <button type="button" class="part" data-cat="machine" data-i18n="mkt_cat_mach">Machines</button>
+        <button type="button" class="part" data-cat="part" data-i18n="mkt_cat_part">Spare parts</button>
+        <span style="width:14px"></span>
+        <button type="button" class="part on" data-mkt="all" data-i18n="mkt_cond_any">Any condition</button>
+        <button type="button" class="part" data-mkt="used" data-i18n="mkt_used">Used</button>
+        <button type="button" class="part" data-mkt="new" data-i18n="mkt_new">New</button>
       </div>
       <div class="grid4" id="mkt-grid"></div>
       <div class="note-box" style="margin-top:18px" data-i18n="mkt_note"><b>Used has its own home:</b> used machines live only here in the Marketplace — with photos, year, running condition and seller location — so buyers find price and condition fast, without digging through the company directory. Used listings marked Example are placeholders, not real machines for sale.</div>
@@ -666,34 +783,7 @@
     </div>
   </section>
 
-  <!-- POST AN AD + APPROVALS -->
-  <section id="approvals" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2><span data-i18n="approvals_h">Post an ad — with owner approval</span> · <span data-i18n="approvals_h_ar">الموافقات</span></h2>
-          <p data-i18n="approvals_p">Companies post their own job and machine ads. The first ad from a new company is reviewed by the site owner before it appears. Once a company is verified, its next ads publish immediately — and the owner can remove any ad at any time.</p>
-        </div>
-        <button class="btn open-postad"><span data-i18n="post_ad">Post an ad</span> · <span>انشر إعلان</span></button>
-      </div>
 
-      <div class="flow-steps">
-        <div class="flow-step"><b><i>1</i><span data-i18n="flow1_t">Company submits</span></b><p data-i18n="flow1_p">A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.</p></div>
-        <div class="flow-step"><b><i>2</i><span data-i18n="flow2_t">Owner reviews first ad</span></b><p data-i18n="flow2_p">Status: Pending approval. It stays hidden from the public until the owner checks the company is real and approves it.</p></div>
-        <div class="flow-step"><b><i>3</i><span data-i18n="flow3_t">Verified = instant</span></b><p data-i18n="flow3_p">After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.</p></div>
-      </div>
-
-      <div class="demo-note" data-i18n="demo_note">Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them. Israel is excluded from all country lists.</div>
-
-      <h3 class="subhead" style="margin-top:28px"><span data-i18n="pending_h">Pending approval</span> <span class="status-badge status-pending" id="pending-count">0</span></h3>
-      <p class="subhead-p" data-i18n="pending_p">Owner view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.</p>
-      <div class="admin-list" id="pending-list"></div>
-
-      <h3 class="subhead" data-i18n="published_h">Published ads — owner can remove anytime</h3>
-      <p class="subhead-p" data-i18n="published_p">Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.</p>
-      <div class="admin-list" id="published-list"></div>
-    </div>
-  </section>
 
   <!-- APIS -->
   <section id="apis">
@@ -766,35 +856,142 @@
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#rnd" data-i18n="nav_rnd">R&amp;D</a>
       <a href="#news" data-i18n="nav_news">News</a>
+      <a href="#" id="owner-link" data-i18n="own_foot" style="opacity:.7">Owner</a>
     </nav>
   </div>
 </footer>
 
 <!-- SIGN IN -->
+<aside id="user-drawer" class="owner-drawer" aria-hidden="true" aria-labelledby="ud-title">
+  <div class="od-head"><h3 id="ud-title">—</h3><button class="x" id="ud-close" aria-label="Close" type="button" style="position:static">×</button></div>
+  <div id="ud-body"></div>
+</aside>
+
+<aside id="owner-drawer" class="owner-drawer" aria-hidden="true" aria-labelledby="owner-title">
+  <div class="od-head"><h3 id="owner-title" data-i18n="own_h">Owner notifications</h3><button class="x" id="owner-close" aria-label="Close" type="button" style="position:static">×</button></div>
+  <p class="mini" data-i18n="own_p">Only you see this. Someone wants to post. Approve to publish and verify the company, or reject.</p>
+  <h4 class="od-sub"><span data-i18n="pending_h">Pending approval</span> <span class="status-badge status-pending" id="pending-count">0</span></h4>
+  <div class="admin-list" id="pending-list"></div>
+  <h4 class="od-sub" data-i18n="published_h">Published ads, owner can remove anytime</h4>
+  <div class="admin-list" id="published-list"></div>
+  <h4 class="od-sub" data-i18n="st_h">Visitors</h4>
+  <div class="st-range"><button type="button" class="on" data-st-days="7" data-i18n="st_7">Last 7 days</button><button type="button" data-st-days="30" data-i18n="st_30">Last 30 days</button></div>
+  <div id="stats-box"></div>
+</aside>
+
 <dialog id="signin-dlg" aria-labelledby="signin-title">
   <div class="dlg-in" style="position:relative">
     <button class="x" data-close aria-label="Close">×</button>
     <h3 id="signin-title" data-i18n="signin_h">Welcome to Pharmandi</h3>
-    <p data-i18n="signin_p">One tap with Google, or use your email.</p>
-    <button class="gbtn" id="google-btn">
-      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-      <span data-i18n="google_btn">Continue with Google</span>
-    </button>
-    <div class="or"><span data-i18n="or">or</span></div>
-    <form id="email-form" method="dialog">
-      <label for="em" data-i18n="email">Email</label>
-      <input id="em" type="email" required autocomplete="email" />
-      <label for="pw" data-i18n="password">Password</label>
-      <input id="pw" type="password" required autocomplete="current-password" />
-      <div class="row">
-        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="signin">Sign in</button>
-      </div>
+    <div class="demo-note demo-auth" data-i18n="demo_auth" style="margin-bottom:12px">Demo only.</div>
+    <div id="auth-main">
+      <button class="gbtn" id="google-btn" type="button">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        <span data-i18n="google_btn">Continue with Google</span>
+      </button>
+      <div class="or"><span data-i18n="or">or</span></div>
+      <form id="email-form" method="dialog">
+        <div id="su-name-row" style="display:none"><label for="su-name" data-i18n="full_name">Full name</label><input id="su-name" type="text" autocomplete="name" /></div>
+        <label for="em" data-i18n="email">Email</label>
+        <input id="em" type="email" required autocomplete="email" />
+        <label for="pw" data-i18n="password">Password</label>
+        <input id="pw" type="password" required autocomplete="current-password" />
+        <div id="su-pw2-row" style="display:none"><label for="pw2" data-i18n="confirm_pw">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" /></div>
+        <div class="row">
+          <button class="btn" type="submit" id="auth-submit" style="flex:1;justify-content:center" data-i18n="signin">Sign in</button>
+        </div>
+      </form>
+      <p class="auth-links"><a href="#" id="auth-forgot" data-i18n="forgot_pw">Forgot password?</a><a href="#" id="auth-toggle" data-i18n="no_acct">New here? Create an account</a></p>
+    </div>
+    <form id="forgot-form" method="dialog" style="display:none">
+      <h4 style="margin:4px 0" data-i18n="forgot_h">Reset your password</h4>
+      <p class="mini" data-i18n="forgot_demo">Demo only.</p>
+      <label for="fg-em" data-i18n="email">Email</label>
+      <input id="fg-em" type="email" required autocomplete="email" />
+      <label for="fg-pw" data-i18n="new_pw">New password</label>
+      <input id="fg-pw" type="password" required autocomplete="new-password" />
+      <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="reset_btn">Reset password</button></div>
+      <p class="auth-links"><a href="#" id="fg-back" data-i18n="back_signin">Back to sign in</a></p>
     </form>
     <div class="done-msg" id="signin-done" style="margin-top:16px"></div>
   </div>
 </dialog>
 
+<dialog id="owner-dlg" aria-labelledby="owner-dlg-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="owner-dlg-title" data-i18n="own_login_h">Site owner sign in</h3>
+    <p class="mini" data-i18n="own_login_p">For the site owner only.</p>
+    <form id="owner-form" method="dialog">
+      <label for="own-pass" data-i18n="own_pass">Owner passcode (demo)</label>
+      <input id="own-pass" type="password" autocomplete="off" />
+      <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="own_btn">Owner sign in</button></div>
+    </form>
+    <div class="done-msg" id="owner-done" style="margin-top:12px"></div>
+  </div>
+</dialog>
+
 <!-- BUY -->
+<dialog id="news-dlg" aria-labelledby="news-dlg-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div id="news-dlg-media"></div>
+    <h3 id="news-dlg-title">—</h3>
+    <div class="nmeta" id="news-dlg-meta"></div>
+    <p class="nnote" id="news-dlg-note"></p>
+    <div class="row">
+      <a class="btn" id="news-dlg-link" href="#" target="_blank" rel="noopener" style="flex:1;justify-content:center">—</a>
+      <button class="btn ghost" data-close data-i18n="close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="sell-dlg" class="dlg-wide" aria-labelledby="sell-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="sell-title" data-i18n="sell_title">Post a Marketplace listing</h3>
+    <p data-i18n="sell_intro">Add clear photos, the condition, the location and a price (optional).</p>
+    <div class="demo-note" data-i18n="demo_note2">Demo only — not saved permanently. First ad from a new company needs owner approval.</div>
+    <form id="sell-form" method="dialog">
+      <div class="form-grid">
+        <div class="full"><label for="sl-title" data-i18n="sell_name">Title</label>
+          <input id="sl-title" required data-i18n-ph="sell_name_ph" placeholder="e.g. Fette 2090i rotary tablet press" /></div>
+        <div><label for="sl-cat" data-i18n="sell_cat">Category</label>
+          <select id="sl-cat"><option value="machine" data-i18n="mkt_cat_mach">Machines</option><option value="part" data-i18n="mkt_cat_part">Spare parts</option></select></div>
+        <div><label for="sl-cond" data-i18n="sell_cond">Condition</label>
+          <select id="sl-cond"><option value="used" data-i18n="mkt_used">Used</option><option value="new" data-i18n="mkt_new">New</option></select></div>
+        <div><label for="sl-company" data-i18n="company_name">Company name</label>
+          <input id="sl-company" required autocomplete="organization" /></div>
+        <div><label for="sl-location" data-i18n="sell_loc">Location</label>
+          <input id="sl-location" required data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" /></div>
+        <div><label for="sl-price" data-i18n="sell_price">Price (optional)</label>
+          <input id="sl-price" type="number" min="0" step="any" inputmode="decimal" /></div>
+        <div><label for="sl-cur" data-i18n="sell_cur">Currency</label>
+          <select id="sl-cur"><option value="USD">USD</option><option value="EGP">EGP</option></select></div>
+        <div class="full"><label for="sl-desc" data-i18n="sell_desc">Description</label>
+          <textarea id="sl-desc" rows="6" required style="min-height:130px;resize:vertical" data-i18n-ph="sell_desc_ph" placeholder="Brand, model, year, running condition"></textarea></div>
+        <div class="full"><label for="sl-contact" data-i18n="sell_contact">How buyers reach you (email or phone)</label>
+          <input id="sl-contact" required autocomplete="email" /></div>
+        <div class="full">
+          <label data-i18n="sell_photos">Photos</label>
+          <div class="up-box">
+            <label class="btn ghost up-btn" for="sl-files"><span data-i18n="sell_choose">Add pictures</span></label>
+            <input id="sl-files" type="file" accept="image/png,image/jpeg,image/webp" multiple style="display:none" />
+            <span class="mini" data-i18n="sell_photos_hint">Up to 4 pictures. They are shrunk to fit.</span>
+          </div>
+          <div id="sl-prev" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+          <div class="mini" id="sl-photo-err" style="color:#b3261e;margin-top:6px"></div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="sell_submit">Submit listing</button>
+        <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
+      </div>
+    </form>
+    <div class="done-msg" id="sell-done" style="margin-top:16px"></div>
+  </div>
+</dialog>
+
 <dialog id="buy-dlg" aria-labelledby="buy-title">
   <div class="dlg-in" style="position:relative">
     <button class="x" data-close aria-label="Close">×</button>
@@ -813,56 +1010,57 @@
   </div>
 </dialog>
 
-<!-- POST AN AD -->
+<!-- POST A JOB -->
 <dialog id="postad-dlg" class="dlg-wide" aria-labelledby="postad-title">
   <div class="dlg-in" style="position:relative">
     <button class="x" data-close aria-label="Close">×</button>
-    <h3 id="postad-title"><span data-i18n="post_ad">Post an ad</span> · انشر إعلان</h3>
-    <p data-i18n="postad_p">For companies only. Jobs go to Pharmandi's own board. Machines go to the Marketplace (machines only, price in USD).</p>
+    <h3 id="postad-title" data-i18n="pj_title">Post a job</h3>
+    <p data-i18n="pj_intro">Write the job in full. Add your logo or a picture so candidates recognise you.</p>
     <div class="demo-note" data-i18n="demo_note2">Demo only — not saved permanently. First ad from a new company needs owner approval.</div>
     <form id="postad-form" method="dialog">
+      <input type="hidden" id="pa-type" value="job" />
       <div class="form-grid">
-        <div>
-          <label for="pa-type" data-i18n="ad_type">Ad type</label>
-          <select id="pa-type">
-            <option value="job" data-i18n="ad_type_job">Job ad — hiring</option>
-            <option value="machine" data-i18n="ad_type_machine">Marketplace — machine</option>
-          </select>
+        <div class="full">
+          <label for="pa-title" data-i18n="pj_jobtitle">Job title</label>
+          <input id="pa-title" required data-i18n-ph="pj_jobtitle_ph" placeholder="e.g. Production Pharmacist, Maintenance Technician" />
         </div>
-        <div id="pa-cond-wrap" style="display:none">
-          <label for="pa-cond" data-i18n="ad_cond">Machine condition</label>
-          <select id="pa-cond">
-            <option value="used" data-i18n="mkt_used">Used</option>
-          </select>
+        <div>
+          <label for="pa-cat" data-i18n="pj_cat">Job category</label>
+          <select id="pa-cat" required></select>
+        </div>
+        <div>
+          <label for="pa-emp" data-i18n="pj_emp">Employment type</label>
+          <select id="pa-emp"></select>
         </div>
         <div>
           <label for="pa-company" data-i18n="company_name">Company name</label>
           <input id="pa-company" required placeholder="e.g. Eva Pharma / Delta Packaging" autocomplete="organization" />
         </div>
         <div>
-          <label for="pa-contact" data-i18n="contact_label">Contact (email or phone)</label>
+          <label for="pa-location" data-i18n="ad_location">Location</label>
+          <input id="pa-location" required data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" />
+        </div>
+        <div class="full">
+          <label for="pa-desc" data-i18n="pj_desc">Full job description</label>
+          <textarea id="pa-desc" rows="10" required style="min-height:220px;resize:vertical" data-i18n-ph="pj_desc_ph" placeholder="Write everything here:&#10;• What the person will do&#10;• Requirements, degree and years of experience&#10;• Salary and benefits (if you want to share)&#10;• Working hours and anything else candidates should know"></textarea>
+        </div>
+        <div class="full">
+          <label for="pa-contact" data-i18n="pj_contact">How to apply (email or phone)</label>
           <input id="pa-contact" required placeholder="hr@company.com · +20…" autocomplete="email" />
         </div>
         <div class="full">
-          <label for="pa-title" data-i18n="ad_title">Ad title</label>
-          <input id="pa-title" required placeholder="e.g. Maintenance Technicians needed / Fette press for sale" />
-        </div>
-        <div class="full">
-          <label for="pa-desc" data-i18n="ad_desc">Description</label>
-          <textarea id="pa-desc" rows="3" required placeholder="Requirements, experience, machine specs, year, condition…"></textarea>
-        </div>
-        <div>
-          <label for="pa-location" data-i18n="ad_location">Location</label>
-          <input id="pa-location" required placeholder="Cairo, Egypt" />
-        </div>
-        <div id="pa-price-wrap" style="display:none">
-          <label for="pa-price" data-i18n="ad_price">Price (USD) — machines only</label>
-          <input id="pa-price" type="number" min="0" step="1" placeholder="45000" />
+          <label data-i18n="pj_logo">Company logo or picture (optional)</label>
+          <div class="up-box">
+            <label class="btn ghost up-btn" for="pa-logo"><span data-i18n="pj_choose">Choose a picture</span></label>
+            <input id="pa-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none" />
+            <img id="pa-logo-prev" alt="" style="display:none" />
+            <button class="btn ghost small" type="button" id="pa-logo-clear" style="display:none" data-i18n="pj_remove">Remove</button>
+            <span class="mini" id="pa-logo-note" data-i18n="pj_logo_hint">PNG, JPG or WebP, up to 2 MB.</span>
+          </div>
         </div>
       </div>
-      <p class="mini" style="margin-top:12px" data-i18n="postad_hint">Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals below — post again with the same company name and it will publish instantly as Verified.</p>
       <div class="row">
-        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="ad_submit">Submit ad</button>
+        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="pj_submit">Submit job</button>
         <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
       </div>
     </form>
@@ -875,18 +1073,28 @@
   <div class="dlg-in" style="position:relative">
     <button class="x" data-close aria-label="Close">×</button>
     <h3 id="apply-title">—</h3>
-    <p data-i18n="apply_p">Your application goes straight to the company, inside Pharmandi.</p>
-    <form id="apply-form" method="dialog">
-      <label for="ap-name" data-i18n="ap_name">Full name</label>
-      <input id="ap-name" required autocomplete="name" />
-      <label for="ap-email" data-i18n="email">Email</label>
-      <input id="ap-email" type="email" required autocomplete="email" />
-      <label for="ap-msg" data-i18n="ap_msg">Short cover note</label>
-      <textarea id="ap-msg" rows="3"></textarea>
-      <div class="row">
-        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="ap_send">Send application</button>
-      </div>
-    </form>
+    <div id="apply-body">
+      <p data-i18n="apply_p">Demo only: your application is not sent to the company yet. No backend is connected.</p>
+      <form id="apply-form" method="dialog">
+        <label for="ap-name" data-i18n="ap_name">Full name</label>
+        <input id="ap-name" required autocomplete="name" />
+        <label for="ap-email" data-i18n="email">Email</label>
+        <input id="ap-email" type="email" required autocomplete="email" />
+        <label for="ap-msg" data-i18n="ap_msg">Short cover note</label>
+        <textarea id="ap-msg" rows="4"></textarea>
+        <label data-i18n="ap_cv">Your CV</label>
+        <div class="up-box">
+          <label class="btn ghost up-btn" for="ap-cv"><span data-i18n="ap_cv_choose">Choose your CV</span></label>
+          <input id="ap-cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" />
+          <span class="mini" id="ap-cv-file" style="font-weight:700"></span>
+          <button class="btn ghost small" type="button" id="ap-cv-clear" style="display:none" data-i18n="pj_remove">Remove</button>
+          <span class="mini" id="ap-cv-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
+        </div>
+        <div class="row">
+          <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="ap_send">Send application</button>
+        </div>
+      </form>
+    </div>
     <div class="done-msg" id="apply-done" style="margin-top:16px"></div>
   </div>
 </dialog>
@@ -1080,96 +1288,96 @@ var IPC = [
 
 /* Supplies & spare parts */
 var SUPPLIES = [
-  {img:'machines/racking.jpg', name:{en:'Cleanroom wipes & gauze', de:'Reinraumtücher & Gaze', ar:'وايبس وشاش التنظيف'}, note:{en:'Lint-free wipes and gauze for cleaning machines and cleanrooms between batches.', de:'Flusenfreie Tücher und Gaze zur Reinigung von Maschinen und Reinräumen zwischen den Chargen.', ar:'وايبس وشاش بدون وبر لتنظيف الماكينات وغرف النظافة بين التشغيلات.'}},
-  {img:'machines/palletizer.jpg', name:{en:'Sterile bags & packaging', de:'Sterile Beutel & Verpackung', ar:'أكياس وتغليف معقم'}, note:{en:'Sterile and cleanroom bags, liners and packaging film for product contact.', de:'Sterile und Reinraumbeutel, Inliner und Verpackungsfolie für den Produktkontakt.', ar:'أكياس معقمة وأكياس غرف نظافة وأفلام تغليف ملامسة للمنتج.'}},
-  {img:'machines/sifter.jpg', name:{en:'Filters — HEPA & process', de:'Filter – HEPA & Prozess', ar:'فلاتر — HEPA وتشغيل'}, note:{en:'HEPA filters for cleanrooms, plus liquid and air process filters.', de:'HEPA-Filter für Reinräume sowie Flüssigkeits- und Luft-Prozessfilter.', ar:'فلاتر HEPA لغرف النظافة، وفلاتر سوائل وهواء للتشغيل.'}},
-  {img:'machines/mill.jpg', name:{en:'Punches, dies, screens & hoppers', de:'Stempel, Matrizen, Siebe & Trichter', ar:'بنش ودايز وشاشات وهوبر'}, note:{en:'Press tooling and wear parts, EU / TSM standard, matched to your machine and tablet shape.', de:'Presswerkzeuge und Verschleißteile, EU- / TSM-Standard, passend zu Ihrer Maschine und Tablettenform.', ar:'أدوات المكابس وقطع التآكل، معيار EU / TSM، مطابقة لماكينتك وشكل أقراصك.'}}
+  {img:'supplies/wipes.jpg', ex:1, name:{en:'Cleanroom wipes & gauze', de:'Reinraumtücher & Gaze', ar:'وايبس وشاش التنظيف'}, note:{en:'Lint-free wipes and gauze for cleaning machines and cleanrooms between batches.', de:'Flusenfreie Tücher und Gaze zur Reinigung von Maschinen und Reinräumen zwischen den Chargen.', ar:'وايبس وشاش بدون وبر لتنظيف الماكينات وغرف النظافة بين التشغيلات.'}},
+  {img:'none', ex:1, name:{en:'Sterile bags & packaging', de:'Sterile Beutel & Verpackung', ar:'أكياس وتغليف معقم'}, note:{en:'Sterile and cleanroom bags, liners and packaging film for product contact.', de:'Sterile und Reinraumbeutel, Inliner und Verpackungsfolie für den Produktkontakt.', ar:'أكياس معقمة وأكياس غرف نظافة وأفلام تغليف ملامسة للمنتج.'}},
+  {img:'supplies/hepa.jpg', ex:1, name:{en:'Filters — HEPA & process', de:'Filter – HEPA & Prozess', ar:'فلاتر — HEPA وتشغيل'}, note:{en:'HEPA filters for cleanrooms, plus liquid and air process filters.', de:'HEPA-Filter für Reinräume sowie Flüssigkeits- und Luft-Prozessfilter.', ar:'فلاتر HEPA لغرف النظافة، وفلاتر سوائل وهواء للتشغيل.'}},
+  {cat:'part', img:'none', ex:1, name:{en:'Punches, dies, screens & hoppers', de:'Stempel, Matrizen, Siebe & Trichter', ar:'بنش ودايز وشاشات وهوبر'}, note:{en:'Press tooling and wear parts, EU / TSM standard, matched to your machine and tablet shape.', de:'Presswerkzeuge und Verschleißteile, EU- / TSM-Standard, passend zu Ihrer Maschine und Tablettenform.', ar:'أدوات المكابس وقطع التآكل، معيار EU / TSM، مطابقة لماكينتك وشكل أقراصك.'}}
 ];
 
 /* ================= I18N ================= */
 var LANG = 'en';
 var I18N = {
-  en:{nav_market:'Marketplace',nav_supplies:'Supplies & Parts',nav_production:'Production',nav_quality:'Quality',nav_companies:'Companies',nav_jobs:'Jobs',nav_apis:'APIs',nav_rnd:'R&D',nav_news:'News',signin:'Sign in',nav_approvals:'Approvals',post_ad:'Post an ad',post_machine_ad:'Post a machine ad',post_job_ad:'Post a job',verified:'Verified',pending_badge:'Pending approval',published_badge:'Published',
+  en:{bad_cred:'Wrong email or password.',auth_err:'Something went wrong. Please try again.',reset_sent:'If an account exists for this email, a password reset link has been sent.',prof_demo_be:'Saved to your account.',req_badge_be:'Saved, not sent',cart_demo_be:'Your request was saved under My requests. It has not been sent to any seller yet.',ap_demo_be:'Your application was saved under My applications. It has not been sent to',ap_thanks_p_be:'Only the file name is saved. The CV file itself is not stored and has not been delivered.',acct_grp1:'My account',acct_grp2:'Saved and cart',acct_profile:'My profile',acct_reqs:'My requests',acct_ads:'My ads',acct_apps:'My applications',demo_auth:'Demo only: accounts are kept in this browser, not on a server. Please do not use a real password.',full_name:'Full name',confirm_pw:'Confirm password',create_acct:'Create account',no_acct:'New here? Create an account',have_acct:'Already have an account? Sign in',forgot_pw:'Forgot password?',pw_min:'Password must be at least 8 characters.',pw_mismatch:'The two passwords do not match.',acct_exists:'An account with this email already exists. Sign in instead.',acct_none:'No account with this email in this demo. Create one first.',pw_wrong:'Wrong password.',google_demo:'Google sign-in is not connected yet. Please use email and password in this demo.',forgot_h:'Reset your password',forgot_demo:'Demo only: no email is sent. Enter your email and a new password to reset it on this device.',new_pw:'New password',reset_btn:'Reset password',reset_ok:'Password changed. You can sign in now.',back_signin:'Back to sign in',prof_h:'My profile',phone:'Phone',company:'Company',save:'Save',saved:'Saved on this device.',prof_demo:'Demo only: saved in this browser, not on a server.',reqs_h:'My requests',reqs_empty:'No requests yet. Add items to your cart and tap Request a quote.',req_badge:'Demo, not sent',ads_h:'My ads',ads_empty:'You have no ads yet. Use Post a job or Post a listing to add one.',apps_h:'My applications',apps_empty:'No applications yet. Apply to a job and it will be listed here.',own_login_h:'Site owner sign in',own_login_p:'For the site owner only.',own_foot:'Owner',cart_demo:'Demo only: nothing was sent. Your request is saved under My requests on this device only. No backend is connected yet.',ap_demo:'Demo only: nothing was sent to',nav_market:'Marketplace',nav_supplies:'Supplies',nav_production:'Production',nav_quality:'Quality',nav_companies:'Companies',nav_jobs:'Jobs',nav_apis:'APIs',nav_rnd:'R&D',nav_news:'News',signin:'Sign in',nav_approvals:'Approvals',post_ad:'Post an ad',post_machine_ad:'Post a machine ad',pj_title:'Post a job',pj_intro:'Write the job in full. Add your logo or a picture so candidates recognise you.',pj_jobtitle:'Job title',pj_jobtitle_ph:'e.g. Production Pharmacist, Maintenance Technician',pj_cat:'Job category',pj_emp:'Employment type',pj_pick:'Choose a category',pj_loc_ph:'City, country (e.g. Cairo, Egypt)',pj_desc:'Full job description',pj_desc_ph:'Write everything here:\n• What the person will do\n• Requirements, degree and years of experience\n• Salary and benefits (if you want to share)\n• Working hours and anything else candidates should know',pj_contact:'How to apply (email or phone)',pj_logo:'Company logo or picture (optional)',pj_choose:'Choose a picture',pj_remove:'Remove',pj_logo_hint:'PNG, JPG or WebP, up to 2 MB.',pj_logo_big:'That picture is over 2 MB. Please choose a smaller one.',pj_submit:'Submit job',ap_cv:'Your CV',ap_cv_choose:'Choose your CV',ap_cv_hint:'PDF, DOC or DOCX, up to 5 MB.',ap_cv_big:'That file is over 5 MB. Please choose a smaller one.',ap_cv_type:'Only PDF, DOC or DOCX files are accepted.',ap_cv_need:'Please attach your CV (PDF, DOC or DOCX).',ap_thanks_h:'Thank you,',ap_thanks_p:'Only the file name is kept in My applications on this device. The CV file itself is not stored.',own_h:'Owner notifications',own_p:'Only you see this. Someone wants to post. Approve to publish and verify the company, or reject.',own_or:'site owner',own_pass:'Owner passcode (demo)',own_btn:'Owner sign in',own_bad:'Wrong passcode.',acct_fav:'Favorites',acct_cart:'Cart',signout:'Sign out',cart_add:'Add to cart',cart_in:'In cart',cart_h:'Your cart',fav_h:'Your favorites',cart_empty:'Your cart is empty. Add machines or supplies with the Add to cart button.',fav_empty:'No favorites yet. Tap the heart on a machine or product to save it here.',cart_p:'Items you want a quote for.',fav_p:'Saved on this device. They will be here next time you sign in.',rm_item:'Remove',cart_items:'Items in cart',cart_note:'No payment on this site. Prices are on request, so send one quote request for all items.',cart_quote:'Request a quote',cart_clear:'Clear cart',own_name:'Site owner',post_job_ad:'Post a job',verified:'Verified',pending_badge:'Pending approval',published_badge:'Published',
     approvals_h:'Post an ad — with owner approval',approvals_h_ar:'',approvals_p:'Companies post their own job and machine ads. The first ad from a new company is reviewed by the site owner before it appears. Once a company is verified, its next ads publish immediately — and the owner can remove any ad at any time.',flow1_t:'Company submits',flow1_p:'A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.',flow2_t:'Owner reviews first ad',flow2_p:'Status: Pending approval. It stays hidden from the public until the owner checks the company is real and approves it.',flow3_t:'Verified = instant',flow3_p:'After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.',demo_note:'Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them. Israel is excluded from all country lists.',demo_note2:'Demo only — not saved permanently. First ad from a new company needs owner approval.',pending_h:'Pending approval',pending_p:'Owner view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.',published_h:'Published ads — owner can remove anytime',published_p:'Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.',approve:'Approve & verify company',reject:'Reject',remove_ad:'Remove ad',no_pending:'No ads waiting for approval right now.',no_published:'No published ads to manage.',postad_p:'For companies only. Jobs go to Pharmandi\u2019s own board. Machines go to the Marketplace (machines only, price in USD).',ad_type:'Ad type',ad_type_job:'Job ad — hiring',ad_type_machine:'Marketplace — machine',ad_cond:'Machine condition',company_name:'Company name',contact_label:'Contact (email or phone)',ad_title:'Ad title',ad_desc:'Description',ad_location:'Location',ad_price:'Price (USD) — machines only',ad_submit:'Submit ad',postad_hint:'Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals — post again with the same company name and it will publish instantly as Verified.',pending_msg:'Pending approval — thank you. Your first ad from this company is waiting for the site owner to verify the company. It is NOT public yet. Once approved, this company becomes Verified and later ads publish instantly.',published_msg:'Published instantly — your company is Verified, so this ad is now live in public listings.',job_label:'Job',machine_label:'Machine',
     hero_h:'Everything a pharma factory needs, <em>in one place</em>',hero_p:'A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.',browse_machines:'Browse Machines',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
     search_ph:'Search equipment, brands, machines…',search:'Search',stat_machines:'Machines listed',stat_companies:'Companies',stat_countries:'Countries',
     explore_cat:'Explore Categories',join_brand:'Join as Verified Brand',trust_verified:'Verified Manufacturers',trust_gmp:'ISO & GMP Certified',
     cat_h:'Browse Equipment Categories',cat_p:'Explore categories trusted by pharmaceutical manufacturers worldwide.',
     cat_mixers:'Mixers & Blenders',cat_capsule:'Capsule Fillers',cat_presses:'Tablet Presses',cat_filtration:'Sterile Filtration',cat_packaging:'Packaging Line',cat_dryers:'Dryers',
-    tile_market:'Used machines only, priced in USD',tile_production:'Lines & machines by country → brand → model',tile_quality:'Lab equipment & IPC, in one place',tile_supplies:'Wipes, bags, filters, punches & dies',tile_companies:'Browse & learn everything about each company',tile_jobs:'Pharmandi\u2019s own job board',tile_apis:'Supplier directory — price per kg by country',tile_rnd:'Formulation & research services',tile_news:'Egypt & Arab pharma, daily',
-    mkt_h:'Marketplace — machines only',mkt_p:'Used production machines and lines, listed directly by factories. Prices are shown only when a seller publishes one; otherwise ask for a quote.',mkt_all:'All machines',mkt_new:'New',mkt_used:'Used',mkt_note:'<b>Used has its own home:</b> used machines live only here in the Marketplace — with photos, year, running condition and seller location — so buyers find price and condition fast, without digging through the company directory. Used listings marked Example are placeholders, not real machines for sale.',mkt_view:'View & contact seller',mkt_year:'Year',
+    tile_market:'Machines and spare parts, priced in USD or EGP',tile_production:'Lines & machines by country → brand → model',tile_quality:'Lab equipment & IPC, in one place',tile_supplies:'Wipes, bags & filters',tile_companies:'Browse & learn everything about each company',tile_jobs:'Pharmandi\u2019s own job board',tile_apis:'Supplier directory — price per kg by country',tile_rnd:'Formulation & research services',tile_news:'Egypt & Arab pharma, daily',
+    mkt_h:'Marketplace: machines & spare parts',mkt_p:'Machines and spare parts, listed directly by factories and companies. Prices are shown only when a seller publishes one; otherwise ask for a quote.',mkt_all:'All machines',mkt_new:'New',mkt_used:'Used',mkt_note:'<b>One home for machines and parts:</b> machines and spare parts live here in the Marketplace, with photos, condition and location, so buyers find price and condition fast. Listings marked Example are placeholders, not real items for sale.',mkt_view:'View & contact seller',mkt_year:'Year',
     prod_h:'Production machines — directory',prod_p:'This is the directory: browse every maker by country, then brand, then model, and learn everything about it — and choose the part you need: the full machine, punches, dies or a hopper. To buy a used machine, head to the Marketplace.',
     step_country:'Country',step_brand:'Brand',step_model:'Model & part',step_part:'Part type',part_machine:'Full machine',part_punch:'Punches',part_dies:'Dies',part_hopper:'Hopper',
     price_req:'Price on request · USD',how_buy:'How to buy',models_word:'models',
     qual_h:'Quality — lab equipment & IPC',qual_p:'Everything the quality side of a factory runs on: QC laboratory instruments in one group, and IPC — in-process control instruments used on the production floor — in its own group.',
-    lab_h:'Laboratory equipment',lab_p:'Analytical and QC instruments — browse by type, then brand and model, the same way as production machines.',ipc_h:'IPC — in-process control',ipc_p:'Instruments that check the product while it is being made, on the line: weight, hardness, metal detection and visual inspection.',qual_note:'<b>Lab equipment lives here, in Quality:</b> laboratory instruments are browsed in this section only — they are not sold in the machines Marketplace.',browse:'Browse makers',sup_h:'Supplies & spare parts',sup_p:'The everyday consumables a factory keeps reordering — cleanroom wipes and gauze for cleaning machines, sterile bags, filters — plus the spare parts machines wear out: punches, dies, screens and hoppers.',
+    lab_h:'Laboratory equipment',lab_p:'Analytical and QC instruments — browse by type, then brand and model, the same way as production machines.',ipc_h:'IPC — in-process control',ipc_p:'Instruments that check the product while it is being made, on the line: weight, hardness, metal detection and visual inspection.',qual_note:'<b>Lab equipment lives here, in Quality:</b> laboratory instruments are browsed in this section only — they are not sold in the machines Marketplace.',browse:'Browse makers',sup_h:'Supplies',sup_p:'The everyday consumables a factory keeps reordering: cleanroom wipes and gauze for cleaning machines, sterile bags and filters. Spare parts are in the Marketplace.',
     q1:'Assay & purity by HPLC / UPLC',q1s:'Identity, assay and related substances for APIs and finished products.',q2:'Dissolution & disintegration testing',q2s:'Tablets and capsules tested to pharmacopoeia methods.',q3:'Microbiology & sterility',q3s:'Bioburden, endotoxin and sterility testing for sterile lines.',q4:'Stability studies',q4s:'Long-term and accelerated chambers, ICH conditions.',
     comp_h:'Pharma companies',comp_p2:'Real medicine manufacturers across 16 countries to send your CV to.',comp_note:'Real medicine manufacturers (not distributors) across 16 countries. Emails and links are taken from each company\u2019s official website; where a company publishes no verified email, its official application or contact page is linked instead.',comp_search:'Search a company or city',comp_all:'All countries',comp_n:'companies',comp_site:'Official website',comp_contact:'Contact page',comp_apply:'Official application page',comp_noemail:'No verified email on its website. Use its official application page.',comp_none:'No company matches your search.',comp_p:'Drug manufacturers and equipment makers, with a strong bench of Egyptian companies.',
     jobs_h:'Jobs',jobs_p:'Posted directly on Pharmandi by the companies themselves — apply here, no outside job sites.',apply:'Apply',
     api_h:'APIs & raw materials',api_p:'APIs stay a supplier directory of their own — not the machines marketplace. Real powder, named sellers, and a price per kg in USD quoted per order, with a certificate of analysis and a minimum quantity. Filter sellers by country: India, China, Egypt and more.',api_filter:'Seller country',api_all:'All countries',sellers:'Sellers',quote:'Request USD quote',
     rnd_h:'Research & development',rnd_p:'Formulation development, bioequivalence and technology transfer — from lab bench to production line.',
     r1:'Formulation development',r1s:'Tablets, capsules, syrups and sterile products, lab to pilot scale.',r2:'Bioequivalence studies',r2s:'Study design and accredited centres across Egypt and the region.',r3:'Scale-up & tech transfer',r3s:'Process validation batches and documentation for registration files.',
-    news_h:'Pharma news',news_p:'Factories, medicines and markets across Egypt and the Arab world, updated daily.',sample:'Sample headline',
+    news_h:'Pharma news',news_read:'Read the full article at',news_note:'The full article is on the publisher\'s website and opens in a new tab. Pharmandi shows only the headline, source and date.',news_img:'Image',news_noimg:'No preview image from the publisher',news_p:'Factories, medicines and markets across Egypt and the Arab world, updated daily.',sample:'Sample headline',
     foot_note:'Everything a pharmaceutical factory needs, in one place.',
     signin_h:'Welcome to Pharmandi',signin_p:'One tap with Google, or use your email.',google_btn:'Continue with Google',or:'or',email:'Email',password:'Password',close:'Close',
     buy_p:'Buying goes through the manufacturer\u2019s official site. Here is exactly how it works:',buy1:'Open the official company page for this model.',buy2:'Request a quotation — model, quantity and delivery country.',buy3:'You receive a proforma invoice in USD with shipping and installation terms.',buy4:'Pay by bank transfer, then the machine is crated and shipped to your port.',buy_btn:'Open official site',
-    apply_p:'Your application goes straight to the company, inside Pharmandi.',ap_name:'Full name',ap_msg:'Short cover note',ap_send:'Send application',
+    apply_p:'Demo only: your application is not sent to the company yet. No backend is connected.',ap_name:'Full name',ap_msg:'Short cover note',ap_send:'Send application',
     welcome:'Welcome back — you are signed in.',sent:'Application sent to',ref:'Reference',
     part_note_machine:'Complete machine, ready for installation.',part_note_punch:'Punch set only — hardened tool steel, EU / TSM standard.',part_note_dies:'Die set only — matched to your tablet shape & size.',part_note_hopper:'Feed hopper only — stainless steel, GMP finish.',
     no_results:'No matches — try a machine, API or company name.'},
-  de:{nav_market:'Marktplatz',nav_supplies:'Zubeh\u00f6r & Ersatzteile',nav_production:'Produktion',nav_quality:'Qualit\u00e4t',nav_companies:'Unternehmen',nav_jobs:'Jobs',nav_apis:'Wirkstoffe',nav_rnd:'F&E',nav_news:'Nachrichten',signin:'Anmelden',nav_approvals:'Freigaben',post_ad:'Anzeige aufgeben',post_machine_ad:'Maschinenanzeige aufgeben',post_job_ad:'Stelle ausschreiben',verified:'Verifiziert',pending_badge:'Wartet auf Freigabe',published_badge:'Ver\u00f6ffentlicht',
+  de:{bad_cred:'E-Mail oder Passwort falsch.',auth_err:'Etwas ist schiefgelaufen. Bitte erneut versuchen.',reset_sent:'Falls es ein Konto mit dieser E-Mail gibt, wurde ein Link zum Zur\u00fccksetzen gesendet.',prof_demo_be:'In Ihrem Konto gespeichert.',req_badge_be:'Gespeichert, nicht gesendet',cart_demo_be:'Ihre Anfrage wurde unter Meine Anfragen gespeichert. Sie wurde noch an keinen Verk\u00e4ufer gesendet.',ap_demo_be:'Ihre Bewerbung wurde unter Meine Bewerbungen gespeichert. Sie wurde noch nicht gesendet an',ap_thanks_p_be:'Nur der Dateiname wird gespeichert. Die Lebenslauf-Datei selbst wird nicht gespeichert und nicht \u00fcbermittelt.',acct_grp1:'Mein Konto',acct_grp2:'Gespeichert und Warenkorb',acct_profile:'Mein Profil',acct_reqs:'Meine Anfragen',acct_ads:'Meine Anzeigen',acct_apps:'Meine Bewerbungen',demo_auth:'Nur Demo: Konten werden in diesem Browser gespeichert, nicht auf einem Server. Bitte kein echtes Passwort verwenden.',full_name:'Vollständiger Name',confirm_pw:'Passwort bestätigen',create_acct:'Konto erstellen',no_acct:'Neu hier? Konto erstellen',have_acct:'Schon ein Konto? Anmelden',forgot_pw:'Passwort vergessen?',pw_min:'Das Passwort muss mindestens 8 Zeichen haben.',pw_mismatch:'Die Passwörter stimmen nicht überein.',acct_exists:'Mit dieser E-Mail gibt es schon ein Konto. Bitte anmelden.',acct_none:'In dieser Demo gibt es kein Konto mit dieser E-Mail. Bitte zuerst eines erstellen.',pw_wrong:'Falsches Passwort.',google_demo:'Die Google-Anmeldung ist noch nicht verbunden. Bitte in dieser Demo E-Mail und Passwort verwenden.',forgot_h:'Passwort zurücksetzen',forgot_demo:'Nur Demo: es wird keine E-Mail gesendet. E-Mail und neues Passwort eingeben, um es auf diesem Gerät zu ändern.',new_pw:'Neues Passwort',reset_btn:'Passwort zurücksetzen',reset_ok:'Passwort geändert. Sie können sich jetzt anmelden.',back_signin:'Zurück zur Anmeldung',prof_h:'Mein Profil',phone:'Telefon',company:'Unternehmen',save:'Speichern',saved:'Auf diesem Gerät gespeichert.',prof_demo:'Nur Demo: in diesem Browser gespeichert, nicht auf einem Server.',reqs_h:'Meine Anfragen',reqs_empty:'Noch keine Anfragen. Fügen Sie Artikel zum Warenkorb hinzu und tippen Sie auf Angebot anfragen.',req_badge:'Demo, nicht gesendet',ads_h:'Meine Anzeigen',ads_empty:'Noch keine Anzeigen. Mit Stelle ausschreiben oder Anzeige aufgeben können Sie eine hinzufügen.',apps_h:'Meine Bewerbungen',apps_empty:'Noch keine Bewerbungen. Bewerben Sie sich auf eine Stelle, dann erscheint sie hier.',own_login_h:'Anmeldung für den Betreiber',own_login_p:'Nur für den Betreiber der Seite.',own_foot:'Betreiber',cart_demo:'Nur Demo: es wurde nichts gesendet. Ihre Anfrage ist nur auf diesem Gerät unter Meine Anfragen gespeichert. Es ist noch kein Backend verbunden.',ap_demo:'Nur Demo: es wurde nichts gesendet an',nav_market:'Marktplatz',nav_supplies:'Verbrauchsmaterial',nav_production:'Produktion',nav_quality:'Qualit\u00e4t',nav_companies:'Unternehmen',nav_jobs:'Jobs',nav_apis:'Wirkstoffe',nav_rnd:'F&E',nav_news:'Nachrichten',signin:'Anmelden',nav_approvals:'Freigaben',post_ad:'Anzeige aufgeben',post_machine_ad:'Maschinenanzeige aufgeben',pj_title:'Stelle ausschreiben',pj_intro:'Beschreiben Sie die Stelle vollst\u00e4ndig. F\u00fcgen Sie Ihr Logo oder ein Bild hinzu.',pj_jobtitle:'Stellentitel',pj_jobtitle_ph:'z. B. Produktionsapotheker, Instandhaltungstechniker',pj_cat:'Berufsfeld',pj_emp:'Besch\u00e4ftigungsart',pj_pick:'Berufsfeld w\u00e4hlen',pj_loc_ph:'Stadt, Land (z. B. Kairo, \u00c4gypten)',pj_desc:'Vollst\u00e4ndige Stellenbeschreibung',pj_desc_ph:'Schreiben Sie hier alles auf:\n\u2022 Aufgaben\n\u2022 Anforderungen, Abschluss und Berufserfahrung\n\u2022 Gehalt und Leistungen (optional)\n\u2022 Arbeitszeiten und weitere Hinweise',pj_contact:'Bewerbung (E-Mail oder Telefon)',pj_logo:'Firmenlogo oder Bild (optional)',pj_choose:'Bild w\u00e4hlen',pj_remove:'Entfernen',pj_logo_hint:'PNG, JPG oder WebP, bis 2 MB.',pj_logo_big:'Das Bild ist gr\u00f6\u00dfer als 2 MB. Bitte ein kleineres w\u00e4hlen.',pj_submit:'Stelle senden',ap_cv:'Ihr Lebenslauf',ap_cv_choose:'Lebenslauf w\u00e4hlen',ap_cv_hint:'PDF, DOC oder DOCX, bis 5 MB.',ap_cv_big:'Die Datei ist gr\u00f6\u00dfer als 5 MB. Bitte eine kleinere w\u00e4hlen.',ap_cv_type:'Nur PDF-, DOC- oder DOCX-Dateien werden akzeptiert.',ap_cv_need:'Bitte f\u00fcgen Sie Ihren Lebenslauf bei (PDF, DOC oder DOCX).',ap_thanks_h:'Vielen Dank,',ap_thanks_p:'Nur der Dateiname wird auf diesem Ger\u00e4t unter Meine Bewerbungen gespeichert. Die Lebenslauf-Datei selbst wird nicht gespeichert.',own_h:'Benachrichtigungen f\u00fcr den Betreiber',own_p:'Nur Sie sehen das. Jemand m\u00f6chte etwas ver\u00f6ffentlichen. Freigeben, um zu ver\u00f6ffentlichen und das Unternehmen zu verifizieren, oder ablehnen.',own_or:'Betreiber der Seite',own_pass:'Betreiber-Passcode (Demo)',own_btn:'Betreiber-Anmeldung',own_bad:'Falscher Passcode.',acct_fav:'Favoriten',acct_cart:'Warenkorb',signout:'Abmelden',cart_add:'In den Warenkorb',cart_in:'Im Warenkorb',cart_h:'Ihr Warenkorb',fav_h:'Ihre Favoriten',cart_empty:'Ihr Warenkorb ist leer. F\u00fcgen Sie Maschinen oder Zubeh\u00f6r hinzu.',fav_empty:'Noch keine Favoriten. Tippen Sie auf das Herz bei einer Maschine oder einem Produkt.',cart_p:'Artikel, f\u00fcr die Sie ein Angebot m\u00f6chten.',fav_p:'Auf diesem Ger\u00e4t gespeichert. Beim n\u00e4chsten Anmelden sind sie wieder da.',rm_item:'Entfernen',cart_items:'Artikel im Warenkorb',cart_note:'Keine Zahlung auf dieser Seite. Preise auf Anfrage, senden Sie eine Angebotsanfrage f\u00fcr alle Artikel.',cart_quote:'Angebot anfragen',cart_clear:'Warenkorb leeren',own_name:'Betreiber',post_job_ad:'Stelle ausschreiben',verified:'Verifiziert',pending_badge:'Wartet auf Freigabe',published_badge:'Ver\u00f6ffentlicht',
     approvals_h:'Anzeige aufgeben \u2013 mit Freigabe durch den Betreiber',approvals_h_ar:'',approvals_p:'Unternehmen stellen ihre Stellen- und Maschinenanzeigen selbst ein. Die erste Anzeige eines neuen Unternehmens wird vom Betreiber der Seite gepr\u00fcft, bevor sie erscheint. Ist ein Unternehmen verifiziert, werden seine n\u00e4chsten Anzeigen sofort ver\u00f6ffentlicht \u2013 und der Betreiber kann jede Anzeige jederzeit entfernen.',flow1_t:'Unternehmen reicht ein',flow1_p:'Eine Stelle (z. B. Techniker gesucht) oder eine gebrauchte Maschine f\u00fcr den Marktplatz \u2013 Preis in USD.',flow2_t:'Betreiber pr\u00fcft die erste Anzeige',flow2_p:'Status: Wartet auf Freigabe. Sie bleibt f\u00fcr die \u00d6ffentlichkeit verborgen, bis der Betreiber gepr\u00fcft hat, dass das Unternehmen echt ist, und sie freigibt.',flow3_t:'Verifiziert = sofort',flow3_p:'Nach der Freigabe erh\u00e4lt das Unternehmen ein Verifiziert-Siegel. Weitere Anzeigen gehen sofort online, ohne Wartezeit.',demo_note:'Nur Prototyp-Demo: Anzeigen, die Sie hier aufgeben, bleiben nur in dieser Seitensitzung erhalten und werden nicht dauerhaft gespeichert. Beim Neuladen der Seite sind sie weg. Israel ist aus allen L\u00e4nderlisten ausgenommen.',demo_note2:'Nur Demo \u2013 nicht dauerhaft gespeichert. Die erste Anzeige eines neuen Unternehmens braucht die Freigabe des Betreibers.',pending_h:'Wartet auf Freigabe',pending_p:'Ansicht des Betreibers \u2013 diese Anzeigen sind in Jobs oder im Marktplatz noch NICHT sichtbar. Freigeben, um sie zu ver\u00f6ffentlichen und das Unternehmen zu verifizieren, oder ablehnen, um sie zu verwerfen.',published_h:'Ver\u00f6ffentlichte Anzeigen \u2013 Betreiber kann jederzeit entfernen',published_p:'Alle aktiven Stellen- und Maschinenanzeigen. In dieser Demo nimmt das Entfernen hier die Anzeige sofort aus dem \u00f6ffentlichen Stellenmarkt bzw. Marktplatz.',approve:'Freigeben & Unternehmen verifizieren',reject:'Ablehnen',remove_ad:'Anzeige entfernen',no_pending:'Derzeit warten keine Anzeigen auf Freigabe.',no_published:'Keine ver\u00f6ffentlichten Anzeigen zu verwalten.',postad_p:'Nur f\u00fcr Unternehmen. Stellen kommen auf Pharmandis eigene Jobb\u00f6rse. Maschinen kommen in den Marktplatz (nur Maschinen, Preis in USD).',ad_type:'Anzeigentyp',ad_type_job:'Stellenanzeige \u2013 wir stellen ein',ad_type_machine:'Marktplatz \u2013 Maschine',ad_cond:'Zustand der Maschine',company_name:'Firmenname',contact_label:'Kontakt (E-Mail oder Telefon)',ad_title:'Titel der Anzeige',ad_desc:'Beschreibung',ad_location:'Standort',ad_price:'Preis (USD) \u2013 nur Maschinen',ad_submit:'Anzeige absenden',postad_hint:'Tipp f\u00fcr diese Demo: Probieren Sie einen neuen Firmennamen aus, um \u201eWartet auf Freigabe\u201c zu sehen, und geben Sie ihn dann unter Freigaben frei. Geben Sie danach mit demselben Firmennamen erneut eine Anzeige auf, dann wird sie sofort als Verifiziert ver\u00f6ffentlicht.',pending_msg:'Wartet auf Freigabe \u2013 danke. Ihre erste Anzeige dieses Unternehmens wartet darauf, dass der Betreiber das Unternehmen verifiziert. Sie ist noch NICHT \u00f6ffentlich. Nach der Freigabe ist das Unternehmen verifiziert und weitere Anzeigen werden sofort ver\u00f6ffentlicht.',published_msg:'Sofort ver\u00f6ffentlicht \u2013 Ihr Unternehmen ist verifiziert, daher ist diese Anzeige jetzt in den \u00f6ffentlichen Listen sichtbar.',job_label:'Stelle',machine_label:'Maschine',
     hero_h:'Alles, was eine Pharmafabrik braucht, <em>an einem Ort</em>',hero_p:'Zuerst ein Marktplatz: gebrauchte Produktionsmaschinen, in USD ausgepreist \u2013 dazu Laborger\u00e4te, Ersatzteile, Wirkstoffe, Unternehmen und Jobs.',browse_machines:'Maschinen ansehen',feat_h:'Ausgew\u00e4hlte Maschinen',feat_p:'Handverlesene Gebrauchtmaschinen aus dem Marktplatz, direkt von Fabriken eingestellt. Jede Karte zeigt Zustand und Land.',feat_all:'Alle Maschinen ansehen',
     search_ph:'Ausr\u00fcstung, Marken, Maschinen suchen\u2026',search:'Suchen',stat_machines:'Gelistete Maschinen',stat_companies:'Unternehmen',stat_countries:'L\u00e4nder',
     explore_cat:'Kategorien entdecken',join_brand:'Als verifizierte Marke beitreten',trust_verified:'Verifizierte Hersteller',trust_gmp:'ISO- & GMP-zertifiziert',
     cat_h:'Ausr\u00fcstungskategorien durchsuchen',cat_p:'Kategorien, denen Pharmahersteller weltweit vertrauen.',
     cat_mixers:'Mischer & Blender',cat_capsule:'Kapself\u00fcller',cat_presses:'Tablettenpressen',cat_filtration:'Sterilfiltration',cat_packaging:'Verpackungslinie',cat_dryers:'Trockner',
-    tile_market:'Nur gebrauchte Maschinen, Preise in USD',tile_production:'Linien & Maschinen nach Land \u2192 Marke \u2192 Modell',tile_quality:'Laborger\u00e4te & IPC an einem Ort',tile_supplies:'T\u00fccher, Beutel, Filter, Stempel & Matrizen',tile_companies:'Alles \u00fcber jedes Unternehmen entdecken',tile_jobs:'Pharmandis eigene Jobb\u00f6rse',tile_apis:'Lieferantenverzeichnis \u2013 Preis pro kg nach Land',tile_rnd:'Formulierungs- & Forschungsdienste',tile_news:'Pharma aus \u00c4gypten & der arabischen Welt, t\u00e4glich',
-    mkt_h:'Marktplatz \u2013 nur Maschinen',mkt_p:'Gebrauchte Produktionsmaschinen und -linien, direkt von Fabriken eingestellt. Preise werden nur angezeigt, wenn der Verk\u00e4ufer einen ver\u00f6ffentlicht; sonst fragen Sie ein Angebot an.',mkt_all:'Alle Maschinen',mkt_new:'Neu',mkt_used:'Gebraucht',mkt_note:'<b>Gebrauchtmaschinen haben ein eigenes Zuhause:</b> Gebrauchte Maschinen gibt es nur hier im Marktplatz \u2013 mit Fotos, Baujahr, Betriebszustand und Standort des Verk\u00e4ufers \u2013, damit K\u00e4ufer Preis und Zustand schnell finden, ohne das Unternehmensverzeichnis zu durchsuchen. Mit \u201eBeispiel\u201c markierte Gebrauchtanzeigen sind Platzhalter, keine echten Maschinen zum Verkauf.',mkt_view:'Ansehen & Verk\u00e4ufer kontaktieren',mkt_year:'Baujahr',
+    tile_market:'Maschinen und Ersatzteile, Preise in USD oder EGP',tile_production:'Linien & Maschinen nach Land \u2192 Marke \u2192 Modell',tile_quality:'Laborger\u00e4te & IPC an einem Ort',tile_supplies:'T\u00fccher, Beutel & Filter',tile_companies:'Alles \u00fcber jedes Unternehmen entdecken',tile_jobs:'Pharmandis eigene Jobb\u00f6rse',tile_apis:'Lieferantenverzeichnis \u2013 Preis pro kg nach Land',tile_rnd:'Formulierungs- & Forschungsdienste',tile_news:'Pharma aus \u00c4gypten & der arabischen Welt, t\u00e4glich',
+    mkt_h:'Marktplatz: Maschinen & Ersatzteile',mkt_p:'Maschinen und Ersatzteile, direkt von Fabriken und Unternehmen eingestellt. Preise werden nur angezeigt, wenn der Verk\u00e4ufer einen ver\u00f6ffentlicht; sonst fragen Sie ein Angebot an.',mkt_all:'Alle Maschinen',mkt_new:'Neu',mkt_used:'Gebraucht',mkt_note:'<b>Ein Ort f\u00fcr Maschinen und Teile:</b> Maschinen und Ersatzteile gibt es hier im Marktplatz, mit Fotos, Zustand und Standort, damit K\u00e4ufer Preis und Zustand schnell finden. Mit Beispiel markierte Eintr\u00e4ge sind Platzhalter, keine echten Angebote.',mkt_view:'Ansehen & Verk\u00e4ufer kontaktieren',mkt_year:'Baujahr',
     prod_h:'Produktionsmaschinen \u2013 Verzeichnis',prod_p:'Das ist das Verzeichnis: Durchsuchen Sie jeden Hersteller nach Land, dann Marke, dann Modell und erfahren Sie alles dar\u00fcber \u2013 und w\u00e4hlen Sie das ben\u00f6tigte Teil: die komplette Maschine, Stempel, Matrizen oder einen Trichter. Gebrauchte Maschinen kaufen Sie im Marktplatz.',
     step_country:'Land',step_brand:'Marke',step_model:'Modell & Teil',step_part:'Teileart',part_machine:'Komplette Maschine',part_punch:'Stempel',part_dies:'Matrizen',part_hopper:'Trichter',
     price_req:'Preis auf Anfrage \u00b7 USD',how_buy:'So kaufen Sie',models_word:'Modelle',
     qual_h:'Qualit\u00e4t \u2013 Laborger\u00e4te & IPC',qual_p:'Alles, womit die Qualit\u00e4tsseite einer Fabrik arbeitet: QC-Laborinstrumente in einer Gruppe und IPC \u2013 Instrumente zur Prozesskontrolle in der Produktion \u2013 in einer eigenen Gruppe.',
-    lab_h:'Laborausr\u00fcstung',lab_p:'Analyse- und QC-Instrumente \u2013 nach Typ durchsuchen, dann nach Marke und Modell, genau wie bei Produktionsmaschinen.',ipc_h:'IPC \u2013 Prozesskontrolle',ipc_p:'Instrumente, die das Produkt w\u00e4hrend der Herstellung direkt an der Linie pr\u00fcfen: Gewicht, H\u00e4rte, Metalldetektion und Sichtpr\u00fcfung.',qual_note:'<b>Laborausr\u00fcstung finden Sie hier unter Qualit\u00e4t:</b> Laborinstrumente werden nur in diesem Bereich angezeigt \u2013 sie werden nicht im Maschinen-Marktplatz verkauft.',browse:'Hersteller ansehen',sup_h:'Zubeh\u00f6r & Ersatzteile',sup_p:'Die allt\u00e4glichen Verbrauchsmaterialien, die eine Fabrik st\u00e4ndig nachbestellt \u2013 Reinraumt\u00fccher und Gaze zur Reinigung von Maschinen, sterile Beutel, Filter \u2013 plus die Ersatzteile, die Maschinen verschlei\u00dfen: Stempel, Matrizen, Siebe und Trichter.',
+    lab_h:'Laborausr\u00fcstung',lab_p:'Analyse- und QC-Instrumente \u2013 nach Typ durchsuchen, dann nach Marke und Modell, genau wie bei Produktionsmaschinen.',ipc_h:'IPC \u2013 Prozesskontrolle',ipc_p:'Instrumente, die das Produkt w\u00e4hrend der Herstellung direkt an der Linie pr\u00fcfen: Gewicht, H\u00e4rte, Metalldetektion und Sichtpr\u00fcfung.',qual_note:'<b>Laborausr\u00fcstung finden Sie hier unter Qualit\u00e4t:</b> Laborinstrumente werden nur in diesem Bereich angezeigt \u2013 sie werden nicht im Maschinen-Marktplatz verkauft.',browse:'Hersteller ansehen',sup_h:'Verbrauchsmaterial',sup_p:'Die allt\u00e4glichen Verbrauchsmaterialien, die eine Fabrik st\u00e4ndig nachbestellt: Reinraumt\u00fccher und Gaze zur Maschinenreinigung, sterile Beutel und Filter. Ersatzteile finden Sie im Marktplatz.',
     q1:'Gehalt & Reinheit per HPLC / UPLC',q1s:'Identit\u00e4t, Gehalt und verwandte Substanzen f\u00fcr Wirkstoffe und Fertigprodukte.',q2:'Freisetzungs- & Zerfallspr\u00fcfung',q2s:'Tabletten und Kapseln, gepr\u00fcft nach Arzneibuchmethoden.',q3:'Mikrobiologie & Sterilit\u00e4t',q3s:'Keimbelastung, Endotoxin- und Sterilit\u00e4tspr\u00fcfung f\u00fcr sterile Linien.',q4:'Stabilit\u00e4tsstudien',q4s:'Langzeit- und Schnellkammern, ICH-Bedingungen.',
     comp_h:'Pharmaunternehmen',comp_p2:'Echte Arzneimittelhersteller in 16 L\u00e4ndern, an die Sie Ihren Lebenslauf senden k\u00f6nnen.',comp_note:'Echte Arzneimittelhersteller (keine H\u00e4ndler) in 16 L\u00e4ndern. E-Mail-Adressen und Links stammen von der offiziellen Website des jeweiligen Unternehmens; ver\u00f6ffentlicht ein Unternehmen keine verifizierte E-Mail-Adresse, wird stattdessen seine offizielle Bewerbungs- oder Kontaktseite verlinkt.',comp_search:'Unternehmen oder Stadt suchen',comp_all:'Alle L\u00e4nder',comp_n:'Unternehmen',comp_site:'Offizielle Website',comp_contact:'Kontaktseite',comp_apply:'Offizielle Bewerbungsseite',comp_noemail:'Keine verifizierte E-Mail-Adresse auf der Website. Nutzen Sie die offizielle Bewerbungsseite.',comp_none:'Kein Unternehmen passt zu Ihrer Suche.',comp_p:'Arzneimittel- und Maschinenhersteller, mit einer starken Auswahl \u00e4gyptischer Unternehmen.',
     jobs_h:'Jobs',jobs_p:'Direkt auf Pharmandi von den Unternehmen selbst eingestellt \u2013 hier bewerben, keine externen Jobportale.',apply:'Bewerben',
     api_h:'Wirkstoffe & Rohstoffe',api_p:'Wirkstoffe bleiben ein eigenes Lieferantenverzeichnis \u2013 nicht der Maschinen-Marktplatz. Echtes Pulver, benannte Verk\u00e4ufer und ein Preis pro kg in USD, je Bestellung angefragt, mit Analysezertifikat und Mindestmenge. Verk\u00e4ufer nach Land filtern: Indien, China, \u00c4gypten und mehr.',api_filter:'Land des Verk\u00e4ufers',api_all:'Alle L\u00e4nder',sellers:'Verk\u00e4ufer',quote:'USD-Angebot anfragen',
     rnd_h:'Forschung & Entwicklung',rnd_p:'Formulierungsentwicklung, \u00c4quivalenzstudien und Technologietransfer \u2013 vom Labor bis zur Produktionslinie.',
     r1:'Formulierungsentwicklung',r1s:'Tabletten, Kapseln, Sirupe und sterile Produkte, vom Labor- bis zum Pilotma\u00dfstab.',r2:'Bio\u00e4quivalenzstudien',r2s:'Studiendesign und akkreditierte Zentren in \u00c4gypten und der Region.',r3:'Scale-up & Technologietransfer',r3s:'Prozessvalidierungschargen und Dokumentation f\u00fcr Zulassungsunterlagen.',
-    news_h:'Pharma-Nachrichten',news_p:'Fabriken, Arzneimittel und M\u00e4rkte in \u00c4gypten und der arabischen Welt, t\u00e4glich aktualisiert.',sample:'Beispielmeldung',
+    news_h:'Pharma-Nachrichten',news_read:'Vollst\u00e4ndigen Artikel lesen bei',news_note:'Der vollst\u00e4ndige Artikel steht auf der Website des Verlags und \u00f6ffnet sich in einem neuen Tab. Pharmandi zeigt nur Titel, Quelle und Datum.',news_img:'Bild',news_noimg:'Kein Vorschaubild vom Verlag',news_p:'Fabriken, Arzneimittel und M\u00e4rkte in \u00c4gypten und der arabischen Welt, t\u00e4glich aktualisiert.',sample:'Beispielmeldung',
     foot_note:'Alles, was eine Pharmafabrik braucht, an einem Ort.',
     signin_h:'Willkommen bei Pharmandi',signin_p:'Mit einem Tipp per Google oder mit Ihrer E-Mail-Adresse.',google_btn:'Weiter mit Google',or:'oder',email:'E-Mail',password:'Passwort',close:'Schlie\u00dfen',
     buy_p:'Der Kauf l\u00e4uft \u00fcber die offizielle Website des Herstellers. So funktioniert es genau:',buy1:'\u00d6ffnen Sie die offizielle Unternehmensseite f\u00fcr dieses Modell.',buy2:'Fordern Sie ein Angebot an \u2013 Modell, Menge und Lieferland.',buy3:'Sie erhalten eine Proforma-Rechnung in USD mit Versand- und Installationsbedingungen.',buy4:'Zahlen Sie per Bank\u00fcberweisung, dann wird die Maschine verpackt und an Ihren Hafen versandt.',buy_btn:'Offizielle Website \u00f6ffnen',
-    apply_p:'Ihre Bewerbung geht direkt an das Unternehmen, innerhalb von Pharmandi.',ap_name:'Vollst\u00e4ndiger Name',ap_msg:'Kurzes Anschreiben',ap_send:'Bewerbung senden',
+    apply_p:'Nur Demo: Ihre Bewerbung wird noch nicht an das Unternehmen gesendet. Es ist noch kein Backend angebunden.',ap_name:'Vollst\u00e4ndiger Name',ap_msg:'Kurzes Anschreiben',ap_send:'Bewerbung senden',
     welcome:'Willkommen zur\u00fcck \u2013 Sie sind angemeldet.',sent:'Bewerbung gesendet an',ref:'Referenz',
     part_note_machine:'Komplette Maschine, installationsbereit.',part_note_punch:'Nur Stempelsatz \u2013 geh\u00e4rteter Werkzeugstahl, EU- / TSM-Standard.',part_note_dies:'Nur Matrizensatz \u2013 passend zu Ihrer Tablettenform und -gr\u00f6\u00dfe.',part_note_hopper:'Nur F\u00fclltrichter \u2013 Edelstahl, GMP-Oberfl\u00e4che.',
     no_results:'Keine Treffer \u2013 versuchen Sie eine Maschine, einen Wirkstoff oder einen Firmennamen.'},
-  ar:{nav_market:'الماركت بليس',nav_supplies:'المستلزمات وقطع الغيار',nav_production:'الإنتاج',nav_quality:'الجودة',nav_companies:'الشركات',nav_jobs:'الوظائف',nav_apis:'المواد الفعالة',nav_rnd:'البحث والتطوير',nav_news:'الأخبار',signin:'تسجيل الدخول',nav_approvals:'الموافقات',post_ad:'انشر إعلان',post_machine_ad:'انشر إعلان ماكينة',post_job_ad:'انشر وظيفة',verified:'موثقة',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
+  ar:{bad_cred:'البريد أو كلمة المرور غير صحيحة.',auth_err:'حدث خطأ. حاول مرة أخرى.',reset_sent:'إن وُجد حساب بهذا البريد فقد أُرسل رابط إعادة تعيين كلمة المرور.',prof_demo_be:'تم الحفظ في حسابك.',req_badge_be:'محفوظ، لم يُرسل',cart_demo_be:'تم حفظ طلبك في طلباتي. لم يُرسل إلى أي بائع بعد.',ap_demo_be:'تم حفظ تقديمك في تقديماتي. لم يُرسل إلى',ap_thanks_p_be:'يُحفظ اسم الملف فقط. ملف السيرة الذاتية نفسه غير محفوظ ولم يُسلَّم.',acct_grp1:'حسابي',acct_grp2:'المحفوظات والسلة',acct_profile:'ملفي الشخصي',acct_reqs:'طلباتي',acct_ads:'إعلاناتي',acct_apps:'تقديماتي',demo_auth:'تجريبي فقط: الحسابات محفوظة في هذا المتصفح وليس على خادم. من فضلك لا تستخدم كلمة مرور حقيقية.',full_name:'الاسم الكامل',confirm_pw:'تأكيد كلمة المرور',create_acct:'إنشاء حساب',no_acct:'جديد هنا؟ أنشئ حسابا',have_acct:'لديك حساب؟ سجّل الدخول',forgot_pw:'نسيت كلمة المرور؟',pw_min:'كلمة المرور لا تقل عن 8 أحرف.',pw_mismatch:'كلمتا المرور غير متطابقتين.',acct_exists:'يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلا من ذلك.',acct_none:'لا يوجد حساب بهذا البريد في النسخة التجريبية. أنشئ حسابا أولا.',pw_wrong:'كلمة المرور غير صحيحة.',google_demo:'الدخول بجوجل غير متصل بعد. استخدم البريد وكلمة المرور في النسخة التجريبية.',forgot_h:'إعادة تعيين كلمة المرور',forgot_demo:'تجريبي فقط: لا يُرسل أي بريد. اكتب بريدك وكلمة مرور جديدة لتغييرها على هذا الجهاز.',new_pw:'كلمة المرور الجديدة',reset_btn:'تغيير كلمة المرور',reset_ok:'تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن.',back_signin:'الرجوع لتسجيل الدخول',prof_h:'ملفي الشخصي',phone:'الهاتف',company:'الشركة',save:'حفظ',saved:'تم الحفظ على هذا الجهاز.',prof_demo:'تجريبي فقط: محفوظ في هذا المتصفح وليس على خادم.',reqs_h:'طلباتي',reqs_empty:'لا توجد طلبات بعد. أضف عناصر للسلة ثم اضغط اطلب عرض سعر.',req_badge:'تجريبي، لم يُرسل',ads_h:'إعلاناتي',ads_empty:'ليس لديك إعلانات بعد. استخدم انشر وظيفة أو انشر إعلان لإضافة إعلان.',apps_h:'تقديماتي',apps_empty:'لا توجد تقديمات بعد. قدّم على وظيفة وستظهر هنا.',own_login_h:'دخول مالك الموقع',own_login_p:'لمالك الموقع فقط.',own_foot:'المالك',cart_demo:'تجريبي فقط: لم يُرسل شيء. طلبك محفوظ في طلباتي على هذا الجهاز فقط. لا يوجد نظام خلفي متصل بعد.',ap_demo:'تجريبي فقط: لم يُرسل شيء إلى',nav_market:'الماركت بليس',nav_supplies:'المستلزمات',nav_production:'الإنتاج',nav_quality:'الجودة',nav_companies:'الشركات',nav_jobs:'الوظائف',nav_apis:'المواد الفعالة',nav_rnd:'البحث والتطوير',nav_news:'الأخبار',signin:'تسجيل الدخول',nav_approvals:'الموافقات',post_ad:'انشر إعلان',post_machine_ad:'انشر إعلان ماكينة',pj_title:'انشر وظيفة',pj_intro:'اكتب الوظيفة كاملة. أضف شعار شركتك أو صورة ليتعرف عليك المتقدمون.',pj_jobtitle:'المسمى الوظيفي',pj_jobtitle_ph:'مثال: صيدلي إنتاج، فني صيانة',pj_cat:'تصنيف الوظيفة',pj_emp:'نوع الدوام',pj_pick:'اختر التصنيف',pj_loc_ph:'المدينة، الدولة (مثال: القاهرة، مصر)',pj_desc:'الوصف الكامل للوظيفة',pj_desc_ph:'اكتب كل شيء هنا:\n• مهام الوظيفة\n• المتطلبات والمؤهل وسنوات الخبرة\n• الراتب والمزايا (إن أحببت)\n• ساعات العمل وأي معلومات أخرى للمتقدمين',pj_contact:'طريقة التقديم (بريد إلكتروني أو هاتف)',pj_logo:'شعار الشركة أو صورة (اختياري)',pj_choose:'اختر صورة',pj_remove:'إزالة',pj_logo_hint:'PNG أو JPG أو WebP، حتى 2 ميجابايت.',pj_logo_big:'حجم الصورة أكبر من 2 ميجابايت. اختر صورة أصغر.',pj_submit:'إرسال الوظيفة',ap_cv:'سيرتك الذاتية',ap_cv_choose:'اختر ملف السيرة الذاتية',ap_cv_hint:'PDF أو DOC أو DOCX، حتى 5 ميجابايت.',ap_cv_big:'حجم الملف أكبر من 5 ميجابايت. اختر ملفا أصغر.',ap_cv_type:'الملفات المقبولة: PDF أو DOC أو DOCX فقط.',ap_cv_need:'من فضلك أرفق سيرتك الذاتية (PDF أو DOC أو DOCX).',ap_thanks_h:'شكرا',ap_thanks_p:'يُحفظ اسم الملف فقط في تقديماتي على هذا الجهاز. ملف السيرة الذاتية نفسه غير محفوظ.',own_h:'إشعارات المالك',own_p:'أنت فقط من يرى هذا. شخص يريد النشر. وافق للنشر وتوثيق الشركة، أو ارفض.',own_or:'مالك الموقع',own_pass:'رمز المالك (تجريبي)',own_btn:'دخول المالك',own_bad:'الرمز غير صحيح.',acct_fav:'المفضلة',acct_cart:'السلة',signout:'تسجيل الخروج',cart_add:'أضف للسلة',cart_in:'في السلة',cart_h:'سلتك',fav_h:'مفضلتك',cart_empty:'سلتك فارغة. أضف ماكينات أو مستلزمات بزر أضف للسلة.',fav_empty:'لا توجد عناصر في المفضلة بعد. اضغط على القلب في أي ماكينة أو منتج لحفظه هنا.',cart_p:'العناصر التي تريد عرض سعر لها.',fav_p:'محفوظة على هذا الجهاز. ستجدها هنا عند تسجيل الدخول مرة أخرى.',rm_item:'إزالة',cart_items:'عدد العناصر في السلة',cart_note:'لا يوجد دفع على الموقع. الأسعار عند الطلب، لذلك أرسل طلب عرض سعر واحد لكل العناصر.',cart_quote:'اطلب عرض سعر',cart_clear:'تفريغ السلة',own_name:'مالك الموقع',post_job_ad:'انشر وظيفة',verified:'موثقة',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
     approvals_h:'انشر إعلان — بموافقة صاحب الموقع',approvals_h_ar:'الموافقات',approvals_p:'الشركات تنشر إعلاناتها بنفسها: وظائف وماكينات. أول إعلان من أي شركة جديدة يراجعه صاحب الموقع قبل ما يظهر. وبعد توثيق الشركة، إعلاناتها اللي بعد كده تنزل على طول — وصاحب الموقع يقدر يشيل أي إعلان في أي وقت.',flow1_t:'الشركة تبعت الإعلان',flow1_p:'وظيفة (مثلاً محتاجة فنيين) أو ماكينة مستعملة للماركت بليس، والسعر بالدولار.',flow2_t:'صاحب الموقع يراجع أول إعلان',flow2_p:'الحالة: بانتظار الموافقة. الإعلان يفضل مخفي عن الجمهور لحد ما صاحب الموقع يتأكد إن الشركة حقيقية ويوافق.',flow3_t:'الموثقة تنشر فوراً',flow3_p:'بعد الموافقة الشركة تاخد شارة موثقة، وإعلاناتها الجاية تنزل على طول من غير انتظار.',demo_note:'نموذج تجريبي فقط: الإعلانات اللي تبعتها هنا محفوظة في جلسة الصفحة دي بس ومش بتتسجل بشكل دائم. تحديث الصفحة يمسحها. إسرائيل مستبعدة من كل قوائم الدول.',demo_note2:'تجريبي فقط — مش بيتحفظ بشكل دائم. أول إعلان من شركة جديدة يحتاج موافقة صاحب الموقع.',pending_h:'بانتظار الموافقة',pending_p:'عرض صاحب الموقع — الإعلانات دي لسه مش ظاهرة في الوظائف ولا الماركت بليس. وافق عشان تنشر وتوثّق الشركة، أو ارفض عشان تتلغي.',published_h:'الإعلانات المنشورة — صاحب الموقع يقدر يشيل أي إعلان',published_p:'كل إعلان وظيفة أو ماكينة شغال دلوقتي. الشيل من هنا يخفيه من لوحة الوظائف / الماركت بليس على طول في التجربة دي.',approve:'موافقة وتوثيق الشركة',reject:'رفض',remove_ad:'شيل الإعلان',no_pending:'مفيش إعلانات مستنية موافقة دلوقتي.',no_published:'مفيش إعلانات منشورة للإدارة.',postad_p:'للشركات فقط. الوظائف تروح لوحة وظائف فارماندي نفسها. والماكينات تروح الماركت بليس (مكن بس، السعر بالدولار).',ad_type:'نوع الإعلان',ad_type_job:'إعلان وظيفة — تعيين',ad_type_machine:'ماركت بليس — ماكينة',ad_cond:'حالة الماكينة',company_name:'اسم الشركة',contact_label:'التواصل (إيميل أو تليفون)',ad_title:'عنوان الإعلان',ad_desc:'الوصف',ad_location:'المكان',ad_price:'السعر (دولار) — للماكينات فقط',ad_submit:'ابعت الإعلان',postad_hint:'جرّب في التجربة دي: اكتب اسم شركة جديدة عشان تشوف «بانتظار الموافقة»، وبعدين وافق عليها من قسم الموافقات تحت — وانشر تاني بنفس اسم الشركة وهتلاقيه نزل على طول كشركة موثقة.',pending_msg:'بانتظار الموافقة — شكراً لك. أول إعلان من الشركة دي مستني صاحب الموقع يوثّق الشركة. الإعلان لسه مش ظاهر للجمهور. بعد الموافقة الشركة هتبقى موثقة وإعلاناتها الجاية هتنزل فوراً.',published_msg:'نزل على طول — شركتك موثقة، فالإعلان ده بقى ظاهر دلوقتي في القوائم العامة.',job_label:'وظيفة',machine_label:'ماكينة',
     hero_h:'كل ما يحتاجه مصنع الأدوية، <em>في مكان واحد</em>',hero_p:'الماركت بليس أولاً: ماكينات الإنتاج المستعملة، والأسعار بالدولار — بالإضافة لأجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.',browse_machines:'تصفح الماكينات',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماكينات المستعملة في الماركت بليس، معروضة مباشرة من المصانع. كل كارت فيه الحالة والدولة.',feat_all:'عرض كل الماكينات',
     search_ph:'ابحث عن معدات أو ماركات أو ماكينات…',search:'بحث',stat_machines:'ماكينة مدرجة',stat_companies:'شركة',stat_countries:'دولة',
     explore_cat:'استكشف الفئات',join_brand:'انضم كماركة موثّقة',trust_verified:'مصنّعون موثّقون',trust_gmp:'معتمد ISO و GMP',
     cat_h:'تصفح فئات المعدات',cat_p:'استكشف الفئات التي تثق بها مصانع الأدوية حول العالم.',
     cat_mixers:'الخلاطات والمازجات',cat_capsule:'ماكينات تعبئة الكبسولات',cat_presses:'مكابس الأقراص',cat_filtration:'الترشيح المعقّم',cat_packaging:'خطوط التغليف',cat_dryers:'المجففات',
-    tile_market:'ماكينات مستعملة بس، بالدولار',tile_production:'خطوط وماكينات حسب الدولة ← الماركة ← الموديل',tile_quality:'أجهزة معامل و IPC في مكان واحد',tile_supplies:'وايبس وأكياس وفلاتر وبنش ودايز',tile_companies:'تصفح واعرف كل حاجة عن كل شركة',tile_jobs:'لوحة وظائف فارماندي نفسها',tile_apis:'دليل مورّدين — السعر للكيلو حسب الدولة',tile_rnd:'خدمات تركيبات وأبحاث',tile_news:'أدوية مصر والوطن العربي، يومياً',
-    mkt_h:'الماركت بليس — مكن بس',mkt_p:'ماكينات وخطوط الإنتاج المستعملة، معروضة مباشرة من المصانع. السعر بيظهر بس لما البائع ينشره، غير كده اطلب عرض سعر.',mkt_all:'كل الماكينات',mkt_new:'جديد',mkt_used:'مستعمل',mkt_note:'<b>المستعمل له مكانه لوحده:</b> الماكينات المستعملة موجودة هنا فقط في الماركت بليس — بصور وسنة الصنع وحالة التشغيل ومكان البائع — عشان اللي بيشتري يلاقي السعر والحالة بسرعة، من غير ما يدوّخ في دليل الشركات. الإعلانات المعروضة نماذج لهذا النموذج.',mkt_view:'عرض وتواصل مع البائع',mkt_year:'سنة الصنع',
+    tile_market:'ماكينات وقطع غيار، بالدولار أو الجنيه',tile_production:'خطوط وماكينات حسب الدولة ← الماركة ← الموديل',tile_quality:'أجهزة معامل و IPC في مكان واحد',tile_supplies:'وايبس وأكياس وفلاتر',tile_companies:'تصفح واعرف كل حاجة عن كل شركة',tile_jobs:'لوحة وظائف فارماندي نفسها',tile_apis:'دليل مورّدين — السعر للكيلو حسب الدولة',tile_rnd:'خدمات تركيبات وأبحاث',tile_news:'أدوية مصر والوطن العربي، يومياً',
+    mkt_h:'الماركت بليس: ماكينات وقطع غيار',mkt_p:'ماكينات وقطع غيار، معروضة مباشرة من المصانع والشركات. السعر بيظهر بس لما البائع ينشره، غير كده اطلب عرض سعر.',mkt_all:'كل الماكينات',mkt_new:'جديد',mkt_used:'مستعمل',mkt_note:'<b>مكان واحد للماكينات وقطع الغيار:</b> الماكينات وقطع الغيار موجودة هنا في الماركت بليس، بصور وحالة ومكان، عشان اللي بيشتري يلاقي السعر والحالة بسرعة. الإعلانات اللي مكتوب عليها مثال مجرد نماذج مش حاجات للبيع فعلاً.',mkt_view:'عرض وتواصل مع البائع',mkt_year:'سنة الصنع',
     prod_h:'ماكينات الإنتاج — الدليل',prod_p:'ده الدليل: تصفح كل شركة حسب الدولة، ثم الماركة، ثم الموديل، واعرف عنها كل حاجة — واختر القطعة التي تحتاجها: الماكينة كاملة، أو البنش، أو الدايز، أو الهوبر. ولو عاوز تشتري ماكينة مستعملة بعينها، روح الماركت بليس.',
     step_country:'الدولة',step_brand:'الماركة',step_model:'الموديل والقطعة',step_part:'نوع القطعة',part_machine:'الماكينة كاملة',part_punch:'البنش',part_dies:'الدايز',part_hopper:'الهوبر',
     price_req:'السعر عند الطلب · دولار',how_buy:'طريقة الشراء',models_word:'موديل',
     qual_h:'الجودة — أجهزة المعامل والـ IPC',qual_p:'كل ما تشتغل به الجودة في المصنع: أجهزة معامل مراقبة الجودة في مجموعة، والـ IPC — أجهزة القياس أثناء الإنتاج على الخط — في مجموعة لوحدها.',
-    lab_h:'أجهزة المعامل',lab_p:'أجهزة التحليل ومراقبة الجودة — تصفح حسب النوع، ثم الماركة والموديل، بنفس طريقة ماكينات الإنتاج.',ipc_h:'الـ IPC — القياس أثناء الإنتاج',ipc_p:'أجهزة تفحص المنتج وهو بيتصنّع على الخط: الوزن والصلابة وكشف المعادن والفحص بالكاميرات.',qual_note:'<b>أجهزة المعامل مكانها هنا، في الجودة:</b> أجهزة المعامل تُتصفح في هذا القسم فقط — ولا تُباع في ماركت بليس المكن.',browse:'تصفح الشركات',sup_h:'المستلزمات وقطع الغيار',sup_p:'المستلزمات اللي المصنع بيطلبها على طول — وايبس وشاش تنظيف الماكينات، وأكياس معقمة، وفلاتر — وقطع الغيار اللي الماكينات بتستهلكها: بنش ودايز وشاشات وهوبر.',
+    lab_h:'أجهزة المعامل',lab_p:'أجهزة التحليل ومراقبة الجودة — تصفح حسب النوع، ثم الماركة والموديل، بنفس طريقة ماكينات الإنتاج.',ipc_h:'الـ IPC — القياس أثناء الإنتاج',ipc_p:'أجهزة تفحص المنتج وهو بيتصنّع على الخط: الوزن والصلابة وكشف المعادن والفحص بالكاميرات.',qual_note:'<b>أجهزة المعامل مكانها هنا، في الجودة:</b> أجهزة المعامل تُتصفح في هذا القسم فقط — ولا تُباع في ماركت بليس المكن.',browse:'تصفح الشركات',sup_h:'المستلزمات',sup_p:'المستلزمات اللي المصنع بيطلبها على طول: وايبس وشاش تنظيف الماكينات، وأكياس معقمة، وفلاتر. قطع الغيار موجودة في الماركت بليس.',
     q1:'التحليل والنقاء بـ HPLC / UPLC',q1s:'الهوية والتركيز والشوائب للمواد الفعالة والمنتجات النهائية.',q2:'اختبارات الذوبان والتفكك',q2s:'أقراص وكبسولات تُختبر بطرق دستور الأدوية.',q3:'الميكروبيولوجي والتعقيم',q3s:'اختبارات الحمل الميكروبي والسموم والتعقيم للخطوط المعقمة.',q4:'دراسات الثبات',q4s:'غرف ثبات طويلة الأجل ومسرّعة بشروط ICH.',
     comp_h:'شركات الأدوية',comp_p2:'شركات تصنيع حقيقية في ١٦ دولة تقدّم لها بسيرتك.',comp_note:'شركات تصنيع أدوية حقيقية (مش موزعين) في ١٦ دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ ولو الشركة مش ناشرة بريد موثّق بيظهر رابط صفحة التقديم أو التواصل الرسمية.',comp_search:'ابحث عن شركة أو مدينة',comp_all:'كل الدول',comp_n:'شركة',comp_site:'الموقع الرسمي',comp_contact:'صفحة التواصل',comp_apply:'صفحة التقديم الرسمية',comp_noemail:'مفيش بريد موثّق على موقعها. استخدم صفحة التقديم الرسمية.',comp_none:'مفيش شركة مطابقة لبحثك.',comp_p:'شركات أدوية ومصنّعو معدات، مع حضور قوي للشركات المصرية.',
     jobs_h:'الوظائف',jobs_p:'الشركات تنشر هنا مباشرة على فارماندي — قدّم من هنا، بدون مواقع توظيف خارجية.',apply:'قدّم الآن',
     api_h:'المواد الفعالة والخامات',api_p:'المواد الفعالة تفضل دليل مورّدين لوحدها — مش في ماركت بليس المكن. بودرة حقيقية وبائعون بأسمائهم، والسعر للكيلو بالدولار يتحدد حسب الطلب، مع شهادة تحليل وحد أدنى للكمية. صفِّ البائعين حسب الدولة: الهند والصين ومصر وغيرها.',api_filter:'دولة البائع',api_all:'كل الدول',sellers:'البائعون',quote:'اطلب عرض سعر بالدولار',
     rnd_h:'البحث والتطوير',rnd_p:'تطوير التركيبات والتكافؤ الحيوي ونقل التكنولوجيا — من المعمل إلى خط الإنتاج.',
     r1:'تطوير التركيبات',r1s:'أقراص وكبسولات وشراب ومنتجات معقمة، من المعمل إلى النطاق التجريبي.',r2:'دراسات التكافؤ الحيوي',r2s:'تصميم الدراسات ومراكز معتمدة في مصر والمنطقة.',r3:'التصعيد ونقل التكنولوجيا',r3s:'تشغيلات تحقق من العملية ومستندات ملفات التسجيل.',
-    news_h:'أخبار الدواء',news_p:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً.',sample:'عنوان تجريبي',
+    news_h:'أخبار الدواء',news_read:'اقرأ المقال كاملاً على',news_note:'المقال الكامل على موقع الناشر ويفتح في تبويب جديد. بيانات فارماندي تعرض العنوان والمصدر والتاريخ فقط.',news_img:'الصورة',news_noimg:'لا توجد صورة معاينة من الناشر',news_p:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً.',sample:'عنوان تجريبي',
     foot_note:'كل ما يحتاجه مصنع الأدوية، في مكان واحد.',
     signin_h:'أهلاً بك في فارماندي',signin_p:'بضغطة واحدة بجوجل، أو بإيميلك.',google_btn:'المتابعة بجوجل',or:'أو',email:'الإيميل',password:'كلمة المرور',close:'إغلاق',
     buy_p:'الشراء يتم عبر الموقع الرسمي للشركة المصنّعة. الخطوات بالظبط:',buy1:'افتح صفحة الشركة الرسمية لهذا الموديل.',buy2:'اطلب عرض سعر — الموديل والكمية ودولة التسليم.',buy3:'يصلك عرض سعر (Proforma) بالدولار شامل الشحن وشروط التركيب.',buy4:'ادفع بتحويل بنكي، ثم تُعبّأ الماكينة وتُشحن إلى مينائك.',buy_btn:'افتح الموقع الرسمي',
-    apply_p:'طلبك يصل للشركة مباشرة، داخل فارماندي.',ap_name:'الاسم بالكامل',ap_msg:'نبذة قصيرة',ap_send:'إرسال الطلب',
+    apply_p:'تجريبي فقط: طلبك لسه مابيتبعتش للشركة. مفيش سيرفر متوصل لحد دلوقتي.',ap_name:'الاسم بالكامل',ap_msg:'نبذة قصيرة',ap_send:'إرسال الطلب',
     welcome:'أهلاً بعودتك — تم تسجيل دخولك.',sent:'تم إرسال الطلب إلى',ref:'الرقم المرجعي',
     part_note_machine:'ماكينة كاملة، جاهزة للتركيب.',part_note_punch:'طقم بنش فقط — صلب مقوّى، معيار EU / TSM.',part_note_dies:'طقم دايز فقط — مطابق لشكل وحجم أقراصك.',part_note_hopper:'هوبر تغذية فقط — استانلس بتشطيب GMP.',
     no_results:'لا توجد نتائج — جرّب اسم ماكينة أو مادة فعالة أو شركة.'}
@@ -1178,6 +1386,12 @@ var I18N = {
 Object.assign(I18N.en,{closing_h:'Featured used machines',closing_all:'View all machines',shop_h:'Shop by pharma category',tile_fbd:'Fluid Bed Dryers',tile_reactors:'Reactors',tile_lab:'Lab Equipment',machines_word:'machines',items_word:'items',mfr_h:'Top manufacturers on Pharmandi'});
 Object.assign(I18N.ar,{closing_h:'ماكينات مستعملة مميزة',closing_all:'عرض كل الماكينات',shop_h:'تسوّق حسب فئة الأدوية',tile_fbd:'مجففات الطبقة المميعة',tile_reactors:'المفاعلات',tile_lab:'أجهزة المعامل',machines_word:'ماكينة',items_word:'جهاز',mfr_h:'أهم المصنّعين على فارماندي'});
 Object.assign(I18N.de,{closing_h:'Ausgewählte Gebrauchtmaschinen',closing_all:'Alle Maschinen ansehen',shop_h:'Nach Pharma-Kategorie einkaufen',tile_fbd:'Wirbelschichttrockner',tile_reactors:'Reaktoren',tile_lab:'Laborgeräte',machines_word:'Maschinen',items_word:'Geräte',mfr_h:'Top-Hersteller auf Pharmandi'});
+Object.assign(I18N.en,{"mkt_cat_all": "All", "mkt_cat_mach": "Machines", "mkt_cat_part": "Spare parts", "mkt_cond_any": "Any condition", "sell_btn": "Post a listing", "sell_title": "Post a Marketplace listing", "sell_intro": "Add clear photos, the condition, the location and a price (optional). First listing from a new company needs owner approval.", "sell_name": "Title", "sell_name_ph": "e.g. Fette 2090i rotary tablet press", "sell_cat": "Category", "sell_cond": "Condition", "sell_loc": "Location", "sell_desc": "Description", "sell_desc_ph": "Brand, model, year, running condition, what is included, how it can be inspected", "sell_price": "Price (optional)", "sell_cur": "Currency", "sell_contact": "How buyers reach you (email or phone)", "sell_photos": "Photos", "sell_photos_hint": "Optional. Up to 4 pictures (PNG, JPG or WebP), 8 MB each. They are shrunk to about 900 px, and about 600 KB in total is allowed.", "sell_choose": "Add pictures", "sell_submit": "Submit listing", "sell_need_photo": "Add at least one picture of the item.", "sell_photo_note_demo": "Demo: pictures stay on this device only.", "price_req2": "Price on request", "spare_badge": "Spare part", "mach_badge": "Machine"});
+Object.assign(I18N.de,{"mkt_cat_all": "Alle", "mkt_cat_mach": "Maschinen", "mkt_cat_part": "Ersatzteile", "mkt_cond_any": "Jeder Zustand", "sell_btn": "Anzeige aufgeben", "sell_title": "Marktplatz-Anzeige aufgeben", "sell_intro": "F\u00fcgen Sie klare Fotos, Zustand, Standort und optional einen Preis hinzu. Die erste Anzeige eines neuen Unternehmens braucht die Freigabe des Betreibers.", "sell_name": "Titel", "sell_name_ph": "z. B. Fette 2090i Rundl\u00e4ufer-Tablettenpresse", "sell_cat": "Kategorie", "sell_cond": "Zustand", "sell_loc": "Standort", "sell_desc": "Beschreibung", "sell_desc_ph": "Marke, Modell, Baujahr, Betriebszustand, Lieferumfang, Besichtigung", "sell_price": "Preis (optional)", "sell_cur": "W\u00e4hrung", "sell_contact": "Kontakt f\u00fcr K\u00e4ufer (E-Mail oder Telefon)", "sell_photos": "Fotos", "sell_photos_hint": "Optional. Bis zu 4 Bilder (PNG, JPG oder WebP), je 8 MB. Sie werden auf ca. 900 px verkleinert, insgesamt sind ca. 600 KB erlaubt.", "sell_choose": "Bilder hinzuf\u00fcgen", "sell_submit": "Anzeige senden", "sell_need_photo": "Bitte mindestens ein Bild des Artikels hinzuf\u00fcgen.", "sell_photo_note_demo": "Demo: Bilder bleiben nur auf diesem Ger\u00e4t.", "price_req2": "Preis auf Anfrage", "spare_badge": "Ersatzteil", "mach_badge": "Maschine"});
+Object.assign(I18N.ar,{"mkt_cat_all": "الكل", "mkt_cat_mach": "ماكينات", "mkt_cat_part": "قطع غيار", "mkt_cond_any": "أي حالة", "sell_btn": "انشر إعلان", "sell_title": "انشر إعلان في الماركت بليس", "sell_intro": "أضف صور واضحة والحالة والمكان وسعر (اختياري). أول إعلان من شركة جديدة محتاج موافقة صاحب الموقع.", "sell_name": "العنوان", "sell_name_ph": "مثال: ماكينة أقراص دوارة Fette 2090i", "sell_cat": "القسم", "sell_cond": "الحالة", "sell_loc": "المكان", "sell_desc": "الوصف", "sell_desc_ph": "الماركة والموديل وسنة الصنع وحالة التشغيل وإيه المرفق وإزاي تتعاين", "sell_price": "السعر (اختياري)", "sell_cur": "العملة", "sell_contact": "إزاي المشتري يوصلك (إيميل أو تليفون)", "sell_photos": "الصور", "sell_photos_hint": "اختياري. لحد 4 صور (PNG أو JPG أو WebP)، 8 ميجا للصورة. بتتصغر لحوالي 900 بكسل، والمجموع المسموح حوالي 600 ك.ب.", "sell_choose": "أضف صور", "sell_submit": "ابعت الإعلان", "sell_need_photo": "أضف صورة واحدة على الأقل للمنتج.", "sell_photo_note_demo": "تجريبي: الصور بتفضل على الجهاز ده بس.", "price_req2": "السعر عند الطلب", "spare_badge": "قطعة غيار", "mach_badge": "ماكينة"});
+Object.assign(I18N.en,{"st_h": "Visitors", "st_7": "Last 7 days", "st_30": "Last 30 days", "st_visits": "Visits", "st_views": "Page views", "st_pages": "Most viewed pages", "st_src": "Where visitors come from", "st_since": "Counting since", "st_none_h": "No data yet.", "st_none": "Counting starts once the site is live on pharmandi.com. Visits to preview or local copies are not counted, so these are not zeros.", "st_nobe": "Visitor numbers need the live database and are only counted on pharmandi.com. Nothing is counted in this demo or preview.", "st_note": "Anonymous counts only: no cookies, no IP addresses, no visitor IDs. Visits from browsers with Do Not Track on are not counted."});
+Object.assign(I18N.ar,{"st_h": "\u0627\u0644\u0632\u0648\u0627\u0631", "st_7": "\u0622\u062e\u0631 7 \u0623\u064a\u0627\u0645", "st_30": "\u0622\u062e\u0631 30 \u064a\u0648\u0645", "st_visits": "\u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a", "st_views": "\u0645\u0634\u0627\u0647\u062f\u0627\u062a \u0627\u0644\u0635\u0641\u062d\u0627\u062a", "st_pages": "\u0623\u0643\u062a\u0631 \u0627\u0644\u0635\u0641\u062d\u0627\u062a \u0645\u0634\u0627\u0647\u062f\u0629", "st_src": "\u0627\u0644\u0632\u0648\u0627\u0631 \u062c\u0627\u064a\u064a\u0646 \u0645\u0646\u064a\u0646", "st_since": "\u0627\u0644\u0639\u062f \u0628\u062f\u0623 \u0645\u0646", "st_none_h": "\u0645\u0641\u064a\u0634 \u0628\u064a\u0627\u0646\u0627\u062a \u0644\u0633\u0647.", "st_none": "\u0627\u0644\u0639\u062f \u0628\u064a\u0628\u062f\u0623 \u0644\u0645\u0627 \u0627\u0644\u0645\u0648\u0642\u0639 \u064a\u0634\u062a\u063a\u0644 \u0639\u0644\u0649 pharmandi.com. \u0632\u064a\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0623\u0648 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0645\u062d\u0644\u064a\u0629 \u0645\u0634 \u0628\u062a\u062a\u062d\u0633\u0628\u060c \u0641\u062f\u064a \u0645\u0634 \u0623\u0635\u0641\u0627\u0631 \u062d\u0642\u064a\u0642\u064a\u0629.", "st_nobe": "\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0632\u0648\u0627\u0631 \u0645\u062d\u062a\u0627\u062c\u0629 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629 \u0648\u0628\u062a\u062a\u062d\u0633\u0628 \u0639\u0644\u0649 pharmandi.com \u0628\u0633. \u0645\u0641\u064a\u0634 \u062d\u0627\u062c\u0629 \u0628\u062a\u062a\u062d\u0633\u0628 \u0641\u064a \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u0623\u0648 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629.", "st_note": "\u0623\u0639\u062f\u0627\u062f \u0645\u062c\u0647\u0648\u0644\u0629 \u0628\u0633: \u0645\u0646 \u063a\u064a\u0631 \u0643\u0648\u0643\u064a\u0632 \u0648\u0644\u0627 \u0639\u0646\u0627\u0648\u064a\u0646 IP \u0648\u0644\u0627 \u0647\u0648\u064a\u0629 \u0644\u0644\u0632\u0627\u0626\u0631. \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a \u0645\u0646 \u0645\u062a\u0635\u0641\u062d\u0627\u062a \u0645\u0641\u0639\u0651\u0644 \u0641\u064a\u0647\u0627 Do Not Track \u0645\u0634 \u0628\u062a\u062a\u062d\u0633\u0628."});
+Object.assign(I18N.de,{"st_h": "Besucher", "st_7": "Letzte 7 Tage", "st_30": "Letzte 30 Tage", "st_visits": "Besuche", "st_views": "Seitenaufrufe", "st_pages": "Meistgesehene Seiten", "st_src": "Woher die Besucher kommen", "st_since": "Z\u00e4hlung seit", "st_none_h": "Noch keine Daten.", "st_none": "Die Z\u00e4hlung beginnt, sobald die Seite auf pharmandi.com live ist. Besuche von Vorschau- oder lokalen Kopien werden nicht gez\u00e4hlt, das sind also keine echten Nullen.", "st_nobe": "Besucherzahlen brauchen die Live-Datenbank und werden nur auf pharmandi.com gez\u00e4hlt. In dieser Demo oder Vorschau wird nichts gez\u00e4hlt.", "st_note": "Nur anonyme Z\u00e4hlungen: keine Cookies, keine IP-Adressen, keine Besucher-IDs. Besuche mit Do Not Track werden nicht gez\u00e4hlt."});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -1190,7 +1404,7 @@ function applyLang(){
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); if(I18N[LANG][k2]) ph[j].setAttribute('placeholder', I18N[LANG][k2]); }
   renderTicker(); renderCountries(); renderBrands(); renderModels();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
-  renderCompanies(); renderJobs(); renderApiCountryOptions(); renderApis(); renderNews(); renderApprovals();
+  renderCompanies(); renderJobs(); renderApiCountryOptions(); renderApis(); renderNews(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 var LANGS=[['en','English'],['ar','العربية'],['de','Deutsch']];
 function renderLangDD(){
@@ -1314,6 +1528,7 @@ function stockPhoto(alt){
   return L[h%L.length];
 }
 function ph(img,alt,label){
+  if(img==='none') return '<div class="ph noimg"><span>'+pick(0,'No photo provided. Illustration only.','مفيش صورة. توضيحي فقط.','Kein Foto vorhanden. Nur Illustration.')+'</span></div>';
   img = img || stockPhoto(alt);
   return '<div class="ph"><img src="'+img+'" alt="'+esc(alt)+'" loading="lazy" /></div>';
 }
@@ -1324,12 +1539,13 @@ function machineCard(m){
   var badge = m.cond==='new' ? '<span class="badge new">'+t('mkt_new')+'</span>' : '<span class="badge used">'+t('mkt_used')+'</span>';
   if(m.cond==='used') badge += ' <span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige')+'</span>';
   var year = '';
-  return '<article class="card">'+ph(m.img,m.name.en)+
+  var mid='m-'+MARKET.indexOf(m);
+  return '<article class="card">'+heartBtn(mid)+ph(m.img,m.name.en)+
     '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge+'</div>' +
     '<h3>'+m.name[LANG]+'</h3><p>'+m.meta[LANG]+'</p>' +
     '<span class="flagline">'+flagImg(m.code)+countryName(co)+'</span>'+year +
     '<div class="meta"><span class="price">'+price+'</span>' +
-    '<button class="link-btn" data-mktbuy="'+m.name.en+'">'+t('mkt_view')+'</button></div></div></article>';
+    '<span style="display:flex;gap:12px;align-items:center">'+cartBtn(mid)+'<button class="link-btn" data-mktbuy="'+m.name.en+'">'+t('mkt_view')+'</button></span></div></div></article>';
 }
 function renderFeatured(){
   var box=document.getElementById('feat-grid'); if(!box) return;
@@ -1344,21 +1560,34 @@ function renderFeatured(){
     openBuy(t('nav_market'), this.getAttribute('data-mktbuy'), '');
   });
 }
+var mktCat='all';
+function fmtMoney(n,cur){ var x=String(Math.round(+n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return cur==='EGP' ? 'EGP '+x : '$'+x; }
 function renderMarket(){
   var box=document.getElementById('mkt-grid'); if(!box) return;
   var html='';
-  MARKET.forEach(function(m,idx){
+  if(mktCat!=='part') MARKET.forEach(function(m,idx){
     if(removedSeed['market-'+idx]) return;
     if(mktFilter!=='all' && m.cond!==mktFilter) return;
     html += machineCard(m);
   });
+  if(mktCat!=='machine' && (mktFilter==='all'||mktFilter==='new')) SUPPLIES.forEach(function(sp,idx){
+    if(sp.cat!=='part') return;
+    var sid='s-'+idx;
+    html += '<article class="card">'+heartBtn(sid)+ph(sp.img,sp.name.en)+
+      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="badge spare">'+t('spare_badge')+'</span> '+'<span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige')+'</span>'+'</div><h3>'+sp.name[LANG]+'</h3><p>'+sp.note[LANG]+'</p>' +
+      '<div class="meta"><span class="price">'+t('price_req2')+'</span><span style="display:flex;gap:12px;align-items:center">'+cartBtn(sid)+'<button class="link-btn" data-mktbuy="'+esc(sp.name.en)+'">'+t('quote')+'</button></span></div></div></article>';
+  });
   userAds.forEach(function(a){
     if(a.status!=='published'||a.kind!=='machine') return;
+    var acat=a.cat==='part'?'part':'machine';
+    if(mktCat!=='all' && acat!==mktCat) return;
     if(mktFilter!=='all' && a.cond!==mktFilter) return;
     var badge2 = a.cond==='new' ? '<span class="badge new">'+t('mkt_new')+'</span>' : '<span class="badge used">'+t('mkt_used')+'</span>';
-    var price2 = a.price ? fmtUSD(a.price) : t('price_req');
-    html += '<article class="card">'+ph(null,a.title)+
-      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+verifiedBadge(a.company)+'</div>' +
+    var kb = acat==='part' ? '<span class="badge spare">'+t('spare_badge')+'</span>' : '';
+    var price2 = a.price ? fmtMoney(a.price,a.cur) : t('price_req2');
+    var img0 = a.images&&a.images.length ? a.images[0] : 'none';
+    html += '<article class="card">'+ph(img0,a.title)+
+      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+kb+verifiedBadge(a.company)+'</div>' +
       '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p><p class="mini">'+esc(a.company)+' · '+esc(a.location)+'</p>' +
       '<div class="meta"><span class="price">'+price2+'</span><button class="link-btn" data-mktbuy="'+esc(a.title)+'">'+t('mkt_view')+'</button></div></div></article>';
   });
@@ -1369,7 +1598,13 @@ function renderMarket(){
     openBuy(t('nav_market'), this.getAttribute('data-mktbuy'), '');
   });
 }
-var mktBtns=document.querySelectorAll('#mkt-filter .part');
+var mktCats=document.querySelectorAll('#mkt-cat [data-cat]');
+for(var mc=0;mc<mktCats.length;mc++) mktCats[mc].addEventListener('click', function(){
+  mktCat=this.getAttribute('data-cat');
+  for(var q=0;q<mktCats.length;q++) mktCats[q].classList.toggle('on', mktCats[q]===this);
+  renderMarket();
+});
+var mktBtns=document.querySelectorAll('#mkt-cat [data-mkt]');
 for(var mf=0;mf<mktBtns.length;mf++) mktBtns[mf].addEventListener('click', function(){
   mktFilter=this.getAttribute('data-mkt');
   for(var q=0;q<mktBtns.length;q++) mktBtns[q].classList.toggle('on', mktBtns[q]===this);
@@ -1389,9 +1624,11 @@ function renderSupplies(){
   var box=document.getElementById('supply-grid'); if(!box) return;
   var html='';
   SUPPLIES.forEach(function(s){
-    html += '<article class="card">'+ph(s.img,s.name.en)+
-      '<div class="bd"><h3>'+s.name[LANG]+'</h3><p>'+s.note[LANG]+'</p>' +
-      '<div class="meta"><span class="price">USD</span><button class="link-btn" data-supply="'+s.name.en+'">'+t('quote')+'</button></div></div></article>';
+    if(s.cat==='part') return;
+    var sid='s-'+SUPPLIES.indexOf(s);
+    html += '<article class="card">'+heartBtn(sid)+ph(s.img,s.name.en)+
+      '<div class="bd"><div style="display:flex;gap:8px">'+'<span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige')+'</span>'+'</div><h3>'+s.name[LANG]+'</h3><p>'+s.note[LANG]+'</p>' +
+      '<div class="meta"><span class="price">USD</span><span style="display:flex;gap:12px;align-items:center">'+cartBtn(sid)+'<button class="link-btn" data-supply="'+s.name.en+'">'+t('quote')+'</button></span></div></div></article>';
   });
   box.innerHTML=html;
   var qs=box.querySelectorAll('[data-supply]');
@@ -1522,9 +1759,9 @@ function renderJobs(){
   userAds.forEach(function(a){
     if(a.status!=='published'||a.kind!=='job') return;
     html += '<article class="card job"><div class="bd" style="padding:18px">' +
-      '<div class="co"><span class="mono">'+monoFrom(a.company)+'</span><div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
-      '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p>' +
-      '<div class="meta"><span class="pill">'+t('job_label')+'</span><span class="mini">'+esc(a.contact)+'</span></div></div></article>';
+      '<div class="co">'+(a.logo?'<span class="mono has-img"><img src="'+a.logo+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
+      '<h3>'+esc(a.title)+'</h3><p style="white-space:pre-line">'+esc(a.desc)+'</p>' +
+      '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<span class="mini">'+esc(a.contact)+'</span></div></div></article>';
   });
   var box=document.getElementById('job-grid'); box.innerHTML=html;
   var btns=box.querySelectorAll('[data-apply]');
@@ -1562,20 +1799,41 @@ function renderApis(){
 }
 document.getElementById('api-country').addEventListener('change', renderApis);
 function fmtNewsDate(d){ try{ return new Date(d).toLocaleDateString(LANG==='ar'?'ar-EG':(LANG==='de'?'de-DE':'en-GB'),{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}); }catch(e){ return ''; } }
+function newsTitle(n){ return LANG==='ar'?n.ar:(LANG==='de'?(n.de||n.en):n.en); }
+function newsSrc(n){ return LANG==='ar'?n.srcAr:n.src; }
+function esc2(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 function renderNews(){
   var html='';
   if(!NEWS.length) html='<p class="muted">'+pick(0,'News is temporarily unavailable.','الأخبار غير متاحة حالياً.','Nachrichten sind derzeit nicht verfügbar.')+'</p>';
-  NEWS.forEach(function(n){
-    html += '<article class="card news-card"><div class="bd" style="padding:18px">' +
-      '<h3><a href="'+n.link+'" target="_blank" rel="noopener">'+(LANG==='ar'?n.ar:(LANG==='de'?(n.de||n.en):n.en))+'</a></h3>' +
-      '<div class="meta"><span class="src">'+(LANG==='ar'?n.srcAr:n.src)+'</span>'+(n.date?'<span class="dt"> · '+fmtNewsDate(n.date)+'</span>':'')+'</div></div></article>';
+  NEWS.forEach(function(n,i){
+    var media = n.img ? '<div class="nimg"><img src="'+esc2(n.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="'+esc2(newsSrc(n))+'"></div>'
+                      : '<div class="nph">'+esc2(newsSrc(n))+'</div>';
+    html += '<article class="card news-card" data-i="'+i+'">'+media+'<div class="bd" style="padding:18px">' +
+      '<h3><a href="'+esc2(n.link)+'" target="_blank" rel="noopener">'+esc2(newsTitle(n))+'</a></h3>' +
+      '<div class="meta"><span class="src">'+esc2(newsSrc(n))+'</span>'+(n.date?'<span class="dt"> · '+fmtNewsDate(n.date)+'</span>':'')+'</div></div></article>';
   });
-  document.getElementById('news-grid').innerHTML=html;
+  var g=document.getElementById('news-grid'); g.innerHTML=html;
+  g.querySelectorAll('.nimg img').forEach(function(im){ im.addEventListener('error',function(){ var d=document.createElement('div'); d.className='nph'; d.textContent=im.getAttribute('data-ph'); im.parentNode.replaceWith(d); }); });
 }
+function openNews(i){
+  var n=NEWS[i]; if(!n) return;
+  var d=document.getElementById('news-dlg'), m=document.getElementById('news-dlg-media');
+  m.innerHTML=n.img ? '<img class="ndlg-img" src="'+esc2(n.img)+'" alt="" referrerpolicy="no-referrer">' : '<div class="ndlg-ph">'+esc2(newsSrc(n))+'</div>';
+  var im=m.querySelector('img'); if(im) im.addEventListener('error',function(){ m.innerHTML='<div class="ndlg-ph">'+esc2(newsSrc(n))+'</div>'; });
+  document.getElementById('news-dlg-title').textContent=newsTitle(n);
+  document.getElementById('news-dlg-meta').textContent=newsSrc(n)+(n.date?' · '+fmtNewsDate(n.date):'')+(n.img?' · '+t('news_img')+': '+newsSrc(n):'');
+  document.getElementById('news-dlg-note').textContent=t('news_note');
+  var a=document.getElementById('news-dlg-link'); a.href=n.link; a.textContent=t('news_read')+' '+newsSrc(n)+' →';
+  newsDlg.showModal();
+}
+document.getElementById('news-grid').addEventListener('click',function(e){
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return;
+  var c=e.target.closest('.news-card'); if(!c) return; e.preventDefault(); openNews(+c.getAttribute('data-i'));
+});
 
 /* ================= APPROVALS PANEL ================= */
 function renderApprovals(){
-  var pl=document.getElementById('pending-list'); if(!pl) return;
+  var pl=document.getElementById('pending-list'); if(!pl) return; if(window.updateBell) updateBell();
   var pub=document.getElementById('published-list');
   var pending=userAds.filter(function(a){ return a.status==='pending'; });
   var cnt=document.getElementById('pending-count'); if(cnt) cnt.textContent=pending.length+' · '+t('pending_badge');
@@ -1599,14 +1857,20 @@ function renderApprovals(){
   if(!pubHtml) pubHtml='<p class="empty-note">'+t('no_published')+'</p>';
   if(pub) pub.innerHTML=pubHtml;
   // wire buttons
-  var ap=pl.querySelectorAll('[data-approve]'); for(var i=0;i<ap.length;i++) ap[i].addEventListener('click',function(){ approveAd(parseInt(this.getAttribute('data-approve'),10)); });
-  var rj=pl.querySelectorAll('[data-reject]'); for(var j=0;j<rj.length;j++) rj[j].addEventListener('click',function(){ rejectAd(parseInt(this.getAttribute('data-reject'),10)); });
+  var ap=pl.querySelectorAll('[data-approve]'); for(var i=0;i<ap.length;i++) ap[i].addEventListener('click',function(){ approveAd(this.getAttribute('data-approve')); });
+  var rj=pl.querySelectorAll('[data-reject]'); for(var j=0;j<rj.length;j++) rj[j].addEventListener('click',function(){ rejectAd(this.getAttribute('data-reject')); });
   if(pub){ var rs=pub.querySelectorAll('[data-remove-seed]'); for(var k=0;k<rs.length;k++) rs[k].addEventListener('click',function(){ removedSeed[this.getAttribute('data-remove-seed')]=true; renderFeatured(); renderMarket(); renderJobs(); renderApprovals(); });
-    var ru=pub.querySelectorAll('[data-remove-user]'); for(var l=0;l<ru.length;l++) ru[l].addEventListener('click',function(){ removeUserAd(parseInt(this.getAttribute('data-remove-user'),10)); }); }
+    var ru=pub.querySelectorAll('[data-remove-user]'); for(var l=0;l<ru.length;l++) ru[l].addEventListener('click',function(){ removeUserAd(this.getAttribute('data-remove-user')); }); }
 }
-function approveAd(id){ for(var i=0;i<userAds.length;i++) if(userAds[i].id===id){ userAds[i].status='published'; verifiedCompanies[normCo(userAds[i].company)]=userAds[i].company; } renderMarket(); renderJobs(); renderCompanies(); renderApprovals();  }
-function rejectAd(id){ userAds=userAds.filter(function(a){ return a.id!==id; }); renderApprovals(); }
-function removeUserAd(id){ userAds=userAds.filter(function(a){ return a.id!==id; }); renderMarket(); renderJobs(); renderApprovals(); }
+function saveAds(){ if(!window.PM_FB_CONFIG) lsSet('pm_userads',userAds); }
+function sid(a,id){ return String(a.id)===String(id); }
+function approveAd(id){
+  for(var i=0;i<userAds.length;i++) if(sid(userAds[i],id)){ userAds[i].status='published'; verifiedCompanies[normCo(userAds[i].company)]=userAds[i].company;
+    if(BE){ BE.setAdStatus(String(id),'published').then(function(){ return BE.verify(normCo(userAds[i].company),userAds[i].company); }).catch(function(){}); } }
+  renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); saveAds();
+}
+function rejectAd(id){ if(BE) BE.deleteAd(String(id)).catch(function(){}); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); }
+function removeUserAd(id){ if(BE) BE.deleteAd(String(id)).catch(function(){}); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); }
 
 /* ================= DIALOGS ================= */
 function wireDialog(id){
@@ -1616,46 +1880,107 @@ function wireDialog(id){
   d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
   return d;
 }
-var signinDlg=wireDialog('signin-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg');
-function syncPostadFields(){
-  var isMachine=document.getElementById('pa-type').value==='machine';
-  document.getElementById('pa-cond-wrap').style.display=isMachine?'block':'none';
-  document.getElementById('pa-price-wrap').style.display=isMachine?'block':'none';
-  document.getElementById('pa-price').required=isMachine;
+var signinDlg=wireDialog('signin-dlg'), ownerDlg=wireDialog('owner-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), newsDlg=wireDialog('news-dlg'), sellDlg=wireDialog('sell-dlg');
+var JOBCATS=[
+  {v:'doctor',en:'Doctor / Pharmacist',ar:'طبيب / صيدلي',de:'Arzt / Apotheker'},
+  {v:'technician',en:'Technician',ar:'فني',de:'Techniker'},
+  {v:'worker',en:'Production worker / Operator',ar:'عامل إنتاج / مشغّل',de:'Produktionsmitarbeiter / Bediener'},
+  {v:'qc',en:'Quality (QC / QA)',ar:'الجودة (مراقبة / ضمان)',de:'Qualit\u00e4t (QC / QA)'},
+  {v:'rnd',en:'R&D / Formulation',ar:'بحث وتطوير / تركيبات',de:'F&E / Formulierung'},
+  {v:'engineer',en:'Engineer (maintenance / process)',ar:'مهندس (صيانة / عمليات)',de:'Ingenieur (Instandhaltung / Prozess)'},
+  {v:'regulatory',en:'Regulatory affairs',ar:'الشؤون التنظيمية',de:'Zulassung / Regulatory Affairs'},
+  {v:'sales',en:'Sales & marketing',ar:'مبيعات وتسويق',de:'Vertrieb & Marketing'},
+  {v:'supply',en:'Supply chain & warehouse',ar:'سلاسل الإمداد والمخازن',de:'Lieferkette & Lager'},
+  {v:'admin',en:'Admin / HR / Finance',ar:'إدارة / موارد بشرية / مالية',de:'Verwaltung / HR / Finanzen'},
+  {v:'other',en:'Other',ar:'أخرى',de:'Andere'}
+];
+var JOBEMP=[
+  {v:'full',en:'Full-time',ar:'دوام كامل',de:'Vollzeit'},
+  {v:'part',en:'Part-time',ar:'دوام جزئي',de:'Teilzeit'},
+  {v:'contract',en:'Contract',ar:'عقد',de:'Befristet'},
+  {v:'intern',en:'Internship / Trainee',ar:'تدريب',de:'Praktikum / Trainee'}
+];
+function jobCatLabel(v){ for(var i=0;i<JOBCATS.length;i++) if(JOBCATS[i].v===v) return JOBCATS[i][LANG]||JOBCATS[i].en; return t('job_label'); }
+function jobEmpLabel(v){ for(var i=0;i<JOBEMP.length;i++) if(JOBEMP[i].v===v) return JOBEMP[i][LANG]||JOBEMP[i].en; return ''; }
+function fillJobSelects(){
+  var c=document.getElementById('pa-cat'), e=document.getElementById('pa-emp'); if(!c||!e) return;
+  var cv=c.value, ev=e.value;
+  c.innerHTML='<option value="" disabled'+(cv?'':' selected')+'>'+t('pj_pick')+'</option>'+JOBCATS.map(function(o){ return '<option value="'+o.v+'">'+(o[LANG]||o.en)+'</option>'; }).join('');
+  e.innerHTML=JOBEMP.map(function(o){ return '<option value="'+o.v+'">'+(o[LANG]||o.en)+'</option>'; }).join('');
+  if(cv) c.value=cv; if(ev) e.value=ev;
 }
-document.getElementById('pa-type').addEventListener('change', syncPostadFields);
+var pjLogo=null;
+function clearPjLogo(){ pjLogo=null; var f=document.getElementById('pa-logo'); f.value=''; document.getElementById('pa-logo-prev').style.display='none'; document.getElementById('pa-logo-clear').style.display='none'; }
+document.getElementById('pa-logo').addEventListener('change', function(){
+  var f=this.files&&this.files[0]; var note=document.getElementById('pa-logo-note');
+  if(!f){ clearPjLogo(); return; }
+  if(f.size>2*1024*1024){ clearPjLogo(); note.textContent=t('pj_logo_big'); return; }
+  note.textContent=t('pj_logo_hint');
+  var r=new FileReader(); r.onload=function(){ pjLogo=r.result; var pv=document.getElementById('pa-logo-prev'); pv.src=pjLogo; pv.style.display='block'; document.getElementById('pa-logo-clear').style.display='inline-flex'; }; r.readAsDataURL(f);
+});
+document.getElementById('pa-logo-clear').addEventListener('click', clearPjLogo);
 var openBtns=document.querySelectorAll('.open-postad');
 for(var ob=0;ob<openBtns.length;ob++) openBtns[ob].addEventListener('click', function(){
-  var preset=this.getAttribute('data-adtype'); if(preset) document.getElementById('pa-type').value=preset;
-  document.getElementById('postad-done').style.display='none'; syncPostadFields(); postadDlg.showModal();
+  if(!ACCT){ openSignin('signin'); return; } document.getElementById('postad-done').style.display='none'; fillJobSelects(); postadDlg.showModal();
 });
 document.getElementById('postad-form').addEventListener('submit', function(e){
   e.preventDefault();
-  var kind=document.getElementById('pa-type').value;
   var company=document.getElementById('pa-company').value.trim();
-  var ad={id:adSeq++, kind:kind, company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cond:kind==='machine'?document.getElementById('pa-cond').value:null, price:kind==='machine'?(parseInt(document.getElementById('pa-price').value,10)||null):null, status: isVerified(company)?'published':'pending'};
-  userAds.push(ad);
+  var ad={id:adSeq++, kind:'job', company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cat:document.getElementById('pa-cat').value, emp:document.getElementById('pa-emp').value, logo:pjLogo, cond:null, price:null, status: isVerified(company)?'published':'pending'};
+  ad.owner=ACCT?ACCT.email:'';
   var m=document.getElementById('postad-done'); m.style.display='block';
+  if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id; if(ad.logo&&ad.logo.length>200000) ad.logo=null;
+    var self=this; BE.createAd(ad).then(function(nid){ ad.id=nid; userAds.push(ad); m.innerHTML='\u23f3 <b>'+t('pending_badge')+'</b> \u2014 '+t('pending_msg'); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(){ m.textContent=t('auth_err'); });
+    return; }
+  userAds.push(ad); saveAds();
   if(ad.status==='published'){ m.innerHTML='✓ <b>'+t('published_badge')+'</b> — '+t('published_msg'); renderMarket(); renderJobs(); }
   else { m.innerHTML='⏳ <b>'+t('pending_badge')+' / Pending approval</b> — '+t('pending_msg'); }
   renderApprovals(); renderCompanies();
-  this.reset(); syncPostadFields();
+  this.reset(); clearPjLogo(); fillJobSelects();
 });
-document.getElementById('signin-btn').addEventListener('click', function(){ signinDlg.showModal(); });
-function signedIn(){
-  signinDlg.close();
-  document.getElementById('signin-btn').style.display='none';
-  var chip=document.getElementById('avatar-chip'); chip.style.display='inline-flex';
-}
-document.getElementById('google-btn').addEventListener('click', function(){
-  var m=document.getElementById('signin-done'); m.style.display='block'; m.textContent=t('welcome');
-  setTimeout(signedIn, 700);
+
+/* ===== Marketplace listing form (separate from the job form) ===== */
+var slImgs=[]; var MAX_SRC=8*1048576, MAX_TOT=600000;
+function slRender(){ var pv=document.getElementById('sl-prev'); pv.innerHTML=''; slImgs.forEach(function(u,i){ var d=document.createElement('div'); d.className='tn'; d.innerHTML='<img alt=""><button type="button" aria-label="Remove">×</button>'; d.querySelector('img').src=u; d.querySelector('button').addEventListener('click',function(){ slImgs.splice(i,1); slRender(); }); pv.appendChild(d); }); }
+function shrinkImage(file){ return new Promise(function(res,rej){ var r=new FileReader(); r.onerror=rej; r.onload=function(){ var im=new Image(); im.onerror=rej; im.onload=function(){ var M=900, sc=Math.min(1,M/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc); var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.72)); }; im.src=r.result; }; r.readAsDataURL(file); }); }
+document.getElementById('sl-files').addEventListener('change', async function(){
+  var err=document.getElementById('sl-photo-err'); err.textContent=''; document.getElementById('sell-done').style.display='none';
+  var fl=[].slice.call(this.files); this.value='';
+  for(var i=0;i<fl.length;i++){ if(slImgs.length>=4){ err.textContent=pick(0,'Maximum 4 pictures. The others were not added.','أقصى حد 4 صور. الباقي مااتضافش.','Maximal 4 Bilder. Die \u00fcbrigen wurden nicht hinzugef\u00fcgt.'); break; }
+    if(!/^image\/(png|jpeg|webp)$/.test(fl[i].type)){ err.textContent=pick(0,'"'+fl[i].name+'" skipped: only PNG, JPG or WebP.','"'+fl[i].name+'" اتخطى: PNG أو JPG أو WebP بس.','"'+fl[i].name+'" \u00fcbersprungen: nur PNG, JPG oder WebP.'); continue; }
+    if(fl[i].size>MAX_SRC){ var mb=(fl[i].size/1048576).toFixed(1); err.textContent=pick(0,'"'+fl[i].name+'" is '+mb+' MB. The limit is 8 MB per picture. It was not added.','"'+fl[i].name+'" حجمها '+mb+' ميجا. الحد 8 ميجا للصورة. ماااتضافتش.','"'+fl[i].name+'" hat '+mb+' MB. Das Limit ist 8 MB pro Bild. Nicht hinzugef\u00fcgt.'); continue; }
+    try{ var u=await shrinkImage(fl[i]); var tot=slImgs.reduce(function(a,b){return a+b.length;},0)+u.length;
+      if(tot>MAX_TOT){ err.textContent=pick(0,'"'+fl[i].name+'" was not added: the pictures together would reach '+Math.round(tot/1000)+' KB after shrinking. The limit is '+Math.round(MAX_TOT/1000)+' KB in total. Remove one picture first.','"'+fl[i].name+'" ماااتضافتش: الصور مع بعض هتوصل '+Math.round(tot/1000)+' ك.ب بعد التصغير. الحد '+Math.round(MAX_TOT/1000)+' ك.ب. شيل صورة الأول.','"'+fl[i].name+'" nicht hinzugef\u00fcgt: zusammen '+Math.round(tot/1000)+' KB nach dem Verkleinern, Limit '+Math.round(MAX_TOT/1000)+' KB. Bitte zuerst ein Bild entfernen.'); continue; }
+      slImgs.push(u); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.'); } }
+  slRender();
 });
-document.getElementById('email-form').addEventListener('submit', function(e){
+var sellBtns=document.querySelectorAll('.open-sell');
+for(var sb=0;sb<sellBtns.length;sb++) sellBtns[sb].addEventListener('click', function(){
+  if(!ACCT){ openSignin('signin'); return; } document.getElementById('sell-done').style.display='none'; sellDlg.showModal();
+});
+document.getElementById('sell-form').addEventListener('submit', function(e){
   e.preventDefault();
-  var m=document.getElementById('signin-done'); m.style.display='block'; m.textContent=t('welcome');
-  setTimeout(signedIn, 700);
+  var err=document.getElementById('sl-photo-err'), m=document.getElementById('sell-done');
+  err.textContent='';
+  var pr=document.getElementById('sl-price').value, company=document.getElementById('sl-company').value.trim();
+  var ad={id:adSeq++, kind:'machine', cat:document.getElementById('sl-cat').value, cond:document.getElementById('sl-cond').value, company:company, contact:document.getElementById('sl-contact').value.trim(), title:document.getElementById('sl-title').value.trim(), desc:document.getElementById('sl-desc').value.trim(), location:document.getElementById('sl-location').value.trim(), price:pr?+pr:null, cur:document.getElementById('sl-cur').value, images:slImgs.slice(), logo:null, status: isVerified(company)?'published':'pending', owner:ACCT?ACCT.email:''};
+  m.style.display='block';
+  var self=this;
+  if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id;
+    BE.createAd(ad).then(function(nid){ ad.id=nid; userAds.push(ad); m.innerHTML='\u23f3 <b>'+t('pending_badge')+'</b> \u2014 '+t('pending_msg'); renderApprovals(); refreshAcct(); self.reset(); slImgs=[]; slRender(); }).catch(function(){ m.textContent=t('auth_err'); });
+    return; }
+  userAds.push(ad);
+  try{ saveAds(); }catch(x){}
+  if(ad.status==='published'){ m.innerHTML='✓ <b>'+t('published_badge')+'</b> — '+t('published_msg'); renderMarket(); }
+  else { m.innerHTML='⏳ <b>'+t('pending_badge')+'</b> — '+t('pending_msg'); }
+  m.innerHTML+='<div class="mini" style="margin-top:6px">'+t('sell_photo_note_demo')+'</div>';
+  renderApprovals(); renderCompanies(); self.reset(); slImgs=[]; slRender(); document.getElementById('sl-photo-err').textContent='';
 });
+document.getElementById('signin-btn').addEventListener('click', function(){ openSignin('signin'); });
+function signedIn(acct){
+  signinDlg.close();
+  showAccount(acct||{name:'Guest',email:'guest@pharmandi'}, true);
+}
 function openBuy(brand, model, url){
   document.getElementById('buy-title').textContent = model + ' — ' + brand;
   var link=document.getElementById('buy-link');
@@ -1663,17 +1988,43 @@ function openBuy(brand, model, url){
   buyDlg.showModal();
 }
 var currentJob=null;
+var apCv=null;
+function fmtSize(n){ return n>=1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB'; }
+function clearApCv(){ apCv=null; document.getElementById('ap-cv').value=''; document.getElementById('ap-cv-file').textContent=''; document.getElementById('ap-cv-clear').style.display='none'; }
+document.getElementById('ap-cv').addEventListener('change', function(){
+  var f=this.files&&this.files[0], note=document.getElementById('ap-cv-note'); note.style.color='';
+  if(!f){ clearApCv(); return; }
+  var ok=/\.(pdf|doc|docx)$/i.test(f.name);
+  if(!ok){ clearApCv(); note.textContent=t('ap_cv_type'); note.style.color='#b42318'; return; }
+  if(f.size>5*1024*1024){ clearApCv(); note.textContent=t('ap_cv_big'); note.style.color='#b42318'; return; }
+  note.textContent=t('ap_cv_hint'); apCv={name:f.name,size:f.size};
+  document.getElementById('ap-cv-file').textContent=f.name+' ('+fmtSize(f.size)+')'; document.getElementById('ap-cv-clear').style.display='inline-flex';
+});
+document.getElementById('ap-cv-clear').addEventListener('click', clearApCv);
 function openApply(job){
+  if(!ACCT){ openSignin('signin'); return; }
   currentJob=job;
   document.getElementById('apply-title').textContent = job.title[LANG] + ' — ' + job.co;
   document.getElementById('apply-done').style.display='none';
+  document.getElementById('apply-body').style.display='block';
+  document.getElementById('apply-form').reset(); clearApCv();
+  document.getElementById('ap-cv-note').textContent=t('ap_cv_hint');
   applyDlg.showModal();
 }
 document.getElementById('apply-form').addEventListener('submit', function(e){
   e.preventDefault();
-  var ref='PH-' + Math.floor(100000 + Math.random()*900000);
+  if(!apCv){ var n=document.getElementById('ap-cv-note'); n.textContent=t('ap_cv_need'); n.style.color='#b42318'; document.getElementById('ap-cv').scrollIntoView({block:'center'}); return; }
+  if(ACCT){ var al=lsGet(acctKey('apps'),[]); al.unshift({job:currentJob?(currentJob.title[LANG]||currentJob.title.en):'',co:currentJob?currentJob.co:'',cv:apCv.name,ts:Date.now()}); lsSet(acctKey('apps'),al); if(BE&&ACCT&&ACCT.uid) BE.addApplication(ACCT.uid,al[0]).catch(function(){}); refreshAcct(); }
+  var nm=document.getElementById('ap-name').value.trim();
   var m=document.getElementById('apply-done'); m.style.display='block';
-  m.textContent = t('sent') + ' ' + (currentJob?currentJob.co:'') + ' · ' + t('ref') + ': ' + ref;
+  document.getElementById('apply-body').style.display='none';
+  m.innerHTML='<div style="text-align:center;padding:8px 0"><div style="width:56px;height:56px;border-radius:50%;background:var(--teal-soft);color:var(--teal-deep);display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800">\u2713</div>' +
+    '<h3 style="margin:12px 0 6px">'+t('ap_thanks_h')+' '+esc(nm)+'</h3>' +
+    '<p><b>'+tx('ap_demo')+' '+esc(currentJob?currentJob.co:'')+'.</b></p>' +
+    '<p class="mini">'+t('ap_cv')+': '+esc(apCv.name)+' ('+fmtSize(apCv.size)+')</p>' +
+    '<p class="mini">'+tx('ap_thanks_p')+'</p>' +
+    '<button class="btn" type="button" data-close style="margin-top:10px">'+t('close')+'</button></div>';
+  m.querySelector('[data-close]').addEventListener('click', function(){ applyDlg.close(); });
 });
 
 /* ================= SEARCH ================= */
@@ -1686,7 +2037,7 @@ JOBS.forEach(function(j){ INDEX.push({label:j.title.en+' — '+j.co, tag:'Job', 
 MARKET.forEach(function(m){ INDEX.push({label:m.name.en, tag:'Marketplace', target:'#marketplace'}); });
 LAB.forEach(function(x){ INDEX.push({label:x.name.en, tag:'Lab', target:'#quality'}); });
 IPC.forEach(function(x){ INDEX.push({label:x.name.en, tag:'IPC', target:'#quality'}); });
-SUPPLIES.forEach(function(s){ INDEX.push({label:s.name.en, tag:'Supplies', target:'#supplies'}); });
+SUPPLIES.forEach(function(s){ INDEX.push(s.cat==='part'?{label:s.name.en, tag:'Spare parts', target:'#marketplace'}:{label:s.name.en, tag:'Supplies', target:'#supplies'}); });
 CATS.forEach(function(c){ INDEX.push({label:I18N.en[c.key], tag:'Category', target:c.target}); });
 var searchInput=document.getElementById('search'), searchBox=document.getElementById('search-results');
 function doSearch(){
@@ -1716,11 +2067,304 @@ for(var n=0;n<navLinks.length;n++) navLinks[n].addEventListener('click', functio
   document.getElementById('mainnav').classList.remove('open');
 });
 
+
+
+/* ================= ACCOUNT / FAVORITES / CART (demo, kept in this browser) ================= */
+var ACCT=null; var BE=null;
+function tx(k){ return (BE && I18N.en[k+'_be']!==undefined) ? t(k+'_be') : t(k); }
+function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function acctKey(n){ return (window.PM_FB_CONFIG?'pmfb_':'pm_')+n+'_'+(ACCT?ACCT.email:''); }
+function favList(){ return ACCT?lsGet(acctKey('fav'),[]):[]; }
+function cartList(){ return ACCT?lsGet(acctKey('cart'),[]):[]; }
+function itemOf(id){
+  var k=id.charAt(0), i=parseInt(id.slice(2),10), o;
+  if(k==='m'){ o=MARKET[i]; if(!o||removedSeed['market-'+i]) return null; return {id:id,name:o.name[LANG]||o.name.en,sub:o.meta[LANG]||o.meta.en,img:o.img||stockPhoto(o.name.en)}; }
+  if(k==='s'){ o=SUPPLIES[i]; if(!o) return null; return {id:id,name:o.name[LANG]||o.name.en,sub:o.note[LANG]||o.note.en,img:(o.img==='none'?'':(o.img||stockPhoto(o.name.en)))}; }
+  return null;
+}
+function heartBtn(id){
+  var on=favList().indexOf(id)>-1;
+  return '<button class="fav-btn'+(on?' on':'')+'" type="button" data-fav="'+id+'" aria-label="'+t('acct_fav')+'" aria-pressed="'+on+'"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>';
+}
+function cartBtn(id){
+  var inC=cartList().indexOf(id)>-1;
+  return '<button class="link-btn" type="button" data-cart="'+id+'">'+(inC?'\u2713 '+t('cart_in'):'+ '+t('cart_add'))+'</button>';
+}
+function refreshCards(){ if(window.renderFeatured){ renderFeatured(); renderMarket(); renderSupplies(); } }
+function refreshAcct(){
+  var f=favList().length, c=cartList().length;
+  document.getElementById('acct-fav-n').textContent=f; document.getElementById('acct-cart-n').textContent=c;
+  document.getElementById('cart-n').textContent=c; document.getElementById('cart-btn').classList.toggle('zero',c===0);
+  var q=function(i,n){ var e=document.getElementById(i); if(e) e.textContent=n; };
+  q('acct-reqs-n',lsGet(acctKey('reqs'),[]).length); q('acct-apps-n',lsGet(acctKey('apps'),[]).length); q('acct-ads-n',myAds().length);
+  if(userDrawerMode) renderUserDrawer();
+}
+function toggleIn(name,id){
+  var k=acctKey(name), l=lsGet(k,[]), i=l.indexOf(id);
+  if(i>-1) l.splice(i,1); else l.push(id);
+  lsSet(k,l); if(BE&&ACCT&&ACCT.uid) BE.setLists(ACCT.uid,{fav:lsGet(acctKey('fav'),[]),cart:lsGet(acctKey('cart'),[])}).catch(function(){});
+  refreshAcct(); refreshCards();
+}
+document.addEventListener('click', function(e){
+  var f=e.target.closest&&e.target.closest('[data-fav]'), c=e.target.closest&&e.target.closest('[data-cart]');
+  if(!f&&!c) return;
+  if(!ACCT){ openSignin('signin'); return; }
+  if(f) toggleIn('fav',f.getAttribute('data-fav')); else toggleIn('cart',c.getAttribute('data-cart'));
+});
+var userDrawerMode=null;
+function openUserDrawer(mode){
+  userDrawerMode=mode; document.getElementById('acct-menu').classList.remove('open');
+  var d=document.getElementById('user-drawer'); d.classList.add('open'); d.setAttribute('aria-hidden','false'); renderUserDrawer();
+}
+function closeUserDrawer(){ userDrawerMode=null; var d=document.getElementById('user-drawer'); d.classList.remove('open'); d.setAttribute('aria-hidden','true'); }
+function renderUserDrawer(){
+  if(!userDrawerMode) return;
+  if(['profile','reqs','ads','apps'].indexOf(userDrawerMode)>-1){ renderAcctPanel(); return; }
+  var isCart=userDrawerMode==='cart', ids=(isCart?cartList():favList()), rows=[];
+  document.getElementById('ud-title').textContent=isCart?t('cart_h'):t('fav_h');
+  ids.forEach(function(id){ var it=itemOf(id); if(it) rows.push(it); });
+  var body=document.getElementById('ud-body');
+  if(!rows.length){ body.innerHTML='<p class="empty-note">'+(isCart?t('cart_empty'):t('fav_empty'))+'</p>'; return; }
+  var h='<p class="mini">'+(isCart?t('cart_p'):t('fav_p'))+'</p>';
+  rows.forEach(function(it){
+    h+='<div class="ud-item">'+(it.img?'<img src="'+it.img+'" alt="" />':'<img alt="" />')+'<div class="t"><b>'+esc(it.name)+'</b><span>'+esc(it.sub)+'</span></div>'+
+      (isCart?'<button class="btn ghost small" type="button" data-udrm="'+it.id+'">'+t('rm_item')+'</button>':'<div style="display:flex;flex-direction:column;gap:6px"><button class="btn small" type="button" data-udcart="'+it.id+'">'+(cartList().indexOf(it.id)>-1?'\u2713 '+t('cart_in'):'+ '+t('cart_add'))+'</button><button class="btn ghost small" type="button" data-udrm="'+it.id+'">'+t('rm_item')+'</button></div>')+'</div>';
+  });
+  if(isCart){
+    h+='<div class="ud-total"><span>'+t('cart_items')+'</span><span>'+rows.length+'</span></div><p class="mini">'+t('cart_note')+'</p><div class="ud-actions"><button class="btn" type="button" id="cart-quote" style="flex:1;justify-content:center">'+t('cart_quote')+'</button><button class="btn ghost" type="button" id="cart-clear">'+t('cart_clear')+'</button></div>';
+  }
+  body.innerHTML=h;
+  [].forEach.call(body.querySelectorAll('[data-udrm]'),function(b){ b.addEventListener('click',function(){ toggleIn(isCart?'cart':'fav',this.getAttribute('data-udrm')); }); });
+  [].forEach.call(body.querySelectorAll('[data-udcart]'),function(b){ b.addEventListener('click',function(){ var id=this.getAttribute('data-udcart'); if(cartList().indexOf(id)<0) toggleIn('cart',id); else refreshAcct(); }); });
+  var q=document.getElementById('cart-quote'); if(q) q.addEventListener('click',function(){
+    var rl=lsGet(acctKey('reqs'),[]); rl.unshift({ts:Date.now(),items:cartList().map(function(id){ var it=itemOf(id); return it?it.name:id; })}); lsSet(acctKey('reqs'),rl); if(BE&&ACCT&&ACCT.uid) BE.addRequest(ACCT.uid,{ts:rl[0].ts,items:rl[0].items}).catch(function(){}); refreshAcct();
+    document.getElementById('ud-body').insertAdjacentHTML('afterbegin','<div class="done-msg" style="display:block;margin-bottom:12px"><b>'+tx('cart_demo')+'</b></div>');
+  });
+  var cc=document.getElementById('cart-clear'); if(cc) cc.addEventListener('click',function(){ lsSet(acctKey('cart'),[]); if(BE&&ACCT&&ACCT.uid) BE.setLists(ACCT.uid,{fav:lsGet(acctKey('fav'),[]),cart:[]}).catch(function(){}); refreshAcct(); refreshCards(); });
+}
+document.getElementById('ud-close').addEventListener('click', closeUserDrawer);
+document.getElementById('acct-fav').addEventListener('click', function(){ openUserDrawer('fav'); });
+document.getElementById('acct-cart').addEventListener('click', function(){ openUserDrawer('cart'); });
+document.getElementById('cart-btn').addEventListener('click', function(){ openUserDrawer('cart'); });
+document.getElementById('avatar-chip').addEventListener('click', function(e){
+  e.stopPropagation(); var m=document.getElementById('acct-menu'); var o=!m.classList.contains('open'); m.classList.toggle('open',o); this.setAttribute('aria-expanded',o);
+});
+document.addEventListener('click', function(e){ var a=document.getElementById('acct'); if(a && !a.contains(e.target)) document.getElementById('acct-menu').classList.remove('open'); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ document.getElementById('acct-menu').classList.remove('open'); closeUserDrawer(); } });
+function showAccount(acct, remember){
+  ACCT=acct; if(remember) lsSet('pm_session',{name:acct.name,email:acct.email});
+  document.getElementById('signin-btn').style.display='none';
+  document.getElementById('avatar-chip').style.display='inline-flex';
+  document.getElementById('avatar-dot').textContent=(acct.initial||acct.name.charAt(0)||'M').toUpperCase();
+  document.getElementById('acct-name').textContent=acct.name; document.getElementById('acct-big').textContent=(acct.initial||acct.name.charAt(0)||'M').toUpperCase(); document.getElementById('acct-email').textContent=acct.email;
+  document.getElementById('cart-btn').style.display='inline-flex';
+  refreshAcct(); refreshCards();
+}
+function signOut(){ if(BE){ BE.signOut(); return; } uiSignOut(); }
+function uiSignOut(){
+  ACCT=null; ownerMode=false; try{ localStorage.removeItem('pm_session'); }catch(e){}
+  document.getElementById('acct-menu').classList.remove('open'); closeUserDrawer(); openOwnerDrawer(false);
+  document.getElementById('avatar-chip').style.display='none'; document.getElementById('cart-btn').style.display='none';
+  document.getElementById('owner-bell').style.display='none'; document.getElementById('signin-btn').style.display='';
+  refreshCards();
+}
+document.getElementById('acct-out').addEventListener('click', signOut);
+function nameFromEmail(em){ var n=(em||'').split('@')[0].replace(/[._-]+/g,' ').trim(); return n? n.replace(/\b\w/g,function(c){return c.toUpperCase();}) : 'Guest'; }
+
+
+/* ================= REAL-LOOKING ACCOUNTS (demo, kept in this browser) ================= */
+function usersGet(){ return lsGet('pm_users',{}); }
+function myAds(){ return ACCT?userAds.filter(function(a){ return a.owner===ACCT.email; }):[]; }
+function sha256(txt){ var b=new TextEncoder().encode(txt); return crypto.subtle.digest('SHA-256',b).then(function(h){ return Array.prototype.map.call(new Uint8Array(h),function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }); }
+function newSalt(){ var a=new Uint8Array(8); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+var authMode='signin';
+function setAuthMode(m){
+  authMode=m;
+  var su=(m==='signup');
+  document.getElementById('su-name-row').style.display=su?'block':'none';
+  document.getElementById('su-pw2-row').style.display=su?'block':'none';
+  document.getElementById('su-name').required=su;
+  document.getElementById('pw').setAttribute('autocomplete',su?'new-password':'current-password');
+  document.getElementById('auth-main').style.display=(m==='forgot')?'none':'block';
+  var fgp=document.getElementById('fg-pw'); fgp.style.display=BE?'none':''; fgp.required=!BE; document.querySelector('label[for=fg-pw]').style.display=BE?'none':'';
+  document.getElementById('forgot-form').style.display=(m==='forgot')?'block':'none';
+  var sb=document.getElementById('auth-submit'), tg=document.getElementById('auth-toggle');
+  sb.setAttribute('data-i18n',su?'create_acct':'signin'); sb.innerHTML=t(su?'create_acct':'signin');
+  tg.setAttribute('data-i18n',su?'have_acct':'no_acct'); tg.innerHTML=t(su?'have_acct':'no_acct');
+  document.getElementById('auth-forgot').style.display=su?'none':'';
+  var d=document.getElementById('signin-done'); d.style.display='none'; d.style.color='';
+}
+function openSignin(m){ setAuthMode(m||'signin'); signinDlg.showModal(); }
+function authMsg(k,ok){ var d=document.getElementById('signin-done'); d.style.display='block'; d.textContent=t(k); d.style.color=ok?'':'#b42318'; }
+document.getElementById('auth-toggle').addEventListener('click',function(e){ e.preventDefault(); setAuthMode(authMode==='signup'?'signin':'signup'); });
+document.getElementById('auth-forgot').addEventListener('click',function(e){ e.preventDefault(); setAuthMode('forgot'); });
+document.getElementById('fg-back').addEventListener('click',function(e){ e.preventDefault(); setAuthMode('signin'); });
+document.getElementById('google-btn').addEventListener('click',function(){ if(BE){ BE.google().catch(function(e){ authMsg('auth_err',false); }); return; } authMsg('google_demo',false); });
+document.getElementById('email-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var em=document.getElementById('em').value.trim().toLowerCase(), pw=document.getElementById('pw').value, U=usersGet();
+  if(BE){
+    if(authMode==='signup'){ var nm0=document.getElementById('su-name').value.trim();
+      if(pw.length<8){ authMsg('pw_min',false); return; } if(pw!==document.getElementById('pw2').value){ authMsg('pw_mismatch',false); return; }
+      BE.signUp(nm0,em,pw).catch(beErr); }
+    else BE.signIn(em,pw).catch(beErr);
+    return; }
+  if(authMode==='signup'){
+    var nm=document.getElementById('su-name').value.trim();
+    if(pw.length<8){ authMsg('pw_min',false); return; }
+    if(pw!==document.getElementById('pw2').value){ authMsg('pw_mismatch',false); return; }
+    if(U[em]){ authMsg('acct_exists',false); return; }
+    var salt=newSalt();
+    sha256(salt+pw).then(function(h){ U[em]={name:nm,salt:salt,hash:h,phone:'',company:'',created:Date.now()}; lsSet('pm_users',U); finishSignin(em,nm); });
+  } else {
+    var u=U[em]; if(!u){ authMsg('acct_none',false); return; }
+    sha256(u.salt+pw).then(function(h){ if(h!==u.hash){ authMsg('pw_wrong',false); return; } finishSignin(em,u.name); });
+  }
+});
+function beErr(e){ var c=(e&&e.code)||''; authMsg(c==='auth/email-already-in-use'?'acct_exists':(c==='auth/weak-password'?'pw_min':((c.indexOf('credential')>-1||c==='auth/wrong-password'||c==='auth/user-not-found')?'bad_cred':'auth_err')),false); }
+function finishSignin(em,nm){
+  authMsg('welcome',true);
+  setTimeout(function(){ signinDlg.close(); showAccount({name:nm,email:em},true); ['em','pw','pw2','su-name'].forEach(function(i){ document.getElementById(i).value=''; }); },500);
+}
+document.getElementById('forgot-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var em=document.getElementById('fg-em').value.trim().toLowerCase(), pw=document.getElementById('fg-pw').value, U=usersGet();
+  if(BE){ BE.reset(em).then(function(){ authMsg('reset_sent',true); }).catch(beErr); return; }
+  if(!U[em]){ authMsg('acct_none',false); return; }
+  if(pw.length<8){ authMsg('pw_min',false); return; }
+  var salt=newSalt();
+  sha256(salt+pw).then(function(h){ U[em].salt=salt; U[em].hash=h; lsSet('pm_users',U); document.getElementById('fg-pw').value=''; authMsg('reset_ok',true); setTimeout(function(){ setAuthMode('signin'); authMsg('reset_ok',true); document.getElementById('em').value=em; },300); });
+});
+document.getElementById('owner-link').addEventListener('click',function(e){ e.preventDefault(); if(BE){ openSignin('signin'); return; } document.getElementById('owner-done').style.display='none'; ownerDlg.showModal(); });
+['profile','reqs','ads','apps'].forEach(function(m){ document.getElementById('acct-'+m).addEventListener('click',function(){ openUserDrawer(m); }); });
+function fmtDate(ts){ try{ return new Date(ts).toLocaleDateString(LANG==='ar'?'ar-EG':(LANG==='de'?'de-DE':'en-GB'),{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return ''; } }
+function renderAcctPanel(){
+  var m=userDrawerMode, body=document.getElementById('ud-body'), h='';
+  document.getElementById('ud-title').textContent=t({profile:'prof_h',reqs:'reqs_h',ads:'ads_h',apps:'apps_h'}[m]);
+  if(m==='profile'){
+    var U=usersGet(), u=BE?lsGet(acctKey('profile'),{name:ACCT.name}):(U[ACCT.email]||{name:ACCT.name});
+    h='<p class="mini">'+tx('prof_demo')+'</p><form id="prof-form" method="dialog">'+
+      '<div class="acct-field"><label for="pf-name">'+t('full_name')+'</label><input id="pf-name" value="'+esc(u.name||ACCT.name)+'" required /></div>'+
+      '<div class="acct-field"><label for="pf-email">'+t('email')+'</label><input id="pf-email" value="'+esc(ACCT.email)+'" disabled /></div>'+
+      '<div class="acct-field"><label for="pf-phone">'+t('phone')+'</label><input id="pf-phone" type="tel" value="'+esc(u.phone||'')+'" /></div>'+
+      '<div class="acct-field"><label for="pf-co">'+t('company')+'</label><input id="pf-co" value="'+esc(u.company||'')+'" /></div>'+
+      '<button class="btn" type="submit" style="width:100%;justify-content:center">'+t('save')+'</button></form><div class="done-msg" id="pf-done" style="margin-top:12px"></div>';
+    body.innerHTML=h;
+    document.getElementById('prof-form').addEventListener('submit',function(e){
+      e.preventDefault(); var U2=usersGet(); var u2=BE?lsGet(acctKey('profile'),{name:ACCT.name}):U2[ACCT.email]; if(!u2){ u2=U2[ACCT.email]={name:ACCT.name}; }
+      u2.name=document.getElementById('pf-name').value.trim(); u2.phone=document.getElementById('pf-phone').value.trim(); u2.company=document.getElementById('pf-co').value.trim();
+      if(BE){ lsSet(acctKey('profile'),u2); BE.setProfile(ACCT.uid,{name:u2.name,phone:u2.phone,company:u2.company}).catch(function(){}); } else { lsSet('pm_users',U2); lsSet('pm_session',{name:u2.name,email:ACCT.email}); }
+      ACCT.name=u2.name;
+      document.getElementById('acct-name').textContent=u2.name; document.getElementById('avatar-dot').textContent=u2.name.charAt(0).toUpperCase();
+      var d=document.getElementById('pf-done'); d.style.display='block'; d.textContent=t('saved');
+    });
+    return;
+  }
+  var rows=[];
+  if(m==='reqs') lsGet(acctKey('reqs'),[]).forEach(function(r){ rows.push('<div class="ud-item" style="display:block"><b>'+fmtDate(r.ts)+'</b> <span class="status-badge status-pending">'+tx('req_badge')+'</span><div class="mini" style="margin-top:6px">'+r.items.map(esc).join('<br>')+'</div></div>'); });
+  if(m==='apps') lsGet(acctKey('apps'),[]).forEach(function(r){ rows.push('<div class="ud-item" style="display:block"><b>'+esc(r.job)+'</b> <span class="status-badge status-pending">'+tx('req_badge')+'</span><div class="mini" style="margin-top:6px">'+esc(r.co)+' · '+esc(r.cv)+' · '+fmtDate(r.ts)+'</div></div>'); });
+  if(m==='ads') myAds().forEach(function(a){ rows.push('<div class="ud-item" style="display:block"><b>'+esc(a.title||a.name||'')+'</b> <span class="status-badge '+(a.status==='published'?'status-ok':'status-pending')+'">'+(a.status==='published'?t('published_badge'):t('pending_badge'))+'</span><div class="mini" style="margin-top:6px">'+esc(a.company||'')+'</div><button class="btn ghost small" type="button" data-myad="'+a.id+'" style="margin-top:8px">'+t('rm_item')+'</button></div>'); });
+  if(!rows.length){ body.innerHTML='<p class="empty-note">'+t(m+'_empty')+'</p>'; return; }
+  body.innerHTML=(m==='ads'?'':'<p class="mini">'+tx('prof_demo')+'</p>')+rows.join('');
+  [].forEach.call(body.querySelectorAll('[data-myad]'),function(b){ b.addEventListener('click',function(){ removeUserAd(this.getAttribute('data-myad')); refreshAcct(); }); });
+}
+
+
+/* ================= FIREBASE BACKEND GLUE (off unless window.PM_FB_CONFIG is set) ================= */
+function beLoadAds(){
+  if(!BE) return Promise.resolve();
+  return Promise.all([BE.loadAds(ACCT&&ACCT.uid,ownerMode),BE.loadVerified()]).then(function(r){
+    userAds=r[0]; verifiedCompanies={}; r[1].forEach(function(c){ verifiedCompanies[c.id]=c.name; });
+    renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); refreshAcct();
+  }).catch(function(){});
+}
+function onBeAuth(u){
+  if(!u){ ownerMode=false; if(ACCT) uiSignOut(); beLoadAds(); return; }
+  var nm=u.displayName||nameFromEmail(u.email);
+  signinDlg.close(); ACCT={name:nm,email:(u.email||'').toLowerCase(),uid:u.uid}; showAccount(ACCT,false);
+  Promise.all([BE.getProfile(u.uid),BE.getLists(u.uid),BE.listMine('requests','requesterUid',u.uid),BE.listMine('applications','applicantUid',u.uid),BE.isAdmin(u.uid)]).then(function(r){
+    lsSet(acctKey('profile'),r[0]); if(r[0]&&r[0].name){ ACCT.name=r[0].name; document.getElementById('acct-name').textContent=r[0].name; }
+    lsSet(acctKey('fav'),r[1].fav||[]); lsSet(acctKey('cart'),r[1].cart||[]);
+    lsSet(acctKey('reqs'),r[2].sort(function(a,b){ return b.ts-a.ts; })); lsSet(acctKey('apps'),r[3].sort(function(a,b){ return b.ts-a.ts; }));
+    ownerMode=!!r[4];
+    if(ownerMode){ document.getElementById('owner-bell').style.display='inline-flex'; }
+    return beLoadAds();
+  }).then(function(){ refreshAcct(); refreshCards(); }).catch(function(){});
+}
+
+/* ===== First-party visit counter (no cookies, no personal data, counts only on pharmandi.com) ===== */
+var STATS_HOSTS=['pharmandi.com','www.pharmandi.com'];
+function statsHostOk(){ var c=window.PM_FB_CONFIG; var extra=(c&&c.statsHosts)||[]; return STATS_HOSTS.indexOf(location.hostname)>-1 || extra.indexOf(location.hostname)>-1; }
+function statsKey(x){ return String(x||'').toLowerCase().replace(/[^a-z0-9_-]/g,'_').slice(0,40)||'other'; }
+function statsDay(d){ d=d||new Date(); return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2); }
+var statsSeen=false;
+function trackView(){
+  if(!window.BE||!statsHostOk()) return;
+  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl) return;
+  var first=false, src='';
+  try{ if(!sessionStorage.getItem('pm_v')){ sessionStorage.setItem('pm_v','1'); first=true; } }catch(e){ first=!statsSeen; }
+  statsSeen=true;
+  if(first){ var h=''; try{ h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''; }catch(e){}
+    src = (!h || h===location.hostname.replace(/^www\./,'')) ? 'direct' : statsKey(h); }
+  BE.track(statsDay(), statsKey(currentView()), src, first).catch(function(e){ window.__trackErr=(window.__trackErr||'')+(e&&e.code||e); });
+}
+window.addEventListener('hashchange', trackView);
+window.addEventListener('pm-be-ready', trackView);
+function statsFmtList(o,limit){ var a=Object.keys(o).map(function(k){ return [k,o[k]]; }).sort(function(x,y){ return y[1]-x[1]; }).slice(0,limit||8); var max=a.length?a[0][1]:1;
+  return a.map(function(x){ return '<div class="st-row"><span class="st-k">'+esc(x[0].replace(/_/g,'.'))+'</span><span class="st-bar"><i style="width:'+Math.max(4,Math.round(100*x[1]/max))+'%"></i></span><b>'+x[1]+'</b></div>'; }).join(''); }
+function renderStats(days){
+  var box=document.getElementById('stats-box'); if(!box) return;
+  days=days||7;
+  var note='<p class="mini">'+t('st_note')+'</p>';
+  if(!BE){ box.innerHTML='<p class="empty-note">'+t('st_nobe')+'</p>'+note; return; }
+  box.innerHTML='<p class="mini">\u2026</p>';
+  var from=new Date(Date.now()-(days-1)*86400000);
+  BE.loadStats(statsDay(from)).then(function(rows){
+    if(!rows.length){ box.innerHTML='<p class="empty-note"><b>'+t('st_none_h')+'</b><br>'+t('st_none')+'</p>'+note; return; }
+    var v=0,vi=0,pg={},sr={};
+    rows.forEach(function(r){ v+=r.views||0; vi+=r.visits||0; Object.keys(r.pages||{}).forEach(function(k){ pg[k]=(pg[k]||0)+r.pages[k]; }); Object.keys(r.src||{}).forEach(function(k){ sr[k]=(sr[k]||0)+r.src[k]; }); });
+    var first=rows.map(function(r){ return r.day; }).sort()[0];
+    box.innerHTML='<div class="st-tiles"><div><b>'+vi+'</b><span>'+t('st_visits')+'</span></div><div><b>'+v+'</b><span>'+t('st_views')+'</span></div></div>'+
+      '<h5 class="st-h">'+t('st_pages')+'</h5>'+statsFmtList(pg,8)+'<h5 class="st-h">'+t('st_src')+'</h5>'+(Object.keys(sr).length?statsFmtList(sr,8):'<p class="mini">\u2013</p>')+
+      '<p class="mini">'+t('st_since')+' '+first+' (UTC)</p>'+note;
+  }).catch(function(){ box.innerHTML='<p class="empty-note">'+t('auth_err')+'</p>'; });
+}
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-st-days]'); if(b){ var n=+b.getAttribute('data-st-days'); [].forEach.call(document.querySelectorAll('[data-st-days]'),function(x){ x.classList.toggle('on',x===b); }); renderStats(n); } });
+function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); }
+window.addEventListener('pm-be-ready',beOn);
+if(window.BE) beOn();
+
+/* ================= OWNER (demo) ================= */
+var OWNER_PASS='pharmandi-owner', ownerMode=false;
+function updateBell(){
+  var n=userAds.filter(function(a){ return a.status==='pending'; }).length;
+  var b=document.getElementById('owner-bell'); if(!b) return;
+  document.getElementById('bell-n').textContent=n; b.classList.toggle('zero', n===0);
+}
+function openOwnerDrawer(open){ var d=document.getElementById('owner-drawer'); d.classList.toggle('open',open); d.setAttribute('aria-hidden',open?'false':'true'); if(open){ renderApprovals(); renderStats(7); } }
+document.getElementById('owner-bell').addEventListener('click', function(){ openOwnerDrawer(!document.getElementById('owner-drawer').classList.contains('open')); });
+document.getElementById('owner-close').addEventListener('click', function(){ openOwnerDrawer(false); });
+document.getElementById('owner-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var m=document.getElementById('owner-done'), v=document.getElementById('own-pass').value;
+  m.style.display='block';
+  if(BE) return;
+  if(v!==OWNER_PASS){ m.textContent=t('own_bad'); m.style.color='#b42318'; return; }
+  m.style.color=''; ownerMode=true; document.getElementById('own-pass').value='';
+  ownerDlg.close();
+  showAccount({name:t('own_name'),email:'owner (demo)',initial:'\u2605'}, false);
+  document.getElementById('owner-bell').style.display='inline-flex'; updateBell();
+});
+
+(function(){ var v=(location.search.match(/menu=([abc])/)||[])[1]; if(v) document.getElementById('acct').setAttribute('data-v',v); })();
 /* ================= INIT ================= */
+(function(){ if(window.PM_FB_CONFIG) return; var sv=lsGet('pm_userads',[]); if(sv&&sv.length){ userAds=sv; var mx=0; sv.forEach(function(a){ if(a.id>mx) mx=a.id; if(a.status==='published') verifiedCompanies[normCo(a.company)]=a.company; }); adSeq=mx+1; } })();
 applyLang();
+(function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
 /* ================= VIEWS (one section at a time) ================= */
-var VIEWS=['marketplace','production','quality','supplies','companies','jobs','approvals','apis','rnd','news'];
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','news'];
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);
   kids.forEach(function(k){ k.setAttribute('data-view', (k.id && VIEWS.indexOf(k.id)>-1) ? k.id : 'home'); });
@@ -1737,6 +2381,52 @@ function showView(){
 window.addEventListener('hashchange', showView);
 showView();
 
+</script>
+<script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||null;</script>
+<script type="module">
+(async function(){
+  var cfg=window.PM_FB_CONFIG; if(!cfg) return;
+  var B='https://www.gstatic.com/firebasejs/12.19.0/';
+  var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  var app=m[0], au=m[1], fs=m[2];
+  var a=app.initializeApp(cfg.config), auth=au.getAuth(a), db=fs.getFirestore(a);
+  if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
+  function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
+  window.BE={
+    onAuth:function(cb){ return au.onAuthStateChanged(auth,cb); },
+    uid:function(){ return auth.currentUser&&auth.currentUser.uid; },
+    signUp:async function(name,email,pw){ var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
+      await fs.setDoc(fs.doc(db,'users',c.user.uid),{name:name,email:email,phone:'',company:'',created:Date.now()});
+      if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user); }catch(e){} } return c.user; },
+    signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
+    google:function(){ return au.signInWithPopup(auth,new au.GoogleAuthProvider()); },
+    reset:function(e){ return au.sendPasswordResetEmail(auth,e); },
+    signOut:function(){ return au.signOut(auth); },
+    isAdmin:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'admins',uid)); return d.exists()&&auth.currentUser&&auth.currentUser.emailVerified===true; }catch(e){ return false; } },
+    getProfile:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid)); return d.exists()?d.data():{}; },
+    setProfile:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); },
+    getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
+    setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
+    addRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'requests'),Object.assign({},r,{requesterUid:uid})); },
+    addApplication:function(uid,r){ return fs.addDoc(fs.collection(db,'applications'),Object.assign({},r,{applicantUid:uid})); },
+    listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
+    createAd:async function(ad){ var r=await fs.addDoc(fs.collection(db,'ads'),ad); return r.id; },
+    loadAds:async function(uid,admin){
+      var out={}; function add(l){ l.forEach(function(x){ out[x.id]=x; }); }
+      add(rows(await fs.getDocs(fs.query(fs.collection(db,'ads'),fs.where('status','==','published')))));
+      if(uid&&!admin) add(rows(await fs.getDocs(fs.query(fs.collection(db,'ads'),fs.where('ownerUid','==',uid)))));
+      if(admin) add(rows(await fs.getDocs(fs.collection(db,'ads'))));
+      return Object.keys(out).map(function(k){ return out[k]; });
+    },
+    setAdStatus:function(id,st){ return fs.updateDoc(fs.doc(db,'ads',id),{status:st}); },
+    deleteAd:function(id){ return fs.deleteDoc(fs.doc(db,'ads',id)); },
+    loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
+    track:function(day,page,src,newVisit){ var inc=fs.increment; var d={day:day,views:inc(1),visits:inc(newVisit?1:0),pages:{}}; d.pages[page]=inc(1); if(src){ d.src={}; d.src[src]=inc(1); } return fs.setDoc(fs.doc(db,'stats',day),d,{merge:true}); },
+    loadStats:async function(fromDay){ return rows(await fs.getDocs(fs.query(fs.collection(db,'stats'),fs.where('day','>=',fromDay)))); },
+    verify:function(key,name){ return fs.setDoc(fs.doc(db,'companies',key),{name:name,verified:true}); }
+  };
+  window.dispatchEvent(new Event('pm-be-ready'));
+})();
 </script>
 </body>
 </html>

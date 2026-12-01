@@ -1,0 +1,15 @@
+FAIL BE adapter loads with emulator config
+PASS localhost visits are not counted
+PASS admin recognised
+PASS empty state shown, no zeros | No data yet.
+Counting starts once the site is live on pharmandi.com. Visits to preview or 
+PASS still nothing counted after admin session on localhost
+PASS stats doc created for today (UTC)
+PASS 3 views, 1 visit counted | {"v":{"integerValue":"3"},"vi":{"integerValue":"1"}}
+PASS pages: news 2, jobs 1
+PASS source recorded as direct
+PASS no personal fields stored
+PASS dashboard shows visits/views/pages/sources | 1 | Visits | 3 | Page views | Most viewed pages | news | 2 | jobs | 1 | Where visitors come from | direct | 1 |  | Counting since 2026-12-01 (UTC) |  | Anonymous counts only: no cookies, no IP address
+PASS visitor cannot read stats
+
+11 pass, 1 fail
