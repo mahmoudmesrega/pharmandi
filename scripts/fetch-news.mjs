@@ -103,7 +103,9 @@ async function translate(text, tl) {
   return (data?.[0] ?? []).map((seg) => seg?.[0] ?? '').join('').trim();
 }
 
-import { ogImage } from './news-images.mjs';
+import { readFileSync } from 'node:fs';
+let OLD = {};
+try { for (const o of JSON.parse(readFileSync(new URL('../src/news.json', import.meta.url), 'utf8')).items || []) OLD[o.link] = o; } catch {}
 const results = await Promise.allSettled(FEEDS.map(fetchFeed));
 const items = results.flatMap((r, i) => {
   if (r.status === 'rejected') { console.warn('feed failed:', r.reason.message); return []; }
@@ -129,12 +131,15 @@ for (const it of unique.slice(0, MAX_ITEMS)) {
     if (ar) titleEn = await translate(it.title, 'en');
     else titleAr = await translate(it.title, 'ar');
   } catch (e) { console.warn('translate failed:', e.message); }
+  const old = OLD[it.link];
+  if (old) { if (!titleAr || titleAr === it.title && !ar) titleAr = old.titleAr || titleAr; if (!titleEn || (ar && titleEn === it.title)) titleEn = old.titleEn || titleEn; }
   if (!titleAr) titleAr = it.title;
   if (!titleEn) titleEn = it.title;
   let titleDe = '';
   try { titleDe = await translate(titleEn, 'de'); } catch (e) { console.warn('de translate failed:', e.message); }
+  if ((!titleDe || titleDe === titleEn) && old && old.titleDe) titleDe = old.titleDe;
   if (!titleDe) titleDe = titleEn;
-  finalItems.push({ titleAr, titleEn, titleDe, link: it.link, source: it.source, sourceAr: it.sourceAr, date: it.date, image: await ogImage(it.link) });
+  finalItems.push({ titleAr, titleEn, titleDe, link: it.link, source: it.source, sourceAr: it.sourceAr, date: it.date });
   await sleep(250);
 }
 
