@@ -2347,9 +2347,9 @@ function onBeAuth(u){
     lsSet(acctKey('reqs'),r[2].sort(function(a,b){ return b.ts-a.ts; })); lsSet(acctKey('apps'),r[3].sort(function(a,b){ return b.ts-a.ts; }));
     ownerMode=!!r[4];
     if(ownerMode){ document.getElementById('owner-bell').style.display='inline-flex'; }
-    showView();
+    showView(); ownerCount();
     return beLoadAds();
-  }).then(function(){ refreshAcct(); refreshCards(); }).catch(function(){});
+  }).then(function(){ refreshAcct(); refreshCards(); if(window.updateBell) updateBell(); }).catch(function(){});
 }
 
 /* ===== First-party visit counter (no cookies, no personal data, counts only on pharmandi.com) ===== */
@@ -2396,8 +2396,25 @@ if(window.BE) beOn();
 
 /* ================= OWNER (demo) ================= */
 var OWNER_PASS='pharmandi-owner', ownerMode=false;
+var ownerNew={apps:0,reqs:0}, ownerLast={apps:[],reqs:[]};
+function ownerSeenTs(){ return lsGet('pm_owner_seen',0)||0; }
+function ownerCount(){
+  if(!ownerMode||!BE) return;
+  Promise.all([BE.listAll('applications'),BE.listAll('requests')]).then(function(r){
+    var seen=ownerSeenTs();
+    ownerLast.apps=r[0]; ownerLast.reqs=r[1];
+    ownerNew.apps=r[0].filter(function(x){ return (x.ts||0)>seen; }).length;
+    ownerNew.reqs=r[1].filter(function(x){ return (x.ts||0)>seen; }).length;
+    updateBell();
+  }).catch(function(){});
+}
+function ownerMarkSeen(){
+  var mx=ownerSeenTs(); ownerLast.apps.concat(ownerLast.reqs).forEach(function(x){ if((x.ts||0)>mx) mx=x.ts; });
+  lsSet('pm_owner_seen',mx); ownerNew.apps=0; ownerNew.reqs=0; updateBell();
+}
+setInterval(ownerCount,60000);
 function updateBell(){
-  var n=userAds.filter(function(a){ return a.status==='pending'; }).length;
+  var n=userAds.filter(function(a){ return a.status==='pending'; }).length + (ownerNew.apps||0) + (ownerNew.reqs||0);
   var b=document.getElementById('owner-bell'); if(!b) return;
   document.getElementById('bell-n').textContent=n; b.classList.toggle('zero', n===0);
 }
@@ -2451,7 +2468,7 @@ var lastView=null;
 function showView(){
   var v=currentView();
   var no=document.getElementById('nav-owner'); if(no) no.style.display=ownerMode?'':'none';
-  if(v==='owner'){ renderApprovals(); renderStats(7); renderAdminInbox(); }
+  if(v==='owner'){ renderApprovals(); renderStats(7); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
   var kids=document.querySelectorAll('#top > [data-view]');
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
   var links=document.querySelectorAll('nav.main a');
