@@ -342,6 +342,20 @@
   .lay-toggle button{border:0;background:transparent;padding:7px 10px;cursor:pointer;color:var(--ink-2);display:flex;align-items:center;min-height:0;line-height:0}
   .lay-toggle button.on{background:var(--teal-soft);color:var(--ink)}
   .lay-toggle button+button{border-inline-start:1.5px solid var(--line)}
+  /* Production cards: wide 3-across grid, large image, bold name, one line, arrow (Glatt-style catalog) */
+  #proc-list .model-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+  #proc-list .card{border-radius:18px}
+  #proc-list .card .ph{aspect-ratio:1/1}
+  #proc-list .card .bd{padding:16px 18px 16px;gap:4px}
+  #proc-list .card h3{font-size:1.2rem;line-height:1.25}
+  #proc-list .card .flagline{font-size:.82rem;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+  #proc-list .card .card-brand{font-size:.8rem;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  #proc-list .card p.mini,#proc-list .card .price{display:none}
+  #proc-list .card .meta{justify-content:flex-end;padding-top:6px}
+  #proc-list .card .link-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);padding:0}
+  #proc-list .card .link-btn::after{content:"\2192";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:1rem;line-height:1}
+  [dir="rtl"] #proc-list .card .link-btn::after{content:"\2190"}
+  @media (max-width:900px){ #proc-list .model-grid{grid-template-columns:repeat(2,1fr)} }
   .lay-list{grid-template-columns:1fr !important;max-width:820px}
   @media (max-width:520px){ .lay-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px} .lay-grid .card .bd{padding:10px} }
   .lay-grid.admin-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -1606,20 +1620,19 @@ function renderBrands(){
     html+='<div class="proc-sec"><h3 class="proc-h">'+esc(procLabel(p))+'<span class="cnt">'+n+' '+t('models_word')+'</span></h3>';
     if(!n){ html+='<p class="empty-note">'+t(prodCountry==='all'?'proc_none_all':'proc_none')+'</p></div>'; return; }
     any=true;
+    html+='<div class="model-grid">'; var seenImg={};
     entries.forEach(function(e){
-      var b=e.b, seenImg={};
-      html+='<div class="proc-brand"><div class="pb-head"><span class="mono">'+b.mono+'</span><b>'+b.name+'</b><span class="flagline">'+flagTag(e.c.code)+esc(countryName(e.c))+'</span></div><div class="model-grid">';
+      var b=e.b;
       e.models.forEach(function(m){
         var img = m.noimg ? null : PART_IMG[selPart] || (/Frewitt/.test(m.name) ? 'machines/mill.jpg' : TYPE_IMG[m.type]);
-        if(seenImg[img]) img=null; else seenImg[img]=1;
-        html += '<article class="card">'+ph(img,m.name+' — '+b.name)+
-          '<div class="bd"><h3>'+m.name+'</h3><p>'+(LANG==='de'&&m.capDe?m.capDe:(LANG==='it'?(IT_D[m.cap]||m.cap):m.cap))+'</p><p class="mini">'+t(noteKey)+'</p>' +
+        var ik=b.name+'|'+img; if(img && seenImg[ik]) img=null; else seenImg[ik]=1;
+        html += '<article class="card">'+ph(img,m.name+' \u2014 '+b.name)+
+          '<div class="bd"><span class="card-brand">'+esc(b.name)+'</span><span class="flagline">'+flagTag(e.c.code)+esc(countryName(e.c))+'</span><h3>'+m.name+'</h3><p>'+(LANG==='de'&&m.capDe?m.capDe:(LANG==='it'?(IT_D[m.cap]||m.cap):m.cap))+'</p><p class="mini">'+t(noteKey)+'</p>' +
           '<div class="meta"><span class="price">'+t('price_req')+'</span>' +
           '<button class="link-btn" data-buy="'+b.name+'|'+m.name+'|'+(b.url||'')+'">'+t('how_buy')+'</button></div></div></article>';
       });
-      html+='</div></div>';
     });
-    html+='</div>';
+    html+='</div></div>';
   });
   if(searching && !any) html='<p class="empty-note">'+t('prod_none')+'</p>';
   var box=document.getElementById('proc-list'); box.innerHTML=html;
