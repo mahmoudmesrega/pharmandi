@@ -156,6 +156,7 @@
   .brand.on .mono{background:var(--teal);color:#fff}
   .brand b{display:block;font-size:1rem}
   .brand small{color:var(--ink-2);font-weight:600}
+  .brand small img{width:18px;height:12px;object-fit:cover;border-radius:2px;display:inline-block;vertical-align:-1px;margin-inline-end:4px}
   .part-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
   .part{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-weight:700;color:var(--ink)}
   .part.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -685,7 +686,10 @@
         </div>
 
         <div class="step-label" data-i18n="step_country">Country</div>
-        <div class="chips" id="country-chips"></div>
+        <div class="comp-tools">
+          <div class="comp-search"><input id="prod-q" type="search" data-i18n-ph="prod_search" placeholder="Search a brand or machine" autocomplete="off" /></div>
+          <div class="comp-dd" id="prod-dd"></div>
+        </div>
 
         <div class="step-label" data-i18n="step_brand">Brand</div>
         <div class="brand-grid" id="brand-grid"></div>
@@ -1316,7 +1320,7 @@ var I18N = {
     qual_h:'Quality — lab equipment & IPC',qual_p:'Everything the quality side of a factory runs on: QC laboratory instruments in one group, and IPC — in-process control instruments used on the production floor — in its own group.',
     lab_h:'Laboratory equipment',lab_p:'Analytical and QC instruments — browse by type, then brand and model, the same way as production machines.',ipc_h:'IPC — in-process control',ipc_p:'Instruments that check the product while it is being made, on the line: weight, hardness, metal detection and visual inspection.',qual_note:'<b>Lab equipment lives here, in Quality:</b> laboratory instruments are browsed in this section only — they are not sold in the machines Marketplace.',browse:'Browse makers',sup_h:'Supplies',sup_p:'The everyday consumables a factory keeps reordering: cleanroom wipes and gauze for cleaning machines, sterile bags and filters. Spare parts are in the Marketplace.',
     q1:'Assay & purity by HPLC / UPLC',q1s:'Identity, assay and related substances for APIs and finished products.',q2:'Dissolution & disintegration testing',q2s:'Tablets and capsules tested to pharmacopoeia methods.',q3:'Microbiology & sterility',q3s:'Bioburden, endotoxin and sterility testing for sterile lines.',q4:'Stability studies',q4s:'Long-term and accelerated chambers, ICH conditions.',
-    comp_h:'Pharma companies',comp_p2:'Real medicine manufacturers across 16 countries to send your CV to.',comp_note:'Real medicine manufacturers (not distributors) across 16 countries. Emails and links are taken from each company\u2019s official website; where a company publishes no verified email, its official application or contact page is linked instead.',comp_search:'Search a company or city',comp_all:'All countries',comp_n:'companies',comp_site:'Official website',comp_contact:'Contact page',comp_apply:'Official application page',comp_noemail:'No verified email on its website. Use its official application page.',comp_none:'No company matches your search.',comp_p:'Drug manufacturers and equipment makers, with a strong bench of Egyptian companies.',
+    comp_h:'Pharma companies',comp_p2:'Real medicine manufacturers across 16 countries to send your CV to.',comp_note:'Real medicine manufacturers (not distributors) across 16 countries. Emails and links are taken from each company\u2019s official website; where a company publishes no verified email, its official application or contact page is linked instead.',comp_search:'Search a company or city',prod_search:'Search a brand or machine',comp_all:'All countries',comp_n:'companies',comp_site:'Official website',comp_contact:'Contact page',comp_apply:'Official application page',comp_noemail:'No verified email on its website. Use its official application page.',comp_none:'No company matches your search.',prod_none:'No brand or machine matches your search.',comp_p:'Drug manufacturers and equipment makers, with a strong bench of Egyptian companies.',
     jobs_h:'Jobs',jobs_p:'Posted directly on Pharmandi by the companies themselves — apply here, no outside job sites.',apply:'Apply',
     api_h:'APIs & raw materials',api_p:'APIs stay a supplier directory of their own — not the machines marketplace. Real powder, named sellers, and a price per kg in USD quoted per order, with a certificate of analysis and a minimum quantity. Filter sellers by country: India, China, Egypt and more.',api_filter:'Seller country',api_all:'All countries',sellers:'Sellers',quote:'Request USD quote',
     rnd_h:'Research & development',rnd_p:'Formulation development, bioequivalence and technology transfer — from lab bench to production line.',
@@ -1344,7 +1348,7 @@ var I18N = {
     qual_h:'Qualit\u00e4t \u2013 Laborger\u00e4te & IPC',qual_p:'Alles, womit die Qualit\u00e4tsseite einer Fabrik arbeitet: QC-Laborinstrumente in einer Gruppe und IPC \u2013 Instrumente zur Prozesskontrolle in der Produktion \u2013 in einer eigenen Gruppe.',
     lab_h:'Laborausr\u00fcstung',lab_p:'Analyse- und QC-Instrumente \u2013 nach Typ durchsuchen, dann nach Marke und Modell, genau wie bei Produktionsmaschinen.',ipc_h:'IPC \u2013 Prozesskontrolle',ipc_p:'Instrumente, die das Produkt w\u00e4hrend der Herstellung direkt an der Linie pr\u00fcfen: Gewicht, H\u00e4rte, Metalldetektion und Sichtpr\u00fcfung.',qual_note:'<b>Laborausr\u00fcstung finden Sie hier unter Qualit\u00e4t:</b> Laborinstrumente werden nur in diesem Bereich angezeigt \u2013 sie werden nicht im Maschinen-Marktplatz verkauft.',browse:'Hersteller ansehen',sup_h:'Verbrauchsmaterial',sup_p:'Die allt\u00e4glichen Verbrauchsmaterialien, die eine Fabrik st\u00e4ndig nachbestellt: Reinraumt\u00fccher und Gaze zur Maschinenreinigung, sterile Beutel und Filter. Ersatzteile finden Sie im Marktplatz.',
     q1:'Gehalt & Reinheit per HPLC / UPLC',q1s:'Identit\u00e4t, Gehalt und verwandte Substanzen f\u00fcr Wirkstoffe und Fertigprodukte.',q2:'Freisetzungs- & Zerfallspr\u00fcfung',q2s:'Tabletten und Kapseln, gepr\u00fcft nach Arzneibuchmethoden.',q3:'Mikrobiologie & Sterilit\u00e4t',q3s:'Keimbelastung, Endotoxin- und Sterilit\u00e4tspr\u00fcfung f\u00fcr sterile Linien.',q4:'Stabilit\u00e4tsstudien',q4s:'Langzeit- und Schnellkammern, ICH-Bedingungen.',
-    comp_h:'Pharmaunternehmen',comp_p2:'Echte Arzneimittelhersteller in 16 L\u00e4ndern, an die Sie Ihren Lebenslauf senden k\u00f6nnen.',comp_note:'Echte Arzneimittelhersteller (keine H\u00e4ndler) in 16 L\u00e4ndern. E-Mail-Adressen und Links stammen von der offiziellen Website des jeweiligen Unternehmens; ver\u00f6ffentlicht ein Unternehmen keine verifizierte E-Mail-Adresse, wird stattdessen seine offizielle Bewerbungs- oder Kontaktseite verlinkt.',comp_search:'Unternehmen oder Stadt suchen',comp_all:'Alle L\u00e4nder',comp_n:'Unternehmen',comp_site:'Offizielle Website',comp_contact:'Kontaktseite',comp_apply:'Offizielle Bewerbungsseite',comp_noemail:'Keine verifizierte E-Mail-Adresse auf der Website. Nutzen Sie die offizielle Bewerbungsseite.',comp_none:'Kein Unternehmen passt zu Ihrer Suche.',comp_p:'Arzneimittel- und Maschinenhersteller, mit einer starken Auswahl \u00e4gyptischer Unternehmen.',
+    comp_h:'Pharmaunternehmen',comp_p2:'Echte Arzneimittelhersteller in 16 L\u00e4ndern, an die Sie Ihren Lebenslauf senden k\u00f6nnen.',comp_note:'Echte Arzneimittelhersteller (keine H\u00e4ndler) in 16 L\u00e4ndern. E-Mail-Adressen und Links stammen von der offiziellen Website des jeweiligen Unternehmens; ver\u00f6ffentlicht ein Unternehmen keine verifizierte E-Mail-Adresse, wird stattdessen seine offizielle Bewerbungs- oder Kontaktseite verlinkt.',comp_search:'Unternehmen oder Stadt suchen',prod_search:'Marke oder Maschine suchen',comp_all:'Alle L\u00e4nder',comp_n:'Unternehmen',comp_site:'Offizielle Website',comp_contact:'Kontaktseite',comp_apply:'Offizielle Bewerbungsseite',comp_noemail:'Keine verifizierte E-Mail-Adresse auf der Website. Nutzen Sie die offizielle Bewerbungsseite.',comp_none:'Kein Unternehmen passt zu Ihrer Suche.',prod_none:'Keine Marke oder Maschine passt zu Ihrer Suche.',comp_p:'Arzneimittel- und Maschinenhersteller, mit einer starken Auswahl \u00e4gyptischer Unternehmen.',
     jobs_h:'Jobs',jobs_p:'Direkt auf Pharmandi von den Unternehmen selbst eingestellt \u2013 hier bewerben, keine externen Jobportale.',apply:'Bewerben',
     api_h:'Wirkstoffe & Rohstoffe',api_p:'Wirkstoffe bleiben ein eigenes Lieferantenverzeichnis \u2013 nicht der Maschinen-Marktplatz. Echtes Pulver, benannte Verk\u00e4ufer und ein Preis pro kg in USD, je Bestellung angefragt, mit Analysezertifikat und Mindestmenge. Verk\u00e4ufer nach Land filtern: Indien, China, \u00c4gypten und mehr.',api_filter:'Land des Verk\u00e4ufers',api_all:'Alle L\u00e4nder',sellers:'Verk\u00e4ufer',quote:'USD-Angebot anfragen',
     rnd_h:'Forschung & Entwicklung',rnd_p:'Formulierungsentwicklung, \u00c4quivalenzstudien und Technologietransfer \u2013 vom Labor bis zur Produktionslinie.',
@@ -1372,7 +1376,7 @@ var I18N = {
     qual_h:'الجودة — أجهزة المعامل والـ IPC',qual_p:'كل ما تشتغل به الجودة في المصنع: أجهزة معامل مراقبة الجودة في مجموعة، والـ IPC — أجهزة القياس أثناء الإنتاج على الخط — في مجموعة لوحدها.',
     lab_h:'أجهزة المعامل',lab_p:'أجهزة التحليل ومراقبة الجودة — تصفح حسب النوع، ثم الماركة والموديل، بنفس طريقة ماكينات الإنتاج.',ipc_h:'الـ IPC — القياس أثناء الإنتاج',ipc_p:'أجهزة تفحص المنتج وهو بيتصنّع على الخط: الوزن والصلابة وكشف المعادن والفحص بالكاميرات.',qual_note:'<b>أجهزة المعامل مكانها هنا، في الجودة:</b> أجهزة المعامل تُتصفح في هذا القسم فقط — ولا تُباع في ماركت بليس المكن.',browse:'تصفح الشركات',sup_h:'المستلزمات',sup_p:'المستلزمات اللي المصنع بيطلبها على طول: وايبس وشاش تنظيف الماكينات، وأكياس معقمة، وفلاتر. قطع الغيار موجودة في الماركت بليس.',
     q1:'التحليل والنقاء بـ HPLC / UPLC',q1s:'الهوية والتركيز والشوائب للمواد الفعالة والمنتجات النهائية.',q2:'اختبارات الذوبان والتفكك',q2s:'أقراص وكبسولات تُختبر بطرق دستور الأدوية.',q3:'الميكروبيولوجي والتعقيم',q3s:'اختبارات الحمل الميكروبي والسموم والتعقيم للخطوط المعقمة.',q4:'دراسات الثبات',q4s:'غرف ثبات طويلة الأجل ومسرّعة بشروط ICH.',
-    comp_h:'شركات الأدوية',comp_p2:'شركات تصنيع حقيقية في ١٦ دولة تقدّم لها بسيرتك.',comp_note:'شركات تصنيع أدوية حقيقية (مش موزعين) في ١٦ دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ ولو الشركة مش ناشرة بريد موثّق بيظهر رابط صفحة التقديم أو التواصل الرسمية.',comp_search:'ابحث عن شركة أو مدينة',comp_all:'كل الدول',comp_n:'شركة',comp_site:'الموقع الرسمي',comp_contact:'صفحة التواصل',comp_apply:'صفحة التقديم الرسمية',comp_noemail:'مفيش بريد موثّق على موقعها. استخدم صفحة التقديم الرسمية.',comp_none:'مفيش شركة مطابقة لبحثك.',comp_p:'شركات أدوية ومصنّعو معدات، مع حضور قوي للشركات المصرية.',
+    comp_h:'شركات الأدوية',comp_p2:'شركات تصنيع حقيقية في ١٦ دولة تقدّم لها بسيرتك.',comp_note:'شركات تصنيع أدوية حقيقية (مش موزعين) في ١٦ دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ ولو الشركة مش ناشرة بريد موثّق بيظهر رابط صفحة التقديم أو التواصل الرسمية.',comp_search:'ابحث عن شركة أو مدينة',prod_search:'ابحث عن ماركة أو ماكينة',comp_all:'كل الدول',comp_n:'شركة',comp_site:'الموقع الرسمي',comp_contact:'صفحة التواصل',comp_apply:'صفحة التقديم الرسمية',comp_noemail:'مفيش بريد موثّق على موقعها. استخدم صفحة التقديم الرسمية.',comp_none:'مفيش شركة مطابقة لبحثك.',prod_none:'مفيش ماركة أو ماكينة مطابقة لبحثك.',comp_p:'شركات أدوية ومصنّعو معدات، مع حضور قوي للشركات المصرية.',
     jobs_h:'الوظائف',jobs_p:'الشركات تنشر هنا مباشرة على فارماندي — قدّم من هنا، بدون مواقع توظيف خارجية.',apply:'قدّم الآن',
     api_h:'المواد الفعالة والخامات',api_p:'المواد الفعالة تفضل دليل مورّدين لوحدها — مش في ماركت بليس المكن. بودرة حقيقية وبائعون بأسمائهم، والسعر للكيلو بالدولار يتحدد حسب الطلب، مع شهادة تحليل وحد أدنى للكمية. صفِّ البائعين حسب الدولة: الهند والصين ومصر وغيرها.',api_filter:'دولة البائع',api_all:'كل الدول',sellers:'البائعون',quote:'اطلب عرض سعر بالدولار',
     rnd_h:'البحث والتطوير',rnd_p:'تطوير التركيبات والتكافؤ الحيوي ونقل التكنولوجيا — من المعمل إلى خط الإنتاج.',
@@ -1440,28 +1444,51 @@ function renderTicker(){
 }
 
 /* ================= EXPLORER ================= */
-var selCountry='it', selBrand=0, selPart='machine';
-function renderCountries(){
-  var html='';
+var selBrand=0, selPart='machine', prodCountry='all', prodQ='';
+function prodBrands(){
+  var q=compNorm(prodQ.trim()), list=[];
   COUNTRIES.forEach(function(c){
     if(!CATALOG[c.code]) return;
-    html += '<button class="chip'+(selCountry===c.code?' on':'')+'" data-country="'+c.code+'">' +
-      '<img src="flags/'+c.code+'.svg" alt="" />' + countryName(c) + '</button>';
+    if(prodCountry!=='all' && prodCountry!==c.code) return;
+    CATALOG[c.code].forEach(function(b){
+      if(q){
+        var hay=b.name+' '+c.en+' '+c.ar+' '+c.de+' '+b.models.map(function(m){return m.name;}).join(' ');
+        if(compNorm(hay).indexOf(q)<0) return;
+      }
+      list.push({b:b,c:c});
+    });
   });
-  var box=document.getElementById('country-chips'); box.innerHTML=html;
-  var btns=box.querySelectorAll('[data-country]');
-  for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
-    selCountry=this.getAttribute('data-country'); selBrand=0; renderCountries(); renderBrands(); renderModels();
+  return list;
+}
+function renderCountries(){
+  var box=document.getElementById('prod-dd'); if(!box) return;
+  var cur=null, items=[];
+  COUNTRIES.forEach(function(c){ if(!CATALOG[c.code]) return; items.push(c); if(c.code===prodCountry) cur=c; });
+  var label = prodCountry==='all' ? t('comp_all') : countryName(cur);
+  var lead = prodCountry==='all' ? '' : flagTag(cur.code);
+  var menu='<button type="button" data-pc="all" class="'+(prodCountry==='all'?'sel':'')+'">'+t('comp_all')+'</button>';
+  items.forEach(function(c){ menu+='<button type="button" data-pc="'+c.code+'" class="'+(prodCountry===c.code?'sel':'')+'">'+flagTag(c.code)+esc(countryName(c))+'</button>'; });
+  var wasOpen=box.classList.contains('open');
+  box.innerHTML='<button type="button" class="comp-dd-btn" id="prod-dd-btn" aria-haspopup="listbox" aria-expanded="'+wasOpen+'"><span class="lbl">'+lead+esc(label)+'</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
+  document.getElementById('prod-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); });
+  var bs=box.querySelectorAll('[data-pc]');
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){
+    prodCountry=this.getAttribute('data-pc'); selBrand=0; box.classList.remove('open'); renderCountries(); renderBrands(); renderModels();
   });
 }
+document.addEventListener('click', function(e){ var d=document.getElementById('prod-dd'); if(d && !d.contains(e.target)) d.classList.remove('open'); });
+var prodInput=document.getElementById('prod-q');
+if(prodInput) prodInput.addEventListener('input', function(){ prodQ=this.value; selBrand=0; renderBrands(); renderModels(); });
 function renderBrands(){
-  var brands=CATALOG[selCountry]||[];
+  var brands=prodBrands();
   if(selBrand>=brands.length) selBrand=0;
   var html='';
-  brands.forEach(function(b,i){
+  brands.forEach(function(r,i){
+    var b=r.b;
     html += '<button class="brand'+(selBrand===i?' on':'')+'" data-brand="'+i+'">' +
-      '<span class="mono">'+b.mono+'</span><span><b>'+b.name+'</b><small>'+b.models.length+' '+t('models_word')+'</small></span></button>';
+      '<span class="mono">'+b.mono+'</span><span><b>'+b.name+'</b><small>'+flagTag(r.c.code)+' '+esc(countryName(r.c))+' · '+b.models.length+' '+t('models_word')+'</small></span></button>';
   });
+  if(!html) html='<p class="empty-note">'+t('prod_none')+'</p>';
   var box=document.getElementById('brand-grid'); box.innerHTML=html;
   var btns=box.querySelectorAll('[data-brand]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
@@ -1476,7 +1503,7 @@ for(var p=0;p<partBtns.length;p++) partBtns[p].addEventListener('click', functio
   renderModels();
 });
 function renderModels(){
-  var brands=CATALOG[selCountry]||[]; var brand=brands[selBrand]; if(!brand) return;
+  var brands=prodBrands(); var brand=brands[selBrand]&&brands[selBrand].b; if(!brand){ var mg=document.getElementById('model-grid'); if(mg) mg.innerHTML=''; return; }
   var noteKey='part_note_'+selPart;
   var html=''; var seenImg={};
   brand.models.forEach(function(m){
