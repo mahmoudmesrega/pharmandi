@@ -139,7 +139,11 @@ for (const it of unique.slice(0, MAX_ITEMS)) {
   try { titleDe = await translate(titleEn, 'de'); } catch (e) { console.warn('de translate failed:', e.message); }
   if ((!titleDe || titleDe === titleEn) && old && old.titleDe) titleDe = old.titleDe;
   if (!titleDe) titleDe = titleEn;
-  finalItems.push({ titleAr, titleEn, titleDe, link: it.link, source: it.source, sourceAr: it.sourceAr, date: it.date });
+  let titleIt = '';
+  try { titleIt = await translate(titleEn, 'it'); } catch (e) { console.warn('it translate failed:', e.message); }
+  if ((!titleIt || titleIt === titleEn) && old && old.titleIt) titleIt = old.titleIt;
+  if (!titleIt) titleIt = titleEn;
+  finalItems.push({ titleAr, titleEn, titleDe, titleIt, link: it.link, source: it.source, sourceAr: it.sourceAr, date: it.date });
   await sleep(250);
 }
 
