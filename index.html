@@ -454,6 +454,13 @@
   .view-hidden{display:none !important}
   nav.main a.cur{background:var(--teal);color:#fff}
   @media (max-width:1240px){ nav.main a{font-size:.85rem;padding:7px 7px} .wordmark{font-size:1.35rem} }
+  /* footer logo: same mark and tapered underline as the header, in navy for the white footer */
+  footer .foot-logo{display:inline-flex;align-items:center;gap:9px;font-size:1.3rem;color:#0b3a6e}
+  footer .foot-logo .wm-mark{height:32px}
+  footer .foot-logo span{color:#3d7fc4}
+  footer .foot-logo .wm::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 5.2 Q50 -1.2 100 4.6 Q50 1.6 0 5.2Z' fill='%231eaaaf'/%3E%3C/svg%3E")}
+  /* header: line the first menu word up with the left edge of the gear */
+  header.top nav.main a:first-child{margin-inline-start:-10px}
   footer .foot{padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px)}
   .illus-tag{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);border:1px solid #cfd8e8;border-radius:999px;font-size:.7rem;font-weight:700;color:#44597a;padding:2px 9px}
   [dir=rtl] .illus-tag{right:auto;left:8px}
@@ -494,8 +501,8 @@
   header.top .wordmark{color:#fff}
   header.top .wordmark span{color:#9ec2ec}
   header.top .wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
-  .wm-mark{height:38px;width:auto;max-width:none;flex:none}
-  .wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:6px}
+  .wm-mark{height:38px;width:auto;max-width:none;flex:none;transform:translateY(1px)}
+  .wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:2px}
   .wm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M0 5.2 Q50 -1.2 100 4.6 Q50 1.6 0 5.2Z' fill='%234fd1d0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
   @media (max-width:640px){.wm-mark{height:30px}}
   header.top .burger{border-color:rgba(255,255,255,.45);background:transparent;color:#fff}
@@ -904,7 +911,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="wordmark" href="#top" style="font-size:1.3rem">Pharma<span>ndi</span></a>
+      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <br /><small data-i18n="foot_note">Equipment, people and jobs for the pharmaceutical industry.</small>
     </div>
     <nav>
@@ -1742,11 +1749,11 @@ function renderPartRow(){
   var pd=PARTS[selBN];
   if(!pd){ row.style.display='none'; note.style.display=''; note.textContent=PN[LANG]||PN.en; selPart='machine'; return; }
   if(pd.cat){ note.style.display=''; note.textContent=PCAT[LANG]||PCAT.en; } else note.style.display='none';
-  var html='<button type="button" class="part'+(selPart==='machine'?' on':'')+'" data-part="machine">'+t('part_machine')+'</button>';
-  pd.items.forEach(function(it,i){ html+='<button type="button" class="part'+(selPart==='p'+i?' on':'')+'" data-part="p'+i+'">'+esc(it[0])+'</button>'; });
+  var html='<select class="brand-sel" id="part-sel" aria-label="'+esc(PL[LANG]||PL.en)+'"><option value="machine"'+(selPart==='machine'?' selected':'')+'>'+esc(t('part_machine'))+'</option>';
+  pd.items.forEach(function(it,i){ html+='<option value="p'+i+'"'+(selPart==='p'+i?' selected':'')+'>'+esc(it[0])+'</option>'; });
+  html+='</select>';
   row.innerHTML=html;
-  var bs=row.querySelectorAll('[data-part]');
-  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ selPart=this.getAttribute('data-part'); renderBrands(); });
+  document.getElementById('part-sel').addEventListener('change', function(){ selPart=this.value; renderBrands(); });
 }
 function renderProcRow(){
   var row=document.getElementById('proc-row'); if(!row) return;
