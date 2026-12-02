@@ -1,5 +1,5 @@
 rules_version = '2';
-// DRAFT for project "pharmandi" (Spark plan). Not deployed. Rules tested in the emulator (see test.mjs).
+// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-02. Rules tested in the emulator (see test.mjs).
 // Admin = a signed-in, email-verified account whose UID has a document in /admins (created by hand in the console).
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -32,7 +32,7 @@ service cloud.firestore {
     }
 
     // Job applications: the applicant and the admin can read. Nobody edits. Applicant can withdraw.
-    // CV files are not covered: Storage needs the Blaze plan.
+    // CV files are not covered: they upload to Cloudflare R2 via the pharmandi-upload worker.
     match /applications/{appId} {
       allow read: if isSelf(resource.data.applicantUid) || isAdmin();
       allow create: if signedIn() && request.resource.data.applicantUid == request.auth.uid;
