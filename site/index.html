@@ -908,8 +908,8 @@
       <p class="mini" data-i18n="forgot_demo">Demo only.</p>
       <label for="fg-em" data-i18n="email">Email</label>
       <input id="fg-em" type="email" required autocomplete="email" />
-      <label for="fg-pw" data-i18n="new_pw">New password</label>
-      <input id="fg-pw" type="password" required autocomplete="new-password" />
+      <label for="fg-pw" data-i18n="new_pw" class="demo-auth">New password</label>
+      <input id="fg-pw" type="password" autocomplete="new-password" class="demo-auth" />
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="reset_btn">Reset password</button></div>
       <p class="auth-links"><a href="#" id="fg-back" data-i18n="back_signin">Back to sign in</a></p>
     </form>
@@ -1392,6 +1392,9 @@ Object.assign(I18N.ar,{"mkt_cat_all": "الكل", "mkt_cat_mach": "ماكينا�
 Object.assign(I18N.en,{"st_h": "Visitors", "st_7": "Last 7 days", "st_30": "Last 30 days", "st_visits": "Visits", "st_views": "Page views", "st_pages": "Most viewed pages", "st_src": "Where visitors come from", "st_since": "Counting since", "st_none_h": "No data yet.", "st_none": "Counting starts once the site is live on pharmandi.com. Visits to preview or local copies are not counted, so these are not zeros.", "st_nobe": "Visitor numbers need the live database and are only counted on pharmandi.com. Nothing is counted in this demo or preview.", "st_note": "Anonymous counts only: no cookies, no IP addresses, no visitor IDs. Visits from browsers with Do Not Track on are not counted."});
 Object.assign(I18N.ar,{"st_h": "\u0627\u0644\u0632\u0648\u0627\u0631", "st_7": "\u0622\u062e\u0631 7 \u0623\u064a\u0627\u0645", "st_30": "\u0622\u062e\u0631 30 \u064a\u0648\u0645", "st_visits": "\u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a", "st_views": "\u0645\u0634\u0627\u0647\u062f\u0627\u062a \u0627\u0644\u0635\u0641\u062d\u0627\u062a", "st_pages": "\u0623\u0643\u062a\u0631 \u0627\u0644\u0635\u0641\u062d\u0627\u062a \u0645\u0634\u0627\u0647\u062f\u0629", "st_src": "\u0627\u0644\u0632\u0648\u0627\u0631 \u062c\u0627\u064a\u064a\u0646 \u0645\u0646\u064a\u0646", "st_since": "\u0627\u0644\u0639\u062f \u0628\u062f\u0623 \u0645\u0646", "st_none_h": "\u0645\u0641\u064a\u0634 \u0628\u064a\u0627\u0646\u0627\u062a \u0644\u0633\u0647.", "st_none": "\u0627\u0644\u0639\u062f \u0628\u064a\u0628\u062f\u0623 \u0644\u0645\u0627 \u0627\u0644\u0645\u0648\u0642\u0639 \u064a\u0634\u062a\u063a\u0644 \u0639\u0644\u0649 pharmandi.com. \u0632\u064a\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0623\u0648 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0645\u062d\u0644\u064a\u0629 \u0645\u0634 \u0628\u062a\u062a\u062d\u0633\u0628\u060c \u0641\u062f\u064a \u0645\u0634 \u0623\u0635\u0641\u0627\u0631 \u062d\u0642\u064a\u0642\u064a\u0629.", "st_nobe": "\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0632\u0648\u0627\u0631 \u0645\u062d\u062a\u0627\u062c\u0629 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629 \u0648\u0628\u062a\u062a\u062d\u0633\u0628 \u0639\u0644\u0649 pharmandi.com \u0628\u0633. \u0645\u0641\u064a\u0634 \u062d\u0627\u062c\u0629 \u0628\u062a\u062a\u062d\u0633\u0628 \u0641\u064a \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u0623\u0648 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629.", "st_note": "\u0623\u0639\u062f\u0627\u062f \u0645\u062c\u0647\u0648\u0644\u0629 \u0628\u0633: \u0645\u0646 \u063a\u064a\u0631 \u0643\u0648\u0643\u064a\u0632 \u0648\u0644\u0627 \u0639\u0646\u0627\u0648\u064a\u0646 IP \u0648\u0644\u0627 \u0647\u0648\u064a\u0629 \u0644\u0644\u0632\u0627\u0626\u0631. \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a \u0645\u0646 \u0645\u062a\u0635\u0641\u062d\u0627\u062a \u0645\u0641\u0639\u0651\u0644 \u0641\u064a\u0647\u0627 Do Not Track \u0645\u0634 \u0628\u062a\u062a\u062d\u0633\u0628."});
 Object.assign(I18N.de,{"st_h": "Besucher", "st_7": "Letzte 7 Tage", "st_30": "Letzte 30 Tage", "st_visits": "Besuche", "st_views": "Seitenaufrufe", "st_pages": "Meistgesehene Seiten", "st_src": "Woher die Besucher kommen", "st_since": "Z\u00e4hlung seit", "st_none_h": "Noch keine Daten.", "st_none": "Die Z\u00e4hlung beginnt, sobald die Seite auf pharmandi.com live ist. Besuche von Vorschau- oder lokalen Kopien werden nicht gez\u00e4hlt, das sind also keine echten Nullen.", "st_nobe": "Besucherzahlen brauchen die Live-Datenbank und werden nur auf pharmandi.com gez\u00e4hlt. In dieser Demo oder Vorschau wird nichts gez\u00e4hlt.", "st_note": "Nur anonyme Z\u00e4hlungen: keine Cookies, keine IP-Adressen, keine Besucher-IDs. Besuche mit Do Not Track werden nicht gez\u00e4hlt."});
+Object.assign(I18N.en,{"mkt_note_be": "<b>One home for machines and parts:</b> machines and spare parts live here in the Marketplace, with photos, condition and location, so buyers find price and condition fast.", "demo_note2_be": "First ad from a new company needs owner approval.", "apply_p_be": "Your application is saved under My applications. It is not sent to the company automatically.", "forgot_demo_be": "We email you a reset link if an account exists for this email.", "ap_thanks_p_be": "Your CV file is stored privately with your application. It has not been sent to the company yet."});
+Object.assign(I18N.de,{"mkt_note_be": "<b>Ein Ort f\u00fcr Maschinen und Teile:</b> Maschinen und Ersatzteile gibt es hier im Marktplatz, mit Fotos, Zustand und Standort, damit K\u00e4ufer Preis und Zustand schnell finden.", "demo_note2_be": "Die erste Anzeige eines neuen Unternehmens braucht die Freigabe des Betreibers.", "apply_p_be": "Ihre Bewerbung wird unter Meine Bewerbungen gespeichert. Sie wird nicht automatisch an das Unternehmen gesendet.", "forgot_demo_be": "Wenn ein Konto mit dieser E-Mail existiert, senden wir einen Link zum Zur\u00fccksetzen.", "ap_thanks_p_be": "Ihre Lebenslauf-Datei wird privat zu Ihrer Bewerbung gespeichert. Sie wurde noch nicht an das Unternehmen gesendet."});
+Object.assign(I18N.ar,{"mkt_note_be": "<b>\u0645\u0643\u0627\u0646 \u0648\u0627\u062d\u062f \u0644\u0644\u0645\u0627\u0643\u064a\u0646\u0627\u062a \u0648\u0642\u0637\u0639 \u0627\u0644\u063a\u064a\u0627\u0631:</b> \u0627\u0644\u0645\u0627\u0643\u064a\u0646\u0627\u062a \u0648\u0642\u0637\u0639 \u0627\u0644\u063a\u064a\u0627\u0631 \u0645\u0648\u062c\u0648\u062f\u0629 \u0647\u0646\u0627 \u0641\u064a \u0627\u0644\u0645\u0627\u0631\u0643\u062a \u0628\u0644\u064a\u0633\u060c \u0628\u0635\u0648\u0631 \u0648\u062d\u0627\u0644\u0629 \u0648\u0645\u0643\u0627\u0646\u060c \u0639\u0634\u0627\u0646 \u0627\u0644\u0644\u064a \u0628\u064a\u0634\u062a\u0631\u064a \u064a\u0644\u0627\u0642\u064a \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u062d\u0627\u0644\u0629 \u0628\u0633\u0631\u0639\u0629.", "demo_note2_be": "\u0623\u0648\u0644 \u0625\u0639\u0644\u0627\u0646 \u0645\u0646 \u0634\u0631\u0643\u0629 \u062c\u062f\u064a\u062f\u0629 \u064a\u062d\u062a\u0627\u062c \u0645\u0648\u0627\u0641\u0642\u0629 \u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0648\u0642\u0639.", "apply_p_be": "\u062a\u0642\u062f\u064a\u0645\u0643 \u0628\u064a\u062a\u062d\u0641\u0638 \u0641\u064a \u062a\u0642\u062f\u064a\u0645\u0627\u062a\u064a. \u0645\u0634 \u0628\u064a\u062a\u0628\u0639\u062a \u0644\u0644\u0634\u0631\u0643\u0629 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b.", "forgot_demo_be": "\u0644\u0648 \u0641\u064a \u062d\u0633\u0627\u0628 \u0628\u0647\u0630\u0627 \u0627\u0644\u0628\u0631\u064a\u062f \u0647\u0646\u0628\u0639\u062a\u0644\u0643 \u0644\u064a\u0646\u0643 \u0644\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631.", "ap_thanks_p_be": "\u0645\u0644\u0641 \u0633\u064a\u0631\u062a\u0643 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0628\u064a\u062a\u062d\u0641\u0638 \u0628\u062e\u0635\u0648\u0635\u064a\u0629 \u0645\u0639 \u062a\u0642\u062f\u064a\u0645\u0643. \u0644\u0645 \u064a\u064f\u0631\u0633\u0644 \u0644\u0644\u0634\u0631\u0643\u0629 \u0628\u0639\u062f."});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -1399,7 +1402,7 @@ function applyLang(){
   document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr'; renderLangDD();
   document.body.classList.toggle('ar', LANG==='ar');
   var els = document.querySelectorAll('[data-i18n]');
-  for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-i18n'); if(I18N[LANG][k]) els[i].innerHTML = I18N[LANG][k]; }
+  for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-i18n'); if(BE && I18N.en[k+'_be']!==undefined) k=k+'_be'; if(I18N[LANG][k]) els[i].innerHTML = I18N[LANG][k]; }
   var ph = document.querySelectorAll('[data-i18n-ph]');
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); if(I18N[LANG][k2]) ph[j].setAttribute('placeholder', I18N[LANG][k2]); }
   renderTicker(); renderCountries(); renderBrands(); renderModels();
@@ -1550,10 +1553,13 @@ function machineCard(m){
 function renderFeatured(){
   var box=document.getElementById('feat-grid'); if(!box) return;
   var html='';
-  MARKET.forEach(function(m,idx){
+  if(!BE) MARKET.forEach(function(m,idx){
     if(!m.feat || removedSeed['market-'+idx]) return;
     html += machineCard(m);
   });
+  var sec3=box.closest('section');
+  if(BE && !html){ if(sec3) sec3.style.display='none'; return; }
+  if(sec3) sec3.style.display='';
   box.innerHTML=html;
   var btns=box.querySelectorAll('[data-mktbuy]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
@@ -1565,12 +1571,12 @@ function fmtMoney(n,cur){ var x=String(Math.round(+n)).replace(/\B(?=(\d{3})+(?!
 function renderMarket(){
   var box=document.getElementById('mkt-grid'); if(!box) return;
   var html='';
-  if(mktCat!=='part') MARKET.forEach(function(m,idx){
+  if(!BE && mktCat!=='part') MARKET.forEach(function(m,idx){
     if(removedSeed['market-'+idx]) return;
     if(mktFilter!=='all' && m.cond!==mktFilter) return;
     html += machineCard(m);
   });
-  if(mktCat!=='machine' && (mktFilter==='all'||mktFilter==='new')) SUPPLIES.forEach(function(sp,idx){
+  if(!BE && mktCat!=='machine' && (mktFilter==='all'||mktFilter==='new')) SUPPLIES.forEach(function(sp,idx){
     if(sp.cat!=='part') return;
     var sid='s-'+idx;
     html += '<article class="card">'+heartBtn(sid)+ph(sp.img,sp.name.en)+
@@ -1623,13 +1629,16 @@ function renderLabIpc(){
 function renderSupplies(){
   var box=document.getElementById('supply-grid'); if(!box) return;
   var html='';
-  SUPPLIES.forEach(function(s){
+  if(!BE) SUPPLIES.forEach(function(s){
     if(s.cat==='part') return;
     var sid='s-'+SUPPLIES.indexOf(s);
     html += '<article class="card">'+heartBtn(sid)+ph(s.img,s.name.en)+
       '<div class="bd"><div style="display:flex;gap:8px">'+'<span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige')+'</span>'+'</div><h3>'+s.name[LANG]+'</h3><p>'+s.note[LANG]+'</p>' +
       '<div class="meta"><span class="price">USD</span><span style="display:flex;gap:12px;align-items:center">'+cartBtn(sid)+'<button class="link-btn" data-supply="'+s.name.en+'">'+t('quote')+'</button></span></div></div></article>';
   });
+  var sec2=box.closest('section');
+  if(BE && !html){ if(sec2) sec2.style.display='none'; return; }
+  if(sec2) sec2.style.display='';
   box.innerHTML=html;
   var qs=box.querySelectorAll('[data-supply]');
   for(var i=0;i<qs.length;i++) qs[i].addEventListener('click', function(){
@@ -2052,7 +2061,7 @@ var searchInput=document.getElementById('search'), searchBox=document.getElement
 function doSearch(){
   var q=searchInput.value.trim().toLowerCase();
   if(q.length<2){ searchBox.classList.remove('open'); return; }
-  var hits=INDEX.filter(function(x){ return x.label.toLowerCase().indexOf(q)>-1; }).slice(0,7);
+  var hits=INDEX.filter(function(x){ if(BE && (x.tag==='Marketplace'||x.tag==='Spare parts'||x.tag==='Supplies')) return false; return x.label.toLowerCase().indexOf(q)>-1; }).slice(0,7);
   if(!hits.length){ searchBox.innerHTML='<button type="button">'+t('no_results')+'</button>'; }
   else searchBox.innerHTML=hits.map(function(h){
     return '<button type="button" data-target="'+h.target+'"><span class="tag">'+h.tag+'</span>'+h.label+'</button>'; }).join('');
@@ -2340,7 +2349,7 @@ function renderStats(days){
   }).catch(function(){ box.innerHTML='<p class="empty-note">'+t('auth_err')+'</p>'; });
 }
 document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-st-days]'); if(b){ var n=+b.getAttribute('data-st-days'); [].forEach.call(document.querySelectorAll('[data-st-days]'),function(x){ x.classList.toggle('on',x===b); }); renderStats(n); } });
-function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); }
+function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); applyLang(); }
 window.addEventListener('pm-be-ready',beOn);
 if(window.BE) beOn();
 
@@ -2391,7 +2400,7 @@ window.addEventListener('hashchange', showView);
 showView();
 
 </script>
-<script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||null;</script>
+<script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
 <script type="module">
 (async function(){
   var cfg=window.PM_FB_CONFIG; if(!cfg) return;
