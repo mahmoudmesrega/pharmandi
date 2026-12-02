@@ -1189,17 +1189,33 @@ function findCountry(code){ for(var i=0;i<COUNTRIES.length;i++) if(COUNTRIES[i].
 /* Equipment catalogue: country -> brands -> models (real makers & well-known model lines) */
 var CATALOG = {
   cn:[
-    {name:'Tianfeng Pharmaceutical Machinery', mono:'TF', models:[
-      {name:'ZP45A Rotary Tablet Press', type:'press', cap:'Up to 243,000 tablets/hour · 100 kN max pressure', capDe:'Bis zu 243.000 Tabletten/Stunde · 100 kN Maximaldruck'},
-      {name:'HSZP Rotary Tablet Press', type:'press', cap:'Pre-pressure & main pressure · GMP design', capDe:'Vordruck & Hauptdruck · GMP-Design'}]},
-    {name:'Shanghai Tianhe Machinery', mono:'TH', models:[
-      {name:'THZP-37 Rotary Tablet Press', type:'press', cap:'Mid-speed production press for round & shaped tablets', capDe:'Mittelgeschwindigkeits-Produktionspresse für runde und geformte Tabletten'},
-      {name:'THDP Single Punch Press', type:'press', cap:'Lab & pilot batches, single station', capDe:'Labor- und Pilotchargen, Einzelstation'}]},
-    {name:'Rich Packing', mono:'RP', models:[
-      {name:'DPP-250 Blister Packaging Machine', type:'blister', cap:'Alu-PVC / Alu-Alu blister lines', capDe:'Blisterlinien aus Alu-PVC / Alu-Alu'},
-      {name:'NJP-1200 Automatic Capsule Filler', type:'capsule', cap:'Up to 72,000 capsules/hour', capDe:'Bis zu 72.000 Kapseln/Stunde'}]},
+    {name:'Tianfeng Pharmaceutical Machinery', mono:'TF', url:'https://www.tianfengmachinery.com/', src:true, models:[
+      {name:'GZPD51/65/83 High Speed Tablet Press', type:'press', proc:'press', noimg:true, url:'https://www.tianfengmachinery.com/tablet-press-machine', cap:'High speed rotary press'},
+      {name:'GZPS45/55/75 High Speed Tablet Press', type:'press', proc:'press', noimg:true, url:'https://www.tianfengmachinery.com/tablet-press-machine', cap:'High speed rotary press'},
+      {name:'HSZP35/53/57 High Speed Rotary Tablet Press', type:'press', proc:'press', noimg:true, url:'https://www.tianfengmachinery.com/tablet-press-machine', cap:'High speed rotary press'},
+      {name:'ZP21/23/27 Automatic Rotary Tablet Press', type:'press', proc:'press', noimg:true, url:'https://www.tianfengmachinery.com/tablet-press-machine', cap:'Automatic rotary press'},
+      {name:'ZPW21/23 Automatic Rotary Tablet Press', type:'press', proc:'press', noimg:true, url:'https://www.tianfengmachinery.com/tablet-press-machine', cap:'Automatic rotary press'},
+      {name:'ZP29F/35F-3 Rotary Tablet Press', type:'press', proc:'press', noimg:true, url:'https://www.tianfengmachinery.com/tablet-press-machine', cap:'Rotary press'}]},
+    {name:'Shanghai Tianhe Pharmaceutical Machinery', mono:'TH', url:'http://en.sthpm.com/', src:true, models:[
+      {name:'Three-layer tablet presses', type:'press', proc:'press', noimg:true, url:'http://en.sthpm.com/', cap:"The maker's stated specialty"}]},
+    {name:'Rich Packing Machinery', mono:'RP', url:'https://www.richpacking020.com/', src:true, models:[
+      {name:'Blister Machine', type:'blister', proc:'blister', noimg:true, url:'https://www.richpacking020.com/products', cap:'Includes the DPH-190Ultra Roller Blister Machine'},
+      {name:'Capsule Filling Machine', type:'capsule', proc:'capsule', noimg:true, url:'https://www.richpacking020.com/capsule-filling-machine_c1', cap:''},
+      {name:'Capsule Counting Machine', type:'line', proc:'handling', noimg:true, url:'https://www.richpacking020.com/products', cap:''},
+      {name:'Tablet Press Machine', type:'press', proc:'press', noimg:true, url:'https://www.richpacking020.com/products', cap:''},
+      {name:'Cartoning Machine', type:'blister', proc:'blister', noimg:true, url:'https://www.richpacking020.com/products', cap:''},
+      {name:'Stick Pack Packing Machine', type:'line', proc:'sachet', noimg:true, url:'https://www.richpacking020.com/products', cap:'Multi-lane stick packaging for pharmaceutical, nutraceutical and food use'},
+      {name:'Cotton Inserter', type:'line', proc:'handling', noimg:true, url:'https://www.richpacking020.com/products', cap:'High-speed cotton inserting for bottle lines'}]},
     {name:'Changzhou Shinma Drying Engineering', mono:'SM', url:'https://www.shinmadryer.com/Fluid-Bed-Dryer.html', src:true, models:[
-      {name:'Fluid Bed Dryer', type:'line', proc:'fluidbed', noimg:true, cap:'Batch, continuous and closed-cycle drying, granulating and cooling'}]}
+      {name:'Fluid Bed Dryer', type:'line', proc:'fluidbed', noimg:true, cap:'Batch, continuous and closed-cycle drying, granulating and cooling'}]},
+    {name:'Zhejiang Fuchang Machinery', mono:'FU', url:'https://www.fuchangmachinery.com/', src:true, models:[
+      {name:'Hard Capsule Filling Machine', type:'capsule', proc:'capsule', noimg:true, url:'https://www.fuchangmachinery.com/products.html', cap:'Models include NJP-700C/H, NJP-3800C/H and NJP5600'},
+      {name:'Hard Capsule Liquid Filling and Banding Machine', type:'capsule', proc:'capsule', noimg:true, url:'https://www.fuchangmachinery.com/products.html', cap:''},
+      {name:'Soft Gelatin Encapsulation Machine', type:'capsule', proc:'capsule', noimg:true, url:'https://www.fuchangmachinery.com/products.html', cap:''},
+      {name:'Softgel Encapsulation Production Line', type:'line', proc:'plant', noimg:true, url:'https://www.fuchangmachinery.com/products.html', cap:''},
+      {name:'Capsule Sorting Polisher', type:'capsule', proc:'capsule', noimg:true, url:'https://www.fuchangmachinery.com/products.html', cap:''},
+      {name:'Capsule Loading Machine', type:'capsule', proc:'capsule', noimg:true, url:'https://www.fuchangmachinery.com/products.html', cap:''},
+      {name:'CBM-300 Oil Capsule Sealing Machine', type:'capsule', proc:'capsule', noimg:true, url:'https://www.fuchangmachinery.com/products.html', cap:''}]}
   ],
   it:[
     {name:'IMA Active (IMA Group)', mono:'IMA', url:'https://imagroup.com/brands/ima-active/', src:true, models:[
@@ -1308,23 +1324,38 @@ var CATALOG = {
       {name:'Romaco Pharmatechnik (Noack and Siebler)', type:'blister', proc:'blister', noimg:true, url:'https://www.romaco.com/about-us', cap:'Primary packaging of solids in blisters, strips and rigid tubes'}]}
   ],
   in:[
-    {name:'Cadmach Machinery', mono:'CM', models:[
-      {name:'Cadmach Cadpress Rotary Press', type:'press', cap:'Single & double rotary presses for pharma production', capDe:'Einzel- und Doppelrundläuferpressen für die Pharmaproduktion'},
-      {name:'Cadmach Blister Pack Line', type:'blister', cap:'Alu-Alu & Alu-PVC blister packaging', capDe:'Blisterverpackung aus Alu-Alu und Alu-PVC'}]},
-    {name:'ACG', mono:'ACG', url:'https://www.acg-world.com', models:[
-      {name:'ACG Protab Tablet Press', type:'press', cap:'Contained, wash-in-place tablet compression', capDe:'Tablettenpressung im Containment, mit Wash-in-Place-Reinigung'},
-      {name:'ACG AF Series Capsule Filler', type:'capsule', cap:'Automatic capsule filling up to 400,000/hour', capDe:'Automatische Kapselbefüllung bis zu 400.000/Stunde'}]},
-    {name:'Karnavati Engineering', mono:'KE', models:[
-      {name:'Karnavati Riddhi Rotary Press', type:'press', cap:'Production rotary tablet presses, D & B tooling', capDe:'Produktions-Rundläuferpressen, D- & B-Werkzeuge'},
-      {name:'Karnavati Capsule Filling Line', type:'capsule', cap:'Semi & fully automatic capsule filling', capDe:'Halb- und vollautomatische Kapselbefüllung'}]}
+    {name:'Cadmach Machinery', mono:'CM', url:'https://cadmach.com/', src:true, models:[
+      {name:'Tablet Press Cadpro A', type:'press', proc:'press', noimg:true, url:'https://cadmach.com/product/tablet-press-cadpro-a/', cap:''},
+      {name:'Tablet Press CTX', type:'press', proc:'press', noimg:true, url:'https://cadmach.com/product/tablet-press-tablet-punching-ctx/', cap:''},
+      {name:'Tablet Press CTX A', type:'press', proc:'press', noimg:true, url:'https://cadmach.com/product-list/', cap:''},
+      {name:'CMB5 Tablet Press', type:'press', proc:'press', noimg:true, url:'https://cadmach.com/product-list/', cap:''},
+      {name:'Bolus Press CMD4', type:'press', proc:'press', noimg:true, url:'https://cadmach.com/product-list/', cap:''},
+      {name:'Bolus Press CRPP', type:'press', proc:'press', noimg:true, url:'https://cadmach.com/product-list/', cap:''},
+      {name:'Bolus Press CTX IIIA-29 DX', type:'press', proc:'press', noimg:true, url:'https://cadmach.com/product-list/', cap:''},
+      {name:'Colloid Mill', type:'line', proc:'mill', noimg:true, url:'https://cadmach.com/product-list/', cap:''},
+      {name:'Cadmill', type:'line', proc:'mill', noimg:true, url:'https://cadmach.com/product-list/', cap:''},
+      {name:'Cizermill', type:'line', proc:'mill', noimg:true, url:'https://cadmach.com/product-list/', cap:''}]},
+    {name:'ACG', mono:'AC', url:'https://www.acg-world.com/', src:true, models:[
+      {name:'Granulation and pelletisation', type:'line', proc:'mix', noimg:true, url:'https://www.acg-world.com/products', cap:''},
+      {name:'Encapsulation', type:'line', proc:'capsule', noimg:true, url:'https://www.acg-world.com/products', cap:''},
+      {name:'Capsule check-weighing', type:'line', proc:'capsule', noimg:true, url:'https://www.acg-world.com/products', cap:''},
+      {name:'Tablet compression', type:'line', proc:'press', noimg:true, url:'https://www.acg-world.com/products', cap:''},
+      {name:'Tablet coating', type:'line', proc:'coat', noimg:true, url:'https://www.acg-world.com/products', cap:''},
+      {name:'Blister packaging', type:'line', proc:'blister', noimg:true, url:'https://www.acg-world.com/products', cap:''},
+      {name:'Cartoning', type:'line', proc:'blister', noimg:true, url:'https://www.acg-world.com/products', cap:''},
+      {name:'Washing', type:'line', proc:'handling', noimg:true, url:'https://www.acg-world.com/products', cap:''}]},
+    {name:'Karnavati Engineering (Rimek)', mono:'KE', url:'https://www.karnavatiengineering.com/', src:true, models:[
+      {name:'Tablet Compression Machine', type:'press', proc:'press', noimg:true, url:'https://www.karnavatiengineering.com/mini-ii.aspx?pid=129', cap:'Includes Mini I, Mini II and RSP Series rotary presses'},
+      {name:'Capsule Filling Machine', type:'capsule', proc:'capsule', noimg:true, url:'https://www.karnavatiengineering.com/mini-cap.aspx?pid=134', cap:'Includes Mini Cap and CF-125'},
+      {name:'Granulation Machine', type:'line', proc:'mix', noimg:true, url:'https://www.karnavatiengineering.com/product.aspx', cap:''},
+      {name:'Tablet Tooling', type:'tooling', proc:'tooling', noimg:true, url:'https://www.karnavatiengineering.com/product.aspx', cap:''},
+      {name:'Kalweka Multi-Purpose Equipment', type:'line', proc:'handling', noimg:true, url:'https://www.karnavatiengineering.com/product.aspx', cap:''}]}
   ],
   eg:[
-    {name:'Eva Pharma', mono:'EV', url:'https://www.evapharma.com', maker:true, models:[
-      {name:'Solid Dosage Production Line', type:'line', cap:'Tablets & capsules plant, Giza — equipment enquiries via Pharmandi', capDe:'Tabletten- und Kapselwerk, Gizeh – Maschinenanfragen über Pharmandi'},
-      {name:'Sterile Filling Line', type:'line', cap:'Aseptic filling suites — equipment enquiries via Pharmandi', capDe:'Aseptische Abfüllbereiche – Maschinenanfragen über Pharmandi'}]},
-    {name:'EIPICO', mono:'EI', url:'https://www.eipico.com.eg', maker:true, models:[
-      {name:'Cephalosporin Plant Lines', type:'line', cap:'Dedicated beta-lactam production — enquiries via Pharmandi', capDe:'Dedizierte Beta-Lactam-Produktion – Anfragen über Pharmandi'},
-      {name:'Blister & Cartoning Lines', type:'blister', cap:'High-volume packaging halls, 10th of Ramadan City', capDe:'Großvolumige Verpackungshallen, 10th of Ramadan City'}]}
+    {name:'ShababTec', mono:'ST', url:'https://shababtec.com/', src:true, models:[
+      {name:'Powder Mixing Equipment', type:'line', proc:'blend', noimg:true, url:'https://shababtec.com/', cap:'Double cone mixers, V-blenders, ribbon blenders, high shear mixers and feeding systems'},
+      {name:'Liquid & Semi-Solid Processing', type:'line', proc:'mix', noimg:true, url:'https://shababtec.com/', cap:'Preparation vessels, mixing tanks, transfer systems, pumps, vacuum homogenizers and emulsifiers'},
+      {name:'Hygienic Stainless-Steel Solutions', type:'line', proc:'handling', noimg:true, url:'https://shababtec.com/', cap:'CIP & SIP systems, filters, transfer lines and sanitary components'}]}
   ],
   us:[
     {name:'Natoli Engineering', mono:'NA', url:'https://www.natoli.com', models:[
