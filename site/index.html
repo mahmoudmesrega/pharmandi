@@ -461,6 +461,9 @@
   .comp-tools{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-bottom:16px}
   .comp-tools .comp-search{flex:1;min-width:240px}
   .comp-dd{position:relative}
+  .brand-sel{appearance:none;-webkit-appearance:none;min-width:280px;max-width:100%;padding:12px 44px 12px 16px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a1e3c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+  [dir=rtl] .brand-sel{padding:12px 16px 12px 44px;background-position:left 14px center}
+  .brand-sel:focus{outline:2px solid var(--teal);outline-offset:2px}
   .comp-dd-btn{display:flex;align-items:center;gap:10px;height:100%;min-width:240px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
   .comp-dd-btn .lbl{flex:1;display:flex;align-items:center;gap:8px}
   .comp-dd-btn img,.comp-dd-menu img{width:22px;height:15px;object-fit:cover;border-radius:2px}
@@ -1616,18 +1619,25 @@ function renderTicker(){
 var selBN='', selBrand=0, selPart='machine', prodCountry='all', prodQ='';
 /* Part types per brand: only items listed on the maker's own site. Brands not listed here have no verified part list. */
 var PARTS={
- 'Fette Compacting':{u:'https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/',items:[
-  ['Tableting tools (punches, e.g. FS12)',''],['Segments and dies',''],['Pmax turrets',''],['TRI.EASY Tool Box System',''],['SDC800 cleaning system',''],['PA500 polishing machine',''],['PartSite tool management','']]},
+ 'Fette Compacting':{cat:1,u:'https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/',items:[
+  ['Tableting tools (punches, e.g. FS12)','https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/'],['Segments and dies','https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/'],['Pmax turrets','https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/'],
+  ['Turrets and changeover systems','https://www.fette-compacting.com/en/production-solutions/technologies/process-equipment/'],['Innovative turret changeover (i Series)','https://www.fette-compacting.com/en/production-solutions/tablet-presses/i-series/'],
+  ['Parts butler (storage of dismantled parts)','https://www.fette-compacting.com/en/production-solutions/technologies/process-equipment/'],['Dedusters, metal detectors and deburring tools','https://www.fette-compacting.com/en/production-solutions/technologies/process-equipment/'],
+  ['Checkmaster','https://www.fette-compacting.com/en/production-solutions/technologies/process-equipment/'],['Weightmaster','https://www.fette-compacting.com/en/production-solutions/technologies/process-equipment/'],['Autotester AT50','https://www.fette-compacting.com/en/production-solutions/technologies/process-equipment/'],['Checkmaster CM-X','https://www.fette-compacting.com/en/production-solutions/technologies/process-equipment/'],
+  ['TRI.EASY Tool Box System','https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/'],['SDC800 cleaning system','https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/'],['PA500 polishing machine','https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/'],['PartSite tool management','https://www.fette-compacting.com/en/production-solutions/technologies/tableting-tools/'],
+  ['OEM spare parts and eCAT electronic spare parts catalog','https://www.fette-compacting.com/en/production-solutions/services/spare-parts-management/']]},
+ 'Korsch':{u:'https://www.korsch.com/wp-content/uploads/2025/12/KORSCH-Range-of-Products-eng-1.pdf',items:[['Tablet tooling',''],['Turrets and fast change parts',''],['Material feeding system',''],['Magnesium stearate spraying system',''],['PharmaCheck tablet tester',''],['Tablet deduster and metal detector',''],['Dust collection',''],['Tablet diverter',''],['DryCon and WipCon containment','']]},
  'Natoli Engineering':{u:'https://natoli.com/products/tablet-compression-tooling/',items:[
   ['Punches and dies','https://natoli.com/products/tablet-compression-tooling/punches-and-dies/'],['Multi-tip punches','https://natoli.com/products/tablet-compression-tooling/punches-and-dies/multi-tip-punches/'],['Die table segments',''],['Lined dies',''],['Tool coatings and treatments','']]},
  'Cadmach Machinery':{u:'https://cadmach.com/tablet-toolings/',items:[
   ['Tablet punches and dies','https://cadmach.com/product/punches-dies/'],['Plating and coatings (HCP, CrN, TiN)','']]},
- 'L.B. Bohle':{u:'https://www.lbbohle.com/pharma-machines-processes/grinding-sieving',items:[
+ 'L.B. Bohle':{cat:1,u:'https://www.lbbohle.com/pharma-machines-processes/grinding-sieving',items:[
   ['BTM Hammer Mill',''],['BTS Conical Sieve',''],['BRS Rotary Sieve',''],['Digital spare parts catalogue','https://www.lbbohle.com/mybohle/spare-parts-catalogue']]},
  'GEA':{u:'https://www.gea.com/en/service/spare-parts/',items:[['Original GEA spare parts','']]},
  'Glatt':{u:'https://processtechnologypharma.glatt.com/services/spares/',items:[['Original spares (wear parts, safety components, assemblies)','']]}
 };
 var PN={en:'This maker does not publish a part list on its site, so only full machines are shown.',de:'Dieser Hersteller ver\u00f6ffentlicht keine Teileliste auf seiner Website, daher werden nur komplette Maschinen angezeigt.',ar:'هذا المصنّع لا ينشر قائمة قطع على موقعه، لذلك تظهر الماكينات الكاملة فقط.',it:'Questo produttore non pubblica un elenco di parti sul proprio sito, quindi sono mostrate solo le macchine complete.'};
+var PCAT={en:'The full component list of this maker (for example hoppers, cams and other machine parts) is only in its spare parts catalogue, which needs a customer login. Only items shown on the public site are listed here.',de:'Die vollst\u00e4ndige Komponentenliste dieses Herstellers (z. B. Trichter, Kurven und weitere Maschinenteile) steht nur in seinem Ersatzteilkatalog, der ein Kundenkonto erfordert. Hier sind nur Positionen von der \u00f6ffentlichen Website aufgef\u00fchrt.',ar:'قائمة مكوّنات هذا المصنّع الكاملة (مثل الهوبر والكامات وباقي أجزاء الماكينة) موجودة فقط في كتالوج قطع الغيار الخاص به، وهو يحتاج حساب عميل. هنا فقط ما يظهر على موقعه العام.',it:'L\'elenco completo dei componenti di questo produttore (ad esempio tramogge, camme e altre parti della macchina) \u00e8 solo nel suo catalogo ricambi, che richiede un account cliente. Qui sono elencate solo le voci mostrate sul sito pubblico.'};
 var PL={en:'Part type',de:'Teiletyp',ar:'نوع القطعة',it:'Tipo di parte'};
 
 function prodBrands(){
@@ -1718,11 +1728,11 @@ function renderBrandRow(){
   var bl=[]; if(prodCountry!=='all' && CATALOG[prodCountry]) CATALOG[prodCountry].forEach(function(b){ if(has[b.name]) bl.push(b.name); });
   if(selBN && bl.indexOf(selBN)<0){ selBN=''; selPart='machine'; }
   row.style.display=lab.style.display=bl.length?'':'none';
-  var html='<button type="button" class="part'+(selBN?'':' on')+'" data-bn="">'+t('brand_all')+'<span class="cnt">'+bl.length+'</span></button>';
-  bl.forEach(function(n){ html+='<button type="button" class="part'+(selBN===n?' on':'')+'" data-bn="'+esc(n)+'">'+esc(n)+'</button>'; });
+  var html='<select class="brand-sel" id="brand-sel" aria-label="'+esc(t('step_brand'))+'"><option value="">'+esc(t('brand_all'))+' ('+bl.length+')</option>';
+  bl.forEach(function(n){ html+='<option value="'+esc(n)+'"'+(selBN===n?' selected':'')+'>'+esc(n)+'</option>'; });
+  html+='</select>';
   row.innerHTML=html;
-  var bs=row.querySelectorAll('[data-bn]');
-  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ selBN=this.getAttribute('data-bn'); selPart='machine'; renderBrands(); });
+  document.getElementById('brand-sel').addEventListener('change', function(){ selBN=this.value; selPart='machine'; renderBrands(); });
 }
 function renderPartRow(){
   var row=document.getElementById('part-row'), lab=document.getElementById('part-label'), note=document.getElementById('part-note'); if(!row) return;
@@ -1731,7 +1741,7 @@ function renderPartRow(){
   row.style.display=lab.style.display='';
   var pd=PARTS[selBN];
   if(!pd){ row.style.display='none'; note.style.display=''; note.textContent=PN[LANG]||PN.en; selPart='machine'; return; }
-  note.style.display='none';
+  if(pd.cat){ note.style.display=''; note.textContent=PCAT[LANG]||PCAT.en; } else note.style.display='none';
   var html='<button type="button" class="part'+(selPart==='machine'?' on':'')+'" data-part="machine">'+t('part_machine')+'</button>';
   pd.items.forEach(function(it,i){ html+='<button type="button" class="part'+(selPart==='p'+i?' on':'')+'" data-part="p'+i+'">'+esc(it[0])+'</button>'; });
   row.innerHTML=html;
@@ -1753,11 +1763,16 @@ function renderProcRow(){
 function renderBrands(){
   renderProcRow(); renderBrandRow(); renderPartRow();
   var d=procData(), html='', noteKey='part_note_machine', searching=!!prodQ.trim(), any=false;
-  var pdSel=selBN&&PARTS[selBN]&&selPart!=='machine'?PARTS[selBN]:null;
+  var pdAll=selBN&&PARTS[selBN]?PARTS[selBN]:null, pdSel=pdAll&&selPart!=='machine'?pdAll:null;
+  function partCards(list){
+    var cc=null, bb=null; COUNTRIES.forEach(function(c){ (CATALOG[c.code]||[]).forEach(function(b){ if(b.name===selBN){ cc=c; bb=b; } }); });
+    var h='<div class="model-grid">';
+    list.forEach(function(it){ h+='<article class="card">'+ph(null,it[0]+' \u2014 '+selBN)+'<div class="bd"><span class="card-brand">'+esc(selBN)+'</span><span class="flagline">'+flagTag(cc.code)+esc(countryName(cc))+'</span><h3>'+esc(it[0])+'</h3><p></p><div class="meta"><span class="price">'+t('price_req')+'</span><button class="link-btn" data-buy="'+esc(selBN)+'|'+esc(it[0])+'|'+(it[1]||pdAll.u)+'">'+t('how_buy')+'</button></div></div></article>'; });
+    return h+'</div>';
+  }
   if(pdSel){
-    var it=pdSel.items[parseInt(selPart.slice(1),10)]; var cc=null; COUNTRIES.forEach(function(c){ (CATALOG[c.code]||[]).forEach(function(b){ if(b.name===selBN) cc=c; }); });
-    var bb=null; (CATALOG[cc.code]||[]).forEach(function(b){ if(b.name===selBN) bb=b; });
-    html='<div class="proc-sec"><h3 class="proc-h">'+esc(PL[LANG]||PL.en)+': '+esc(it[0])+'</h3><div class="model-grid"><article class="card">'+ph(null,it[0]+' \u2014 '+selBN)+'<div class="bd"><span class="card-brand">'+esc(selBN)+'</span><span class="flagline">'+flagTag(cc.code)+esc(countryName(cc))+'</span><h3>'+esc(it[0])+'</h3><p></p><div class="meta"><span class="price">'+t('price_req')+'</span><button class="link-btn" data-buy="'+esc(selBN)+'|'+esc(it[0])+'|'+(it[1]||pdSel.u)+'">'+t('how_buy')+'</button></div></div></article></div></div>';
+    var it0=pdSel.items[parseInt(selPart.slice(1),10)];
+    html='<div class="proc-sec"><h3 class="proc-h">'+esc(PL[LANG]||PL.en)+': '+esc(it0[0])+'</h3>'+partCards([it0])+'</div>';
     any=true; d={}; PROCS.forEach(function(p){ d[p.k]=[]; });
   }
   PROCS.forEach(function(p){
@@ -1782,6 +1797,7 @@ function renderBrands(){
     });
     html+='</div></div>';
   });
+  if(pdAll && !pdSel && !searching) html+='<div class="proc-sec"><h3 class="proc-h">'+esc(PL[LANG]||PL.en)+'<span class="cnt">'+pdAll.items.length+'</span></h3>'+partCards(pdAll.items)+'</div>';
   if(searching && !any) html='<p class="empty-note">'+t('prod_none')+'</p>';
   var box=document.getElementById('proc-list'); box.innerHTML=html;
   var buys=box.querySelectorAll('[data-buy]');
