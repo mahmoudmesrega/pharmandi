@@ -1252,8 +1252,9 @@ var CATALOG = {
   ]
 };
 var TYPE_IMG = { press:'machines/tablet-press.jpg', blister:'machines/blister.jpg',
-  capsule:'machines/capsule-filling.jpg', line:'machines/biosafety.jpg', tooling:'machines/mill.jpg' };
-var PART_IMG = { machine:null, punch:'machines/mill.jpg', dies:'machines/mill.jpg', hopper:'machines/mixer-granulator.jpg' };
+  capsule:null, line:null, tooling:'machines/capsule-filling.jpg' };
+// capsule-filling.jpg actually shows punch and die sets, so it is used only for tooling, punches and dies
+var PART_IMG = { machine:null, punch:'machines/capsule-filling.jpg', dies:'machines/capsule-filling.jpg', hopper:null };
 
 var COMPANIES = [
   {name:'Eva Pharma', mono:'EV', code:'eg', kind:{en:'Drug manufacturer', de:'Arzneimittelhersteller', ar:'شركة أدوية'}, note:{en:'One of Egypt\u2019s largest makers — solids, sterile and oncology plants.', de:'Einer der größten Hersteller Ägyptens – Werke für Feststoffe, Sterilprodukte und Onkologie.', ar:'من أكبر شركات الأدوية في مصر — مصانع أقراص ومحاليل معقمة وأورام.'}},
@@ -1606,7 +1607,7 @@ function renderBrands(){
       var b=e.b, seenImg={};
       html+='<div class="proc-brand"><div class="pb-head"><span class="mono">'+b.mono+'</span><b>'+b.name+'</b><span class="flagline">'+flagTag(e.c.code)+esc(countryName(e.c))+'</span></div><div class="model-grid">';
       e.models.forEach(function(m){
-        var img = PART_IMG[selPart] || (m.type==='line' ? null : TYPE_IMG[m.type]);
+        var img = PART_IMG[selPart] || (/Frewitt/.test(m.name) ? 'machines/mill.jpg' : TYPE_IMG[m.type]);
         if(seenImg[img]) img=null; else seenImg[img]=1;
         html += '<article class="card">'+ph(img,m.name+' — '+b.name)+
           '<div class="bd"><h3>'+m.name+'</h3><p>'+(LANG==='de'&&m.capDe?m.capDe:(LANG==='it'?(IT_D[m.cap]||m.cap):m.cap))+'</p><p class="mini">'+t(noteKey)+'</p>' +
