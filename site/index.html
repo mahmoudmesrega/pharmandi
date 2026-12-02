@@ -1202,27 +1202,45 @@ var CATALOG = {
       {name:'Fluid Bed Dryer', type:'line', proc:'fluidbed', noimg:true, cap:'Batch, continuous and closed-cycle drying, granulating and cooling'}]}
   ],
   it:[
-    {name:'IMA Group', mono:'IMA', url:'https://www.ima.it', models:[
-      {name:'IMA Active PREXIMA 300', type:'press', cap:'Rotary tablet press, up to 306,000 tablets/hour', capDe:'Rundläufer-Tablettenpresse, bis zu 306.000 Tabletten/Stunde'},
-      {name:'IMA Safe Capsule Filling', type:'capsule', cap:'High-containment capsule filling & inspection', capDe:'Befüllung und Inspektion von High-Containment-Kapseln'}]},
-    {name:'Marchesini Group', mono:'MG', url:'https://www.marchesini.com', models:[
-      {name:'Marchesini MA Series Blister Line', type:'blister', cap:'Blister forming, filling & cartoning in one line', capDe:'Blisterformen, Füllen und Kartonieren in einer Linie'},
-      {name:'Marchesini Integra 220', type:'blister', cap:'Robotic blister packaging line', capDe:'Roboter-Blisterverpackungslinie'}]},
-    {name:'Romaco', mono:'RO', url:'https://www.romaco.com', models:[
-      {name:'Romaco Kilian KTP 720X', type:'press', cap:'High-speed rotary press, up to 1,020,000 tablets/hour', capDe:'Hochgeschwindigkeits-Rundläuferpresse, bis zu 1.020.000 Tabletten/Stunde'},
-      {name:'Romaco Noack Blister Machines', type:'blister', cap:'Flexible blister packaging for small & large batches', capDe:'Flexible Blisterverpackung für kleine und große Chargen'}]},
+    {name:'IMA Active (IMA Group)', mono:'IMA', url:'https://imagroup.com/brands/ima-active/', src:true, models:[
+      {name:'Granulation', type:'line', proc:'mix', noimg:true, url:'https://imagroup.com/brands/ima-active/', cap:''},
+      {name:'Tableting', type:'press', proc:'press', noimg:true, url:'https://imagroup.com/brands/ima-active/', cap:''},
+      {name:'Capsule Filling', type:'capsule', proc:'capsule', noimg:true, url:'https://imagroup.com/brands/ima-active/', cap:'Filling and banding'},
+      {name:'Quality control', type:'line', proc:'handling', noimg:true, url:'https://imagroup.com/brands/ima-active/', cap:'Weight checking'},
+      {name:'Coating', type:'line', proc:'coat', noimg:true, url:'https://imagroup.com/brands/ima-active/', cap:''},
+      {name:'Handling', type:'line', proc:'handling', noimg:true, url:'https://imagroup.com/brands/ima-active/', cap:'Handling and washing'}]},
+    {name:'Marchesini Group', mono:'MG', url:'https://www.marchesini.com/en/machines-lines', src:true, models:[
+      {name:'Processing', type:'line', proc:'handling', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:''},
+      {name:'Aseptic', type:'line', proc:'sterile', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:''},
+      {name:'Inspection', type:'line', proc:'handling', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:''},
+      {name:'Primary Packaging', type:'line', proc:'blister', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:'Blister packaging lines'},
+      {name:'Secondary Packaging', type:'line', proc:'blister', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:'Cartoning'},
+      {name:'Robotic Solutions', type:'line', proc:'plant', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:''},
+      {name:'Labelling', type:'line', proc:'handling', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:''},
+      {name:'End of line', type:'line', proc:'handling', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:''},
+      {name:'Equipment for laboratories', type:'line', proc:'plant', noimg:true, url:'https://www.marchesini.com/en/machines-lines', cap:''}]},
+
     {name:'MG2', mono:'MG', url:'https://www.mg2.it/contact-us/', src:true, models:[
-      {name:'Essentia Capsule Filler (E series)', type:'capsule', proc:'capsule', noimg:true, cap:'4,000 to 100,000 capsules/hour, one dosing unit'},
-      {name:'Experta Capsule Filler (E series)', type:'capsule', proc:'capsule', noimg:true, cap:'Up to 100,000 capsules/hour, combined products'},
-      {name:'Electa Capsule Filler (E series)', type:'capsule', proc:'capsule', noimg:true, cap:'Up to 200,000 capsules/hour'}]}
+      {name:'Essentia capsule filler (E series)', type:'capsule', proc:'capsule', noimg:true, url:'https://www.mg2.it/processing/e-series-capsule-fillers/', cap:'4,000 to 100,000 capsules/hour, one dosing unit'},
+      {name:'Experta capsule filler (E series)', type:'capsule', proc:'capsule', noimg:true, url:'https://www.mg2.it/processing/e-series-capsule-fillers/', cap:'Up to 100,000 capsules/hour, combined products'},
+      {name:'Electa capsule filler (E series)', type:'capsule', proc:'capsule', noimg:true, url:'https://www.mg2.it/processing/e-series-capsule-fillers/', cap:'Up to 200,000 capsules/hour'},
+      {name:'Other machines', type:'capsule', proc:'capsule', noimg:true, url:'https://www.mg2.it/processing/', cap:'G28/T dosing machine for dual-chamber sealing caps, S-125 sealing machine, Flexofill powder dosing head'},
+      {name:'Ancillary machines', type:'capsule', proc:'capsule', noimg:true, url:'https://www.mg2.it/processing/', cap:'Automatic empty capsule feeder and sorter, polishing and selecting machine'}]}
   ],
   de:[
-    {name:'Fette Compacting', mono:'FC', url:'https://www.fette-compacting.com', models:[
-      {name:'Fette 2090i Tablet Press', type:'press', cap:'Wash-in-place rotary press for fast changeovers', capDe:'Rundläuferpresse mit Wash-in-Place für schnelle Umrüstung'},
-      {name:'Fette FE55 Tablet Press', type:'press', cap:'Up to 616,000 tablets/hour, multi-layer capable', capDe:'Bis zu 616.000 Tabletten/Stunde, mehrschichtfähig'}]},
-    {name:'Syntegon', mono:'SY', url:'https://www.syntegon.com', models:[
-      {name:'Syntegon GKF 2600 Capsule Filler', type:'capsule', cap:'High-speed filling with containment options', capDe:'Hochgeschwindigkeitsbefüllung mit Containment-Optionen'},
-      {name:'Syntegon TPR 500 Tablet Press', type:'press', cap:'Up to 564,000 tablets/hour', capDe:'Bis zu 564.000 Tabletten/Stunde'}]},
+    {name:'Fette Compacting', mono:'FC', url:'https://www.fette-compacting.com/en/', src:true, models:[
+      {name:'i-generation tablet presses (1200i, 2090i, 3090i)', type:'press', proc:'press', noimg:true, url:'https://www.fette-compacting.com/en/company/about-the-company/', cap:'The first tablet press with torque drive'},
+      {name:'FE55 tablet press', type:'press', proc:'press', noimg:true, url:'https://www.fette-compacting.com/en/company/about-the-company/', cap:''},
+      {name:'FE Series', type:'press', proc:'press', noimg:true, url:'https://www.fette-compacting.com/en/downloads/fe-series/', cap:'Tablet presses for batch operations and continuous manufacturing'}]},
+    {name:'Syntegon', mono:'SY', url:'https://www.syntegon.com/solutions/pharma-solid-osd/', src:true, models:[
+      {name:'Fluid bed systems', type:'line', proc:'fluidbed', noimg:true, url:'https://www.syntegon.com/solutions/pharma-solid-osd/', cap:''},
+      {name:'High shear mixer', type:'line', proc:'mix', noimg:true, url:'https://www.syntegon.com/solutions/pharma-solid-osd/', cap:''},
+      {name:'Capsule filling', type:'capsule', proc:'capsule', noimg:true, url:'https://www.syntegon.com/solutions/pharma/capsule-filling-machine/', cap:'Capsule filling machines'},
+      {name:'Tablet compression', type:'press', proc:'press', noimg:true, url:'https://www.syntegon.com/solutions/pharma/tablet-press/', cap:'Tablet presses'},
+      {name:'Tablet coating', type:'line', proc:'coat', noimg:true, url:'https://www.syntegon.com/solutions/pharma-solid-osd/', cap:''},
+      {name:'Continuous manufacturing', type:'line', proc:'plant', noimg:true, url:'https://www.syntegon.com/solutions/pharma-solid-osd/', cap:''},
+      {name:'VFFS of powder and granules', type:'line', proc:'sachet', noimg:true, url:'https://www.syntegon.com/solutions/pharma-solid-osd/', cap:''},
+      {name:'Checkweighing', type:'line', proc:'handling', noimg:true, url:'https://www.syntegon.com/solutions/pharma-solid-osd/', cap:''}]},
     {name:'GEA', mono:'GEA', url:'https://www.gea.com/en/contact/', src:true, models:[
       {name:'Granulators', type:'line', proc:'mix', noimg:true, url:'https://www.gea.com/en/products/granulators/', cap:'Granulation and drying plants for batch or continuous cGMP production'},
       {name:'High Shear Granulators', type:'line', proc:'mix', noimg:true, url:'https://www.gea.com/en/products/granulators/high-shear-granulators/', cap:'High shear granulation plants backed by R&D and thousands of tests'},
@@ -1253,19 +1271,41 @@ var CATALOG = {
       {name:'Integrated Bioprocessing Solutions', type:'line', proc:'plant', noimg:true, url:'https://www.glatt.com/products/', cap:'Customized manufacturing solutions from the Pharma Liquid Center of Excellence in Pune, India'},
       {name:'Automation and Digitalization', type:'line', proc:'handling', noimg:true, url:'https://www.glatt.com/products/', cap:'Customized automation and digital solutions for future-proof production'}]},
     {name:'L.B. Bohle', mono:'LB', url:'https://www.lbbohle.com/', src:true, models:[
-      {name:'BFS Fluidised Bed Granulator & Dryer', type:'line', proc:'fluidbed', noimg:true, cap:'Bohle Uni Cone (BUC) process, R&D to production scale'},
-      {name:'Container Blender PM', type:'line', proc:'blend', noimg:true, cap:'Container blenders for pharmaceutical solids, laboratory to production size'}]},
+      {name:'Weighing & Dosing', type:'line', proc:'handling', noimg:true, url:'https://www.lbbohle.com/pharma-machines-processes', cap:'Modular, GMP-compliant weighing and dosing systems for pharmaceutical solids'},
+      {name:'Granulation', type:'line', proc:'mix', noimg:true, url:'https://www.lbbohle.com/pharma-machines-processes', cap:'Wet and dry granulation systems'},
+      {name:'Grinding & sieving', type:'line', proc:'mill', noimg:true, url:'https://www.lbbohle.com/pharma-machines-processes', cap:'BTM (Bohle Turbo Mill) and BTS (Bohle Turbo Sieve) series'},
+      {name:'Mixing', type:'line', proc:'blend', noimg:true, url:'https://www.lbbohle.com/pharma-machines-processes', cap:'Pharmaceutical mixers for homogeneous product mixing'},
+      {name:'Coating', type:'line', proc:'coat', noimg:true, url:'https://www.lbbohle.com/pharma-machines-processes', cap:'Tablet coating systems'},
+      {name:'Handling', type:'line', proc:'handling', noimg:true, url:'https://www.lbbohle.com/pharma-machines-processes', cap:'Containers and lifting systems for feeding, transport, sealing and storage'},
+      {name:'Bins and containers', type:'line', proc:'blend', noimg:true, url:'https://www.lbbohle.com/pharma-machines-processes', cap:'Containers for storage and transport'},
+      {name:'Cleaning', type:'line', proc:'handling', noimg:true, url:'https://www.lbbohle.com/pharma-machines-processes', cap:'Cleaning systems for machines and containers'}]},
     {name:'Diosna', mono:'DI', url:'https://www.diosna.com/contact/', src:true, models:[
-      {name:'P Series High-Shear Mixer Granulators', type:'line', proc:'mix', noimg:true, cap:'Models P 1-6, P/VAC 10, P 100 and P 250-1250: mixing, granulating and pelletizing'}]},
+      {name:'High-Shear Mixer-Granulators', type:'line', proc:'mix', noimg:true, url:'https://www.diosna.com/industries/pharma-solids/', cap:'Universal mixers, high-shear mixer-granulators and granulation systems, lab to production'},
+      {name:'Fluid bed processors', type:'line', proc:'fluidbed', noimg:true, url:'https://www.diosna.com/industries/pharma-solids/', cap:'Minilab RC, Midilab RC, CAP 10-80 RC and CAP 150 to CAP 1250'},
+      {name:'Coater', type:'line', proc:'coat', noimg:true, url:'https://www.diosna.com/industries/pharma-solids/', cap:'Modular coating modules for the Minilab RC and Midilab RC'},
+      {name:'Spheronizer', type:'line', proc:'mix', noimg:true, url:'https://www.diosna.com/industries/pharma-solids/', cap:'Spheronizer for high-quality pellets'}]},
     {name:'Korsch', mono:'KO', url:'https://www.korsch.com/', src:true, models:[
       {name:'XT 300 Rotary Tablet Press', type:'press', proc:'press', noimg:true, cap:'Single-sided entry-level production press, up to 324,000 tablets/hour'},
       {name:'XT 600 Rotary Tablet Press', type:'press', proc:'press', noimg:true, cap:'High-volume press, up to 1,380,000 tablets/hour'},
       {name:'XL 100 R&D Tablet Press', type:'press', proc:'press', noimg:true, cap:'Small rotary press for product development'}]},
     {name:'Harro Höfliger', mono:'HH', url:'https://hoefliger.com/en/contact', src:true, models:[
-      {name:'Capsule Filling Machines', type:'capsule', proc:'capsule', noimg:true, cap:'Rotary system with exchangeable dosing stations'}]},
+      {name:'Capsules', type:'capsule', proc:'capsule', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Machines for hard capsules, from development to production'},
+      {name:'Cell and gene therapies', type:'line', proc:'plant', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Production facilities for ATMPs'},
+      {name:'Inhalers', type:'line', proc:'plant', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Dosing and assembly for dry powder, nasal and soft mist inhalers'},
+      {name:'IV bags', type:'line', proc:'sterile', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Aseptic filling and packaging of IV bags'},
+      {name:'Microneedles', type:'line', proc:'plant', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Process know-how for microneedle patches'},
+      {name:'Vials and syringes', type:'line', proc:'sterile', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Aseptic dosing into vials and syringes'},
+      {name:'Oral and buccal films', type:'line', proc:'plant', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Production of orodispersible and buccal film strips'},
+      {name:'Transdermal therapeutic systems', type:'line', proc:'plant', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Production and packaging of TTS patches'},
+      {name:'Packaging', type:'line', proc:'blister', noimg:true, url:'https://hoefliger.com/en/products/pharmaceutical', cap:'Packaging solutions'}]},
     {name:'Hosokawa Alpine', mono:'HA', url:'https://www.hosokawa-alpine.com/contact/', src:true, models:[
       {name:'ACM Classifier Mill', type:'line', proc:'mill', noimg:true, cap:'Grinding with integrated classification'},
-      {name:'AS 200 Baseline Jet Mill', type:'line', proc:'mill', noimg:true, cap:'Jet mill for fine grinding'}]}
+      {name:'AS 200 Baseline Jet Mill', type:'line', proc:'mill', noimg:true, cap:'Jet mill for fine grinding'}]},
+    {name:'Romaco', mono:'RO', url:'https://www.romaco.com/', src:true, models:[
+      {name:'Romaco Innojet', type:'line', proc:'fluidbed', noimg:true, url:'https://www.romaco.com/about-us', cap:'Granulation, coating and drying: fluid bed processors and wet granulation lines'},
+      {name:'Romaco Kilian', type:'press', proc:'press', noimg:true, url:'https://www.romaco.com/about-us', cap:'Tablet presses from R&D instruments to high-performance machines'},
+      {name:'Romaco Tecpharm', type:'line', proc:'coat', noimg:true, url:'https://www.romaco.com/about-us', cap:'Film coating equipment, laboratory and production scale drum coaters'},
+      {name:'Romaco Pharmatechnik (Noack and Siebler)', type:'blister', proc:'blister', noimg:true, url:'https://www.romaco.com/about-us', cap:'Primary packaging of solids in blisters, strips and rigid tubes'}]}
   ],
   in:[
     {name:'Cadmach Machinery', mono:'CM', models:[
