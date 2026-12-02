@@ -343,6 +343,7 @@
   .lay-toggle button.on{background:var(--teal-soft);color:var(--ink)}
   .lay-toggle button+button{border-inline-start:1.5px solid var(--line)}
   .lay-list{grid-template-columns:1fr !important;max-width:820px}
+  @media (max-width:520px){ .lay-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px} .lay-grid .card .bd{padding:10px} }
   .lay-grid.admin-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
   #owner .st-range,#owner #stats-box{max-width:100%}
   .owner-page .od-head h2{margin:0 0 8px}
@@ -1179,7 +1180,9 @@ var CATALOG = {
       {name:'THDP Single Punch Press', type:'press', cap:'Lab & pilot batches, single station', capDe:'Labor- und Pilotchargen, Einzelstation'}]},
     {name:'Rich Packing', mono:'RP', models:[
       {name:'DPP-250 Blister Packaging Machine', type:'blister', cap:'Alu-PVC / Alu-Alu blister lines', capDe:'Blisterlinien aus Alu-PVC / Alu-Alu'},
-      {name:'NJP-1200 Automatic Capsule Filler', type:'capsule', cap:'Up to 72,000 capsules/hour', capDe:'Bis zu 72.000 Kapseln/Stunde'}]}
+      {name:'NJP-1200 Automatic Capsule Filler', type:'capsule', cap:'Up to 72,000 capsules/hour', capDe:'Bis zu 72.000 Kapseln/Stunde'}]},
+    {name:'Changzhou Shinma Drying Engineering', mono:'SM', url:'https://www.shinmadryer.com/Fluid-Bed-Dryer.html', src:true, models:[
+      {name:'Fluid Bed Dryer', type:'line', proc:'fluidbed', noimg:true, cap:'Batch, continuous and closed-cycle drying, granulating and cooling'}]}
   ],
   it:[
     {name:'IMA Group', mono:'IMA', url:'https://www.ima.it', models:[
@@ -1190,7 +1193,11 @@ var CATALOG = {
       {name:'Marchesini Integra 220', type:'blister', cap:'Robotic blister packaging line', capDe:'Roboter-Blisterverpackungslinie'}]},
     {name:'Romaco', mono:'RO', url:'https://www.romaco.com', models:[
       {name:'Romaco Kilian KTP 720X', type:'press', cap:'High-speed rotary press, up to 1,020,000 tablets/hour', capDe:'Hochgeschwindigkeits-Rundläuferpresse, bis zu 1.020.000 Tabletten/Stunde'},
-      {name:'Romaco Noack Blister Machines', type:'blister', cap:'Flexible blister packaging for small & large batches', capDe:'Flexible Blisterverpackung für kleine und große Chargen'}]}
+      {name:'Romaco Noack Blister Machines', type:'blister', cap:'Flexible blister packaging for small & large batches', capDe:'Flexible Blisterverpackung für kleine und große Chargen'}]},
+    {name:'MG2', mono:'MG', url:'https://www.mg2.it/contact-us/', src:true, models:[
+      {name:'Essentia Capsule Filler (E series)', type:'capsule', proc:'capsule', noimg:true, cap:'4,000 to 100,000 capsules/hour, one dosing unit'},
+      {name:'Experta Capsule Filler (E series)', type:'capsule', proc:'capsule', noimg:true, cap:'Up to 100,000 capsules/hour, combined products'},
+      {name:'Electa Capsule Filler (E series)', type:'capsule', proc:'capsule', noimg:true, cap:'Up to 200,000 capsules/hour'}]}
   ],
   de:[
     {name:'Fette Compacting', mono:'FC', url:'https://www.fette-compacting.com', models:[
@@ -1201,7 +1208,23 @@ var CATALOG = {
       {name:'Syntegon TPR 500 Tablet Press', type:'press', cap:'Up to 564,000 tablets/hour', capDe:'Bis zu 564.000 Tabletten/Stunde'}]},
     {name:'GEA', mono:'GEA', url:'https://www.gea.com', models:[
       {name:'GEA MODUL Q Tablet Press', type:'press', cap:'Exchangeable compression modules, contained production', capDe:'Austauschbare Kompressionsmodule, Produktion im Containment'},
-      {name:'GEA Granulation Line', type:'line', cap:'High-shear granulation to fluid-bed drying', capDe:'Hochschergranulierung bis hin zur Wirbelschichttrocknung'}]}
+      {name:'GEA Granulation Line', type:'line', cap:'High-shear granulation to fluid-bed drying', capDe:'Hochschergranulierung bis hin zur Wirbelschichttrocknung'}]},
+    {name:'Glatt', mono:'GL', url:'https://www.glatt.com/contact/', src:true, models:[
+      {name:'WSG PRO Fluidized Bed System', type:'line', proc:'fluidbed', noimg:true, cap:'Fluid bed dryer and granulator, sizes 30 to 1000'}]},
+    {name:'L.B. Bohle', mono:'LB', url:'https://www.lbbohle.com/', src:true, models:[
+      {name:'BFS Fluidised Bed Granulator & Dryer', type:'line', proc:'fluidbed', noimg:true, cap:'Bohle Uni Cone (BUC) process, R&D to production scale'},
+      {name:'Container Blender PM', type:'line', proc:'blend', noimg:true, cap:'Container blenders for pharmaceutical solids, laboratory to production size'}]},
+    {name:'Diosna', mono:'DI', url:'https://www.diosna.com/contact/', src:true, models:[
+      {name:'P Series High-Shear Mixer Granulators', type:'line', proc:'mix', noimg:true, cap:'Models P 1-6, P/VAC 10, P 100 and P 250-1250: mixing, granulating and pelletizing'}]},
+    {name:'Korsch', mono:'KO', url:'https://www.korsch.com/', src:true, models:[
+      {name:'XT 300 Rotary Tablet Press', type:'press', proc:'press', noimg:true, cap:'Single-sided entry-level production press, up to 324,000 tablets/hour'},
+      {name:'XT 600 Rotary Tablet Press', type:'press', proc:'press', noimg:true, cap:'High-volume press, up to 1,380,000 tablets/hour'},
+      {name:'XL 100 R&D Tablet Press', type:'press', proc:'press', noimg:true, cap:'Small rotary press for product development'}]},
+    {name:'Harro Höfliger', mono:'HH', url:'https://hoefliger.com/en/contact', src:true, models:[
+      {name:'Capsule Filling Machines', type:'capsule', proc:'capsule', noimg:true, cap:'Rotary system with exchangeable dosing stations'}]},
+    {name:'Hosokawa Alpine', mono:'HA', url:'https://www.hosokawa-alpine.com/contact/', src:true, models:[
+      {name:'ACM Classifier Mill', type:'line', proc:'mill', noimg:true, cap:'Grinding with integrated classification'},
+      {name:'AS 200 Baseline Jet Mill', type:'line', proc:'mill', noimg:true, cap:'Jet mill for fine grinding'}]}
   ],
   in:[
     {name:'Cadmach Machinery', mono:'CM', models:[
@@ -1542,6 +1565,8 @@ if(prodInput) prodInput.addEventListener('input', function(){ prodQ=this.value; 
 var selProc='all';
 var PROCS=[
   {k:'mix', en:'Mixing & granulation', de:'Mischen & Granulieren', ar:'الخلط والتحبيب', it:'Miscelazione e granulazione'},
+  {k:'fluidbed', en:'Fluid bed drying & granulation', de:'Wirbelschichttrocknen & -granulieren', ar:'التجفيف والتحبيب بالطبقة المميعة', it:'Essiccazione e granulazione a letto fluido'},
+  {k:'blend', en:'Blenders & bins', de:'Mischer & Container', ar:'الخلاطات والحاويات', it:'Miscelatori e contenitori'},
   {k:'mill', en:'Milling & sieving', de:'Mahlen & Sieben', ar:'الطحن والنخل', it:'Macinazione e setacciatura'},
   {k:'press', en:'Compression (tablet presses)', de:'Verpressung (Tablettenpressen)', ar:'الكبس (مكابس الأقراص)', it:'Compressione (compressatrici)'},
   {k:'coat', en:'Coating', de:'Überziehen (Coating)', ar:'التغليف بالطلاء (Coating)', it:'Rivestimento (coating)'},
@@ -1561,7 +1586,7 @@ var MODEL_PROC={
   'Solid Dosage Production Line':'plant','Cephalosporin Plant Lines':'plant'
 };
 var TYPE_PROC={press:'press',capsule:'capsule',blister:'blister',tooling:'tooling',line:'plant'};
-function procOf(m){ return MODEL_PROC[m.name]||TYPE_PROC[m.type]||'plant'; }
+function procOf(m){ return m.proc||MODEL_PROC[m.name]||TYPE_PROC[m.type]||'plant'; }
 function procLabel(p){ return p[LANG]||p.en; }
 /* entries[procKey] = [{b,c,models:[...]}] for the chosen country and search */
 function procData(){
@@ -1607,7 +1632,7 @@ function renderBrands(){
       var b=e.b, seenImg={};
       html+='<div class="proc-brand"><div class="pb-head"><span class="mono">'+b.mono+'</span><b>'+b.name+'</b><span class="flagline">'+flagTag(e.c.code)+esc(countryName(e.c))+'</span></div><div class="model-grid">';
       e.models.forEach(function(m){
-        var img = PART_IMG[selPart] || (/Frewitt/.test(m.name) ? 'machines/mill.jpg' : TYPE_IMG[m.type]);
+        var img = m.noimg ? null : PART_IMG[selPart] || (/Frewitt/.test(m.name) ? 'machines/mill.jpg' : TYPE_IMG[m.type]);
         if(seenImg[img]) img=null; else seenImg[img]=1;
         html += '<article class="card">'+ph(img,m.name+' — '+b.name)+
           '<div class="bd"><h3>'+m.name+'</h3><p>'+(LANG==='de'&&m.capDe?m.capDe:(LANG==='it'?(IT_D[m.cap]||m.cap):m.cap))+'</p><p class="mini">'+t(noteKey)+'</p>' +
@@ -2606,7 +2631,8 @@ var LAYOUTS=[
   {key:'owner', sel:'#owner .admin-list', head:'#owner .od-head', def:'grid'},
   {key:'market', sel:'#mkt-grid', head:'#marketplace .sec-head', def:'grid'},
   {key:'companies', sel:'#company-grid', head:'#companies .sec-head', def:'grid'},
-  {key:'jobs', sel:'#job-grid', head:'#jobs .sec-head', def:'grid'}
+  {key:'jobs', sel:'#job-grid', head:'#jobs .sec-head', def:'grid'},
+  {key:'production', sel:'#proc-list .model-grid', head:'#production .comp-tools', def:'grid'}
 ];
 function layGet(L){ var v=lsGet('pm_layout_'+L.key,null); return v==='list'||v==='grid' ? v : L.def; }
 function layApply(L){
@@ -2628,6 +2654,7 @@ function layLabels(){ var tgs=document.querySelectorAll('.lay-toggle'); for(var 
     layApply(L);
   });
   layLabels();
+  var _rb=renderBrands; renderBrands=function(){ _rb.apply(this,arguments); LAYOUTS.forEach(function(L){ if(L.key==='production') layApply(L); }); };
   var _al=applyLang; applyLang=function(){ _al(); layLabels(); LAYOUTS.forEach(layApply); };
 })();
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
