@@ -2927,7 +2927,7 @@ function layLabels(){ var tgs=document.querySelectorAll('.lay-toggle'); for(var 
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
 /* ================= VIEWS (one section at a time) ================= */
-var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','news','owner'];
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','news','about','contact','owner'];
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);
