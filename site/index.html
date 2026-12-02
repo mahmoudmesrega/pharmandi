@@ -874,6 +874,10 @@
   <div class="admin-list" id="pending-list"></div>
   <h4 class="od-sub" data-i18n="published_h">Published ads, owner can remove anytime</h4>
   <div class="admin-list" id="published-list"></div>
+  <h4 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h4>
+  <div class="admin-list" id="apps-list"></div>
+  <h4 class="od-sub"><span data-i18n="own_reqs">Quote requests</span> <span class="status-badge status-pending" id="reqs-count">0</span></h4>
+  <div class="admin-list" id="reqs-list"></div>
   <h4 class="od-sub" data-i18n="st_h">Visitors</h4>
   <div class="st-range"><button type="button" class="on" data-st-days="7" data-i18n="st_7">Last 7 days</button><button type="button" data-st-days="30" data-i18n="st_30">Last 30 days</button></div>
   <div id="stats-box"></div>
@@ -955,29 +959,29 @@
     <form id="sell-form" method="dialog">
       <div class="form-grid">
         <div class="full"><label for="sl-title" data-i18n="sell_name">Title</label>
-          <input id="sl-title" required data-i18n-ph="sell_name_ph" placeholder="e.g. Fette 2090i rotary tablet press" /></div>
+          <input id="sl-title" required maxlength="100" data-i18n-ph="sell_name_ph" placeholder="e.g. Fette 2090i rotary tablet press" /></div>
         <div><label for="sl-cat" data-i18n="sell_cat">Category</label>
           <select id="sl-cat"><option value="machine" data-i18n="mkt_cat_mach">Machines</option><option value="part" data-i18n="mkt_cat_part">Spare parts</option></select></div>
         <div><label for="sl-cond" data-i18n="sell_cond">Condition</label>
           <select id="sl-cond"><option value="used" data-i18n="mkt_used">Used</option><option value="new" data-i18n="mkt_new">New</option></select></div>
         <div><label for="sl-company" data-i18n="company_name">Company name</label>
-          <input id="sl-company" required autocomplete="organization" /></div>
+          <input id="sl-company" required maxlength="100" autocomplete="organization" /></div>
         <div><label for="sl-location" data-i18n="sell_loc">Location</label>
-          <input id="sl-location" required data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" /></div>
+          <input id="sl-location" required maxlength="100" data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" /></div>
         <div><label for="sl-price" data-i18n="sell_price">Price (optional)</label>
           <input id="sl-price" type="number" min="0" step="any" inputmode="decimal" /></div>
         <div><label for="sl-cur" data-i18n="sell_cur">Currency</label>
           <select id="sl-cur"><option value="USD">USD</option><option value="EGP">EGP</option></select></div>
         <div class="full"><label for="sl-desc" data-i18n="sell_desc">Description</label>
-          <textarea id="sl-desc" rows="6" required style="min-height:130px;resize:vertical" data-i18n-ph="sell_desc_ph" placeholder="Brand, model, year, running condition"></textarea></div>
+          <textarea id="sl-desc" rows="6" required maxlength="1000" style="min-height:130px;resize:vertical" data-i18n-ph="sell_desc_ph" placeholder="Brand, model, year, running condition"></textarea></div>
         <div class="full"><label for="sl-contact" data-i18n="sell_contact">How buyers reach you (email or phone)</label>
-          <input id="sl-contact" required autocomplete="email" /></div>
+          <input id="sl-contact" required maxlength="150" autocomplete="email" /></div>
         <div class="full">
           <label data-i18n="sell_photos">Photos</label>
           <div class="up-box">
             <label class="btn ghost up-btn" for="sl-files"><span data-i18n="sell_choose">Add pictures</span></label>
             <input id="sl-files" type="file" accept="image/png,image/jpeg,image/webp" multiple style="display:none" />
-            <span class="mini" data-i18n="sell_photos_hint">Up to 4 pictures. They are shrunk to fit.</span>
+            <span class="mini" data-i18n="sell_photos_hint">Up to 5 pictures. They are shrunk to fit.</span>
           </div>
           <div id="sl-prev" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
           <div class="mini" id="sl-photo-err" style="color:#b3261e;margin-top:6px"></div>
@@ -1022,7 +1026,7 @@
       <div class="form-grid">
         <div class="full">
           <label for="pa-title" data-i18n="pj_jobtitle">Job title</label>
-          <input id="pa-title" required data-i18n-ph="pj_jobtitle_ph" placeholder="e.g. Production Pharmacist, Maintenance Technician" />
+          <input id="pa-title" required maxlength="100" data-i18n-ph="pj_jobtitle_ph" placeholder="e.g. Production Pharmacist, Maintenance Technician" />
         </div>
         <div>
           <label for="pa-cat" data-i18n="pj_cat">Job category</label>
@@ -1034,19 +1038,19 @@
         </div>
         <div>
           <label for="pa-company" data-i18n="company_name">Company name</label>
-          <input id="pa-company" required placeholder="e.g. Eva Pharma / Delta Packaging" autocomplete="organization" />
+          <input id="pa-company" required maxlength="100" placeholder="e.g. Eva Pharma / Delta Packaging" autocomplete="organization" />
         </div>
         <div>
           <label for="pa-location" data-i18n="ad_location">Location</label>
-          <input id="pa-location" required data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" />
+          <input id="pa-location" required maxlength="100" data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" />
         </div>
         <div class="full">
           <label for="pa-desc" data-i18n="pj_desc">Full job description</label>
-          <textarea id="pa-desc" rows="10" required style="min-height:220px;resize:vertical" data-i18n-ph="pj_desc_ph" placeholder="Write everything here:&#10;• What the person will do&#10;• Requirements, degree and years of experience&#10;• Salary and benefits (if you want to share)&#10;• Working hours and anything else candidates should know"></textarea>
+          <textarea id="pa-desc" rows="10" required maxlength="1000" style="min-height:220px;resize:vertical" data-i18n-ph="pj_desc_ph" placeholder="Write everything here:&#10;• What the person will do&#10;• Requirements, degree and years of experience&#10;• Salary and benefits (if you want to share)&#10;• Working hours and anything else candidates should know"></textarea>
         </div>
         <div class="full">
           <label for="pa-contact" data-i18n="pj_contact">How to apply (email or phone)</label>
-          <input id="pa-contact" required placeholder="hr@company.com · +20…" autocomplete="email" />
+          <input id="pa-contact" required maxlength="150" placeholder="hr@company.com · +20…" autocomplete="email" />
         </div>
         <div class="full">
           <label data-i18n="pj_logo">Company logo or picture (optional)</label>
@@ -1386,14 +1390,17 @@ var I18N = {
 Object.assign(I18N.en,{closing_h:'Featured used machines',closing_all:'View all machines',shop_h:'Shop by pharma category',tile_fbd:'Fluid Bed Dryers',tile_reactors:'Reactors',tile_lab:'Lab Equipment',machines_word:'machines',items_word:'items',mfr_h:'Top manufacturers on Pharmandi'});
 Object.assign(I18N.ar,{closing_h:'ماكينات مستعملة مميزة',closing_all:'عرض كل الماكينات',shop_h:'تسوّق حسب فئة الأدوية',tile_fbd:'مجففات الطبقة المميعة',tile_reactors:'المفاعلات',tile_lab:'أجهزة المعامل',machines_word:'ماكينة',items_word:'جهاز',mfr_h:'أهم المصنّعين على فارماندي'});
 Object.assign(I18N.de,{closing_h:'Ausgewählte Gebrauchtmaschinen',closing_all:'Alle Maschinen ansehen',shop_h:'Nach Pharma-Kategorie einkaufen',tile_fbd:'Wirbelschichttrockner',tile_reactors:'Reaktoren',tile_lab:'Laborgeräte',machines_word:'Maschinen',items_word:'Geräte',mfr_h:'Top-Hersteller auf Pharmandi'});
-Object.assign(I18N.en,{"mkt_cat_all": "All", "mkt_cat_mach": "Machines", "mkt_cat_part": "Spare parts", "mkt_cond_any": "Any condition", "sell_btn": "Post a listing", "sell_title": "Post a Marketplace listing", "sell_intro": "Add clear photos, the condition, the location and a price (optional). First listing from a new company needs owner approval.", "sell_name": "Title", "sell_name_ph": "e.g. Fette 2090i rotary tablet press", "sell_cat": "Category", "sell_cond": "Condition", "sell_loc": "Location", "sell_desc": "Description", "sell_desc_ph": "Brand, model, year, running condition, what is included, how it can be inspected", "sell_price": "Price (optional)", "sell_cur": "Currency", "sell_contact": "How buyers reach you (email or phone)", "sell_photos": "Photos", "sell_photos_hint": "Optional. Up to 4 pictures (PNG, JPG or WebP), 8 MB each. They are shrunk to about 900 px, and about 600 KB in total is allowed.", "sell_choose": "Add pictures", "sell_submit": "Submit listing", "sell_need_photo": "Add at least one picture of the item.", "sell_photo_note_demo": "Demo: pictures stay on this device only.", "price_req2": "Price on request", "spare_badge": "Spare part", "mach_badge": "Machine"});
-Object.assign(I18N.de,{"mkt_cat_all": "Alle", "mkt_cat_mach": "Maschinen", "mkt_cat_part": "Ersatzteile", "mkt_cond_any": "Jeder Zustand", "sell_btn": "Anzeige aufgeben", "sell_title": "Marktplatz-Anzeige aufgeben", "sell_intro": "F\u00fcgen Sie klare Fotos, Zustand, Standort und optional einen Preis hinzu. Die erste Anzeige eines neuen Unternehmens braucht die Freigabe des Betreibers.", "sell_name": "Titel", "sell_name_ph": "z. B. Fette 2090i Rundl\u00e4ufer-Tablettenpresse", "sell_cat": "Kategorie", "sell_cond": "Zustand", "sell_loc": "Standort", "sell_desc": "Beschreibung", "sell_desc_ph": "Marke, Modell, Baujahr, Betriebszustand, Lieferumfang, Besichtigung", "sell_price": "Preis (optional)", "sell_cur": "W\u00e4hrung", "sell_contact": "Kontakt f\u00fcr K\u00e4ufer (E-Mail oder Telefon)", "sell_photos": "Fotos", "sell_photos_hint": "Optional. Bis zu 4 Bilder (PNG, JPG oder WebP), je 8 MB. Sie werden auf ca. 900 px verkleinert, insgesamt sind ca. 600 KB erlaubt.", "sell_choose": "Bilder hinzuf\u00fcgen", "sell_submit": "Anzeige senden", "sell_need_photo": "Bitte mindestens ein Bild des Artikels hinzuf\u00fcgen.", "sell_photo_note_demo": "Demo: Bilder bleiben nur auf diesem Ger\u00e4t.", "price_req2": "Preis auf Anfrage", "spare_badge": "Ersatzteil", "mach_badge": "Maschine"});
-Object.assign(I18N.ar,{"mkt_cat_all": "الكل", "mkt_cat_mach": "ماكينات", "mkt_cat_part": "قطع غيار", "mkt_cond_any": "أي حالة", "sell_btn": "انشر إعلان", "sell_title": "انشر إعلان في الماركت بليس", "sell_intro": "أضف صور واضحة والحالة والمكان وسعر (اختياري). أول إعلان من شركة جديدة محتاج موافقة صاحب الموقع.", "sell_name": "العنوان", "sell_name_ph": "مثال: ماكينة أقراص دوارة Fette 2090i", "sell_cat": "القسم", "sell_cond": "الحالة", "sell_loc": "المكان", "sell_desc": "الوصف", "sell_desc_ph": "الماركة والموديل وسنة الصنع وحالة التشغيل وإيه المرفق وإزاي تتعاين", "sell_price": "السعر (اختياري)", "sell_cur": "العملة", "sell_contact": "إزاي المشتري يوصلك (إيميل أو تليفون)", "sell_photos": "الصور", "sell_photos_hint": "اختياري. لحد 4 صور (PNG أو JPG أو WebP)، 8 ميجا للصورة. بتتصغر لحوالي 900 بكسل، والمجموع المسموح حوالي 600 ك.ب.", "sell_choose": "أضف صور", "sell_submit": "ابعت الإعلان", "sell_need_photo": "أضف صورة واحدة على الأقل للمنتج.", "sell_photo_note_demo": "تجريبي: الصور بتفضل على الجهاز ده بس.", "price_req2": "السعر عند الطلب", "spare_badge": "قطعة غيار", "mach_badge": "ماكينة"});
+Object.assign(I18N.en,{"mkt_cat_all": "All", "mkt_cat_mach": "Machines", "mkt_cat_part": "Spare parts", "mkt_cond_any": "Any condition", "sell_btn": "Post a listing", "sell_title": "Post a Marketplace listing", "sell_intro": "Add clear photos, the condition, the location and a price (optional). First listing from a new company needs owner approval.", "sell_name": "Title", "sell_name_ph": "e.g. Fette 2090i rotary tablet press", "sell_cat": "Category", "sell_cond": "Condition", "sell_loc": "Location", "sell_desc": "Description", "sell_desc_ph": "Brand, model, year, running condition, what is included, how it can be inspected", "sell_price": "Price (optional)", "sell_cur": "Currency", "sell_contact": "How buyers reach you (email or phone)", "sell_photos": "Photos", "sell_photos_hint": "Optional. Up to 5 pictures (PNG, JPG or WebP), 8 MB each. They are shrunk to about 900 px, and about 600 KB in total is allowed.", "sell_choose": "Add pictures", "sell_submit": "Submit listing", "sell_need_photo": "Add at least one picture of the item.", "sell_photo_note_demo": "Demo: pictures stay on this device only.", "price_req2": "Price on request", "spare_badge": "Spare part", "mach_badge": "Machine"});
+Object.assign(I18N.de,{"mkt_cat_all": "Alle", "mkt_cat_mach": "Maschinen", "mkt_cat_part": "Ersatzteile", "mkt_cond_any": "Jeder Zustand", "sell_btn": "Anzeige aufgeben", "sell_title": "Marktplatz-Anzeige aufgeben", "sell_intro": "F\u00fcgen Sie klare Fotos, Zustand, Standort und optional einen Preis hinzu. Die erste Anzeige eines neuen Unternehmens braucht die Freigabe des Betreibers.", "sell_name": "Titel", "sell_name_ph": "z. B. Fette 2090i Rundl\u00e4ufer-Tablettenpresse", "sell_cat": "Kategorie", "sell_cond": "Zustand", "sell_loc": "Standort", "sell_desc": "Beschreibung", "sell_desc_ph": "Marke, Modell, Baujahr, Betriebszustand, Lieferumfang, Besichtigung", "sell_price": "Preis (optional)", "sell_cur": "W\u00e4hrung", "sell_contact": "Kontakt f\u00fcr K\u00e4ufer (E-Mail oder Telefon)", "sell_photos": "Fotos", "sell_photos_hint": "Optional. Bis zu 5 Bilder (PNG, JPG oder WebP), je 8 MB. Sie werden auf ca. 900 px verkleinert, insgesamt sind ca. 600 KB erlaubt.", "sell_choose": "Bilder hinzuf\u00fcgen", "sell_submit": "Anzeige senden", "sell_need_photo": "Bitte mindestens ein Bild des Artikels hinzuf\u00fcgen.", "sell_photo_note_demo": "Demo: Bilder bleiben nur auf diesem Ger\u00e4t.", "price_req2": "Preis auf Anfrage", "spare_badge": "Ersatzteil", "mach_badge": "Maschine"});
+Object.assign(I18N.ar,{"mkt_cat_all": "الكل", "mkt_cat_mach": "ماكينات", "mkt_cat_part": "قطع غيار", "mkt_cond_any": "أي حالة", "sell_btn": "انشر إعلان", "sell_title": "انشر إعلان في الماركت بليس", "sell_intro": "أضف صور واضحة والحالة والمكان وسعر (اختياري). أول إعلان من شركة جديدة محتاج موافقة صاحب الموقع.", "sell_name": "العنوان", "sell_name_ph": "مثال: ماكينة أقراص دوارة Fette 2090i", "sell_cat": "القسم", "sell_cond": "الحالة", "sell_loc": "المكان", "sell_desc": "الوصف", "sell_desc_ph": "الماركة والموديل وسنة الصنع وحالة التشغيل وإيه المرفق وإزاي تتعاين", "sell_price": "السعر (اختياري)", "sell_cur": "العملة", "sell_contact": "إزاي المشتري يوصلك (إيميل أو تليفون)", "sell_photos": "الصور", "sell_photos_hint": "اختياري. لحد 5 صور (PNG أو JPG أو WebP)، 8 ميجا للصورة. بتتصغر لحوالي 900 بكسل، والمجموع المسموح حوالي 600 ك.ب.", "sell_choose": "أضف صور", "sell_submit": "ابعت الإعلان", "sell_need_photo": "أضف صورة واحدة على الأقل للمنتج.", "sell_photo_note_demo": "تجريبي: الصور بتفضل على الجهاز ده بس.", "price_req2": "السعر عند الطلب", "spare_badge": "قطعة غيار", "mach_badge": "ماكينة"});
 Object.assign(I18N.en,{"st_h": "Visitors", "st_7": "Last 7 days", "st_30": "Last 30 days", "st_visits": "Visits", "st_views": "Page views", "st_pages": "Most viewed pages", "st_src": "Where visitors come from", "st_since": "Counting since", "st_none_h": "No data yet.", "st_none": "Counting starts once the site is live on pharmandi.com. Visits to preview or local copies are not counted, so these are not zeros.", "st_nobe": "Visitor numbers need the live database and are only counted on pharmandi.com. Nothing is counted in this demo or preview.", "st_note": "Anonymous counts only: no cookies, no IP addresses, no visitor IDs. Visits from browsers with Do Not Track on are not counted."});
 Object.assign(I18N.ar,{"st_h": "\u0627\u0644\u0632\u0648\u0627\u0631", "st_7": "\u0622\u062e\u0631 7 \u0623\u064a\u0627\u0645", "st_30": "\u0622\u062e\u0631 30 \u064a\u0648\u0645", "st_visits": "\u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a", "st_views": "\u0645\u0634\u0627\u0647\u062f\u0627\u062a \u0627\u0644\u0635\u0641\u062d\u0627\u062a", "st_pages": "\u0623\u0643\u062a\u0631 \u0627\u0644\u0635\u0641\u062d\u0627\u062a \u0645\u0634\u0627\u0647\u062f\u0629", "st_src": "\u0627\u0644\u0632\u0648\u0627\u0631 \u062c\u0627\u064a\u064a\u0646 \u0645\u0646\u064a\u0646", "st_since": "\u0627\u0644\u0639\u062f \u0628\u062f\u0623 \u0645\u0646", "st_none_h": "\u0645\u0641\u064a\u0634 \u0628\u064a\u0627\u0646\u0627\u062a \u0644\u0633\u0647.", "st_none": "\u0627\u0644\u0639\u062f \u0628\u064a\u0628\u062f\u0623 \u0644\u0645\u0627 \u0627\u0644\u0645\u0648\u0642\u0639 \u064a\u0634\u062a\u063a\u0644 \u0639\u0644\u0649 pharmandi.com. \u0632\u064a\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0623\u0648 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0645\u062d\u0644\u064a\u0629 \u0645\u0634 \u0628\u062a\u062a\u062d\u0633\u0628\u060c \u0641\u062f\u064a \u0645\u0634 \u0623\u0635\u0641\u0627\u0631 \u062d\u0642\u064a\u0642\u064a\u0629.", "st_nobe": "\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0632\u0648\u0627\u0631 \u0645\u062d\u062a\u0627\u062c\u0629 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629 \u0648\u0628\u062a\u062a\u062d\u0633\u0628 \u0639\u0644\u0649 pharmandi.com \u0628\u0633. \u0645\u0641\u064a\u0634 \u062d\u0627\u062c\u0629 \u0628\u062a\u062a\u062d\u0633\u0628 \u0641\u064a \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u0623\u0648 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629.", "st_note": "\u0623\u0639\u062f\u0627\u062f \u0645\u062c\u0647\u0648\u0644\u0629 \u0628\u0633: \u0645\u0646 \u063a\u064a\u0631 \u0643\u0648\u0643\u064a\u0632 \u0648\u0644\u0627 \u0639\u0646\u0627\u0648\u064a\u0646 IP \u0648\u0644\u0627 \u0647\u0648\u064a\u0629 \u0644\u0644\u0632\u0627\u0626\u0631. \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a \u0645\u0646 \u0645\u062a\u0635\u0641\u062d\u0627\u062a \u0645\u0641\u0639\u0651\u0644 \u0641\u064a\u0647\u0627 Do Not Track \u0645\u0634 \u0628\u062a\u062a\u062d\u0633\u0628."});
 Object.assign(I18N.de,{"st_h": "Besucher", "st_7": "Letzte 7 Tage", "st_30": "Letzte 30 Tage", "st_visits": "Besuche", "st_views": "Seitenaufrufe", "st_pages": "Meistgesehene Seiten", "st_src": "Woher die Besucher kommen", "st_since": "Z\u00e4hlung seit", "st_none_h": "Noch keine Daten.", "st_none": "Die Z\u00e4hlung beginnt, sobald die Seite auf pharmandi.com live ist. Besuche von Vorschau- oder lokalen Kopien werden nicht gez\u00e4hlt, das sind also keine echten Nullen.", "st_nobe": "Besucherzahlen brauchen die Live-Datenbank und werden nur auf pharmandi.com gez\u00e4hlt. In dieser Demo oder Vorschau wird nichts gez\u00e4hlt.", "st_note": "Nur anonyme Z\u00e4hlungen: keine Cookies, keine IP-Adressen, keine Besucher-IDs. Besuche mit Do Not Track werden nicht gez\u00e4hlt."});
 Object.assign(I18N.en,{"mkt_note_be": "<b>One home for machines and parts:</b> machines and spare parts live here in the Marketplace, with photos, condition and location, so buyers find price and condition fast.", "demo_note2_be": "First ad from a new company needs owner approval.", "apply_p_be": "Your application is saved under My applications. It is not sent to the company automatically.", "forgot_demo_be": "We email you a reset link if an account exists for this email.", "ap_thanks_p_be": "Your CV file is stored privately with your application. It has not been sent to the company yet."});
 Object.assign(I18N.de,{"mkt_note_be": "<b>Ein Ort f\u00fcr Maschinen und Teile:</b> Maschinen und Ersatzteile gibt es hier im Marktplatz, mit Fotos, Zustand und Standort, damit K\u00e4ufer Preis und Zustand schnell finden.", "demo_note2_be": "Die erste Anzeige eines neuen Unternehmens braucht die Freigabe des Betreibers.", "apply_p_be": "Ihre Bewerbung wird unter Meine Bewerbungen gespeichert. Sie wird nicht automatisch an das Unternehmen gesendet.", "forgot_demo_be": "Wenn ein Konto mit dieser E-Mail existiert, senden wir einen Link zum Zur\u00fccksetzen.", "ap_thanks_p_be": "Ihre Lebenslauf-Datei wird privat zu Ihrer Bewerbung gespeichert. Sie wurde noch nicht an das Unternehmen gesendet."});
+Object.assign(I18N.en,{"own_apps": "Job applications", "own_reqs": "Quote requests", "own_none": "Nothing here yet.", "cv_dl": "Download CV"});
+Object.assign(I18N.de,{"own_apps": "Stellenbewerbungen", "own_reqs": "Angebotsanfragen", "own_none": "Noch nichts hier.", "cv_dl": "Lebenslauf herunterladen"});
+Object.assign(I18N.ar,{"own_apps": "\u062a\u0642\u062f\u064a\u0645\u0627\u062a \u0627\u0644\u0648\u0638\u0627\u0626\u0641", "own_reqs": "\u0637\u0644\u0628\u0627\u062a \u0639\u0631\u0648\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631", "own_none": "\u0644\u0627 \u064a\u0648\u062c\u062f \u0634\u064a\u0621 \u0628\u0639\u062f.", "cv_dl": "\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0633\u064a\u0631\u0629 \u0627\u0644\u0630\u0627\u062a\u064a\u0629"});
 Object.assign(I18N.ar,{"mkt_note_be": "<b>\u0645\u0643\u0627\u0646 \u0648\u0627\u062d\u062f \u0644\u0644\u0645\u0627\u0643\u064a\u0646\u0627\u062a \u0648\u0642\u0637\u0639 \u0627\u0644\u063a\u064a\u0627\u0631:</b> \u0627\u0644\u0645\u0627\u0643\u064a\u0646\u0627\u062a \u0648\u0642\u0637\u0639 \u0627\u0644\u063a\u064a\u0627\u0631 \u0645\u0648\u062c\u0648\u062f\u0629 \u0647\u0646\u0627 \u0641\u064a \u0627\u0644\u0645\u0627\u0631\u0643\u062a \u0628\u0644\u064a\u0633\u060c \u0628\u0635\u0648\u0631 \u0648\u062d\u0627\u0644\u0629 \u0648\u0645\u0643\u0627\u0646\u060c \u0639\u0634\u0627\u0646 \u0627\u0644\u0644\u064a \u0628\u064a\u0634\u062a\u0631\u064a \u064a\u0644\u0627\u0642\u064a \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u062d\u0627\u0644\u0629 \u0628\u0633\u0631\u0639\u0629.", "demo_note2_be": "\u0623\u0648\u0644 \u0625\u0639\u0644\u0627\u0646 \u0645\u0646 \u0634\u0631\u0643\u0629 \u062c\u062f\u064a\u062f\u0629 \u064a\u062d\u062a\u0627\u062c \u0645\u0648\u0627\u0641\u0642\u0629 \u0635\u0627\u062d\u0628 \u0627\u0644\u0645\u0648\u0642\u0639.", "apply_p_be": "\u062a\u0642\u062f\u064a\u0645\u0643 \u0628\u064a\u062a\u062d\u0641\u0638 \u0641\u064a \u062a\u0642\u062f\u064a\u0645\u0627\u062a\u064a. \u0645\u0634 \u0628\u064a\u062a\u0628\u0639\u062a \u0644\u0644\u0634\u0631\u0643\u0629 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b.", "forgot_demo_be": "\u0644\u0648 \u0641\u064a \u062d\u0633\u0627\u0628 \u0628\u0647\u0630\u0627 \u0627\u0644\u0628\u0631\u064a\u062f \u0647\u0646\u0628\u0639\u062a\u0644\u0643 \u0644\u064a\u0646\u0643 \u0644\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631.", "ap_thanks_p_be": "\u0645\u0644\u0641 \u0633\u064a\u0631\u062a\u0643 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0628\u064a\u062a\u062d\u0641\u0638 \u0628\u062e\u0635\u0648\u0635\u064a\u0629 \u0645\u0639 \u062a\u0642\u062f\u064a\u0645\u0643. \u0644\u0645 \u064a\u064f\u0631\u0633\u0644 \u0644\u0644\u0634\u0631\u0643\u0629 \u0628\u0639\u062f."});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
@@ -1530,8 +1537,10 @@ function stockPhoto(alt){
   var h=0; for(var k=0;k<a.length;k++) h=(h*31+a.charCodeAt(k))>>>0;
   return L[h%L.length];
 }
+function safeImg(u){ u=String(u||''); return /["'<>\s]|javascript:/i.test(u)?'none':u; }
 function ph(img,alt,label){
-  if(img==='none') return '<div class="ph noimg"><span>'+pick(0,'No photo provided. Illustration only.','مفيش صورة. توضيحي فقط.','Kein Foto vorhanden. Nur Illustration.')+'</span></div>';
+  img=safeImg(img);
+  if(img==='none'||!img) return '<div class="ph noimg"><span>'+pick(0,'No photo provided. Illustration only.','مفيش صورة. توضيحي فقط.','Kein Foto vorhanden. Nur Illustration.')+'</span></div>';
   img = img || stockPhoto(alt);
   return '<div class="ph"><img src="'+img+'" alt="'+esc(alt)+'" loading="lazy" /></div>';
 }
@@ -1590,7 +1599,7 @@ function renderMarket(){
     if(mktFilter!=='all' && a.cond!==mktFilter) return;
     var badge2 = a.cond==='new' ? '<span class="badge new">'+t('mkt_new')+'</span>' : '<span class="badge used">'+t('mkt_used')+'</span>';
     var kb = acat==='part' ? '<span class="badge spare">'+t('spare_badge')+'</span>' : '';
-    var price2 = a.price ? fmtMoney(a.price,a.cur) : t('price_req2');
+    var price2 = (typeof a.price==='number'&&isFinite(a.price)&&a.price>0) ? fmtMoney(a.price,a.cur) : t('price_req2');
     var img0 = a.images&&a.images.length ? a.images[0] : 'none';
     html += '<article class="card">'+ph(img0,a.title)+
       '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+kb+verifiedBadge(a.company)+'</div>' +
@@ -1768,7 +1777,7 @@ function renderJobs(){
   userAds.forEach(function(a){
     if(a.status!=='published'||a.kind!=='job') return;
     html += '<article class="card job"><div class="bd" style="padding:18px">' +
-      '<div class="co">'+(a.logo?'<span class="mono has-img"><img src="'+a.logo+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
+      '<div class="co">'+(a.logo&&safeImg(a.logo)!=='none'?'<span class="mono has-img"><img src="'+safeImg(a.logo)+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
       '<h3>'+esc(a.title)+'</h3><p style="white-space:pre-line">'+esc(a.desc)+'</p>' +
       '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<span class="mini">'+esc(a.contact)+'</span></div></div></article>';
   });
@@ -1850,7 +1859,7 @@ function renderApprovals(){
   else{
     pl.innerHTML=pending.map(function(a){
       var kindLbl = a.kind==='job'?t('job_label'):t('machine_label')+(a.cond?' · '+(a.cond==='new'?t('mkt_new'):t('mkt_used')):'');
-      var priceTxt = a.kind==='machine'&&a.price ? ' · '+fmtUSD(a.price) : '';
+      var priceTxt = a.kind==='machine'&&(typeof a.price==='number'&&isFinite(a.price)&&a.price>0) ? ' · '+fmtUSD(a.price) : '';
       return '<div class="admin-card"><div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="status-badge status-pending">'+t('pending_badge')+'</span><span class="pill">'+kindLbl+priceTxt+'</span></div><h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+' · '+esc(a.contact)+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small success" data-approve="'+a.id+'">'+t('approve')+'</button><button class="btn small danger" data-reject="'+a.id+'">'+t('reject')+'</button></div></div>';
     }).join('');
   }
@@ -1862,7 +1871,7 @@ function renderApprovals(){
     pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+t('job_label')+'</span><h4 style="margin-top:8px">'+jb.title[LANG]+'</h4><p>'+jb.co+verifiedBadge(jb.co)+' · '+jb.city[LANG]+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-seed="job-'+idx+'">'+t('remove_ad')+'</button></div></div>'; });
   userAds.forEach(function(a){ if(a.status!=='published') return;
     var kl=a.kind==='job'?t('job_label'):t('machine_label');
-    pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+kl+'</span>'+verifiedBadge(a.company)+'<h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+(a.price?' · '+fmtUSD(a.price):'')+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-user="'+a.id+'">'+t('remove_ad')+'</button></div></div>'; });
+    pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+kl+'</span>'+verifiedBadge(a.company)+'<h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+((typeof a.price==='number'&&isFinite(a.price)&&a.price>0)?' · '+fmtUSD(a.price):'')+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-user="'+a.id+'">'+t('remove_ad')+'</button></div></div>'; });
   if(!pubHtml) pubHtml='<p class="empty-note">'+t('no_published')+'</p>';
   if(pub) pub.innerHTML=pubHtml;
   // wire buttons
@@ -1878,8 +1887,8 @@ function approveAd(id){
     if(BE){ BE.setAdStatus(String(id),'published').then(function(){ return BE.verify(normCo(userAds[i].company),userAds[i].company); }).catch(function(){}); } }
   renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); saveAds();
 }
-function rejectAd(id){ if(BE) BE.deleteAd(String(id)).catch(function(){}); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); }
-function removeUserAd(id){ if(BE) BE.deleteAd(String(id)).catch(function(){}); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); }
+function rejectAd(id){ if(BE) BE.deleteAd(String(id),true).catch(function(){}); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); }
+function removeUserAd(id){ if(BE) BE.deleteAd(String(id),false).catch(function(){}); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); }
 
 /* ================= DIALOGS ================= */
 function wireDialog(id){
@@ -1960,7 +1969,7 @@ function shrinkImage(file){ return new Promise(function(res,rej){ var r=new File
 document.getElementById('sl-files').addEventListener('change', async function(){
   var err=document.getElementById('sl-photo-err'); err.textContent=''; document.getElementById('sell-done').style.display='none';
   var fl=[].slice.call(this.files); this.value='';
-  for(var i=0;i<fl.length;i++){ if(slImgs.length>=4){ err.textContent=pick(0,'Maximum 4 pictures. The others were not added.','أقصى حد 4 صور. الباقي مااتضافش.','Maximal 4 Bilder. Die \u00fcbrigen wurden nicht hinzugef\u00fcgt.'); break; }
+  for(var i=0;i<fl.length;i++){ if(slImgs.length>=5){ err.textContent=pick(0,'Maximum 5 pictures. The others were not added.','أقصى حد 5 صور. الباقي مااتضافش.','Maximal 5 Bilder. Die \u00fcbrigen wurden nicht hinzugef\u00fcgt.'); break; }
     if(!/^image\/(png|jpeg|webp)$/.test(fl[i].type)){ err.textContent=pick(0,'"'+fl[i].name+'" skipped: only PNG, JPG or WebP.','"'+fl[i].name+'" اتخطى: PNG أو JPG أو WebP بس.','"'+fl[i].name+'" \u00fcbersprungen: nur PNG, JPG oder WebP.'); continue; }
     if(fl[i].size>MAX_SRC){ var mb=(fl[i].size/1048576).toFixed(1); err.textContent=pick(0,'"'+fl[i].name+'" is '+mb+' MB. The limit is 8 MB per picture. It was not added.','"'+fl[i].name+'" حجمها '+mb+' ميجا. الحد 8 ميجا للصورة. ماااتضافتش.','"'+fl[i].name+'" hat '+mb+' MB. Das Limit ist 8 MB pro Bild. Nicht hinzugef\u00fcgt.'); continue; }
     try{ var u=await shrinkImage(fl[i]), uu=u; var tot=slImgs.reduce(function(a,b){return a+b.length;},0)+u.length;
@@ -2360,7 +2369,24 @@ function updateBell(){
   var b=document.getElementById('owner-bell'); if(!b) return;
   document.getElementById('bell-n').textContent=n; b.classList.toggle('zero', n===0);
 }
-function openOwnerDrawer(open){ var d=document.getElementById('owner-drawer'); d.classList.toggle('open',open); d.setAttribute('aria-hidden',open?'false':'true'); if(open){ renderApprovals(); renderStats(7); } }
+function openOwnerDrawer(open){ var d=document.getElementById('owner-drawer'); d.classList.toggle('open',open); d.setAttribute('aria-hidden',open?'false':'true'); if(open){ renderApprovals(); renderStats(7); renderAdminInbox(); } }
+function renderAdminInbox(){
+  var al=document.getElementById('apps-list'), rl=document.getElementById('reqs-list');
+  if(!al||!rl||!ownerMode||!BE) return;
+  BE.listAll('applications').then(function(l){
+    document.getElementById('apps-count').textContent=l.length;
+    al.innerHTML = l.length? l.map(function(a){
+      return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(a.job||'')+'</h4><p><b>'+esc(a.co||'')+'</b> · '+esc(a.cv||'')+' · '+fmtDate(a.ts)+'</p></div><div class="admin-actions">'+(a.cvUrl?'<button class="btn small" data-cv="'+esc(a.cvUrl)+'">'+t('cv_dl')+'</button>':'')+'</div></div>';
+    }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
+    [].forEach.call(al.querySelectorAll('[data-cv]'),function(btn){ btn.addEventListener('click',function(){ var u=this.getAttribute('data-cv'); BE.token().then(function(tok){ return fetch(u,{headers:tok?{Authorization:'Bearer '+tok}:{}}); }).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(bl){ var a2=document.createElement('a'); a2.href=URL.createObjectURL(bl); a2.download='cv'; a2.click(); }).catch(function(){}); }); });
+  }).catch(function(){});
+  BE.listAll('requests').then(function(l){
+    document.getElementById('reqs-count').textContent=l.length;
+    rl.innerHTML = l.length? l.map(function(r){
+      return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+fmtDate(r.ts)+'</h4><p>'+esc((r.items||[]).join(', '))+'</p></div></div>';
+    }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
+  }).catch(function(){});
+}
 document.getElementById('owner-bell').addEventListener('click', function(){ openOwnerDrawer(!document.getElementById('owner-drawer').classList.contains('open')); });
 document.getElementById('owner-close').addEventListener('click', function(){ openOwnerDrawer(false); });
 document.getElementById('owner-form').addEventListener('submit', function(e){
@@ -2429,7 +2455,13 @@ showView();
     addRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'requests'),Object.assign({},r,{requesterUid:uid})); },
     addApplication:function(uid,r){ return fs.addDoc(fs.collection(db,'applications'),Object.assign({},r,{applicantUid:uid})); },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
-    createAd:async function(ad){ var r=await fs.addDoc(fs.collection(db,'ads'),ad); return r.id; },
+    createAd:async function(ad){ var day=new Date().toISOString().slice(0,10); ad.companyKey=(ad.company||'').trim().toLowerCase(); ad.day=day;
+      var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'ads'));
+      b.set(ref,ad);
+      b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(1)},{merge:true});
+      b.set(fs.doc(db,'counters','adDay_'+ad.companyKey+'_'+day),{count:fs.increment(1)},{merge:true});
+      b.set(fs.doc(db,'counters','lastAd_'+ad.companyKey),{ts:fs.serverTimestamp()},{merge:true});
+      await b.commit(); return ref.id; },
     loadAds:async function(uid,admin){
       var out={}; function add(l){ l.forEach(function(x){ out[x.id]=x; }); }
       add(rows(await fs.getDocs(fs.query(fs.collection(db,'ads'),fs.where('status','==','published')))));
@@ -2437,8 +2469,9 @@ showView();
       if(admin) add(rows(await fs.getDocs(fs.collection(db,'ads'))));
       return Object.keys(out).map(function(k){ return out[k]; });
     },
-    setAdStatus:function(id,st){ return fs.updateDoc(fs.doc(db,'ads',id),{status:st}); },
-    deleteAd:function(id){ return fs.deleteDoc(fs.doc(db,'ads',id)); },
+    setAdStatus:async function(id,st){ var b=fs.writeBatch(db); b.update(fs.doc(db,'ads',id),{status:st}); if(st!=='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1)},{merge:true}); await b.commit(); },
+    deleteAd:async function(id,wasPending){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(wasPending) b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1)},{merge:true}); await b.commit(); },
+    listAll:async function(col){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.orderBy('ts','desc'),fs.limit(50)))); },
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
     track:function(day,page,src,newVisit){ var inc=fs.increment; var d={day:day,views:inc(1),visits:inc(newVisit?1:0),pages:{}}; d.pages[page]=inc(1); if(src){ d.src={}; d.src[src]=inc(1); } return fs.setDoc(fs.doc(db,'stats',day),d,{merge:true}); },
     loadStats:async function(fromDay){ return rows(await fs.getDocs(fs.query(fs.collection(db,'stats'),fs.where('day','>=',fromDay)))); },

@@ -24,13 +24,68 @@ service cloud.firestore {
     // Ads: public can read only published ads. Poster sees and deletes their own. Only admin approves.
     match /ads/{adId} {
       allow read: if resource.data.status == 'published' || isSelf(resource.data.ownerUid) || isAdmin();
-      allow create: if signedIn()
-        && request.resource.data.ownerUid == request.auth.uid
-        && request.resource.data.status == 'pending';
-      allow update: if isAdmin();
-      allow delete: if isSelf(resource.data.ownerUid) || isAdmin();
+      allow create: if signedIn() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
+      allow update: if isAdmin() && pendDecOk();
+      allow delete: if (isSelf(resource.data.ownerUid) || isAdmin())
+        && (resource.data.status != 'pending' || pendDecOk());
     }
 
+    function okAd(d) {
+      return d.ownerUid == request.auth.uid
+        && d.status == 'pending'
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 100
+        && d.company is string && d.company.size() > 0 && d.company.size() <= 100
+        && d.location is string && d.location.size() <= 100
+        && d.contact is string && d.contact.size() <= 150
+        && d.desc is string && d.desc.size() <= 1000
+        && (!d.keys().hasAny(['price']) || d.price == null || d.price is number)
+        && d.companyKey is string && d.companyKey.size() > 0 && d.companyKey.size() <= 100
+        && d.day is string && d.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
+    }
+    function pendIncOk() {
+      let p = /databases/$(database)/documents/counters/pendingGlobal;
+      return exists(p)
+        && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1
+        && getAfter(p).data.get('count', 0) <= 20;
+    }
+    function pendDecOk() {
+      let p = /databases/$(database)/documents/counters/pendingGlobal;
+      return exists(p)
+        && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) - 1
+        && getAfter(p).data.get('count', 0) >= 0;
+    }
+    function adDayOk(d) {
+      let p = /databases/$(database)/documents/counters/$(('adDay_' + d.companyKey + '_' + d.day));
+      let before = exists(p) ? get(p).data.get('count', 0) : 0;
+      return getAfter(p).data.get('count', 0) == before + 1
+        && getAfter(p).data.get('count', 0) <= 20;
+    }
+    // One ad per company per minute: the batch must stamp lastAd_<companyKey> with server time,
+    // at least 60 s after the previous stamp.
+    function gapOk(d) {
+      let p = /databases/$(database)/documents/counters/$(('lastAd_' + d.companyKey));
+      return getAfter(p).data.ts == request.time
+        && (!exists(p) || request.time >= get(p).data.ts + duration.value(60, 's'));
+    }
+    match /counters/{cid} {
+      allow read: if isAdmin();
+      allow create: if signedIn() && (
+        (cid.matches('^(pendingGlobal|adDay_.+_[0-9]{4}-[0-9]{2}-[0-9]{2})$')
+          && request.resource.data.keys().hasOnly(['count'])
+          && request.resource.data.count == 1)
+        || (cid.matches('^lastAd_.+$')
+          && request.resource.data.keys().hasOnly(['ts'])
+          && request.resource.data.ts == request.time));
+      allow update: if signedIn() && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+          && request.resource.data.count >= 0
+          && (request.resource.data.count == resource.data.count + 1
+            || request.resource.data.count == resource.data.count - 1))
+        || (cid.matches('^lastAd_.+$')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts'])
+          && request.resource.data.ts == request.time));
+      allow delete: if false;
+    }
     // Job applications: the applicant and the admin can read. Nobody edits. Applicant can withdraw.
     // CV files are not covered: they upload to Cloudflare R2 via the pharmandi-upload worker.
     match /applications/{appId} {
