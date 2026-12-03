@@ -382,6 +382,362 @@
   .qc-dist .qd-item b{font-size:.98rem}
   .qc-dist .qd-item span{color:var(--ink-2);font-size:.84rem}
   .qc-dist .qd-item a{font-size:.84rem;font-weight:700;color:var(--ink)}
+  .api-draft{background:#fff4e0;border:1px solid #e8a13a;color:#7a4a00;font-weight:800;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .rfq-dest{grid-column:1/-1;margin:4px 0 0;font-size:.82rem;color:var(--ink-2)}
+  .rfq-dest b{color:var(--ink);font-weight:800;direction:ltr;display:inline-block}
+  .rfq-disc{grid-column:1/-1;margin:2px 0 0;font-size:.78rem;color:#6b7d95}
+  .api-disc{margin:0 0 16px;font-size:.84rem;color:var(--ink-2);background:var(--teal-soft);border:1px solid var(--line);border-radius:10px;padding:9px 13px}
+  .api-sample-note{display:flex;gap:10px;align-items:baseline;background:#fdf6ea;border:1px solid #eddcb8;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:.85rem;color:#6b5320}
+  .api-sample-note b{font-weight:800;white-space:nowrap}
+  .api-searchrow{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap}
+  .api-search{position:relative;flex:1 1 420px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;background:var(--surface);min-height:56px}
+  .api-search:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,58,110,.08)}
+  .api-search svg{flex:none;color:var(--ink-2)}
+  .api-search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:1.02rem;padding:14px 0;min-height:auto}
+  .api-sugg{position:absolute;top:calc(100% + 6px);inset-inline-start:0;inset-inline-end:0;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:40;overflow:hidden}
+  .api-sugg button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:0;background:none;padding:10px 14px;font:inherit;font-size:.92rem;border-bottom:1px solid var(--line)}
+  .api-sugg button:last-child{border-bottom:0}
+  .api-sugg button:hover,.api-sugg button.on{background:var(--teal-soft)}
+  .api-sugg .s-ar{font-weight:800}
+  .api-sugg .s-en{color:var(--ink-2);font-size:.82rem}
+  .api-countries{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;align-items:center;flex:1 1 380px;padding-bottom:2px}
+  .api-chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;font:inherit;font-size:.85rem;font-weight:700;color:var(--ink);white-space:nowrap;flex:none}
+  .api-chip img{width:20px;height:14px;object-fit:cover;border-radius:3px;border:1px solid var(--line)}
+  .api-chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .api-dd{position:relative;flex:none}
+  .api-dd-btn{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:0 16px;font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);min-height:56px;white-space:nowrap}
+  .api-dd-btn .arr{color:var(--ink-2);transition:transform .15s}
+  .api-dd.open .api-dd-btn{border-color:var(--teal)}
+  .api-dd.open .api-dd-btn .arr{transform:rotate(180deg)}
+  .api-dd-menu{display:none;position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:240px;max-height:340px;overflow:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:45;padding:6px}
+  .api-dd.open .api-dd-menu{display:block}
+  .api-dd-it{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:.9rem;font-weight:700;padding:9px 10px;border-radius:9px;color:var(--ink)}
+  .api-dd-it:hover{background:var(--teal-soft)}
+  .api-dd-it.on{background:var(--teal);color:#fff}
+  .api-dd-it img{width:22px;height:15px;object-fit:cover;border-radius:3px;border:1px solid var(--line);flex:none}
+  .api-layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+  .api-index{border:1px solid var(--line);border-radius:16px;padding:14px 6px 14px 14px;background:var(--surface);position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto}
+  .api-index h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+  .api-index .ix-l{font-weight:800;font-size:.72rem;color:var(--teal);margin:10px 0 2px;letter-spacing:.06em}
+  .api-index button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:.86rem;padding:4px 6px;border-radius:8px;color:var(--ink)}
+  .api-index button:hover{background:var(--teal-soft)}
+  .api-index button small{display:block;color:var(--ink-2);font-size:.74rem}
+  .ix-toggle{display:none}
+  @media(max-width:640px){
+    .api-index{padding:0;border-radius:14px}
+    .api-index h4{display:none}
+    .api-index .ix-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;font-weight:800;font-size:.92rem;color:var(--ink);background:none;border:0;padding:13px 16px;border-radius:14px}
+    .api-index .ix-toggle .ix-chev{width:9px;height:9px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .18s;margin-top:-3px}
+    .api-index.ix-closed #api-index-list{display:none}
+    .api-index:not(.ix-closed) .ix-toggle .ix-chev{transform:rotate(-135deg);margin-top:3px}
+    .api-index:not(.ix-closed){padding:0 6px 12px 14px}
+    .api-index:not(.ix-closed) #api-index-list{max-height:46vh;overflow:auto}
+  }
+  .api-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .api-card{border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+  .api-card:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+  .api-card h3{margin:0;font-size:1.16rem;font-weight:800}
+  .api-card .api-en{color:var(--ink-2);font-size:.86rem;font-weight:700}
+  .api-card .api-line{margin:0;color:var(--ink-2);font-size:.9rem}
+  .api-card .api-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
+  .api-card .api-count{font-weight:800;font-size:.82rem;color:var(--teal-deep)}
+  .api-flags{display:inline-flex;gap:4px;align-items:center}
+  .api-flags img{width:22px;height:15px;object-fit:cover;border-radius:3px;border:1px solid var(--line)}
+  .api-detail-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+  .api-detail-head h2{margin:0;font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:800}
+  .api-detail-head .api-en{color:var(--ink-2);font-weight:700;font-size:1rem}
+  .api-detail-head .api-line{margin:6px 0 0;color:var(--ink-2)}
+  .api-detail-head .api-rfq-btn{margin-inline-start:auto}
+  .api-back{border:0;background:none;font:inherit;font-weight:700;font-size:.85rem;color:var(--teal-deep);padding:0 0 10px;cursor:pointer}
+  .api-detail-body{display:grid;grid-template-columns:minmax(280px,1fr) 2fr;gap:26px;align-items:start}
+  .api-about h4,.api-mfrs h4{margin:0 0 10px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+  .api-about p{margin:0 0 12px;color:var(--ink-2)}
+  .api-grp{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .api-grp-h{display:flex;align-items:center;gap:9px;padding:10px 14px;background:var(--teal-soft);font-weight:800;font-size:.88rem}
+  .api-grp-h img{width:22px;height:15px;object-fit:cover;border-radius:3px;border:1px solid var(--line)}
+  .api-grp-h span.n{margin-inline-start:auto;font-weight:700;color:var(--ink-2);font-size:.8rem}
+  .api-mfr{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
+  .api-mono{width:34px;height:34px;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.78rem;flex:none}
+  .api-mfr .nm{font-weight:700;font-size:.92rem}
+  .api-mfr .nm em{font-style:normal;font-weight:700;font-size:.7rem;color:#7a4a00;background:#fff4e0;border:1px solid #e8a13a;border-radius:999px;padding:1px 7px;margin-inline-start:7px}
+  .api-badges{display:inline-flex;gap:5px;margin-inline-start:auto}
+  .api-badges i{font-style:normal;font-weight:800;font-size:.68rem;letter-spacing:.05em;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--teal-deep);background:var(--surface)}
+  .api-realcard{margin:6px 0 16px}
+  .api-realcard .cdL{max-width:none}
+  /* ---- light card variants (site palette) ---- */
+  .cdL{max-width:720px;margin:0 auto;border-radius:18px;padding:22px 24px 20px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 30px rgba(8,35,75,.08);color:var(--ink)}
+  .cdL-top{display:flex;align-items:flex-start;gap:16px}
+  .cdL-id{flex:1;min-width:0}
+  .cdL-name{margin:0;font-size:1.26rem;font-weight:800;color:var(--ink);line-height:1.3}
+  .cdL-sub{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:.84rem;font-weight:700;color:var(--ink-2);flex-wrap:wrap}
+  .cdL-sub img{width:21px;height:14px;border-radius:3px;object-fit:cover;border:1px solid var(--line)}
+  .cdL-badge{border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:800;background:var(--teal-soft);color:var(--teal-deep);border:1px solid var(--line)}
+  .cdL-dot{color:#b3c1d2;font-weight:800;font-size:.9rem;line-height:1}
+  /* deals mock: one quiet line under the button, ratings faint under it */
+  .cdL-deals{margin:9px 0 0;display:flex;flex-direction:column;gap:4px}
+  .dl-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .dl-deal{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:inherit;font-size:.76rem;font-weight:700;color:#8494a8;cursor:pointer}
+  .dl-deal:hover{color:var(--teal-deep)}
+  .dl-deal .dl-ico{width:15px;height:15px;border-radius:50%;border:1px solid #c6d0dc;color:#8494a8;display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;line-height:1;flex:none}
+  .dl-deal.on{color:var(--teal-deep)}
+  .dl-deal.on .dl-ico{border-color:var(--teal);color:#fff;background:var(--teal)}
+  .dl-count{font-size:.72rem;font-weight:700;color:#9aa8b8}
+  .dl-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.7rem;color:#9aa8b8}
+  .dl-rate{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .dl-lab{font-weight:700}
+  .dl-stars{display:inline-flex;gap:1px}
+  .dl-star{border:0;background:none;padding:0;font-size:.8rem;line-height:1;color:#cfd8e2;cursor:pointer}
+  .dl-star.on{color:#e0a92b}
+  .dl-src{font-size:.68rem;color:#a3b0bf}
+  .dl-note{font-size:.72rem;font-weight:700;color:var(--teal-deep);background:var(--teal-soft);border-radius:8px;padding:4px 8px;display:none}
+  .dl-note.on{display:inline-block;align-self:flex-start}
+  .cdL-mono{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font-weight:900;font-size:1.45rem;flex:none;letter-spacing:.02em}
+  .cdL-api{margin-top:16px;font-size:.8rem;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cdL-api b{color:var(--ink);font-size:1rem;font-weight:800}
+  .cdL-3{display:grid;grid-template-columns:repeat(3,1fr);border-radius:12px;padding:12px 6px;margin-top:16px}
+  .cdL-3 .st{text-align:center;padding:2px 8px}
+  .cdL-3 .st+.st{border-inline-start:1px solid rgba(10,30,60,.10)}
+  .cdL-3 .k{display:block;font-size:.71rem;font-weight:700}
+  .cdL-3 .v{display:block;margin-top:4px;font-size:.85rem;font-weight:800}
+  .cdL-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+  .cert{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:800;line-height:1.25;cursor:help}
+  .cert .ck{font-size:.68rem;opacity:.95}
+  .cert .q{font-size:.78rem;line-height:1;opacity:.85;margin-inline-start:1px}
+  .cert-ok{background:#1f8a5b;color:#fff;border:1.5px solid #1f8a5b}
+  .cert-no{background:#f4f8fc;color:#8b9aab;border:1.5px dashed #c2cede;font-weight:700}
+  .cert-legend{font-size:.76rem;font-weight:600;color:#7d8ea1;line-height:1.65;margin:0 0 12px}
+  .chLs{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:7px 14px;font-size:.86rem;font-weight:800}
+  .chLd{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:7px 14px;font-size:.86rem;font-weight:700;background:#fff;color:var(--ink-2);border:1.5px dashed #b9c6d8}
+  .cdL-sum{margin-top:14px;font-size:.84rem;font-weight:700;color:var(--ink-2);line-height:1.6}
+  .cdL-sum .sh{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:.7rem;vertical-align:-3px;margin-inline-end:7px}
+  .cdL-foot{margin-top:11px;font-size:.72rem;color:#7a8aa1;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cdL-foot a{color:var(--teal-deep);font-weight:700}
+  .cdL-btn{margin-top:16px;width:100%;border-radius:12px;padding:13px;font-weight:900;font-size:1rem;border:1.5px solid var(--teal);background:var(--teal);color:#fff}
+  /* option 1: site default - white + navy */
+  .st-a .cdL-mono{background:var(--teal);color:#fff}
+  .st-a .cdL-3{background:var(--teal-soft);border:1px solid var(--line)}
+  .st-a .cdL-3 .k{color:#6b7d95}
+  .st-a .cdL-3 .v{color:var(--ink)}
+  .st-a .chLs{background:var(--teal);color:#fff;border:1.5px solid var(--teal)}
+  .st-a .cdL-sum .sh{background:rgba(11,58,110,.10);color:var(--teal-deep)}
+  /* option 2: clinical green - white + green verified */
+  .st-b{border-top:3px solid var(--teal)}
+  .st-b .cdL-mono{background:#e9f6ee;color:#14663f;border:1px solid #b9dcc7}
+  .st-b .cdL-3{background:#fff;border:1px solid var(--line)}
+  .st-b .cdL-3 .k{color:#6b7d95}
+  .st-b .cdL-3 .v{color:var(--ink)}
+  .st-b .chLs{background:#1f8a5b;color:#fff;border:1.5px solid #1f8a5b}
+  .st-b .cdL-sum .sh{background:rgba(31,138,91,.12);color:#14663f}
+  /* option 3: tinted card, three separate stat tiles */
+  .st-c{background:#eef2f8;border-color:#ccd8e8;border-top:3px solid var(--teal)}
+  .st-c .cdL-mono{background:var(--teal);color:#fff}
+  .st-c .cdL-3{background:transparent;border:0;padding:0;gap:9px;grid-template-columns:repeat(3,1fr)}
+  .st-c .cdL-3 .st{background:#fff;border:1px solid #dbe3ee;border-radius:11px;padding:11px 8px}
+  .st-c .cdL-3 .st+.st{border-inline-start:1px solid #dbe3ee}
+  .st-c .cdL-3 .k{color:#6b7d95}
+  .st-c .cdL-3 .v{color:var(--ink)}
+  .st-c .chLs{background:var(--teal);color:#fff;border:1.5px solid var(--teal)}
+  .st-c .chLd{background:#fff;border-color:#c3d0e0}
+  .st-c .cdL-sum .sh{background:rgba(11,58,110,.10);color:var(--teal-deep)}
+  .cdL-sum .sh.warn{background:rgba(232,161,58,.18)!important;color:#8a4b00!important}
+  @media (max-width:720px){
+    .cdL{padding:18px 16px 16px;border-radius:16px}
+    .cdL-mono{width:60px;height:60px;border-radius:14px;font-size:1.2rem}
+    .cdL-name{font-size:1.08rem}
+    .cdL-3 .v{font-size:.78rem}
+    .cdL-3 .k{font-size:.66rem}
+  }
+  /* ---- dark card direction D1 (reference style) ---- */
+  .cdD1{max-width:720px;margin:0 auto;background:linear-gradient(180deg,#172a42,#101e31);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:22px 24px 20px;color:#eaf1f9;box-shadow:0 22px 54px rgba(6,18,34,.34)}
+  .cdD1-top{display:flex;align-items:flex-start;gap:16px}
+  .cdD1-id{flex:1;min-width:0}
+  .cdD1-name{margin:0;font-size:1.3rem;font-weight:800;color:#fff;line-height:1.3}
+  .cdD1-sub{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:.84rem;font-weight:700;color:#9fb6d0;flex-wrap:wrap}
+  .cdD1-sub img{width:21px;height:14px;border-radius:3px;object-fit:cover}
+  .cdD1-badge{border-radius:999px;padding:3px 11px;font-size:.74rem;font-weight:800;background:rgba(47,185,173,.16);color:#63e3d5;border:1px solid rgba(47,185,173,.38)}
+  .cdD1-badge.dist{background:rgba(255,255,255,.08);color:#c2d3e6;border-color:rgba(255,255,255,.20)}
+  .cdD1-mono{width:74px;height:74px;border-radius:18px;display:grid;place-items:center;font-weight:900;font-size:1.5rem;color:#fff;flex:none;letter-spacing:.02em}
+  .cdD1-api{margin-top:16px;font-size:.8rem;font-weight:700;color:#8fa8c4;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cdD1-api b{color:#fff;font-size:1rem;font-weight:800}
+  .cdD1-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+  .chS{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:7px 14px;font-size:.86rem;font-weight:800;background:#2fb9ad;color:#04262b;border:1.5px solid #2fb9ad}
+  .chD{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:7px 14px;font-size:.86rem;font-weight:700;background:transparent;color:#c9d8e8;border:1.5px dashed rgba(255,255,255,.34)}
+  .cdD1-sum{margin-top:14px;font-size:.84rem;font-weight:700;color:#a9c0d8;line-height:1.6}
+  .cdD1-sum .sh,.cdD2-sum .sh{width:18px;height:18px;border-radius:50%;background:rgba(47,185,173,.18);color:#63e3d5;display:inline-grid;place-items:center;font-size:.7rem;vertical-align:-3px;margin-inline-end:7px}
+  .cdD1-sum .sh.warn,.cdD2-sum .sh.warn{background:rgba(232,161,58,.18);color:#f0b45f}
+  .cdD1-foot{margin-top:11px;font-size:.72rem;color:#7d95b0;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cdD1-foot a{color:#9fb6d0;font-weight:700}
+  .cdD1-btn{margin-top:16px;width:100%;background:#2fb9ad;color:#04262b;border:none;border-radius:12px;padding:13px;font-weight:900;font-size:1rem}
+  .cdD1-3,.cdD2-3{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 6px}
+  .cdD1-3{margin-top:16px}
+  .cdD1-3 .st,.cdD2-3 .st{text-align:center;padding:2px 8px}
+  .cdD1-3 .st+.st,.cdD2-3 .st+.st{border-inline-start:1px solid rgba(255,255,255,.09)}
+  .cdD1-3 .k,.cdD2-3 .k{display:block;font-size:.71rem;font-weight:700;color:#8fa8c4}
+  .cdD1-3 .v,.cdD2-3 .v{display:block;margin-top:4px;font-size:.85rem;font-weight:800;color:#c9d8e8}
+  /* ---- dark card direction D2 (split, desktop) ---- */
+  .cdD2{max-width:980px;margin:0 auto;background:#132538;border:1px solid rgba(255,255,255,.10);border-radius:18px;color:#eaf1f9;box-shadow:0 18px 46px rgba(6,18,34,.32);display:grid;grid-template-columns:300px 1fr;overflow:hidden;position:relative}
+  .cdD2-strip{position:absolute;inset-inline:0;top:0;height:4px;background:#2fb9ad}
+  .cdD2-strip.warn{background:#e8a13a}
+  .cdD2-side{padding:24px 22px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:rgba(255,255,255,.035);border-inline-end:1px solid rgba(255,255,255,.08)}
+  .cdD2-mono{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:1.3rem;color:#fff}
+  .cdD2-name{margin:0;font-size:1.14rem;font-weight:800;color:#fff;line-height:1.3}
+  .cdD2-sub{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:#9fb6d0;flex-wrap:wrap}
+  .cdD2-sub img{width:20px;height:13px;border-radius:3px;object-fit:cover}
+  .cdD2-badge{align-self:flex-start;border-radius:999px;padding:3px 11px;font-size:.73rem;font-weight:800;background:rgba(47,185,173,.16);color:#63e3d5;border:1px solid rgba(47,185,173,.38)}
+  .cdD2-badge.dist{background:rgba(255,255,255,.08);color:#c2d3e6;border-color:rgba(255,255,255,.20)}
+  .cdD2-main{padding:24px 24px 20px;display:flex;flex-direction:column;gap:12px}
+  .cdD2-api{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .cdD2-api .k{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#7d95b0;font-weight:800}
+  .cdD2-api b{font-size:1.42rem;font-weight:800;color:#fff}
+  .cdD2-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:2px}
+  .cdD2-sum{font-size:.84rem;font-weight:700;color:#a9c0d8;line-height:1.6}
+  .cdD2-foot{margin-top:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.72rem;color:#7d95b0;padding-top:12px;border-top:1px solid rgba(255,255,255,.09)}
+  .cdD2-foot a{color:#9fb6d0;font-weight:700}
+  .cdD2-btn{margin-inline-start:auto;background:#2fb9ad;color:#04262b;border:none;border-radius:11px;padding:11px 22px;font-weight:900;font-size:.94rem}
+  @media (max-width:720px){
+    .cdD2{grid-template-columns:1fr}
+    .cdD2-side{border-inline-end:0;border-bottom:1px solid rgba(255,255,255,.08);flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}
+    .cdD2-side .cdD2-name{font-size:1.02rem}
+    .cdD2-main{padding:18px 18px 16px}
+    .cdD1{padding:18px 16px 16px;border-radius:16px}
+    .cdD1-mono{width:60px;height:60px;border-radius:14px;font-size:1.2rem}
+    .cdD1-name{font-size:1.1rem}
+    .cdD1-3 .v,.cdD2-3 .v{font-size:.78rem}
+    .cdD1-3 .k,.cdD2-3 .k{font-size:.66rem}
+  }
+  /* ---- card direction A: split panel ---- */
+  .cdA{max-width:1180px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:330px 1fr;box-shadow:0 18px 44px rgba(8,35,75,.10)}
+  .cdA-side{background:linear-gradient(160deg,#0b3a6e,#082a52);color:#fff;padding:28px 24px;display:flex;flex-direction:column;gap:13px}
+  .cdA-logo{width:66px;height:66px;border-radius:16px;background:#fff;color:#0b3a6e;display:grid;place-items:center;font-weight:900;font-size:1.32rem;letter-spacing:.04em}
+  .cdA-name{margin:0;font-size:1.26rem;font-weight:800;line-height:1.3}
+  .cdA-loc{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:#c8d8ee}
+  .cdA-loc img{width:22px;height:15px;border-radius:3px;object-fit:cover;border:1px solid rgba(255,255,255,.35)}
+  .cdA-role{align-self:flex-start;margin-top:auto;border-radius:999px;padding:6px 15px;font-size:.78rem;font-weight:800;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28)}
+  .cdA-main{padding:26px 28px;display:flex;flex-direction:column;gap:16px}
+  .cdA-api{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.9rem;color:var(--ink-2)}
+  .cdA-api b{font-size:1.28rem;color:var(--ink);font-weight:800}
+  .cdA-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cdA-tile{border:1px solid #cfe6d8;background:#f2faf5;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .cdA-tile .ic{width:30px;height:30px;border-radius:50%;background:#1f8a5b;color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+  .cdA-tile h6{margin:0;font-size:.95rem;font-weight:800;color:#0f5c3c}
+  .cdA-tile p{margin:3px 0 0;font-size:.8rem;font-weight:700;color:#3f6b55;line-height:1.45}
+  .cdA-claims{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:#f6f7f9;border:1px dashed #d3dae3;border-radius:12px;padding:10px 13px}
+  .cdA-claims .lbl{font-size:.7rem;font-weight:800;letter-spacing:.04em;color:#6b7d95;text-transform:uppercase}
+  .cdA-claims .val{font-size:.85rem;font-weight:700;color:#44597a}
+  .cdA-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:.78rem;color:var(--ink-2)}
+  .cdA-foot a{font-weight:700}
+  .cdA-foot .btn{margin-inline-start:auto}
+  /* ---- card direction B: register sheet ---- */
+  .cdB{max-width:1100px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(8,35,75,.07)}
+  .cdB-rule{height:5px;background:linear-gradient(90deg,#0b3a6e,#1f8a5b)}
+  .cdB-in{padding:22px 26px 20px;display:flex;flex-direction:column;gap:16px}
+  .cdB-head{display:flex;align-items:center;gap:14px}
+  .cdB-logo{width:52px;height:52px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.05rem;letter-spacing:.03em;flex:none}
+  .cdB-name{margin:0;font-size:1.16rem;font-weight:800;line-height:1.25}
+  .cdB-sub{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;color:var(--ink-2);margin-top:3px}
+  .cdB-sub img{width:20px;height:14px;border-radius:3px;object-fit:cover;border:1px solid var(--line)}
+  .cdB-role{margin-inline-start:auto;border:1.5px solid var(--teal);color:var(--teal-deep);border-radius:7px;padding:5px 13px;font-size:.76rem;font-weight:800;letter-spacing:.02em}
+  .cdB-apibar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--teal-soft);border-radius:10px;padding:11px 14px;font-size:.86rem;color:var(--ink-2)}
+  .cdB-apibar b{color:var(--ink);font-weight:800;font-size:1.05rem}
+  .cdB-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+  .cdB-tbl th{text-align:start;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#7a8aa1;font-weight:800;padding:0 10px 8px;border-bottom:1.5px solid var(--line)}
+  .cdB-tbl td{padding:12px 10px;border-bottom:1px solid #eef2f7;vertical-align:middle;font-weight:800;color:var(--ink);font-size:.9rem}
+  .cdB-tbl td.det{font-weight:600;color:var(--ink-2);font-size:.84rem}
+  .cdB-tbl tr.cl td{color:#6b7d95;font-weight:700}
+  .cdB-tbl tr.cl td:first-child{color:#7a8aa1;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+  .cdB-st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:800}
+  .cdB-st.ok{background:#e9f6ee;color:#14663f}
+  .cdB-st.cl{background:#f1f4f8;color:#5b6f8c}
+  .cdB-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px}
+  .cdB-foot a{font-weight:700}
+  .cdB-foot .btn{margin-inline-start:auto}
+  /* ---- card direction C: dark stat card ---- */
+  .cdC{max-width:1120px;margin:0 auto;border-radius:22px;padding:26px 28px 20px;background:radial-gradient(125% 150% at 88% -10%,#17518f 0%,#0a1f3d 58%,#071731 100%);color:#fff;box-shadow:0 24px 60px rgba(6,22,46,.35);position:relative;overflow:hidden}
+  .cdC-top{display:flex;align-items:center;gap:16px}
+  .cdC-logo{width:60px;height:60px;border-radius:16px;background:#fff;color:#0a1f3d;display:grid;place-items:center;font-weight:900;font-size:1.2rem;letter-spacing:.03em;flex:none}
+  .cdC-name{margin:0;font-size:1.32rem;font-weight:800;letter-spacing:-.01em}
+  .cdC-sub{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:#a9c1de;margin-top:3px}
+  .cdC-sub img{width:21px;height:14px;border-radius:3px;object-fit:cover}
+  .cdC-role{margin-inline-start:auto;border-radius:999px;padding:6px 15px;font-size:.78rem;font-weight:800;background:#1f8a5b;color:#fff}
+  .cdC-api{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+  .cdC-api .k{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8ba8ca;font-weight:800}
+  .cdC-api b{font-size:1.6rem;font-weight:800}
+  .cdC-api .pill{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;color:#cfe0f2}
+  .cdC-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .cdC-stat{border-radius:14px;padding:15px 17px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  .cdC-stat.ok{background:rgba(31,138,91,.16);border-color:rgba(70,200,140,.45)}
+  .cdC-stat .k{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:#9db6d4;font-weight:800}
+  .cdC-stat .n{margin-top:6px;font-size:1.5rem;font-weight:900;line-height:1.1;color:#eaf2fc}
+  .cdC-stat.ok .n{color:#5ee0a4}
+  .cdC-stat .s{margin-top:4px;font-size:.8rem;font-weight:800;color:#c7d8ec}
+  .cdC-stat.ok .s{color:#8ee8bb}
+  .cdC-stat .d{margin-top:3px;font-size:.74rem;font-weight:600;color:#8ba8ca}
+  .cdC-wm{position:absolute;inset-inline-start:-30px;top:-40px;font-size:330px;font-weight:900;letter-spacing:-.04em;color:#fff;opacity:.045;line-height:1;pointer-events:none;user-select:none}
+  .cdC-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:.76rem;color:#9db6d4}
+  .cdC-foot a{color:#cfe0f2;font-weight:700}
+  .cdC-foot .btn{margin-inline-start:auto;background:#fff;color:#0a1f3d;border-color:#fff}
+  .mc-wrap{max-width:720px;margin:0 auto}
+  .mc{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+  .mc-top{display:flex;align-items:center;gap:14px}
+  .mc-logo{width:52px;height:52px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.02rem;letter-spacing:.02em;flex:none}
+  .mc-id{min-width:0}
+  .mc-name{margin:0;font-size:1.1rem;font-weight:800;line-height:1.25}
+  .mc-sub{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:.84rem;font-weight:700;margin-top:2px}
+  .mc-sub img{width:20px;height:14px;object-fit:cover;border-radius:3px;border:1px solid var(--line)}
+  .mc-role{margin-inline-start:auto;border-radius:999px;font-weight:800;font-size:.74rem;padding:5px 12px;white-space:nowrap;background:var(--teal-soft);color:var(--teal-deep);border:1px solid var(--line)}
+  .mc-role.dist{background:#eef1f5;color:#44597a}
+  .mc-api{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px;flex-wrap:wrap}
+  .mc-api b{color:var(--ink);font-weight:800}
+  .mc-grp{display:flex;flex-direction:column;gap:7px}
+  .mc-grp h5{margin:0;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:800}
+  .mc-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .mc-chip{display:inline-flex;align-items:flex-start;gap:7px;border-radius:10px;padding:7px 11px;font-size:.82rem;font-weight:800;border:1px solid}
+  .mc-chip.ok{background:#e9f6ee;border-color:#b9dcc7;color:#14663f}
+  .mc-chip.no{background:#fdf1e6;border-color:#eed4b6;color:#8a4b00}
+  .mc-chip.cl{background:#f4f6f8;border-color:var(--line);color:#44597a}
+  .mc-chip .tick{font-weight:900}
+  .mc-chip small{display:block;font-weight:700;opacity:.85;font-size:.72rem}
+  .mc-note{margin:0;font-size:.82rem;color:var(--ink-2);background:var(--teal-soft);border-radius:10px;padding:9px 11px}
+  .mc-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:13px;font-size:.78rem;color:var(--ink-2)}
+  .mc-foot a{font-weight:700}
+  .mc-foot .btn{margin-inline-start:auto}
+  .api-rfq{position:fixed;inset:0;background:rgba(8,26,52,.45);display:flex;align-items:center;justify-content:center;z-index:80;padding:20px}
+  .api-rfq-card{background:var(--surface);border-radius:18px;width:min(560px,100%);box-shadow:0 20px 60px rgba(8,35,75,.25);overflow:hidden}
+  .api-rfq-h{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .api-rfq-h h3{margin:0;font-size:1.05rem;font-weight:800}
+  .api-rfq-h button{margin-inline-start:auto;border:0;background:none;font-size:1.4rem;line-height:1;padding:0 4px;color:var(--ink-2)}
+  .api-rfq-b{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .api-rfq-b label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;font-weight:700;color:var(--ink-2)}
+  .api-rfq-b label.full{grid-column:1 / -1}
+  .api-rfq-b input,.api-rfq-b select,.api-rfq-b textarea{font:inherit;font-size:.9rem;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+  .api-rfq-b textarea{min-height:64px;resize:vertical}
+  .api-rfq-f{grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin-top:4px}
+  .api-rfq-msg{grid-column:1 / -1;margin:0;font-size:.85rem;font-weight:700;color:var(--teal-deep);background:var(--teal-soft);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+  @media(max-width:1100px){.api-layout{grid-template-columns:1fr}.api-index{position:static;max-height:none}.api-grid{grid-template-columns:1fr}.api-detail-body{grid-template-columns:1fr}}
+  .pl-offer{background:var(--teal-soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 18px;font-weight:700;font-size:.9rem;color:var(--ink)}
+  .pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pl-card{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+  .pl-card.feat{border-color:var(--teal);box-shadow:var(--shadow)}
+  .pl-tag{align-self:flex-start;background:var(--teal-soft);color:var(--teal-deep);font-weight:800;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .pl-card.feat .pl-tag{background:var(--teal);color:#fff}
+  .pl-name{margin:0;font-size:1.12rem;font-weight:800}
+  .pl-price{margin:0;font-size:1.45rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .pl-price small{display:block;font-size:.78rem;font-weight:700;color:var(--ink-2);letter-spacing:0;margin-top:2px}
+  .pl-aud{margin:0;color:var(--ink-2);font-size:.88rem}
+  .pl-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .pl-list li{position:relative;padding-inline-start:20px;font-size:.88rem}
+  .pl-list li:before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--teal);font-weight:800}
+  .pl-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--ink-2);font-size:.8rem}
+  .pl-h3{font-size:1.12rem;font-weight:800;margin:26px 0 12px}
+  .pl-tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+  .pl-tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
+  .pl-tbl th,.pl-tbl td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line)}
+  .pl-tbl thead th{background:var(--teal-soft);font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+  .pl-tbl tbody tr:last-child td{border-bottom:0}
+  .pl-tbl td.y{color:var(--teal);font-weight:800}
+  .pl-tbl td.n{color:#9aa8bd}
+  .pl-cta{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  @media(max-width:860px){.pl-grid{grid-template-columns:1fr}}
   .lay-list{grid-template-columns:1fr !important;max-width:820px}
   @media (max-width:520px){ .lay-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px} .lay-grid .card .bd{padding:10px} }
   .lay-grid.admin-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -641,6 +997,7 @@
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#news" data-i18n="nav_news">News</a>
+      <a href="#plans" data-i18n="nav_plans">Plans</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
   </div>
@@ -901,23 +1258,38 @@
 
 
 
-  <!-- APIS -->
+  <!-- APIS (draft preview, sample manufacturer data) -->
   <section id="apis">
     <div class="wrap">
       <div class="sec-head">
         <div>
           <h2 data-i18n="api_h">APIs &amp; raw materials</h2>
-          <p data-i18n="api_p">Real powder, named sellers, and prices quoted in USD. Filter sellers by country to compare India, China, Egypt and more.</p>
+          <p data-i18n="api_p">Search by material name, filter by country of manufacture, and request a quote.</p>
         </div>
-        <div class="api-tools">
-          <label for="api-country" class="mini" data-i18n="api_filter">Seller country</label>
-          <select id="api-country">
-            <option value="all" data-i18n="api_all">All countries</option>
-          </select>
+        <span class="api-draft" data-i18n="api_draft">Draft for review</span>
+      </div>
+      <p class="api-disc" data-i18n="api_disc">Pharmandi is an introduction and contact platform. It is not a party to any sale or contract.</p>
+
+      <div class="api-searchrow">
+        <div class="api-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input id="api-q" type="search" data-i18n-ph="api_search_ph" placeholder="Search by API name, Arabic or English" autocomplete="off" />
+          <div class="api-sugg" id="api-sugg" style="display:none"></div>
+        </div>
+        <div class="api-dd" id="api-dd">
+          <button type="button" class="api-dd-btn" id="api-dd-btn" aria-haspopup="listbox" aria-expanded="false" onclick="event.stopPropagation();apiDdOpen()"><span class="lbl">كل الدول</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="api-dd-menu" id="api-dd-menu" role="listbox"></div>
         </div>
       </div>
-      <div class="grid3" id="api-grid"></div>
+
+      <div class="api-layout">
+        <aside class="api-index ix-closed"><button type="button" class="ix-toggle" aria-expanded="false" onclick="apiIxToggle()"><span data-i18n="api_index">All APIs</span><i class="ix-chev" aria-hidden="true"></i></button><h4 data-i18n="api_index">All APIs</h4><div id="api-index-list"></div></aside>
+        <div class="api-main"><div class="api-grid" id="api-grid"></div></div>
+      </div>
+
+      <div id="api-detail" style="display:none"></div>
     </div>
+    <div id="api-rfq" class="api-rfq" style="display:none"><div class="api-rfq-card" id="api-rfq-card"></div></div>
   </section>
 
   <!-- R&D -->
@@ -969,6 +1341,16 @@
     <div class="wrap">
       <div class="sec-head"><div><h2 data-i18n="contact_h">Contact us</h2><p data-i18n="contact_p">Questions, partnerships or listing your company? Email us:</p></div></div>
       <p><a class="foot-mail" href="mailto:pharmandi9@gmail.com" dir="ltr">pharmandi9@gmail.com</a></p>
+    </div>
+  </section>
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 data-i18n="plans_h">Plans</h2><p data-i18n="plans_p">Yearly plans for companies. Prices in Egyptian pounds.</p></div></div>
+      <div class="pl-offer" id="pl-offer"></div>
+      <div class="pl-grid" id="pl-grid"></div>
+      <h3 class="pl-h3" data-i18n="plans_what_h">What each plan includes</h3>
+      <div id="pl-tbl"></div>
+      <div class="pl-cta"><a class="btn" href="#companies" data-i18n="plans_cta">Create a company profile</a><span class="mini" data-i18n="plans_cta_note">Plans are chosen after the company profile is created.</span></div>
     </div>
   </section>
 </main>
@@ -1242,7 +1624,10 @@ var COUNTRIES = [
   {code:'ch', en:'Switzerland', de:'Schweiz', ar:'سويسرا'},
   {code:'jp', en:'Japan', de:'Japan',       ar:'اليابان'},
   {code:'kr', en:'South Korea', de:'Südkorea', ar:'كوريا الجنوبية'},
-  {code:'es', en:'Spain', de:'Spanien',       ar:'إسبانيا'}
+  {code:'es', en:'Spain', de:'Spanien',       ar:'إسبانيا'},
+  {code:'fr', en:'France', de:'Frankreich',    ar:'فرنسا'},
+  {code:'pl', en:'Poland', de:'Polen',         ar:'بولندا'},
+  {code:'pt', en:'Portugal', de:'Portugal',    ar:'البرتغال'}
 ];
 function countryName(c){ return c[LANG] || c.en; }
 var DE_C={"Egypt": "\u00c4gypten", "Saudi Arabia": "Saudi-Arabien", "UAE": "Vereinigte Arabische Emirate", "Qatar": "Katar", "Italy": "Italien", "Jordan": "Jordanien", "Oman": "Oman", "Kuwait": "Kuwait", "Bahrain": "Bahrain", "Morocco": "Marokko", "Algeria": "Algerien", "Tunisia": "Tunesien", "Turkey": "T\u00fcrkei", "Germany": "Deutschland", "Switzerland": "Schweiz", "India": "Indien"};
@@ -1714,7 +2099,17 @@ function itInit(){
 Object.assign(I18N.en,{qc_p:'QC laboratory and in-process control instruments, by country, brand and model.',qc_step_proc:'Test type',qc_search:'Search a brand or instrument',qc_proc_all:'All test types',qc_part_inst:'Complete instrument',qc_part_note:'This maker has no part list shown here, so only complete instruments are listed.',qc_official:'Official page',qc_none:'No brand or instrument matches your search.'});
 Object.assign(I18N.ar,{qc_p:'أجهزة معامل مراقبة الجودة وأجهزة التحكم أثناء التصنيع (IPC)، حسب الدولة والماركة والموديل.',qc_step_proc:'نوع الفحص',qc_search:'ابحث عن ماركة أو جهاز',qc_proc_all:'كل أنواع الفحص',qc_part_inst:'جهاز كامل',qc_part_note:'هذا المصنّع ليس له قائمة قطع معروضة هنا، فنعرض الأجهزة الكاملة فقط.',qc_official:'الصفحة الرسمية',qc_none:'مفيش ماركة أو جهاز مطابق لبحثك.'});
 Object.assign(I18N.en,{qc_dist_chip:'Authorized distributors',qc_dist_note:'Only distributors the brand itself names for Egypt. Each entry links to the brand page that says so.',qc_dist_site:'Distributor website',qc_dist_src:'Confirmed on the site of'});
+Object.assign(I18N.en,{plans_h:'Plans',plans_p:'Yearly plans for companies. Prices in Egyptian pounds.',nav_plans:'Plans',plans_offer:'Launch offer for the first 100 companies: 30% off Normal, 50% off Premium and Plus, on the first period of the subscription.',plans_what_h:'What each plan includes',plans_feature:'Feature',plans_cta:'Create a company profile',plans_cta_note:'Plans are chosen after the company profile is created.'});
+Object.assign(I18N.en,{api_h:'APIs & raw materials',api_p:'Search by material name, filter by country of manufacture, and request a quote.',api_draft:'Draft for review',api_sample_t:'Sample data',api_sample_note:'Manufacturer names and counts on this page are sample data, not real companies. The API names themselves are real.',api_sample_note_short:'Manufacturer entries on this page are sample data for the preview.',api_search_ph:'Search by API name, Arabic or English',api_index:'All APIs',api_rfq:'Request a quote',api_back:'All APIs',api_about:'About this API',api_by_country:'Suppliers by country',api_sample_chip:'sample',api_disc:'Pharmandi is an introduction and contact platform. It is not a party to any sale or contract.',api_no_sup:'No verified supplier in the register for this material yet.',sup_role:'Supplier',role_mfr:'Manufacturer',role_sup:'Supplier',rfq_dest:'This request goes to the Pharmandi inbox:',rfq_to:'To',rfq_cc:'Copy to',rfq_cc_note:'Pharmandi gets a copy so requests can be counted.',rfq_nomail:'address not collected yet',cert_legend:'Green: verified in an official register · Grey: not checked yet, or not found in the register we checked. Grey does not mean the company does not hold it. For GMP, green means the site was inspected for this substance, not a guarantee for the current batch.',deal_done:'Deal done',deal_none:'none yet',rate_speed:'Reply speed',rate_ease:'Ease of dealing',ask_mfr:'Ask the manufacturer',ask_sup:'Ask the supplier',deal_src:'Reported by buyers · preview, nothing is stored',dl_preview:'Preview only: nothing was saved.',api_qty:'Quantity',api_unit:'Unit',api_kg:'kg',api_ton:'ton',api_spec:'Spec / grade',api_src:'Source country',api_notes:'Notes',api_send:'Send request',api_sent:'Preview only: the request was not sent',api_close:'Close',api_all:'All countries',api_none:'No match. Try another spelling.'});
+Object.assign(I18N.en,{mc_api:'API',mc_checked:'Checked in the register',mc_claimed:'Per the company, not checked'});
+Object.assign(I18N.en,{mc_checked_no:'Checked in the register, nothing found'});
+Object.assign(I18N.en,{cd_cert:'Certificate',cd_status:'Status',cd_details:'Details',mc_claimed_short:'Claimed',cd_other:'Other registers'});
 Object.assign(I18N.ar,{qc_dist_chip:'الموزعون المعتمدون',qc_dist_note:'فقط الموزعون الذين تذكرهم الماركة نفسها في مصر. كل بند يرتبط بصفحة الماركة التي تذكره.',qc_dist_site:'موقع الموزّع',qc_dist_src:'مؤكد على موقع'});
+Object.assign(I18N.ar,{plans_h:'الباقات',plans_p:'باقات سنوية للشركات. الأسعار بالجنيه المصري.',nav_plans:'الباقات',plans_offer:'عرض إطلاق لأول 100 شركة: خصم 30% على عادي، و50% على بريميوم وبلس، على أول فترة من الاشتراك.',plans_what_h:'كل باقة بتاخد إيه',plans_feature:'الميزة',plans_cta:'اعمل ملف شركة',plans_cta_note:'الباقة بتتحدد بعد ما ملف الشركة يتعمل.'});
+Object.assign(I18N.ar,{api_h:'المواد الخام (APIs)',api_p:'ابحث باسم المادة الخام، وفلتر بدولة التصنيع، واطلب عرض سعر.',api_draft:'مسودة للمراجعة',api_sample_t:'بيانات تجريبية',api_sample_note:'أسماء المصنّعين والأعداد في الصفحة دي بيانات تجريبية، مش شركات حقيقية. أسماء المواد الخام نفسها حقيقية.',api_sample_note_short:'بيانات المصنّعين هنا تجريبية للمعاينة.',api_search_ph:'ابحث باسم المادة الخام، عربي أو إنجليزي',api_index:'كل المواد',api_rfq:'اطلب عرض سعر',api_back:'كل المواد',api_about:'عن المادة',api_by_country:'الموردون حسب الدولة',api_sample_chip:'عينة',api_disc:'فارماندي منصة تعريف وتواصل بين الموردين والمشترين، وليست طرفًا في أي بيع أو تعاقد.',api_no_sup:'مفيش مورد متحقّق في السجل للمادة دي لحد الآن.',sup_role:'مورد',role_mfr:'مصنع',role_sup:'مورد',rfq_dest:'الطلب ده بيروح على بريد فارماندي:',rfq_to:'إلى',rfq_cc:'نسخة إلى',rfq_cc_note:'فارماندي بتاخد نسخة لحساب عدد الطلبات.',rfq_nomail:'البريد لسه ما اتجمعش',cert_legend:'أخضر: متحقّق من سجل رسمي · رمادي: لسه ما اتفحصش، أو مش لاقينه في السجل اللي فحصناه. الرمادي مش معناه إن الشركة مش حاصل عليها. وفي GMP، الأخضر معناه إن الموقع اتفتّش للمادة دي، مش ضمان لدُفعة النهاردة.',deal_done:'تمت صفقة',deal_none:'لسه مفيش',rate_speed:'سرعة الرد',rate_ease:'سهولة التعامل',ask_mfr:'اسأل المصنع',ask_sup:'اسأل المورد',deal_src:'بتقييم المشترين · معاينة، مفيش حفظ',dl_preview:'دي معاينة: ما اتسجلش حاجة.',api_qty:'الكمية',api_unit:'الوحدة',api_kg:'كجم',api_ton:'طن',api_spec:'المواصفة / الدرجة',api_src:'دولة المصدر',api_notes:'ملاحظات',api_send:'ابعت الطلب',api_sent:'دي معاينة: الطلب ما اتبعتش',api_close:'إغلاق',api_all:'كل الدول',api_none:'مفيش نتيجة. جرّب كتابة تانية.'});
+Object.assign(I18N.ar,{mc_api:'المادة',mc_checked:'متحقَّق منه في السجل',mc_claimed:'حسب الشركة، مش متحقَّق منه'});
+Object.assign(I18N.ar,{mc_checked_no:'اتفحص في السجل، ومفيش نتيجة'});
+Object.assign(I18N.ar,{cd_cert:'الشهادة',cd_status:'الحالة',cd_details:'التفاصيل',mc_claimed_short:'حسب الشركة',cd_other:'شهادات تانية'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -1727,7 +2122,7 @@ function applyLang(){
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); if(I18N[LANG][k2]) ph[j].setAttribute('placeholder', I18N[LANG][k2]); }
   renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
-  renderCompanies(); renderJobs(); renderApiCountryOptions(); renderApis(); renderNews(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
+  renderCompanies(); renderJobs(); renderApis(); renderNews(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 var LANGS=[['en','English','gb'],['ar','العربية','eg'],['de','Deutsch','de'],['it','Italiano','it']];
 function langFlag(l){ return '<img class="lflag" src="flags/'+l[2]+'.svg" alt="" width="22" height="16" />'; }
@@ -2350,35 +2745,551 @@ function renderJobs(){
     openApply(JOBS[parseInt(this.getAttribute('data-apply'),10)]);
   });
 }
-function renderApiCountryOptions(){
-  var sel=document.getElementById('api-country'); var cur=sel.value||'all';
-  var used={}; APIS.forEach(function(a){ a.sellers.forEach(function(s){ used[s[0]]=true; }); });
-  var html='<option value="all">'+t('api_all')+'</option>';
-  COUNTRIES.forEach(function(c){ if(used[c.code]) html+='<option value="'+c.code+'">'+countryName(c)+'</option>'; });
-  sel.innerHTML=html; sel.value = (cur==='all'||used[cur]) ? cur : 'all';
+/* ================= APIs DRAFT (sample manufacturer data) ================= */
+var APIX=[
+ {id:'paracetamol',en:'Paracetamol',ar:'باراسيتامول',line:{en:'Analgesic and antipyretic',ar:'مسكن وخافض للحرارة'},mf:[['in',2]]},
+ {id:'metformin',en:'Metformin',ar:'ميتفورمين',line:{en:'Type 2 diabetes, first line',ar:'علاج السكري من النوع الثاني، الخيار الأول'},mf:[['in',3],['cn',1]]},
+ {id:'atorvastatin',en:'Atorvastatin',ar:'أتورفاستاتين',line:{en:'Statin for cholesterol',ar:'خافض للكوليسترول (ستاتين)'},mf:[['in',2]]},
+ {id:'ibuprofen',en:'Ibuprofen',ar:'إيبوبروفين',line:{en:'Anti-inflammatory painkiller',ar:'مسكن ومضاد للالتهاب'},mf:[['in',1],['us',1]]},
+ {id:'amoxicillin',en:'Amoxicillin',ar:'أموكسيسيلين',line:{en:'Broad-spectrum penicillin antibiotic',ar:'مضاد حيوي واسع المجال (بنسلين)'},mf:[['it',1]]},
+ {id:'azithromycin',en:'Azithromycin',ar:'أزيثرومايسين',line:{en:'Macrolide antibiotic',ar:'مضاد حيوي ماكروليد'},mf:[['in',1]]},
+ {id:'ciprofloxacin',en:'Ciprofloxacin',ar:'سيبروفلوكساسين',line:{en:'Fluoroquinolone antibiotic',ar:'مضاد حيوي فلوروكينولون'},mf:[['in',2]]},
+ {id:'diclofenac',en:'Diclofenac',ar:'ديكلوفيناك',line:{en:'Anti-inflammatory painkiller',ar:'مضاد للالتهاب ومسكن'},mf:[['in',1],['it',1]]},
+ {id:'aspirin',en:'Aspirin',ar:'أسبرين',line:{en:'Analgesic and antiplatelet',ar:'مسكن ومضاد لتجلط الصفائح'},mf:[['in',1]]},
+ {id:'omeprazole',en:'Omeprazole',ar:'أوميبرازول',line:{en:'Proton pump inhibitor',ar:'مثبط مضخة البروتون لعلاج الحموضة'},mf:[['in',1]]},
+ {id:'pantoprazole',en:'Pantoprazole',ar:'بانتوبرازول',line:{en:'Proton pump inhibitor',ar:'مثبط مضخة البروتون'},mf:[['in',2]]},
+ {id:'esomeprazole',en:'Esomeprazole',ar:'إيزوميبرازول',line:{en:'Proton pump inhibitor',ar:'مثبط مضخة البروتون'},mf:[['in',3],['fr',1]]},
+ {id:'amlodipine',en:'Amlodipine',ar:'أملوديبين',line:{en:'Blood pressure, calcium channel blocker',ar:'خافض لضغط الدم (حاصر كالسيوم)'},mf:[['in',1]]},
+ {id:'losartan',en:'Losartan',ar:'لوسارتان',line:{en:'Blood pressure, ARB',ar:'خافض لضغط الدم (حاصر أنجيوتنسين)'},mf:[['in',3],['cn',1]]},
+ {id:'valsartan',en:'Valsartan',ar:'فالسارتان',line:{en:'Blood pressure, ARB',ar:'خافض لضغط الدم (حاصر أنجيوتنسين)'},mf:[['in',2],['cn',1]]},
+ {id:'enalapril',en:'Enalapril',ar:'إنالابريل',line:{en:'Blood pressure, ACE inhibitor',ar:'خافض لضغط الدم (مثبط ACE)'},mf:[['cn',1]]},
+ {id:'metoprolol',en:'Metoprolol',ar:'ميتوبرولول',line:{en:'Beta blocker for heart and pressure',ar:'حاصر بيتا للقلب والضغط'},mf:[['in',4]]},
+ {id:'bisoprolol',en:'Bisoprolol',ar:'بيسوبرولول',line:{en:'Beta blocker',ar:'حاصر بيتا'},mf:[['in',1]]},
+ {id:'furosemide',en:'Furosemide',ar:'فوروسيميد',line:{en:'Loop diuretic',ar:'مدر للبول'},mf:[['it',1],['fr',1]]},
+ {id:'hydrochlorothiazide',en:'Hydrochlorothiazide',ar:'هيدروكلورثيازيد',line:{en:'Thiazide diuretic',ar:'مدر للبول (ثيازيد)'},mf:[['in',3],['pl',1]]},
+ {id:'clopidogrel',en:'Clopidogrel',ar:'كلوبيدوغريل',line:{en:'Antiplatelet',ar:'مضاد لتجلط الصفائح'},mf:[['in',3]]},
+ {id:'warfarin',en:'Warfarin',ar:'وارفارين',line:{en:'Anticoagulant',ar:'مضاد للتجلط'},mf:[['in',1]]},
+ {id:'rosuvastatin',en:'Rosuvastatin',ar:'رسيوفاستاتين',line:{en:'Statin for cholesterol',ar:'خافض للكوليسترول (ستاتين)'},mf:[['in',3]]},
+ {id:'simvastatin',en:'Simvastatin',ar:'سيمفاستاتين',line:{en:'Statin for cholesterol',ar:'خافض للكوليسترول (ستاتين)'},mf:[['in',1]]},
+ {id:'glimepiride',en:'Glimepiride',ar:'جليميبرايد',line:{en:'Diabetes, sulfonylurea',ar:'خافض لسكر الدم (سلفونيل يوريا)'},mf:[['fr',1]]},
+ {id:'sitagliptin',en:'Sitagliptin',ar:'سيتاغلبتين',line:{en:'Diabetes, DPP-4 inhibitor',ar:'خافض لسكر الدم (مثبط DPP-4)'},mf:[['cn',2],['in',1]]},
+ {id:'levothyroxine',en:'Levothyroxine',ar:'ليفوثيروكسين',line:{en:'Thyroid hormone',ar:'هرمون الغدة الدرقية'},mf:[['in',1]]},
+ {id:'prednisolone',en:'Prednisolone',ar:'بريدنيزولون',line:{en:'Corticosteroid',ar:'كورتيزون'},mf:[['de',1],['fr',1]]},
+ {id:'dexamethasone',en:'Dexamethasone',ar:'ديكساميثازون',line:{en:'Corticosteroid',ar:'كورتيزون'},mf:[['de',1],['fr',1]]},
+ {id:'hydrocortisone',en:'Hydrocortisone',ar:'هيدروكورتيزون',line:{en:'Corticosteroid',ar:'كورتيزون'},mf:[['fr',1]]},
+ {id:'cetirizine',en:'Cetirizine',ar:'سيتريزين',line:{en:'Antihistamine',ar:'مضاد للحساسية'},mf:[['in',3]]},
+ {id:'loratadine',en:'Loratadine',ar:'لوراتادين',line:{en:'Antihistamine',ar:'مضاد للحساسية'},mf:[['in',1]]},
+ {id:'montelukast',en:'Montelukast',ar:'مونتيلوكاست',line:{en:'Asthma, leukotriene blocker',ar:'لعلاج الربو (حاصر ليكوترين)'},mf:[['in',2]]},
+ {id:'salbutamol',en:'Salbutamol',ar:'سالبوتامول',line:{en:'Bronchodilator',ar:'موسع للشعب'},mf:[['in',1],['it',1]]},
+ {id:'sildenafil',en:'Sildenafil',ar:'سيلدينافيل',line:{en:'PDE5 inhibitor',ar:'لعلاج ضعف الانتصاب وضغط الشريان الرئوي'},mf:[['cn',1],['pl',1]]},
+ {id:'tadalafil',en:'Tadalafil',ar:'تادالافيل',line:{en:'PDE5 inhibitor',ar:'لعلاج ضعف الانتصاب وضغط الشريان الرئوي'},mf:[['in',2],['cn',1],['pl',1]]},
+ {id:'metronidazole',en:'Metronidazole',ar:'مترونيدازول',line:{en:'Antiprotozoal and anaerobic antibiotic',ar:'مضاد للطفيليات والبكتيريا اللاهوائية'},mf:[['in',4],['cn',3],['eg',1]]},
+ {id:'fluconazole',en:'Fluconazole',ar:'فلوكونازول',line:{en:'Antifungal',ar:'مضاد للفطريات'},mf:[['in',4],['cn',2],['es',1]]},
+ {id:'aciclovir',en:'Aciclovir',ar:'آسيكلوفير',line:{en:'Antiviral (herpes)',ar:'مضاد للفيروسات (هربس)'},mf:[['it',1]]},
+ {id:'doxycycline',en:'Doxycycline',ar:'دوكسيسايكلين',line:{en:'Tetracycline antibiotic',ar:'مضاد حيوي تتراسيكلين'},mf:[['in',4],['cn',3],['eg',1]]},
+ {id:'albendazole',en:'Albendazole',ar:'ألبيندازول',line:{en:'Anthelmintic',ar:'مضاد للديدان'},mf:[['in',3],['cn',3],['eg',1]]},
+ {id:'ivermectin',en:'Ivermectin',ar:'إيفيرمكتين',line:{en:'Antiparasitic',ar:'مضاد للطفيليات'},mf:[['pt',1]]},
+ {id:'ondansetron',en:'Ondansetron',ar:'أوندانسيترون',line:{en:'Antiemetic',ar:'مضاد للقيء'},mf:[['in',3]]},
+ {id:'metoclopramide',en:'Metoclopramide',ar:'ميتوكلوبراميد',line:{en:'Antiemetic and motility',ar:'مضاد للقيء ومنظم للحركة'},mf:[['in',3],['cn',2],['eg',1]]},
+ {id:'tramadol',en:'Tramadol',ar:'ترامادول',line:{en:'Opioid analgesic',ar:'مسكن أفيوني'},mf:[['in',1]]},
+ {id:'gabapentin',en:'Gabapentin',ar:'غابابنتين',line:{en:'Neuropathic pain and epilepsy',ar:'لعلاج آلام الأعصاب والصرع'},mf:[['in',1]]},
+ {id:'pregabalin',en:'Pregabalin',ar:'بريغابالين',line:{en:'Neuropathic pain and epilepsy',ar:'لعلاج آلام الأعصاب والصرع'},mf:[['in',3],['cn',1]]},
+ {id:'sertraline',en:'Sertraline',ar:'سيرترالين',line:{en:'SSRI antidepressant',ar:'مضاد للاكتئاب (SSRI)'},mf:[['in',1]]},
+ {id:'fluoxetine',en:'Fluoxetine',ar:'فلوكسيتين',line:{en:'SSRI antidepressant',ar:'مضاد للاكتئاب (SSRI)'},mf:[['in',2],['it',1]]},
+ {id:'carbamazepine',en:'Carbamazepine',ar:'كاربامازيبين',line:{en:'Antiepileptic',ar:'مضاد للصرع'},mf:[['in',1],['cn',1],['pl',1]]},
+ {id:'levetiracetam',en:'Levetiracetam',ar:'ليفيتيراسيتام',line:{en:'Antiepileptic',ar:'مضاد للصرع'},mf:[['in',3],['cn',1]]}
+];
+var SUPPLIERS=[{"n":"Dr. Reddy's Laboratories (API business)","api":"atorvastatin","c":"in","made":1,"cep":"CEP 2020-092","dmf":"DMF 18468 · 19997 · 21125","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Dr. Reddy's Laboratories (API business)","api":"esomeprazole","c":"in","made":1,"cep":"CEP 2012-395","dmf":"DMF 23994 · 25858 · 28127","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Dr. Reddy's Laboratories (API business)","api":"levetiracetam","c":"in","made":1,"cep":"CEP 2011-084","dmf":"DMF 16966","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Dr. Reddy's Laboratories (API business)","api":"clopidogrel","c":"in","made":1,"cep":"CEP 2021-052","dmf":"DMF 16090 · 35506","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Dr. Reddy's Laboratories (API business)","api":"ondansetron","c":"in","made":1,"cep":"CEP 2005-071","dmf":"DMF 15436 · 16320","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Dr. Reddy's Laboratories (API business)","api":"cetirizine","c":"in","made":1,"cep":"CEP 2009-206","dmf":"DMF 18395","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Dr. Reddy's Laboratories (API business)","api":"fluoxetine","c":"in","made":1,"cep":"CEP 1999-171","dmf":"DMF 13069","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Dr. Reddy's Laboratories (API business)","api":"montelukast","c":"in","made":1,"cep":"CEP 2012-115","dmf":"DMF 24516","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"IOL Chemicals and Pharmaceuticals Ltd","api":"paracetamol","c":"in","made":1,"cep":"CEP 2022-085","dmf":"DMF 37336","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"IOL Chemicals and Pharmaceuticals Ltd","api":"ibuprofen","c":"in","made":1,"cep":"CEP 2008-316","dmf":"DMF 22431","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"IOL Chemicals and Pharmaceuticals Ltd","api":"metformin","c":"in","made":1,"cep":"CEP 2013-188","dmf":"DMF 27139 · 35265","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"IOL Chemicals and Pharmaceuticals Ltd","api":"pantoprazole","c":"in","made":1,"cep":"CEP 2021-427","dmf":"DMF 36375","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"IOL Chemicals and Pharmaceuticals Ltd","api":"losartan","c":"in","made":1,"cep":"CEP 2022-380","dmf":"DMF 37106","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"IOL Chemicals and Pharmaceuticals Ltd","api":"levetiracetam","c":"in","made":1,"cep":"CEP 2021-343","dmf":"DMF 36374","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"IOL Chemicals and Pharmaceuticals Ltd","api":"clopidogrel","c":"in","made":1,"cep":"CEP 2019-006","dmf":"DMF 36534","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Farmson Basic Drugs Pvt Ltd","api":"paracetamol","c":"in","made":1,"cep":"CEP 2002-020","dmf":"DMF 35240","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Aarti Drugs Ltd","api":"diclofenac","c":"in","made":1,"cep":"CEP 2021-246","dmf":"","cl":["USDMF"],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Aarti Drugs Ltd","api":"ciprofloxacin","c":"in","made":1,"cep":"CEP 2005-119","dmf":"DMF 19611","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Aarti Drugs Ltd","api":"metformin","c":"in","made":1,"cep":"CEP 2015-250","dmf":"","cl":["USDMF"],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Aarti Drugs Ltd","api":"clopidogrel","c":"in","made":1,"cep":"CEP 2019-104","dmf":"","cl":["USDMF"],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Divi's Laboratories Ltd","api":"losartan","c":"in","made":1,"cep":"CEP 2024-430","dmf":"DMF 24183 · 40552","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Divi's Laboratories Ltd","api":"valsartan","c":"in","made":1,"cep":"CEP 2012-338","dmf":"DMF 24797","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Divi's Laboratories Ltd","api":"gabapentin","c":"in","made":1,"cep":"CEP 2013-208","dmf":"DMF 19000","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Divi's Laboratories Ltd","api":"pregabalin","c":"in","made":1,"cep":"CEP 2016-236","dmf":"DMF 30790","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Divi's Laboratories Ltd","api":"levetiracetam","c":"in","made":1,"cep":"CEP 2011-219","dmf":"DMF 16894 · 30185","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Neuland Laboratories Ltd","api":"ciprofloxacin","c":"in","made":1,"cep":"CEP 2000-405","dmf":"DMF 13250 · 18465","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Neuland Laboratories Ltd","api":"salbutamol","c":"in","made":1,"cep":"CEP 2000-143","dmf":"DMF 10253 · 16104 · 16371","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Granules India Ltd","api":"esomeprazole","c":"in","made":1,"cep":"CEP 2022-012","dmf":"DMF 36556 · 37233","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Granules India Ltd","api":"cetirizine","c":"in","made":1,"cep":"CEP 2009-349","dmf":"DMF 30063","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Reine Lifescience","api":"metoprolol","c":"in","made":1,"cep":"CEP 2025-269","dmf":"","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Reine Lifescience","api":"rosuvastatin","c":"in","made":1,"cep":"CEP 2025-505","dmf":"","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"CTX Lifesciences Pvt Ltd","api":"carbamazepine","c":"in","made":1,"cep":"CEP 2014-149","dmf":"DMF 24195","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"CTX Lifesciences Pvt Ltd","api":"hydrochlorothiazide","c":"in","made":1,"cep":"CEP 2008-021","dmf":"DMF 21039","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"CTX Lifesciences Pvt Ltd","api":"metoprolol","c":"in","made":1,"cep":"CEP 2009-260","dmf":"DMF 21347 · 21732","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"CTX Lifesciences Pvt Ltd","api":"pregabalin","c":"in","made":1,"cep":"CEP 2016-328","dmf":"DMF 26246","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"CTX Lifesciences Pvt Ltd","api":"rosuvastatin","c":"in","made":1,"cep":"CEP 2020-412","dmf":"DMF 39279","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"The Andhra Sugars Ltd","api":"aspirin","c":"in","made":1,"cep":"CEP 2000-042","dmf":"DMF 16345 · 17816","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Ningxia Hengkang Technology Co., Ltd","api":"metformin","c":"cn","made":1,"cep":"CEP 2021-486","dmf":"DMF 37959 · 39624","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Huahai Pharmaceutical Co., Ltd","api":"losartan","c":"cn","made":1,"cep":"CEP 2010-139","dmf":"DMF 27198","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Huahai Pharmaceutical Co., Ltd","api":"valsartan","c":"cn","made":1,"cep":"CEP 2010-072","dmf":"DMF 23491 · 40137","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Huahai Pharmaceutical Co., Ltd","api":"enalapril","c":"cn","made":1,"cep":"CEP 2000-053","dmf":"DMF 14355","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Huahai Pharmaceutical Co., Ltd","api":"sitagliptin","c":"cn","made":1,"cep":"CEP 2021-228","dmf":"DMF 36207","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Huahai Pharmaceutical Co., Ltd","api":"tadalafil","c":"cn","made":1,"cep":"CEP 2013-189","dmf":"DMF 27479","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Huahai Pharmaceutical Co., Ltd","api":"pregabalin","c":"cn","made":1,"cep":"CEP 2016-189","dmf":"DMF 27955","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Huahai Pharmaceutical Co., Ltd","api":"levetiracetam","c":"cn","made":1,"cep":"CEP 2012-325","dmf":"DMF 23853 · 37852","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Jiuzhou Pharmaceutical Co., Ltd","api":"carbamazepine","c":"cn","made":1,"cep":"CEP 2002-221","dmf":"","cl":["USDMF"],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Jiuzhou Pharmaceutical Co., Ltd","api":"sitagliptin","c":"cn","made":1,"cep":"","dmf":"DMF 34176 · 43217","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Zhejiang Jiuzhou Pharmaceutical Co., Ltd","api":"sildenafil","c":"cn","made":1,"cep":"CEP 2013-332","dmf":"DMF 17778","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Olon S.p.A.","api":"aciclovir","c":"it","made":1,"cep":"CEP 2003-041","dmf":"DMF 10685 · 20445","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Olon S.p.A.","api":"salbutamol","c":"it","made":1,"cep":"CEP 2021-191","dmf":"DMF 34175","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Olon S.p.A.","api":"diclofenac","c":"it","made":1,"cep":"CEP 2009-303","dmf":"DMF 8924 · 11267","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Olon S.p.A.","api":"fluoxetine","c":"it","made":1,"cep":"CEP 2007-033","dmf":"DMF 8695 · 12009 · 21895","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"F.I.S. Fabbrica Italiana Sintetici S.p.A.","api":"furosemide","c":"it","made":1,"cep":"CEP 2004-005","dmf":"DMF 3513","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"ACS Dobfar S.p.A.","api":"amoxicillin","c":"it","made":1,"cep":"CEP 1998-069","dmf":"","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Axplora (Farmabios site)","api":"dexamethasone","c":"de","made":0,"cep":"CEP 2024-335","dmf":"DMF 31532 · 43509 · 44195","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Axplora (Farmabios site)","api":"prednisolone","c":"de","made":0,"cep":"CEP 2019-109","dmf":"DMF 32896 · 40117 · 40755","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"EUROAPI","api":"dexamethasone","c":"fr","made":1,"cep":"CEP 1996-019","dmf":"DMF 1748 · 2736 · 3963","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"EUROAPI","api":"hydrocortisone","c":"fr","made":1,"cep":"CEP 1996-053","dmf":"DMF 2789 · 4662 · 30373","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"EUROAPI","api":"prednisolone","c":"fr","made":1,"cep":"CEP 1992-015","dmf":"DMF 3529 · 3535 · 4051","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"EUROAPI","api":"furosemide","c":"fr","made":1,"cep":"CEP 2005-274","dmf":"DMF 11785","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"EUROAPI","api":"glimepiride","c":"fr","made":1,"cep":"CEP 2005-150","dmf":"DMF 37318","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Polpharma Pharmaceutical Works (API)","api":"carbamazepine","c":"pl","made":1,"cep":"CEP 2012-353","dmf":"DMF 26266","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Polpharma Pharmaceutical Works (API)","api":"hydrochlorothiazide","c":"pl","made":1,"cep":"CEP 2004-058","dmf":"DMF 17599","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Polpharma Pharmaceutical Works (API)","api":"sildenafil","c":"pl","made":1,"cep":"CEP 2013-072","dmf":"DMF 23930","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Polpharma Pharmaceutical Works (API)","api":"tadalafil","c":"pl","made":1,"cep":"CEP 2012-150","dmf":"DMF 24590","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Hovione","api":"ivermectin","c":"pt","made":1,"cep":"CEP 1998-138","dmf":"DMF 21395","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Minakem","api":"esomeprazole","c":"fr","made":1,"cep":"CEP 2012-256","dmf":"DMF 28462 · 34026","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"BASF (pharma solutions)","api":"ibuprofen","c":"us","made":1,"cep":"CEP 2000-087","dmf":"DMF 8709 · 20421 · 21587","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"azithromycin","c":"in","made":1,"cep":"CEP 2007-165","dmf":"DMF 18719 · 20754 · 24754","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"losartan","c":"in","made":1,"cep":"CEP 2009-102","dmf":"DMF 22116","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"valsartan","c":"in","made":1,"cep":"CEP 2010-065","dmf":"DMF 23584 · 33570","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"metoprolol","c":"in","made":1,"cep":"","dmf":"DMF 21510 · 24526","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"hydrochlorothiazide","c":"in","made":1,"cep":"CEP 2009-103","dmf":"DMF 22253","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"warfarin","c":"in","made":1,"cep":"CEP 2013-233","dmf":"DMF 24712 · 24796","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"tadalafil","c":"in","made":1,"cep":"CEP 2011-316","dmf":"DMF 22707","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"pregabalin","c":"in","made":1,"cep":"CEP 2016-220","dmf":"DMF 24292","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Alembic Pharmaceuticals Ltd","api":"fluoxetine","c":"in","made":1,"cep":"CEP 2013-199","dmf":"DMF 25778","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Unichem Laboratories Ltd","api":"amlodipine","c":"in","made":1,"cep":"CEP 2002-184","dmf":"DMF 16509 · 40438","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Unichem Laboratories Ltd","api":"bisoprolol","c":"in","made":1,"cep":"CEP 2008-038","dmf":"DMF 16398","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Unichem Laboratories Ltd","api":"cetirizine","c":"in","made":1,"cep":"","dmf":"DMF 28059","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Unichem Laboratories Ltd","api":"montelukast","c":"in","made":1,"cep":"","dmf":"DMF 33163","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Unichem Laboratories Ltd","api":"tadalafil","c":"in","made":1,"cep":"CEP 2015-132","dmf":"DMF 29027","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Unichem Laboratories Ltd","api":"metoprolol","c":"in","made":1,"cep":"","dmf":"DMF 32525","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Unichem Laboratories Ltd","api":"hydrochlorothiazide","c":"in","made":1,"cep":"CEP 2000-091","dmf":"DMF 16278 · 20534","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"metformin","c":"in","made":1,"cep":"CEP 2016-223","dmf":"DMF 15612 · 41221","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"atorvastatin","c":"in","made":1,"cep":"CEP 2013-094","dmf":"DMF 24139","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"omeprazole","c":"in","made":1,"cep":"","dmf":"DMF 26796 · 30335","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"pantoprazole","c":"in","made":1,"cep":"CEP 2008-323","dmf":"DMF 17090 · 35745","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"esomeprazole","c":"in","made":1,"cep":"CEP 2020-393","dmf":"DMF 23199 · 30175 · 31094","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"levothyroxine","c":"in","made":1,"cep":"","dmf":"DMF 42781","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"sertraline","c":"in","made":1,"cep":"CEP 2008-265","dmf":"","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"tramadol","c":"in","made":1,"cep":"CEP 2002-232","dmf":"DMF 16002 · 34745","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"simvastatin","c":"in","made":1,"cep":"CEP 2001-384","dmf":"","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"loratadine","c":"in","made":1,"cep":"CEP 2008-282","dmf":"DMF 15251","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"ondansetron","c":"in","made":1,"cep":"CEP 2004-066","dmf":"DMF 16562 · 17980","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Sun Pharmaceutical Industries Ltd","api":"rosuvastatin","c":"in","made":1,"cep":"CEP 2017-069","dmf":"DMF 31291","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Aarti Pharmalabs Ltd","api":"sitagliptin","c":"in","made":1,"cep":"","dmf":"DMF 42081","cl":["CEP"],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]},{"n":"Shodhana Laboratories Ltd","api":"ondansetron","c":"in","made":1,"cep":"CEP 2009-114","dmf":"","cl":[],"chk":"3 ديسمبر 2026","src":["https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt","https://www.fda.gov/media/192069/download"]}]
+var CERT_GMP={"Dr. Reddy's Laboratories (API business)|atorvastatin":["p"],"Dr. Reddy's Laboratories (API business)|esomeprazole":["p"],"Dr. Reddy's Laboratories (API business)|levetiracetam":["o"],"Dr. Reddy's Laboratories (API business)|clopidogrel":["p"],"Dr. Reddy's Laboratories (API business)|ondansetron":["p"],"Dr. Reddy's Laboratories (API business)|cetirizine":["p"],"Dr. Reddy's Laboratories (API business)|fluoxetine":["p"],"Dr. Reddy's Laboratories (API business)|montelukast":["v","BE/GMP/2025/113","2025-05-09"],"IOL Chemicals and Pharmaceuticals Ltd|paracetamol":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|ibuprofen":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|metformin":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|pantoprazole":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|losartan":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|levetiracetam":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|clopidogrel":["v","NNGYK/56288-6/2025","2025-11-08"],"Farmson Basic Drugs Pvt Ltd|paracetamol":["v","NNGYK/15247-4/2025","2025-02-06"],"Aarti Drugs Ltd|diclofenac":["v","FIMEA/2025/005986","2025-11-12"],"Aarti Drugs Ltd|ciprofloxacin":["p"],"Aarti Drugs Ltd|metformin":["p"],"Aarti Drugs Ltd|clopidogrel":["p"],"Divi's Laboratories Ltd|losartan":["p"],"Divi's Laboratories Ltd|valsartan":["v","409-8/2024-7","2024-12-14"],"Divi's Laboratories Ltd|gabapentin":["v","409-8/2024-7","2024-12-14"],"Divi's Laboratories Ltd|pregabalin":["v","409-8/2024-7","2024-12-14"],"Divi's Laboratories Ltd|levetiracetam":["v","409-7/2024-7","2025-05-22"],"Neuland Laboratories Ltd|ciprofloxacin":["p"],"Neuland Laboratories Ltd|salbutamol":["p"],"Granules India Ltd|esomeprazole":["v","NNGYK/7634-2/2025","2024-11-14"],"Granules India Ltd|cetirizine":["p"],"Reine Lifescience|metoprolol":["n"],"Reine Lifescience|rosuvastatin":["n"],"CTX Lifesciences Pvt Ltd|carbamazepine":["p"],"CTX Lifesciences Pvt Ltd|hydrochlorothiazide":["o"],"CTX Lifesciences Pvt Ltd|metoprolol":["p"],"CTX Lifesciences Pvt Ltd|pregabalin":["p"],"CTX Lifesciences Pvt Ltd|rosuvastatin":["p"],"The Andhra Sugars Ltd|aspirin":["n"],"Ningxia Hengkang Technology Co., Ltd|metformin":["p"],"Zhejiang Huahai Pharmaceutical Co., Ltd|losartan":["p"],"Zhejiang Huahai Pharmaceutical Co., Ltd|valsartan":["v","IT/E/GMP/API/07/2024","2024-04-12"],"Zhejiang Huahai Pharmaceutical Co., Ltd|enalapril":["v","IT/E/API/05/2026","2026-05-15"],"Zhejiang Huahai Pharmaceutical Co., Ltd|sitagliptin":["p"],"Zhejiang Huahai Pharmaceutical Co., Ltd|tadalafil":["p"],"Zhejiang Huahai Pharmaceutical Co., Ltd|pregabalin":["v","IT/E/GMP/API/07/2024","2024-04-12"],"Zhejiang Huahai Pharmaceutical Co., Ltd|levetiracetam":["v","IT/E/GMP/API/07/2024","2024-04-12"],"Zhejiang Jiuzhou Pharmaceutical Co., Ltd|carbamazepine":["v","IT/E/API/02/2025","2024-09-11"],"Zhejiang Jiuzhou Pharmaceutical Co., Ltd|sitagliptin":["v","NNGYK/12575-3/2026","2025-11-07"],"Zhejiang Jiuzhou Pharmaceutical Co., Ltd|sildenafil":["p"],"Olon S.p.A.|aciclovir":["v","IT-API/100/H/2026","2026-01-23"],"Olon S.p.A.|salbutamol":["p"],"Olon S.p.A.|diclofenac":["v","IT-API/93/H/2025","2025-01-24"],"Olon S.p.A.|fluoxetine":["v","IT-API/85/H/2026","2026-01-16"],"F.I.S. Fabbrica Italiana Sintetici S.p.A.|furosemide":["v","IT-API/71/H/2026","2025-12-16"],"ACS Dobfar S.p.A.|amoxicillin":["o"],"Axplora (Farmabios site)|dexamethasone":["v","IT-API/120/H/2026","2025-03-14"],"Axplora (Farmabios site)|prednisolone":["v","NBF/33/2026/V","2025-03-14"],"EUROAPI|dexamethasone":["v","25MPP044HFR01","2025-07-24"],"EUROAPI|hydrocortisone":["v","25MPP044HFR01","2025-07-24"],"EUROAPI|prednisolone":["v","25MPP044HFR01","2024-03-19"],"EUROAPI|furosemide":["v","DE_HE_01_GMP_2024_0170","2024-03-19"],"EUROAPI|glimepiride":["v","DE_HE_01_GMP_2024_0170","2024-03-08"],"Polpharma Pharmaceutical Works (API)|carbamazepine":["v","ISF.405.135.2025.IP.1","2025-10-17"],"Polpharma Pharmaceutical Works (API)|hydrochlorothiazide":["v","ISF.405.102.2026.IP.1.1","2023-12-15"],"Polpharma Pharmaceutical Works (API)|sildenafil":["v","ISF.405.135.2025.IP.1","2025-10-17"],"Polpharma Pharmaceutical Works (API)|tadalafil":["v","ISF.405.135.2025.IP.1","2025-10-17"],"Hovione|ivermectin":["p"],"Minakem|esomeprazole":["v","25MPP042HVFR01","2025-07-11"],"BASF (pharma solutions)|ibuprofen":["p"],"Alembic Pharmaceuticals Ltd|azithromycin":["p"],"Alembic Pharmaceuticals Ltd|losartan":["p"],"Alembic Pharmaceuticals Ltd|valsartan":["p"],"Alembic Pharmaceuticals Ltd|metoprolol":["p"],"Alembic Pharmaceuticals Ltd|hydrochlorothiazide":["p"],"Alembic Pharmaceuticals Ltd|warfarin":["p"],"Alembic Pharmaceuticals Ltd|tadalafil":["v","25MPP002HPT01","2025-01-22"],"Alembic Pharmaceuticals Ltd|pregabalin":["p"],"Alembic Pharmaceuticals Ltd|fluoxetine":["p"],"Unichem Laboratories Ltd|amlodipine":["p"],"Unichem Laboratories Ltd|bisoprolol":["p"],"Unichem Laboratories Ltd|cetirizine":["p"],"Unichem Laboratories Ltd|montelukast":["p"],"Unichem Laboratories Ltd|tadalafil":["p"],"Unichem Laboratories Ltd|metoprolol":["p"],"Unichem Laboratories Ltd|hydrochlorothiazide":["v","530-10/24-05/03;","2024-09-04"],"Sun Pharmaceutical Industries Ltd|metformin":["p"],"Sun Pharmaceutical Industries Ltd|atorvastatin":["p"],"Sun Pharmaceutical Industries Ltd|omeprazole":["p"],"Sun Pharmaceutical Industries Ltd|pantoprazole":["p"],"Sun Pharmaceutical Industries Ltd|esomeprazole":["p"],"Sun Pharmaceutical Industries Ltd|levothyroxine":["p"],"Sun Pharmaceutical Industries Ltd|sertraline":["p"],"Sun Pharmaceutical Industries Ltd|tramadol":["p"],"Sun Pharmaceutical Industries Ltd|simvastatin":["p"],"Sun Pharmaceutical Industries Ltd|loratadine":["p"],"Sun Pharmaceutical Industries Ltd|ondansetron":["p"],"Sun Pharmaceutical Industries Ltd|rosuvastatin":["p"],"Aarti Pharmalabs Ltd|sitagliptin":["n"],"Shodhana Laboratories Ltd|ondansetron":["n"]};
+var API_DESC={paracetamol:{
+ en:'The most used painkiller and fever reducer in the world. Supplied as a white crystalline powder, usually USP or EP grade, and the starting point for tablets, syrups and suppositories.',
+ ar:'أكتر مسكن وخافض للحرارة استخدامًا في العالم. بيتباع في صورة مسحوق أبيض متبلور، عادة بدرجة USP أو EP، وهو أساس الأقراص والشراب واللبوس.'}};
+var API_POOL={
+ in:['Apex API Works','Corvex Pharma','Zenith Molecules','Meridian Chem','Orion Fine Chem','Nova Synthetics'],
+ cn:['Sino Fine Chem','Jiangsu Molecule','Hebei Pharma Works','Eastar Chem'],
+ de:['Rhein Molecule GmbH','Weser Synthetics GmbH'],
+ it:['Lombardia Farma SpA','Adria Chem SpA'],
+ eg:['Nile API Works','Delta Pharma Works'],
+ es:['Iberia Quimica SA'],
+ us:['Northstar API Inc'],
+ kr:['Hanil Fine Chem'],
+ jp:['Sakura Chemicals'],
+ ch:['Helvetia Pharma AG'],
+ fr:['Rhone Synthese SAS'],
+ tr:['Anadolu Kimya']
+};
+var apiQ='', apiC='all', apiSel=null;
+var SUP_BY_API={}, REAL_APIS={};
+SUPPLIERS.forEach(function(sp){ (SUP_BY_API[sp.api]=SUP_BY_API[sp.api]||[]).push(sp); REAL_APIS[sp.api]=1; });
+var SUP_COLORS=['#0b3a6e','#8f3a2e','#2f5d50','#4a3f7a','#7a5a1e','#26546e','#6b2f4a','#3d5a2e'];
+function supColor(n){ var h=0; for(var i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))>>>0; return SUP_COLORS[h%SUP_COLORS.length]; }
+function supMono(n){ var w=n.replace(/\(.*?\)/g,'').trim().split(/\s+/).filter(function(x){ return x.length>1; }); return (((w[0]||'?').charAt(0))+(w[1]?w[1].charAt(0):'')).toUpperCase(); }
+function gmpDate(d,L){
+  if(!d) return '';
+  var p=String(d).split('-'); if(p.length!==3) return d;
+  var y=p[0], mo=parseInt(p[1],10), da=parseInt(p[2],10);
+  var MA=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var ME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  if(!(mo>=1&&mo<=12)) return d;
+  return L==='ar' ? (da+' '+MA[mo-1]+' '+y) : (ME[mo-1]+' '+da+', '+y);
 }
+function certChips(sp,L){
+  var ar=L==='ar';
+  var dchk=sp.chk||'';
+  function ok(lab,tip){ return '<span class="cert cert-ok" title="'+esc(tip)+'"><span class="ck">\u2713</span>'+lab+'</span>'; }
+  function no(lab,tip){ return '<span class="cert cert-no" title="'+esc(tip)+'">'+lab+'<span class="q">\u061f</span></span>'; }
+  var h='';
+  h += sp.cep ? ok('CEP', ar?('CEP متحقّق من سجل EDQM: '+sp.cep):('CEP verified in the EDQM register: '+sp.cep))
+              : no('CEP', ar?('مفيش CEP للمادة دي في سجل EDQM اللي فحصناه '+dchk+'. ده مش معناه إن الشركة مش حاصل عليها.'):('No CEP for this material in the EDQM register we checked '+dchk+'. That does not mean the company does not hold one.'));
+  h += sp.dmf ? ok('DMF', ar?('DMF متسجّل عند FDA: '+sp.dmf):('DMF on file with FDA: '+sp.dmf))
+              : no('DMF', ar?('مفيش DMF للمادة دي في قائمة FDA اللي فحصناه '+dchk+'. ده مش معناه إن الشركة مش حاصل عليها.'):('No DMF for this material in the FDA list we checked '+dchk+'. That does not mean the company does not hold one.'));
+  h += no('ISO', ar?'مفيش تأكيد عندنا لحد الآن. ISO بيتأكد من شهادة الشركة أو من الجهة المانحة، والشيب رمادي لحد ما نشوف مستند.':'No confirmation yet. ISO is checked from the company certificate or its certification body; the chip stays grey until we see a document.');
+  var gv=CERT_GMP[sp.n+'|'+sp.api]||['n'];
+  var gs=gv[0], gTip='';
+  if(gs==='v'){
+    var dt=gmpDate(gv[2],L);
+    gTip = ar?('شهادة EU GMP لتصنيع المادة الفعالة، EudraGMDP، آخر تفتيش '+dt+' · شهادة '+gv[1])
+             :('EU GMP certificate (active substance), EudraGMDP, inspected '+dt+' · certificate '+gv[1]);
+    h += ok('GMP', gTip);
+  } else {
+    if(gs==='p') gTip = ar?'الشركة عندها شهادة EU GMP لتصنيع مواد فعالة، بس الشهادة مش باسم المادة دي.':'The company holds an EU GMP certificate for active-substance manufacture, but the certificate does not name this substance.';
+    else if(gs==='o') gTip = ar?'شهادة EU GMP باسم المادة دي، بس آخر تفتيش أقدم من 3 سنين.':'An EU GMP certificate names this substance, but the last inspection is older than three years.';
+    else if(gs==='x') gTip = ar?'الشهادات اللي لقيناها للشركة لتصنيع مستحضر نهائي أو عمليات تانية، مش للمادة الفعالة.':'The certificates found for the company cover finished-dose manufacture or other operations, not the active substance.';
+    else gTip = ar?'مفيش شهادة EU GMP لاقيناها في EudraGMDP للمادة دي.':'No EU GMP certificate found in EudraGMDP for this material.';
+    h += no('GMP', gTip);
+  }
+  return h;
+}
+function mfrCardSup(sp,L){
+  var ap=apiOf(sp.api)||{ar:sp.api,en:sp.api};
+  var cn=findCountry(sp.c), cnName=cn?(cn[L]||cn.en):sp.c;
+  var chips=certChips(sp,L);
+  var parts=[];
+  if(sp.cep) parts.push(L==='ar'?(sp.cep+' موثّق في EDQM'):(sp.cep+' verified at EDQM'));
+  if(sp.dmf) parts.push(L==='ar'?(sp.dmf+' متسجّل عند FDA'):(sp.dmf+' on file with FDA'));
+  var sum=parts.join(' · ');
+  var madeIn=sp.made?(L==='ar'?'صنع في '+cnName:'Made in '+cnName):(L==='ar'?'بلد الإنتاج مش معلن':'Made in: not stated');
+  return '<div class="cdL st-b"><div class="cdL-top"><div class="cdL-id"><h3 class="cdL-name">'+esc(sp.n)+'</h3>'+
+   '<div class="cdL-sub"><span class="cdL-badge">'+esc(t(sp.cep?'role_mfr':'role_sup'))+'</span><span class="cdL-dot">\u00b7</span>'+(sp.made?apiFlag(sp.c):'')+'<span>'+esc(madeIn)+'</span></div></div>'+
+   '<span class="cdL-mono" style="background:'+supColor(sp.n)+';color:#fff">'+esc(supMono(sp.n))+'</span></div>'+
+   '<div class="cdL-api"><span>'+esc(t('mc_api'))+'</span><b>'+esc(ap[L]||ap.en)+'</b></div>'+
+   '<div class="cdL-chips">'+chips+'</div>'+
+   '<div class="cdL-sum"><span class="sh">\u2713</span><span>'+esc(sum)+'</span></div>'+
+
+   '<div class="cdL-foot"><span>'+esc(L==='ar'?'تاريخ الفحص: '+sp.chk:'Checked: '+sp.chk)+'</span>'+
+   (sp.src||[]).map(function(u,i){ return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(i===0?(L==='ar'?'سجل EDQM':'EDQM register'):(L==='ar'?'قائمة DMF من FDA':'FDA DMF list'))+'</a>'; }).join('')+
+   '</div><button type="button" class="cdL-btn" data-api="'+esc(sp.api)+'" data-i="'+((SUP_BY_API[sp.api]||[]).indexOf(sp))+'" onclick="apiRfqOpenFrom(this)">'+esc(t('api_rfq'))+'</button>'+dlBlock()+'</div>';
+}
+function apiOf(id){ for(var i=0;i<APIX.length;i++){ if(APIX[i].id===id) return APIX[i]; } return null; }
+function apiName(a){ return LANG==='ar'?a.ar:a.en; }
+function apiSub(a){ return LANG==='ar'?a.en:a.ar; }
+function apiLine(a){ return a.line[LANG]||a.line.en; }
+function apiTotal(a){ return (SUP_BY_API[a.id]||[]).length; }
+function apiFlag(code){ return '<img src="flags/'+code+'.svg" alt="" />'; }
+function apiCountTxt(n){ return LANG==='ar' ? (n+(n===1?' مورد':' موردين')) : (n+(n===1?' supplier':' suppliers')); }
+function apiCname(code){ var c=findCountry(code); return c?countryName(c):code; }
+function apiNorm(x){ return compNorm(String(x==null?'':x)); }
+function apiFiltered(){
+  var q=apiNorm(apiQ.trim());
+  var out=APIX.filter(function(a){
+    if(!REAL_APIS[a.id]) return false;
+    if(apiC!=='all'){ var ok=false; (SUP_BY_API[a.id]||[]).forEach(function(sp){ if(sp.c===apiC) ok=true; }); if(!ok) return false; }
+    if(!q) return true;
+    return apiNorm(a.en+' '+a.ar+' '+a.line.en+' '+a.line.ar).indexOf(q)>-1;
+  });
+  if(q){
+    out.sort(function(a,b){
+      var an=apiNorm(a.en+' '+a.ar).indexOf(q)>-1?0:1;
+      var bn=apiNorm(b.en+' '+b.ar).indexOf(q)>-1?0:1;
+      return an-bn;
+    });
+  }
+  return out;
+}
+function renderApiCountries(){
+  var btn=document.getElementById('api-dd-btn'), menu=document.getElementById('api-dd-menu');
+  if(!btn||!menu) return;
+  var lbl=btn.querySelector('.lbl');
+  if(lbl) lbl.textContent = apiC==='all' ? t('api_all') : apiCname(apiC);
+  var used={}; SUPPLIERS.forEach(function(sp){ used[sp.c]=1; });
+  var codes=Object.keys(used);
+  var h='<button type="button" role="option" class="api-dd-it'+(apiC==='all'?' on':'')+'" onclick="apiSetCountry(\'all\')"><span>'+esc(t('api_all'))+'</span></button>';
+  codes.forEach(function(code){
+    h+='<button type="button" role="option" class="api-dd-it'+(apiC===code?' on':'')+'" onclick="apiSetCountry(\''+code+'\')">'+apiFlag(code)+'<span>'+esc(apiCname(code))+'</span></button>';
+  });
+  menu.innerHTML=h;
+}
+function apiDdOpen(v){
+  var d=document.getElementById('api-dd'); if(!d) return;
+  var open = (typeof v==='boolean') ? v : !d.classList.contains('open');
+  d.classList.toggle('open', open);
+  var b=document.getElementById('api-dd-btn'); if(b) b.setAttribute('aria-expanded', open?'true':'false');
+}
+function apiSetCountry(code){ apiC=code; apiDdOpen(false); renderApiCountries(); renderApis(); }
+document.addEventListener('click', function(e){ var d=document.getElementById('api-dd'); if(d && !d.contains(e.target)) apiDdOpen(false); });
 function renderApis(){
-  var f=document.getElementById('api-country').value||'all';
-  var html='';
-  APIS.forEach(function(a){
-    var sellers=a.sellers.filter(function(s){ return f==='all'||s[0]===f; });
-    if(!sellers.length) return;
-    var sh='';
-    sellers.forEach(function(s){ var co=findCountry(s[0]);
-      sh+='<span class="flagline">'+flagImg(s[0])+s[1]+' · '+countryName(co)+'</span>'; });
-    html += '<article class="card"><div class="ph"><img src="apis/paracetamol.jpg" alt="'+a.name+' powder" loading="lazy" /></div>' +
-      '<div class="bd"><h3>'+a.name+'</h3><p class="mini">'+a.cas+' · USP / BP grade</p>' +
-      '<p style="font-weight:700;font-size:.85rem;margin-top:6px">'+t('sellers')+'</p><div class="seller">'+sh+'</div>' +
-      '<div class="meta"><span class="price">USD</span><button class="link-btn" data-quote="'+a.name+'">'+t('quote')+'</button></div></div></article>';
+  if(!document.getElementById('api-grid')) return;
+  renderApiCountries();
+  var list=apiFiltered();
+  var h='';
+  list.forEach(function(a){
+    h+='<article class="api-card" onclick="apiOpen(\''+a.id+'\')">'+
+       '<h3>'+esc(apiName(a))+'</h3><span class="api-en">'+esc(apiSub(a))+'</span>'+
+       '<p class="api-line">'+esc(apiLine(a))+'</p>'+
+       '<div class="api-foot"><span class="api-count">'+esc(apiCountTxt(apiTotal(a)))+'</span><span class="api-flags">'+
+       a.mf.map(function(m){ return apiFlag(m[0]); }).join('')+'</span></div></article>';
   });
-  if(!html) html='<p class="empty-note">'+t('no_results')+'</p>';
-  var box=document.getElementById('api-grid'); box.innerHTML=html;
-  var qs=box.querySelectorAll('[data-quote]');
-  for(var i=0;i<qs.length;i++) qs[i].addEventListener('click', function(){
-    openBuy(t('quote'), this.getAttribute('data-quote'), '');
-  });
+  if(!h) h='<p class="empty-note">'+esc(t('api_none'))+'</p>';
+  document.getElementById('api-grid').innerHTML=h;
+  var ix=document.getElementById('api-index-list');
+  if(ix){
+    var groups={}, order=[];
+    APIX.filter(function(a){ return REAL_APIS[a.id]; }).forEach(function(a){ var L=a.en.charAt(0).toUpperCase(); if(!groups[L]){ groups[L]=[]; order.push(L); } groups[L].push(a); });
+    order.sort();
+    var g='';
+    order.forEach(function(L){
+      g+='<div class="ix-l">'+L+'</div>';
+      groups[L].forEach(function(a){ g+='<button type="button" onclick="apiOpen(\''+a.id+'\')">'+esc(apiName(a))+'<small>'+esc(apiSub(a))+'</small></button>'; });
+    });
+    ix.innerHTML=g;
+  }
 }
-document.getElementById('api-country').addEventListener('change', renderApis);
+function apiIxToggle(){var a=document.querySelector('.api-index'); if(!a) return; var closed=a.classList.toggle('ix-closed'); var b=a.querySelector('.ix-toggle'); if(b) b.setAttribute('aria-expanded', closed?'false':'true');}
+function renderApiSugg(){
+  var box=document.getElementById('api-sugg'); if(!box) return;
+  var q=apiNorm(apiQ.trim());
+  if(!q){ box.style.display='none'; box.innerHTML=''; return; }
+  var list=apiFiltered().slice(0,6);
+  if(!list.length){ box.style.display='none'; box.innerHTML=''; return; }
+  box.innerHTML=list.map(function(a){
+    return '<button type="button" onmousedown="apiOpen(\''+a.id+'\')"><span class="s-ar">'+esc(a.ar)+'</span><span class="s-en">'+esc(a.en)+'</span><span class="api-count" style="margin-inline-start:auto">'+esc(apiCountTxt(apiTotal(a)))+'</span></button>';
+  }).join('');
+  box.style.display='';
+}
+(function(){
+  var inp=document.getElementById('api-q');
+  if(inp) inp.addEventListener('input', function(){ apiQ=this.value; renderApiSugg(); renderApis(); });
+  var sugg=document.getElementById('api-sugg');
+  if(inp) inp.addEventListener('blur', function(){ setTimeout(function(){ var b=document.getElementById('api-sugg'); if(b) b.style.display='none'; },120); });
+})();
+function apiOpen(id){
+  var a=apiOf(id); if(!a) return;
+  apiSel=id;
+  var sec=document.getElementById('apis');
+  sec.classList.add('api-mode-detail');
+  document.querySelector('.api-searchrow').style.display='none';
+  document.querySelector('.api-layout').style.display='none';
+  var sug=document.getElementById('api-sugg'); if(sug) sug.style.display='none';
+  var d=document.getElementById('api-detail');
+  var h='<button type="button" class="api-back" onclick="apiClose()">'+esc(t('api_back'))+'</button>'+
+    '<div class="api-detail-head"><div><h2>'+esc(apiName(a))+'</h2><span class="api-en">'+esc(apiSub(a))+'</span><p class="api-line">'+esc(apiLine(a))+'</p></div>'+
+    '<button type="button" class="btn api-rfq-btn" onclick="apiRfqOpen(\''+a.id+'\')">'+esc(t('api_rfq'))+'</button></div>'+
+    '<div class="api-detail-body"><div class="api-about"><h4>'+esc(t('api_about'))+'</h4><p>'+esc((API_DESC[a.id]&&(API_DESC[a.id][LANG]||API_DESC[a.id].en))||apiLine(a))+'</p>'+
+    '</div><div class="api-mfrs"><h4>'+esc(t('api_by_country'))+'</h4>'+
+    '<div class="cert-legend"><span style="color:#9fb0c2">\u24d8</span> '+esc(t('cert_legend'))+'</div>';
+  var groups={}, order=[];
+  (SUP_BY_API[a.id]||[]).forEach(function(sp){ if(!groups[sp.c]){ groups[sp.c]=[]; order.push(sp.c); } groups[sp.c].push(sp); });
+  if(!order.length) h+='<p class="empty-note">'+esc(t('api_no_sup'))+'</p>';
+  order.forEach(function(code){
+    var arr=groups[code];
+    h+='<div class="api-grp"><div class="api-grp-h">'+apiFlag(code)+esc(apiCname(code))+'<span class="n">'+esc(apiCountTxt(arr.length))+'</span></div>';
+    arr.forEach(function(sp){ h+=mfrCardSup(sp,LANG==='ar'?'ar':'en'); });
+    h+='</div>';
+  });
+  h+='</div></div>';
+  d.innerHTML=h;
+  d.style.display='';
+  window.scrollTo(0,0);
+}
+function apiClose(){
+  apiSel=null;
+  var d=document.getElementById('api-detail'); if(d){ d.style.display='none'; d.innerHTML=''; }
+  var r=document.querySelector('.api-searchrow'); if(r) r.style.display='';
+  var l=document.querySelector('.api-layout'); if(l) l.style.display='';
+  var sec=document.getElementById('apis'); if(sec) sec.classList.remove('api-mode-detail');
+  var sn=document.querySelector('.api-sample-note'); if(sn) sn.style.display='';
+}
+var RFQ_EMAIL='Pharmandi9@gmail.com';
+// Verified supplier contact addresses. Empty until an address is read from the company's
+// own official site. Never filled from a guess, a directory or a third-party list.
+var SUP_MAIL={"Dr. Reddy's Laboratories (API business)": "customerservices@drreddys.com", "IOL Chemicals and Pharmaceuticals Ltd": "contact@iolcp.com", "Farmson Basic Drugs Pvt Ltd": "info@farmson.com", "Aarti Drugs Ltd": "sales.chemicals@aartidrugs.com", "Divi's Laboratories Ltd": "info@divislabs.com", "Neuland Laboratories Ltd": "neuland@neulandlabs.com", "Granules India Ltd": "sales@granulesindia.com", "Reine Lifescience": "info@reinelifescience.com", "CTX Lifesciences Pvt Ltd": "info@ctxls.com", "The Andhra Sugars Ltd": "info.tnk@theandhrasugars.com", "Ningxia Hengkang Technology Co., Ltd": "sales01@hengkangchina.com", "Zhejiang Huahai Pharmaceutical Co., Ltd": "import_export@huahaipharm.com", "Zhejiang Jiuzhou Pharmaceutical Co., Ltd": "bd@jiuzhoupharma.com", "Axplora (Farmabios site)": "axplora@axplora.com", "Alembic Pharmaceuticals Ltd": "infoal@alembic.co.in", "Unichem Laboratories Ltd": "contact@unichemlabs.com", "Aarti Pharmalabs Ltd": "api@aartipharmalabs.com", "Shodhana Laboratories Ltd": "info@shodhana.com"};
+function supMail(sp){ return (sp&&SUP_MAIL[sp.n])||''; }
+function apiRfqOpen(id,supName){
+  var a=apiOf(id)||apiOf(apiSel); if(!a) return;
+  var box=document.getElementById('api-rfq'), card=document.getElementById('api-rfq-card');
+  if(!box||!card) return;
+  var sups=(SUP_BY_API[a.id]||[]);
+  window.__rfqSups=sups;
+  var toOpts=sups.map(function(sp,i){ return '<option value="'+i+'"'+(supName&&sp.n===supName?' selected':'')+'>'+esc(sp.n)+' — '+esc(apiCname(sp.c))+'</option>'; }).join('');
+  card.innerHTML='<div class="api-rfq-h"><h3>'+esc(t('api_rfq'))+' — '+esc(apiName(a))+'</h3><button type="button" onclick="apiRfqClose()" aria-label="'+esc(t('api_close'))+'">×</button></div>'+
+   '<div class="api-rfq-b">'+
+   '<label class="full">'+esc(t('rfq_to'))+'<select id="rfq-to" onchange="rfqToUpdate()">'+toOpts+'</select></label>'+
+   '<label>'+esc(t('api_qty'))+'<input id="rfq-qty" type="text" inputmode="numeric" value="1000" /></label>'+
+   '<label>'+esc(t('api_unit'))+'<select id="rfq-unit"><option>'+esc(t('api_kg'))+'</option><option>'+esc(t('api_ton'))+'</option></select></label>'+
+   '<label class="full">'+esc(t('api_spec'))+'<select id="rfq-spec"><option>USP</option><option>EP</option><option>BP</option><option>IP</option></select></label>'+
+   '<label class="full">'+esc(t('api_notes'))+'<textarea id="rfq-notes"></textarea></label>'+
+   '<div class="api-rfq-f"><button type="button" class="btn" onclick="apiRfqSend()">'+esc(t('api_send'))+'</button></div>'+
+   '<p class="rfq-dest" id="rfq-to-line"></p>'+
+   '<p class="rfq-dest">'+esc(t('rfq_cc'))+': <b>'+esc(RFQ_EMAIL)+'</b> — '+esc(t('rfq_cc_note'))+'</p>'+
+   '<p class="rfq-disc">'+esc(t('api_disc'))+'</p>'+
+   '<p class="api-rfq-msg" id="api-rfq-msg" style="display:none"></p>'+
+   '</div>';
+  box.style.display='';
+  rfqToUpdate();
+}
+function dlBlock(){
+  return '<div class="cdL-deals">'+
+   '<div class="dl-row"><button type="button" class="dl-deal" onclick="dlDeal(this)"><span class="dl-ico">\u2713</span><span class="dl-txt">'+esc(t('deal_done'))+'</span></button><span class="dl-count">'+esc(t('deal_none'))+'</span></div>'+
+   '<div class="dl-meta"><div class="dl-rate"><span class="dl-lab">'+esc(t('rate_speed'))+'</span>'+dlStars()+'<span class="dl-lab">'+esc(t('rate_ease'))+'</span>'+dlStars()+'</div><span class="dl-src">'+esc(t('deal_src'))+'</span></div>'+
+   '<span class="dl-note"></span>'+
+  '</div>';
+}
+function dlStars(){
+  var h='<span class="dl-stars">';
+  for(var i=1;i<=5;i++){ h+='<button type="button" class="dl-star" aria-label="'+i+'" onclick="dlRate(this,'+i+')">\u2606</button>'; }
+  return h+'</span>';
+}
+function dlRate(btn,n){
+  var box=btn.closest('.dl-stars'); if(!box) return;
+  var stars=box.querySelectorAll('.dl-star');
+  for(var i=0;i<stars.length;i++){ var on=i<n; stars[i].classList.toggle('on',on); stars[i].textContent=on?'\u2605':'\u2606'; }
+  var wrap=btn.closest('.cdL-deals'); var note=wrap?wrap.querySelector('.dl-note'):null;
+  if(note){ note.textContent=t('dl_preview'); note.classList.add('on'); }
+}
+function dlDeal(btn){
+  btn.classList.toggle('on');
+  var wrap=btn.closest('.cdL-deals'); var note=wrap?wrap.querySelector('.dl-note'):null;
+  if(note){ note.textContent=t('dl_preview'); note.classList.add('on'); }
+}
+function apiRfqOpenFrom(btn){
+  var api=btn.getAttribute('data-api'), i=parseInt(btn.getAttribute('data-i'),10)||0;
+  var sp=(SUP_BY_API[api]||[])[i];
+  apiRfqOpen(api, sp?sp.n:null);
+}
+function rfqToUpdate(){
+  var sel=document.getElementById('rfq-to'), line=document.getElementById('rfq-to-line');
+  if(!sel||!line) return;
+  var sp=(window.__rfqSups||[])[parseInt(sel.value,10)]||null;
+  var m=supMail(sp);
+  line.innerHTML=esc(t('rfq_to'))+': <b>'+esc(sp?sp.n:'')+'</b> — '+(m?('<b>'+esc(m)+'</b>'):esc(t('rfq_nomail')));
+}
+function apiRfqClose(){ var b=document.getElementById('api-rfq'); if(b) b.style.display='none'; }
+function apiRfqSend(){
+  var m=document.getElementById('api-rfq-msg'); if(!m) return;
+  var sel=document.getElementById('rfq-to');
+  var sp=(window.__rfqSups||[])[parseInt(sel?sel.value:0,10)]||null;
+  var q=document.getElementById('rfq-qty'), u=document.getElementById('rfq-unit'), sc=document.getElementById('rfq-spec'), nt=document.getElementById('rfq-notes');
+  var to=supMail(sp);
+  var subj='RFQ — '+(apiName(apiOf(apiSel)||{ar:'',en:''})||'')+' — '+(sp?sp.n:'');
+  var bodyLines=[t('api_qty')+': '+(q?q.value:''),t('api_unit')+': '+(u?u.value:''),t('api_spec')+': '+(sc?sc.value:'')];
+  if(nt&&nt.value) bodyLines.push(t('api_notes')+': '+nt.value);
+  var url='mailto:'+to+'?cc='+encodeURIComponent(RFQ_EMAIL)+'&subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(bodyLines.join('\n'));
+  m.textContent=t('api_sent')+(to?(' — '+url):(' — '+t('rfq_nomail')));
+  m.style.display='';
+}
+var MFR_THREE=[
+ {k:{ar:'آخر نشاط',en:'Last activity'},v:{ar:'قريبا',en:'Soon'}},
+ {k:{ar:'متوسط الرد',en:'Avg. response'},v:{ar:'قريبا',en:'Soon'}},
+ {k:{ar:'أقل كمية',en:'Min. quantity'},v:{ar:'اسأل المورد',en:'Ask the supplier'}}
+];
+var MFR_CARDS={
+ producer:{
+  logo:'DR', mono:'#9c3b2e', role:{ar:'مصنع',en:'Manufacturer'}, roleCls:'',
+  solid:[{ar:'CEP',en:'CEP'},{ar:'DMF',en:'DMF'}],
+  dash:[{ar:'USDMF',en:'USDMF'},{ar:'DMF كندا',en:'Canada DMF'},{ar:'DMF البرازيل',en:'Brazil DMF'},{ar:'+3',en:'+3'}],
+  sum:{ar:'شهادتان موثّقتان من السجل · CEP 2020-092 · DMF 18468',en:'Two certificates verified in the registers · CEP 2020-092 · DMF 18468'},
+  name:"Dr. Reddy's Laboratories", apiId:'atorvastatin',
+  city:{ar:'حيدر آباد',en:'Hyderabad'}, country:{ar:'الهند',en:'India'}, code:'in',
+  api:{ar:'أتورفاستاتين',en:'Atorvastatin'},
+  made:{ar:'بلد الإنتاج: الهند',en:'Produced in: India'},
+  ok:[
+   {t:{ar:'CEP موثّق من EDQM',en:'CEP verified at EDQM'},d:{ar:'CEP 2020-092 · آخر إصدار 25/09/2026',en:'CEP 2020-092 · issued 25/09/2026'},short:{ar:'CEP · EDQM',en:'CEP · EDQM'},st:{ar:'موثّق',en:'Verified'}},
+   {t:{ar:'DMF نشط (FDA)',en:'Active DMF (FDA)'},d:{ar:'DMF 18468 · 19997 · 21125',en:'DMF 18468 · 19997 · 21125'},short:{ar:'DMF · FDA',en:'DMF · FDA'},st:{ar:'نشط',en:'Active'}}
+  ],
+  stats:[
+   {k:{ar:'CEP · EDQM',en:'CEP · EDQM'},n:{ar:'2020-092',en:'2020-092'},s:{ar:'موثّق',en:'Verified'},d:{ar:'آخر إصدار 25/09/2026',en:'issued 25/09/2026'},ok:true},
+   {k:{ar:'DMF · FDA',en:'DMF · FDA'},n:{ar:'3 ملفات',en:'3 filings'},s:{ar:'نشط',en:'Active'},d:{ar:'18468 · 19997 · 21125',en:'18468 · 19997 · 21125'},ok:true},
+   {k:{ar:'حسب الشركة',en:'Claimed'},n:{ar:'6 أسواق',en:'6 markets'},s:{ar:'مش متحقَّق منها',en:'not checked'},ok:false}
+  ],
+  claim:[{ar:'DMF البرازيل · EU DMF · كندا · اليابان · روسيا · الصين',en:'Brazil DMF · EU DMF · Canada · Japan · Russia · China'}],
+  note:null,
+  checked:{ar:'تاريخ الفحص: 3 ديسمبر 2026',en:'Checked: 3 December 2026'},
+  src:[
+   {u:'https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt',l:{ar:'سجل EDQM',en:'EDQM register'}},
+   {u:'https://www.fda.gov/media/192069/download',l:{ar:'قائمة DMF من FDA',en:'FDA DMF list'}}
+  ]
+ },
+ distributor:{
+  logo:'MP', mono:'#33506f', role:{ar:'موزع',en:'Distributor'}, roleCls:' dist',
+  solid:[],
+  dash:[{ar:'CEP',en:'CEP'},{ar:'USDMF',en:'USDMF'},{ar:'EDMF',en:'EDMF'}],
+  sum:{ar:'مفيش شهادات موثّقة في سجل EDQM أو FDA',en:'No certificates verified in the EDQM or FDA registers'},
+  name:'Midas Pharma GmbH', apiId:'ondansetron',
+  city:{ar:'إنجلهايم',en:'Ingelheim'}, country:{ar:'ألمانيا',en:'Germany'}, code:'de',
+  api:{ar:'أوندانسيترون',en:'Ondansetron'},
+  made:{ar:'بلد الإنتاج: مش معلن',en:'Produced in: not stated'},
+  ok:[],
+  no:[
+   {t:{ar:'CEP: مفيش شهادة باسمه في EDQM',en:'CEP: none under this name at EDQM'},d:{ar:'اتفحص في سجل EDQM',en:'Checked in the EDQM register'},short:{ar:'CEP · EDQM',en:'CEP · EDQM'},st:{ar:'مفيش',en:'None'}},
+   {t:{ar:'DMF: مفيش DMF باسمه في FDA',en:'DMF: none under this name at FDA'},d:{ar:'اتفحص في قائمة DMF ربع 3 لسنة 2026',en:'Checked in the Q3 2026 DMF list'},short:{ar:'DMF · FDA',en:'DMF · FDA'},st:{ar:'مفيش',en:'None'}}
+  ],
+  stats:[
+   {k:{ar:'CEP · EDQM',en:'CEP · EDQM'},n:{ar:'مفيش',en:'None'},s:{ar:'اتفحص',en:'checked'},d:{ar:'سجل EDQM',en:'EDQM register'},ok:false},
+   {k:{ar:'DMF · FDA',en:'DMF · FDA'},n:{ar:'مفيش',en:'None'},s:{ar:'اتفحص',en:'checked'},d:{ar:'قائمة ربع 3 / 2026',en:'Q3 2026 list'},ok:false},
+   {k:{ar:'حسب الشركة',en:'Claimed'},n:{ar:'3',en:'3'},s:{ar:'مش متحقَّق منها',en:'not checked'},ok:false}
+  ],
+  claim:[{ar:'CEP · USDMF · EDMF (من صفحة الشركة)',en:'CEP · USDMF · EDMF (from the company page)'}],
+  note:{ar:'MIDAS مسجّلة في EDQM كحامل CEP لمواد تانية، زي الوارفارين والكيتوبروفين، مش للمادة دي.',en:'Midas is registered at EDQM as a CEP holder for other APIs, such as warfarin and ketoprofen, not this one.'},
+  checked:{ar:'تاريخ الفحص: 3 ديسمبر 2026',en:'Checked: 3 December 2026'},
+  src:[
+   {u:'https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt',l:{ar:'سجل EDQM',en:'EDQM register'}},
+   {u:'https://www.fda.gov/media/192069/download',l:{ar:'قائمة DMF من FDA',en:'FDA DMF list'}},
+   {u:'https://www.midas-pharma.com/en/products/drug-substances/ondansetron-hydrochloride/',l:{ar:'صفحة الشركة',en:'Company page'}}
+  ]
+ }
+};
+function mfrSrcLinks(c,L){ return c.src.map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.l[L])+'</a>'; }).join(''); }
+function mfrRfq(c){ return '<button type="button" class="btn" onclick="apiRfqOpen(\''+c.apiId+'\')">'+esc(t('api_rfq'))+'</button>'; }
+function mfrChips(c,L,cls1,cls2){
+  var h='';
+  (c.solid||[]).forEach(function(x){ h+='<span class="'+cls1+'"><span>\u2713</span>'+esc(x[L])+'</span>'; });
+  (c.dash||[]).forEach(function(x){ h+='<span class="'+cls2+'">'+esc(x[L])+'</span>'; });
+  return h;
+}
+function mfrCardL(c,L,st){
+  var ok=(c.solid&&c.solid.length);
+  var chips='';
+  (c.solid||[]).forEach(function(x){ chips+='<span class="chLs"><span>\u2713</span>'+esc(x[L])+'</span>'; });
+  (c.dash||[]).forEach(function(x){ chips+='<span class="chLd">'+esc(x[L])+'</span>'; });
+  var three='<div class="cdL-3">'+MFR_THREE.map(function(x){ return '<div class="st"><span class="k">'+esc(x.k[L])+'</span><span class="v">'+esc(x.v[L])+'</span></div>'; }).join('')+'</div>';
+  return '<div class="cdL st-'+st+'"><div class="cdL-top"><div class="cdL-id"><h3 class="cdL-name">'+esc(c.name)+'</h3>'+
+   '<div class="cdL-sub">'+apiFlag(c.code)+'<span>'+esc(c.city[L])+' · '+esc(c.country[L])+'</span>'+
+   '<span class="cdL-badge">'+esc(c.role[L])+'</span></div></div>'+
+   '<span class="cdL-mono">'+esc(c.logo)+'</span></div>'+
+   '<div class="cdL-api"><span>'+esc(t('mc_api'))+'</span><b>'+esc(c.api[L])+'</b><span>·</span><span>'+esc(c.made[L])+'</span></div>'+
+   three+
+   '<div class="cdL-chips">'+chips+'</div>'+
+   '<div class="cdL-sum"><span class="sh'+(ok?'':' warn')+'">'+(ok?'\u2713':'!')+'</span><span>'+esc(c.sum[L])+'</span></div>'+
+   '<div class="cdL-foot"><span>'+esc(c.checked[L])+'</span>'+mfrSrcLinks(c,L)+'</div>'+
+   '<button type="button" class="cdL-btn" onclick="apiRfqOpen(\''+c.apiId+'\')">'+esc(t('api_rfq'))+'</button></div>';
+}
+function mfrThree(L){
+  return '<div class="cdD1-3">'+MFR_THREE.map(function(x){ return '<div class="st"><span class="k">'+esc(x.k[L])+'</span><span class="v">'+esc(x.v[L])+'</span></div>'; }).join('')+'</div>';
+}
+function mfrThree2(L){
+  return '<div class="cdD2-3">'+MFR_THREE.map(function(x){ return '<div class="st"><span class="k">'+esc(x.k[L])+'</span><span class="v">'+esc(x.v[L])+'</span></div>'; }).join('')+'</div>';
+}
+function mfrCardD1(c,L){
+  var verified=(c.solid&&c.solid.length)?'':'';
+  return '<div class="cdD1"><div class="cdD1-top"><div class="cdD1-id"><h3 class="cdD1-name">'+esc(c.name)+'</h3>'+
+   '<div class="cdD1-sub">'+apiFlag(c.code)+'<span>'+esc(c.city[L])+' · '+esc(c.country[L])+'</span>'+
+   '<span class="cdD1-badge'+c.roleCls+'">'+esc(c.role[L])+'</span></div></div>'+
+   '<span class="cdD1-mono" style="background:'+esc(c.mono||'#33506f')+'">'+esc(c.logo)+'</span></div>'+
+   '<div class="cdD1-api"><span>'+esc(t('mc_api'))+'</span><b>'+esc(c.api[L])+'</b><span>·</span><span>'+esc(c.made[L])+'</span></div>'+
+   mfrThree(L)+
+   '<div class="cdD1-chips">'+mfrChips(c,L,'chS','chD')+'</div>'+
+   '<div class="cdD1-sum"><span class="sh'+((c.solid&&c.solid.length)?'':' warn')+'">'+(c.solid&&c.solid.length?'\u2713':'!')+'</span><span>'+esc(c.sum[L])+'</span></div>'+
+   '<div class="cdD1-foot"><span>'+esc(c.checked[L])+'</span>'+mfrSrcLinks(c,L)+'</div>'+
+   '<button type="button" class="cdD1-btn" onclick="apiRfqOpen(\''+c.apiId+'\')">'+esc(t('api_rfq'))+'</button></div>';
+}
+function mfrCardD2(c,L){
+  var ok=(c.solid&&c.solid.length);
+  return '<div class="cdD2"><div class="cdD2-strip'+(ok?'':' warn')+'"></div>'+
+   '<div class="cdD2-side"><span class="cdD2-mono" style="background:'+esc(c.mono||'#33506f')+'">'+esc(c.logo)+'</span>'+
+   '<h3 class="cdD2-name">'+esc(c.name)+'</h3>'+
+   '<div class="cdD2-sub">'+apiFlag(c.code)+'<span>'+esc(c.city[L])+' · '+esc(c.country[L])+'</span></div>'+
+   '<span class="cdD2-badge'+c.roleCls+'">'+esc(c.role[L])+'</span></div>'+
+   '<div class="cdD2-main"><div class="cdD2-api"><span class="k">'+esc(t('mc_api'))+'</span><b>'+esc(c.api[L])+'</b><span style="color:#8fa8c4;font-size:.84rem;font-weight:700">'+esc(c.made[L])+'</span></div>'+
+   mfrThree2(L)+'<div class="cdD2-chips">'+mfrChips(c,L,'chS','chD')+'</div>'+
+   '<div class="cdD2-sum"><span class="sh'+(ok?'':' warn')+'">'+(ok?'\u2713':'!')+'</span><span>'+esc(c.sum[L])+'</span></div>'+
+   '<div class="cdD2-foot"><span>'+esc(c.checked[L])+'</span>'+mfrSrcLinks(c,L)+
+   '<button type="button" class="cdD2-btn" onclick="apiRfqOpen(\''+c.apiId+'\')">'+esc(t('api_rfq'))+'</button></div></div></div>';
+}
+function showMfrPair(variant){
+  var L=(LANG==='ar')?'ar':'en';
+  var sec=document.getElementById('apis'); if(sec) sec.classList.add('api-mode-detail');
+  var r=document.querySelector('.api-searchrow'); if(r) r.style.display='none';
+  var l=document.querySelector('.api-layout'); if(l) l.style.display='none';
+  var sn=document.querySelector('.api-sample-note'); if(sn) sn.style.display='none';
+  var d=document.getElementById('api-detail');
+  var html;
+  if(variant==='l1'||variant==='l2'||variant==='l3'){
+    var st=(variant==='l1')?'a':((variant==='l2')?'b':'c');
+    html='<div style="max-width:820px;margin:0 auto">'+mfrCardL(MFR_CARDS.producer,L,st)+'<div style="height:20px"></div>'+mfrCardL(MFR_CARDS.distributor,L,st)+'</div>';
+  }else{
+    var fn=(variant==='d2')?mfrCardD2:mfrCardD1;
+    html='<div style="max-width:1000px;margin:0 auto">'+fn(MFR_CARDS.producer,L)+'<div style="height:18px"></div>'+fn(MFR_CARDS.distributor,L)+'</div>';
+  }
+  d.innerHTML=html;
+  d.style.display=''; window.scrollTo(0,0);
+}
+function mfrCardA(c,L){
+  return '<div class="cdA"><div class="cdA-side"><div class="cdA-logo">'+esc(c.logo)+'</div>'+
+   '<h3 class="cdA-name">'+esc(c.name)+'</h3>'+
+   '<div class="cdA-loc">'+apiFlag(c.code)+'<span>'+esc(c.city[L])+' · '+esc(c.country[L])+'</span></div>'+
+   '<span class="cdA-role">'+esc(c.role[L])+'</span></div>'+
+   '<div class="cdA-main"><div class="cdA-api"><b>'+esc(c.api[L])+'</b><span>·</span><span>'+esc(c.made[L])+'</span></div>'+
+   '<div class="cdA-tiles">'+(c.ok||[]).map(function(x){ return '<div class="cdA-tile"><span class="ic">\u2713</span><div><h6>'+esc(x.t[L])+'</h6><p>'+esc(x.d[L])+'</p></div></div>'; }).join('')+'</div>'+
+   ((c.claim&&c.claim.length)?'<div class="cdA-claims"><span class="lbl">'+esc(t('mc_claimed'))+'</span><span class="val">'+c.claim.map(function(x){ return esc(x[L]); }).join(' · ')+'</span></div>':'')+
+   '<div class="cdA-foot"><span>'+esc(c.checked[L])+'</span>'+mfrSrcLinks(c,L)+mfrRfq(c)+'</div></div></div>';
+}
+function mfrCardB(c,L){
+  var rows='';
+  (c.ok||[]).forEach(function(x){ rows+='<tr><td>'+esc(x.short?x.short[L]:x.t[L])+'</td><td><span class="cdB-st ok">\u2713 '+esc(x.st?x.st[L]:'')+'</span></td><td class="det">'+esc(x.d[L])+'</td></tr>'; });
+  (c.no||[]).forEach(function(x){ rows+='<tr><td>'+esc(x.short?x.short[L]:x.t[L])+'</td><td><span class="cdB-st cl">\u2014 '+esc(x.st?x.st[L]:'')+'</span></td><td class="det">'+esc(x.d[L])+'</td></tr>'; });
+  ((c.claim&&c.claim.length)?c.claim:[]).forEach(function(x){ rows+='<tr class="cl"><td>'+esc(t('cd_other'))+'</td><td><span class="cdB-st cl">'+esc(t('mc_claimed_short'))+'</span></td><td class="det">'+esc(x[L])+'</td></tr>'; });
+  return '<div class="cdB"><div class="cdB-rule"></div><div class="cdB-in">'+
+   '<div class="cdB-head"><span class="cdB-logo">'+esc(c.logo)+'</span><div><h3 class="cdB-name">'+esc(c.name)+'</h3><div class="cdB-sub">'+apiFlag(c.code)+'<span>'+esc(c.city[L])+' · '+esc(c.country[L])+'</span></div></div><span class="cdB-role">'+esc(c.role[L])+'</span></div>'+
+   '<div class="cdB-apibar"><span>'+esc(t('mc_api'))+'</span><b>'+esc(c.api[L])+'</b><span>·</span><span>'+esc(c.made[L])+'</span></div>'+
+   '<table class="cdB-tbl"><thead><tr><th>'+esc(t('cd_cert'))+'</th><th>'+esc(t('cd_status'))+'</th><th>'+esc(t('cd_details'))+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<div class="cdB-foot"><span>'+esc(c.checked[L])+'</span>'+mfrSrcLinks(c,L)+mfrRfq(c)+'</div></div></div>';
+}
+function mfrCardC(c,L){
+  var st=(c.stats||[]).map(function(x){ return '<div class="cdC-stat'+(x.ok?' ok':'')+'"><div class="k">'+esc(x.k[L])+'</div><div class="n">'+esc(x.n[L])+'</div><div class="s">'+(x.ok?'\u2713 ':'\u2014 ')+esc(x.s[L])+'</div>'+(x.d?'<div class="d">'+esc(x.d[L])+'</div>':'')+'</div>'; }).join('');
+  return '<div class="cdC"><div class="cdC-wm">'+esc(c.logo)+'</div><div class="cdC-top"><span class="cdC-logo">'+esc(c.logo)+'</span><div><h3 class="cdC-name">'+esc(c.name)+'</h3><div class="cdC-sub">'+apiFlag(c.code)+'<span>'+esc(c.city[L])+' · '+esc(c.country[L])+'</span></div></div><span class="cdC-role">'+esc(c.role[L])+'</span></div>'+
+   '<div class="cdC-api"><span class="k">'+esc(t('mc_api'))+'</span><b>'+esc(c.api[L])+'</b><span class="pill">'+esc(c.made[L])+'</span></div>'+
+   '<div class="cdC-stats">'+st+'</div>'+
+   ((c.claim&&c.claim.length)?'<div class="cdC-claims" style="margin-top:12px;font-size:.76rem;color:#9db6d4;font-weight:700">'+esc(t('mc_claimed'))+': '+c.claim.map(function(x){ return esc(x[L]); }).join(' · ')+'</div>':'')+
+   '<div class="cdC-foot"><span>'+esc(c.checked[L])+'</span>'+mfrSrcLinks(c,L)+mfrRfq(c)+'</div></div>';
+}
+function mfrCardOld(c,L){
+  var h='<div class="mc-wrap"><div class="mc">'+
+    '<div class="mc-top"><span class="mc-logo">'+esc(c.logo)+'</span><div class="mc-id"><h3 class="mc-name">'+esc(c.name)+'</h3>'+
+    '<div class="mc-sub">'+apiFlag(c.code)+'<span>'+esc(c.city[L])+' · '+esc(c.country[L])+'</span></div></div>'+
+    '<span class="mc-role'+c.roleCls+'">'+esc(c.role[L])+'</span></div>'+
+    '<div class="mc-api"><span>'+esc(t('mc_api'))+':</span> <b>'+esc(c.api[L])+'</b><span>·</span><span>'+esc(c.made[L])+'</span></div>';
+  if(c.ok&&c.ok.length){
+    h+='<div class="mc-grp"><h5>'+esc(t('mc_checked'))+'</h5><div class="mc-chips">'+
+       c.ok.map(function(x){ return '<span class="mc-chip ok"><span class="tick">\u2713</span><span>'+esc(x.t[L])+'<small>'+esc(x.d[L])+'</small></span></span>'; }).join('')+'</div></div>';
+  }
+  if(c.no&&c.no.length){
+    h+='<div class="mc-grp"><h5>'+esc(t('mc_checked_no'))+'</h5><div class="mc-chips">'+
+       c.no.map(function(x){ return '<span class="mc-chip no"><span class="tick">\u2014</span><span>'+esc(x.t[L])+'<small>'+esc(x.d[L])+'</small></span></span>'; }).join('')+'</div></div>';
+  }
+  if(c.claim&&c.claim.length){
+    h+='<div class="mc-grp"><h5>'+esc(t('mc_claimed'))+'</h5><div class="mc-chips">'+
+       c.claim.map(function(x){ return '<span class="mc-chip cl">'+esc(x[L])+'</span>'; }).join('')+'</div></div>';
+  }
+  if(c.note) h+='<p class="mc-note">'+esc(c.note[L])+'</p>';
+  h+='<div class="mc-foot"><span>'+esc(c.checked[L])+'</span>'+mfrSrcLinks(c,L)+mfrRfq(c)+'</div>';
+  h+='</div></div>';
+  return h;
+}
+function showMfrCard(key, variant){
+  var c=MFR_CARDS[key]; if(!c) return;
+  var L=(LANG==='ar')?'ar':'en';
+  var v=(variant||'mc');
+  var sec=document.getElementById('apis');
+  if(sec) sec.classList.add('api-mode-detail');
+  var r=document.querySelector('.api-searchrow'); if(r) r.style.display='none';
+  var l=document.querySelector('.api-layout'); if(l) l.style.display='none';
+  var sn=document.querySelector('.api-sample-note'); if(sn) sn.style.display='none';
+  var h=(v==='a')?mfrCardA(c,L):((v==='b')?mfrCardB(c,L):((v==='c')?mfrCardC(c,L):((v==='d1')?mfrCardD1(c,L):((v==='d2')?mfrCardD2(c,L):((v==='old')?mfrCardOld(c,L):mfrCardL(c,L,'b'))))));
+  var d=document.getElementById('api-detail');
+  d.innerHTML=h; d.style.display='';
+  window.scrollTo(0,0);
+}
+renderApis();
 function fmtNewsDate(d){ try{ return new Date(d).toLocaleDateString(LANG==='ar'?'ar-EG':(LANG==='de'?'de-DE':(LANG==='it'?'it-IT':'en-GB')),{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}); }catch(e){ return ''; } }
 function newsTitle(n){ return LANG==='ar'?n.ar:(LANG==='de'?(n.de||n.en):(LANG==='it'?(n.it||n.en):n.en)); }
 function newsSrc(n){ return LANG==='ar'?n.srcAr:n.src; }
@@ -3060,10 +3971,90 @@ function layLabels(){ var tgs=document.querySelectorAll('.lay-toggle'); for(var 
   var _rq=renderQC; renderQC=function(){ _rq.apply(this,arguments); LAYOUTS.forEach(function(L){ if(L.key==='quality') layApply(L); }); };
   var _al=applyLang; applyLang=function(){ _al(); layLabels(); LAYOUTS.forEach(layApply); };
 })();
+
+/* ================= PLANS ================= */
+var PLANS=[
+ {id:'normal',feat:false,
+  name:{en:'Normal',ar:'عادي'},tag:{en:'Entry',ar:'الأساسي'},
+  price:{en:'1,000 EGP',ar:'1,000 جنيه'},per:{en:'per year',ar:'في السنة'},
+  aud:{en:'A company that wants a simple presence on the site without paying much.',
+       ar:'شركة عايزة وجود بسيط على الموقع، من غير ما تدفع كتير.'},
+  list:{en:['Company profile and contact details','Browse the company directory','Two ads a year'],
+        ar:['ملف الشركة وبيانات التواصل','تتصفح دليل الشركات','إعلانين في السنة']},
+  note:{en:'Browse only: you see the listings, but you cannot open other companies, their contacts or their links. No Quality, no APIs.',ar:'تصفح بس: بتشوف الإعلانات والملفات في الدليل، بس مش بتفتح ملفات الشركات التانية ولا بيانات التواصل ولا اللينكات. من غير الجودة ولا APIs.'}},
+ {id:'premium',feat:true,
+  name:{en:'Premium',ar:'بريميوم'},tag:{en:'Most chosen',ar:'الأكثر طلبًا'},
+  price:{en:'10,000 EGP',ar:'10,000 جنيه'},per:{en:'per year',ar:'في السنة'},
+  aud:{en:'A company that wants to publish its products in Production and Quality, and follow up who asks.',
+       ar:'شركة عايزة تنشر منتجاتها في الإنتاج والجودة وتتابع اللي بيسأل.'},
+  list:{en:['Everything in Normal','All of Production: processing, compression and packaging','Quality: QC','Up to 20 products or models','10 ads a year','Full supplier contact details'],
+        ar:['كل حاجة في عادي','الإنتاج كله: التجهيز والضغط والتغليف','الجودة: مراقبة الجودة','حتى 20 منتج أو موديل','10 إعلانات في السنة','بيانات تواصل الموردين كاملة']},
+  note:{en:'No microbiology, no APIs.',ar:'من غير الميكروبيولوجي ولا APIs.'}},
+ {id:'plus',feat:false,
+  name:{en:'Premium Plus',ar:'بريميوم بلس'},tag:{en:'Full',ar:'الكامل'},
+  price:{en:'20,000 EGP',ar:'20,000 جنيه'},per:{en:'per year',ar:'في السنة'},
+  aud:{en:'A company that wants everything it has to show on the site, with ads reaching the widest range, starting in Egypt.',
+       ar:'شركة عايزة كل حاجة عندها تبان على الموقع، وإعلاناتها تنتشر على أوسع نطاق، بداية من مصر.'},
+  list:{en:['Everything in Premium','Full Quality: QC and microbiology','APIs and the Marketplace','Up to 50 products or models','Everything the company lists shows in full','Ads shown across the widest range, starting in Egypt','Home page placement and a featured spot','5 team accounts and a monthly report'],
+        ar:['كل حاجة في بريميوم','الجودة كاملة: مراقبة الجودة والميكروبيولوجي','APIs والسوق','حتى 50 منتج أو موديل','كل اللي الشركة عارضته على الموقع بيبان كامل','إعلاناتها بتظهر على أوسع نطاق في الموقع، بداية من مصر','ظهور في الرئيسية ومكان مميز','5 حسابات للفريق وتقرير شهري']},
+  note:{en:'The featured spot is limited, so whoever takes it keeps others out of it. We promise no visitor numbers: appearing means the widest place on the site, not a guaranteed figure.',
+        ar:'المكان المميز محدود، فاللي بياخده بيمنع غيره منه. ومفيش أرقام زوار بنوعد بيها: الظهور معناه أوسع مكان في الموقع، مش رقم مضمون.'}}
+];
+var PLANROWS=[
+ {l:{en:'Company profile and contact details',ar:'ملف الشركة وبيانات التواصل'},v:[true,true,true]},
+ {l:{en:'The full company directory',ar:'دليل الشركات كامل'},v:[true,true,true]},
+ {l:{en:'Production: processing and granulation',ar:'الإنتاج: التجهيز والتحبيب'},v:[false,true,true]},
+ {l:{en:'Production: compression and packaging',ar:'الإنتاج: الضغط والتغليف'},v:[false,true,true]},
+ {l:{en:'Quality: QC',ar:'الجودة: مراقبة الجودة'},v:[false,true,true]},
+ {l:{en:'Quality: microbiology',ar:'الجودة: الميكروبيولوجي'},v:[false,false,true]},
+ {l:{en:'APIs',ar:'APIs'},v:[false,false,true]},
+ {l:{en:'Marketplace and supplies',ar:'السوق والمستلزمات'},v:[false,true,true]},
+ {l:{en:'Products or models you can list',ar:'المنتجات أو الموديلات اللي تنشرها'},v:[{en:'5',ar:'5'},{en:'20',ar:'20'},{en:'50',ar:'50'}]},
+ {l:{en:'Ads a year',ar:'إعلانات في السنة'},v:[{en:'2',ar:'2'},{en:'10',ar:'10'},{en:'Unlimited',ar:'غير محدود'}]},
+ {l:{en:'Full supplier contact details',ar:'بيانات تواصل الموردين كاملة'},v:[false,true,true]},
+ {l:{en:'Open other companies, their contacts and links',ar:'فتح ملفات الشركات التانية وبيانات التواصل واللينكات'},v:[false,true,true]},
+ {l:{en:'Home page placement',ar:'الظهور في الرئيسية'},v:[false,false,true]},
+ {l:{en:'Team accounts',ar:'حسابات الفريق'},v:[{en:'1',ar:'1'},{en:'2',ar:'2'},{en:'5',ar:'5'}]},
+ {l:{en:'Monthly report',ar:'تقرير شهري'},v:[false,true,true]}
+];
+function renderPlans(){
+  var L=(typeof LANG!=='undefined' && LANG==='ar')?'ar':'en';
+  var grid=document.getElementById('pl-grid'); if(!grid) return;
+  var h='';
+  PLANS.forEach(function(p){
+    h+='<article class="pl-card'+(p.feat?' feat':'')+'">'
+      +'<span class="pl-tag">'+esc(p.tag[L])+'</span>'
+      +'<h3 class="pl-name">'+esc(p.name[L])+'</h3>'
+      +'<p class="pl-price">'+esc(p.price[L])+'<small>'+esc(p.per[L])+'</small></p>'
+      +'<p class="pl-aud">'+esc(p.aud[L])+'</p>'
+      +'<ul class="pl-list">'+p.list[L].map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>'
+      +'<p class="pl-note">'+esc(p.note[L])+'</p></article>';
+  });
+  grid.innerHTML=h;
+  var box=document.getElementById('pl-tbl');
+  if(box){
+    var head='<thead><tr><th>'+esc(t('plans_feature'))+'</th>'+PLANS.map(function(p){ return '<th>'+esc(p.name[L])+'</th>'; }).join('')+'</tr></thead>';
+    var body='<tbody>';
+    PLANROWS.forEach(function(r){
+      body+='<tr><td>'+esc(r.l[L])+'</td>';
+      r.v.forEach(function(c){
+        if(c===true) body+='<td class="y">\u2713</td>';
+        else if(c===false) body+='<td class="n">\u2014</td>';
+        else body+='<td>'+esc(c[L])+'</td>';
+      });
+      body+='</tr>';
+    });
+    body+='</tbody>';
+    box.innerHTML='<div class="pl-tw"><table class="pl-tbl">'+head+body+'</table></div>';
+  }
+  var of=document.getElementById('pl-offer'); if(of) of.textContent=t('plans_offer');
+}
+(function(){ var _a=applyLang; applyLang=function(){ _a(); renderPlans(); }; })();
+renderPlans();
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
 /* ================= VIEWS (one section at a time) ================= */
-var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','news','about','contact','owner'];
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','news','about','contact','plans','owner'];
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);

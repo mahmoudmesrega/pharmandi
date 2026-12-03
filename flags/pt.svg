@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-pt" viewBox="0 0 640 480">
+  <path fill="#da291c" d="M0 0h640v480H0z"/>
+  <path fill="#046a38" d="M0 0h256v480H0z"/>
+  <circle cx="256" cy="240" r="86" fill="#ffe900"/>
+  <circle cx="256" cy="240" r="58" fill="#fff"/>
+  <circle cx="256" cy="240" r="44" fill="#da291c"/>
+  <rect x="236" y="216" width="40" height="48" rx="5" fill="#fff"/>
+  <rect x="244" y="226" width="24" height="28" rx="3" fill="#046a38"/>
+</svg>
