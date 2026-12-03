@@ -418,7 +418,7 @@
   .api-layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
   .api-index{border:1px solid var(--line);border-radius:16px;padding:14px 6px 14px 14px;background:var(--surface);position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto}
   .api-index h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-  .api-index .ix-l{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:#1d6fe0;color:#fff;font-weight:900;font-size:.95rem;margin:10px 8px 3px;letter-spacing:0}
+  .api-index .ix-l{display:flex;align-items:center;justify-content:center;width:22px;height:18px;border-radius:4px;background:#e8f0fb;color:#1d5fa8;font-weight:700;font-size:.72rem;margin:9px 8px 3px;letter-spacing:0;line-height:1}
   .api-index button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:.86rem;padding:4px 6px;border-radius:8px;color:var(--ink)}
   .api-index button:hover{background:var(--teal-soft)}
   .api-index button small{display:block;color:var(--ink-2);font-size:.74rem}
@@ -2321,7 +2321,7 @@ function applyLang(){
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2) ph[j].setAttribute('placeholder', v2); }
   renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
-  renderCompanies(); renderJobs(); renderApis(); renderNews(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
+  renderCompanies(); renderJobs(); renderApis(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderNews(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
