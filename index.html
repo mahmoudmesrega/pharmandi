@@ -371,6 +371,17 @@
   [dir="rtl"] #qc-list .card .link-btn::after{content:"\2190"}
   @media (max-width:900px){ #proc-list .model-grid{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:900px){ #qc-list .model-grid{grid-template-columns:repeat(2,1fr)} }
+  .qc-chip-row{margin-top:-6px}
+  .qc-chip{border:1.5px solid var(--line);background:var(--teal-soft);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
+  .qc-chip[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .qc-dist{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin:6px 0 18px;background:var(--surface)}
+  .qc-dist h3{margin:0 0 4px;font-size:1.05rem}
+  .qc-dist .qd-note{margin:0 0 12px;color:var(--ink-2);font-size:.85rem}
+  .qc-dist .qd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .qc-dist .qd-item{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+  .qc-dist .qd-item b{font-size:.98rem}
+  .qc-dist .qd-item span{color:var(--ink-2);font-size:.84rem}
+  .qc-dist .qd-item a{font-size:.84rem;font-weight:700;color:var(--ink)}
   .lay-list{grid-template-columns:1fr !important;max-width:820px}
   @media (max-width:520px){ .lay-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px} .lay-grid .card .bd{padding:10px} }
   .lay-grid.admin-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -822,6 +833,9 @@
           <div class="comp-search"><input id="qc-q" type="search" data-i18n-ph="qc_search" placeholder="Search a brand or instrument" autocomplete="off" /></div>
           <div class="comp-dd" id="qc-dd"></div>
         </div>
+        <div class="qc-chip-row" id="qc-chip-row" style="display:none">
+          <button type="button" class="qc-chip" id="qc-chip" aria-expanded="false" data-i18n="qc_dist_chip">Authorized distributors</button>
+        </div>
 
         <div class="step-label" data-i18n="qc_step_proc">Test type</div>
         <div class="part-row" id="qc-proc-row"></div>
@@ -833,6 +847,7 @@
         <div class="part-row" id="qc-part-row"></div>
         <p class="empty-note" id="qc-part-note" style="display:none"></p>
 
+        <div id="qc-dist" class="qc-dist" style="display:none"></div>
         <div id="qc-list"></div>
       </div>
     </div>
@@ -1698,6 +1713,8 @@ function itInit(){
 }
 Object.assign(I18N.en,{qc_p:'QC laboratory and in-process control instruments, by country, brand and model.',qc_step_proc:'Test type',qc_search:'Search a brand or instrument',qc_proc_all:'All test types',qc_part_inst:'Complete instrument',qc_part_note:'This maker has no part list shown here, so only complete instruments are listed.',qc_official:'Official page',qc_none:'No brand or instrument matches your search.'});
 Object.assign(I18N.ar,{qc_p:'أجهزة معامل مراقبة الجودة وأجهزة التحكم أثناء التصنيع (IPC)، حسب الدولة والماركة والموديل.',qc_step_proc:'نوع الفحص',qc_search:'ابحث عن ماركة أو جهاز',qc_proc_all:'كل أنواع الفحص',qc_part_inst:'جهاز كامل',qc_part_note:'هذا المصنّع ليس له قائمة قطع معروضة هنا، فنعرض الأجهزة الكاملة فقط.',qc_official:'الصفحة الرسمية',qc_none:'مفيش ماركة أو جهاز مطابق لبحثك.'});
+Object.assign(I18N.en,{qc_dist_chip:'Authorized distributors',qc_dist_note:'Only distributors the brand itself names for Egypt. Each entry links to the brand page that says so.',qc_dist_site:'Distributor website',qc_dist_src:'Confirmed on the site of'});
+Object.assign(I18N.ar,{qc_dist_chip:'الموزعون المعتمدون',qc_dist_note:'فقط الموزعون الذين تذكرهم الماركة نفسها في مصر. كل بند يرتبط بصفحة الماركة التي تذكره.',qc_dist_site:'موقع الموزّع',qc_dist_src:'مؤكد على موقع'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -2021,6 +2038,24 @@ function renderQC(){
   box.innerHTML=html;
   document.getElementById('qst2').classList.toggle('on', qcProc!=='all'); document.getElementById('qst3').classList.add('on'); document.getElementById('qst4').classList.add('on');
 }
+
+var QCDIST=[{"name": "MYMSA", "city": {"en": "New Cairo", "ar": "القاهرة الجديدة"}, "site": "https://www.mymsa-eg.com/", "brand": "Pharma Test", "how": {"en": "Named by Pharma Test as its exclusive partnering distributor for Egypt.", "ar": "ذكرتها Pharma Test كموزّعها الحصري في مصر."}, "src": "https://www.pharma-test.de/en/contact/distributor-contacts/africa/egypt/"}, {"name": "Technoscient", "city": {"en": "Cairo", "ar": "القاهرة"}, "site": "https://www.technoscient.org/", "brand": "Agilent", "how": {"en": "Listed by Agilent as an authorized distributor in Egypt.", "ar": "مدرجة لدى Agilent كموزّع معتمد في مصر."}, "src": "https://www.agilent.com/en/contact-us/egypt"}, {"name": "Medical Solutions (Medsol)", "city": {"en": "Cairo", "ar": "القاهرة"}, "site": "https://www.medicalsolutionme.com/", "brand": "Agilent", "how": {"en": "Listed by Agilent as an authorized distributor in Egypt.", "ar": "مدرجة لدى Agilent كموزّع معتمد في مصر."}, "src": "https://www.agilent.com/en/contact-us/egypt"}, {"name": "Life Trade - Egypt", "city": {"en": "Cairo", "ar": "القاهرة"}, "site": "", "brand": "Agilent", "how": {"en": "Listed by Agilent as an authorized distributor in Egypt. Its own website could not be opened when checked.", "ar": "مدرجة لدى Agilent كموزّع معتمد في مصر. لم يفتح موقعها الخاص وقت الفحص."}, "src": "https://www.agilent.com/en/contact-us/egypt"}, {"name": "HTDS Egypt - OSE", "city": {"en": "Egypt", "ar": "مصر"}, "site": "https://www.htds.fr/", "brand": "SOTAX", "how": {"en": "Listed by SOTAX as its partner for Egypt. The HTDS site shows the SOTAX range.", "ar": "مدرجة لدى SOTAX كشريكها في مصر. موقع HTDS يعرض منتجات SOTAX."}, "src": "https://www.sotax.com/sotax_group/contact/worldwide"}];
+var qcDistOpen=false;
+function renderQCDist(){
+  var chip=document.getElementById('qc-chip'), box=document.getElementById('qc-dist'); if(!chip||!box) return;
+  var show=(qcC==='eg'); chip.style.display=show?'':'none'; var row=document.getElementById('qc-chip-row'); if(row) row.style.display=show?'':'none'; var ql=document.getElementById('qc-list');
+  if(!show){ qcDistOpen=false; box.style.display='none'; if(ql) ql.style.display=''; chip.setAttribute('aria-expanded','false'); return; }
+  chip.setAttribute('aria-expanded',qcDistOpen?'true':'false');
+  if(!qcDistOpen){ box.style.display='none'; if(ql) ql.style.display=''; return; }
+  if(ql) ql.style.display='none';
+  var h='<h3>'+esc(t('qc_dist_chip'))+'</h3><p class="qd-note">'+esc(t('qc_dist_note'))+'</p><div class="qd-grid">';
+  QCDIST.forEach(function(d){
+    h+='<div class="qd-item"><b>'+esc(d.name)+'</b><span>'+esc(d.city[LANG]||d.city.en)+' \u00b7 '+esc(d.brand)+'</span><span>'+esc(d.how[LANG]||d.how.en)+'</span>'+(d.site?'<a href="'+esc(d.site)+'" target="_blank" rel="noopener">'+esc(t('qc_dist_site'))+'</a>':'')+'<a href="'+esc(d.src)+'" target="_blank" rel="noopener">'+esc(t('qc_dist_src'))+' '+esc(d.brand)+'</a></div>';
+  });
+  box.innerHTML=h+'</div>'; box.style.display='';
+}
+(function(){ var c=document.getElementById('qc-chip'); if(c) c.addEventListener('click',function(){ qcDistOpen=!qcDistOpen; renderQCDist(); }); })();
+{ var _rq2=renderQC; renderQC=function(){ _rq2.apply(this,arguments); renderQCDist(); }; }
 
 
 /* ================= AD APPROVAL SYSTEM (demo, in-memory only) ================= */
