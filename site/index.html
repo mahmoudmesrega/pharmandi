@@ -119,13 +119,13 @@
   .sec-head p{margin:4px 0 0;color:var(--ink-2);max-width:44rem}
   .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .tile{position:relative;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;
-    min-height:190px;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
+    min-height:190px;aspect-ratio:3/2;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
   .tile::after{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(to top,rgba(4,20,44,.84),rgba(4,20,44,.12) 60%)}
   .tile:hover img{transform:scale(1.05)}
-  .tile .t-in{padding:16px}
-  .tile h3{margin:0;font-size:1.2rem;font-weight:800}
+  .tile .t-in{padding:20px 22px}
+  .tile h3{margin:0;font-size:1.5rem;font-weight:800}
   .tile p{margin:2px 0 0;font-size:.88rem;opacity:.92}
   .tile.wide{grid-column:span 2}
 
@@ -991,7 +991,7 @@
   @media (max-width:520px){
     .tiles,.grid4,.grid3,.cat-grid,.brand-grid,.model-grid{grid-template-columns:1fr}
     .tile.wide{grid-column:span 1}
-    .tile{min-height:160px}
+    .tile{min-height:160px;aspect-ratio:auto}
   }
 
   /* v12 */
@@ -1216,23 +1216,6 @@
     </div>
   </section>
 
-  <!-- BROWSE EQUIPMENT CATEGORIES -->
-  <section id="categories" style="padding-top:10px">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="shop_h">Shop by pharma category</h2>
-        </div>
-      </div>
-      <div class="shop-grid" id="shop-grid"></div>
-      <div class="sec-head" style="margin-top:38px">
-        <div>
-          <h2 data-i18n="mfr_h">Top manufacturers on Pharmandi</h2>
-        </div>
-      </div>
-      <div class="mfr-grid" id="mfr-grid"></div>
-    </div>
-  </section>
 
   <!-- TILES -->
   <section style="padding-top:6px">
