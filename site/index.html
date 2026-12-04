@@ -1118,6 +1118,7 @@
   /* INDIGO PREVIEW: header and ticker band only */
   header.top{background:linear-gradient(135deg,#212263 0%,#2c3190 55%,#3c41a9 100%)}
   header.top nav.main{background:transparent}
+  @media (max-width:760px){ header.top nav.main{background:#2c3190;padding:50px 16px 16px} }
   header.top .wordmark span{color:#b9c0f5}
   header.top nav.main a.cur{background:#fff;color:#212263}
   header.top .searchbox .btn{background:#212263;border-color:#212263}
@@ -1163,6 +1164,7 @@
       </div>
     </div>
     <nav class="main" id="mainnav">
+      <a href="#home" data-i18n="nav_home">Home</a>
       <a href="#marketplace" data-i18n="nav_market">Marketplace</a>
       <a href="#production" data-i18n="nav_production">Production</a>
       <a href="#quality" data-i18n="nav_quality">Quality</a>
@@ -4575,6 +4577,19 @@ var VIEWS=['marketplace','production','quality','supplies','companies','jobs','a
   kids.forEach(function(k){ k.setAttribute('data-view', (k.id && VIEWS.indexOf(k.id)>-1) ? k.id : 'home'); });
 })();
 function currentView(){ var h=(location.hash||'').replace('#',''); if(h==='owner' && !ownerMode) return 'home'; return VIEWS.indexOf(h)>-1 ? h : 'home'; }
+
+Object.assign(I18N.en,{nav_home:"Home"});
+Object.assign(I18N.ar,{nav_home:"الرئيسية"});
+Object.assign(I18N.de,{nav_home:"Start"});
+Object.assign(I18N.it,{nav_home:"Home"});
+Object.assign(I18N.zh,{nav_home:"首页"});
+Object.assign(I18N.hi,{nav_home:"होम"});
+Object.assign(I18N.fr,{nav_home:"Accueil"});
+Object.assign(I18N.es,{nav_home:"Inicio"});
+Object.assign(I18N.tr,{nav_home:"Ana sayfa"});
+Object.assign(I18N.ko,{nav_home:"홈"});
+Object.assign(I18N.ja,{nav_home:"ホーム"});
+Object.assign(I18N.ru,{nav_home:"Главная"});
 var lastView=null;
 function showView(){
   var v=currentView();
