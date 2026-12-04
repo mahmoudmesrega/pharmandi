@@ -59,6 +59,7 @@
   .ticker:hover .ticker-track{animation-play-state:paused}
   .ticker-track span{color:var(--teal-deep);font-size:.88rem;font-weight:600;
     padding:2px 26px;white-space:nowrap;border-inline-end:1px solid var(--line)}
+  .ticker-track span.soon{min-width:34vw;box-sizing:border-box;text-align:center}
   @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   [dir="rtl"] .ticker-track{animation-name:tickr}
   @keyframes tickr{from{transform:translateX(0)}to{transform:translateX(50%)}}
@@ -2367,7 +2368,7 @@ document.addEventListener('click', function(e){ var d=document.getElementById('l
 /* ================= TICKER ================= */
 function renderTicker(){
   var html='';
-  for(var r=0;r<40;r++) html += '<span>'+t('tick_soon')+'</span>';
+  for(var r=0;r<6;r++) html += '<span class="soon">'+t('tick_soon')+'</span>';
   var tt=document.getElementById('ticker-track'); tt.innerHTML = html;
   /* slow, readable speed: about 45 pixels per second whatever the number of headlines */
   var fit=function(){var h=tt.scrollWidth/2; if(h>0) tt.style.animationDuration=Math.round(h/45)+'s';}; fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); window.addEventListener('load',fit);
