@@ -117,7 +117,9 @@
   .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
   .sec-head h2{font-size:clamp(1.45rem,2.6vw,2rem);margin:0;font-weight:800;letter-spacing:-.01em}
   .sec-head p{margin:4px 0 0;color:var(--ink-2);max-width:44rem}
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}
+  .tiles .tile{grid-column:span 2}
+  .tiles .tile:nth-child(5){grid-column:2 / span 2}
   .tile{position:relative;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;
     min-height:190px;aspect-ratio:3/2;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
@@ -970,6 +972,9 @@
 
   @media (max-width:1080px){
     .tiles,.grid4,.brand-grid,.model-grid{grid-template-columns:repeat(2,1fr)}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .tiles .tile,.tiles .tile:nth-child(5){grid-column:auto}
+    .tiles .tile:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 8px)}
     .grid3,.cat-grid{grid-template-columns:repeat(2,1fr)}
     .tile.wide{grid-column:span 2}
   }
@@ -990,6 +995,7 @@
   }
   @media (max-width:520px){
     .tiles,.grid4,.grid3,.cat-grid,.brand-grid,.model-grid{grid-template-columns:1fr}
+    .tiles .tile:last-child:nth-child(odd){width:auto;grid-column:auto}
     .tile.wide{grid-column:span 1}
     .tile{min-height:160px;aspect-ratio:auto}
   }
@@ -1250,10 +1256,6 @@
         <a class="tile" href="#jobs">
           <img src="sections/news.jpg" alt="Scientist pipetting samples in a laboratory" />
           <div class="t-in"><h3 data-i18n="nav_jobs">Jobs</h3><p data-i18n="tile_jobs">Pharmandi's own job board</p></div>
-        </a>
-        <a class="tile" href="#news">
-          <img src="machines/capsule-filling.jpg" alt="Capsule filling machine in production" />
-          <div class="t-in"><h3 data-i18n="nav_news">News</h3><p data-i18n="tile_news">Egypt &amp; Arab pharma, daily</p></div>
         </a>
       </div>
     </div>
@@ -2250,6 +2252,8 @@ var I18N = {
 Object.assign(I18N.en,{closing_h:'Featured used machines',closing_all:'View all machines',shop_h:'Shop by pharma category',tile_fbd:'Fluid Bed Dryers',tile_reactors:'Reactors',tile_lab:'Lab Equipment',machines_word:'machines',items_word:'items',mfr_h:'Top manufacturers on Pharmandi'});
 Object.assign(I18N.ar,{closing_h:'ماكينات مستعملة مميزة',closing_all:'عرض كل الماكينات',shop_h:'تسوّق حسب فئة الأدوية',tile_fbd:'مجففات الطبقة المميعة',tile_reactors:'المفاعلات',tile_lab:'أجهزة المعامل',machines_word:'ماكينة',items_word:'جهاز',mfr_h:'أهم المصنّعين على فارماندي'});
 Object.assign(I18N.de,{closing_h:'Ausgewählte Gebrauchtmaschinen',closing_all:'Alle Maschinen ansehen',shop_h:'Nach Pharma-Kategorie einkaufen',tile_fbd:'Wirbelschichttrockner',tile_reactors:'Reaktoren',tile_lab:'Laborgeräte',machines_word:'Maschinen',items_word:'Geräte',mfr_h:'Top-Hersteller auf Pharmandi'});
+Object.assign(I18N.en,{tick_soon:'Coming soon'});
+Object.assign(I18N.ar,{tick_soon:'قريبًا'});
 Object.assign(I18N.en,{ad_pill:'Advertising',ad_soon:'Coming soon'});
 Object.assign(I18N.ar,{ad_pill:'إعلانات',ad_soon:'قريبًا'});
 Object.assign(I18N.de,{ad_pill:'Werbung',ad_soon:'Demnächst'});
@@ -2363,8 +2367,7 @@ document.addEventListener('click', function(e){ var d=document.getElementById('l
 /* ================= TICKER ================= */
 function renderTicker(){
   var html='';
-  for(var r=0;r<2;r++) for(var i=0;i<NEWS.length;i++)
-    html += '<span><a href="'+NEWS[i].link+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">' + (LANG==='ar' ? NEWS[i].ar : (LANG==='de' ? (NEWS[i].de||NEWS[i].en) : (LANG==='it' ? (NEWS[i].it||NEWS[i].en) : NEWS[i].en))) + '</a></span>';
+  for(var r=0;r<40;r++) html += '<span>'+t('tick_soon')+'</span>';
   var tt=document.getElementById('ticker-track'); tt.innerHTML = html;
   /* slow, readable speed: about 45 pixels per second whatever the number of headlines */
   var fit=function(){var h=tt.scrollWidth/2; if(h>0) tt.style.animationDuration=Math.round(h/45)+'s';}; fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); window.addEventListener('load',fit);
