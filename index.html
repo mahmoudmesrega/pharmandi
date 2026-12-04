@@ -417,7 +417,7 @@
   .api-dd-it img{width:22px;height:15px;object-fit:cover;border-radius:3px;border:1px solid var(--line);flex:none}
   .api-layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
   .api-index{border:1px solid var(--line);border-radius:16px;padding:14px 6px 14px 14px;background:var(--surface);position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto}
-  .api-index h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+  .api-index h4{display:none}
   .api-index .ix-l{display:flex;align-items:center;justify-content:center;width:22px;height:18px;border-radius:4px;background:#e8f0fb;color:#1d5fa8;font-weight:700;font-size:.72rem;margin:9px 8px 3px;letter-spacing:0;line-height:1}
   .api-index button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:.86rem;padding:4px 6px;border-radius:8px;color:var(--ink)}
   .api-index button:hover{background:var(--teal-soft)}
@@ -621,6 +621,8 @@
   .fl-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.86rem;color:var(--ink);margin-bottom:6px}
   .fl-h .fl-clear{margin-inline-start:auto;border:0;background:none;font:inherit;font-size:.74rem;font-weight:800;color:var(--teal-deep);cursor:pointer}
   .fl-g{margin-top:12px}
+  .fl-i.fl-off{opacity:.45;cursor:default}
+  .fl-i.fl-off input{cursor:not-allowed}
   .fl-g h5{margin:0 0 6px;font-size:.72rem;font-weight:800;color:#93a3b6;letter-spacing:.03em}
   .fl-i{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:.82rem;font-weight:700;color:var(--ink);cursor:pointer}
   .fl-i input{width:15px;height:15px;accent-color:var(--teal);flex:none}
@@ -672,6 +674,18 @@
   .sup-unv-h{margin:26px 0 6px;font-size:.95rem;font-weight:800;color:var(--ink)}
   .sup-unv-p{margin:0 0 12px;font-size:.82rem;color:var(--ink-2)}
   .sr-ini{width:34px;height:34px;border-radius:9px;background:var(--teal-soft);color:var(--teal-deep);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.82rem;letter-spacing:.02em;flex:none;direction:ltr}
+  .sup-simple .ss-wrap{display:flex;gap:16px;align-items:stretch}
+  .sup-simple .ss-body{flex:1;min-width:0}
+  .sr-sq{width:128px;min-height:128px;flex:none;align-self:flex-start;aspect-ratio:1/1;border-radius:16px;border:1px solid #e6ecf4;background:#f4f8fd;display:grid;place-items:center;padding:10px;overflow:hidden;box-sizing:border-box}
+  .sr-sq .sq-t{font-weight:900;font-size:2.5rem;letter-spacing:.02em;color:var(--teal-deep);line-height:1;direction:ltr}
+  .sr-sq.sr-sq-lg{background:#fff;padding:8px}
+  .sr-sq .sr-lg{width:100%;height:100%;border:0;padding:0;background:transparent;object-fit:contain}
+  .sr-sq .sr-lg.sr-lg-dk{background:#0b3a6e;padding:8px;box-sizing:border-box;border-radius:10px}
+  #sup-list.lay-2 .sr-sq{width:104px;min-height:104px}
+  #sup-list.lay-3 .ss-wrap{flex-direction:column;gap:10px}
+  #sup-list.lay-3 .sr-sq{width:100%;aspect-ratio:auto;min-height:84px;height:84px}
+  #sup-list.lay-2 .sr-sq .sq-t{font-size:2.1rem}
+  @media(max-width:720px){ .sr-sq{width:92px;min-height:92px;border-radius:13px} .sr-sq .sq-t{font-size:2rem} .sup-simple .ss-wrap{gap:12px} }
   .sr-lg.sr-lg-dk{background:#0b3a6e;border-color:#0b3a6e}
   .sr-lg{height:34px;width:74px;object-fit:contain;flex:none;border:1px solid #e6ecf4;border-radius:8px;background:#fff;padding:3px 5px}
   .ss-top .sr-name{flex:1;min-width:0;font-size:1.02rem}
@@ -1427,6 +1441,7 @@
           <div class="api-sugg" id="api-sugg" style="display:none"></div>
         </div>
         <select class="api-cat" id="api-cat" onchange="apiSetCat(this.value)" aria-label="sections"></select>
+        <select class="api-cat" id="api-qual" onchange="apiSetQual(this.value)" aria-label="qualifications"></select>
         <div class="api-dd" id="api-dd">
           <button type="button" class="api-dd-btn" id="api-dd-btn" aria-haspopup="listbox" aria-expanded="false" onclick="event.stopPropagation();apiDdOpen()"><span class="lbl">كل الدول</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="api-dd-menu" id="api-dd-menu" role="listbox"></div>
@@ -2271,13 +2286,13 @@ Object.assign(I18N.en,{qc_p:'QC laboratory and in-process control instruments, b
 Object.assign(I18N.ar,{qc_p:'أجهزة معامل مراقبة الجودة وأجهزة التحكم أثناء التصنيع (IPC)، حسب الدولة والماركة والموديل.',qc_step_proc:'نوع الفحص',qc_search:'ابحث عن ماركة أو جهاز',qc_proc_all:'كل أنواع الفحص',qc_part_inst:'جهاز كامل',qc_part_note:'هذا المصنّع ليس له قائمة قطع معروضة هنا، فنعرض الأجهزة الكاملة فقط.',qc_official:'الصفحة الرسمية',qc_none:'مفيش ماركة أو جهاز مطابق لبحثك.'});
 Object.assign(I18N.en,{qc_dist_chip:'Authorized distributors',qc_dist_note:'Only distributors the brand itself names for Egypt. Each entry links to the brand page that says so.',qc_dist_site:'Distributor website',qc_dist_src:'Confirmed on the site of'});
 Object.assign(I18N.en,{plans_h:'Plans',plans_p:'Yearly plans for companies. Prices in Egyptian pounds.',nav_plans:'Plans',plans_offer:'Launch offer for the first 100 companies: 30% off Normal, 50% off Premium and Plus, on the first period of the subscription.',plans_what_h:'What each plan includes',plans_feature:'Feature',plans_cta:'Create a company profile',plans_cta_note:'Plans are chosen after the company profile is created.'});
-Object.assign(I18N.en,{api_h:'APIs & raw materials',api_p:'Search by material name, filter by country of manufacture, and request a quote.',api_draft:'Draft for review',api_sample_t:'Sample data',api_sample_note:'Manufacturer names and counts on this page are sample data, not real companies. The API names themselves are real.',api_sample_note_short:'Manufacturer entries on this page are sample data for the preview.',api_search_ph:'Search by API name, Arabic or English',api_index:'All APIs',api_rfq:'Request a quote',api_back:'All APIs',api_about:'About this API',api_by_country:'Suppliers by country',api_sample_chip:'sample',api_disc:'Pharmandi is an introduction and contact platform. It is not a party to any sale or contract.',api_no_sup:'No verified supplier in the register for this material yet.',sup_role:'Supplier',role_mfr:'Manufacturer',role_sup:'Supplier',rfq_dest:'This request goes to the Pharmandi inbox:',rfq_to:'To',rfq_cc:'Copy to',rfq_cc_note:'Pharmandi gets a copy so requests can be counted.',rfq_nomail:'address not collected yet',cert_legend:'Green: verified in an official register · Grey: not checked yet, or not found in the register we checked. Grey does not mean the company does not hold it. For GMP, green means the site was inspected for this substance, not a guarantee for the current batch.',deal_done:'Deal done',deal_none:'none yet',rate_speed:'Reply speed',rate_ease:'Ease of dealing',ask_mfr:'Ask the manufacturer',ask_sup:'Ask the supplier',deal_src:'Reported by buyers · preview, nothing is stored',dl_preview:'Preview only: nothing was saved.',api_qty:'Quantity',api_unit:'Unit',api_kg:'kg',api_ton:'ton',api_spec:'Spec / grade',api_src:'Source country',api_notes:'Notes',api_send:'Send request',api_sent:'Preview only: the request was not sent',api_close:'Close',api_all:'All countries',api_none:'No match. Try another spelling.',api_show_all:'Show all APIs',api_show_less:'Show less',rate_none:'No ratings yet',sup_details:'View details',sup_hide:'Hide details',fl_title:'Filters',fl_clear:'Clear',fl_show:'Show filters',fl_country:'Country',fl_cert:'Certificate',fl_role:'Role',mf_sup:'Suppliers',api_req:'Request supply',api_cat_all:'All sections',api_cat_api:'APIs',lay_label:'Layout',lay_v:'List',lay_2:'2 across',lay_3:'3 across',req_service:'Request service',det_show:'Details',det_hide:'Hide',fl_type:'Type',fl_region:'Production region',fl_qual:'Qualifications',fl_origin:'Country of origin',reg_asia:'Asia',reg_eu:'Europe',reg_na:'North America',reg_other:'Other'});
+Object.assign(I18N.en,{api_h:'APIs & raw materials',api_p:'Search by material name, filter by country of manufacture, and request a quote.',api_draft:'Draft for review',api_sample_t:'Sample data',api_sample_note:'Manufacturer names and counts on this page are sample data, not real companies. The API names themselves are real.',api_sample_note_short:'Manufacturer entries on this page are sample data for the preview.',api_search_ph:'Search by API name, Arabic or English',api_index:'All APIs',api_rfq:'Request a quote',api_back:'All APIs',api_about:'About this API',api_by_country:'Suppliers by country',api_sample_chip:'sample',api_disc:'Pharmandi is an introduction and contact platform. It is not a party to any sale or contract.',api_no_sup:'No verified supplier in the register for this material yet.',sup_role:'Supplier',role_mfr:'Manufacturer',role_sup:'Supplier',rfq_dest:'This request goes to the Pharmandi inbox:',rfq_to:'To',rfq_cc:'Copy to',rfq_cc_note:'Pharmandi gets a copy so requests can be counted.',rfq_nomail:'address not collected yet',cert_legend:'Green: verified in an official register · Grey: not checked yet, or not found in the register we checked. Grey does not mean the company does not hold it. For GMP, green means the site was inspected for this substance, not a guarantee for the current batch.',deal_done:'Deal done',deal_none:'none yet',rate_speed:'Reply speed',rate_ease:'Ease of dealing',ask_mfr:'Ask the manufacturer',ask_sup:'Ask the supplier',deal_src:'Reported by buyers · preview, nothing is stored',dl_preview:'Preview only: nothing was saved.',api_qty:'Quantity',api_unit:'Unit',api_kg:'kg',api_ton:'ton',api_spec:'Spec / grade',api_src:'Source country',api_notes:'Notes',api_send:'Send request',api_sent:'Preview only: the request was not sent',api_close:'Close',api_all:'All countries',api_none:'No match. Try another spelling.',api_show_all:'Show all APIs',api_show_less:'Show less',rate_none:'No ratings yet',sup_details:'View details',sup_hide:'Hide details',fl_title:'Filters',fl_clear:'Clear',fl_show:'Show filters',fl_country:'Country',fl_cert:'Certificate',fl_role:'Role',mf_sup:'Suppliers',api_req:'Request supply',api_cat_all:'All sections',api_qual_all:'All qualifications',api_cat_api:'APIs',lay_label:'Layout',lay_v:'List',lay_2:'2 across',lay_3:'3 across',req_service:'Request service',det_show:'Details',det_hide:'Hide',fl_type:'Type',fl_region:'Production region',fl_qual:'Qualifications',fl_origin:'Country of origin',reg_asia:'Asia',reg_eu:'Europe',reg_na:'North America',reg_other:'Other'});
 Object.assign(I18N.en,{mc_api:'API',mc_checked:'Checked in the register',mc_claimed:'Per the company, not checked'});
 Object.assign(I18N.en,{mc_checked_no:'Checked in the register, nothing found'});
 Object.assign(I18N.en,{cd_cert:'Certificate',cd_status:'Status',cd_details:'Details',mc_claimed_short:'Claimed',cd_other:'Other registers'});
 Object.assign(I18N.ar,{qc_dist_chip:'الموزعون المعتمدون',qc_dist_note:'فقط الموزعون الذين تذكرهم الماركة نفسها في مصر. كل بند يرتبط بصفحة الماركة التي تذكره.',qc_dist_site:'موقع الموزّع',qc_dist_src:'مؤكد على موقع'});
 Object.assign(I18N.ar,{plans_h:'الباقات',plans_p:'باقات سنوية للشركات. الأسعار بالجنيه المصري.',nav_plans:'الباقات',plans_offer:'عرض إطلاق لأول 100 شركة: خصم 30% على عادي، و50% على بريميوم وبلس، على أول فترة من الاشتراك.',plans_what_h:'كل باقة بتاخد إيه',plans_feature:'الميزة',plans_cta:'اعمل ملف شركة',plans_cta_note:'الباقة بتتحدد بعد ما ملف الشركة يتعمل.'});
-Object.assign(I18N.ar,{api_h:'المواد الخام (APIs)',api_p:'ابحث باسم المادة الخام، وفلتر بدولة التصنيع، واطلب عرض سعر.',api_draft:'مسودة للمراجعة',api_sample_t:'بيانات تجريبية',api_sample_note:'أسماء المصنّعين والأعداد في الصفحة دي بيانات تجريبية، مش شركات حقيقية. أسماء المواد الخام نفسها حقيقية.',api_sample_note_short:'بيانات المصنّعين هنا تجريبية للمعاينة.',api_search_ph:'ابحث باسم المادة الخام، عربي أو إنجليزي',api_index:'كل المواد',api_rfq:'اطلب عرض سعر',api_back:'كل المواد',api_about:'عن المادة',api_by_country:'الموردون حسب الدولة',api_sample_chip:'عينة',api_disc:'فارماندي منصة تعريف وتواصل بين الموردين والمشترين، وليست طرفًا في أي بيع أو تعاقد.',api_no_sup:'مفيش مورد متحقّق في السجل للمادة دي لحد الآن.',sup_role:'موزع',role_mfr:'مصنع',role_sup:'موزع',rfq_dest:'الطلب ده بيروح على بريد فارماندي:',rfq_to:'إلى',rfq_cc:'نسخة إلى',rfq_cc_note:'فارماندي بتاخد نسخة لحساب عدد الطلبات.',rfq_nomail:'البريد لسه ما اتجمعش',cert_legend:'أخضر: متحقّق من سجل رسمي · رمادي: لسه ما اتفحصش، أو مش لاقينه في السجل اللي فحصناه. الرمادي مش معناه إن الشركة مش حاصل عليها. وفي GMP، الأخضر معناه إن الموقع اتفتّش للمادة دي، مش ضمان لدُفعة النهاردة.',deal_done:'تمت صفقة',deal_none:'لسه مفيش',rate_speed:'سرعة الرد',rate_ease:'سهولة التعامل',ask_mfr:'اسأل المصنع',ask_sup:'اسأل المورد',deal_src:'بتقييم المشترين · معاينة، مفيش حفظ',dl_preview:'دي معاينة: ما اتسجلش حاجة.',api_qty:'الكمية',api_unit:'الوحدة',api_kg:'كجم',api_ton:'طن',api_spec:'المواصفة / الدرجة',api_src:'دولة المصدر',api_notes:'ملاحظات',api_send:'ابعت الطلب',api_sent:'دي معاينة: الطلب ما اتبعتش',api_close:'إغلاق',api_all:'كل الدول',api_none:'مفيش نتيجة. جرّب كتابة تانية.',api_show_all:'اعرض كل المواد',api_show_less:'اعرض أقل',rate_none:'لسه مفيش تقييم',sup_details:'عرض التفاصيل',sup_hide:'اخفي التفاصيل',fl_title:'فلترة',fl_clear:'مسح',fl_show:'اعرض الفلاتر',fl_country:'الدولة',fl_cert:'الشهادة',fl_role:'الدور',mf_sup:'الموردون',api_req:'طلب التوريد',api_cat_all:'جميع الأقسام',api_cat_api:'المواد الفعالة',lay_label:'العرض',lay_v:'قائمة',lay_2:'اتنين في صف',lay_3:'تلاتة في صف',req_service:'طلب الخدمة',det_show:'التفاصيل',det_hide:'اخفي',fl_type:'النوع',fl_region:'منطقة الإنتاج',fl_qual:'المؤهلات',fl_origin:'بلد الشركة',reg_asia:'آسيا',reg_eu:'أوروبا',reg_na:'أمريكا الشمالية',reg_other:'أخرى'});
+Object.assign(I18N.ar,{api_h:'المواد الخام (APIs)',api_p:'ابحث باسم المادة الخام، وفلتر بدولة التصنيع، واطلب عرض سعر.',api_draft:'مسودة للمراجعة',api_sample_t:'بيانات تجريبية',api_sample_note:'أسماء المصنّعين والأعداد في الصفحة دي بيانات تجريبية، مش شركات حقيقية. أسماء المواد الخام نفسها حقيقية.',api_sample_note_short:'بيانات المصنّعين هنا تجريبية للمعاينة.',api_search_ph:'ابحث باسم المادة الخام، عربي أو إنجليزي',api_index:'كل المواد',api_rfq:'اطلب عرض سعر',api_back:'كل المواد',api_about:'عن المادة',api_by_country:'الموردون حسب الدولة',api_sample_chip:'عينة',api_disc:'فارماندي منصة تعريف وتواصل بين الموردين والمشترين، وليست طرفًا في أي بيع أو تعاقد.',api_no_sup:'مفيش مورد متحقّق في السجل للمادة دي لحد الآن.',sup_role:'موزع',role_mfr:'مصنع',role_sup:'موزع',rfq_dest:'الطلب ده بيروح على بريد فارماندي:',rfq_to:'إلى',rfq_cc:'نسخة إلى',rfq_cc_note:'فارماندي بتاخد نسخة لحساب عدد الطلبات.',rfq_nomail:'البريد لسه ما اتجمعش',cert_legend:'أخضر: متحقّق من سجل رسمي · رمادي: لسه ما اتفحصش، أو مش لاقينه في السجل اللي فحصناه. الرمادي مش معناه إن الشركة مش حاصل عليها. وفي GMP، الأخضر معناه إن الموقع اتفتّش للمادة دي، مش ضمان لدُفعة النهاردة.',deal_done:'تمت صفقة',deal_none:'لسه مفيش',rate_speed:'سرعة الرد',rate_ease:'سهولة التعامل',ask_mfr:'اسأل المصنع',ask_sup:'اسأل المورد',deal_src:'بتقييم المشترين · معاينة، مفيش حفظ',dl_preview:'دي معاينة: ما اتسجلش حاجة.',api_qty:'الكمية',api_unit:'الوحدة',api_kg:'كجم',api_ton:'طن',api_spec:'المواصفة / الدرجة',api_src:'دولة المصدر',api_notes:'ملاحظات',api_send:'ابعت الطلب',api_sent:'دي معاينة: الطلب ما اتبعتش',api_close:'إغلاق',api_all:'كل الدول',api_none:'مفيش نتيجة. جرّب كتابة تانية.',api_show_all:'اعرض كل المواد',api_show_less:'اعرض أقل',rate_none:'لسه مفيش تقييم',sup_details:'عرض التفاصيل',sup_hide:'اخفي التفاصيل',fl_title:'فلترة',fl_clear:'مسح',fl_show:'اعرض الفلاتر',fl_country:'الدولة',fl_cert:'الشهادة',fl_role:'الدور',mf_sup:'الموردون',api_req:'طلب التوريد',api_cat_all:'جميع الأقسام',api_qual_all:'كل المؤهلات',api_cat_api:'المواد الفعالة',lay_label:'العرض',lay_v:'قائمة',lay_2:'اتنين في صف',lay_3:'تلاتة في صف',req_service:'طلب الخدمة',det_show:'التفاصيل',det_hide:'اخفي',fl_type:'النوع',fl_region:'منطقة الإنتاج',fl_qual:'المؤهلات',fl_origin:'بلد الشركة',reg_asia:'آسيا',reg_eu:'أوروبا',reg_na:'أمريكا الشمالية',reg_other:'أخرى'});
 Object.assign(I18N.ar,{mc_api:'المادة',mc_checked:'متحقَّق منه في السجل',mc_claimed:'حسب الشركة، مش متحقَّق منه'});
 Object.assign(I18N.ar,{mc_checked_no:'اتفحص في السجل، ومفيش نتيجة'});
 Object.assign(I18N.ar,{cd_cert:'الشهادة',cd_status:'الحالة',cd_details:'التفاصيل',mc_claimed_short:'حسب الشركة',cd_other:'شهادات تانية'});
@@ -3028,7 +3043,7 @@ var API_POOL={
  fr:['Rhone Synthese SAS'],
  tr:['Anadolu Kimya']
 };
-var apiQ='', apiC='all', apiCat='all', apiSel=null, apiExpanded=false;
+var apiQ='', apiC='all', apiCat='all', apiQual='all', apiSel=null, apiExpanded=false;
 var SUP_BY_API={}, REAL_APIS={};
 SUPPLIERS.forEach(function(sp){ (SUP_BY_API[sp.api]=SUP_BY_API[sp.api]||[]).push(sp); REAL_APIS[sp.api]=1; });
 /* tile flags come from the supplier rows only; a material with no rows has none */
@@ -3128,13 +3143,14 @@ function mfrCardSup(sp,L){
     '</div>';
   var reg=apiRegion(sp.c);
   return '<div class="sup-row sup-simple" data-c="'+esc(sp.c)+'" data-region="'+esc(reg.en)+'" data-cep="'+(sp.cep?1:0)+'" data-dmf="'+(sp.dmf?1:0)+'" data-gmp="'+esc(gv)+'" data-role="'+(sp.unv?'unv':(sp.role==='hold'?'hold':(sp.cep?'mfr':'sup')))+'">'+
-    '<div class="ss-top">'+(REVIEW_LOGOS[sp.n]?'<img class="sr-lg'+(/^(atabay|arshine|chr-olesen)/.test(REVIEW_LOGOS[sp.n])?' sr-lg-dk':'')+'" src="logos-review/'+REVIEW_LOGOS[sp.n]+'" alt="'+esc(sp.n)+'" loading="lazy">':'<span class="sr-ini" aria-hidden="true">'+esc(coInitials(sp.n))+'</span>')+'<h3 class="sr-name">'+esc(sp.n)+'</h3><button type="button" class="ss-det" onclick="supToggle(this)">'+esc(t('det_show'))+'</button></div>'+
+    '<div class="ss-wrap"><div class="sr-sq'+(REVIEW_LOGOS[sp.n]?' sr-sq-lg':'')+'" aria-hidden="true">'+(REVIEW_LOGOS[sp.n]?'<img class="sr-lg'+(/^(atabay|arshine|chr-olesen)/.test(REVIEW_LOGOS[sp.n])?' sr-lg-dk':'')+'" src="logos-review/'+REVIEW_LOGOS[sp.n]+'" alt="'+esc(sp.n)+'" loading="lazy">':'<span class="sq-t">'+esc(sqIni(sp.n))+'</span>')+'</div><div class="ss-body"><div class="ss-top"><h3 class="sr-name">'+esc(sp.n)+'</h3><button type="button" class="ss-det" onclick="supToggle(this)">'+esc(t('det_show'))+'</button></div>'+
     '<div class="sr-sub"><span class="sr-role'+(sp.unv?' sr-unv':'')+'"'+(sp.role==='hold'?' title="'+esc(ar?'حامل DMF أو CEP رسمي للمادة دي. ده مش معناه إنه صاحب المصنع.':X('Holds an official DMF or CEP for this material. This does not prove it owns the plant.'))+'"':'')+'>'+esc(sp.unv?(sp.badge?(ar?sp.badge:X('Under review')):(ar?'غير متحقق':X('Unverified'))):(sp.role==='hold'?(ar?'حامل تسجيل':X('Registration holder')):t(sp.cep?'role_mfr':'role_sup')))+'</span><span class="cdL-dot">\u00b7</span>'+((sp.made||sp.dist||sp.unv||sp.based)?apiFlag(sp.c):'')+'<span>'+esc(ar?(sp.made?'صنع في '+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?'بلد الشركة غير معلن':'مقر الشركة: '+cnName):'بلد الإنتاج مش معلن')):(sp.made?X('Made in ')+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?X('Company country not stated'):X('Based in: ')+cnName):X('Made in: not stated'))))+'</span></div>'+formsLine(sp,ar)+
     (sp.unv?'<div class="sr-unvnote">'+esc(sp.unvnote?sp.unvnote:(ar?'ادعاء ذاتي بإنها منتجة، لسه مش متحقق من سجل رسمي.':X('Self-declared producer, not yet verified in an official register.')))+'</div>':'<div class="sr-certs">'+chips+'</div>'+
     '<div class="sr-stats">'+supStats(L)+'</div>'+
     '<button type="button" class="ss-act" data-api="'+esc(sp.api)+'" data-i="'+((SUP_BY_API[sp.api]||[]).indexOf(sp))+'" onclick="apiRfqOpenFrom(this)">'+esc(t('api_rfq'))+'</button>')+
-    det+'</div>';
+    det+'</div></div></div>';
 }
+function sqIni(n){ var m=String(n).replace(/[^\p{L}\p{N}]/gu,''); return Array.from(m).slice(0,2).join('').toUpperCase(); }
 function supStats(L){
   var ar=(L==='ar');
   var eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>';
@@ -3177,9 +3193,9 @@ function flFilters(a){
   var nCep=0,nDmf=0,nGmp=0,nMfr=0,nHold=0;
   list.forEach(function(sp){ if(sp.cep){nCep++;} if(sp.role==='hold') nHold++; else if(sp.cep) nMfr++; if(sp.dmf)nDmf++; if((CERT_GMP[sp.n+'|'+sp.api]||['n'])[0]==='v')nGmp++; });
   function grp(title,body){ return '<div class="fl-g"><h5>'+esc(title)+'</h5>'+body+'</div>'; }
-  function item(cls,val,label,count,flag){
-    if(!count) return '';
-    return '<label class="fl-i"><input type="checkbox" class="'+cls+'" value="'+esc(val)+'" onchange="applySupFilters()">'+(flag?apiFlag(flag):'')+'<span>'+esc(label)+'</span><span class="n">'+count+'</span></label>';
+  function item(cls,val,label,count,flag,keep){
+    if(!count && !keep) return '';
+    return '<label class="fl-i'+(count?'':' fl-off')+'"><input type="checkbox"'+(count?'':' disabled')+' class="'+cls+'" value="'+esc(val)+'" onchange="applySupFilters()">'+(flag?apiFlag(flag):'')+'<span>'+esc(label)+'</span><span class="n">'+count+'</span></label>';
   }
   var h='<div class="api-filters"><div class="fl-h"><span>'+esc(t('fl_title'))+'</span><button type="button" class="fl-toggle" onclick="flToggle(this)" aria-expanded="false"><span>'+esc(t('fl_show'))+'</span><i class="chev" aria-hidden="true"></i></button><button type="button" class="fl-clear" onclick="flClear()">'+esc(t('fl_clear'))+'</button></div><div class="fl-body">';
   h+=grp(t('fl_type'), item('fl-role','mfr',t('role_mfr'),nMfr)+item('fl-role','hold',LANG==='ar'?'حامل تسجيل':X('Registration holder'),nHold)+item('fl-role','sup',t('role_sup'),list.length-nMfr-nHold));
@@ -3187,7 +3203,7 @@ function flFilters(a){
     var lab=(r==='Asia'?t('reg_asia'):(r==='Europe'?t('reg_eu'):(r==='North America'?t('reg_na'):t('reg_other'))));
     return item('fl-reg',r,lab,regs[r]);
   }).join(''));
-  h+=grp(t('fl_qual'), item('fl-cep','1','CEP',nCep)+item('fl-dmf','1','DMF',nDmf)+item('fl-gmp','1','EU GMP',nGmp));
+  h+=grp(t('fl_qual'), item('fl-cep','1','CEP',nCep,0,1)+item('fl-dmf','1','DMF',nDmf,0,1)+item('fl-gmp','1','EU GMP',nGmp,0,1));
   h+=grp(t('fl_origin'), order.map(function(c){ return item('fl-c','',apiCname(c),rc[c],c).replace('class="fl-c" value=""','class="fl-c" value="'+esc(c)+'"'); }).join(''));
   h+='</div></div>';
   return h;
@@ -3252,11 +3268,13 @@ var API_CLS=[
  ['cns','Nervous system (epilepsy, pain, depression)','الجهاز العصبي (الصرع والألم والاكتئاب)',['gabapentin','pregabalin','sertraline','fluoxetine','carbamazepine','levetiracetam']]
 ];
 function apiInCls(id,key){ for(var i=0;i<API_CLS.length;i++){ if(API_CLS[i][0]===key) return API_CLS[i][3].indexOf(id)>=0; } return false; }
-function apiFiltered(skipCat){
+function apiHasQual(id,qk){ var L=SUP_BY_API[id]||[]; for(var i=0;i<L.length;i++){ var sp=L[i]; if(qk==='cep'&&sp.cep) return true; if(qk==='dmf'&&sp.dmf) return true; if(qk==='gmp'&&(CERT_GMP[sp.n+'|'+sp.api]||['n'])[0]==='v') return true; } return false; }
+function apiFiltered(skipCat,skipQual){
   var q=apiNorm(apiQ.trim());
   var out=APIX.filter(function(a){
     if(!REAL_APIS[a.id]) return false;
     if(!skipCat && apiCat!=='all' && !apiInCls(a.id,apiCat)) return false;
+    if(!skipQual && apiQual!=='all' && !apiHasQual(a.id,apiQual)) return false;
     if(apiC!=='all'){ var ok=false; (SUP_BY_API[a.id]||[]).forEach(function(sp){ if(sp.c===apiC) ok=true; }); if(!ok) return false; }
     if(!q) return true;
     return apiNorm(a.en+' '+a.ar+' '+a.line.en+' '+a.line.ar).indexOf(q)>-1;
@@ -3290,6 +3308,13 @@ function apiDdOpen(v){
   var b=document.getElementById('api-dd-btn'); if(b) b.setAttribute('aria-expanded', open?'true':'false');
 }
 function apiSetCat(v){ apiCat=v; renderApis(); }
+function apiSetQual(v){ apiQual=v; renderApis(); }
+function renderApiQual(){
+  var s=document.getElementById('api-qual'); if(!s) return;
+  var base=apiFiltered(false,true), h='<option value="all">'+esc(t('api_qual_all'))+'</option>';
+  [['cep','CEP'],['dmf','DMF'],['gmp','EU GMP']].forEach(function(q){ var n=base.filter(function(a){ return apiHasQual(a.id,q[0]); }).length; h+='<option value="'+q[0]+'"'+(n?'':' disabled')+'>'+q[1]+' ('+n+')</option>'; });
+  s.innerHTML=h; s.value=apiQual;
+}
 function renderApiCat(){
   var s=document.getElementById('api-cat'); if(!s) return;
   var base=apiFiltered(true), h='<option value="all">'+esc(t('api_cat_all'))+' ('+base.length+')</option>';
@@ -3306,9 +3331,9 @@ document.addEventListener('click', function(e){ var d=document.getElementById('a
 function renderApis(){
   if(!document.getElementById('api-grid')) return;
   renderApiCountries();
-  renderApiCat();
+  renderApiCat(); renderApiQual();
   var full=apiFiltered(), list=full, capped=false;
-  if(!apiExpanded && !apiQ.trim() && apiC==='all' && apiCat==='all' && full.length>6){ list=full.slice(0,6); capped=true; }
+  if(!apiExpanded && !apiQ.trim() && apiC==='all' && apiCat==='all' && apiQual==='all' && full.length>6){ list=full.slice(0,6); capped=true; }
   var h='';
   list.forEach(function(a){
     h+='<article class="api-card" onclick="apiOpen(\''+a.id+'\')">'+
