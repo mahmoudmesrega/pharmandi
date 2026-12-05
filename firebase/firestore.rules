@@ -161,23 +161,22 @@ service cloud.firestore {
         && d.expText is string && d.expText.size() <= 2000
         && d.ts is number;
     }
-    function cvOwner(cvId) {
-      return exists(/databases/$(database)/documents/cvs/$(cvId))
-        ? get(/databases/$(database)/documents/cvs/$(cvId)).data.applicantUid : 'none';
-    }
     match /cvs/{cvId} {
       allow read: if verifiedPremium() || isAdmin() || isSelf(resource.data.applicantUid);
       allow create: if signedIn() && paidPlan() && okCv(request.resource.data);
       allow update: if false;
       allow delete: if isSelf(resource.data.applicantUid) || isAdmin();
     }
+    // The private half carries applicantUid too, so the owner is known without reading the
+    // other document. A create is checked against the profile written in the same batch
+    // (getAfter), and a delete needs only the field on the document itself.
     match /cvs_private/{cvId} {
-      allow read: if verifiedPremium() || isAdmin()
-        || (exists(/databases/$(database)/documents/cvs/$(cvId)) && isSelf(cvOwner(cvId)));
-      allow create: if signedIn() && paidPlan() && isSelf(cvOwner(cvId));
+      allow read: if verifiedPremium() || isAdmin() || isSelf(resource.data.applicantUid);
+      allow create: if signedIn() && paidPlan()
+        && request.resource.data.applicantUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cvs/$(cvId)).data.applicantUid == request.auth.uid;
       allow update: if false;
-      allow delete: if isAdmin()
-        || (exists(/databases/$(database)/documents/cvs/$(cvId)) && isSelf(cvOwner(cvId)));
+      allow delete: if isAdmin() || isSelf(resource.data.applicantUid);
     }
 
     match /{document=**} { allow read, write: if false; }

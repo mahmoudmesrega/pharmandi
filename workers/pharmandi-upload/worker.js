@@ -10,7 +10,10 @@
 // GET  /file/photo|logo/<key>  -> public (listing images).
 // GET  /file/cv/<uid>/<key>    -> the uploader, an admin, or a verified company on Premium /
 //                                 Premium Plus (accounts/{uid}: verified true + plan premium|plus).
-//                                 DRAFT: not deployed.
+// DELETE /file/cv/<uid>/<key>  -> the uploader or an admin. Removes the stored file, so a
+//                                 candidate who removes their CV removes the file too.
+// CV upload needs a paid plan, same as the CV record in Firestore.
+// DRAFT: not deployed.
 const PROJECT_ID = 'pharmandi';
 const DAILY_UPLOAD_CAP = 20; // conservative per-user cap; R2 usage stays within free allowance at this scale
 
@@ -81,6 +84,18 @@ async function isPremiumCompany(user) {
   return verified === true && (plan === 'premium' || plan === 'plus');
 }
 
+async function paidPlan(user) {
+  if (!user) return false;
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/accounts/${user.uid}`, {
+    headers: { Authorization: 'Bearer ' + user.token },
+  });
+  if (!r.ok) return false;
+  const j = await r.json().catch(() => ({}));
+  const f = j.fields || {};
+  const plan = f.plan && f.plan.stringValue;
+  return plan === 'basic' || plan === 'premium' || plan === 'plus';
+}
+
 async function overQuota(env, uid) {
   const day = new Date().toISOString().slice(0, 10);
   const key = `quota/${uid}/${day}`;
@@ -98,7 +113,7 @@ export default {
     const allowed = ['https://pharmandi.com', 'https://www.pharmandi.com', 'https://mahmoudmesrega.github.io'];
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : allowed[0],
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, X-File-Name, X-Kind, Authorization',
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
@@ -120,6 +135,7 @@ export default {
       const body = await request.arrayBuffer();
       if (!body.byteLength) return json({ ok: false, error: 'empty' }, 400);
       if (body.byteLength > rule.max) return json({ ok: false, error: 'too big' }, 413);
+      if (kind === 'cv' && !(await paidPlan(user))) return json({ ok: false, error: 'subscription required' }, 403);
       if (await overQuota(env, user.uid)) return json({ ok: false, error: 'daily upload limit reached' }, 429);
       const ext = (name.match(/\.([A-Za-z0-9]{1,8})$/) || [])[1] || 'bin';
       const d = new Date();
@@ -127,6 +143,17 @@ export default {
       const key = kind === 'cv' ? `cv/${user.uid}/${crypto.randomUUID()}.${ext}` : `${kind}/${ym}/${crypto.randomUUID()}.${ext}`;
       await env.BUCKET.put(key, body, { httpMetadata: { contentType: type }, customMetadata: { uid: user.uid } });
       return json({ ok: true, key, url: `${url.origin}/file/${key}` });
+    }
+
+    if (request.method === 'DELETE' && url.pathname.startsWith('/file/')) {
+      const key = url.pathname.slice('/file/'.length);
+      if (!key || key.includes('..')) return json({ ok: false, error: 'bad key' }, 400);
+      if (!key.startsWith('cv/')) return json({ ok: false, error: 'bad key' }, 400);
+      const user = await authUser(request);
+      const owner = key.split('/')[1];
+      if (!user || (user.uid !== owner && !(await isAdmin(user)))) return json({ ok: false, error: 'not allowed' }, 403);
+      await env.BUCKET.delete(key);
+      return json({ ok: true, key });
     }
 
     if (request.method === 'GET' && url.pathname.startsWith('/file/')) {
