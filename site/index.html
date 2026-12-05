@@ -1779,6 +1779,7 @@
         <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
       </div>
     </form>
+    <div id="sell-pay" style="display:none" aria-live="polite"></div>
     <div class="done-msg" id="sell-done" style="margin-top:16px"></div>
   </div>
 </dialog>
@@ -2626,8 +2627,11 @@ Object.assign(I18N.en,{
   plock_cv_p:'A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened only by verified companies on Premium or Premium Plus.',
   plock_cta:'See subscriptions',
   add_item:'Add your item',
-  pub_lock_h:'Publishing needs Premium Plus',
-  pub_lock_p:'Adding your own machine, instrument or supply item to the site is part of Premium Plus, 20,000 EGP a year. Premium opens everything on the site except the APIs, but publishing is Premium Plus only.',
+  pub_lock_h:'Publishing needs Premium or Premium Plus',
+  pub_lock_p:'Adding your own machine, instrument or supply item to the site is part of Premium (10,000 EGP a year) and Premium Plus (20,000 EGP a year). Basic does not include publishing.',
+  pubpay_h:'You need a Premium or Premium Plus subscription to publish',
+  pubpay_p:'Everything you filled in is still on this form. Subscribe and press Submit listing again, or write to pharmandi9@gmail.com.',
+  pubpay_cta:'Subscribe',pubpay_back:'Back to my listing',
   api_lock_h:'APIs are part of Premium Plus',
   api_lock_p:'The APIs and raw materials directory, with supplier contacts and quote requests, is included in Premium Plus.',
   api_lock_signin:'Sign in',
@@ -2643,8 +2647,11 @@ Object.assign(I18N.ar,{
   plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها بس الشركات المتحقق منها على بريميوم أو بريميوم بلس.',
   plock_cta:'شوف الاشتراكات',
   add_item:'أضف صنفك',
-  pub_lock_h:'النشر محتاج بريميوم بلس',
-  pub_lock_p:'إضافة ماكينتك أو جهازك أو صنفك على الموقع جزء من بريميوم بلس، 20,000 جنيه في السنة. بريميوم بيفتح كل حاجة على الموقع ما عدا APIs، لكن النشر لبريميوم بلس بس.',
+  pub_lock_h:'النشر محتاج بريميوم أو بريميوم بلس',
+  pub_lock_p:'إضافة ماكينتك أو جهازك أو صنفك على الموقع جزء من بريميوم (10,000 جنيه في السنة) وبريميوم بلس (20,000 جنيه في السنة). أساسي مش داخل فيه النشر.',
+  pubpay_h:'محتاج اشتراك بريميوم أو بريميوم بلس عشان تنشر',
+  pubpay_p:'كل اللي كتبته لسه موجود في الفورم. اشترك واضغط أرسل الإعلان تاني، أو اكتب على pharmandi9@gmail.com',
+  pubpay_cta:'اشترك',pubpay_back:'ارجع لإعلاني',
   api_lock_h:'APIs جزء من بريميوم بلس',
   api_lock_p:'دليل الـ APIs والمواد الخام، مع بيانات تواصل الموردين وطلب عروض السعر، داخل في بريميوم بلس.',
   api_lock_signin:'سجّل دخول',
@@ -4274,32 +4281,52 @@ document.getElementById('sl-files').addEventListener('change', async function(){
       slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
   slRender();
 });
-function canPublish(){ return myAcct().plan==='plus'; }
+var sellNeedsPlan=false;
+function canPublish(){ var p=myAcct().plan; return p==='premium'||p==='plus'; }
 function showPublishLock(){
   document.getElementById('plock-title').textContent=t('pub_lock_h');
   document.getElementById('plock-p').textContent=t('pub_lock_p');
   planLockDlg.showModal();
+}
+function showSellPay(){
+  var p=document.getElementById('sell-pay'), f=document.getElementById('sell-form');
+  if(!p||!f) return;
+  p.innerHTML='<div class="cv-lock" style="border:0;padding:4px 0">'+CV_LOCK_SVG+'<h3>'+esc(t('pubpay_h'))+'</h3><p>'+esc(t('pubpay_p'))+'</p>'+
+    '<div class="cv-act"><a class="btn" id="pubpay-go" href="'+(document.getElementById('plans')?'#plans':'mailto:pharmandi9@gmail.com')+'">'+esc(t('pubpay_cta'))+'</a>'+
+    '<button class="btn ghost" type="button" id="pubpay-back">'+esc(t('pubpay_back'))+'</button></div></div>';
+  f.style.display='none';
+  document.getElementById('sell-done').style.display='none';
+  p.style.display='block';
+  document.getElementById('pubpay-go').addEventListener('click', function(){ sellDlg.close(); });
+  document.getElementById('pubpay-back').addEventListener('click', function(){ p.style.display='none'; p.innerHTML=''; f.style.display='block'; });
 }
 function openSellFor(sec){
   var cat=document.getElementById('sl-cat'), se=document.getElementById('sl-section');
   if(cat && sec==='supplies') cat.value='part';
   if(se) se.value=sec||'';
   document.getElementById('sell-title').textContent=t('add_item')+' — '+t(sec==='production'?'prod_h':(sec==='quality'?'qual_h':'sup_h'));
+  var pay=document.getElementById('sell-pay'); if(pay){ pay.style.display='none'; pay.innerHTML=''; }
+  document.getElementById('sell-form').style.display='block';
   document.getElementById('sell-done').style.display='none';
   sellDlg.showModal();
 }
 var itemBtns=document.querySelectorAll('.open-item');
 for(var ib=0;ib<itemBtns.length;ib++) itemBtns[ib].addEventListener('click', function(){
   if(!ACCT){ openSignin('signin'); return; }
-  if(!canPublish()){ showPublishLock(); return; }
+  sellNeedsPlan=true;
   openSellFor(this.getAttribute('data-item'));
 });
 var sellBtns=document.querySelectorAll('.open-sell');
 for(var sb=0;sb<sellBtns.length;sb++) sellBtns[sb].addEventListener('click', function(){
-  if(!ACCT){ openSignin('signin'); return; } document.getElementById('sell-done').style.display='none'; sellDlg.showModal();
+  if(!ACCT){ openSignin('signin'); return; }
+  sellNeedsPlan=false;
+  var pay=document.getElementById('sell-pay'); if(pay){ pay.style.display='none'; pay.innerHTML=''; }
+  document.getElementById('sell-form').style.display='block';
+  document.getElementById('sell-done').style.display='none'; sellDlg.showModal();
 });
 document.getElementById('sell-form').addEventListener('submit', function(e){
   e.preventDefault();
+  if(sellNeedsPlan && !canPublish()){ showSellPay(); return; }
   var err=document.getElementById('sl-photo-err'), m=document.getElementById('sell-done');
   err.textContent='';
   var pr=document.getElementById('sl-price').value, company=document.getElementById('sl-company').value.trim();
@@ -5171,9 +5198,9 @@ var PLANS=[
   price:{en:'10,000 EGP',ar:'10,000 جنيه'},was:{en:'15,000 EGP',ar:'15,000 جنيه'},per:{en:'per year',ar:'في السنة'},
   aud:{en:'A company that wants the whole site open and wants to read the CVs of candidates.',
        ar:'شركة عايزة الموقع كله مفتوح وتقرا سير المتقدمين.'},
-  list:{en:['Everything in Basic','Everything on the site open to read: Production, Quality and Supplies','CVs of candidates, for verified companies only'],
-        ar:['كل حاجة في أساسي','كل حاجة على الموقع مفتوحة للقراءة: الإنتاج والجودة والمستلزمات','سير المتقدمين، للشركات الموثقة بس']},
-  note:{en:'Publishing your own items and the APIs section are not included.',ar:'النشر وقسم APIs مش داخلين.'}},
+  list:{en:['Everything in Basic','Everything on the site open to read: Production, Quality and Supplies','Publish your own items in Production, Quality and Supplies','CVs of candidates, for verified companies only'],
+        ar:['كل حاجة في أساسي','كل حاجة على الموقع مفتوحة للقراءة: الإنتاج والجودة والمستلزمات','انشر أصنافك في الإنتاج والجودة والمستلزمات','سير المتقدمين، للشركات الموثقة بس']},
+  note:{en:'The APIs section is not included.',ar:'قسم APIs مش داخل.'}},
  {id:'plus',feat:false,
   name:{en:'Premium Plus',ar:'بريميوم بلس'},tag:{en:'Everything',ar:'الكامل'},
   price:{en:'20,000 EGP',ar:'20,000 جنيه'},was:{en:'30,000 EGP',ar:'30,000 جنيه'},per:{en:'per year',ar:'في السنة'},
@@ -5188,7 +5215,7 @@ var PLANROWS=[
  {l:{en:'Your company profile with contact details',ar:'ملف شركتك وبيانات التواصل'},v:[true,true,true]},
  {l:{en:'Upload your own CV',ar:'ترفع سيرتك الذاتية'},v:[true,true,true]},
  {l:{en:'Everything on the site open to read (Production, Quality, Supplies)',ar:'كل حاجة على الموقع مفتوحة للقراءة (الإنتاج والجودة والمستلزمات)'},v:[false,true,true]},
- {l:{en:'Publish your own items in Production, Quality and Supplies',ar:'انشر أصنافك في الإنتاج والجودة والمستلزمات'},v:[false,false,true]},
+ {l:{en:'Publish your own items in Production, Quality and Supplies',ar:'انشر أصنافك في الإنتاج والجودة والمستلزمات'},v:[false,true,true]},
  {l:{en:'CVs of candidates, for verified companies only',ar:'سير المتقدمين، للشركات الموثقة بس'},v:[false,true,true]},
  {l:{en:'The APIs section',ar:'قسم APIs'},v:[false,false,true]},
  {l:{en:'Upload products, machines and photos',ar:'ترفع منتجات وماكينات وصور'},v:[false,false,true]},
