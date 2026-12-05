@@ -8,7 +8,9 @@
 //                X-File-Name, Content-Type) -> { ok, key, url }
 //   Requires a signed-in user. CVs land under cv/<uid>/ and count against a daily quota.
 // GET  /file/photo|logo/<key>  -> public (listing images).
-// GET  /file/cv/<uid>/<key>    -> only the uploader or an admin (admins/{uid} doc + verified email).
+// GET  /file/cv/<uid>/<key>    -> the uploader, an admin, or a verified company on Premium /
+//                                 Premium Plus (accounts/{uid}: verified true + plan premium|plus).
+//                                 DRAFT: not deployed.
 const PROJECT_ID = 'pharmandi';
 const DAILY_UPLOAD_CAP = 20; // conservative per-user cap; R2 usage stays within free allowance at this scale
 
@@ -66,6 +68,19 @@ async function isAdmin(user) {
   return r.ok;
 }
 
+async function isPremiumCompany(user) {
+  if (!user) return false;
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/accounts/${user.uid}`, {
+    headers: { Authorization: 'Bearer ' + user.token },
+  });
+  if (!r.ok) return false;
+  const j = await r.json().catch(() => ({}));
+  const f = j.fields || {};
+  const plan = f.plan && f.plan.stringValue;
+  const verified = f.verified && f.verified.booleanValue;
+  return verified === true && (plan === 'premium' || plan === 'plus');
+}
+
 async function overQuota(env, uid) {
   const day = new Date().toISOString().slice(0, 10);
   const key = `quota/${uid}/${day}`;
@@ -121,7 +136,7 @@ export default {
       if (key.startsWith('cv/')) {
         const user = await authUser(request);
         const owner = key.split('/')[1];
-        if (!user || (user.uid !== owner && !(await isAdmin(user)))) return json({ ok: false, error: 'not allowed' }, 403);
+        if (!user || (user.uid !== owner && !(await isAdmin(user)) && !(await isPremiumCompany(user)))) return json({ ok: false, error: 'not allowed' }, 403);
       }
       const obj = await env.BUCKET.get(key);
       if (!obj) return json({ ok: false, error: 'not found' }, 404);
