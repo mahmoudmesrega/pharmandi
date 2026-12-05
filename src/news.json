@@ -1,20 +1,160 @@
 {
-  "generatedAt": "2026-12-04T06:11:25.157Z",
+  "generatedAt": "2026-12-05T14:36:56.961Z",
   "items": [
     {
-      "titleAr": "لماذا يجب الحصول على تطعيم الإنفلونزا قبل الشتاء؟",
-      "titleEn": "Why should you get a flu vaccination before winter?",
-      "titleDe": "Why should you get a flu vaccination before winter?",
-      "titleIt": "Perché vaccinarsi contro l’influenza prima dell’inverno?",
-      "link": "https://news.google.com/rss/articles/CBMixwNBVV95cUxOdWc0UTNPWEtIc2FRQ0p0cG1faVlxWXpMOGpYTFZsOUNlVVU1SkJtbHVHV0pzbVR0V1Y0eERXaWFYM1hjU2tBMU9GOUpGYVo0UFNsaGxKYl9zRlpvMmMxOXhxUGFTUTlrQVhrTTd4VDFjTnlkdGZmQ1NLbVVhTktjaEpLS3Q3SUItNUhlb05OOVc3emJTaFNRa1huZUVrT2ZwYXNrZXM5SjJvUlF0OTBleU4zUGZncXVoYjN2clY3ZDJlNTE4eVJSamlyT2VYc3lmRm0xSndmOWRiWFFVR3B2VXJ3aXJWdDR6VzcwYkZFekh5eVNwNUoxejRpeGQydjBMY2xlUVptR2RmanFCLS1WOGJ5YVVEajV5SEk5bzFsU0NTZDdnTDRodlRHRXh2ekJKeWRVeUNya2J4X0NLOFp1cnhBYVZKM19GVWdMTmtESXFKSWtFcEIwd2JDc09MWkdEVF9kdnVsNjlVNnRrY2NFZEdwUENhRjBrYzNDdXNpSHQtV2Nra0c3cUNZNnZaUWQtNkVzNHMwMXY5aGVDRHJzTUUycjd3RWdrMHhaQjRBdjd5TVB1R3RjWV9xZWpnYVNLNXhlbTZzNNIBzANBVV95cUxNWXZWT3gzbjkwaVQzYTdhOEV6MU1PSzRDQ09aTlh2RWlTNjF4enBiRVJqNG5rSldFWjdqMGhRUVJvWENuOXRKZ3JQVjFCWG5jODJ5ZExRSXBRTEhSRl8xVmtXT2ZHbmlFZE5WUTg0V1dURDRaYlQ1aGFuMEpDSnc5NEFQU3dlOTZuTnl5dGh2TmViTVpva1o0VmhlY0xlbEM0c29pZ2FFY2dZZWpremxXNC12TnZFZl9lVVgzcE9oYlZvUlRHbUJnckFkbnhjZ2l6MlhVRFQybUo0T3MxZzIyUzBRdHdpdEJfTG1tT1pYbWpreGVoaTZmeVM4aEdqMXVXZWlTY0x2NmN2LXp0UEtkSE9RWE8ya1F4ZU9BeUJuZFE3bGkyYjdfU0pqeW5GYXcyeWhobmJGSENjZmhuR0p6akJNNUtnU2plYzVPb0NkdXkyWDNWTGFwamltWVpuazJzQlI1T2paTkVobHV1U2xKcmtROTFxZGFETnZwMXJPNGFXVnp2TzBMSzhNMWZuSlNJMEJ3elQtOXZIZDlrQ1F5TVBqT0c3aUcwcFBGeFRVSFVjRmg5RlJMN0lHNnNWRlhSMUtDcEdtbVV3TXY0?oc=5",
-      "source": "Masrawy",
-      "sourceAr": "Masrawy",
-      "date": "2026-12-04T05:40:00.000Z"
+      "titleAr": "هوس الطول.. ترند خطير يدفع المراهقين إلى أدوية السرطان",
+      "titleEn": "Height obsession...a dangerous trend that pushes teenagers to cancer drugs",
+      "titleDe": "Höhenbesessenheit ... ein gefährlicher Trend, der Teenager zu Krebsmedikamenten drängt",
+      "titleIt": "Ossessione per l'altezza... una tendenza pericolosa che spinge gli adolescenti a ricorrere ai farmaci antitumorali",
+      "link": "https://news.google.com/rss/articles/CBMiugNBVV95cUxQcW1rWmstTmhNY0U1SHdCUUlWc3YxcUhqaFZJZHA1NE9LeXZzaFYtV3pfRlVKTUZnOWFrY3dXbERtTkt6eWRLT1hpUHlOLTVNU2EtMHNRNnQ0TUNxRjZHS3Z6QWdELXJ4elhLd1hHRGQ5ZkxvME9nY0k5RFpwZERQRDVYOHhLQWJSZ1NvcGtHTTZNa3RKaGo5VDFkbHNGYURIdWRyWUlRTV9YRktyWEpiUlExenhEazFodGJpTTdYSnNVTWtWU3RlbVdrOFkzeWVrVURUNnNBNDVyUkZPOGI4eUd0QWJNN3JfX3R5Tk1pcXRueXY5WlNMQl9JYWNxdWZleWpaWTV3UW4ySGVyVmtVZ2hXcVg3VzZ3N2lsemlOd2k4MWxPaVBvbUZyRTFyM1BJZ0pqaTdVUTRkdmltV1F5VlExb1pxSDROQ3dCQmRmV0hSOHlsZUM0bnNPWUc4RDFPZzJmNWNwTUtyYlRYR3BpaHVaNVNrcVUxY29IcDIwS3pJN1dydW1McWwtUEpQTVZQV1VIQkdNYWVpLU5oTDZ6a05odXZNOUdycXpTTDNaZUM0Y1BGZEVIRGpn0gG_A0FVX3lxTE0waldZNUJwdnRtYXNCeWxwb1FVODlqQmZzdXJ3VG5kZF9MSzFORkVNemdzVUhkTUdGZ19zQ2RTaXVSRjVIZGt2S3lyV0ItWWFNcVdNTWItajVTNl9IejBvSjJhQkVTNUNDTlBXZFRhQVc4WmpGQnhBb08wTnJwNENIUkVoX2lkQVNDei1rcXhyVy0yTUF0eC1LZWIya0NOVzBDaU10NndPbElyZFpPOWNRVkx2cy1OejA1aHkzYTliNDVVSTFPOVUxcmZmZTJRVEdoZlphMG43WjlGWUNaUXJqaUpvbjJZUlROQWZITGpnZlBRSy04a2NtMUVycFdTOVRTUTNJaTh5TTROWWltcHNnNEs0WlJoR2xoSmNacno0eEVGbENDMHg1cE8wY0Vic2lrSVRaTDdSZUdOM3dNd2otT2pEdUVoa0lBNGgzUnFlUWdpWE1WMV9GNHZkZFpNUk1WeDN3aEVlMFNfUms0S2NlRkJmX0o3R3p4ZE1TMEw2YlpzUC1yM0lIWU1zQ2dLblplODRQcGhSOWtsODFtQ1Riellhc3d2ZDc4WFBQUlFScV94Z3NvVWdSNUw1N0t1VQ?oc=5",
+      "source": "العربية",
+      "sourceAr": "العربية",
+      "date": "2026-12-05T13:47:00.000Z"
+    },
+    {
+      "titleAr": "هيئة الدواء: تطبيق منظومة رقابية متكاملة تستهدف مكافحة الأدوية المغشوشة",
+      "titleEn": "The Medicines Authority: Implementing an integrated regulatory system aimed at combating counterfeit medicines",
+      "titleDe": "Die Arzneimittelbehörde: Implementierung eines integrierten Regulierungssystems zur Bekämpfung gefälschter Arzneimittel",
+      "titleIt": "L'Autorità Garante del Farmaco: Attuazione di un sistema normativo integrato volto al contrasto dei medicinali contraffatti",
+      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE14RDFYTjE4Nkk2XzlLUlFOQVQ3Z1JxWVhuUzJ6c2ZGVnpiN2dhUHd3QTBzTzF6RkVVd1puamlleFlmVk5rbnU4?oc=5",
+      "source": "صدى البلد",
+      "sourceAr": "صدى البلد",
+      "date": "2026-12-05T13:45:00.000Z"
+    },
+    {
+      "titleAr": "أصبح Oral Velexbru أول دواء لسرطان الغدد الليمفاوية الدماغي معتمد من إدارة الغذاء والدواء الأمريكية، مع استجابة بنسبة 68%",
+      "titleEn": "Oral Velexbru Becomes First FDA-Approved Brain Lymphoma Drug, With 68% Responding",
+      "titleDe": "Orales Velexbru wird das erste von der FDA zugelassene Medikament gegen Hirnlymphom; 68 % reagieren darauf",
+      "titleIt": "Velexbru orale diventa il primo farmaco contro il linfoma cerebrale approvato dalla FDA, con il 68% di risposte",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcGJoM0dWSG8ybHRJdjMteC1lQWZDaVk0Mm1Ya2hLakFuc04tV1I4UmZ3am1RUktWbm1nUEQ3WnR3elZFQjFUZlVHOG9RM09IYW5sNEZYTUtPS0ZFeENtLVBHM1pEek1uT2dHaUtMbUttdEtSR0VTWDFQSlpGc3FXN2FtRkI?oc=5",
+      "source": "Medical Daily",
+      "sourceAr": "Medical Daily",
+      "date": "2026-12-05T13:00:33.000Z"
+    },
+    {
+      "titleAr": "ملايين الأشخاص يتناولون أدوية التخسيس \"GLP-1\" .. فلماذا يتوقف الكثيرون عن استخدامها؟",
+      "titleEn": "Millions of people take GLP-1 slimming drugs...so why do many people stop using them?",
+      "titleDe": "Millionen von Menschen nehmen GLP-1-Schlankheitsmedikamente. Warum also hören viele Menschen damit auf?",
+      "titleIt": "Milioni di persone assumono farmaci dimagranti GLP-1... allora perché molte persone smettono di usarli?",
+      "link": "https://www.almowaten.net/2026/12/%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D9%8A%D8%AA%D9%86%D8%A7%D9%88%D9%84%D9%88%D9%86-%D8%A3%D8%AF%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%AE%D8%B3%D9%8A%D8%B3-glp-1-%D9%81%D9%84%D9%85%D8%A7%D8%B0%D8%A7/",
+      "source": "المواطن",
+      "sourceAr": "المواطن",
+      "date": "2026-12-05T11:01:35.000Z"
+    },
+    {
+      "titleAr": "شعبة المستلزمات الطبية تبحث خطط التعاون مع المخازن الاستراتيجية وهيئة الدواء الإثنين المقبل ا",
+      "titleEn": "The Medical Supplies Division is discussing cooperation plans with the strategic stores and the Drug Authority next Monday",
+      "titleDe": "Die Abteilung für medizinische Versorgung bespricht am kommenden Montag Kooperationspläne mit den strategischen Geschäften und der Arzneimittelbehörde",
+      "titleIt": "Lunedì prossimo la Divisione Forniture mediche discuterà i piani di cooperazione con i negozi strategici e con l'Autorità farmaceutica",
+      "link": "https://hapijournal.com/2026/12/05/%d8%b4%d8%b9%d8%a8%d8%a9-%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d9%84%d8%b2%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%b7%d8%a8%d9%8a%d8%a9-%d8%aa%d8%a8%d8%ad%d8%ab-%d8%ae%d8%b7%d8%b7-%d8%a7%d9%84%d8%aa%d8%b9%d8%a7/",
+      "source": "هابي جورنال",
+      "sourceAr": "هابي جورنال",
+      "date": "2026-12-05T09:05:20.000Z"
+    },
+    {
+      "titleAr": "الشعبة العامة للمستلزمات الطبية تناقش خطط التعاون مع المخازن الاستراتيجية وهيئة الدواء.. الإثنين المقبل",
+      "titleEn": "The General Division for Medical Supplies discusses cooperation plans with strategic stores and the Medicines Authority... next Monday",
+      "titleDe": "Die Generalabteilung für medizinische Versorgung bespricht Kooperationspläne mit strategischen Geschäften und der Arzneimittelbehörde … nächsten Montag",
+      "titleIt": "La Divisione Generale delle Forniture Mediche discuterà i piani di cooperazione con i negozi strategici e l'Autorità dei Medicinali... lunedì prossimo",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9JVzBfem1YRmxJcVVEQlhXZkVDWThDZS1KUDRHWkJ6TVhYRzA4UEVfcFcycHpDZjJYMk9XUDcwQVFWVUd3Z3lHN3pkVG94dw?oc=5",
+      "source": "بوابة روز اليوسف",
+      "sourceAr": "بوابة روز اليوسف",
+      "date": "2026-12-05T08:56:00.000Z"
+    },
+    {
+      "titleAr": "ما حكم التحايل باستبدال أدوية التأمين العلاجى بمستحضرات تجميل وعطور؟",
+      "titleEn": "What is the ruling on deception by replacing medical insurance medications with cosmetics and perfumes?",
+      "titleDe": "Wie lautet die Regelung zur Täuschung durch den Ersatz von Krankenkassenmedikamenten durch Kosmetika und Parfüme?",
+      "titleIt": "Qual è la sentenza sull'inganno sostituendo i farmaci dell'assicurazione medica con cosmetici e profumi?",
+      "link": "https://news.google.com/rss/articles/CBMitgRBVV95cUxQNXdWT3EyS1F2WVVYbzQ0S0g5T3VYM29TSy0zNE42a0tIUXc5Um95aXJadHQ4dTMyWVdsd0I2ZjVUNW4zakE5Nlh0T2lsbmxyeHVvd0pwUTVSb3o4dVVZb3RNenRWN0c0bksxaWUxTkdPRWZWZEtxZXFNRG1kejNaeXgzMnFDUTJXVmJJRFpOUWpMVXJFSTA3MmczekpkOVNiX2hmYnVfNUlKbUpFTzNLMFJkWUN0SmRWWHRMdnBBMTFHMW5JaXFLbkpRakF3dm9VVy1BR0FQMmJXNDBmVmNlWGc4V3NZVm1udEZxYy1tR280RmQtR1dLcTh2WmtFUVJMNFhGVEtieHhBRS1DdkR2cUl1bmxnQmU4Y0w0eXJyT3E1bG1USmNNMkZNZWhZRHdqVzlmOWpyUHFEQ3NUdXhEeXBPR1dzeWJOZHNRR2hxalVCbS14TmdCa2FzVGUtaTBqVG40ekI0dmdsbVBrM2E2eVFMQkhzYVd6MFpkRUx1aVhuTERGWUhnQi1jTmc2d3JzTEFMdTJ2cjFVa292Und4QVd1WVZmOVZFXzVRamk4elpiTWlGa051ZXJpdjlPRTZreFhqM1BiNmsyVG8wMXNPTWhYY0JaMjNWUHlncE9ZckxJNFFZX0dyX3ZSdC0wMk05WUVrVUpYVmIzTHhvYWFiNjJ2d0xEc2FZclc2OEVhOE5NbjhUdWh4MDl1MkNWaXFSNkN5dlZVcnkxRTZuZzhRS1AzUWc0UdIBsARBVV95cUxQcWE5M1pSMzEwLUk5WGZrd2FRVmhGMlBFc1hyckc0UW1YLUR5RUtQOHJweTZjamFyNTRaLVdqUVRMb216XzYtR1JPVlA1TTJaVXpQVTl6Ym16WUdHRTVUbUJrR2w4dnNHTkpnTDJ2WnpqSkhhdW53SEVfOTJteV9jN19iaGx2dGJ3dTRWcUlTTmJ4eTJ0Z3piXzRibWU5MDg4VHdCMjc0XzFoT2Utal8tczJVUG9ab1VzQXh1MFRRNHg3cmRsekhWS205emZSYkhpTm5qVnR5ZUoxY2lkejNaczZhMmpIdm5sLVhIQ0c1X2VQYkVhNDZaeWEwYjVrUXQ0QUVQdC1kcnRKcHhmWGpNNFdXTHlabVFkbWxFZVVfY3hoZ2NqOG5aOExCVndfNUlldWgyeXVGbkFhU0pQM0xxZlNHWUpSWEhkYUVWaE1CNUVudnBSVmhLV29JQnJtQVpkQ01GME9HaVVwVlBSNWwzUDBxZ0xXWGJ4VExWVEhSN1ZUSkZmMVZEU2piSjVpR0JCclNiTnJYOVdMTkswWTNnX0x3cV9SWG9VX3draXc5R3IyR2E0V29kcXN1b1JCVzdaTGRQd1VXQVBjaThDa1ZPLVdMcEJDdlFUdXZ0d1hjNU82SUpJUFlTTld1bTl5NDlIcXhBdnFqdVJNbnVEVE9oSm01dDIxb2tPeDBTem9fWU5MN1RxWVJGbG0yY3NKQ1RzbHBTcDdYSFNYOXBrUG5MZQ?oc=5",
+      "source": "اليوم السابع",
+      "sourceAr": "اليوم السابع",
+      "date": "2026-12-05T08:14:00.000Z"
+    },
+    {
+      "titleAr": "هيئة الدواء تصدر قوائم الأدوية المستوردة المقرر تطبيق منظومة التتبع عليها.. وتؤكد: التتبع الدوائى مشروع وطنى يستهدف تعزيز الرقابة على تداول المستحضرات الدوائية.. والانتهاء من استكمال التطبيق بنهاية عام 2030",
+      "titleEn": "The Medicines Authority issues lists of imported medicines to which the tracking system is scheduled to be applied.. and confirms: Drug tracking is a national project that aims to strengthen control over the circulation of pharmaceutical preparations.. and the application will be completed by the end of 2030.",
+      "titleDe": "Die Arzneimittelbehörde gibt Listen importierter Arzneimittel heraus, auf die das Tracking-System angewendet werden soll. und bestätigt: Drug Tracking ist ein nationales Projekt, das darauf abzielt, die Kontrolle über den Umlauf pharmazeutischer Präparate zu stärken. Die Anwendung wird bis Ende 2030 abgeschlossen sein.",
+      "titleIt": "L'Autorità Farmaceutica rilascia gli elenchi dei medicinali importati ai quali è prevista l'applicazione del sistema di tracciabilità... e conferma: La tracciabilità dei farmaci è un progetto nazionale che mira a rafforzare il controllo sulla circolazione dei preparati farmaceutici... e l'applicazione sarà completata entro la fine del 2030.",
+      "link": "https://news.google.com/rss/articles/CBMitgRBVV95cUxQS0dBU0daR0R2UDVRSVYxSXZjcGNoWHlIeXZReXBkRWZMakZiWWJVMkszSU14WnZic3FfTVRvbUZ5b3IwcExWNlpMZzJsR2Z2bzQteHJrdGVmekNpZzFJdnRGTXAzU2VWX2J3czREZjk4Rk1taHNLemt4N3ZLeVR3RGpHeGtPSlVaZVE4dGEwQVZzbnlud2MtbUFJTHlsVkV1MlZNVFhDMjFtb0FfemVmdWVXTmVybTZOSThOcTJfV2pOOUdwSDI2eEMwejJmNnFVU3ItQlRJWUdLVHVKQVd6XzNaRWtGMXRhN1ZxNXVuZ0I3ZWwxdFRLczVlZU1PWkstMXRIQlpQRm9IYXZOdUhhdFVEbXJKNUJYM0hZWExQMndYQmd5NlNLbzJlUUFjZ0x0VUFIUUwtWWwyZ0I2NDI4ajN0ejVmdTVGVGtJM0RCdVhhX2NFV0x4Y0w0MHAxclM3b0JsNFFMYVAtNklzWUNEOFEyV1lleEVibkNsdTdVd0hpRjlmTUhPVmVhd3EyQVJKOXEtU0RxMGxqeGt4a2NlN1hGa0lvd1JDRzFTb0tfT1BvQU9IdG9FLU8yRlZvX0k3MFplcXlXU1M2enhjSDZxdmU0LW9sNHVfTFlHRV9IV1M5Q2NEcDJheVo2WlhrSkNxVE0zODBEbldjM3RaWUVZQWFXN2JuMVF6NFFOVkFsRmloT3E5UVc2Smg3NXJxNkE3WDJQV29taEhyN3FvaS0tREJ0cXZiUdIBsARBVV95cUxOeW9WSVV4SUVDNS14MF9MZnRqd2ozWklMWWQ3XzRsbFk5OHRQWTR1LWVOdkdvNnVvX1g0TzYzbTF3SlpHd0JNdFBmNjB5WmxBQW1jQy1VdWxXTHJoOEktSHgxd2FwMTFWLXFWd2pZSkR3UFg3M0p2NXBvRW5NT1BHalk3V1drSnNYc3FUNWFDN1pkU20yZjBETVJKRHFQRy1JU3ppVmI3MXFRenlOMUg3TGRsdGJzSGg1N0NCTUJOV291R2M5UW5ZWW4taTJ4dFF6dTVELUs0YXM0djNCOTdmR3BSbWNzNkRRQVBRUG1meHp5aFZ0VUhGdTNFYW5XXzRFdEdYSmZoRGhmN0JKZVJjOGhuVE5FS1FYX0x4aGhwaGQ0RGJkNG5BZ3RDeHZnYmxmeEFaUk1JMUM5Znl3bkd6YlVBT1c5ekp1QTVuc3loQUs4dmlVXzBrbHJuMU1VV0pBSFcxamhWRVVyYXhiZmw3aXh1UUtTZzJlaFJRY2l5blYwZGxoSTlvV0Z2WWE0R1M0UXJLazZHb0htX0VBRF93OWJiRlFXNGJOQmRyMUxxSkZhSUFqYm1tczdlZUJaSFliSFpXUU5OdGRYX1huU21fUFZ5ZDIxLWtZRHBKQ05neUVMZUZIVzVvRDk1cW5KcXlfdDd2X1E1dHI1aC02NFlSNzhBWkkxam1wLWU0MnJ2Rk0tZV9NUDhITG0wd2p3OHRGYzlIMGNSZEs0cWktZUlJeg?oc=5",
+      "source": "اليوم السابع",
+      "sourceAr": "اليوم السابع",
+      "date": "2026-12-05T06:00:00.000Z"
+    },
+    {
+      "titleAr": "أدوية الضغط تحمي الأصحاء من السكتة الدماغية وفشل القلب.. تفاصيل دراسة موسعة",
+      "titleEn": "Blood pressure medications protect healthy people from stroke and heart failure... Details of an extensive study",
+      "titleDe": "Blutdruckmedikamente schützen gesunde Menschen vor Schlaganfall und Herzversagen... Details einer umfangreichen Studie",
+      "titleIt": "I farmaci per la pressione sanguigna proteggono le persone sane da ictus e insufficienza cardiaca... Dettagli di uno studio approfondito",
+      "link": "https://news.google.com/rss/articles/CBMipgVBVV95cUxNN1BmZlUwMG5leWE5UllFY2d6LW5BV3pLNmtUUXM3bklJRXd4SUlJQlQ0dmxoRUJ5d3lIY0M2ZDJITWZkUWt2Uk9nR2d3LVUxVVU5c0xnMHp2VXVjLUMzX0d0LUo5cG1vQk0xbF9DU1Jsc1p2ektvUlVWZmJSNVJnZmg0MU1uMThRdDRseVVGZnQwai1wajhNcU9tTXFJSkowdHBZSU1KWUY5RlRHa1FjQ3hfM1hPTXZzNUtyUkFiNXlxRjl6bURpS1dUWTJhcU54cTlCMDY1MVRpdTVObnZxLVQwbEpBN3J3eHRwMzd3UGhKYVFidnJaOVUwTFNITVZhN2hVM0c4eFRmRU1oaEZxcTZqWV93YVBIWGlISFIwVjN5Ty1GM0VZVlBzLVJsLTVpbUhRbHA2S3ZHWFIxV3BVeW52NnpuWmltQW5yWDNhSmJVTkY4dWNMSDl1THliVFBaTmpGcnBGTDVxWUVmNHBvazZnZEVuZDZ6MzBHMWFlamtGQnB4WnhCRGIzak81dXFyWlRFYk80bV93dTNULTF0TmVOdEl2dUxKcXd2TkszZVh4MXVza0I0NHBvLXFDSTkwMlZ1SWdObFdReTJnMXlkckZTX1RCcWxFT3daLThtaE5mc1kwZURHdElySmdUcjJ1eGkzUFozTWFENGFNRXVMWDlOMkppQi1MQTF0dVhfVG1RWkhTMzFwQW9ndzJjSFQ1M202dGpDRnVmZWtUOVBkenBTbFY2ZG44SkZIcnVldmhxbHQ4NC1ZSUdEQXZJV2FPcnh4ZTRkVXpWQURYQk5RZGcxMEZQejIyTGF1X3NwSEtyX1BrZUVleTRrcW92aHVwc0dLSDBJSHFpT2xpWWhNZVhnM2dlZDV6SzN6NHJVSHBBLWtqWWc?oc=5",
+      "source": "صحيفة الخليج",
+      "sourceAr": "صحيفة الخليج",
+      "date": "2026-12-04T19:34:52.000Z"
+    },
+    {
+      "titleAr": "تستهدف حملة الحزبين الجمهوري والديمقراطي تكاليف الأدوية الأمريكية من خلال إصلاحات التصنيع البديلة الحيوية",
+      "titleEn": "Bipartisan push targets US drug costs with biosimilar, manufacturing reforms",
+      "titleDe": "Überparteilicher Vorstoß zielt mit Biosimilar- und Herstellungsreformen auf Arzneimittelkosten in den USA ab",
+      "titleIt": "La spinta bipartisan punta ai costi dei farmaci negli Stati Uniti con riforme della produzione biosimilare",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUmNnbjBxZ1NZM2FFOXRKY1EySXgyemZKSnlvaGtNSHk1U1F3MlZMNzJEazJrZkJ1aE9Ub0pSWU94N2MxQ3BRbDRwQjZ3V0Z6Q1RWVmMzWU1Dclp0c2l4djhTVENhLXZ5VGZqeW56WERDWGdpQ2U4Tm5ldTlaeWFjTjhaVnV5bjkyNTk4RnpnMWtKaVVtd0xGRlFBVHBEZFpvVnN1WThfejU4MXRxcGhTOVJiM1FXSUh5?oc=5",
+      "source": "Fierce Pharma",
+      "sourceAr": "Fierce Pharma",
+      "date": "2026-12-04T16:30:08.000Z"
+    },
+    {
+      "titleAr": "أونو، ديسيفيرا تخطط للإطلاق السريع بعد موافقة إدارة الغذاء والدواء الأمريكية الأولى على سرطان الدماغ النادر",
+      "titleEn": "Ono, Deciphera plot swift launch following 1st FDA approval for rare brain cancer",
+      "titleDe": "Ono und Deciphera planen eine schnelle Markteinführung nach der ersten FDA-Zulassung für seltenen Hirntumor",
+      "titleIt": "Ono e Deciphera pianificano un lancio rapido dopo la prima approvazione della FDA per il raro cancro al cervello",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQX01RZVk5M0tVNXpZSXBWUHJyekh5c0s0ZXlWakN2WXJCWkRiUlZUejBEd0VDQTNJWHlQNFVxMW11dVo0QTRMZ2N5bzlmb0c2dnhKZE5lX2l5d2ZPUVhwdmRYZHZJVmRfWWNaZVVWekljdFRkY1BOblRJVWs1MWhQUTRGVFVzWjN2ZmRmOFlvdEQ5ZlN3VGdadFRQSExiUXZscFNRY0g5VXFzUmFFNlgzX2NR?oc=5",
+      "source": "Fierce Pharma",
+      "sourceAr": "Fierce Pharma",
+      "date": "2026-12-04T14:45:44.000Z"
+    },
+    {
+      "titleAr": "رهان أونو الذي تبلغ قيمته 2.4 مليار دولار على شركة ديسيفيرا يحقق موافقة إدارة الغذاء والدواء الأمريكية على سرطان الدماغ من شركة فيليكسبرو",
+      "titleEn": "Ono’s $2.4bn Deciphera bet delivers on Velexbru FDA brain cancer approval",
+      "titleDe": "Onos 2,4-Milliarden-Dollar-Deciphera-Wette trägt zur Zulassung von Velexbru durch die FDA für Hirntumor bei",
+      "titleIt": "La scommessa da 2,4 miliardi di dollari di Ono su Deciphera garantisce l’approvazione del cancro al cervello da parte della Velexbru FDA",
+      "link": "https://www.pharmaceutical-technology.com/news/ono-pharma-deciphera-velexbru-fda-approval-pcnsl-oncology/",
+      "source": "Pharmaceutical Technology",
+      "sourceAr": "فارماسيوتيكال تكنولوجي",
+      "date": "2026-12-04T12:10:11.000Z"
+    },
+    {
+      "titleAr": "أدوية السكر الأكثر أمانا لكبار السن- طبيب يحذر من الهبوط بالحج والعمرة",
+      "titleEn": "The safest diabetes medications for the elderly - a doctor warns against delaying Hajj and Umrah",
+      "titleDe": "Die sichersten Diabetes-Medikamente für ältere Menschen – ein Arzt warnt vor einer Verzögerung von Haddsch und Umrah",
+      "titleIt": "I farmaci per il diabete più sicuri per gli anziani: un medico mette in guardia dal ritardare Hajj e Umrah",
+      "link": "https://news.google.com/rss/articles/CBMi3gRBVV95cUxQN1pEUjU5WURoZ0JHb2ppNlJRREVZclNuWW50ck5PenhuLVRiQTljZWloZlpHOTlRNGxERTJSVWxKb2plbF9kaHhxTGFycDRlUWNHM1VYVGFmdEpkek5rZF9hUkxKZ2ltMERyZWhCeVJkVmNac1JZVkRGSGxlUnctZlFqRTd6dkV6alEwSUNTSGFMWVhwYnd1RDJXQk1aR2dmcEk4TWRmMmRhSkxWR0lDc2VUX3ZZcUhpTjFxbnFCS20wMjZNMzBkQ21jUWxvZ2kwb3NUTkR5bGFHZUpHNWNJNXBHQUFKenR6OF8wNmRkMnBmQ3FQdXNYSDV3cEVmc0xxYldsZXV6N1U4STZQMlJnSWN0WHQtTTBoWDlrc1hsZmFuMG1Zb2VkbVlHdWxMMjExeFlmT1dSb1Q4TUpXZER0Rmh5VVZlUHFJaTRkY1NEMkRsVzdnbDNFYWYxdDBrTkJrN3JZY0tWaTdnUXpGRzVFN3B4eEVNc2x2M1N6dWVuc00wZWljVmJsV3VCUWl5VGlLTkVucHdJNlZFckVWcWN6bHdkMkFyOFh4eXpTSG9RZnpRZ2FReGRpWGlqRjRqcFlpVDJMbVlYZ3pGcmpHNHhwM3JBZ01pLV92SlRwYnIxSUtzcXRxZzdPak5GMUtfaGlkcVNrZ1NJb3NiOTdkRDB2cWx2cXBSOHdIeGR0c0NlVGxiQVJKUEk0cDNlaURReGtzdlZYbTEtVFl4S1hPcXo5d1BuZHdYTEx2cVBMVFdWVmdoY1Jla0JvLTJrelJXeHdMUlBvRkN1QU53WWtIYUHSAeMEQVVfeXFMT3ZUYVhVbnNhNHNGWjdfNmdrZURtRWJ0Q1oyV3pfVTFMM1ZNeTh2MmxiMHpEeVJTaGt5b05xcmZRaTluUVNHa3dZa3ZRU3hZRGE1dzNiejU3V2UyejhSSXNnMVVrYWhOUVphb0ZuVWlNVFVrcEh0Sk9IZ1VHaWwzb1FBR1c3clNwYTU1Q2VoNDNiY1drV1JySDByc3BnR1A4cDFIbWt3d1NuSlFOQVNEbTlXX2dyR0tTWEQtUUdTTmtlR2VPYXZ2aWk0aU1nUkU3eUxvd3VrZERCX0p4X1dkOUp5WjFkWFhOdFVjZFVSNGVkYzlZazVKV05aVkVxVTNKOEFYV2c5SUNFbUo3azVRZHdaZ3R0VU1VLTVfSENBSTlCbTZCSUlUdVh6TENLUGJJallpZUxBT0tNQ3haYXZnaFFrYU9yQU9GbVRDb0tRMFNvUGRjdTFRdGdwX1ZoTUJ4bVZpa2pfdXd2aXQyT19rVjFUWmptNWhCTnhhT3BTb0lNWXd3V2JNaXQxWHdNc2NYLVp4Q2F1aldwWThmSGh5a2ExdnVER3didUYtNndiaUp2My1XV3oyRlFQZE9oRWdpTlZmRmNLRmhYUFVfLUxPZHNmdDd5QTNaRmo1eXFQdmp1YS1RUmZxQjVNcnBCYncwZmpFdUFZa2RfdTJCam1hWnh5MGxwUThkMHRRU3M1VFk3MWhsaGhnam1XOVotQTRDWGdEVWdjMWFiazJicnhFUHBpdVkydThPTk04VDdvRnRVMnZrMDV2RjEwaC1oYjJZRUNiT3BiM2xzTkYtazh5cW5QQUk?oc=5",
+      "source": "الكونسلتو",
+      "sourceAr": "الكونسلتو",
+      "date": "2026-12-04T12:04:15.000Z"
+    },
+    {
+      "titleAr": "تشتري شركة WuXi Biologics مصنعًا في مدينة Hangzhou لإطلاق علاجات عالية الفعالية",
+      "titleEn": "WuXi Biologics buys Hangzhou plant to unlock high-potency therapies",
+      "titleDe": "WuXi Biologics kauft Werk in Hangzhou, um hochwirksame Therapien zu erschließen",
+      "titleIt": "WuXi Biologics acquista lo stabilimento di Hangzhou per sbloccare terapie ad alta potenza",
+      "link": "https://www.pharmaceutical-technology.com/news/wuxi-biologics-buys-hangzhou-plant-to-unlock-high-potency-therapies/",
+      "source": "Pharmaceutical Technology",
+      "sourceAr": "فارماسيوتيكال تكنولوجي",
+      "date": "2026-12-04T11:53:58.000Z"
+    },
+    {
+      "titleAr": "إليكم كيف يقوم الذكاء الاصطناعي باختطاف صناعة الأدوية من الداخل",
+      "titleEn": "Here’s how AI is hijacking the drug industry from the inside",
+      "titleDe": "So kapert KI die Pharmaindustrie von innen",
+      "titleIt": "Ecco come l’intelligenza artificiale sta prendendo il controllo dell’industria farmaceutica dall’interno",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNMkZ2VkhxWlhRbkxrUjV4MlR4dFltVG44ZUh4aS1FSEFpNlJDanlnUjhxSEdnQVZ3ajczVThvRVUwOFBWRThNWTlRdnotcnV4ODN0YXA3bnVQdXhFRXJWd3d4dVRITzU4SHlDc3VIRDlfWDU1RTFNeHlfSG9vdXZZVHdoN1h1UjVoUUpPY1QxemJMekxsUGFKQnowQWdGWDN6Y1l6UHRoSW1vRzM3SVNjV2lB0gG3AUFVX3lxTE1mdnh5cWROT0lEV0RISXE4bUlQUW1CN2RWU2RDRjRpeWtCc3V0UVN1Ty0tS2RGWWRBb0RvRFNPd09CYThxNUxYZzhpREkzYUJwM3Q1OEM0eUNUZVhsRkYySTAzcVYyc2RDS2pKc1pwYmJYaU0xTU1Xc0tRNDNXVjBjQ2luemNmdU1rTGZuSVM4eFRqNkNmdnRCdzh3RGNQNkRIRmJla1BFajJpSWprMzU1SEF6ZU54dw?oc=5",
+      "source": "MIT Technology Review",
+      "sourceAr": "MIT Technology Review",
+      "date": "2026-12-04T10:00:00.000Z"
     },
     {
       "titleAr": "أليثيو يطور برنامج الأجسام المضادة ET الجديد",
       "titleEn": "Alethio advances novel ET antibody programme",
-      "titleDe": "Alethio advances novel ET antibody programme",
+      "titleDe": "Alethio treibt neues ET-Antikörperprogramm voran",
       "titleIt": "Alethio porta avanti un nuovo programma di anticorpi ET",
       "link": "https://pharmatimes.com/news/alethio-advances-novel-et-antibody-programme/",
       "source": "PharmaTimes",
@@ -22,39 +162,9 @@
       "date": "2026-12-03T22:49:00.000Z"
     },
     {
-      "titleAr": "يعتمد الدواء الجديد الذي وافقت عليه إدارة الغذاء والدواء لعلاج اضطرابات الدم النادرة على عقود من أبحاث جامعة كاليفورنيا",
-      "titleEn": "New FDA-approved drug for rare blood disorder builds on decades of UCLA research",
-      "titleDe": "New FDA-approved drug for rare blood disorder builds on decades of UCLA research",
-      "titleIt": "Un nuovo farmaco approvato dalla FDA per le malattie rare del sangue si basa su decenni di ricerca dell’UCLA",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTDl3bVJveVlvekJfLU9BaWdlRlFsbXNYTDhaRXBpa040WHpoX3NDVXE4RWdZZnVRTEhoUTlTV1dsNEFCU1RHc0FsTmhSTHZTS1NGQkYxMkdZczlaYnk1bmJVX3FEUHc1bVN5b3h5S1FXSjZaWG43OV9HaXhWRGRnZ3QySVVJd1dUQTNuN25TU3hPWE0xV0RnbXloTFo?oc=5",
-      "source": "UCLA Health",
-      "sourceAr": "UCLA Health",
-      "date": "2026-12-03T20:51:08.000Z"
-    },
-    {
-      "titleAr": "خط أنابيب أدوية أمراض القلب 2026: أعلى 5 موافقات من إدارة الغذاء والدواء (FDA) ونتائج المرحلة الثالثة في علاج Lp(a) وارتفاع ضغط الدم والسكتة الدماغية",
-      "titleEn": "Cardiology Drug Pipeline 2026: Top 5 FDA Approvals and Phase 3 Results in Lp(a), Hypertension, and Stroke",
-      "titleDe": "Cardiology Drug Pipeline 2026: Top 5 FDA Approvals and Phase 3 Results in Lp(a), Hypertension, and Stroke",
-      "titleIt": "Pipeline di farmaci per la cardiologia 2026: le 5 principali approvazioni della FDA e risultati della Fase 3 per Lp(a), ipertensione e ictus",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcU45cnpObGhIMjZUVW9lRGVldGFMR0lhMGFwbVJ3a3l3WmhPUk1LRDl2enZOb2lKSVZzSFlHMkFSd2FHdVl3Q1BqckppazFHLUtqOG14cmwtSVhhcVpnNHZ0MGFXbUNxbVJCSjBtcGx0RmdRRWZlU3hlWmp3cUM4Z3VvMWwyekNabnBVaEh4eW51V0ZBSDYw?oc=5",
-      "source": "HCPLive",
-      "sourceAr": "HCPLive",
-      "date": "2026-12-03T20:09:27.000Z"
-    },
-    {
-      "titleAr": "د. محفوظ رمزي: قمة الدواء الإفريقية تعزز ريادة مصر في صناعة الدواء بالقارة",
-      "titleEn": "D. Mahfouz Ramzy: The African Medicine Summit strengthens Egypt’s leadership in the pharmaceutical industry on the continent",
-      "titleDe": "D. Mahfouz Ramzy: The African Medicine Summit strengthens Egypt’s leadership in the pharmaceutical industry on the continent",
-      "titleIt": "D. Mahfouz Ramzy: L’African Medicine Summit rafforza la leadership dell’Egitto nell’industria farmaceutica nel continente",
-      "link": "https://news.google.com/rss/articles/CBMizgRBVV95cUxNUkw0dmw4ZDM1WENzOVA1RENRWnp5MG9VSlFkblFoaF9pSVYySzZicTFEcHh1ekNTU1pMU29veVlMTGFPNVMzQkYwdWRJeGNfVVBDcTQya1M4eHllb2c4OEoxNVFnV3ZKMWZ6eHNmZ3h5WW5CbXp1N1BrbkxBZEwtYUpERVFnWWxSb3I0Rzc3aXozWFJkcmJXcVBpVjd5TmJIa0NTS2JEUjJNMmJ3M2pEVWFPQTI4dHJPWk14UnU1dE5VWUhoT1kyNkVnZE82Zi0zYVFhRTdlU0xqcGZ1YjVvakJLWEdlcFhZVzhRZ1JKb0Zpb2EyeDB2cUpKSk5PdnlGbXhiZlVJOE04Y05nd0lKc01zLTNSLXJXeldDc1dWZzI3dHVyMGZRQVhWNkhFSEIwWEQ1Z09Ea0VXRnF3VXp5ZGU1VXFpZXUxOU02WXZ5UUpDZG5KMjFJNjQ0b1NONXNlbW1FRHVmOGRqVVU4TEl4c3RUQWZEbndnVkFFb1pUeWVuRW83OHZtN2Q5alloMFQyWEtDV3hUQXBKQ3FPRWtQbDFnWWxxa0h6cEljc1dET2tLNURSeThldE5wdmhZa0p6Si11Q2M0M1ZmX1BLU0lob3hLOGRZMkN3cWoyZ0VTMmZvMG9SemVYdENSR3hqTk1idjJ5M0xsekN6Yi11b2d0dkM3dGNFc0EzMlRSa1dTWFhTNm9NTGhSMVJoa1c5eGE0VnRLNlc5Qk5fWFlOaU4zWERaaFBYVUlyOG5uaXlOS21jcVNTa3g0bElUUFJ5UQ?oc=5",
-      "source": "الهيئة الوطنية للإعلام",
-      "sourceAr": "الهيئة الوطنية للإعلام",
-      "date": "2026-12-03T19:41:00.000Z"
-    },
-    {
       "titleAr": "وتقول شركات الأدوية إن الإنفاق على البحث والتطوير يبرر ارتفاع أسعار الأدوية. يضغط المساهمون لرؤية الأدلة",
       "titleEn": "Pharma companies say R&D spending justifies high drug prices. Shareholders are pressing to see the evidence",
-      "titleDe": "Pharma companies say R&D spending justifies high drug prices. Shareholders are pressing to see the evidence",
+      "titleDe": "Pharmaunternehmen sagen, dass Forschungs- und Entwicklungsausgaben hohe Arzneimittelpreise rechtfertigen. Die Aktionäre drängen darauf, Beweise zu sehen",
       "titleIt": "Le aziende farmaceutiche affermano che la spesa in ricerca e sviluppo giustifica i prezzi elevati dei farmaci. Gli azionisti premono per vedere le prove",
       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNm5kRUFWQjJEMHBjb1BXbXcxRDhiMlJkaDY3bmxobWZFeE9TbF92RnVLb3RiaHFtdUNsZjAweUhWbGpMRGl1cWM0OTN1X1JuSWRCOTlQd2JOeXNwSnFHNnk5dWxLYThOQlQ4N3hKaDZUS3dTZHBwb3IxNXFoeWdOZzdYbzcxb1BacXkyR1ZVeU50QVJIUTV1T3BGZ29SVlhTSjN3NjNJSTQ0anhaa0hZTUFkQ2djenRBM0poZ01OZjJTRWJYcUtxVTRaSDFVMnJFa1BR?oc=5",
       "source": "STAT",
@@ -62,39 +172,9 @@
       "date": "2026-12-03T19:40:37.000Z"
     },
     {
-      "titleAr": "هيئة الدواء تبحث مع «آي كيو فيا» تعزيز التعاون في مجالات التحول الرقمي",
-      "titleEn": "The Drug Authority is discussing with IQ Via to enhance cooperation in the areas of digital transformation",
-      "titleDe": "The Drug Authority is discussing with IQ Via to enhance cooperation in the areas of digital transformation",
-      "titleIt": "La Drug Authority sta discutendo con IQ Via per rafforzare la cooperazione nei settori della trasformazione digitale",
-      "link": "https://alborsaanews.com/2026/12/03/2011203",
-      "source": "جريدة البورصة",
-      "sourceAr": "جريدة البورصة",
-      "date": "2026-12-03T18:59:32.000Z"
-    },
-    {
-      "titleAr": "الهند تقدم للبنان هبة أدوية تزن 11 طناً لدعم القطاع الصحي",
-      "titleEn": "India provides Lebanon with a donation of medicines weighing 11 tons to support the health sector",
-      "titleDe": "India provides Lebanon with a donation of medicines weighing 11 tons to support the health sector",
-      "titleIt": "L’India fornisce al Libano una donazione di medicinali per un peso di 11 tonnellate per sostenere il settore sanitario",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9XZkRhaDZhZGY5bHRRUllqQ3IzNWQ1XzBsNTBERXV3ZVRKV08xNlZZb1I1TFg4bkp1SUZvbGdtMzQtWlNUdXRwcWJ0MkgzNFFZOWJfYW9B?oc=5",
-      "source": "بوابة الأهرام",
-      "sourceAr": "بوابة الأهرام",
-      "date": "2026-12-03T18:35:00.000Z"
-    },
-    {
-      "titleAr": "دعوى قضائية تطالب بإلغاء قرار تسعير الأدوية الجديد واستبعاد الهند و21 دولة",
-      "titleEn": "A lawsuit demanding the cancellation of the new drug pricing decision and the exclusion of India and 21 countries",
-      "titleDe": "A lawsuit demanding the cancellation of the new drug pricing decision and the exclusion of India and 21 countries",
-      "titleIt": "Una causa che chiede l'annullamento della nuova decisione sui prezzi dei farmaci e l'esclusione dell'India e di 21 paesi",
-      "link": "https://news.google.com/rss/articles/CBMipgRBVV95cUxQUnZMZTZZOThBNDNaaUJIQlI4Qld3Q3dNNkktaUMzYWxmc2ZmMmlpdFFXMFZHMFVOM2Z4anNpbmZmdDA1VXdNQjh5eG5jUUh1MWs2bThCR0RBbFlreXpHVUgwZVlNT0FCcmlwWlpXRUhoOTlTLUI3QnBFem5BS01SMURvcDhxenI5aG1LeEpVS0NoX1pUdVZnVWI3Unktc0NiV29WSk1lR1R2akZhemxyOS00dVNXOGhUMnpFNjNsb0N5QmNrX2tIRlVIYllYNFpWaGRZbnJKZmdIWGRtazhmTHR1QTR4NHhMSEJJbklIUlAzYU5GWnk4QUYwVVdvSFN2SGJkNnJ1LWVXNmxMX3lFWkRXRVdQaS1nZnVqNC0xQmRENHF2N09WNWx4OFBBcW5QbGNLbFU2UHdoQ1A1TjRhdmt3UV9nRG52M3ctMVRISW9pa05uMHJKZXNFSEl5dzFMSjczQjl2M1g5cUctd0FGXzFqLTVnQmxCeVY0SzZnZlNvOVBfMXhhX1dpZ1JRUEFtNHUyVGY2UVVkYUpNdm5GeW1zcTF1MTZITm1Cd2lxMUMxLXdLNEN5cGN0c3c5cXNiU3pjXzZMU2lzSVBFMUh3S3lqR2lXU3JBelJYMl82SldqRFQtRDA5YTBzMVVKVmdPSDVUTFZBeEFCMUF2WVQyZWpSaEJDRUFiWmV1aHhFTkU5R1czZ0tBeXc0dXpnc3hMM244cmFn0gGgBEFVX3lxTE81NVBQZTI4SFZBQWhGVEt5WnZtZHNQcDkxRHpmMHItc0Y0ZXFqaDRKbGZ5NnRIaFlTcGRXVHZEbnZhQUtlcjdHU3RzMk1hWm9xWGtjTUI3amp6WC0tdEhfdjFwU09oN2xfVmM0RDh2YmV2aHNyTWU1SWZ5VmZhNWRlUWQ5ZUhJa0NUTzZyY2w0Z2tIdlUtRl80VUVZVDBhd21BRFlWNEFMdkFYaVZuZ21LaVl0MkdRajBJYW04ZHlyVHJZcFpONFprTFRZaVJVaTlxdWpWSTdybkhDX2kwX3lCSkJHSWJyc0JoM1pSclVPakd4QTZ6cVN3UmFjS2hOdmlfUmRIRS01a3ZsTGUtdGVnUWw4RG9BSTFXdG5aUHM5R3BTRUxBSmNvdkZ6SkxYTV9TZmVZVUkwX2J1amJGLTNhZUxyMW9fT3RLRk1sTnhzWlhCMjN6ZW9aQXNjM2tRSzlicXZVc0ZpRkZlYnJ2c2Z4Wm5WQ2hvcXhNS1ViQ3poSm5adU9LcjQ1ZmdMa1lnaE55M1JmMWY3RW9HREp5TXpfWnZkLTRyRks2bFQtUmZqemgweW9PNjVGeUtfOTBOaE4yQjRCQXVCblB1c2cyelQ5a3h0bjgtRm51dzRyTUJyX0dNMDVNS2h4Q1JQbU9GOGZxYlcwX2lzcE8yd2xKc01QU2x5VnN3QkxlVzJQckpla3dRLUQ1NlRrX2JJZzJOd2w?oc=5",
-      "source": "اليوم السابع",
-      "sourceAr": "اليوم السابع",
-      "date": "2026-12-03T17:16:00.000Z"
-    },
-    {
       "titleAr": "هيئة الدواء تبحث تعزيز التعاون في مجالات التحول الرقمي وتطوير المنظومة الدوائية",
       "titleEn": "The Drug Authority is looking to enhance cooperation in the areas of digital transformation and development of the pharmaceutical system",
-      "titleDe": "The Drug Authority is looking to enhance cooperation in the areas of digital transformation and development of the pharmaceutical system",
+      "titleDe": "Die Arzneimittelbehörde möchte die Zusammenarbeit in den Bereichen digitale Transformation und Entwicklung des Arzneimittelsystems verstärken",
       "titleIt": "L'Autorità per i farmaci sta cercando di rafforzare la cooperazione nei settori della trasformazione digitale e dello sviluppo del sistema farmaceutico",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ia2VialZueUxESUxKYzY0QllIQTA3N1FXam9GR0d0dzdQbkFMeWdiQWNxdlQxMFVvNXF3VXo5MjkxeXl0dUZYMUx0UVdsQlpiOEtoSUd4TlFwLVNWQ3pJ?oc=5",
       "source": "المصري اليوم",
@@ -104,7 +184,7 @@
     {
       "titleAr": "رئيس هيئة الدواء يستقبل وفد الغذاء والدواء الأمريكية لبحث التعاون التنظيمي وفتح آفاق جديدة للشراكة",
       "titleEn": "The head of the FDA receives a delegation from the US Food and Drug Administration to discuss regulatory cooperation and open new horizons for partnership",
-      "titleDe": "The head of the FDA receives a delegation from the US Food and Drug Administration to discuss regulatory cooperation and open new horizons for partnership",
+      "titleDe": "Der Chef der FDA empfängt eine Delegation der US-amerikanischen Food and Drug Administration, um die regulatorische Zusammenarbeit zu besprechen und neue Horizonte für die Partnerschaft zu eröffnen",
       "titleIt": "Il capo della FDA riceve una delegazione della Food and Drug Administration statunitense per discutere della cooperazione normativa e aprire nuovi orizzonti alla partnership",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9xdkpsaFgySy13NGNJc29YaWU1RWpuWlJXTm5SeHc5cGtoSEl2MkYyT0VISnJFRGxmUEYzLWJabE84UWUxNkRNWmtPRkFWa3Q0VHV5VG93?oc=5",
       "source": "بوابة الأهرام",
@@ -112,49 +192,9 @@
       "date": "2026-12-03T15:23:00.000Z"
     },
     {
-      "titleAr": "مشهد التجارب السريرية المتطور: خمسة مجالات رئيسية لأبحاث الأورام",
-      "titleEn": "The evolving clinical trial landscape: Five key areas of oncology research",
-      "titleDe": "The evolving clinical trial landscape: Five key areas of oncology research",
-      "titleIt": "Il panorama degli studi clinici in evoluzione: cinque aree chiave della ricerca oncologica",
-      "link": "https://www.pharmaceutical-technology.com/sponsored/the-evolving-clinical-trial-landscape-five-key-areas-of-oncology-research/",
-      "source": "Pharmaceutical Technology",
-      "sourceAr": "فارماسيوتيكال تكنولوجي",
-      "date": "2026-12-03T14:25:01.000Z"
-    },
-    {
-      "titleAr": "تحذير من هذا النوع من حقن التخسيس.. وطرق التأكد من هيئة الدواء",
-      "titleEn": "Warning about this type of slimming injections...and ways to verify the drug’s quality",
-      "titleDe": "Warning about this type of slimming injections...and ways to verify the drug’s quality",
-      "titleIt": "Avvertenze su questo tipo di iniezioni dimagranti... e modi per verificare la qualità del farmaco",
-      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9uN0RWclNOQW9HS0VERTkwLUZISTFtMnVFazYtSENLMk5uZENNOGxkcWYxejBoR1JzcjVvNU1faU9xY3JOS0c4?oc=5",
-      "source": "صدى البلد",
-      "sourceAr": "صدى البلد",
-      "date": "2026-12-03T11:30:00.000Z"
-    },
-    {
-      "titleAr": "نوفو تحصل على موافقة إدارة الغذاء والدواء الأمريكية على جرعة أعلى من أقراص Ozempic، وتفتح مختبرًا للبحث والتطوير",
-      "titleEn": "Novo nabs FDA approval for higher-dose Ozempic pill, opens R&D lab",
-      "titleDe": "Novo nabs FDA approval for higher-dose Ozempic pill, opens R&D lab",
-      "titleIt": "Novo ottiene l'approvazione della FDA per la pillola Ozempic a dosaggio più elevato e apre un laboratorio di ricerca e sviluppo",
-      "link": "https://www.pharmaceutical-technology.com/news/novo-ozempic-pill-fda-approval-massachusetts-randd-lab/",
-      "source": "Pharmaceutical Technology",
-      "sourceAr": "فارماسيوتيكال تكنولوجي",
-      "date": "2026-12-03T11:29:53.000Z"
-    },
-    {
-      "titleAr": "ملخص إدارة الغذاء والدواء الأمريكية لطب الأعصاب: نوفمبر 2026",
-      "titleEn": "FDA Neurology Digest: November 2026",
-      "titleDe": "FDA Neurology Digest: November 2026",
-      "titleIt": "Digest neurologico della FDA: novembre 2026",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQjZRUWU0cEYtOXRQSzlmb3pCYUM1dVdVV3hYZ09mVC1xVlpWTXBOb25ScmI3b3BHakVZenZaendpWmp4X2htNjdTekRnZngyczhuRTQ2dVVCVUZiZDBNWFBuN0FUN1NxVjczbE1IWGFxQUEzRlVTdzBWMWdpLTVMQ1dsM3JvYUtCQmhhaA?oc=5",
-      "source": "Medscape",
-      "sourceAr": "Medscape",
-      "date": "2026-12-03T11:18:11.000Z"
-    },
-    {
       "titleAr": "زيادة تمويلية بقيمة 39 مليون جنيه إسترليني للتجارب السريرية التي تقدمها هيئة الخدمات الصحية الوطنية",
       "titleEn": "£39m funding boost for NHS clinical trials",
-      "titleDe": "£39m funding boost for NHS clinical trials",
+      "titleDe": "39 Mio. £ Finanzierungsschub für klinische NHS-Studien",
       "titleIt": "Aumento dei finanziamenti di 39 milioni di sterline per gli studi clinici del Servizio Sanitario Nazionale",
       "link": "https://pharmatimes.com/news/39m-funding-boost-for-nhs-clinical-trials/",
       "source": "PharmaTimes",
@@ -162,29 +202,19 @@
       "date": "2026-12-03T10:52:00.000Z"
     },
     {
-      "titleAr": "الصحة توضح موعد فاعلية لقاح الإنفلونزا.. متى يبدأ الجسم فى تكوين المناعة؟",
-      "titleEn": "Health explains the effective date of the influenza vaccine.. When does the body begin to develop immunity?",
-      "titleDe": "Health explains the effective date of the influenza vaccine.. When does the body begin to develop immunity?",
-      "titleIt": "La salute spiega la data di entrata in vigore del vaccino antinfluenzale.. Quando inizia il corpo a sviluppare l'immunità?",
-      "link": "https://news.google.com/rss/articles/CBMi3gNBVV95cUxNSWRlcHhURXFOUTRVUHhLYTF1OU9ySlNiYll6NW5TclJzWVY0Y1c3MXdPUThRU0k1cm9uNGFEWWpRMGtFWmtPOTRIUmVONk1weVV4dHFIY2FlWUlyaGpDNGhRNTFsdS1oYzRRdGZhZnoxQTFENlJIdjdpdzRhRmpMZkV1UFFRdTB4UV8zYXRnZ292Y0l5MHQ0a29vR01nWTFIczFDc3hLSmh6amJYdWJPMkRYRDdQeGhwbi14bnVGOUtqZXpoS3N5UWp4TXdhb2lGOFNabGhnYlVtNG5pVmVWSVdPR3ZnZk5rMlZ0WjNNNFhOOGY4Y21nYnJSa1R2Rm1RcXBJOG05MUFobWFxc29xRWJBT1hHelJYQ3Y2cmdXX2dmbk9KY1U5Nmh2ZHVPTHNSOUVsel9tZVFWQ1h2dHpRcW9vTVp3RXZOU1Y0UnNGNlNyQURvaEo2SktvTnhrVEpsbVNoMUNINDlJUG96ZnhZSlB3clBWVXdDXzdCbk9pcnFJSHE1ZTZTNHlvYjE2cHFpd3k4Um1SNktZV2dzaXRZTGxuckhlVzVxS1lYVVBvQldSOUprUWdwR0JfQ1Fka19xUE9NSENGbjJ2LUM4M2FPbExyNHpuMG5WYkIyd1NB?oc=5",
+      "titleAr": "أكاديمية البحث العلمي تناقش إنشاء منصة وطنية لاكتشاف الأدوية بالذكاء الاصطناعي",
+      "titleEn": "The Academy of Scientific Research discusses establishing a national platform for drug discovery with artificial intelligence",
+      "titleDe": "Die Academy of Scientific Research diskutiert die Einrichtung einer nationalen Plattform für die Arzneimittelforschung mit künstlicher Intelligenz",
+      "titleIt": "L’Accademia di ricerca scientifica discute la creazione di una piattaforma nazionale per la scoperta di farmaci con l’intelligenza artificiale",
+      "link": "https://news.google.com/rss/articles/CBMivgRBVV95cUxOTXNzM2VKc1VEd1FUVUVldjN1RzExbGJuNjJMNklUMHN5NllNR08tc3hSSlhmRl9SdGVRWFlIREh4Q0pXRGhyZzIycmpCdTI3aGItU1pyNDdnOXl4bHF5MFNHQ2haOHhESmx0MlVGLWN1TFNqQVFLUXRkai1sV1dJNGNMRTNWeEd3THFYS2ptYk5QZkN2bUxuMmZyMUFrWW45TzBkNTBOUmNPdUdzYjF3WGR6SlhGQmZaWVhZeGF6Q05DLUFfVmdKSjVBYUlobGlBNzltdFRoa2hYeU1aZWZuQlRWVVJ6OU02andEakFaNnYxWThGajU3cXVJNG50SU1LdjZRcnhkX0wwUlI4ZGxnenVpejlvNTFVNDh3MTRhVTItalJEbUQzb0pvUm9heHltWUVmU1haVk41aExZeElyeHI0bjh1ZjVUYkRtOHRfSjc1eUl5cGVHZ25QV2J2bVpCQ2MySU5ZUEdnRGgxeUFhZEk2QktHbEplU1hrMnNPM0RWc0YzWDl1X3RBX1Z5RGM2YkdrNUhkaHFieVdIMjRGTEhhQzdodWF4RHZPWmFtSGlqZERiUzJKNVZvbndmdm1YU2Fham9FSHpONlVoZ1VqUm5nTS15a0lLVW9pdUhrczFZaFpGbHNtYUlhM3BnMlN4Ql94d09feEFtUFNkT1RBZFVRLTg3Y3RlYloyeTdPb0tOQXZGLUczWE9pWUhRMUhHdC1XT0V1bUlkVTlsdEVRSUdBNHhKNHVrcmsyeGpB0gG4BEFVX3lxTE5PQzZWRXdXbjBwczdmSU9CS0FNV29MQjlVWVV6NTlEY1JUU1UxeGZ0V0pmVmc4ZE9CMDEteS0zLVNRbDV0TGlqYXNkS0Q2TmtiX1ZUQTV6R2JkbXNPTldHcjVfTlVNSlFpYVJVaVB2Q0hiUy1YNTFXTWZNUTdyTHF3MjcydlVBYzVtWmtpdlh5TEhEWm52U29xNW9sM3RXZXdHTkdhemVFVnJPSUs4ODJpRXZPb294alE2bmtDczQzQkZnUlVrX0drb2VTUXJudER5emJndVFBbGpoa1hIMFU3TkF1T3YtZ0JHWndpOUt6a1lmMzJFQ1NjbDRBaVFfM1Y3bzRkVXJVWHdiOEY1SWZaUTBvblUzYWhqNWhXbGVkVFRTb1F5bUF6N00zYVNqV2M4c0JjVmxicDViM3NvYUFZR2huZUlLUVdyaFZuX0UwSUFjSjBzdHBXY2kxWmJVUnBqZTNZLXVTYnpUeVpuSG1TZUFHOGthR1hyNjR1UUdua2NxTThZQkR2RVJkOTdrcWctYUd1Z0VwZDRsN09HeVVTbkxySmpTTVVNTnhvSUI4WVlKdGhScXNhNlEzVTdYNzMxLThuOTc1ZFVpNGpJaDNzSU5sa3gydWQydlVGaWlKWWxOdW5ZVFVlZ2NEZDlfMV9Cb2lKYUN6YnpZYmVLSy1qNWhWRXI4SHItVkN5aTRSTnozbWtZVVl5dXBCXy10ZjV2dHR4Q19MNGNJVmN4Z3pkblJrRGdMUzY?oc=5",
       "source": "اليوم السابع",
       "sourceAr": "اليوم السابع",
-      "date": "2026-12-03T08:48:00.000Z"
-    },
-    {
-      "titleAr": "بحث إنشاء أول مركز فى أفريقيا لتجهيز وتعبئة أدوية الأمراض المزمنة",
-      "titleEn": "Discussing the establishment of the first center in Africa to prepare and package chronic disease medications",
-      "titleDe": "Discussing the establishment of the first center in Africa to prepare and package chronic disease medications",
-      "titleIt": "Discussione sulla creazione del primo centro in Africa per preparare e confezionare farmaci per malattie croniche",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5yVlNUVUQxMGdKX2xKYVB6LXVfYVhaS25yN2ZKSy1DR3M4Rjdkd2pReVk1OEt1RFB2ZjRjeWVmZmJYd2JTams1Q1QtREtmaGxvRlJMTG9yYThjWTNWd2cw?oc=5",
-      "source": "المصري اليوم",
-      "sourceAr": "المصري اليوم",
-      "date": "2026-12-03T06:30:00.000Z"
+      "date": "2026-12-03T05:00:00.000Z"
     },
     {
       "titleAr": "استكشاف عامل \"نوعية الحياة\" في تطوير الأدوية",
       "titleEn": "Exploring the “quality of life” factor in drug development",
-      "titleDe": "Exploring the “quality of life” factor in drug development",
+      "titleDe": "Erforschung des Faktors „Lebensqualität“ bei der Arzneimittelentwicklung",
       "titleIt": "Esplorare il fattore “qualità della vita” nello sviluppo di farmaci",
       "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOWNwb0R2MElfcS1qMzBwaHMzUUZTZmpYOTgyQlhYQXYxSEhaTk95Y05lTm1ZUExnS0dGeG92alZqR0NZZ3MxZ1hUc1kyNDZfSjBuUmcyTm40cHNfVlBDeEVFLWtDUV9pT3VETnpCdTZENmJqdUltUzN6QWdwUldhN0l6SlUzUG9t?oc=5",
       "source": "MIT News",
@@ -192,54 +222,24 @@
       "date": "2026-12-03T05:00:00.000Z"
     },
     {
-      "titleAr": "احذر تناولها مع القهوة.. أدوية قد تتأثر فعاليتها بالكافيين",
-      "titleEn": "Beware of taking them with coffee. Medications whose effectiveness may be affected by caffeine",
-      "titleDe": "Beware of taking them with coffee. Medications whose effectiveness may be affected by caffeine",
-      "titleIt": "Attenzione a prenderli con il caffè. Farmaci la cui efficacia può essere influenzata dalla caffeina",
-      "link": "https://news.google.com/rss/articles/CBMiggRBVV95cUxOYVZzLVhaVTE4YlBHZ0ozYVFOQ3hZbUVwbTViNVZObnRsT2VhOS1CajVrbE5BYkViQVFQV2RKUUw4OVZadmFDekljZmZsazF0ZU80aVJUNy12MWllUy1MNG1iZ01vRHhCSzNmTHJ3WkFoRXNqckx1OUVsRkRfdnN6VDRfMG43LVI3N3VzcXBFR1FZOEx3YWVGMFV6akVfY293eld6OENTRjU2X1lmUWYtVkN4ZFBNMk84UGQ5bWNzQVAwUFpKamdEWkMyZWo4X0wxNzJRYk1kSmtQSGRIaHJOaFNrYVFRU3pyN3NGT2JKdHF5ZTNzY2ZIcDRNWHpKNUFxeE9UX3JXWTRpX0Y3Q2pxanVvVnZZYlVLMlRBeEVwN1JkMnJxQnR1MjVobjFZUVVWeWU5UDExQkdhbThmVU1DaG1iS1RCZnU0MG5ET1hPQURLNWVxc21RSzFpUGJ5aEo2MnNKTW5EN3JQbklya1VCd0ZmbXlvVEU3VGQzckw3SHRudlN1Z2RRTzlFTWUzbWJFT1ozaWx2U2FFcG1WdXZDazFCZmNEdTctSmRqSG9nWUJOSE9aMjJTQ191eDdpN2lBSk9uQS1MMldqejJTOXZMVElySnEyU09jUkVDOVBSOXNBYlltS3NKeXp4eV9qcUNSYmNxU1lrRzluZkw0bnFfaTB30gGHBEFVX3lxTE8xcFowTUxhV2NoQ3JRZjlfLThLbXBHVkxsVU5YWEV4eXR4LTVWMW1MelNBZXFkZUNsV0J1YXB3cUVHRE14RFNJbnZRWmY0M2Fua1BpLUkwTWR3VjViLTRwdXdQOW5vVVRQYTJMYVNBYWFpb0JDaHN4YlNhdHNrbnh1a0lzOUVLUTJuMXhka1FNaVNHYjk4SGROYWw4WXNZVld4TTgzMGZ2ZWI4T2Zub3JhN2lDVkoxSDktb0JhYWxBZ2Q5cTFpVURlQjM2dWpRLWFseURzeGFUeGJnSTZVMnBmTGhUaEdBU041VzM4QU8wcDlwOG5IQ0hoanZmZE04NDRHTHhyMXZGZFk1TmlkTGxQamk3NlFvbS12bTVoWUd5R2Z3bmplOWIxMURaQnRGa1g3Vm1PLW9ielZETDRVbUR3ckZxZmJKMDVYUV9hbDdtaWYwcHZIdzIwXzlKN0xOVmh6UW1fSzJWX3dOYk9oVmdIcVlBcVBicDVnOEs1M3NBRlhDY2Y2eFUybHJqY2tiTHlUaFJ5RmRUZ3h0WUJndGNqakoyaUxoZlpZNW9ybzcxa2luUE1ONDZDNUgyRk90TV9kQzJJaFU5R2JnN2tSM3ZrNHpnUDJPLVhNcjNTczE2bDNyX0oxWThrYkxHc0xSZXhVc1RleHZYdjF4RlgxbFhMRHU5by1zMA?oc=5",
-      "source": "Masrawy",
-      "sourceAr": "Masrawy",
-      "date": "2026-12-03T00:00:00.000Z"
+      "titleAr": "د. محفوظ رمزي: قمة الدواء الإفريقية تعزز ريادة مصر في صناعة الدواء بالقارة",
+      "titleEn": "D. Mahfouz Ramzy: The African Pharmaceutical Summit strengthens Egypt’s leadership in the pharmaceutical industry on the continent",
+      "titleDe": "D. Mahfouz Ramzy: Der African Pharmaceutical Summit stärkt Ägyptens Führungsrolle in der Pharmaindustrie auf dem Kontinent",
+      "titleIt": "D. Mahfouz Ramzy: L’African Pharmaceutical Summit rafforza la leadership dell’Egitto nell’industria farmaceutica nel continente",
+      "link": "https://news.google.com/rss/articles/CBMizgRBVV95cUxOM25HT0ZVaTdldUhsaHFPOExOWjZKOWJzT1pPWnRhZ3ZkeHFMMXBPMGdySDEzbXFBT05tZi1vcEVhMmxNNXlXeml5aDJTbmM3TllBUVpmcWpPUEJoNGxlcEFVSHdRVHluN3VmdE5mZF9sSFFiV3JxZUZDcWVGRy1BMEc4UWwweDhveHFUUDlELWlSbjlSWUsxYW1EUlZISi1KQThTY3BUaU1ZQy0taEw3RktMcXhOTWN0dmlTOEJ0dXpYcXJWall0UXpKOWk0VW9RTDZJbHdob3dCSnE0VnF6dTNsMzZrQkdxT25qOElnUFk2WnFsSURyZnljSnVydVFSSzFobm9MSjhnNThndThIV2pvYm0zMjg3ZzRUM1VUUXlUS2NFMUoxNDBTRmZGTVBTeGwza2dyMU5IVk5iazIyZlJ5ZVJ2QXFLbENheFRJM2hEX3NyLU1wNFE1dDRSNVdTSmtnUVFLTEtpWThZSmhuMldBZlM0cnk2VDZMM1BGd2dzYjd5amVmTmNNMm4xYUNzWEw1WkpNWmU1RndhQkZpVjdJd3VnRXFEMl9neXFYalJubUxxbEdmb29JeG1VcUw3NVNrMzhUTG5WNDlRN182b3VreEtBaWxFRzZJcFo0Wi1IOTJvMEsxOWFGRlZfODhZeHRwUGFfRGo1T212ZFZjTHBxVEVRY1gwVjR4c0dFNjMtM0wtMkE4OHdQRWNkTTdnQ3lCQlMzT0F5UmxkRE94X0V5STh3Q3FrOEJpalpGNDBYd3lQRldGNlQyZWJ6QQ?oc=5",
+      "source": "الهيئة الوطنية للإعلام",
+      "sourceAr": "الهيئة الوطنية للإعلام",
+      "date": "2026-12-02T22:53:00.000Z"
     },
     {
       "titleAr": "«صيدلة المنيا» تختتم مؤتمرها الدولي الثاني بـ20 توصية لتوطين صناعة الدواء",
       "titleEn": "“Minya Pharmacy” concludes its second international conference with 20 recommendations for the localization of the pharmaceutical industry",
-      "titleDe": "“Minya Pharmacy” concludes its second international conference with 20 recommendations for the localization of the pharmaceutical industry",
+      "titleDe": "„Minya Pharmacy“ schließt seine zweite internationale Konferenz mit 20 Empfehlungen zur Lokalisierung der Pharmaindustrie ab",
       "titleIt": "“Minya Pharmacy” conclude la sua seconda conferenza internazionale con 20 raccomandazioni per la localizzazione dell'industria farmaceutica",
       "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0zd3RaNlhjZjBIU1BEZ011azFlS0FCQTdONHc5cy00dXM5elkwSW1lTGliWUp6ZWtqRTBqT2hHQ2cybUIwUGNvckZTMnZVTTVFU0xvYlB6VGdRR3JD?oc=5",
       "source": "الوطن",
       "sourceAr": "الوطن",
       "date": "2026-12-02T20:58:23.000Z"
-    },
-    {
-      "titleAr": "مصر الأولى إفريقياً فى إنتاج الأدوية",
-      "titleEn": "Egypt is the first in Africa in producing medicines",
-      "titleDe": "Egypt is the first in Africa in producing medicines",
-      "titleIt": "L’Egitto è il primo in Africa nella produzione di medicinali",
-      "link": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxPMFpYY2pYdVZHMlo1SUpaQWF0ZlkyV3NVOGhxLXdHb1poVjMzVXk3dDkzY0p3SmpPdS1QajVvZngwbjhVTmk0bWYyNktUVFlSZ2VCMEhWSlBrNlZPOUc4ZEVQVXYxc05OR2RCdXF5RzQ1RzA1RWt4azhlUHRIQUh3dHZKSmI0RWdtRWRWVFo2Ml9iV0hYUWRfbkU0T19MVVdldzRncTEwQlQzdjlTdzgyZUx2X3pQczFCRnV1bTVzMkhIZEUtRzZET0NOM1k4MVRFTW5MeWpodEhwQ21qOWplWF9VMWNhajdXVEc0Tm50djZzbkZQZkNaRzZEeUFpQXUtdVo4d2Z0c1h1M2N0ZkRzY2NrenNtd3IyNnRiSGtNZy1pUnBlY1kycWpzeUZ2MV9OUHRhWllCMUN4SXlBeXBwSkVmZ2VKUzhTbVpLOE5fN1kwMWJyM2xDd012TE5VQQ?oc=5",
-      "source": "بوابة أخبار اليوم الإلكترونية",
-      "sourceAr": "بوابة أخبار اليوم الإلكترونية",
-      "date": "2026-12-02T17:17:00.000Z"
-    },
-    {
-      "titleAr": "رئيس هيئة الدواء: مصر تستحوذ على نسبة كبيرة من إنتاج الأدوية في القارة الإفريقية",
-      "titleEn": "Chairman of the Pharmaceutical Authority: Egypt accounts for a large percentage of pharmaceutical production on the African continent",
-      "titleDe": "Chairman of the Pharmaceutical Authority: Egypt accounts for a large percentage of pharmaceutical production on the African continent",
-      "titleIt": "Presidente dell'Autorità Farmaceutica: L'Egitto rappresenta una grande percentuale della produzione farmaceutica del continente africano",
-      "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9Mb2RzN01Oa2pUYi0wR2daS2Z4WnNQXzljRDFEYnZqQ2l2d00tcWpLczdzTElVdllaNkRkZVhrZmJQcExvalZB?oc=5",
-      "source": "صدى البلد",
-      "sourceAr": "صدى البلد",
-      "date": "2026-12-02T15:40:00.000Z"
-    },
-    {
-      "titleAr": "رئيس هيئة الدواء: مصر تستهدف صادرات دوائية بـ3 مليارات دولار بحلول 2030",
-      "titleEn": "Chairman of the Pharmaceutical Authority: Egypt targets pharmaceutical exports worth $3 billion by 2030",
-      "titleDe": "Chairman of the Pharmaceutical Authority: Egypt targets pharmaceutical exports worth $3 billion by 2030",
-      "titleIt": "Presidente dell'Autorità Farmaceutica: l'Egitto punta alle esportazioni farmaceutiche per un valore di 3 miliardi di dollari entro il 2030",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZVZ5ak9LR291Uk1YYkFHOXhmV19HemRTQ3QzZTlibDNqdlBNODM5N0llNEctNXkzMTM0dmRrQkVKMDZ1R3lCbHc0aTFmMEFUNk8tVmNjYmQ3UldrQUFCYTc0aF9EbEMyeXh2SlhieE5jeVdaQUo4amR1MGMxTng4cFZrZEpOV3UwTHZmWUhvd3B2RkJCZTI2WDhOSUQzQ0l6WDE5VGxRNA?oc=5",
-      "source": "بوابة الشروق",
-      "sourceAr": "بوابة الشروق",
-      "date": "2026-12-02T14:45:01.000Z"
     }
   ]
 }
