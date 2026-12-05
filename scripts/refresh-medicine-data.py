@@ -168,10 +168,98 @@ def refresh_fda():
         'count': len(sitems), 'items': sitems})
 
 
+def _get_browser(url, referer):
+    """Fetch a file that rejects scripted user agents."""
+    req = urllib.request.Request(url, headers={
+        'User-Agent': ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
+                       '(KHTML, like Gecko) Chrome/120.0 Safari/537.36'),
+        'Referer': referer, 'Accept': '*/*'})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return r.read()
+
+
+def refresh_manufacturers():
+    """FDA drug establishment registrations (each site carries its country) plus
+    the WHO prequalified suppliers behind the two WHO product lists."""
+    import re, zipfile
+    url = 'https://www.accessdata.fda.gov/cder/drls_reg.zip'
+    ref = ('https://www.fda.gov/drugs/drug-approvals-and-databases/'
+           'drug-establishments-current-registration-site')
+    raw = _get_browser(url, ref)
+    z = zipfile.ZipFile(io.BytesIO(raw))
+    name = [n for n in z.namelist() if n.lower().endswith('.txt')][0]
+    lines = z.read(name).decode('utf-8', 'replace').splitlines()
+    hdr = [h.strip() for h in lines[0].split('\t')]
+    ix = dict((h, i) for i, h in enumerate(hdr))
+    items, countries = [], set()
+    for ln in lines[1:]:
+        if not ln.strip():
+            continue
+        c = ln.split('\t')
+        if len(c) < len(hdr):
+            continue
+        ops = clean(c[ix['OPERATIONS']], 120)
+        if 'MANUFACTURE' not in ops.upper():
+            continue
+        firm = clean(c[ix['FIRM_NAME']], 120)
+        if not firm:
+            continue
+        addr = clean(c[ix['ADDRESS']], 200)
+        m = re.search(r'\(([A-Z]{3})\)\s*$', addr)
+        country = ''
+        if m:
+            tail = addr.rsplit(',', 1)[-1]
+            country = re.sub(r'\s*\([A-Z]{3}\)\s*$', '', tail).strip() or m.group(1)
+            countries.add(country)
+        items.append({
+            'f': firm,
+            'co': country,
+            'o': ops,
+            'e': d8(c[ix['EXPIRATION_DATE']]),
+            'i': clean(c[ix['FEI_NUMBER']], 20),
+        })
+    items.sort(key=lambda x: (x['co'], x['f']))
+    write('fda-establishments.json', {
+        'source': 'US FDA drug establishment registrations (DRLS)', 'sourceUrl': url, 'snapshot': TODAY,
+        'note': ('Registered drug manufacturing establishments. Registration is not a GMP '
+                 'certificate; it means the site is registered with the FDA.'),
+        'count': len(items), 'countries': len(countries), 'items': items})
+
+    sup = {}
+    for wurl, label in (
+        ('https://extranet.who.int/prequal/medicines/prequalified/'
+         'finished-pharmaceutical-products/export?_format=csv&page=1', 'FPP'),
+        ('https://extranet.who.int/prequal/medicines/prequalified/'
+         'active-pharmaceutical-ingredients/export?_format=csv', 'API')):
+        txt = get(wurl).decode('utf-8-sig', 'replace')
+        for row in csv.DictReader(io.StringIO(txt)):
+            a = clean(row.get('Applicant'), 120)
+            if not a:
+                continue
+            e = sup.setdefault(a.lower(), {'a': a, 'n': 0, 't': set(), 'k': set()})
+            e['n'] += 1
+            ta = clean(row.get('Therapeutic Area') or row.get('Therapeutic area'), 60)
+            if ta:
+                e['t'].add(ta)
+            e['k'].add(label)
+    sitems = [{'a': e['a'], 'n': e['n'], 't': ', '.join(sorted(e['t'])),
+               'k': ', '.join(sorted(e['k']))} for e in sup.values()]
+    sitems.sort(key=lambda x: (-x['n'], x['a']))
+    write('who-suppliers.json', {
+        'source': 'WHO prequalification (applicants on the prequalified product lists)',
+        'sourceUrl': 'https://extranet.who.int/prequal/medicines/prequalified/finished-pharmaceutical-products',
+        'snapshot': TODAY,
+        'note': ('Companies holding WHO prequalified products. WHO does not publish a country '
+                 'column in these two lists.'),
+        'count': len(sitems), 'items': sitems})
+
+
 if __name__ == '__main__':
-    which = sys.argv[1:] or ['ema', 'who', 'fda']
+    which = sys.argv[1:] or ['ema', 'who', 'fda', 'mfr']
     if 'ema' in which:
         refresh_ema()
+    if 'mfr' in which:
+        refresh_manufacturers()
     if 'who' in which:
         refresh_who()
     if 'fda' in which:
