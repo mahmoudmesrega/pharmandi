@@ -103,6 +103,20 @@ service cloud.firestore {
       allow delete: if isSelf(resource.data.requesterUid) || isAdmin();
     }
 
+    // Subscription requests (preview): a signed-in user asks for a plan. No payment is taken on the site.
+    match /plan_requests/{reqId} {
+      function okPlan(d) {
+        return d.keys().hasOnly(['plan','planName','name','company','email','phone','note','status','ts','requesterUid'])
+          && d.plan in ['basic','premium','plus']
+          && d.status == 'new'
+          && d.requesterUid == request.auth.uid
+          && d.ts is number;
+      }
+      allow read: if isSelf(resource.data.requesterUid) || isAdmin();
+      allow create: if signedIn() && okPlan(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
     // Visit counters: one doc per UTC day. Anyone (no sign-in) may add exactly one view per write.
     // Only the admin can read. No personal data is stored. Limit: a script could still add bogus counts.
     match /stats/{day} {
