@@ -1141,6 +1141,33 @@
   .news-card .meta .src{font-weight:700}
   .news-card .meta .dt{color:var(--ink-2);font-size:.8rem;font-weight:600}
   nav.main{margin-inline-start:0}
+  /* ---------- CVs ---------- */
+  .cv-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start;margin-top:4px}
+  .cv-side{position:sticky;top:16px}
+  .cv-f{display:block;margin-top:14px}
+  .cv-f>span{display:block;font-size:.72rem;font-weight:800;color:#93a3b6;letter-spacing:.03em;margin-bottom:5px}
+  .cv-f select{width:100%;font:inherit;font-size:.88rem;font-weight:700;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--surface);color:var(--ink);cursor:pointer}
+  .cv-count{font-size:.82rem;font-weight:800;color:#93a3b6;margin:0 0 10px}
+  .cv-list{display:grid;gap:12px}
+  .cv-card{display:flex;gap:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:16px}
+  .cv-av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--teal-soft);color:var(--teal-deep);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem}
+  .cv-body{flex:1;min-width:0}
+  .cv-name{margin:0;font-size:1.02rem;font-weight:800}
+  .cv-role{font-size:.85rem;font-weight:700;color:var(--ink-2);margin-top:2px}
+  .cv-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .cv-tag{background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:800}
+  .cv-tag.exp{background:#eef8f2;color:#14663f}
+  .cv-exp{margin:10px 0 0;font-size:.9rem;color:var(--ink-2);white-space:pre-line}
+  .cv-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .cv-ct{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .cv-ct:empty{display:none}
+  .cv-line{font-size:.86rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);border-radius:8px;padding:5px 10px}
+  .cv-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cv-priv{max-width:760px;margin-top:18px}
+  .cv-req{color:#b42318;font-weight:900}
+  #cv-dlg .dlg-in{max-height:88vh;overflow:auto}
+  @media (max-width:900px){ .cv-layout{grid-template-columns:1fr} .cv-side{position:static} }
+  @media (max-width:560px){ .cv-2col{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -1186,7 +1213,7 @@
       <a href="#companies" data-i18n="nav_companies">Companies</a>
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
-      <a href="#news" data-i18n="nav_news">News</a>
+      <a href="#cvs" data-i18n="nav_cvs">CVs</a>
       <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
@@ -1477,6 +1504,32 @@
     </div>
   </section>
 
+  <!-- CVs: candidates add a CV, companies filter the list -->
+  <section id="cvs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="cvs_h">CVs</h2>
+          <p data-i18n="cvs_p">Add your CV once and companies on Pharmandi can find you by governorate, qualification and experience. Open to pharmacy, science and commerce graduates and any other qualification.</p>
+        </div>
+        <button class="btn" type="button" id="cv-open"><span data-i18n="cvs_add">Add your CV</span> +</button>
+      </div>
+      <div class="cv-layout">
+        <aside class="api-filters cv-side">
+          <div class="fl-h"><span data-i18n="cvs_filter_h">Filter CVs</span><button type="button" class="fl-clear" id="cv-clear" data-i18n="cvs_clear">Clear</button></div>
+          <label class="cv-f"><span data-i18n="cvs_f_gov">Where they are from</span><select id="cv-f-gov" aria-label="governorate"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_f_qual">Qualification</span><select id="cv-f-qual" aria-label="qualification"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_f_exp">Experience</span><select id="cv-f-exp" aria-label="experience"></select></label>
+        </aside>
+        <div>
+          <div class="cv-count" id="cv-count"></div>
+          <div class="cv-list" id="cv-list"></div>
+        </div>
+      </div>
+      <p class="mini cv-priv" data-i18n="cvs_priv">This list is for companies on Pharmandi. Phone numbers, emails and CV files open only for signed-in companies.</p>
+    </div>
+  </section>
+
   <!-- NEWS -->
   <section id="news">
     <div class="wrap">
@@ -1548,6 +1601,8 @@
   <div class="admin-list" id="published-list"></div>
   <h4 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h4>
   <div class="admin-list" id="apps-list"></div>
+  <h4 class="od-sub"><span data-i18n="own_cvs">CVs from candidates</span> <span class="status-badge status-pending" id="cvs-count">0</span></h4>
+  <div class="admin-list" id="cvs-admin"></div>
   <h4 class="od-sub"><span data-i18n="own_reqs">Quote requests</span> <span class="status-badge status-pending" id="reqs-count">0</span></h4>
   <div class="admin-list" id="reqs-list"></div>
   <h4 class="od-sub" data-i18n="st_h">Visitors</h4>
@@ -1774,6 +1829,50 @@
     <div class="done-msg" id="apply-done" style="margin-top:16px"></div>
   </div>
 </dialog>
+
+<!-- CV FORM -->
+<dialog id="cv-dlg" class="dlg-wide" aria-labelledby="cv-dlg-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="cv-dlg-title" data-i18n="cvs_form_h">Add your CV</h3>
+    <p data-i18n="cvs_form_p">Companies search this list by governorate, qualification and experience. Fill in the details, then attach your CV file.</p>
+    <form id="cv-form">
+      <label for="cv-name" data-i18n="cvs_name">Full name</label>
+      <input id="cv-name" required autocomplete="name" />
+      <label for="cv-email" data-i18n="cvs_email">Email</label>
+      <input id="cv-email" type="email" required autocomplete="email" dir="ltr" />
+      <label for="cv-phone" data-i18n="cvs_phone">Phone (optional)</label>
+      <input id="cv-phone" type="tel" autocomplete="tel" dir="ltr" />
+      <div class="cv-2col">
+        <div><label for="cv-gov" data-i18n="cvs_gov">Governorate</label><select id="cv-gov" required></select></div>
+        <div><label for="cv-city" data-i18n="cvs_city">City or town</label><input id="cv-city" required data-i18n-ph="cvs_city_ph" placeholder="For example: Shebin El-Kom" /></div>
+      </div>
+      <div class="cv-2col">
+        <div><label for="cv-qual" data-i18n="cvs_qual">Qualification</label><select id="cv-qual" required></select></div>
+        <div><label for="cv-qual-other" id="cv-qual-other-lab" style="display:none" data-i18n="cvs_qual_other">Which qualification?</label><input id="cv-qual-other" style="display:none" /></div>
+      </div>
+      <label for="cv-years" data-i18n="cvs_years">Years of experience</label>
+      <select id="cv-years" required></select>
+      <label for="cv-role" data-i18n="cvs_role">Current or last job title</label>
+      <input id="cv-role" required data-i18n-ph="cvs_role_ph" placeholder="For example: QC analyst" />
+      <label for="cv-exp"><span data-i18n="cvs_exp">Your experience</span> <span class="cv-req">*</span></label>
+      <textarea id="cv-exp" rows="4" required></textarea>
+      <p class="mini" data-i18n="cvs_exp_hint">Companies read this first: where you worked, what you did, and the machines or tests you handled.</p>
+      <label data-i18n="cvs_file">Your CV file</label>
+      <div class="up-box">
+        <label class="btn ghost up-btn" for="cv-file"><span data-i18n="cvs_file_choose">Choose your CV</span></label>
+        <input id="cv-file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" />
+        <span class="mini" id="cv-file-name" style="font-weight:700"></span>
+        <button class="btn ghost small" type="button" id="cv-file-clear" style="display:none" data-i18n="pj_remove">Remove</button>
+        <span class="mini" id="cv-file-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
+      </div>
+      <p class="mini" data-i18n="cvs_form_priv">Your phone and email are not shown in the public list. A signed-in company can open them to contact you and can download the CV you attach.</p>
+      <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
+    </form>
+    <div class="done-msg" id="cv-done" style="margin-top:16px;display:none"></div>
+  </div>
+</dialog>
+
 
 <script>
 /* ================= DATA ================= */
@@ -2336,6 +2435,40 @@ Object.assign(I18N.tr,{rfq_need:"Tedarikçinin yanıt verebilmesi için adınız
 Object.assign(I18N.ko,{rfq_need:"공급업체가 답변할 수 있도록 이름, 회사, 유효한 이메일을 입력하세요."});
 Object.assign(I18N.ja,{rfq_need:"サプライヤーが返信できるよう、氏名、会社名、有効なメールアドレスを入力してください。"});
 Object.assign(I18N.ru,{rfq_need:"Укажите имя, компанию и действующий адрес эл. почты, чтобы поставщик мог ответить."});
+Object.assign(I18N.en,{
+  nav_cvs:'CVs',own_cvs:'CVs from candidates',
+  cvs_h:'CVs',cvs_p:'Add your CV once and companies on Pharmandi can find you by governorate, qualification and experience. Open to pharmacy, science and commerce graduates and any other qualification.',cvs_add:'Add your CV',
+  cvs_filter_h:'Filter CVs',cvs_clear:'Clear',cvs_f_gov:'Where they are from',cvs_f_qual:'Qualification',cvs_f_exp:'Experience',
+  cvs_all_gov:'All governorates',cvs_all_qual:'Any qualification',cvs_all_exp:'Any experience',
+  cvs_empty:'No CVs match these filters yet.',cvs_empty_all:'No CVs yet. Yours can be the first.',cvs_load_err:'The CV list could not load right now. Please try again later.',
+  cvs_form_h:'Add your CV',cvs_form_p:'Companies search this list by governorate, qualification and experience. Fill in the details, then attach your CV file.',
+  cvs_pick:'Choose',cvs_name:'Full name',cvs_email:'Email',cvs_phone:'Phone (optional)',cvs_gov:'Governorate',cvs_city:'City or town',cvs_city_ph:'For example: Shebin El-Kom',
+  cvs_qual:'Qualification',cvs_qual_other:'Which qualification?',cvs_years:'Years of experience',cvs_role:'Current or last job title',cvs_role_ph:'For example: QC analyst',
+  cvs_exp:'Your experience',cvs_exp_hint:'Companies read this first: where you worked, what you did, and the machines or tests you handled.',
+  cvs_file:'Your CV file',cvs_file_choose:'Choose your CV',cvs_file_need:'Attach your CV file.',cvs_submit:'Add my CV',
+  cvs_form_priv:'Your phone and email are not shown in the public list. A signed-in company can open them to contact you and can download the CV you attach.',
+  cvs_priv:'This list is for companies on Pharmandi. Phone numbers, emails and CV files open only for signed-in companies.',
+  cvs_thanks_h:'Your CV is saved',cvs_err_h:'Not saved',cvs_saved_be:'Saved. Signed-in companies can now find your CV.',
+  cvs_demo_saved:'Demo only: saved in this browser. Companies cannot see it until the CV list is connected.',cvs_err:'Could not save right now. Please try again.',
+  cvs_contact:'Show contact',cvs_signin:'Sign in to see contact details and the CV',cvs_no_contact:'No contact details added.'
+});
+Object.assign(I18N.ar,{
+  nav_cvs:'السير الذاتية',own_cvs:'سير ذاتية من المتقدمين',
+  cvs_h:'السير الذاتية',cvs_p:'ارفع سيرتك الذاتية مرة واحدة والشركات على فارماندي تلاقيك بالمحافظة والمؤهل والخبرة. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',cvs_add:'أضف سيرتك الذاتية',
+  cvs_filter_h:'فلترة السير',cvs_clear:'مسح',cvs_f_gov:'منين',cvs_f_qual:'المؤهل',cvs_f_exp:'الخبرة',
+  cvs_all_gov:'كل المحافظات',cvs_all_qual:'أي مؤهل',cvs_all_exp:'أي خبرة',
+  cvs_empty:'مفيش سير مطابقة للفلتر ده.',cvs_empty_all:'لسه مفيش سير. سيرتك تبقى الأولى.',cvs_load_err:'قايمة السير مش راضية تفتح دلوقتي. جرب تاني بعد شوية.',
+  cvs_form_h:'أضف سيرتك الذاتية',cvs_form_p:'الشركات بتدور في القايمة دي بالمحافظة والمؤهل والخبرة. اكتب البيانات وبعدين ارفع ملف السيرة.',
+  cvs_pick:'اختار',cvs_name:'الاسم بالكامل',cvs_email:'الإيميل',cvs_phone:'الموبايل (اختياري)',cvs_gov:'المحافظة',cvs_city:'المدينة أو البلد',cvs_city_ph:'مثلاً: شبين الكوم',
+  cvs_qual:'المؤهل',cvs_qual_other:'إيه المؤهل؟',cvs_years:'سنين الخبرة',cvs_role:'الوظيفة الحالية أو الأخيرة',cvs_role_ph:'مثلاً: محلل مراقبة جودة',
+  cvs_exp:'خبرتك',cvs_exp_hint:'الشركات بتقرأ ده الأول: اشتغلت فين، عملت إيه، وإيه الماكينات أو الاختبارات اللي اشتغلت عليها.',
+  cvs_file:'ملف السيرة الذاتية',cvs_file_choose:'اختار ملف السيرة',cvs_file_need:'ارفع ملف السيرة الذاتية.',cvs_submit:'أضف سيرتي',
+  cvs_form_priv:'رقمك وإيميلك مش بيظهروا في القايمة العامة. الشركة المسجلة دخول تقدر تفتحهم عشان تكلمك وتنزل ملف السيرة.',
+  cvs_priv:'القايمة دي للشركات على فارماندي. أرقام الموبايل والإيميلات وملفات السير بتفتح بس للشركات المسجلة دخول.',
+  cvs_thanks_h:'سيرتك اتحفظت',cvs_err_h:'متحفظتش',cvs_saved_be:'اتحفظت. الشركات المسجلة دخول تقدر تلاقي سيرتك دلوقتي.',
+  cvs_demo_saved:'ديمو بس: اتحفظت في المتصفح ده. الشركات مش شايفاها لحد ما قايمة السير تتوصل.',cvs_err:'مش قادر أحفظ دلوقتي. جرب تاني.',
+  cvs_contact:'اعرض بيانات التواصل',cvs_signin:'سجّل دخول عشان تشوف بيانات التواصل والسيرة',cvs_no_contact:'مفيش بيانات تواصل.'
+});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -2348,7 +2481,7 @@ function applyLang(){
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2) ph[j].setAttribute('placeholder', v2); }
   renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
-  renderCompanies(); renderJobs(); renderApis(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderNews(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
+  renderCompanies(); renderJobs(); renderApis(); renderCvs(); renderCvAdmin(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderNews(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
@@ -3895,7 +4028,7 @@ function wireDialog(id){
   d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
   return d;
 }
-var signinDlg=wireDialog('signin-dlg'), ownerDlg=wireDialog('owner-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), newsDlg=wireDialog('news-dlg'), sellDlg=wireDialog('sell-dlg');
+var cvDlg=wireDialog('cv-dlg'), signinDlg=wireDialog('signin-dlg'), ownerDlg=wireDialog('owner-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), newsDlg=wireDialog('news-dlg'), sellDlg=wireDialog('sell-dlg');
 var JOBCATS=[
   {v:'doctor',en:'Doctor / Pharmacist',ar:'طبيب / صيدلي',de:'Arzt / Apotheker'},
   {v:'technician',en:'Technician',ar:'فني',de:'Techniker'},
@@ -4050,6 +4183,215 @@ document.getElementById('apply-form').addEventListener('submit', function(e){
   };
   if(apCv.file){ uploadToR2(apCv.file,'cv',apCv.name).then(function(u){ finish(u); },function(){ finish(''); }); } else finish('');
 });
+
+/* ================= CVs: candidates add a CV, companies filter the list ================= */
+var GOVS=[
+  {v:'cairo',en:'Cairo',ar:'القاهرة'},{v:'giza',en:'Giza',ar:'الجيزة'},{v:'alex',en:'Alexandria',ar:'الإسكندرية'},
+  {v:'dakahlia',en:'Dakahlia',ar:'الدقهلية'},{v:'sharqia',en:'Sharqia',ar:'الشرقية'},{v:'gharbia',en:'Gharbia',ar:'الغربية'},
+  {v:'menoufia',en:'Menoufia',ar:'المنوفية'},{v:'qalyubia',en:'Qalyubia',ar:'القليوبية'},{v:'beheira',en:'Beheira',ar:'البحيرة'},
+  {v:'kafrelsheikh',en:'Kafr El-Sheikh',ar:'كفر الشيخ'},{v:'damietta',en:'Damietta',ar:'دمياط'},{v:'portsaid',en:'Port Said',ar:'بورسعيد'},
+  {v:'ismailia',en:'Ismailia',ar:'الإسماعيلية'},{v:'suez',en:'Suez',ar:'السويس'},{v:'northsinai',en:'North Sinai',ar:'شمال سيناء'},
+  {v:'southsinai',en:'South Sinai',ar:'جنوب سيناء'},{v:'fayoum',en:'Fayoum',ar:'الفيوم'},{v:'benisuef',en:'Beni Suef',ar:'بني سويف'},
+  {v:'minya',en:'Minya',ar:'المنيا'},{v:'asyut',en:'Asyut',ar:'أسيوط'},{v:'sohag',en:'Sohag',ar:'سوهاج'},
+  {v:'qena',en:'Qena',ar:'قنا'},{v:'luxor',en:'Luxor',ar:'الأقصر'},{v:'aswan',en:'Aswan',ar:'أسوان'},
+  {v:'redsea',en:'Red Sea',ar:'البحر الأحمر'},{v:'newvalley',en:'New Valley',ar:'الوادي الجديد'},{v:'matrouh',en:'Matrouh',ar:'مطروح'}
+];
+var CVQUALS=[
+  {v:'pharmacy',en:'Pharmacy',ar:'صيدلة'},
+  {v:'science',en:'Science',ar:'علوم'},
+  {v:'commerce',en:'Commerce',ar:'تجارة'},
+  {v:'other',en:'Other qualification',ar:'تخصص آخر'}
+];
+var CVEXP=[
+  {v:'0',en:'Less than 1 year',ar:'أقل من سنة'},
+  {v:'1',en:'1-3 years',ar:'من سنة لـ 3 سنين'},
+  {v:'3',en:'3-5 years',ar:'من 3 لـ 5 سنين'},
+  {v:'5',en:'5-10 years',ar:'من 5 لـ 10 سنين'},
+  {v:'10',en:'More than 10 years',ar:'أكتر من 10 سنين'}
+];
+var CVS=[], cvF={gov:'',qual:'',exp:''}, cvErr=false, cvFile=null;
+function cvLab(arr,v){ for(var i=0;i<arr.length;i++) if(arr[i].v===v) return arr[i][LANG]||arr[i].en; return ''; }
+function cvStore(){ return lsGet('pm_cvs',[]); }
+function cvInitials(n){ var p=String(n||'').trim().split(/\s+/); return ((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase(); }
+function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,expText:c.expText,hasCv:!!c.cvUrl,ts:c.ts}; }
+function cvOpts(sel,arr,all,cur){
+  if(!sel) return;
+  var h='<option value="">'+esc(all)+'</option>';
+  for(var i=0;i<arr.length;i++) h+='<option value="'+arr[i].v+'"'+(arr[i].v===cur?' selected':'')+'>'+esc(arr[i][LANG]||arr[i].en)+'</option>';
+  sel.innerHTML=h;
+}
+function cvCountTxt(n){ return LANG==='ar' ? (n+' سيرة ذاتية') : (n+(n===1?' CV':' CVs')); }
+function cvCard(c){
+  var tags='<span class="cv-tag">'+esc(cvLab(GOVS,c.gov))+'</span>'+
+    '<span class="cv-tag">'+esc(cvLab(CVQUALS,c.qual)+(c.qual==='other'&&c.qualOther?' - '+c.qualOther:''))+'</span>'+
+    '<span class="cv-tag exp">'+esc(cvLab(CVEXP,c.exp))+'</span>';
+  var act = ACCT
+    ? '<button class="btn ghost small" type="button" data-cv-contact="'+esc(c.id)+'">'+t('cvs_contact')+'</button>'+((c.hasCv||c.cvUrl)?'<button class="btn small" type="button" data-cv-dl="'+esc(c.id)+'">'+t('cv_dl')+'</button>':'')
+    : '<button class="btn ghost small" type="button" data-cv-signin="1">'+t('cvs_signin')+'</button>';
+  return '<article class="cv-card"><div class="cv-av">'+esc(cvInitials(c.name))+'</div><div class="cv-body">'+
+    '<h3 class="cv-name" dir="auto">'+esc(c.name||'')+'</h3>'+
+    '<div class="cv-role" dir="auto">'+esc(c.role||'')+(c.city?' \u00b7 '+esc(c.city):'')+'</div>'+
+    '<div class="cv-tags">'+tags+'</div>'+
+    (c.expText?'<p class="cv-exp" dir="auto">'+esc(c.expText)+'</p>':'')+
+    '<div class="cv-act">'+act+'</div>'+
+    '<div class="cv-ct" id="cv-ct-'+esc(c.id)+'"></div>'+
+  '</div></article>';
+}
+function renderCvs(){
+  var fg=document.getElementById('cv-f-gov'); if(!fg) return;
+  cvOpts(fg,GOVS,t('cvs_all_gov'),cvF.gov);
+  cvOpts(document.getElementById('cv-f-qual'),CVQUALS,t('cvs_all_qual'),cvF.qual);
+  cvOpts(document.getElementById('cv-f-exp'),CVEXP,t('cvs_all_exp'),cvF.exp);
+  var box=document.getElementById('cv-list'), cnt=document.getElementById('cv-count');
+  if(!box||!cnt) return;
+  if(cvErr){ cnt.textContent=''; box.innerHTML='<p class="empty-note">'+esc(t('cvs_load_err'))+'</p>'; return; }
+  var list=CVS.filter(function(c){
+    if(cvF.gov && c.gov!==cvF.gov) return false;
+    if(cvF.qual && c.qual!==cvF.qual) return false;
+    if(cvF.exp && c.exp!==cvF.exp) return false;
+    return true;
+  });
+  cnt.textContent=cvCountTxt(list.length);
+  box.innerHTML = list.length ? list.map(cvCard).join('') : '<p class="empty-note">'+esc(CVS.length?t('cvs_empty'):t('cvs_empty_all'))+'</p>';
+}
+function cvLoad(){
+  if(BE&&BE.listCvs){ BE.listCvs().then(function(l){ CVS=l||[]; cvErr=false; renderCvs(); }).catch(function(){ CVS=[]; cvErr=true; renderCvs(); }); }
+  else { CVS=cvStore(); cvErr=false; renderCvs(); }
+}
+function cvShowContact(id){
+  var el=document.getElementById('cv-ct-'+id); if(!el) return;
+  var put=function(o){
+    var h='';
+    if(o&&o.email) h+='<span class="cv-line" dir="ltr">'+esc(o.email)+'</span>';
+    if(o&&o.phone) h+='<span class="cv-line" dir="ltr">'+esc(o.phone)+'</span>';
+    el.innerHTML=h||('<span class="cv-line">'+esc(t('cvs_no_contact'))+'</span>');
+  };
+  if(BE&&BE.getCvContact){ BE.getCvContact(id).then(put).catch(function(){ el.innerHTML=''; }); return; }
+  put(CVS.filter(function(x){ return x.id===id; })[0]);
+}
+function cvDownload(id){
+  var c=CVS.filter(function(x){ return x.id===id; })[0]; if(!c) return;
+  var openUrl=function(u){
+    if(!u) return;
+    var a=document.createElement('a'); a.href=u; a.download=c.cvName||'cv'; a.target='_blank'; a.rel='noopener'; a.click();
+  };
+  var url=c.cvUrl||'';
+  if(!url){ if(BE&&BE.getCvContact) BE.getCvContact(id).then(function(o){ openUrl(o&&o.cvUrl); }).catch(function(){}); return; }
+  if(BE&&BE.token){
+    BE.token().then(function(tok){ return fetch(url,{headers:tok?{Authorization:'Bearer '+tok}:{}}); })
+      .then(function(r){ if(!r.ok) throw 0; return r.blob(); })
+      .then(function(bl){ var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=c.cvName||'cv'; a.click(); })
+      .catch(function(){});
+  } else openUrl(url);
+}
+function fillCvSelects(){
+  var g=document.getElementById('cv-gov'), q=document.getElementById('cv-qual'), y=document.getElementById('cv-years');
+  var pick='<option value="" disabled selected>'+esc(t('cvs_pick'))+'</option>';
+  if(g) g.innerHTML=pick+GOVS.map(function(o){ return '<option value="'+o.v+'">'+esc(o[LANG]||o.en)+'</option>'; }).join('');
+  if(q) q.innerHTML=pick+CVQUALS.map(function(o){ return '<option value="'+o.v+'">'+esc(o[LANG]||o.en)+'</option>'; }).join('');
+  if(y) y.innerHTML=pick+CVEXP.map(function(o){ return '<option value="'+o.v+'">'+esc(o[LANG]||o.en)+'</option>'; }).join('');
+}
+function cvQualToggle(){
+  var q=document.getElementById('cv-qual'), on=!!(q&&q.value==='other');
+  var i=document.getElementById('cv-qual-other'), l=document.getElementById('cv-qual-other-lab');
+  if(i){ i.style.display=on?'block':'none'; i.required=on; if(!on) i.value=''; }
+  if(l) l.style.display=on?'block':'none';
+}
+function clearCvFile(){
+  cvFile=null;
+  var i=document.getElementById('cv-file'); if(i) i.value='';
+  var n=document.getElementById('cv-file-name'); if(n) n.textContent='';
+  var c=document.getElementById('cv-file-clear'); if(c) c.style.display='none';
+}
+function openCvForm(){
+  var f=document.getElementById('cv-form'); if(!f) return;
+  f.reset(); f.style.display='block';
+  var d=document.getElementById('cv-done'); d.style.display='none'; d.innerHTML='';
+  clearCvFile(); fillCvSelects(); cvQualToggle();
+  var n=document.getElementById('cv-file-note'); n.textContent=t('ap_cv_hint'); n.style.color='';
+  if(ACCT){
+    document.getElementById('cv-email').value=ACCT.email||'';
+    if(ACCT.name) document.getElementById('cv-name').value=ACCT.name;
+  }
+  cvDlg.showModal();
+}
+function cvInit(){
+  var o=document.getElementById('cv-open'); if(o) o.addEventListener('click', openCvForm);
+  var map={'cv-f-gov':'gov','cv-f-qual':'qual','cv-f-exp':'exp'};
+  for(var id in map){ (function(k){ var s=document.getElementById(id); if(s) s.addEventListener('change', function(){ cvF[k]=this.value; renderCvs(); }); })(map[id]); }
+  var clr=document.getElementById('cv-clear');
+  if(clr) clr.addEventListener('click', function(){ cvF={gov:'',qual:'',exp:''}; renderCvs(); });
+  var qs=document.getElementById('cv-qual'); if(qs) qs.addEventListener('change', cvQualToggle);
+  var fi=document.getElementById('cv-file');
+  if(fi) fi.addEventListener('change', function(){
+    var f=this.files&&this.files[0], note=document.getElementById('cv-file-note'); note.style.color='';
+    if(!f){ clearCvFile(); return; }
+    if(!/\.(pdf|doc|docx)$/i.test(f.name)){ clearCvFile(); note.textContent=t('ap_cv_type'); note.style.color='#b42318'; return; }
+    if(f.size>5*1024*1024){ clearCvFile(); note.textContent=t('ap_cv_big'); note.style.color='#b42318'; return; }
+    note.textContent=t('ap_cv_hint'); cvFile={name:f.name,size:f.size,file:f};
+    document.getElementById('cv-file-name').textContent=f.name+' ('+fmtSize(f.size)+')';
+    document.getElementById('cv-file-clear').style.display='inline-flex';
+  });
+  var fc=document.getElementById('cv-file-clear'); if(fc) fc.addEventListener('click', clearCvFile);
+  document.getElementById('cv-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var note=document.getElementById('cv-file-note');
+    if(!cvFile){ note.textContent=t('cvs_file_need'); note.style.color='#b42318'; document.getElementById('cv-file').scrollIntoView({block:'center'}); return; }
+    var qv=document.getElementById('cv-qual').value;
+    var rec={ id:'cv-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), ts:Date.now(),
+      name:document.getElementById('cv-name').value.trim(),
+      email:document.getElementById('cv-email').value.trim(),
+      phone:document.getElementById('cv-phone').value.trim(),
+      gov:document.getElementById('cv-gov').value,
+      city:document.getElementById('cv-city').value.trim(),
+      qual:qv,
+      qualOther:qv==='other'?document.getElementById('cv-qual-other').value.trim():'',
+      exp:document.getElementById('cv-years').value,
+      role:document.getElementById('cv-role').value.trim(),
+      expText:document.getElementById('cv-exp').value.trim(),
+      cvName:cvFile.name, cvUrl:'', hasCv:true };
+    var btn=this.querySelector('button[type=submit]'); btn.disabled=true;
+    var show=function(ok,msg){
+      btn.disabled=false;
+      var d=document.getElementById('cv-done');
+      document.getElementById('cv-form').style.display='none';
+      d.style.display='block';
+      d.innerHTML='<div style="text-align:center;padding:8px 0"><div style="width:56px;height:56px;border-radius:50%;background:'+(ok?'var(--teal-soft)':'#fdecec')+';color:'+(ok?'var(--teal-deep)':'#b42318')+';display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800">'+(ok?'\u2713':'!')+'</div>'+
+        '<h3 style="margin:12px 0 6px">'+esc(t(ok?'cvs_thanks_h':'cvs_err_h'))+'</h3><p>'+esc(msg)+'</p>'+
+        '<button class="btn" type="button" data-close style="margin-top:10px">'+t('close')+'</button></div>';
+      d.querySelector('[data-close]').addEventListener('click', function(){ cvDlg.close(); });
+      if(ok){ cvLoad(); renderCvAdmin(); }
+    };
+    if(BE){
+      uploadToR2(cvFile.file,'cv',cvFile.name)
+        .then(function(u){ rec.cvUrl=u||''; return BE.addCv(cvPublic(rec),{email:rec.email,phone:rec.phone,cvName:rec.cvName,cvUrl:rec.cvUrl,ts:rec.ts}); })
+        .then(function(){ show(true,t('cvs_saved_be')); })
+        .catch(function(){ show(false,t('cvs_err')); });
+    } else {
+      var l=cvStore(); l.unshift(rec); lsSet('pm_cvs',l); CVS=l; cvErr=false;
+      show(true,t('cvs_demo_saved'));
+    }
+  });
+  document.addEventListener('click', function(e){
+    var b=e.target.closest&&e.target.closest('[data-cv-dl],[data-cv-contact],[data-cv-signin]');
+    if(!b) return;
+    if(b.hasAttribute('data-cv-signin')){ openSignin('signin'); return; }
+    if(b.hasAttribute('data-cv-contact')){ cvShowContact(b.getAttribute('data-cv-contact')); return; }
+    cvDownload(b.getAttribute('data-cv-dl'));
+  });
+  cvLoad();
+}
+function renderCvAdmin(){
+  var box=document.getElementById('cvs-admin'); if(!box) return;
+  if(!ownerMode){ box.innerHTML=''; return; }
+  var cnt=document.getElementById('cvs-count'); if(cnt) cnt.textContent=CVS.length;
+  box.innerHTML = CVS.length ? CVS.map(function(x){
+    return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(x.name||'')+'</h4>'+
+      '<p><b>'+esc(cvLab(CVQUALS,x.qual))+'</b> \u00b7 '+esc(cvLab(GOVS,x.gov))+' \u00b7 '+esc(cvLab(CVEXP,x.exp))+' \u00b7 '+fmtDate(x.ts)+'</p>'+
+      '<p>'+esc(x.role||'')+(x.city?' \u00b7 '+esc(x.city):'')+'</p></div>'+
+      '<div class="admin-actions">'+((x.hasCv||x.cvUrl)?'<button class="btn small" data-cv-dl="'+esc(x.id)+'">'+t('cv_dl')+'</button>':'')+'</div></div>';
+  }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
+}
 
 /* ================= SEARCH ================= */
 var INDEX=[];
@@ -4386,6 +4728,7 @@ function updateBell(){
 }
 function openOwnerDrawer(open){ if(open){ if(location.hash!=='#owner') location.hash='#owner'; else showView(); } else if(location.hash==='#owner'){ location.hash='#'; } }
 function renderAdminInbox(){
+  renderCvAdmin();
   var al=document.getElementById('apps-list'), rl=document.getElementById('reqs-list');
   if(!al||!rl||!ownerMode||!BE) return;
   BE.listAll('applications').then(function(l){
@@ -4474,6 +4817,7 @@ document.getElementById('owner-form').addEventListener('submit', function(e){
 (function(){ if(window.PM_FB_CONFIG) return; var sv=lsGet('pm_userads',[]); if(sv&&sv.length){ userAds=sv; var mx=0; sv.forEach(function(a){ if(a.id>mx) mx=a.id; if(a.status==='published') verifiedCompanies[normCo(a.company)]=a.company; }); adSeq=mx+1; } })();
 itInit();
 applyLang();
+cvInit();
 
 /* ================= LIST / GRID TOGGLE (remembered in this browser) ================= */
 var LAYOUTS=[
@@ -4591,7 +4935,7 @@ renderPlans();
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
 /* ================= VIEWS (one section at a time) ================= */
-var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','news','about','contact','plans','owner'];
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','plans','owner'];
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);
@@ -4654,6 +4998,9 @@ showView();
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
     addRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'requests'),Object.assign({},r,{requesterUid:uid})); },
     addApplication:function(uid,r){ return fs.addDoc(fs.collection(db,'applications'),Object.assign({},r,{applicantUid:uid})); },
+    addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs')); b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv); await b.commit(); return ref.id; },
+    listCvs:async function(){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.orderBy('ts','desc'),fs.limit(60)))); },
+    getCvContact:async function(id){ var d=await fs.getDoc(fs.doc(db,'cvs_private',id)); return d.exists()?d.data():null; },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
     createAd:async function(ad){ var day=new Date().toISOString().slice(0,10); ad.companyKey=(ad.company||'').trim().toLowerCase(); ad.day=day;
       var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'ads'));
