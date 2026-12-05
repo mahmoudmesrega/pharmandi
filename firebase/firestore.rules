@@ -126,6 +126,60 @@ service cloud.firestore {
     // Verified companies list: public read, admin write.
     match /companies/{key} { allow read: if true; allow write: if isAdmin(); }
 
+    // ---- Subscriptions and CVs (draft, not deployed) ----
+    // accounts/{uid} holds the plan a user is on: 'free' (the default), 'basic', 'premium' or
+    // 'plus', plus verified:true for a company we checked by hand. Console only, like /admins:
+    // nothing on the site can give itself a plan. The site reads its own row to show or hide
+    // the locked sections (Marketplace buying, APIs, CVs).
+    function acctDoc(uid) { return get(/databases/$(database)/documents/accounts/$(uid)).data; }
+    function myPlan() {
+      return signedIn() && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        ? acctDoc(request.auth.uid).get('plan', 'free') : 'free';
+    }
+    function paidPlan() { return myPlan() in ['basic', 'premium', 'plus']; }
+    function verifiedPremium() {
+      return signedIn() && myPlan() in ['premium', 'plus']
+        && acctDoc(request.auth.uid).get('verified', false) == true;
+    }
+    match /accounts/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // CVs: the profile half is readable by verified Premium / Premium Plus companies, by the
+    // admin, and by the candidate who owns it. The phone, email and file name live in
+    // cvs_private with the same audience, so a public read can never pick up a phone number.
+    // Uploading needs a paid plan (Basic or higher); browsing needs verified Premium.
+    function okCv(d) {
+      return d.applicantUid == request.auth.uid
+        && d.name is string && d.name.size() > 1 && d.name.size() <= 80
+        && d.gov is string && d.gov.size() <= 40
+        && d.city is string && d.city.size() <= 60
+        && d.qual is string && d.qual.size() <= 40
+        && d.exp is string && d.exp.size() <= 8
+        && d.role is string && d.role.size() <= 100
+        && d.expText is string && d.expText.size() <= 2000
+        && d.ts is number;
+    }
+    function cvOwner(cvId) {
+      return exists(/databases/$(database)/documents/cvs/$(cvId))
+        ? get(/databases/$(database)/documents/cvs/$(cvId)).data.applicantUid : 'none';
+    }
+    match /cvs/{cvId} {
+      allow read: if verifiedPremium() || isAdmin() || isSelf(resource.data.applicantUid);
+      allow create: if signedIn() && paidPlan() && okCv(request.resource.data);
+      allow update: if false;
+      allow delete: if isSelf(resource.data.applicantUid) || isAdmin();
+    }
+    match /cvs_private/{cvId} {
+      allow read: if verifiedPremium() || isAdmin()
+        || (exists(/databases/$(database)/documents/cvs/$(cvId)) && isSelf(cvOwner(cvId)));
+      allow create: if signedIn() && paidPlan() && isSelf(cvOwner(cvId));
+      allow update: if false;
+      allow delete: if isAdmin()
+        || (exists(/databases/$(database)/documents/cvs/$(cvId)) && isSelf(cvOwner(cvId)));
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
