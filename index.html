@@ -272,6 +272,12 @@
 
   /* ---------- post ad & approvals ---------- */
   .verified-badge{display:inline-flex;align-items:center;gap:5px;background:#f2f3fb;color:#2c3190;font-weight:800;font-size:.72rem;border-radius:999px;padding:3px 9px;border:1px solid #c3d4ea}
+  .vseal{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;vertical-align:-3px;margin-inline-start:6px}
+  .vseal svg{width:17px;height:17px;display:block}
+  .vseal path:first-child{fill:currentColor}
+  .vseal .ck{fill:none;stroke:#231704;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .vseal.vb-premium{color:#1d9bf0}
+  .vseal.vb-plus{color:#f2b705}
   .status-badge{display:inline-block;font-weight:800;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 9px}
   .status-pending{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
   .status-published{background:var(--teal-soft);color:var(--teal-deep);border:1px solid var(--line)}
@@ -906,6 +912,7 @@
   .pl-tbl tbody tr:last-child td{border-bottom:0}
   .pl-tbl td.y{color:var(--teal);font-weight:800}
   .pl-tbl td.n{color:#9aa8bd}
+  .pl-choose{margin-top:auto;width:100%;justify-content:center}
   .pl-cta{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   @media(max-width:860px){.pl-grid{grid-template-columns:1fr}}
   .lay-list{grid-template-columns:1fr !important;max-width:820px}
@@ -1231,6 +1238,7 @@
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#cvs" data-i18n="nav_cvs">CVs</a>
+      <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
   </div>
@@ -1337,6 +1345,7 @@
           <h2 data-i18n="prod_h">Production machines</h2>
           <p data-i18n="prod_p">To buy a used machine, head to the Marketplace.</p>
         </div>
+        <button class="btn open-item" type="button" data-item="production"><span data-i18n="add_item">Add your item</span> +</button>
       </div>
       <div class="panel">
         <div class="steps">
@@ -1378,6 +1387,7 @@
           <h2 data-i18n="qual_h">Quality — lab equipment &amp; IPC</h2>
           <p data-i18n="qc_p">QC laboratory and in-process control instruments, by country, brand and model.</p>
         </div>
+        <button class="btn open-item" type="button" data-item="quality"><span data-i18n="add_item">Add your item</span> +</button>
       </div>
       <div class="panel">
         <div class="steps">
@@ -1423,6 +1433,7 @@
           <h2 data-i18n="sup_h">Supplies &amp; spare parts</h2>
           <p data-i18n="sup_p">The everyday consumables a factory keeps reordering — cleanroom wipes and gauze for machine cleaning, sterile bags, filters — plus the spare parts machines wear out: punches, dies, screens and hoppers.</p>
         </div>
+        <button class="btn open-item" type="button" data-item="supplies"><span data-i18n="add_item">Add your item</span> +</button>
       </div>
       <div class="grid4" id="supply-grid"></div>
     </div>
@@ -1592,6 +1603,16 @@
     </div>
   </section>
 
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 data-i18n="plans_h">Subscriptions</h2><p data-i18n="plans_p">Yearly subscriptions for companies. Prices in Egyptian pounds.</p></div></div>
+      <div class="pl-offer" id="pl-offer"></div>
+      <div class="pl-grid" id="pl-grid"></div>
+      <h3 class="pl-h3" data-i18n="plans_what_h">What each subscription includes</h3>
+      <div id="pl-tbl"></div>
+      <div class="pl-cta"><a class="btn" href="#companies" data-i18n="plans_cta">Create a company profile</a><span class="mini" data-i18n="plans_cta_note">Subscriptions are chosen after the company profile is created.</span></div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1628,10 +1649,39 @@
   <div class="admin-list" id="cvs-admin"></div>
   <h4 class="od-sub"><span data-i18n="own_reqs">Quote requests</span> <span class="status-badge status-pending" id="reqs-count">0</span></h4>
   <div class="admin-list" id="reqs-list"></div>
+  <h4 class="od-sub"><span data-i18n="own_planreqs">Subscription requests</span> <span class="status-badge status-pending" id="planreqs-count">0</span></h4>
+  <div class="admin-list" id="planreqs-list"></div>
   <h4 class="od-sub" data-i18n="st_h">Visitors</h4>
   <div class="st-range"><button type="button" class="on" data-st-days="7" data-i18n="st_7">Last 7 days</button><button type="button" data-st-days="30" data-i18n="st_30">Last 30 days</button></div>
   <div id="stats-box"></div>
 </div></section>
+
+<dialog id="plan-dlg" aria-labelledby="plan-dlg-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="plan-dlg-title">—</h3>
+    <p data-i18n="plan_p">Send this request and Pharmandi contacts you to arrange the subscription.</p>
+    <div class="demo-note" data-i18n="plan_nopay">There is no online payment on the site yet. Nothing is charged now.</div>
+    <form id="plan-form">
+      <input type="hidden" id="plan-id" value="" />
+      <label for="plan-name" data-i18n="plan_f_name">Your name</label>
+      <input id="plan-name" required maxlength="80" autocomplete="name" />
+      <label for="plan-co" data-i18n="plan_f_co">Company</label>
+      <input id="plan-co" required maxlength="100" autocomplete="organization" />
+      <label for="plan-email" data-i18n="plan_f_email">Email</label>
+      <input id="plan-email" type="email" required autocomplete="email" dir="ltr" />
+      <label for="plan-phone" data-i18n="plan_f_phone">Phone (WhatsApp)</label>
+      <input id="plan-phone" type="tel" required autocomplete="tel" dir="ltr" />
+      <label for="plan-note" data-i18n="plan_f_note">Anything we should know? (optional)</label>
+      <textarea id="plan-note" rows="3" maxlength="500"></textarea>
+      <div class="row">
+        <button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="plan_send">Send request</button>
+        <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
+      </div>
+    </form>
+    <div class="done-msg" id="plan-done" style="margin-top:16px"></div>
+  </div>
+</dialog>
 
 <dialog id="signin-dlg" aria-labelledby="signin-title">
   <div class="dlg-in" style="position:relative">
@@ -1693,6 +1743,7 @@
     <p data-i18n="sell_intro">Add clear photos, the condition, the location and a price (optional).</p>
     <div class="demo-note" data-i18n="demo_note2">Demo only — not saved permanently. First ad from a new company needs admin approval.</div>
     <form id="sell-form" method="dialog">
+      <input type="hidden" id="sl-section" value="" />
       <div class="form-grid">
         <div class="full"><label for="sl-title" data-i18n="sell_name">Title</label>
           <input id="sl-title" required maxlength="100" data-i18n-ph="sell_name_ph" placeholder="e.g. Fette 2090i rotary tablet press" /></div>
@@ -1889,7 +1940,7 @@
     <div class="cv-lock" style="border:0;padding:4px 0">
       <h3 id="plock-title">—</h3>
       <p id="plock-p">—</p>
-      <div class="cv-act"><a class="btn" href="mailto:pharmandi9@gmail.com" data-close data-i18n="contact_us">Contact us</a></div>
+      <div class="cv-act"><a class="btn" href="#plans" data-close data-i18n="plock_cta">See subscriptions</a></div>
     </div>
   </div>
 </dialog>
@@ -2282,7 +2333,11 @@ var SUPPLIES = [
 /* ================= I18N ================= */
 var LANG = 'en';
 var I18N = {
-  en:{bad_cred:'Wrong email or password.',auth_err:'Something went wrong. Please try again.',reset_sent:'If an account exists for this email, a password reset link has been sent.',prof_demo_be:'Saved to your account.',req_badge_be:'Saved, not sent',cart_demo_be:'Your request was saved under My requests. It has not been sent to any seller yet.',ap_demo_be:'Your application was saved under My applications. It has not been sent to',ap_thanks_p_be:'Only the file name is saved. The CV file itself is not stored and has not been delivered.',acct_grp1:'My account',acct_grp2:'Saved and cart',acct_profile:'My profile',acct_reqs:'My requests',acct_ads:'My ads',acct_apps:'My applications',demo_auth:'Demo only: accounts are kept in this browser, not on a server. Please do not use a real password.',full_name:'Full name',confirm_pw:'Confirm password',create_acct:'Create account',no_acct:'New here? Create an account',have_acct:'Already have an account? Sign in',forgot_pw:'Forgot password?',pw_min:'Password must be at least 8 characters.',pw_mismatch:'The two passwords do not match.',acct_exists:'An account with this email already exists. Sign in instead.',acct_none:'No account with this email in this demo. Create one first.',pw_wrong:'Wrong password.',google_demo:'Google sign-in is not connected yet. Please use email and password in this demo.',forgot_h:'Reset your password',forgot_demo:'Demo only: no email is sent. Enter your email and a new password to reset it on this device.',new_pw:'New password',reset_btn:'Reset password',reset_ok:'Password changed. You can sign in now.',back_signin:'Back to sign in',prof_h:'My profile',phone:'Phone',company:'Company',save:'Save',saved:'Saved on this device.',prof_demo:'Demo only: saved in this browser, not on a server.',reqs_h:'My requests',reqs_empty:'No requests yet. Add items to your cart and tap Request a quote.',req_badge:'Demo, not sent',ads_h:'My ads',ads_empty:'You have no ads yet. Use Post a job or Post a listing to add one.',apps_h:'My applications',apps_empty:'No applications yet. Apply to a job and it will be listed here.',own_login_h:'Site admin sign in',own_login_p:'For the site admin only.',own_foot:'Admin',cart_demo:'Demo only: nothing was sent. Your request is saved under My requests on this device only. No backend is connected yet.',ap_demo:'Demo only: nothing was sent to',nav_market:'Marketplace',nav_supplies:'Supplies',nav_production:'Production',nav_quality:'Quality',nav_companies:'Companies',nav_jobs:'Jobs',nav_apis:'APIs',nav_rnd:'R&D',nav_news:'News',nav_owner:'Admin',signin:'Sign in',nav_approvals:'Approvals',post_ad:'Post an ad',post_machine_ad:'Post a machine ad',pj_title:'Post a job',pj_intro:'Write the job in full. Add your logo or a picture so candidates recognise you.',pj_jobtitle:'Job title',pj_jobtitle_ph:'e.g. Production Pharmacist, Maintenance Technician',pj_cat:'Job category',pj_emp:'Employment type',pj_pick:'Choose a category',pj_loc_ph:'City, country (e.g. Cairo, Egypt)',pj_desc:'Full job description',pj_desc_ph:'Write everything here:\n• What the person will do\n• Requirements, degree and years of experience\n• Salary and benefits (if you want to share)\n• Working hours and anything else candidates should know',pj_contact:'How to apply (email or phone)',pj_logo:'Company logo or picture (optional)',pj_choose:'Choose a picture',pj_remove:'Remove',pj_logo_hint:'PNG, JPG or WebP, up to 2 MB.',pj_logo_big:'That picture is over 2 MB. Please choose a smaller one.',pj_submit:'Submit job',ap_cv:'Your CV',ap_cv_choose:'Choose your CV',ap_cv_hint:'PDF, DOC or DOCX, up to 5 MB.',ap_cv_big:'That file is over 5 MB. Please choose a smaller one.',ap_cv_type:'Only PDF, DOC or DOCX files are accepted.',ap_cv_need:'Please attach your CV (PDF, DOC or DOCX).',ap_thanks_h:'Thank you,',ap_thanks_p:'Only the file name is kept in My applications on this device. The CV file itself is not stored.',own_h:'Admin notifications',own_p:'Only you see this. Someone wants to post. Approve to publish and verify the company, or reject.',own_or:'site admin',own_pass:'Admin passcode (demo)',own_btn:'Admin sign in',own_bad:'Wrong passcode.',acct_fav:'Favorites',acct_cart:'Cart',signout:'Sign out',cart_add:'Add to cart',cart_in:'In cart',cart_h:'Your cart',fav_h:'Your favorites',cart_empty:'Your cart is empty. Add machines or supplies with the Add to cart button.',fav_empty:'No favorites yet. Tap the heart on a machine or product to save it here.',cart_p:'Items you want a quote for.',fav_p:'Saved on this device. They will be here next time you sign in.',rm_item:'Remove',cart_items:'Items in cart',cart_note:'No payment on this site. Prices are on request, so send one quote request for all items.',cart_quote:'Request a quote',cart_clear:'Clear cart',own_name:'Site admin',post_job_ad:'Post a job',verified:'Verified',pending_badge:'Pending approval',published_badge:'Published',
+  en:{bad_cred:'Wrong email or password.',auth_err:'Something went wrong. Please try again.',reset_sent:'If an account exists for this email, a password reset link has been sent.',prof_demo_be:'Saved to your account.',req_badge_be:'Saved, not sent',cart_demo_be:'Your request was saved under My requests. It has not been sent to any seller yet.',ap_demo_be:'Your application was saved under My applications. It has not been sent to',ap_thanks_p_be:'Only the file name is saved. The CV file itself is not stored and has not been delivered.',acct_grp1:'My account',acct_grp2:'Saved and cart',acct_profile:'My profile',acct_reqs:'My requests',acct_ads:'My ads',acct_apps:'My applications',demo_auth:'Demo only: accounts are kept in this browser, not on a server. Please do not use a real password.',full_name:'Full name',confirm_pw:'Confirm password',create_acct:'Create account',no_acct:'New here? Create an account',have_acct:'Already have an account? Sign in',forgot_pw:'Forgot password?',pw_min:'Password must be at least 8 characters.',pw_mismatch:'The two passwords do not match.',acct_exists:'An account with this email already exists. Sign in instead.',acct_none:'No account with this email in this demo. Create one first.',pw_wrong:'Wrong password.',google_demo:'Google sign-in is not connected yet. Please use email and password in this demo.',forgot_h:'Reset your password',forgot_demo:'Demo only: no email is sent. Enter your email and a new password to reset it on this device.',new_pw:'New password',reset_btn:'Reset password',reset_ok:'Password changed. You can sign in now.',back_signin:'Back to sign in',prof_h:'My profile',phone:'Phone',company:'Company',save:'Save',saved:'Saved on this device.',prof_demo:'Demo only: saved in this browser, not on a server.',reqs_h:'My requests',reqs_empty:'No requests yet. Add items to your cart and tap Request a quote.',req_badge:'Demo, not sent',ads_h:'My ads',ads_empty:'You have no ads yet. Use Post a job or Post a listing to add one.',apps_h:'My applications',apps_empty:'No applications yet. Apply to a job and it will be listed here.',own_login_h:'Site admin sign in',own_login_p:'For the site admin only.',own_foot:'Admin',cart_demo:'Demo only: nothing was sent. Your request is saved under My requests on this device only. No backend is connected yet.',ap_demo:'Demo only: nothing was sent to',nav_market:'Marketplace',nav_supplies:'Supplies',nav_production:'Production',nav_quality:'Quality',nav_companies:'Companies',nav_jobs:'Jobs',nav_apis:'APIs',nav_rnd:'R&D',nav_news:'News',nav_owner:'Admin',signin:'Sign in',nav_approvals:'Approvals',post_ad:'Post an ad',post_machine_ad:'Post a machine ad',pj_title:'Post a job',pj_intro:'Write the job in full. Add your logo or a picture so candidates recognise you.',pj_jobtitle:'Job title',pj_jobtitle_ph:'e.g. Production Pharmacist, Maintenance Technician',pj_cat:'Job category',pj_emp:'Employment type',pj_pick:'Choose a category',pj_loc_ph:'City, country (e.g. Cairo, Egypt)',pj_desc:'Full job description',pj_desc_ph:'Write everything here:\n• What the person will do\n• Requirements, degree and years of experience\n• Salary and benefits (if you want to share)\n• Working hours and anything else candidates should know',pj_contact:'How to apply (email or phone)',pj_logo:'Company logo or picture (optional)',pj_choose:'Choose a picture',pj_remove:'Remove',pj_logo_hint:'PNG, JPG or WebP, up to 2 MB.',pj_logo_big:'That picture is over 2 MB. Please choose a smaller one.',pj_submit:'Submit job',ap_cv:'Your CV',ap_cv_choose:'Choose your CV',ap_cv_hint:'PDF, DOC or DOCX, up to 5 MB.',ap_cv_big:'That file is over 5 MB. Please choose a smaller one.',ap_cv_type:'Only PDF, DOC or DOCX files are accepted.',ap_cv_need:'Please attach your CV (PDF, DOC or DOCX).',ap_thanks_h:'Thank you,',ap_thanks_p:'Only the file name is kept in My applications on this device. The CV file itself is not stored.',own_h:'Admin notifications',own_p:'Only you see this. Someone wants to post. Approve to publish and verify the company, or reject.',own_or:'site admin',own_pass:'Admin passcode (demo)',own_btn:'Admin sign in',own_bad:'Wrong passcode.',acct_fav:'Favorites',acct_cart:'Cart',signout:'Sign out',cart_add:'Add to cart',cart_in:'In cart',cart_h:'Your cart',fav_h:'Your favorites',cart_empty:'Your cart is empty. Add machines or supplies with the Add to cart button.',fav_empty:'No favorites yet. Tap the heart on a machine or product to save it here.',cart_p:'Items you want a quote for.',fav_p:'Saved on this device. They will be here next time you sign in.',rm_item:'Remove',cart_items:'Items in cart',cart_note:'No payment on this site. Prices are on request, so send one quote request for all items.',cart_quote:'Request a quote',cart_clear:'Clear cart',own_name:'Site admin',post_job_ad:'Post a job',verified:'Verified',
+    vb_premium:'Verified Premium company',vb_plus:'Verified Premium Plus company',
+    cvpay_h:'You need the 500 EGP Basic subscription to publish your CV',
+    cvpay_p:'Everything you filled in is still on this form. Subscribe and press Add my CV again, or write to pharmandi9@gmail.com.',
+    cvpay_cta:'Subscribe',cvpay_back:'Back to my CV',pending_badge:'Pending approval',published_badge:'Published',
     approvals_h:'Post an ad — with admin approval',approvals_h_ar:'',approvals_p:'Companies post their own job and machine ads. The first ad from a new company is reviewed by the site admin before it appears. Once a company is verified, its next ads publish immediately — and the admin can remove any ad at any time.',flow1_t:'Company submits',flow1_p:'A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.',flow2_t:'Admin reviews first ad',flow2_p:'Status: Pending approval. It stays hidden from the public until the admin checks the company is real and approves it.',flow3_t:'Verified = instant',flow3_p:'After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.',demo_note:'Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them.',demo_note2:'Demo only — not saved permanently. First ad from a new company needs admin approval.',pending_h:'Pending approval',pending_p:'Admin view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.',published_h:'Published ads — admin can remove anytime',published_p:'Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.',approve:'Approve & verify company',reject:'Reject',remove_ad:'Remove ad',no_pending:'No ads waiting for approval right now.',no_published:'No published ads to manage.',postad_p:'For companies only. Jobs go to Pharmandi\u2019s own board. Machines go to the Marketplace (machines only, price in USD).',ad_type:'Ad type',ad_type_job:'Job ad — hiring',ad_type_machine:'Marketplace — machine',ad_cond:'Machine condition',company_name:'Company name',contact_label:'Contact (email or phone)',ad_title:'Ad title',ad_desc:'Description',ad_location:'Location',ad_price:'Price (USD) — machines only',ad_submit:'Submit ad',postad_hint:'Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals — post again with the same company name and it will publish instantly as Verified.',pending_msg:'Pending approval — thank you. Your first ad from this company is waiting for the site admin to verify the company. It is NOT public yet. Once approved, this company becomes Verified and later ads publish instantly.',published_msg:'Published instantly — your company is Verified, so this ad is now live in public listings.',job_label:'Job',machine_label:'Machine',
     hero_h:'Everything the pharma industry needs, <em>in one place</em>',hero_p:'A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.',browse_machines:'Browse Machines',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
     search_ph:'Search equipment, brands, machines…',search:'Search',stat_machines:'Machines listed',stat_companies:'Companies',stat_countries:'Countries',
@@ -2338,7 +2393,11 @@ var I18N = {
     welcome:'Willkommen zur\u00fcck \u2013 Sie sind angemeldet.',sent:'Bewerbung gesendet an',ref:'Referenz',
     part_note_machine:'Komplette Maschine, installationsbereit.',part_note_punch:'Nur Stempelsatz \u2013 geh\u00e4rteter Werkzeugstahl, EU- / TSM-Standard.',part_note_dies:'Nur Matrizensatz \u2013 passend zu Ihrer Tablettenform und -gr\u00f6\u00dfe.',part_note_hopper:'Nur F\u00fclltrichter \u2013 Edelstahl, GMP-Oberfl\u00e4che.',
     no_results:'Keine Treffer \u2013 versuchen Sie eine Maschine, einen Wirkstoff oder einen Firmennamen.'},
-  ar:{bad_cred:'البريد أو كلمة المرور غير صحيحة.',auth_err:'حدث خطأ. حاول مرة أخرى.',reset_sent:'إن وُجد حساب بهذا البريد فقد أُرسل رابط إعادة تعيين كلمة المرور.',prof_demo_be:'تم الحفظ في حسابك.',req_badge_be:'محفوظ، لم يُرسل',cart_demo_be:'تم حفظ طلبك في طلباتي. لم يُرسل إلى أي بائع بعد.',ap_demo_be:'تم حفظ تقديمك في تقديماتي. لم يُرسل إلى',ap_thanks_p_be:'يُحفظ اسم الملف فقط. ملف السيرة الذاتية نفسه غير محفوظ ولم يُسلَّم.',acct_grp1:'حسابي',acct_grp2:'المحفوظات والسلة',acct_profile:'ملفي الشخصي',acct_reqs:'طلباتي',acct_ads:'إعلاناتي',acct_apps:'تقديماتي',demo_auth:'تجريبي فقط: الحسابات محفوظة في هذا المتصفح وليس على خادم. من فضلك لا تستخدم كلمة مرور حقيقية.',full_name:'الاسم الكامل',confirm_pw:'تأكيد كلمة المرور',create_acct:'إنشاء حساب',no_acct:'جديد هنا؟ أنشئ حسابا',have_acct:'لديك حساب؟ سجّل الدخول',forgot_pw:'نسيت كلمة المرور؟',pw_min:'كلمة المرور لا تقل عن 8 أحرف.',pw_mismatch:'كلمتا المرور غير متطابقتين.',acct_exists:'يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلا من ذلك.',acct_none:'لا يوجد حساب بهذا البريد في النسخة التجريبية. أنشئ حسابا أولا.',pw_wrong:'كلمة المرور غير صحيحة.',google_demo:'الدخول بجوجل غير متصل بعد. استخدم البريد وكلمة المرور في النسخة التجريبية.',forgot_h:'إعادة تعيين كلمة المرور',forgot_demo:'تجريبي فقط: لا يُرسل أي بريد. اكتب بريدك وكلمة مرور جديدة لتغييرها على هذا الجهاز.',new_pw:'كلمة المرور الجديدة',reset_btn:'تغيير كلمة المرور',reset_ok:'تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن.',back_signin:'الرجوع لتسجيل الدخول',prof_h:'ملفي الشخصي',phone:'الهاتف',company:'الشركة',save:'حفظ',saved:'تم الحفظ على هذا الجهاز.',prof_demo:'تجريبي فقط: محفوظ في هذا المتصفح وليس على خادم.',reqs_h:'طلباتي',reqs_empty:'لا توجد طلبات بعد. أضف عناصر للسلة ثم اضغط اطلب عرض سعر.',req_badge:'تجريبي، لم يُرسل',ads_h:'إعلاناتي',ads_empty:'ليس لديك إعلانات بعد. استخدم انشر وظيفة أو انشر إعلان لإضافة إعلان.',apps_h:'تقديماتي',apps_empty:'لا توجد تقديمات بعد. قدّم على وظيفة وستظهر هنا.',own_login_h:'دخول أدمن الموقع',own_login_p:'لأدمن الموقع فقط.',own_foot:'الأدمن',cart_demo:'تجريبي فقط: لم يُرسل شيء. طلبك محفوظ في طلباتي على هذا الجهاز فقط. لا يوجد نظام خلفي متصل بعد.',ap_demo:'تجريبي فقط: لم يُرسل شيء إلى',nav_market:'الماركت بليس',nav_supplies:'المستلزمات',nav_production:'الإنتاج',nav_quality:'الجودة',nav_companies:'الشركات',nav_jobs:'الوظائف',nav_apis:'المواد الفعالة',nav_rnd:'البحث والتطوير',nav_news:'الأخبار',nav_owner:'الأدمن',signin:'تسجيل الدخول',nav_approvals:'الموافقات',post_ad:'انشر إعلان',post_machine_ad:'انشر إعلان ماكينة',pj_title:'انشر وظيفة',pj_intro:'اكتب الوظيفة كاملة. أضف شعار شركتك أو صورة ليتعرف عليك المتقدمون.',pj_jobtitle:'المسمى الوظيفي',pj_jobtitle_ph:'مثال: صيدلي إنتاج، فني صيانة',pj_cat:'تصنيف الوظيفة',pj_emp:'نوع الدوام',pj_pick:'اختر التصنيف',pj_loc_ph:'المدينة، الدولة (مثال: القاهرة، مصر)',pj_desc:'الوصف الكامل للوظيفة',pj_desc_ph:'اكتب كل شيء هنا:\n• مهام الوظيفة\n• المتطلبات والمؤهل وسنوات الخبرة\n• الراتب والمزايا (إن أحببت)\n• ساعات العمل وأي معلومات أخرى للمتقدمين',pj_contact:'طريقة التقديم (بريد إلكتروني أو هاتف)',pj_logo:'شعار الشركة أو صورة (اختياري)',pj_choose:'اختر صورة',pj_remove:'إزالة',pj_logo_hint:'PNG أو JPG أو WebP، حتى 2 ميجابايت.',pj_logo_big:'حجم الصورة أكبر من 2 ميجابايت. اختر صورة أصغر.',pj_submit:'إرسال الوظيفة',ap_cv:'سيرتك الذاتية',ap_cv_choose:'اختر ملف السيرة الذاتية',ap_cv_hint:'PDF أو DOC أو DOCX، حتى 5 ميجابايت.',ap_cv_big:'حجم الملف أكبر من 5 ميجابايت. اختر ملفا أصغر.',ap_cv_type:'الملفات المقبولة: PDF أو DOC أو DOCX فقط.',ap_cv_need:'من فضلك أرفق سيرتك الذاتية (PDF أو DOC أو DOCX).',ap_thanks_h:'شكرا',ap_thanks_p:'يُحفظ اسم الملف فقط في تقديماتي على هذا الجهاز. ملف السيرة الذاتية نفسه غير محفوظ.',own_h:'إشعارات الأدمن',own_p:'أنت فقط من يرى هذا. شخص يريد النشر. وافق للنشر وتوثيق الشركة، أو ارفض.',own_or:'أدمن الموقع',own_pass:'رمز الأدمن (تجريبي)',own_btn:'دخول الأدمن',own_bad:'الرمز غير صحيح.',acct_fav:'المفضلة',acct_cart:'السلة',signout:'تسجيل الخروج',cart_add:'أضف للسلة',cart_in:'في السلة',cart_h:'سلتك',fav_h:'مفضلتك',cart_empty:'سلتك فارغة. أضف ماكينات أو مستلزمات بزر أضف للسلة.',fav_empty:'لا توجد عناصر في المفضلة بعد. اضغط على القلب في أي ماكينة أو منتج لحفظه هنا.',cart_p:'العناصر التي تريد عرض سعر لها.',fav_p:'محفوظة على هذا الجهاز. ستجدها هنا عند تسجيل الدخول مرة أخرى.',rm_item:'إزالة',cart_items:'عدد العناصر في السلة',cart_note:'لا يوجد دفع على الموقع. الأسعار عند الطلب، لذلك أرسل طلب عرض سعر واحد لكل العناصر.',cart_quote:'اطلب عرض سعر',cart_clear:'تفريغ السلة',own_name:'أدمن الموقع',post_job_ad:'انشر وظيفة',verified:'موثقة',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
+  ar:{bad_cred:'البريد أو كلمة المرور غير صحيحة.',auth_err:'حدث خطأ. حاول مرة أخرى.',reset_sent:'إن وُجد حساب بهذا البريد فقد أُرسل رابط إعادة تعيين كلمة المرور.',prof_demo_be:'تم الحفظ في حسابك.',req_badge_be:'محفوظ، لم يُرسل',cart_demo_be:'تم حفظ طلبك في طلباتي. لم يُرسل إلى أي بائع بعد.',ap_demo_be:'تم حفظ تقديمك في تقديماتي. لم يُرسل إلى',ap_thanks_p_be:'يُحفظ اسم الملف فقط. ملف السيرة الذاتية نفسه غير محفوظ ولم يُسلَّم.',acct_grp1:'حسابي',acct_grp2:'المحفوظات والسلة',acct_profile:'ملفي الشخصي',acct_reqs:'طلباتي',acct_ads:'إعلاناتي',acct_apps:'تقديماتي',demo_auth:'تجريبي فقط: الحسابات محفوظة في هذا المتصفح وليس على خادم. من فضلك لا تستخدم كلمة مرور حقيقية.',full_name:'الاسم الكامل',confirm_pw:'تأكيد كلمة المرور',create_acct:'إنشاء حساب',no_acct:'جديد هنا؟ أنشئ حسابا',have_acct:'لديك حساب؟ سجّل الدخول',forgot_pw:'نسيت كلمة المرور؟',pw_min:'كلمة المرور لا تقل عن 8 أحرف.',pw_mismatch:'كلمتا المرور غير متطابقتين.',acct_exists:'يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلا من ذلك.',acct_none:'لا يوجد حساب بهذا البريد في النسخة التجريبية. أنشئ حسابا أولا.',pw_wrong:'كلمة المرور غير صحيحة.',google_demo:'الدخول بجوجل غير متصل بعد. استخدم البريد وكلمة المرور في النسخة التجريبية.',forgot_h:'إعادة تعيين كلمة المرور',forgot_demo:'تجريبي فقط: لا يُرسل أي بريد. اكتب بريدك وكلمة مرور جديدة لتغييرها على هذا الجهاز.',new_pw:'كلمة المرور الجديدة',reset_btn:'تغيير كلمة المرور',reset_ok:'تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن.',back_signin:'الرجوع لتسجيل الدخول',prof_h:'ملفي الشخصي',phone:'الهاتف',company:'الشركة',save:'حفظ',saved:'تم الحفظ على هذا الجهاز.',prof_demo:'تجريبي فقط: محفوظ في هذا المتصفح وليس على خادم.',reqs_h:'طلباتي',reqs_empty:'لا توجد طلبات بعد. أضف عناصر للسلة ثم اضغط اطلب عرض سعر.',req_badge:'تجريبي، لم يُرسل',ads_h:'إعلاناتي',ads_empty:'ليس لديك إعلانات بعد. استخدم انشر وظيفة أو انشر إعلان لإضافة إعلان.',apps_h:'تقديماتي',apps_empty:'لا توجد تقديمات بعد. قدّم على وظيفة وستظهر هنا.',own_login_h:'دخول أدمن الموقع',own_login_p:'لأدمن الموقع فقط.',own_foot:'الأدمن',cart_demo:'تجريبي فقط: لم يُرسل شيء. طلبك محفوظ في طلباتي على هذا الجهاز فقط. لا يوجد نظام خلفي متصل بعد.',ap_demo:'تجريبي فقط: لم يُرسل شيء إلى',nav_market:'الماركت بليس',nav_supplies:'المستلزمات',nav_production:'الإنتاج',nav_quality:'الجودة',nav_companies:'الشركات',nav_jobs:'الوظائف',nav_apis:'المواد الفعالة',nav_rnd:'البحث والتطوير',nav_news:'الأخبار',nav_owner:'الأدمن',signin:'تسجيل الدخول',nav_approvals:'الموافقات',post_ad:'انشر إعلان',post_machine_ad:'انشر إعلان ماكينة',pj_title:'انشر وظيفة',pj_intro:'اكتب الوظيفة كاملة. أضف شعار شركتك أو صورة ليتعرف عليك المتقدمون.',pj_jobtitle:'المسمى الوظيفي',pj_jobtitle_ph:'مثال: صيدلي إنتاج، فني صيانة',pj_cat:'تصنيف الوظيفة',pj_emp:'نوع الدوام',pj_pick:'اختر التصنيف',pj_loc_ph:'المدينة، الدولة (مثال: القاهرة، مصر)',pj_desc:'الوصف الكامل للوظيفة',pj_desc_ph:'اكتب كل شيء هنا:\n• مهام الوظيفة\n• المتطلبات والمؤهل وسنوات الخبرة\n• الراتب والمزايا (إن أحببت)\n• ساعات العمل وأي معلومات أخرى للمتقدمين',pj_contact:'طريقة التقديم (بريد إلكتروني أو هاتف)',pj_logo:'شعار الشركة أو صورة (اختياري)',pj_choose:'اختر صورة',pj_remove:'إزالة',pj_logo_hint:'PNG أو JPG أو WebP، حتى 2 ميجابايت.',pj_logo_big:'حجم الصورة أكبر من 2 ميجابايت. اختر صورة أصغر.',pj_submit:'إرسال الوظيفة',ap_cv:'سيرتك الذاتية',ap_cv_choose:'اختر ملف السيرة الذاتية',ap_cv_hint:'PDF أو DOC أو DOCX، حتى 5 ميجابايت.',ap_cv_big:'حجم الملف أكبر من 5 ميجابايت. اختر ملفا أصغر.',ap_cv_type:'الملفات المقبولة: PDF أو DOC أو DOCX فقط.',ap_cv_need:'من فضلك أرفق سيرتك الذاتية (PDF أو DOC أو DOCX).',ap_thanks_h:'شكرا',ap_thanks_p:'يُحفظ اسم الملف فقط في تقديماتي على هذا الجهاز. ملف السيرة الذاتية نفسه غير محفوظ.',own_h:'إشعارات الأدمن',own_p:'أنت فقط من يرى هذا. شخص يريد النشر. وافق للنشر وتوثيق الشركة، أو ارفض.',own_or:'أدمن الموقع',own_pass:'رمز الأدمن (تجريبي)',own_btn:'دخول الأدمن',own_bad:'الرمز غير صحيح.',acct_fav:'المفضلة',acct_cart:'السلة',signout:'تسجيل الخروج',cart_add:'أضف للسلة',cart_in:'في السلة',cart_h:'سلتك',fav_h:'مفضلتك',cart_empty:'سلتك فارغة. أضف ماكينات أو مستلزمات بزر أضف للسلة.',fav_empty:'لا توجد عناصر في المفضلة بعد. اضغط على القلب في أي ماكينة أو منتج لحفظه هنا.',cart_p:'العناصر التي تريد عرض سعر لها.',fav_p:'محفوظة على هذا الجهاز. ستجدها هنا عند تسجيل الدخول مرة أخرى.',rm_item:'إزالة',cart_items:'عدد العناصر في السلة',cart_note:'لا يوجد دفع على الموقع. الأسعار عند الطلب، لذلك أرسل طلب عرض سعر واحد لكل العناصر.',cart_quote:'اطلب عرض سعر',cart_clear:'تفريغ السلة',own_name:'أدمن الموقع',post_job_ad:'انشر وظيفة',verified:'موثقة',
+    vb_premium:'شركة موثقة على بريميوم',vb_plus:'شركة موثقة على بريميوم بلس',
+    cvpay_h:'محتاج اشتراك أساسي بـ 500 جنيه عشان تنشر سيرتك الذاتية',
+    cvpay_p:'كل اللي كتبته لسه موجود في الفورم. اشترك واضغط أضف سيرتي تاني، أو اكتب على pharmandi9@gmail.com',
+    cvpay_cta:'اشترك',cvpay_back:'ارجع لسيرتي',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
     approvals_h:'انشر إعلان — بموافقة الأدمن',approvals_h_ar:'الموافقات',approvals_p:'الشركات تنشر إعلاناتها بنفسها: وظائف وماكينات. أول إعلان من أي شركة جديدة يراجعه الأدمن قبل ما يظهر. وبعد توثيق الشركة، إعلاناتها اللي بعد كده تنزل على طول — والأدمن يقدر يشيل أي إعلان في أي وقت.',flow1_t:'الشركة تبعت الإعلان',flow1_p:'وظيفة (مثلاً محتاجة فنيين) أو ماكينة مستعملة للماركت بليس، والسعر بالدولار.',flow2_t:'الأدمن يراجع أول إعلان',flow2_p:'الحالة: بانتظار الموافقة. الإعلان يفضل مخفي عن الجمهور لحد ما الأدمن يتأكد إن الشركة حقيقية ويوافق.',flow3_t:'الموثقة تنشر فوراً',flow3_p:'بعد الموافقة الشركة تاخد شارة موثقة، وإعلاناتها الجاية تنزل على طول من غير انتظار.',demo_note:'نموذج تجريبي فقط: الإعلانات اللي تبعتها هنا محفوظة في جلسة الصفحة دي بس ومش بتتسجل بشكل دائم. تحديث الصفحة يمسحها.',demo_note2:'تجريبي فقط — مش بيتحفظ بشكل دائم. أول إعلان من شركة جديدة يحتاج موافقة الأدمن.',pending_h:'بانتظار الموافقة',pending_p:'عرض الأدمن — الإعلانات دي لسه مش ظاهرة في الوظائف ولا الماركت بليس. وافق عشان تنشر وتوثّق الشركة، أو ارفض عشان تتلغي.',published_h:'الإعلانات المنشورة — الأدمن يقدر يشيل أي إعلان',published_p:'كل إعلان وظيفة أو ماكينة شغال دلوقتي. الشيل من هنا يخفيه من لوحة الوظائف / الماركت بليس على طول في التجربة دي.',approve:'موافقة وتوثيق الشركة',reject:'رفض',remove_ad:'شيل الإعلان',no_pending:'مفيش إعلانات مستنية موافقة دلوقتي.',no_published:'مفيش إعلانات منشورة للإدارة.',postad_p:'للشركات فقط. الوظائف تروح لوحة وظائف فارماندي نفسها. والماكينات تروح الماركت بليس (مكن بس، السعر بالدولار).',ad_type:'نوع الإعلان',ad_type_job:'إعلان وظيفة — تعيين',ad_type_machine:'ماركت بليس — ماكينة',ad_cond:'حالة الماكينة',company_name:'اسم الشركة',contact_label:'التواصل (إيميل أو تليفون)',ad_title:'عنوان الإعلان',ad_desc:'الوصف',ad_location:'المكان',ad_price:'السعر (دولار) — للماكينات فقط',ad_submit:'ابعت الإعلان',postad_hint:'جرّب في التجربة دي: اكتب اسم شركة جديدة عشان تشوف «بانتظار الموافقة»، وبعدين وافق عليها من قسم الموافقات تحت — وانشر تاني بنفس اسم الشركة وهتلاقيه نزل على طول كشركة موثقة.',pending_msg:'بانتظار الموافقة — شكراً لك. أول إعلان من الشركة دي مستني الأدمن يوثّق الشركة. الإعلان لسه مش ظاهر للجمهور. بعد الموافقة الشركة هتبقى موثقة وإعلاناتها الجاية هتنزل فوراً.',published_msg:'نزل على طول — شركتك موثقة، فالإعلان ده بقى ظاهر دلوقتي في القوائم العامة.',job_label:'وظيفة',machine_label:'ماكينة',
     hero_h:'كل ما تحتاجه صناعة الأدوية <em>في مكان واحد</em>',hero_p:'الماركت بليس أولاً: ماكينات الإنتاج المستعملة، والأسعار بالدولار — بالإضافة لأجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.',browse_machines:'تصفح الماكينات',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماكينات المستعملة في الماركت بليس، معروضة مباشرة من المصانع. كل كارت فيه الحالة والدولة.',feat_all:'عرض كل الماكينات',
     search_ph:'ابحث عن معدات أو ماركات أو ماكينات…',search:'بحث',stat_machines:'ماكينة مدرجة',stat_companies:'شركة',stat_countries:'دولة',
@@ -2412,13 +2471,15 @@ function itInit(){
 Object.assign(I18N.en,{qc_p:'QC laboratory and in-process control instruments, by country, brand and model.',qc_step_proc:'Test type',qc_search:'Search a brand or instrument',qc_proc_all:'All test types',qc_part_inst:'Complete instrument',qc_part_note:'This maker has no part list shown here, so only complete instruments are listed.',qc_official:'Official page',qc_none:'No brand or instrument matches your search.'});
 Object.assign(I18N.ar,{qc_p:'أجهزة معامل مراقبة الجودة وأجهزة التحكم أثناء التصنيع (IPC)، حسب الدولة والماركة والموديل.',qc_step_proc:'نوع الفحص',qc_search:'ابحث عن ماركة أو جهاز',qc_proc_all:'كل أنواع الفحص',qc_part_inst:'جهاز كامل',qc_part_note:'هذا المصنّع ليس له قائمة قطع معروضة هنا، فنعرض الأجهزة الكاملة فقط.',qc_official:'الصفحة الرسمية',qc_none:'مفيش ماركة أو جهاز مطابق لبحثك.'});
 Object.assign(I18N.en,{qc_dist_chip:'Authorized distributors',qc_dist_note:'Only distributors the brand itself names for Egypt. Each entry links to the brand page that says so.',qc_dist_site:'Distributor website',qc_dist_src:'Confirmed on the site of'});
-Object.assign(I18N.en,{plans_h:'Subscriptions',plans_p:'Yearly subscriptions for companies. Prices in Egyptian pounds.',nav_plans:'Subscriptions',plans_offer:'Launch offer for the first 100 companies: 30% off Normal, 50% off Premium and Plus, on the first period of the subscription.',plans_what_h:'What each subscription includes',plans_feature:'Feature',plans_cta:'Create a company profile',plans_cta_note:'Subscriptions are chosen after the company profile is created.'});
+Object.assign(I18N.en,{plans_h:'Subscriptions',plans_p:'Anyone can create an account and look around. Everything else needs a subscription.',nav_plans:'Subscriptions',plans_offer:'Basic is 500 EGP a year instead of 1,200 EGP. Premium is 10,000 EGP instead of 15,000 EGP, and Premium Plus is 20,000 EGP instead of 30,000 EGP.',plans_what_h:'What each subscription includes',plans_feature:'Feature',plans_cta:'Create a company profile',plans_cta_note:'You can also create a company profile first, then pick a plan.'});
+Object.assign(I18N.en,{plans_choose:'Choose',plans_choose_free:'Create a free account',plan_h:'Subscription request',plan_p:'Send this request and Pharmandi contacts you to arrange the subscription.',plan_nopay:'There is no online payment on the site yet. Nothing is charged now.',plan_f_name:'Your name',plan_f_co:'Company',plan_f_email:'Email',plan_f_phone:'Phone (WhatsApp)',plan_f_note:'Anything we should know? (optional)',plan_send:'Send request',plan_done_h:'Request sent',plan_done_p:'Pharmandi will contact you to arrange the subscription and payment.',plan_err:'The request was not sent. Try again.',plan_demo:'Demo only — not sent.',own_planreqs:'Subscription requests'});
 Object.assign(I18N.en,{api_h:'APIs & raw materials',api_p:'Search by material name, filter by country of manufacture, and request a quote.',api_draft:'Draft for review',api_sample_t:'Sample data',api_sample_note:'Manufacturer names and counts on this page are sample data, not real companies. The API names themselves are real.',api_sample_note_short:'Manufacturer entries on this page are sample data for the preview.',api_search_ph:'Search by API name, Arabic or English',api_index:'All APIs',api_rfq:'Request a quote',api_back:'All APIs',api_about:'About this API',api_by_country:'Suppliers by country',api_sample_chip:'sample',api_disc:'Pharmandi is an introduction and contact platform. It is not a party to any sale or contract.',api_no_sup:'No verified supplier in the register for this material yet.',sup_role:'Supplier',role_mfr:'Manufacturer',role_sup:'Supplier',rfq_dest:'This request goes to the Pharmandi inbox:',rfq_to:'To',rfq_cc:'Copy to',rfq_cc_note:'Pharmandi gets a copy so requests can be counted.',rfq_nomail:'address not collected yet',cert_legend:'Green: verified in an official register · Grey: not checked yet, or not found in the register we checked. Grey does not mean the company does not hold it. For GMP, green means the site was inspected for this substance, not a guarantee for the current batch.',deal_done:'Deal done',deal_none:'none yet',rate_speed:'Reply speed',rate_ease:'Ease of dealing',ask_mfr:'Ask the manufacturer',ask_sup:'Ask the supplier',deal_src:'Reported by buyers · preview, nothing is stored',dl_preview:'Preview only: nothing was saved.',api_qty:'Quantity',api_unit:'Unit',api_kg:'kg',api_ton:'ton',api_spec:'Spec / grade',api_src:'Source country',api_notes:'Notes',api_send:'Send request',api_sent:'Preview only: the request was not sent',api_close:'Close',api_all:'All countries',api_none:'No match. Try another spelling.',api_show_all:'Show all APIs',api_show_less:'Show less',rate_none:'No ratings yet',sup_details:'View details',sup_hide:'Hide details',fl_title:'Filters',fl_clear:'Clear',fl_show:'Show filters',fl_country:'Country',fl_cert:'Certificate',fl_role:'Role',mf_sup:'Suppliers',api_req:'Request supply',api_cat_all:'All sections',api_qual_all:'All qualifications',api_cat_api:'APIs',lay_label:'Layout',lay_v:'List',lay_2:'2 across',lay_3:'3 across',req_service:'Request service',det_show:'Details',det_hide:'Hide',fl_type:'Type',fl_region:'Production region',fl_qual:'Qualifications',fl_origin:'Country of origin',reg_asia:'Asia',reg_eu:'Europe',reg_na:'North America',reg_other:'Other'});
 Object.assign(I18N.en,{mc_api:'API',mc_checked:'Checked in the register',mc_claimed:'Per the company, not checked'});
 Object.assign(I18N.en,{mc_checked_no:'Checked in the register, nothing found'});
 Object.assign(I18N.en,{cd_cert:'Certificate',cd_status:'Status',cd_details:'Details',mc_claimed_short:'Claimed',cd_other:'Other registers'});
 Object.assign(I18N.ar,{qc_dist_chip:'الموزعون المعتمدون',qc_dist_note:'فقط الموزعون الذين تذكرهم الماركة نفسها في مصر. كل بند يرتبط بصفحة الماركة التي تذكره.',qc_dist_site:'موقع الموزّع',qc_dist_src:'مؤكد على موقع'});
-Object.assign(I18N.ar,{plans_h:'الاشتراكات',plans_p:'اشتراكات سنوية للشركات. الأسعار بالجنيه المصري.',nav_plans:'الاشتراكات',plans_offer:'عرض إطلاق لأول 100 شركة: خصم 30% على عادي، و50% على بريميوم وبلس، على أول فترة من الاشتراك.',plans_what_h:'كل اشتراك بياخد إيه',plans_feature:'الميزة',plans_cta:'اعمل ملف شركة',plans_cta_note:'الاشتراك بيتحدد بعد ما ملف الشركة يتعمل.'});
+Object.assign(I18N.ar,{plans_h:'الاشتراكات',plans_p:'أي حد يعمل حساب ويتفرج. والباقي كله محتاج اشتراك.',nav_plans:'الاشتراكات',plans_offer:'أساسي بـ 500 جنيه في السنة بدل 1,200 جنيه. وبريميوم 10,000 جنيه بدل 15,000 جنيه، وبريميوم بلس 20,000 جنيه بدل 30,000 جنيه.',plans_what_h:'كل اشتراك بياخد إيه',plans_feature:'الميزة',plans_cta:'اعمل ملف شركة',plans_cta_note:'أو اعمل ملف الشركة الأول وبعدين اختار الخطة.'});
+Object.assign(I18N.ar,{plans_choose:'اختر',plans_choose_free:'اعمل حساب مجاني',plan_h:'طلب اشتراك',plan_p:'ابعت الطلب وفارمادي هيكلمك علشان نرتب الاشتراك.',plan_nopay:'مفيش دفع أونلاين على الموقع لحد دلوقتي. مش هيتخصم منك أي حاجة دلوقتي.',plan_f_name:'اسمك',plan_f_co:'الشركة',plan_f_email:'الإيميل',plan_f_phone:'الموبايل (واتساب)',plan_f_note:'حاجة تحب تقولها؟ (اختياري)',plan_send:'ابعت الطلب',plan_done_h:'الطلب اتبعت',plan_done_p:'فارمادي هيكلمك علشان نرتب الاشتراك والدفع.',plan_err:'الطلب مابعتهوش. جرب تاني.',plan_demo:'ديمو فقط — مفيش إرسال.',own_planreqs:'طلبات الاشتراك'});
 Object.assign(I18N.en,{comp_copy:'Copy email',comp_copied:'Copied'});
 Object.assign(I18N.ar,{comp_copy:'انسخ الإيميل',comp_copied:'اتنسخ'});
 Object.assign(I18N.de,{comp_copy:'E-Mail kopieren',comp_copied:'Kopiert'});
@@ -2557,14 +2618,16 @@ Object.assign(I18N.ar,{
   priv_contact_p:'اكتب على pharmandi9@gmail.com، وكمان لو عايز تحذف سيرة.'
 });
 Object.assign(I18N.en,{
-  plans_p:'A free account to browse, or a yearly subscription. Prices in Egyptian pounds. There is no online checkout yet: subscriptions are set up with Pharmandi.',
-  plans_offer:'Basic is 500 EGP a year instead of 1,200 EGP. Premium and Plus are 50% off the first period.',
+  plans_p:'Anyone can create an account and look around. Everything else needs a subscription. Prices in Egyptian pounds; there is no online checkout yet, so subscriptions are set up with Pharmandi.',
+  plans_offer:'Basic is 500 EGP a year instead of 1,200 EGP. Premium is 10,000 EGP instead of 15,000 EGP, and Premium Plus is 20,000 EGP instead of 30,000 EGP.',
   plock_h:'Buying needs a subscription',
   plock_p:'A free account can browse the site. To buy machines, parts and supplies in the Marketplace and Supplies, take the Basic subscription or higher.',
   plock_cv_h:'Adding a CV needs a subscription',
   plock_cv_p:'A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened only by verified companies on Premium or Premium Plus.',
   plock_cta:'See subscriptions',
-  contact_us:'Contact us',
+  add_item:'Add your item',
+  pub_lock_h:'Publishing needs Premium Plus',
+  pub_lock_p:'Adding your own machine, instrument or supply item to the site is part of Premium Plus, 20,000 EGP a year. Premium opens everything on the site except the APIs, but publishing is Premium Plus only.',
   api_lock_h:'APIs are part of Premium Plus',
   api_lock_p:'The APIs and raw materials directory, with supplier contacts and quote requests, is included in Premium Plus.',
   api_lock_signin:'Sign in',
@@ -2572,14 +2635,16 @@ Object.assign(I18N.en,{
   plan_was:'List price'
 });
 Object.assign(I18N.ar,{
-  plans_p:'حساب مجاني تتصفح بيه، أو اشتراك سنوي. الأسعار بالجنيه المصري. مفيش دفع أونلاين لسه: الاشتراكات بتتعمل مع فارماندي.',
-  plans_offer:'أساسي بـ 500 جنيه في السنة بدل 1,200 جنيه. وبريميوم وبلس عليهم 50% خصم على أول فترة.',
+  plans_p:'أي حد يعمل حساب ويتفرج. والباقي كله محتاج اشتراك. الأسعار بالجنيه المصري، ومفيش دفع أونلاين لسه، فالاشتراك بيتظبط مع فارمادي.',
+  plans_offer:'أساسي بـ 500 جنيه في السنة بدل 1,200 جنيه. وبريميوم 10,000 جنيه بدل 15,000 جنيه، وبريميوم بلس 20,000 جنيه بدل 30,000 جنيه.',
   plock_h:'الشراء محتاج اشتراك',
   plock_p:'الحساب المجاني بيتصفح الموقع بس. عشان تشتري ماكينات أو قطع أو مستلزمات من السوق والمستلزمات، خد اشتراك أساسي أو أعلى.',
   plock_cv_h:'رفع السيرة محتاج اشتراك',
   plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها بس الشركات المتحقق منها على بريميوم أو بريميوم بلس.',
   plock_cta:'شوف الاشتراكات',
-  contact_us:'كلمنا',
+  add_item:'أضف صنفك',
+  pub_lock_h:'النشر محتاج بريميوم بلس',
+  pub_lock_p:'إضافة ماكينتك أو جهازك أو صنفك على الموقع جزء من بريميوم بلس، 20,000 جنيه في السنة. بريميوم بيفتح كل حاجة على الموقع ما عدا APIs، لكن النشر لبريميوم بلس بس.',
   api_lock_h:'APIs جزء من بريميوم بلس',
   api_lock_p:'دليل الـ APIs والمواد الخام، مع بيانات تواصل الموردين وطلب عروض السعر، داخل في بريميوم بلس.',
   api_lock_signin:'سجّل دخول',
@@ -2945,7 +3010,17 @@ var userAds=[]; var adSeq=1;
 var removedSeed={}; // keys like 'market-0','job-2'
 function normCo(s){ return (s||'').trim().toLowerCase(); }
 function isVerified(name){ return !!verifiedCompanies[normCo(name)]; }
-function verifiedBadge(name){ return isVerified(name) ? ' <span class="verified-badge">✓ '+t('verified')+'</span>' : ''; }
+var companyPlans={};
+function planOf(name){ return companyPlans[normCo(name)] || ''; }
+function setCompanyPlan(name,plan){ if(!name) return; if(plan) companyPlans[normCo(name)]=plan; else delete companyPlans[normCo(name)]; }
+function verifiedBadge(name){
+  if(!isVerified(name)) return '';
+  var pl=planOf(name);
+  if(pl!=='premium' && pl!=='plus') return '';
+  var cls=pl==='plus'?'vb-plus':'vb-premium';
+  var tip=pl==='plus'?t('vb_plus'):t('vb_premium');
+  return ' <span class="vseal '+cls+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg></span>';
+}
 function monoFrom(name){ var p=(name||'?').trim().split(/\s+/); var m=''; for(var i=0;i<p.length&&i<2;i++) m+=p[i].charAt(0).toUpperCase(); return m||'?'; }
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -3199,7 +3274,7 @@ function renderCompanies(){
     if(!c.email && !c.email2 && !c.contact && !c.careers) links+='<span class="co-none">'+t('comp_noemail')+'</span>';
     if(c.contact) links+='<a href="'+esc(c.contact)+'" target="_blank" rel="noopener">'+IE+t('comp_contact')+'</a>';
     if(c.careers) links+='<a href="'+esc(c.careers)+'" target="_blank" rel="noopener">'+IE+t('comp_apply')+'</a>';
-    html+='<article class="card co-card"><div class="bd"><h3>'+esc(title)+'</h3><span class="co-sub">'+esc(sub)+'</span>'+
+    html+='<article class="card co-card"><div class="bd"><h3>'+esc(title)+verifiedBadge(c.en)+'</h3><span class="co-sub">'+esc(sub)+'</span>'+
       '<div class="co-loc"><img src="flags/'+c.code+'.svg" alt="" />'+esc(LANG==='ar'?c.country+' · '+c.city:ctry(c)+' · '+c.cityEn)+'</div>'+
       '<div class="co-links">'+links+'</div></div></article>';
   });
@@ -4199,6 +4274,26 @@ document.getElementById('sl-files').addEventListener('change', async function(){
       slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
   slRender();
 });
+function canPublish(){ return myAcct().plan==='plus'; }
+function showPublishLock(){
+  document.getElementById('plock-title').textContent=t('pub_lock_h');
+  document.getElementById('plock-p').textContent=t('pub_lock_p');
+  planLockDlg.showModal();
+}
+function openSellFor(sec){
+  var cat=document.getElementById('sl-cat'), se=document.getElementById('sl-section');
+  if(cat && sec==='supplies') cat.value='part';
+  if(se) se.value=sec||'';
+  document.getElementById('sell-title').textContent=t('add_item')+' — '+t(sec==='production'?'prod_h':(sec==='quality'?'qual_h':'sup_h'));
+  document.getElementById('sell-done').style.display='none';
+  sellDlg.showModal();
+}
+var itemBtns=document.querySelectorAll('.open-item');
+for(var ib=0;ib<itemBtns.length;ib++) itemBtns[ib].addEventListener('click', function(){
+  if(!ACCT){ openSignin('signin'); return; }
+  if(!canPublish()){ showPublishLock(); return; }
+  openSellFor(this.getAttribute('data-item'));
+});
 var sellBtns=document.querySelectorAll('.open-sell');
 for(var sb=0;sb<sellBtns.length;sb++) sellBtns[sb].addEventListener('click', function(){
   if(!ACCT){ openSignin('signin'); return; } document.getElementById('sell-done').style.display='none'; sellDlg.showModal();
@@ -4208,7 +4303,7 @@ document.getElementById('sell-form').addEventListener('submit', function(e){
   var err=document.getElementById('sl-photo-err'), m=document.getElementById('sell-done');
   err.textContent='';
   var pr=document.getElementById('sl-price').value, company=document.getElementById('sl-company').value.trim();
-  var ad={id:adSeq++, kind:'machine', cat:document.getElementById('sl-cat').value, cond:document.getElementById('sl-cond').value, company:company, contact:document.getElementById('sl-contact').value.trim(), title:document.getElementById('sl-title').value.trim(), desc:document.getElementById('sl-desc').value.trim(), location:document.getElementById('sl-location').value.trim(), price:pr?+pr:null, cur:document.getElementById('sl-cur').value, images:slImgs.slice(), logo:null, status: isVerified(company)?'published':'pending', owner:ACCT?ACCT.email:''};
+  var ad={id:adSeq++, kind:'machine', section:(document.getElementById('sl-section')||{}).value||'', cat:document.getElementById('sl-cat').value, cond:document.getElementById('sl-cond').value, company:company, contact:document.getElementById('sl-contact').value.trim(), title:document.getElementById('sl-title').value.trim(), desc:document.getElementById('sl-desc').value.trim(), location:document.getElementById('sl-location').value.trim(), price:pr?+pr:null, cur:document.getElementById('sl-cur').value, images:slImgs.slice(), logo:null, status: isVerified(company)?'published':'pending', owner:ACCT?ACCT.email:''};
   m.style.display='block';
   var self=this;
   if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id;
@@ -4354,7 +4449,7 @@ function renderApiGate(){
   lock.className='api-lock';
   lock.innerHTML='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('api_lock_h'))+'</h3><p>'+esc(t('api_lock_p'))+'</p><div class="cv-act">'+
     (ACCT?'':'<button class="btn" type="button" data-cv-signin="1">'+esc(t('api_lock_signin'))+'</button>')+
-    '<a class="btn ghost" href="mailto:pharmandi9@gmail.com">'+esc(t('contact_us'))+'</a></div></div>';
+    '<a class="btn ghost" href="#plans">'+esc(t('api_lock_cta'))+'</a></div></div>';
   wrap.insertBefore(lock,wrap.firstChild);
   wrap.classList.add('api-locked');
 }
@@ -4362,7 +4457,7 @@ var CV_LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function cvLockCard(){
   var h='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('cvs_lock_h'))+'</h3><p>'+esc(t('cvs_lock_p'))+'</p><div class="cv-act">';
   if(!ACCT) h+='<button class="btn" type="button" data-cv-signin="1">'+esc(t('cvs_lock_signin'))+'</button>';
-  h+='<a class="btn ghost" href="mailto:pharmandi9@gmail.com">'+esc(t('contact_us'))+'</a></div><p class="mini">'+esc(t('cvs_lock_note'))+'</p></div>';
+  h+='<a class="btn ghost" href="#plans">'+esc(t('cvs_lock_plans'))+'</a></div><p class="mini">'+esc(t('cvs_lock_note'))+'</p></div>';
   return h;
 }
 function cvMine(){
@@ -4494,7 +4589,7 @@ function openCvForm(){
   cvDlg.showModal();
 }
 function cvInit(){
-  var o=document.getElementById('cv-open'); if(o) o.addEventListener('click', function(){ if(!ACCT){ openSignin('signin'); return; } if(!hasPaidPlan()){ showPlanLock('cv'); return; } openCvForm(); });
+  var o=document.getElementById('cv-open'); if(o) o.addEventListener('click', function(){ if(!ACCT){ openSignin('signin'); return; } openCvForm(); });
   var map={'cv-f-gov':'gov','cv-f-qual':'qual','cv-f-exp':'exp'};
   for(var id in map){ (function(k){ var s=document.getElementById(id); if(s) s.addEventListener('change', function(){ cvF[k]=this.value; renderCvs(); }); })(map[id]); }
   var clr=document.getElementById('cv-clear');
@@ -4515,6 +4610,17 @@ function cvInit(){
     e.preventDefault();
     var note=document.getElementById('cv-file-note');
     if(!cvFile){ note.textContent=t('cvs_file_need'); note.style.color='#b42318'; document.getElementById('cv-file').scrollIntoView({block:'center'}); return; }
+    if(!hasPaidPlan()){
+      var dd=document.getElementById('cv-done');
+      document.getElementById('cv-form').style.display='none';
+      dd.style.display='block';
+      dd.innerHTML='<div class="cv-lock" style="border:0;padding:4px 0">'+CV_LOCK_SVG+'<h3>'+esc(t('cvpay_h'))+'</h3><p>'+esc(t('cvpay_p'))+'</p>'+
+        '<div class="cv-act"><a class="btn" id="cvpay-go" href="'+(document.getElementById('plans')?'#plans':'mailto:pharmandi9@gmail.com')+'">'+esc(t('cvpay_cta'))+'</a>'+
+        '<button class="btn ghost" type="button" id="cvpay-back">'+esc(t('cvpay_back'))+'</button></div></div>';
+      document.getElementById('cvpay-go').addEventListener('click', function(){ cvDlg.close(); });
+      document.getElementById('cvpay-back').addEventListener('click', function(){ dd.style.display='none'; dd.innerHTML=''; document.getElementById('cv-form').style.display='block'; });
+      return;
+    }
     var qv=document.getElementById('cv-qual').value;
     var rec={ id:'cv-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), ts:Date.now(),
       name:document.getElementById('cv-name').value.trim(),
@@ -4712,6 +4818,7 @@ function showAccount(acct, remember){
   document.getElementById('acct-name').textContent=acct.name; document.getElementById('acct-big').textContent=(acct.initial||acct.name.charAt(0)||'M').toUpperCase(); document.getElementById('acct-email').textContent=acct.email;
   document.getElementById('cart-btn').style.display='inline-flex';
   refreshAcct(); refreshCards(); if(window.cvLoad) cvLoad();
+  if(window.planAfterSignin){ var _pp=window.planAfterSignin; window.planAfterSignin=null; openPlanDlg(_pp); }
 }
 function signOut(){ if(BE){ BE.signOut(); return; } uiSignOut(); }
 function uiSignOut(){
@@ -4930,6 +5037,15 @@ function renderAdminInbox(){
       return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+fmtDate(r.ts)+'</h4><p>'+esc((r.items||[]).join(', '))+'</p></div><div class="admin-actions">'+rmBtn('requests',r.id)+'</div></div>';
     }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
   }).catch(function(){});
+  var pl=document.getElementById('planreqs-list');
+  if(pl){
+    BE.listAll('plan_requests').then(function(l){
+      document.getElementById('planreqs-count').textContent=l.length;
+      pl.innerHTML = l.length? l.map(function(r){
+        return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(r.planName||r.plan||'')+'</h4><p><b>'+esc(r.company||'')+'</b> · '+esc(r.name||'')+' · '+fmtDate(r.ts)+'</p><p class="mini">'+esc(r.email||'')+' · '+esc(r.phone||'')+(r.note?' · '+esc(r.note):'')+'</p></div><div class="admin-actions">'+rmBtn('plan_requests',r.id)+'</div></div>';
+      }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
+    }).catch(function(){});
+  }
 }
 function rmBtn(col,id){ return '<button class="btn small danger" data-rm="'+col+'" data-id="'+esc(id||'')+'">'+t('own_rm')+'</button>'; }
 document.addEventListener('click',function(e){
@@ -5038,10 +5154,136 @@ function layLabels(){ var tgs=document.querySelectorAll('.lay-toggle'); for(var 
   var _rq=renderQC; renderQC=function(){ _rq.apply(this,arguments); LAYOUTS.forEach(function(L){ if(L.key==='quality') layApply(L); }); };
   var _al=applyLang; applyLang=function(){ _al(); layLabels(); LAYOUTS.forEach(layApply); };
 })();
+
+/* ================= PLANS ================= */
+var PLANS=[
+ {id:'basic',feat:true,
+  name:{en:'Basic',ar:'أساسي'},tag:{en:'Request and buy',ar:'اطلب واشتري'},
+  price:{en:'500 EGP',ar:'500 جنيه'},was:{en:'1,200 EGP',ar:'1,200 جنيه'},per:{en:'per year',ar:'في السنة'},
+  aud:{en:'A company that buys machines, spare parts and supplies through the site, and wants its CV on file.',
+       ar:'شركة بتشتري ماكينات وقطع غيار ومستلزمات من الموقع، وعايزة سيرتها الذاتية تكون محفوظة.'},
+  list:{en:['Buy in Marketplace and Supplies, and request quotes','Upload your own CV, so verified companies on Premium and Premium Plus can find you','Your company profile with contact details'],
+        ar:['تشتري من السوق والمستلزمات وتطلب عروض سعر','ترفع سيرتك الذاتية، فتشوفها الشركات الموثقة على بريميوم وبريميوم بلس','ملف شركتك وبيانات التواصل']},
+  note:{en:'Everything else stays closed: publishing, other companies\u2019 CVs and the APIs section.',
+        ar:'والباقي مقفول: النشر، وسير الشركات التانية، وقسم APIs.'}},
+ {id:'premium',feat:false,
+  name:{en:'Premium',ar:'بريميوم'},tag:{en:'Most chosen',ar:'الأكثر طلبًا'},
+  price:{en:'10,000 EGP',ar:'10,000 جنيه'},was:{en:'15,000 EGP',ar:'15,000 جنيه'},per:{en:'per year',ar:'في السنة'},
+  aud:{en:'A company that wants the whole site open and wants to read the CVs of candidates.',
+       ar:'شركة عايزة الموقع كله مفتوح وتقرا سير المتقدمين.'},
+  list:{en:['Everything in Basic','Everything on the site open to read: Production, Quality and Supplies','CVs of candidates, for verified companies only'],
+        ar:['كل حاجة في أساسي','كل حاجة على الموقع مفتوحة للقراءة: الإنتاج والجودة والمستلزمات','سير المتقدمين، للشركات الموثقة بس']},
+  note:{en:'Publishing your own items and the APIs section are not included.',ar:'النشر وقسم APIs مش داخلين.'}},
+ {id:'plus',feat:false,
+  name:{en:'Premium Plus',ar:'بريميوم بلس'},tag:{en:'Everything',ar:'الكامل'},
+  price:{en:'20,000 EGP',ar:'20,000 جنيه'},was:{en:'30,000 EGP',ar:'30,000 جنيه'},per:{en:'per year',ar:'في السنة'},
+  aud:{en:'A company that wants everything, including the APIs, and wants its ads made for it.',
+       ar:'شركة عايزة كل حاجة، بما فيها APIs، وتعمل لها إعلاناتها.'},
+  list:{en:['Everything in Premium','Publish your own items in Production, Quality and Supplies','The APIs section','Upload whatever you want: products, machines, photos','Ads made for you on the site'],
+        ar:['كل حاجة في بريميوم','انشر أصنافك في الإنتاج والجودة والمستلزمات','قسم APIs','ترفع اللي انت عايزه: منتجات وماكينات وصور','إعلانات معمولة لك على الموقع']},
+  note:{en:'Pharmandi\u2019s team writes and places the ads for you.',ar:'فريق فارمادي بيكتب الإعلانات ويحطها لك.'}}
+];
+var PLANROWS=[
+ {l:{en:'Buy in Marketplace and Supplies, and request quotes',ar:'تشتري من السوق والمستلزمات وتطلب عروض سعر'},v:[true,true,true]},
+ {l:{en:'Your company profile with contact details',ar:'ملف شركتك وبيانات التواصل'},v:[true,true,true]},
+ {l:{en:'Upload your own CV',ar:'ترفع سيرتك الذاتية'},v:[true,true,true]},
+ {l:{en:'Everything on the site open to read (Production, Quality, Supplies)',ar:'كل حاجة على الموقع مفتوحة للقراءة (الإنتاج والجودة والمستلزمات)'},v:[false,true,true]},
+ {l:{en:'Publish your own items in Production, Quality and Supplies',ar:'انشر أصنافك في الإنتاج والجودة والمستلزمات'},v:[false,false,true]},
+ {l:{en:'CVs of candidates, for verified companies only',ar:'سير المتقدمين، للشركات الموثقة بس'},v:[false,true,true]},
+ {l:{en:'The APIs section',ar:'قسم APIs'},v:[false,false,true]},
+ {l:{en:'Upload products, machines and photos',ar:'ترفع منتجات وماكينات وصور'},v:[false,false,true]},
+ {l:{en:'Ads made for you on the site',ar:'إعلانات معمولة لك على الموقع'},v:[false,false,true]}
+];
+function renderPlans(){
+  var L=(typeof LANG!=='undefined' && LANG==='ar')?'ar':'en';
+  var grid=document.getElementById('pl-grid'); if(!grid) return;
+  var h='';
+  PLANS.forEach(function(p){
+    h+='<article class="pl-card'+(p.feat?' feat':'')+'">'
+      +'<span class="pl-tag">'+esc(p.tag[L])+'</span>'
+      +'<h3 class="pl-name">'+esc(p.name[L])+'</h3>'
+      +'<p class="pl-price">'+(p.was?'<s class="pl-was" title="'+esc(t('plan_was'))+'">'+esc(p.was[L])+'</s> ':'')+esc(p.price[L])+'<small>'+esc(p.per[L])+'</small></p>'
+      +'<p class="pl-aud">'+esc(p.aud[L])+'</p>'
+      +'<ul class="pl-list">'+p.list[L].map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>'
+      +'<p class="pl-note">'+esc(p.note[L])+'</p>'
+      +'<button type="button" class="btn'+(p.id==='free'?' ghost':'')+' pl-choose" data-plan="'+esc(p.id)+'">'+esc(p.id==='free'?t('plans_choose_free'):(t('plans_choose')+' '+p.name[L]))+'</button></article>';
+  });
+  grid.innerHTML=h;
+  var box=document.getElementById('pl-tbl');
+  if(box){
+    var PAID=PLANS.filter(function(p){ return p.id!=='free'; });
+    var head='<thead><tr><th>'+esc(t('plans_feature'))+'</th>'+PAID.map(function(p){ return '<th>'+esc(p.name[L])+'</th>'; }).join('')+'</tr></thead>';
+    var body='<tbody>';
+    PLANROWS.forEach(function(r){
+      body+='<tr><td>'+esc(r.l[L])+'</td>';
+      r.v.forEach(function(c){
+        if(c===true) body+='<td class="y">\u2713</td>';
+        else if(c===false) body+='<td class="n">\u2014</td>';
+        else body+='<td>'+esc(c[L])+'</td>';
+      });
+      body+='</tr>';
+    });
+    body+='</tbody>';
+    box.innerHTML='<div class="pl-tw"><table class="pl-tbl">'+head+body+'</table></div>';
+  }
+  var of=document.getElementById('pl-offer'); if(of) of.textContent=t('plans_offer');
+}
+(function(){ var _a=applyLang; applyLang=function(){ _a(); renderPlans(); }; })();
+renderPlans();
+
+/* ================= PLAN REQUESTS (preview) ================= */
+function planName(id){
+  var L=(typeof LANG!=='undefined' && LANG==='ar')?'ar':'en';
+  var out=id;
+  PLANS.forEach(function(x){ if(x.id===id) out=x.name[L]; });
+  return out;
+}
+function openPlanDlg(id){
+  var dlg=document.getElementById('plan-dlg'), f=document.getElementById('plan-form');
+  if(!dlg||!f) return;
+  f.reset(); f.style.display='block';
+  document.getElementById('plan-id').value=id;
+  document.getElementById('plan-dlg-title').textContent=t('plan_h')+' — '+planName(id);
+  var d=document.getElementById('plan-done'); d.style.display='none'; d.innerHTML='';
+  if(ACCT){ document.getElementById('plan-name').value=ACCT.name||''; document.getElementById('plan-email').value=ACCT.email||''; }
+  dlg.showModal();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.pl-choose'); if(!b) return;
+  var id=b.getAttribute('data-plan');
+  if(id==='free'){ window.planAfterSignin=null; if(!ACCT){ openSignin('signup'); } else { location.hash='#companies'; } return; }
+  if(!ACCT){ window.planAfterSignin=id; openSignin('signin'); return; }
+  openPlanDlg(id);
+});
+(function(){
+  var f=document.getElementById('plan-form'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var id=document.getElementById('plan-id').value;
+    var rec={plan:id,planName:planName(id),
+      name:document.getElementById('plan-name').value.trim(),
+      company:document.getElementById('plan-co').value.trim(),
+      email:document.getElementById('plan-email').value.trim(),
+      phone:document.getElementById('plan-phone').value.trim(),
+      note:document.getElementById('plan-note').value.trim(),
+      status:'new',ts:Date.now()};
+    var btn=this.querySelector('button[type=submit]'); btn.disabled=true;
+    var done=document.getElementById('plan-done');
+    var show=function(ok,head,body){
+      btn.disabled=false;
+      document.getElementById('plan-form').style.display='none';
+      done.style.display='block';
+      done.innerHTML='<div style="text-align:center;padding:6px 0"><b style="display:block;font-size:1.05rem;margin-bottom:6px">'+esc(head)+'</b><p class="mini">'+esc(body||'')+'</p></div>';
+    };
+    if(!BE||!ACCT){ show(false,t('plan_demo'),''); return; }
+    BE.addPlanRequest(ACCT.uid,rec).then(function(){ show(true,t('plan_done_h'),t('plan_done_p')); })
+      .catch(function(){ show(false,t('plan_err'),''); });
+  });
+})();
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
 /* ================= VIEWS (one section at a time) ================= */
-var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','owner'];
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','plans','owner'];
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);
@@ -5103,6 +5345,7 @@ showView();
     getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
     addRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'requests'),Object.assign({},r,{requesterUid:uid})); },
+    addPlanRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'plan_requests'),Object.assign({},r,{requesterUid:uid})); },
     addApplication:function(uid,r){ return fs.addDoc(fs.collection(db,'applications'),Object.assign({},r,{applicantUid:uid})); },
     addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs')); b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv); await b.commit(); return ref.id; },
     listCvs:async function(){ var l=rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('status','==','approved'),fs.limit(100)))); return l.sort(function(a,b){return (b.ts||0)-(a.ts||0);}); },
