@@ -1179,6 +1179,7 @@
   .cv-lock .cv-act{justify-content:center;margin-top:16px}
   .cv-lock .mini{margin-top:12px;max-width:640px}
   .cv-mine{margin:0 0 16px}
+  .cv-notice{background:var(--teal-soft);color:var(--teal-deep);border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.55;font-weight:600;margin:12px 0 4px}
   .cv-mine-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;background:var(--teal-soft);padding:12px 16px}
   .cv-mine-in b{display:block;font-size:.95rem}
   .cv-mine-in .mini{display:block}
@@ -1623,7 +1624,6 @@
     <nav>
       <a href="#about" data-i18n="about_h">About us</a>
       <a href="#contact" data-i18n="contact_h">Contact us</a>
-      <a href="#privacy" data-i18n="priv_h">Privacy</a>
     </nav>
   </div>
   <div class="wrap foot-bar"><small>&copy; 2026 Pharmandi</small></div>
@@ -1910,7 +1910,7 @@
         <button class="btn ghost small" type="button" id="cv-file-clear" style="display:none" data-i18n="pj_remove">Remove</button>
         <span class="mini" id="cv-file-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
       </div>
-      <p class="mini" data-i18n="cvs_form_priv">Your phone and email are not shown in the public list. A signed-in company can open them to contact you and can download the CV you attach.</p>
+      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only companies verified by Pharmandi on Premium or Premium Plus. Nobody else can open it, not the public and not other plans. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we delete the entry and the file.</p>
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
     </form>
     <div class="done-msg" id="cv-done" style="margin-top:16px;display:none"></div>
@@ -2529,7 +2529,7 @@ Object.assign(I18N.en,{
   cvs_p:'Add your CV once, and verified companies on Pharmandi Premium plans can find you. Open to pharmacy, science and commerce graduates and any other qualification.',
   cvs_priv:'CVs are not public. Only companies verified by Pharmandi with a Premium or Premium Plus subscription can open the list, the contact details and the CV files.',
   cvs_priv_link:'How we handle CVs',
-  cvs_form_priv:'Your CV is not public. Only companies verified by Pharmandi with a Premium or Premium Plus subscription can open it, and you can remove it from the CVs page at any time.',
+  cvs_form_priv:'Who can see this: only companies verified by Pharmandi on Premium or Premium Plus. Nobody else can open it, not the public and not other plans. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we delete the entry and the file.',
   cvs_saved_be:'Saved. Verified Premium companies can now find your CV.',
   cvs_lock_h:'CVs are for verified companies on Premium and Premium Plus',
   cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. Only a company we have verified, with a Premium or Premium Plus subscription, can open this list, the contact details and the CV files. They are not public, and they are not shown to other plans.',
@@ -2559,7 +2559,7 @@ Object.assign(I18N.ar,{
   cvs_p:'ارفع سيرتك الذاتية مرة واحدة، والشركات المتحقق منها على اشتراكات بريميوم تلاقيك. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',
   cvs_priv:'السير الذاتية مش عامة. بس الشركات المتحقق منها على فارماندي واللي عندها اشتراك بريميوم أو بريميوم بلس تقدر تفتح القايمة وبيانات التواصل وملفات السير.',
   cvs_priv_link:'بنعالج السير إزاي',
-  cvs_form_priv:'سيرتك مش عامة. بس الشركات المتحقق منها على فارماندي واللي عندها اشتراك بريميوم أو بريميوم بلس تقدر تفتحها، وتقدر تحذفها من صفحة السير الذاتية في أي وقت.',
+  cvs_form_priv:'مين يشوف ده: بس الشركات اللي فارماندي متحقق منها واللي على بريميوم أو بريميوم بلس. غير كده مفيش حد يقدر يفتحها، لا الجمهور ولا باقي الاشتراكات. فريق فارماندي يقدر يفتحها للمراجعة أو لو في مشكلة. عشان تشيلها: سجل دخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو ابعت لـ pharmandi9@gmail.com وإحنا بنحذف البيانات والملف.',
   cvs_saved_be:'اتحفظت. الشركات المتحقق منها على بريميوم تقدر تلاقي سيرتك دلوقتي.',
   cvs_lock_h:'السير الذاتية للشركات المتحقق منها على بريميوم وبريميوم بلس',
   cvs_lock_p:'المتقدمين بيبعتوا سيرهم لفارماندي، مش للإنترنت المفتوح. بس الشركة اللي إحنا متحققين منها واللي عندها اشتراك بريميوم أو بريميوم بلس تقدر تفتح القايمة وبيانات التواصل وملفات السير. مش عامة، ومش بتظهر لباقي الاشتراكات.',
@@ -2586,12 +2586,12 @@ Object.assign(I18N.ar,{
   priv_contact_p:'اكتب على pharmandi9@gmail.com، وكمان لو عايز تحذف سيرة.'
 });
 Object.assign(I18N.en,{
-  plans_p:'A free account to browse, or a yearly subscription. Prices in Egyptian pounds.',
+  plans_p:'A free account to browse, or a yearly subscription. Prices in Egyptian pounds. There is no online checkout yet: subscriptions are set up with Pharmandi.',
   plans_offer:'Basic is 500 EGP a year instead of 1,200 EGP. Premium and Plus are 50% off the first period.',
   plock_h:'Buying needs a subscription',
   plock_p:'A free account can browse the site. To buy machines, parts and supplies in the Marketplace and Supplies, take the Basic subscription or higher.',
   plock_cv_h:'Adding a CV needs a subscription',
-  plock_cv_p:'A free account can browse the site. To put your CV on Pharmandi you need a paid subscription. CVs are opened only by verified companies on Premium or Premium Plus.',
+  plock_cv_p:'A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened only by verified companies on Premium or Premium Plus.',
   plock_cta:'See subscriptions',
   api_lock_h:'APIs are part of Premium Plus',
   api_lock_p:'The APIs and raw materials directory, with supplier contacts and quote requests, is included in Premium Plus.',
@@ -2600,12 +2600,12 @@ Object.assign(I18N.en,{
   plan_was:'List price'
 });
 Object.assign(I18N.ar,{
-  plans_p:'حساب مجاني تتصفح بيه، أو اشتراك سنوي. الأسعار بالجنيه المصري.',
+  plans_p:'حساب مجاني تتصفح بيه، أو اشتراك سنوي. الأسعار بالجنيه المصري. مفيش دفع أونلاين لسه: الاشتراكات بتتعمل مع فارماندي.',
   plans_offer:'أساسي بـ 500 جنيه في السنة بدل 1,200 جنيه. وبريميوم وبلس عليهم 50% خصم على أول فترة.',
   plock_h:'الشراء محتاج اشتراك',
   plock_p:'الحساب المجاني بيتصفح الموقع بس. عشان تشتري ماكينات أو قطع أو مستلزمات من السوق والمستلزمات، خد اشتراك أساسي أو أعلى.',
   plock_cv_h:'رفع السيرة محتاج اشتراك',
-  plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج اشتراك مدفوع. والسير بتفتحها بس الشركات المتحقق منها على بريميوم أو بريميوم بلس.',
+  plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها بس الشركات المتحقق منها على بريميوم أو بريميوم بلس.',
   plock_cta:'شوف الاشتراكات',
   api_lock_h:'APIs جزء من بريميوم بلس',
   api_lock_p:'دليل الـ APIs والمواد الخام، مع بيانات تواصل الموردين وطلب عروض السعر، داخل في بريميوم بلس.',
@@ -4204,6 +4204,13 @@ function fillJobSelects(){
 /* ===== Photo/CV uploads to Cloudflare R2 via the pharmandi-upload worker ===== */
 var UPLOAD_URL='https://pharmandi-upload.pharmandi9.workers.dev';
 function uploadToR2(blob, kind, name){ return Promise.resolve(window.BE&&BE.token?BE.token():null).then(function(tok){ var h={'Content-Type':blob.type||'application/octet-stream','X-Kind':kind,'X-File-Name':name||'file'}; if(tok) h.Authorization='Bearer '+tok; return fetch(UPLOAD_URL+'/upload',{method:'POST',headers:h,body:blob}); }).then(function(r){ if(!r.ok) throw new Error('upload failed'); return r.json(); }).then(function(j){ if(!j.ok) throw new Error(j.error||'upload failed'); return j.url; }); }
+function deleteCvFile(url){
+  if(!url || !window.BE || !BE.token) return Promise.resolve(false);
+  if(url.indexOf(UPLOAD_URL+'/file/cv/')!==0) return Promise.resolve(false);
+  return Promise.resolve(BE.token()).then(function(tok){
+    return fetch(url,{method:'DELETE',headers:tok?{Authorization:'Bearer '+tok}:{}});
+  }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+}
 function dataUrlToBlob(u){ var a=u.split(','), m=(a[0].match(/:(.*?);/)||[,'application/octet-stream'])[1], b=atob(a[1]), n=new Uint8Array(b.length); for(var i=0;i<b.length;i++) n[i]=b.charCodeAt(i); return new Blob([n],{type:m}); }
 var pjLogo=null;
 function clearPjLogo(){ pjLogo=null; var f=document.getElementById('pa-logo'); f.value=''; document.getElementById('pa-logo-prev').style.display='none'; document.getElementById('pa-logo-clear').style.display='none'; }
@@ -4441,7 +4448,10 @@ function cvRemove(btn){
     setTimeout(function(){ if(btn.isConnected){ btn.removeAttribute('data-armed'); btn.textContent=t('cvs_mine_rm'); } },5000);
     return;
   }
-  if(BE&&BE.deleteCv){ BE.deleteCv(c.id).then(function(){ cvLoad(); }).catch(function(){ renderCvs(); }); return; }
+  if(BE&&BE.deleteCv){
+    deleteCvFile(c.cvUrl).then(function(){ return BE.deleteCv(c.id); }).then(function(){ cvLoad(); }).catch(function(){ renderCvs(); });
+    return;
+  }
   var l=cvStore().filter(function(x){ return x.id!==c.id; }); lsSet('pm_cvs',l); CVS=l; renderCvs();
 }
 function renderCvs(){
@@ -4582,7 +4592,7 @@ function cvInit(){
     };
     if(BE){
       uploadToR2(cvFile.file,'cv',cvFile.name)
-        .then(function(u){ rec.cvUrl=u||''; return BE.addCv(cvPublic(rec),{email:rec.email,phone:rec.phone,cvName:rec.cvName,cvUrl:rec.cvUrl,ts:rec.ts}); })
+        .then(function(u){ rec.cvUrl=u||''; return BE.addCv(cvPublic(rec),{applicantUid:rec.applicantUid,email:rec.email,phone:rec.phone,cvName:rec.cvName,cvUrl:rec.cvUrl,ts:rec.ts}); })
         .then(function(){ show(true,t('cvs_saved_be')); })
         .catch(function(){ show(false,t('cvs_err')); });
     } else {
