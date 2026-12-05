@@ -1,5 +1,5 @@
 rules_version = '2';
-// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-02. Rules tested in the emulator (see test.mjs).
+// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-02; updated 2026-12-05 (subscriptions, CVs) and 2026-12-06 (plan_requests). Rules tested in the emulator (see test.mjs).
 // Admin = a signed-in, email-verified account whose UID has a document in /admins (created by hand in the console).
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -103,7 +103,7 @@ service cloud.firestore {
       allow delete: if isSelf(resource.data.requesterUid) || isAdmin();
     }
 
-    // Subscription requests (preview): a signed-in user asks for a plan. No payment is taken on the site.
+    // Subscription requests (deployed 2026-12-06): a signed-in user asks for a plan. No payment is taken on the site.
     match /plan_requests/{reqId} {
       function okPlan(d) {
         return d.keys().hasOnly(['plan','planName','name','company','email','phone','note','status','ts','requesterUid'])
@@ -140,7 +140,7 @@ service cloud.firestore {
     // Verified companies list: public read, admin write.
     match /companies/{key} { allow read: if true; allow write: if isAdmin(); }
 
-    // ---- Subscriptions and CVs (draft, not deployed) ----
+    // ---- Subscriptions and CVs (deployed 2026-12-05) ----
     // accounts/{uid} holds the plan a user is on: 'free' (the default), 'basic', 'premium' or
     // 'plus', plus verified:true for a company we checked by hand. Console only, like /admins:
     // nothing on the site can give itself a plan. The site reads its own row to show or hide
