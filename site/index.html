@@ -1231,7 +1231,6 @@
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#cvs" data-i18n="nav_cvs">CVs</a>
-      <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
   </div>
@@ -1593,16 +1592,6 @@
     </div>
   </section>
 
-  <section id="plans">
-    <div class="wrap">
-      <div class="sec-head"><div><h2 data-i18n="plans_h">Subscriptions</h2><p data-i18n="plans_p">Yearly subscriptions for companies. Prices in Egyptian pounds.</p></div></div>
-      <div class="pl-offer" id="pl-offer"></div>
-      <div class="pl-grid" id="pl-grid"></div>
-      <h3 class="pl-h3" data-i18n="plans_what_h">What each subscription includes</h3>
-      <div id="pl-tbl"></div>
-      <div class="pl-cta"><a class="btn" href="#companies" data-i18n="plans_cta">Create a company profile</a><span class="mini" data-i18n="plans_cta_note">Subscriptions are chosen after the company profile is created.</span></div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -1900,7 +1889,7 @@
     <div class="cv-lock" style="border:0;padding:4px 0">
       <h3 id="plock-title">—</h3>
       <p id="plock-p">—</p>
-      <div class="cv-act"><a class="btn" href="#plans" data-close data-i18n="plock_cta">See subscriptions</a></div>
+      <div class="cv-act"><a class="btn" href="mailto:pharmandi9@gmail.com" data-close data-i18n="contact_us">Contact us</a></div>
     </div>
   </div>
 </dialog>
@@ -2575,6 +2564,7 @@ Object.assign(I18N.en,{
   plock_cv_h:'Adding a CV needs a subscription',
   plock_cv_p:'A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened only by verified companies on Premium or Premium Plus.',
   plock_cta:'See subscriptions',
+  contact_us:'Contact us',
   api_lock_h:'APIs are part of Premium Plus',
   api_lock_p:'The APIs and raw materials directory, with supplier contacts and quote requests, is included in Premium Plus.',
   api_lock_signin:'Sign in',
@@ -2589,6 +2579,7 @@ Object.assign(I18N.ar,{
   plock_cv_h:'رفع السيرة محتاج اشتراك',
   plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها بس الشركات المتحقق منها على بريميوم أو بريميوم بلس.',
   plock_cta:'شوف الاشتراكات',
+  contact_us:'كلمنا',
   api_lock_h:'APIs جزء من بريميوم بلس',
   api_lock_p:'دليل الـ APIs والمواد الخام، مع بيانات تواصل الموردين وطلب عروض السعر، داخل في بريميوم بلس.',
   api_lock_signin:'سجّل دخول',
@@ -4363,7 +4354,7 @@ function renderApiGate(){
   lock.className='api-lock';
   lock.innerHTML='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('api_lock_h'))+'</h3><p>'+esc(t('api_lock_p'))+'</p><div class="cv-act">'+
     (ACCT?'':'<button class="btn" type="button" data-cv-signin="1">'+esc(t('api_lock_signin'))+'</button>')+
-    '<a class="btn ghost" href="#plans">'+esc(t('api_lock_cta'))+'</a></div></div>';
+    '<a class="btn ghost" href="mailto:pharmandi9@gmail.com">'+esc(t('contact_us'))+'</a></div></div>';
   wrap.insertBefore(lock,wrap.firstChild);
   wrap.classList.add('api-locked');
 }
@@ -4371,7 +4362,7 @@ var CV_LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function cvLockCard(){
   var h='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('cvs_lock_h'))+'</h3><p>'+esc(t('cvs_lock_p'))+'</p><div class="cv-act">';
   if(!ACCT) h+='<button class="btn" type="button" data-cv-signin="1">'+esc(t('cvs_lock_signin'))+'</button>';
-  h+='<a class="btn ghost" href="#plans">'+esc(t('cvs_lock_plans'))+'</a></div><p class="mini">'+esc(t('cvs_lock_note'))+'</p></div>';
+  h+='<a class="btn ghost" href="mailto:pharmandi9@gmail.com">'+esc(t('contact_us'))+'</a></div><p class="mini">'+esc(t('cvs_lock_note'))+'</p></div>';
   return h;
 }
 function cvMine(){
@@ -5047,100 +5038,10 @@ function layLabels(){ var tgs=document.querySelectorAll('.lay-toggle'); for(var 
   var _rq=renderQC; renderQC=function(){ _rq.apply(this,arguments); LAYOUTS.forEach(function(L){ if(L.key==='quality') layApply(L); }); };
   var _al=applyLang; applyLang=function(){ _al(); layLabels(); LAYOUTS.forEach(layApply); };
 })();
-
-/* ================= PLANS ================= */
-var PLANS=[
- {id:'free',feat:false,
-  name:{en:'Free account',ar:'حساب مجاني'},tag:{en:'Browse',ar:'تصفح'},
-  price:{en:'0 EGP',ar:'0 جنيه'},per:{en:'no subscription',ar:'من غير اشتراك'},
-  aud:{en:'Anyone who wants to look around first: the company directory, machines, quality equipment and job posts.',
-       ar:'أي حد عايز يتفرج الأول: دليل الشركات والماكينات وأجهزة الجودة والوظايف.'},
-  list:{en:['Browse the whole site','Company directory','Job posts'],
-        ar:['تتصفح الموقع كله','دليل الشركات','الوظايف']},
-  note:{en:'No buying, no APIs and no CV list.',ar:'من غير شراء، ومن غير APIs، ومن غير قائمة سير ذاتية.'}},
- {id:'basic',feat:true,
-  name:{en:'Basic',ar:'أساسي'},tag:{en:'Buy and contact',ar:'شراء وتواصل'},
-  price:{en:'500 EGP',ar:'500 جنيه'},was:{en:'1,200 EGP',ar:'1,200 جنيه'},per:{en:'per year',ar:'في السنة'},
-  aud:{en:'A company that buys machines, spare parts and supplies through the site.',
-       ar:'شركة بتشتري ماكينات وقطع غيار ومستلزمات من الموقع.'},
-  list:{en:['Everything in the Free account','Company profile and contact details','Marketplace and Supplies: buy normally','Two ads a year'],
-        ar:['كل حاجة في الحساب المجاني','ملف الشركة وبيانات التواصل','السوق والمستلزمات: تشتري عادي','إعلانين في السنة']},
-  note:{en:'APIs are not included. The CV list stays closed.',ar:'APIs مش داخلين، وقائمة السير الذاتية مقفولة.'}},
- {id:'premium',feat:false,
-  name:{en:'Premium',ar:'بريميوم'},tag:{en:'Most chosen',ar:'الأكثر طلبًا'},
-  price:{en:'10,000 EGP',ar:'10,000 جنيه'},per:{en:'per year',ar:'في السنة'},
-  aud:{en:'A company that wants to publish its products in Production and Quality, follow up who asks, and open the CVs of candidates.',
-       ar:'شركة عايزة تنشر منتجاتها في الإنتاج والجودة وتتابع اللي بيسأل، وتفتح سير المتقدمين.'},
-  list:{en:['Everything in Basic','All of Production: processing, compression and packaging','Quality: QC','Up to 20 products or models','10 ads a year','Full supplier contact details','CVs of candidates'],
-        ar:['كل حاجة في أساسي','الإنتاج كله: التجهيز والضغط والتغليف','الجودة: مراقبة الجودة','حتى 20 منتج أو موديل','10 إعلانات في السنة','بيانات تواصل الموردين كاملة','سير ذاتية للمتقدمين']},
-  note:{en:'No microbiology, no APIs.',ar:'من غير الميكروبيولوجي ولا APIs.'}},
- {id:'plus',feat:false,
-  name:{en:'Premium Plus',ar:'بريميوم بلس'},tag:{en:'Full',ar:'الكامل'},
-  price:{en:'20,000 EGP',ar:'20,000 جنيه'},per:{en:'per year',ar:'في السنة'},
-  aud:{en:'A company that wants everything it has to show on the site, with ads reaching the widest range, starting in Egypt.',
-       ar:'شركة عايزة كل حاجة عندها تبان على الموقع، وإعلاناتها تنتشر على أوسع نطاق، بداية من مصر.'},
-  list:{en:['Everything in Premium','Full Quality: QC and microbiology','APIs and the Marketplace','Up to 50 products or models','Everything the company lists shows in full','Ads shown across the widest range, starting in Egypt','Home page placement and a featured spot','5 team accounts and a monthly report'],
-        ar:['كل حاجة في بريميوم','الجودة كاملة: مراقبة الجودة والميكروبيولوجي','APIs والسوق','حتى 50 منتج أو موديل','كل اللي الشركة عارضته على الموقع بيبان كامل','إعلاناتها بتظهر على أوسع نطاق في الموقع، بداية من مصر','ظهور في الرئيسية ومكان مميز','5 حسابات للفريق وتقرير شهري']},
-  note:{en:'The featured spot is limited, so whoever takes it keeps others out of it. We promise no visitor numbers: appearing means the widest place on the site, not a guaranteed figure.',
-        ar:'المكان المميز محدود، فاللي بياخده بيمنع غيره منه. ومفيش أرقام زوار بنوعد بيها: الظهور معناه أوسع مكان في الموقع، مش رقم مضمون.'}}
-];
-var PLANROWS=[
- {l:{en:'Company profile and contact details',ar:'ملف الشركة وبيانات التواصل'},v:[true,true,true]},
- {l:{en:'The full company directory',ar:'دليل الشركات كامل'},v:[true,true,true]},
- {l:{en:'Marketplace and supplies: buy normally',ar:'السوق والمستلزمات: تشتري عادي'},v:[true,true,true]},
- {l:{en:'CVs of candidates',ar:'سير ذاتية للمتقدمين'},v:[false,true,true]},
- {l:{en:'Production: processing and granulation',ar:'الإنتاج: التجهيز والتحبيب'},v:[false,true,true]},
- {l:{en:'Production: compression and packaging',ar:'الإنتاج: الضغط والتغليف'},v:[false,true,true]},
- {l:{en:'Quality: QC',ar:'الجودة: مراقبة الجودة'},v:[false,true,true]},
- {l:{en:'Quality: microbiology',ar:'الجودة: الميكروبيولوجي'},v:[false,false,true]},
- {l:{en:'APIs',ar:'APIs'},v:[false,false,true]},
- {l:{en:'Products or models you can list',ar:'المنتجات أو الموديلات اللي تنشرها'},v:[{en:'5',ar:'5'},{en:'20',ar:'20'},{en:'50',ar:'50'}]},
- {l:{en:'Ads a year',ar:'إعلانات في السنة'},v:[{en:'2',ar:'2'},{en:'10',ar:'10'},{en:'Unlimited',ar:'غير محدود'}]},
- {l:{en:'Full supplier contact details',ar:'بيانات تواصل الموردين كاملة'},v:[false,true,true]},
- {l:{en:'Open other companies, their contacts and links',ar:'فتح ملفات الشركات التانية وبيانات التواصل واللينكات'},v:[false,true,true]},
- {l:{en:'Home page placement',ar:'الظهور في الرئيسية'},v:[false,false,true]},
- {l:{en:'Team accounts',ar:'حسابات الفريق'},v:[{en:'1',ar:'1'},{en:'2',ar:'2'},{en:'5',ar:'5'}]},
- {l:{en:'Monthly report',ar:'تقرير شهري'},v:[false,true,true]}
-];
-function renderPlans(){
-  var L=(typeof LANG!=='undefined' && LANG==='ar')?'ar':'en';
-  var grid=document.getElementById('pl-grid'); if(!grid) return;
-  var h='';
-  PLANS.forEach(function(p){
-    h+='<article class="pl-card'+(p.feat?' feat':'')+'">'
-      +'<span class="pl-tag">'+esc(p.tag[L])+'</span>'
-      +'<h3 class="pl-name">'+esc(p.name[L])+'</h3>'
-      +'<p class="pl-price">'+(p.was?'<s class="pl-was" title="'+esc(t('plan_was'))+'">'+esc(p.was[L])+'</s> ':'')+esc(p.price[L])+'<small>'+esc(p.per[L])+'</small></p>'
-      +'<p class="pl-aud">'+esc(p.aud[L])+'</p>'
-      +'<ul class="pl-list">'+p.list[L].map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul>'
-      +'<p class="pl-note">'+esc(p.note[L])+'</p></article>';
-  });
-  grid.innerHTML=h;
-  var box=document.getElementById('pl-tbl');
-  if(box){
-    var PAID=PLANS.filter(function(p){ return p.id!=='free'; });
-    var head='<thead><tr><th>'+esc(t('plans_feature'))+'</th>'+PAID.map(function(p){ return '<th>'+esc(p.name[L])+'</th>'; }).join('')+'</tr></thead>';
-    var body='<tbody>';
-    PLANROWS.forEach(function(r){
-      body+='<tr><td>'+esc(r.l[L])+'</td>';
-      r.v.forEach(function(c){
-        if(c===true) body+='<td class="y">\u2713</td>';
-        else if(c===false) body+='<td class="n">\u2014</td>';
-        else body+='<td>'+esc(c[L])+'</td>';
-      });
-      body+='</tr>';
-    });
-    body+='</tbody>';
-    box.innerHTML='<div class="pl-tw"><table class="pl-tbl">'+head+body+'</table></div>';
-  }
-  var of=document.getElementById('pl-offer'); if(of) of.textContent=t('plans_offer');
-}
-(function(){ var _a=applyLang; applyLang=function(){ _a(); renderPlans(); }; })();
-renderPlans();
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
 /* ================= VIEWS (one section at a time) ================= */
-var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','plans','owner'];
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','owner'];
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);
