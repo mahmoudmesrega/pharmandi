@@ -1179,6 +1179,8 @@
   .cv-lock .cv-act{justify-content:center;margin-top:16px}
   .cv-lock .mini{margin-top:12px;max-width:640px}
   .cv-mine{margin:0 0 16px}
+  .cv-st{display:inline-block;margin-top:4px;font-weight:800}
+  .cv-st.pending{color:#8a5a00}.cv-st.rejected{color:#b42318}.cv-st.approved{color:var(--teal-deep)}
   .cv-notice{background:var(--teal-soft);color:var(--teal-deep);border-radius:10px;padding:10px 12px;font-size:.82rem;line-height:1.55;font-weight:600;margin:12px 0 4px}
   .cv-mine-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;background:var(--teal-soft);padding:12px 16px}
   .cv-mine-in b{display:block;font-size:.95rem}
@@ -1546,18 +1548,6 @@
     </div>
   </section>
 
-  <!-- NEWS -->
-  <section id="news">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="news_h">Pharma news</h2>
-          <p data-i18n="news_p">Factories, medicines and markets across Egypt and the Arab world, updated daily.</p>
-        </div>
-      </div>
-      <div class="grid3" id="news-grid"></div>
-    </div>
-  </section>
   <section id="about">
     <div class="wrap">
       <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
@@ -1707,20 +1697,6 @@
 </dialog>
 
 <!-- BUY -->
-<dialog id="news-dlg" aria-labelledby="news-dlg-title">
-  <div class="dlg-in" style="position:relative">
-    <button class="x" data-close aria-label="Close">×</button>
-    <div id="news-dlg-media"></div>
-    <h3 id="news-dlg-title">—</h3>
-    <div class="nmeta" id="news-dlg-meta"></div>
-    <p class="nnote" id="news-dlg-note"></p>
-    <div class="row">
-      <a class="btn" id="news-dlg-link" href="#" target="_blank" rel="noopener" style="flex:1;justify-content:center">—</a>
-      <button class="btn ghost" data-close data-i18n="close">Close</button>
-    </div>
-  </div>
-</dialog>
-
 <dialog id="sell-dlg" class="dlg-wide" aria-labelledby="sell-title">
   <div class="dlg-in" style="position:relative">
     <button class="x" data-close aria-label="Close">×</button>
@@ -2279,8 +2255,6 @@ var APIS = [
   {name:'Ciprofloxacin', cas:'CAS 85721-33-1', sellers:[['in','Aurobindo Pharma'],['cn','Zhejiang Guobang'],['eg','Sigma Pharmaceutical']]}
 ];
 
-/*NEWS_START*/var NEWS = [];/*NEWS_END*/
-
 /* Marketplace: machines only — new from makers/dealers, used from factories (sample listings) */
 var MARKET = []; // sample listings removed: the Marketplace shows only real approved ads
 
@@ -2530,14 +2504,18 @@ Object.assign(I18N.en,{
   cvs_priv:'CVs are not public. Only companies verified by Pharmandi with a Premium or Premium Plus subscription can open the list, the contact details and the CV files.',
   cvs_priv_link:'How we handle CVs',
   cvs_form_priv:'Who can see this: only companies verified by Pharmandi on Premium or Premium Plus. Nobody else can open it, not the public and not other plans. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we delete the entry and the file.',
-  cvs_saved_be:'Saved. Verified Premium companies can now find your CV.',
+  cvs_saved_be:'Saved. Pharmandi reviews it before companies can see it.',
+  cv_approve:'Approve',cv_reject:'Reject',cv_badge_pending:'Pending',cv_badge_approved:'Approved',cv_badge_rejected:'Rejected',
+  cv_st_pending:'Waiting for Pharmandi to approve it. Companies cannot see it yet.',
+  cv_st_approved:'Approved. Verified Premium companies can open it.',
+  cv_st_rejected:'Not approved. Write to pharmandi9@gmail.com if you think this is a mistake.',
   cvs_lock_h:'CVs are for verified companies on Premium and Premium Plus',
   cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. Only a company we have verified, with a Premium or Premium Plus subscription, can open this list, the contact details and the CV files. They are not public, and they are not shown to other plans.',
   cvs_lock_signin:'Sign in as a company',
   cvs_lock_plans:'See subscriptions',
   cvs_lock_note:'Already subscribed? Sign in with the company account Pharmandi gave you.',
   cvs_mine_h:'Your CV',
-  cvs_mine_p:'Added on {d}. Verified Premium companies can open it.',
+  cvs_mine_p:'Added on {d}.',
   cvs_mine_rm:'Remove my CV',
   cvs_rm_confirm:'Tap again to remove',
   priv_h:'Privacy',priv_p:'What we hold, who can see it, and how to have it removed. Plain words, no legal code.',
@@ -2560,14 +2538,18 @@ Object.assign(I18N.ar,{
   cvs_priv:'السير الذاتية مش عامة. بس الشركات المتحقق منها على فارماندي واللي عندها اشتراك بريميوم أو بريميوم بلس تقدر تفتح القايمة وبيانات التواصل وملفات السير.',
   cvs_priv_link:'بنعالج السير إزاي',
   cvs_form_priv:'مين يشوف ده: بس الشركات اللي فارماندي متحقق منها واللي على بريميوم أو بريميوم بلس. غير كده مفيش حد يقدر يفتحها، لا الجمهور ولا باقي الاشتراكات. فريق فارماندي يقدر يفتحها للمراجعة أو لو في مشكلة. عشان تشيلها: سجل دخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو ابعت لـ pharmandi9@gmail.com وإحنا بنحذف البيانات والملف.',
-  cvs_saved_be:'اتحفظت. الشركات المتحقق منها على بريميوم تقدر تلاقي سيرتك دلوقتي.',
+  cvs_saved_be:'اتحفظت. فارماندي بتراجعها قبل ما الشركات تشوفها.',
+  cv_approve:'موافقة',cv_reject:'رفض',cv_badge_pending:'مستنية',cv_badge_approved:'مقبولة',cv_badge_rejected:'مرفوضة',
+  cv_st_pending:'مستنية موافقة فارماندي. الشركات مش شايفاها لسه.',
+  cv_st_approved:'مقبولة. الشركات المتحقق منها على بريميوم تقدر تفتحها.',
+  cv_st_rejected:'مش مقبولة. ابعت لـ pharmandi9@gmail.com لو حاسس إن ده غلط.',
   cvs_lock_h:'السير الذاتية للشركات المتحقق منها على بريميوم وبريميوم بلس',
   cvs_lock_p:'المتقدمين بيبعتوا سيرهم لفارماندي، مش للإنترنت المفتوح. بس الشركة اللي إحنا متحققين منها واللي عندها اشتراك بريميوم أو بريميوم بلس تقدر تفتح القايمة وبيانات التواصل وملفات السير. مش عامة، ومش بتظهر لباقي الاشتراكات.',
   cvs_lock_signin:'سجّل دخول كشركة',
   cvs_lock_plans:'شوف الاشتراكات',
   cvs_lock_note:'مشترك بالفعل؟ سجّل دخول بحساب الشركة اللي فارماندي عملتهولك.',
   cvs_mine_h:'سيرتك الذاتية',
-  cvs_mine_p:'اتضافت في {d}. الشركات المتحقق منها على بريميوم تقدر تفتحها.',
+  cvs_mine_p:'اتضافت في {d}.',
   cvs_mine_rm:'احذف سيرتي',
   cvs_rm_confirm:'دوس تاني عشان تحذف',
   priv_h:'الخصوصية',priv_p:'بنحفظ إيه، ومين يقدر يشوفه، وإزاي تطلب حذفه. بكلام بسيط من غير لغة قانونية.',
@@ -2625,7 +2607,7 @@ function applyLang(){
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2) ph[j].setAttribute('placeholder', v2); }
   renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
-  renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderNews(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
+  renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
@@ -3183,7 +3165,7 @@ function renderMfrs(){
   }).join('');
 }
 
-/* ================= COMPANIES / JOBS / APIS / NEWS ================= */
+/* ================= COMPANIES / JOBS / APIS ================= */
 function flagImg(code){ return '<img src="flags/'+code+'.svg" alt="" />'; }
 var DIR_COMPANIES = [{"name": "إيبيكو", "en": "EIPICO", "country": "مصر", "countryEn": "Egypt", "city": "العاشر من رمضان", "cityEn": "10th of Ramadan City", "email": "eipico@eipico.com.eg", "src": "eipico.com.eg contact", "code": "eg"}, {"name": "أمون", "en": "Amoun Pharmaceutical", "country": "مصر", "countryEn": "Egypt", "city": "العبور", "cityEn": "Obour City", "careers": "https://www.amoun.com/careers/", "code": "eg"}, {"name": "فاركو", "en": "Pharco Pharmaceuticals", "country": "مصر", "countryEn": "Egypt", "city": "الإسكندرية (العامرية)", "cityEn": "Alexandria (Amreya)", "email": "HR@pharco-corp.com", "src": "pharco.com contact", "code": "eg"}, {"name": "إيفا فارما", "en": "Eva Pharma", "country": "مصر", "countryEn": "Egypt", "city": "العاشر من رمضان", "cityEn": "10th of Ramadan City", "careers": "https://evapharma.com/careers", "code": "eg"}, {"name": "راميدا", "en": "Rameda", "country": "مصر", "countryEn": "Egypt", "city": "السادس من أكتوبر", "cityEn": "6th of October City", "email": "info@rameda.com", "src": "rameda.com (footer)", "code": "eg"}, {"name": "سيديكو", "en": "SEDICO", "country": "مصر", "countryEn": "Egypt", "city": "السادس من أكتوبر", "cityEn": "6th of October City", "email": "info@sedicopharma.com", "src": "sedicopharma.com contact", "code": "eg"}, {"name": "أدويا", "en": "Adwia Pharmaceuticals", "country": "مصر", "countryEn": "Egypt", "city": "القاهرة الجديدة", "cityEn": "New Cairo", "email": "adwia@adwia.com", "src": "adwia.com contact", "code": "eg"}, {"name": "ممفيس", "en": "Memphis Pharmaceuticals", "country": "مصر", "countryEn": "Egypt", "city": "القاهرة (الأميرية)", "cityEn": "Cairo (Amiriya)", "email": "memphis@memphis.com.eg", "src": "memphis.com.eg", "code": "eg"}, {"name": "سيد CID", "en": "CID (Chemical Industries Development)", "country": "مصر", "countryEn": "Egypt", "city": "الجيزة (أبو رواش)", "cityEn": "Giza (Abu Rawash)", "email": "", "src": "cid-pharma.com", "code": "eg"}, {"name": "جلوبال نابي", "en": "Global Napi Pharmaceuticals", "country": "مصر", "countryEn": "Egypt", "city": "السادس من أكتوبر", "cityEn": "6th of October City", "email": "jobs@globalnapi.com", "src": "globalnapi.com contact", "code": "eg"}, {"name": "كيميفارم", "en": "Chemipharm", "country": "مصر", "countryEn": "Egypt", "city": "السادس من أكتوبر", "cityEn": "6th of October City", "email": "info@chemipharm.com", "src": "chemipharm.net", "code": "eg"}, {"name": "ميباكو", "en": "Mepaco", "country": "مصر", "countryEn": "Egypt", "city": "القاهرة", "cityEn": "Cairo", "email": "mepaco@mepaco-pharma.net", "src": "mepaco-pharma.net contact", "code": "eg"}, {"name": "ميوبي MUP", "en": "Medical Union Pharmaceuticals (MUP)", "country": "مصر", "countryEn": "Egypt", "city": "القاهرة (مدينة نصر) — المصنع: أبو سلطان، الإسماعيلية", "cityEn": "Cairo (Nasr City) — plant: Abu Sultan, Ismailia", "email": "businessdevelopment@mupeg.com", "src": "mupeg.com contacts page", "code": "eg"}, {"name": "هيكما مصر", "en": "Hikma Pharmaceuticals Egypt", "country": "مصر", "countryEn": "Egypt", "city": "برج العرب، الإسكندرية", "cityEn": "Borg El Arab, Alexandria", "careers": "https://www.hikma.com/careers/roles-at-hikma/", "code": "eg"}, {"name": "بورج", "en": "Borg Pharmaceutical Industries", "country": "مصر", "countryEn": "Egypt", "city": "برج العرب، الإسكندرية", "cityEn": "Borg El Arab, Alexandria", "careers": "https://www.borg-pharma.com/career/", "code": "eg"}, {"name": "سيجما", "en": "Sigma Pharmaceutical Industries", "country": "مصر", "countryEn": "Egypt", "city": "السادس من أكتوبر", "cityEn": "6th of October City", "site": "https://sigma-pharm.com/", "contact": "https://sigma-pharm.com/contact-us/", "src": "sigma-pharm.com contact-us (HQ First Industrial Zone, 6th October)", "code": "eg"}, {"name": "مينافارم", "en": "Minapharm Pharmaceuticals", "country": "مصر", "countryEn": "Egypt", "city": "القاهرة (مصر الجديدة) — المصنع: العاشر من رمضان", "cityEn": "Cairo (Heliopolis) — plant: 10th of Ramadan", "site": "https://www.minapharm.com/", "careers": "https://www.minapharm.com/Careers/career-opportunities", "src": "minapharm.com careers page", "code": "eg"}, {"name": "مارسيرل", "en": "Marcyrl Pharmaceutical Industries", "country": "مصر", "countryEn": "Egypt", "city": "العبور", "cityEn": "Obour City", "site": "https://marcyrl.com/", "src": "marcyrl.com official (under maintenance); city per Pharmacompass", "code": "eg"}, {"name": "دلتا فارما", "en": "Delta Pharma", "country": "مصر", "countryEn": "Egypt", "city": "العاشر من رمضان", "cityEn": "10th of Ramadan City", "site": "https://deltapharma.eg/", "careers": "https://deltapharma.eg/join-us/", "src": "deltapharma.eg join-us", "code": "eg"}, {"name": "يوتوبيا", "en": "Utopia Pharmaceuticals", "country": "مصر", "countryEn": "Egypt", "city": "العاشر من رمضان", "cityEn": "10th of Ramadan City", "site": "https://www.utopiapharma.com/", "contact": "https://www.utopiapharma.com/contact-us", "src": "utopiapharma.com contact-us (Plot 2, Industrial Zone A7)", "code": "eg"}, {"name": "أكتوبر فارما", "en": "October Pharma", "country": "مصر", "countryEn": "Egypt", "city": "السادس من أكتوبر", "cityEn": "6th of October City", "site": "https://octoberpharma.com/", "src": "octoberpharma.com (published on site)", "code": "eg", "email": "info@octoberpharma.com"}, {"name": "النيل للأدوية", "en": "Nile Pharmaceuticals (Nile Pharma)", "country": "مصر", "countryEn": "Egypt", "city": "القاهرة (الأميرية)", "cityEn": "Cairo (Amiriya)", "site": "https://nilepharma.com.eg/", "contact": "https://nilepharma.com.eg/contact/", "src": "nilepharma.com.eg contact (5 El-Sawah Sq, Amiriya)", "code": "eg"}, {"name": "المصرية الدولية للأدوية (EIP)", "en": "EIP (Egyptian International Pharmaceuticals)", "country": "مصر", "countryEn": "Egypt", "city": "العاشر من رمضان", "cityEn": "10th of Ramadan City", "site": "https://eipgp.com/", "src": "eipgp.com contact", "code": "eg", "email": "contact-us@eipgp.com"}, {"name": "أبيكس فارما", "en": "Apex Pharma", "country": "مصر", "countryEn": "Egypt", "city": "القاهرة الجديدة", "cityEn": "New Cairo", "site": "https://apexpharmaeg.com/", "careers": "https://apexpharmaeg.com/talents-hub/", "src": "apexpharmaeg.com talents-hub; Careers@ published in Apex's official posts", "code": "eg", "email": "Careers@apexpharmaeg.com"}, {"name": "الشركة العربية للأدوية (أدكو)", "en": "ADCO (Arabian Drug Company)", "country": "مصر", "countryEn": "Egypt", "city": "القاهرة (الأميرية)", "cityEn": "Cairo (Amiriya)", "site": "https://www.adcopharma-eg.com/", "src": "adcopharma-eg.com; address 5 Al-Masanie St, Amiriya", "code": "eg"}, {"name": "سبيماكو", "en": "SPIMACO", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "الرياض", "cityEn": "Riyadh", "email": "jobs@spimaco.sa", "src": "spimaco.com.sa contact", "code": "sa"}, {"name": "جمجوم فارما", "en": "Jamjoom Pharma", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "جدة", "cityEn": "Jeddah", "email": "info@jamjoompharma.com", "src": "jamjoompharma.com careers", "code": "sa"}, {"name": "تبوك", "en": "Tabuk Pharmaceuticals", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "تبوك", "cityEn": "Tabuk", "email": "info@tabukpharmaceuticals.com", "src": "tabukpharmaceuticals.com contacts", "code": "sa"}, {"name": "الرياض فارما", "en": "Riyadh Pharma", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "الرياض", "cityEn": "Riyadh", "email": "Ask@riyadhpharma.com", "src": "riyadhpharma.com career", "code": "sa"}, {"name": "أجا فارما", "en": "AJA Pharma", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "الرياض (المصنع: حائل)", "cityEn": "Riyadh (plant: Hail)", "email": "info@ajapharma.com", "src": "ajapharma.com contact", "code": "sa"}, {"name": "أفالون فارما", "en": "Avalon Pharma", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "الرياض", "cityEn": "Riyadh", "email": "info@avalon.com.sa", "src": "avalonpharmaceutical.com contact", "code": "sa"}, {"name": "سدير فارما", "en": "Sudair Pharma", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "مدينة سدير", "cityEn": "Sudair City", "email": "info@sudairpharma.com", "src": "sudairpharma.com", "code": "sa"}, {"name": "ساجا", "en": "Saja Pharmaceuticals", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "الرياض", "cityEn": "Riyadh", "careers": "https://www.sajapharma.com/jobs/", "code": "sa"}, {"name": "بي إس آي", "en": "Pharmaceutical Solutions Industry (PSI)", "country": "السعودية", "countryEn": "Saudi Arabia", "city": "جدة", "cityEn": "Jeddah", "careers": "http://psiltd.com/career-form/", "code": "sa"}, {"name": "جلفار", "en": "Julphar (Gulf Pharmaceutical Industries)", "country": "الإمارات", "countryEn": "UAE", "city": "رأس الخيمة", "cityEn": "Ras Al Khaimah", "careers": "https://careers.julphar.net/", "code": "ae"}, {"name": "نيوفارما", "en": "Neopharma", "country": "الإمارات", "countryEn": "UAE", "city": "أبوظبي (مصفح)", "cityEn": "Abu Dhabi (Mussafah)", "email": "neopharma@neopharma.com", "src": "neopharma.com contact", "code": "ae"}, {"name": "جلوبال فارما", "en": "Globalpharma", "country": "الإمارات", "countryEn": "UAE", "city": "دبي", "cityEn": "Dubai", "email": "careers@globalpharma.ae", "src": "globalpharma.ae careers", "code": "ae"}, {"name": "ميدفارما", "en": "Medpharma", "country": "الإمارات", "countryEn": "UAE", "city": "الشارقة", "cityEn": "Sharjah", "careers": "https://www.medpharma.ae/join-our-team/", "code": "ae"}, {"name": "قطر فارما", "en": "Qatar Pharma", "country": "قطر", "countryEn": "Qatar", "city": "الدوحة", "cityEn": "Doha", "email": "info@qatarpharma.org", "src": "qatarpharma.org contact", "code": "qa"}, {"name": "كيو بي آي", "en": "Qatar Pharmaceutical Industries (QPI)", "country": "قطر", "countryEn": "Qatar", "city": "الدوحة", "cityEn": "Doha", "email": "info@qpi-qa.com", "src": "qpi-qa.com contact", "code": "qa"}, {"name": "ميناريني", "en": "Menarini", "country": "إيطاليا", "countryEn": "Italy", "city": "فلورنسا", "cityEn": "Florence", "careers": "https://www.menarini.com/it-it/carriere.html", "code": "it"}, {"name": "كيزي", "en": "Chiesi Farmaceutici", "country": "إيطاليا", "countryEn": "Italy", "city": "بارما", "cityEn": "Parma", "careers": "https://careers.chiesi.com/", "code": "it"}, {"name": "ريكورداتي", "en": "Recordati", "country": "إيطاليا", "countryEn": "Italy", "city": "ميلانو", "cityEn": "Milan", "careers": "https://careers.recordati.com/", "code": "it"}, {"name": "زامبون", "en": "Zambon", "country": "إيطاليا", "countryEn": "Italy", "city": "ميلانو", "cityEn": "Milan", "careers": "https://career.zambon.com/", "code": "it"}, {"name": "أنجليني فارما", "en": "Angelini Pharma", "country": "إيطاليا", "countryEn": "Italy", "city": "روما", "cityEn": "Rome", "careers": "https://www.angelinipharma.com/careers/working-with-us/", "code": "it"}, {"name": "ألفا سيجما", "en": "Alfasigma", "country": "إيطاليا", "countryEn": "Italy", "city": "بولونيا", "cityEn": "Bologna", "careers": "https://www.alfasigma.com/careers/", "code": "it"}, {"name": "دومبيه", "en": "Dompé", "country": "إيطاليا", "countryEn": "Italy", "city": "ميلانو", "cityEn": "Milan", "careers": "https://www.dompe.com/it/careers/", "code": "it"}, {"name": "إيتالفارماكو", "en": "Italfarmaco", "country": "إيطاليا", "countryEn": "Italy", "city": "ميلانو", "cityEn": "Milan", "careers": "https://www.italfarmaco.it/lavora-con-noi/", "code": "it"}, {"name": "إبسا", "en": "IBSA", "country": "إيطاليا", "countryEn": "Italy", "city": "لودي", "cityEn": "Lodi", "careers": "https://www.ibsagroup.com/it/people-careers.html", "code": "it"}, {"name": "كيدريون", "en": "Kedrion Biopharma", "country": "إيطاليا", "countryEn": "Italy", "city": "لوكا", "cityEn": "Lucca", "careers": "https://careers.kedrion.com/", "code": "it"}, {"name": "هيكما", "en": "Hikma Pharmaceuticals", "country": "الأردن", "countryEn": "Jordan", "city": "عمّان", "cityEn": "Amman", "site": "https://www.hikma.com", "careers": "https://www.hikma.com/careers/", "src": "hikma.com careers (200)", "code": "jo"}, {"name": "دار الدواء", "en": "Dar Al Dawa", "country": "الأردن", "countryEn": "Jordan", "city": "عمّان", "cityEn": "Amman", "site": "https://www.dadgroup.com", "careers": "https://www.dadgroup.com/careers/", "src": "dadgroup.com careers (200)", "code": "jo"}, {"name": "الجزيرة للصناعات الدوائية JPM", "en": "Jordanian Pharmaceutical Manufacturing (JPM)", "country": "الأردن", "countryEn": "Jordan", "city": "عمّان", "cityEn": "Amman", "site": "https://www.jpm.com.jo", "contact": "https://www.jpm.com.jo/en/contact-us", "src": "jpm.com.jo homepage", "code": "jo"}, {"name": "شركة عمّان للصناعات الدوائية", "en": "Amman Pharmaceutical Industries", "country": "الأردن", "countryEn": "Jordan", "city": "سحاب، عمّان", "cityEn": "Sahab, Amman", "site": "https://ammanpharma.com", "email": "BD@ammanpharma.com", "careers": "https://ammanpharma.com/en/careers", "src": "ammanpharma.com contact+careers; hr@ published in Amman's official posts", "code": "jo", "email2": "hr@ammanpharma.com"}, {"name": "حياة للصناعات الدوائية", "en": "Hayat Pharmaceutical Industries", "country": "الأردن", "countryEn": "Jordan", "city": "عمّان", "cityEn": "Amman", "site": "https://www.hayat-pharma.com", "src": "hayat-pharma.com homepage (publishes hr@, info@, pv@hayatpharma.com)", "code": "jo", "email": "hr@hayatpharma.com"}, {"name": "إن بي آي", "en": "National Pharmaceutical Industries (NPI)", "country": "عُمان", "countryEn": "Oman", "city": "الرسيل الصناعية", "cityEn": "Rusayl Industrial Estate", "site": "https://npioman.om", "email": "info@npioman.om", "src": "npioman.om footer", "code": "om"}, {"name": "كسبيكو", "en": "Kuwait Saudi Pharmaceutical Industries (KSPICO)", "country": "الكويت", "countryEn": "Kuwait", "city": "صبحان الصناعية", "cityEn": "Subhan Industrial Area", "site": "http://kspico.com", "email": "info@kspico.com", "src": "kspico.com contact section (site is HTTP only)", "code": "kw"}, {"name": "البحرين فارما", "en": "Bahrain Pharma", "country": "البحرين", "countryEn": "Bahrain", "city": "الحد", "cityEn": "Hidd", "site": "https://www.bahrain-pharma.com", "email": "bd@bahrain-pharma.com", "src": "bahrain-pharma.com contact page", "code": "bh"}, {"name": "كوبر فارما", "en": "Cooper Pharma", "country": "المغرب", "countryEn": "Morocco", "city": "الدار البيضاء", "cityEn": "Casablanca", "site": "https://www.cooperpharma.ma", "email": "contact@cooperpharma.ma", "src": "cooperpharma.ma contact", "code": "ma"}, {"name": "سوثيما", "en": "Sothema", "country": "المغرب", "countryEn": "Morocco", "city": "بوسكورة (الدار البيضاء)", "cityEn": "Bouskoura (Casablanca)", "site": "https://www.sothema.com", "contact": "https://www.sothema.com/contact/", "src": "sothema.com", "code": "ma"}, {"name": "فارماغريب", "en": "Pharmaghreb", "country": "الجزائر", "countryEn": "Algeria", "city": "حيدرة، الجزائر العاصمة", "cityEn": "Hydra, Algiers", "site": "https://pharmaghreb.dz", "email": "info@pharmaghreb.dz", "src": "pharmaghreb.dz contact", "code": "dz"}, {"name": "ميديس", "en": "Medis", "country": "تونس", "countryEn": "Tunisia", "city": "نابل", "cityEn": "Nabeul", "site": "https://www.medis.com.tn", "email": "contact@labomedis.com", "src": "medis.com.tn contact", "code": "tn"}, {"name": "ترياك", "en": "Teriak", "country": "تونس", "countryEn": "Tunisia", "city": "جبل الوسط (تونس)", "cityEn": "Jebel Ouest (Tunis)", "site": "https://www.teriak.com", "email": "teriak@teriak.com", "src": "teriak.com contact page", "code": "tn"}, {"name": "يونيميد", "en": "Unimed", "country": "تونس", "countryEn": "Tunisia", "city": "سوسة", "cityEn": "Sousse", "site": "https://www.unimed.com.tn", "src": "unimed.com.tn", "code": "tn"}, {"name": "عبدي إبراهيم", "en": "Abdi İbrahim", "country": "تركيا", "countryEn": "Turkey", "city": "إسطنبول", "cityEn": "Istanbul", "site": "https://www.abdiibrahim.com.tr", "careers": "https://www.abdiibrahim.com.tr/en/career", "src": "abdiibrahim.com.tr career (200)", "code": "tr"}, {"name": "ديفا", "en": "Deva Holding", "country": "تركيا", "countryEn": "Turkey", "city": "إسطنبول", "cityEn": "Istanbul", "site": "https://www.deva.com.tr", "contact": "https://www.deva.com.tr/en/contact", "src": "deva.com.tr contact (200)", "code": "tr"}, {"name": "بيليم إيلاج", "en": "Bilim İlaç", "country": "تركيا", "countryEn": "Turkey", "city": "إسطنبول", "cityEn": "Istanbul", "site": "https://www.bilimilac.com.tr", "careers": "https://www.bilimilac.com.tr/en/career", "src": "bilimilac.com.tr careers (200)", "code": "tr"}, {"name": "ستادا", "en": "STADA", "country": "ألمانيا", "countryEn": "Germany", "city": "باد فيلبل", "cityEn": "Bad Vilbel", "site": "https://www.stada.com", "careers": "https://www.stada.com/career", "src": "stada.com/career (200)", "code": "de"}, {"name": "باير", "en": "Bayer", "country": "ألمانيا", "countryEn": "Germany", "city": "ليفركوزن", "cityEn": "Leverkusen", "site": "https://www.bayer.com", "careers": "https://www.bayer.com/en/careers", "src": "bayer.com/en/careers (fetched)", "code": "de"}, {"name": "بوهرنغر إنغلهايم", "en": "Boehringer Ingelheim", "country": "ألمانيا", "countryEn": "Germany", "city": "إنغلهايم", "cityEn": "Ingelheim", "site": "https://www.boehringer-ingelheim.com", "careers": "https://www.boehringer-ingelheim.com/careers", "src": "boehringer-ingelheim.com/careers (200)", "code": "de"}, {"name": "ميرك", "en": "Merck KGaA", "country": "ألمانيا", "countryEn": "Germany", "city": "دارمشتات", "cityEn": "Darmstadt", "site": "https://www.merckgroup.com", "careers": "https://www.merckgroup.com/en/careers", "src": "merckgroup.com careers path exists (403 to bots only)", "code": "de"}, {"name": "نوفارتس", "en": "Novartis", "country": "سويسرا", "countryEn": "Switzerland", "city": "بازل", "cityEn": "Basel", "site": "https://www.novartis.com", "careers": "https://www.novartis.com/careers", "src": "novartis.com/careers (200)", "code": "ch"}, {"name": "روش", "en": "Roche", "country": "سويسرا", "countryEn": "Switzerland", "city": "بازل", "cityEn": "Basel", "site": "https://www.roche.com", "careers": "https://www.roche.com/careers", "src": "roche.com/careers (200)", "code": "ch"}, {"name": "صن فارما", "en": "Sun Pharma", "country": "الهند", "countryEn": "India", "city": "مومباي", "cityEn": "Mumbai", "site": "https://sunpharma.com", "careers": "https://sunpharma.com/careers", "src": "sunpharma.com/careers (200)", "code": "in"}, {"name": "سيبلا", "en": "Cipla", "country": "الهند", "countryEn": "India", "city": "مومباي", "cityEn": "Mumbai", "site": "https://www.cipla.com", "careers": "https://www.cipla.com/careers", "src": "cipla.com/careers (200)", "code": "in"}, {"name": "دكتور ريديز", "en": "Dr. Reddy's Laboratories", "country": "الهند", "countryEn": "India", "city": "حيدر أباد", "cityEn": "Hyderabad", "site": "https://www.drreddys.com", "careers": "https://careers.drreddys.com/", "src": "careers.drreddys.com exists (403 to bots only)", "code": "in"}, {"name": "سينوفارم", "en": "Sinopharm Group", "country": "الصين", "countryEn": "China", "city": "بكين", "cityEn": "Beijing", "site": "https://www.sinopharm.com", "careers": "https://www.sinopharm.com/recruitment.html", "src": "sinopharm.com recruitment page", "code": "cn"}, {"name": "شنغهاي للأدوية", "en": "Shanghai Pharmaceuticals (SPH)", "country": "الصين", "countryEn": "China", "city": "شنغهاي", "cityEn": "Shanghai", "site": "https://www.sphchina.com", "contact": "https://www.sphchina.com/index/contact_us.html", "src": "sphchina.com contact page", "code": "cn"}, {"name": "سي إس بي سي", "en": "CSPC Pharmaceutical Group", "country": "الصين", "countryEn": "China", "city": "شيجياتشوانغ، خبي", "cityEn": "Shijiazhuang, Hebei", "site": "https://cspc.com.hk", "contact": "https://cspc.com.hk/en/contacts/contactus.php", "src": "cspc.com.hk contact page", "code": "cn"}, {"name": "هنغروي", "en": "Jiangsu Hengrui Pharmaceuticals", "country": "الصين", "countryEn": "China", "city": "ليانيونغانغ، جيانغسو", "cityEn": "Lianyungang, Jiangsu", "site": "https://www.hengrui.com", "careers": "https://www.hengrui.com/development/", "src": "hengrui.com careers page", "code": "cn"}];
 var compCountry='all', compQ='';
@@ -4090,39 +4072,6 @@ function showMfrCard(key, variant){
   window.scrollTo(0,0);
 }
 renderApis();
-function fmtNewsDate(d){ try{ return new Date(d).toLocaleDateString((LOC[LANG]||'en-GB'),{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}); }catch(e){ return ''; } }
-function newsTitle(n){ return LANG==='ar'?n.ar:(LANG==='de'?(n.de||n.en):(LANG==='it'?(n.it||n.en):n.en)); }
-function newsSrc(n){ return LANG==='ar'?n.srcAr:n.src; }
-function esc2(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-function renderNews(){
-  var html='';
-  if(!NEWS.length) html='<p class="muted">'+pick(0,'News is temporarily unavailable.','الأخبار غير متاحة حالياً.','Nachrichten sind derzeit nicht verfügbar.','Le notizie non sono disponibili al momento.')+'</p>';
-  NEWS.forEach(function(n,i){
-    var media = n.img ? '<div class="nimg"><img src="'+esc2(n.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-ph="'+esc2(newsSrc(n))+'"></div>'
-                      : '<div class="nph">'+esc2(newsSrc(n))+'</div>';
-    html += '<article class="card news-card" data-i="'+i+'">'+media+'<div class="bd" style="padding:18px">' +
-      '<h3><a href="'+esc2(n.link)+'" target="_blank" rel="noopener">'+esc2(newsTitle(n))+'</a></h3>' +
-      '<div class="meta"><span class="src">'+esc2(newsSrc(n))+'</span>'+(n.date?'<span class="dt"> · '+fmtNewsDate(n.date)+'</span>':'')+'</div></div></article>';
-  });
-  var g=document.getElementById('news-grid'); g.innerHTML=html;
-  g.querySelectorAll('.nimg img').forEach(function(im){ im.addEventListener('error',function(){ var d=document.createElement('div'); d.className='nph'; d.textContent=im.getAttribute('data-ph'); im.parentNode.replaceWith(d); }); });
-}
-function openNews(i){
-  var n=NEWS[i]; if(!n) return;
-  var d=document.getElementById('news-dlg'), m=document.getElementById('news-dlg-media');
-  m.innerHTML=n.img ? '<img class="ndlg-img" src="'+esc2(n.img)+'" alt="" referrerpolicy="no-referrer">' : '<div class="ndlg-ph">'+esc2(newsSrc(n))+'</div>';
-  var im=m.querySelector('img'); if(im) im.addEventListener('error',function(){ m.innerHTML='<div class="ndlg-ph">'+esc2(newsSrc(n))+'</div>'; });
-  document.getElementById('news-dlg-title').textContent=newsTitle(n);
-  document.getElementById('news-dlg-meta').textContent=newsSrc(n)+(n.date?' · '+fmtNewsDate(n.date):'')+(n.img?' · '+t('news_img')+': '+newsSrc(n):'');
-  document.getElementById('news-dlg-note').textContent=t('news_note');
-  var a=document.getElementById('news-dlg-link'); a.href=n.link; a.textContent=t('news_read')+' '+newsSrc(n)+' →';
-  newsDlg.showModal();
-}
-document.getElementById('news-grid').addEventListener('click',function(e){
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return;
-  var c=e.target.closest('.news-card'); if(!c) return; e.preventDefault(); openNews(+c.getAttribute('data-i'));
-});
-
 /* ================= APPROVALS PANEL ================= */
 function renderApprovals(){
   var pl=document.getElementById('pending-list'); if(!pl) return; if(window.updateBell) updateBell();
@@ -4172,7 +4121,7 @@ function wireDialog(id){
   d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
   return d;
 }
-var cvDlg=wireDialog('cv-dlg'), planLockDlg=wireDialog('plan-lock-dlg'), signinDlg=wireDialog('signin-dlg'), ownerDlg=wireDialog('owner-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), newsDlg=wireDialog('news-dlg'), sellDlg=wireDialog('sell-dlg');
+var cvDlg=wireDialog('cv-dlg'), planLockDlg=wireDialog('plan-lock-dlg'), signinDlg=wireDialog('signin-dlg'), ownerDlg=wireDialog('owner-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), sellDlg=wireDialog('sell-dlg');
 var JOBCATS=[
   {v:'doctor',en:'Doctor / Pharmacist',ar:'طبيب / صيدلي',de:'Arzt / Apotheker'},
   {v:'technician',en:'Technician',ar:'فني',de:'Techniker'},
@@ -4365,7 +4314,7 @@ var CVS=[], cvF={gov:'',qual:'',exp:''}, cvErr=false, cvFile=null;
 function cvLab(arr,v){ for(var i=0;i<arr.length;i++) if(arr[i].v===v) return arr[i][LANG]||arr[i].en; return ''; }
 function cvStore(){ return lsGet('pm_cvs',[]); }
 function cvInitials(n){ var p=String(n||'').trim().split(/\s+/); return ((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase(); }
-function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,expText:c.expText,hasCv:!!c.cvUrl,ts:c.ts,applicantUid:c.applicantUid||''}; }
+function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,expText:c.expText,hasCv:!!c.cvUrl,ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
 function cvOpts(sel,arr,all,cur){
   if(!sel) return;
   var h='<option value="">'+esc(all)+'</option>';
@@ -4438,7 +4387,8 @@ function renderCvMine(){
   var c=cvMine();
   if(!c){ bar.style.display='none'; bar.innerHTML=''; return; }
   bar.style.display='';
-  bar.innerHTML='<div class="cv-mine-in"><div><b>'+esc(t('cvs_mine_h'))+'</b><span class="mini">'+esc(t('cvs_mine_p').replace('{d}',fmtDate(c.ts)))+'</span></div>'+
+  var st=c.status||'approved';
+  bar.innerHTML='<div class="cv-mine-in"><div><b>'+esc(t('cvs_mine_h'))+'</b><span class="mini">'+esc(t('cvs_mine_p').replace('{d}',fmtDate(c.ts)))+'</span><span class="mini cv-st '+st+'">'+esc(t('cv_st_'+st))+'</span></div>'+
     '<button class="btn ghost small" type="button" data-cv-remove="1">'+esc(t('cvs_mine_rm'))+'</button></div>';
 }
 function cvRemove(btn){
@@ -4481,11 +4431,20 @@ function cvLoad(){
   renderApiGate();
   var v=cvViewer();
   if(BE&&BE.listCvs){
-    var p = v.ok ? BE.listCvs() : ((ACCT&&ACCT.uid&&BE.myCvs) ? BE.myCvs(ACCT.uid) : Promise.resolve([]));
-    p.then(function(l){ CVS=l||[]; cvErr=false; renderCvs(); }).catch(function(){ CVS=[]; cvErr=true; renderCvs(); });
+    var p;
+    if(ownerMode && BE.listCvsAll) p = BE.listCvsAll();
+    else if(v.ok) p = BE.listCvs();
+    else p = (ACCT&&ACCT.uid&&BE.myCvs) ? BE.myCvs(ACCT.uid) : Promise.resolve([]);
+    p.then(function(l){ CVS=l||[]; cvErr=false; renderCvs(); renderCvAdmin(); }).catch(function(){ CVS=[]; cvErr=true; renderCvs(); });
   } else { CVS=cvStore(); cvErr=false; renderCvs(); }
 }
 
+function cvSetStatus(id,st,btn){
+  if(btn) btn.disabled=true;
+  if(BE&&BE.setCvStatus){ BE.setCvStatus(id,st).then(function(){ cvLoad(); }).catch(function(){ if(btn) btn.disabled=false; }); return; }
+  var l=cvStore(); for(var i=0;i<l.length;i++){ if(l[i].id===id) l[i].status=st; }
+  lsSet('pm_cvs',l); CVS=l; renderCvs(); renderCvAdmin();
+}
 function cvShowContact(id){
   var el=document.getElementById('cv-ct-'+id); if(!el) return;
   var put=function(o){
@@ -4577,7 +4536,7 @@ function cvInit(){
       exp:document.getElementById('cv-years').value,
       role:document.getElementById('cv-role').value.trim(),
       expText:document.getElementById('cv-exp').value.trim(),
-      cvName:cvFile.name, cvUrl:'', hasCv:true, applicantUid:(ACCT&&ACCT.uid)||(ACCT?ACCT.email:'') };
+      cvName:cvFile.name, cvUrl:'', hasCv:true, applicantUid:(ACCT&&ACCT.uid)||(ACCT?ACCT.email:''), status:'pending' };
     var btn=this.querySelector('button[type=submit]'); btn.disabled=true;
     var show=function(ok,msg){
       btn.disabled=false;
@@ -4601,8 +4560,10 @@ function cvInit(){
     }
   });
   document.addEventListener('click', function(e){
-    var b=e.target.closest&&e.target.closest('[data-cv-dl],[data-cv-contact],[data-cv-signin],[data-cv-remove]');
+    var b=e.target.closest&&e.target.closest('[data-cv-dl],[data-cv-contact],[data-cv-signin],[data-cv-remove],[data-cv-approve],[data-cv-reject]');
     if(!b) return;
+    if(b.hasAttribute('data-cv-approve')){ cvSetStatus(b.getAttribute('data-cv-approve'),'approved',b); return; }
+    if(b.hasAttribute('data-cv-reject')){ cvSetStatus(b.getAttribute('data-cv-reject'),'rejected',b); return; }
     if(b.hasAttribute('data-cv-remove')){ cvRemove(b); return; }
     if(b.hasAttribute('data-cv-signin')){ openSignin('signin'); return; }
     if(b.hasAttribute('data-cv-contact')){ cvShowContact(b.getAttribute('data-cv-contact')); return; }
@@ -4614,11 +4575,16 @@ function renderCvAdmin(){
   var box=document.getElementById('cvs-admin'); if(!box) return;
   if(!ownerMode){ box.innerHTML=''; return; }
   var cnt=document.getElementById('cvs-count'); if(cnt) cnt.textContent=CVS.length;
-  box.innerHTML = CVS.length ? CVS.map(function(x){
-    return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(x.name||'')+'</h4>'+
+  var list=CVS.slice().sort(function(a,b){ var r=(x)=>(x.status==='approved'?1:(x.status==='rejected'?2:0)); return r(a)-r(b); });
+  box.innerHTML = list.length ? list.map(function(x){
+    var st=x.status||'pending', badge='<span class="status-badge '+(st==='approved'?'status-ok':(st==='rejected'?'status-no':'status-pending'))+'">'+esc(t('cv_badge_'+st))+'</span>';
+    var acts=((x.hasCv||x.cvUrl)?'<button class="btn small" data-cv-dl="'+esc(x.id)+'">'+t('cv_dl')+'</button>':'');
+    if(st!=='approved') acts+='<button class="btn small" data-cv-approve="'+esc(x.id)+'">'+esc(t('cv_approve'))+'</button>';
+    if(st!=='rejected') acts+='<button class="btn ghost small" data-cv-reject="'+esc(x.id)+'">'+esc(t('cv_reject'))+'</button>';
+    return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(x.name||'')+' '+badge+'</h4>'+
       '<p><b>'+esc(cvLab(CVQUALS,x.qual))+'</b> \u00b7 '+esc(cvLab(GOVS,x.gov))+' \u00b7 '+esc(cvLab(CVEXP,x.exp))+' \u00b7 '+fmtDate(x.ts)+'</p>'+
       '<p>'+esc(x.role||'')+(x.city?' \u00b7 '+esc(x.city):'')+'</p></div>'+
-      '<div class="admin-actions">'+((x.hasCv||x.cvUrl)?'<button class="btn small" data-cv-dl="'+esc(x.id)+'">'+t('cv_dl')+'</button>':'')+'</div></div>';
+      '<div class="admin-actions">'+acts+'</div></div>';
   }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
 }
 
@@ -5238,7 +5204,9 @@ showView();
     addRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'requests'),Object.assign({},r,{requesterUid:uid})); },
     addApplication:function(uid,r){ return fs.addDoc(fs.collection(db,'applications'),Object.assign({},r,{applicantUid:uid})); },
     addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs')); b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv); await b.commit(); return ref.id; },
-    listCvs:async function(){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.orderBy('ts','desc'),fs.limit(60)))); },
+    listCvs:async function(){ var l=rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('status','==','approved'),fs.limit(100)))); return l.sort(function(a,b){return (b.ts||0)-(a.ts||0);}); },
+    listCvsAll:async function(){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.orderBy('ts','desc'),fs.limit(100)))); },
+    setCvStatus:async function(id,st){ await fs.updateDoc(fs.doc(db,'cvs',id),{status:st}); },
     getCvContact:async function(id){ var d=await fs.getDoc(fs.doc(db,'cvs_private',id)); return d.exists()?d.data():null; },
     myCompany:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); return d.exists()?d.data():null; }catch(e){ return null; } },
     myCvs:async function(uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('applicantUid','==',uid)))); },

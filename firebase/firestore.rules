@@ -149,7 +149,9 @@ service cloud.firestore {
     // CVs: the profile half is readable by verified Premium / Premium Plus companies, by the
     // admin, and by the candidate who owns it. The phone, email and file name live in
     // cvs_private with the same audience, so a public read can never pick up a phone number.
-    // Uploading needs a paid plan (Basic or higher); browsing needs verified Premium.
+    // Uploading needs a paid plan (Basic or higher); browsing needs verified Premium AND the
+    // admin's approval: a new CV is saved with status 'pending' and only the admin can move it
+    // to 'approved' or 'rejected'.
     function okCv(d) {
       return d.applicantUid == request.auth.uid
         && d.name is string && d.name.size() > 1 && d.name.size() <= 80
@@ -159,19 +161,24 @@ service cloud.firestore {
         && d.exp is string && d.exp.size() <= 8
         && d.role is string && d.role.size() <= 100
         && d.expText is string && d.expText.size() <= 2000
+        && d.status == 'pending'
         && d.ts is number;
     }
     match /cvs/{cvId} {
-      allow read: if verifiedPremium() || isAdmin() || isSelf(resource.data.applicantUid);
+      allow read: if isAdmin() || isSelf(resource.data.applicantUid)
+        || (verifiedPremium() && resource.data.status == 'approved');
       allow create: if signedIn() && paidPlan() && okCv(request.resource.data);
-      allow update: if false;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['approved', 'rejected'];
       allow delete: if isSelf(resource.data.applicantUid) || isAdmin();
     }
     // The private half carries applicantUid too, so the owner is known without reading the
     // other document. A create is checked against the profile written in the same batch
     // (getAfter), and a delete needs only the field on the document itself.
     match /cvs_private/{cvId} {
-      allow read: if verifiedPremium() || isAdmin() || isSelf(resource.data.applicantUid);
+      allow read: if isAdmin() || isSelf(resource.data.applicantUid)
+        || (verifiedPremium() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
       allow create: if signedIn() && paidPlan()
         && request.resource.data.applicantUid == request.auth.uid
         && getAfter(/databases/$(database)/documents/cvs/$(cvId)).data.applicantUid == request.auth.uid;
