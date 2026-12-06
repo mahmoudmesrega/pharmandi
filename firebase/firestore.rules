@@ -254,9 +254,15 @@ service cloud.firestore {
     // one can move a counter without submitting a CV, and nothing personal is exposed.
     match /cv_stats/{qual} {
       allow read: if true;
-      allow create, update: if signedIn()
+      allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['n','via'])
-        && request.resource.data.n == (resource == null ? 1 : resource.data.n + 1)
+        && request.resource.data.n == 1
+        && request.resource.data.via is string
+        && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.applicantUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.qual == qual;
+      allow update: if signedIn()
+        && request.resource.data.keys().hasOnly(['n','via'])
+        && request.resource.data.n == resource.data.n + 1
         && request.resource.data.via is string
         && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.applicantUid == request.auth.uid
         && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.qual == qual;
