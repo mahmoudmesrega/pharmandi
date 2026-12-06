@@ -12,10 +12,13 @@
 //                                 Premium Plus (accounts/{uid}: verified true + plan premium|plus).
 // DELETE /file/cv/<uid>/<key>  -> the uploader or an admin. Removes the stored file, so a
 //                                 candidate who removes their CV removes the file too.
-// CV upload needs a paid plan, same as the CV record in Firestore.
+// CV upload: subscriptions are paused (Mahmoud's decision, 6 December 2026), so any signed-in
+// account may upload a CV. SUBS_PAUSED=false restores the paid-plan check. Who may READ or
+// DELETE a CV is unchanged.
 // DRAFT: not deployed.
 const PROJECT_ID = 'pharmandi';
 const DAILY_UPLOAD_CAP = 20; // conservative per-user cap; R2 usage stays within free allowance at this scale
+const SUBS_PAUSED = true; // subscriptions paused: the CV upload plan check is off, nothing else changes
 
 const KINDS = {
   photo: { types: ['image/png', 'image/jpeg', 'image/webp'], max: 3 * 1024 * 1024 },
@@ -135,7 +138,7 @@ export default {
       const body = await request.arrayBuffer();
       if (!body.byteLength) return json({ ok: false, error: 'empty' }, 400);
       if (body.byteLength > rule.max) return json({ ok: false, error: 'too big' }, 413);
-      if (kind === 'cv' && !(await paidPlan(user))) return json({ ok: false, error: 'subscription required' }, 403);
+      if (kind === 'cv' && !SUBS_PAUSED && !(await paidPlan(user))) return json({ ok: false, error: 'subscription required' }, 403);
       if (await overQuota(env, user.uid)) return json({ ok: false, error: 'daily upload limit reached' }, 429);
       const ext = (name.match(/\.([A-Za-z0-9]{1,8})$/) || [])[1] || 'bin';
       const d = new Date();
