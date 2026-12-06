@@ -1,0 +1,26 @@
+  <section id="drugdata">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="dd_h">Medicine data</h2>
+          <p data-i18n="dd_p">Official medicine data from free public sources. Each list shows its source and the day it was taken.</p>
+        </div>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn" type="button" data-dd-tab="ema" data-i18n="dd_tab_ema">EMA medicines</button>
+        <button class="btn ghost" type="button" data-dd-tab="who" data-i18n="dd_tab_who">WHO prequalified</button>
+        <button class="btn ghost" type="button" data-dd-tab="recalls" data-i18n="dd_tab_recalls">FDA recalls</button>
+        <button class="btn ghost" type="button" data-dd-tab="shortages" data-i18n="dd_tab_short">FDA shortages</button>
+        <button class="btn ghost" type="button" data-dd-tab="mfr" data-i18n="dd_tab_mfr">Manufacturers (FDA)</button>
+        <button class="btn ghost" type="button" data-dd-tab="whomfr" data-i18n="dd_tab_whomfr">WHO suppliers</button>
+        <button class="btn ghost" type="button" data-dd-tab="fda" data-i18n="dd_tab_fda">FDA labels</button>
+      </div>
+      <div class="note-box" id="dd-src" style="margin-bottom:12px"></div>
+      <div class="row" style="gap:8px;margin-bottom:12px">
+        <input id="dd-q" type="search" data-i18n-ph="dd_q_ph" placeholder="Medicine name, INN or ATC code" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px" />
+        <button class="btn" type="button" id="dd-go" data-i18n="dd_go">Search</button>
+      </div>
+      <div id="dd-out"></div>
+      <p class="mini" style="margin-top:12px" data-i18n="dd_note">The medicine texts stay in the language the authority publishes them in.</p>
+    </div>
+  </section>

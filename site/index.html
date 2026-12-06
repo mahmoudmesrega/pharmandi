@@ -1192,6 +1192,15 @@
   .cv-mine-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;background:var(--teal-soft);padding:12px 16px}
   .cv-mine-in b{display:block;font-size:.95rem}
   .cv-mine-in .mini{display:block}
+
+/* CV qualification counters: aggregate numbers only */
+.cv-stats-wrap{margin:16px 0 6px}
+.cv-stats-h{margin:0 0 4px;font-size:15px}
+.cv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 16px}
+.cv-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cv-stat b{display:block;font-size:22px;line-height:1.15;color:var(--ink)}
+.cv-stat span{font-size:12.5px;color:#5c6b82}
+.cv-stats .cv-stats-fix{grid-column:1/-1;justify-self:start}
 </style>
 </head>
 <body>
@@ -1238,7 +1247,7 @@
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#cvs" data-i18n="nav_cvs">CVs</a>
-      <a href="#drugdata" data-i18n="nav_drugdata">Medicine data</a>
+      <a href="medicine-data.html" data-i18n="nav_drugdata">Medicine data</a>
       <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
@@ -1276,7 +1285,6 @@
       <div class="grid4" id="feat-grid"></div>
     </div>
   </section>
-
 
   <!-- TILES -->
   <section style="padding-top:6px">
@@ -1473,35 +1481,7 @@
     </div>
   </section>
 
-
-
   <!-- MEDICINE DATA (preview: free official sources) -->
-  <section id="drugdata">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="dd_h">Medicine data</h2>
-          <p data-i18n="dd_p">Official medicine data from free public sources. Each list shows its source and the day it was taken.</p>
-        </div>
-      </div>
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
-        <button class="btn" type="button" data-dd-tab="ema" data-i18n="dd_tab_ema">EMA medicines</button>
-        <button class="btn ghost" type="button" data-dd-tab="who" data-i18n="dd_tab_who">WHO prequalified</button>
-        <button class="btn ghost" type="button" data-dd-tab="recalls" data-i18n="dd_tab_recalls">FDA recalls</button>
-        <button class="btn ghost" type="button" data-dd-tab="shortages" data-i18n="dd_tab_short">FDA shortages</button>
-        <button class="btn ghost" type="button" data-dd-tab="mfr" data-i18n="dd_tab_mfr">Manufacturers (FDA)</button>
-        <button class="btn ghost" type="button" data-dd-tab="whomfr" data-i18n="dd_tab_whomfr">WHO suppliers</button>
-        <button class="btn ghost" type="button" data-dd-tab="fda" data-i18n="dd_tab_fda">FDA labels</button>
-      </div>
-      <div class="note-box" id="dd-src" style="margin-bottom:12px"></div>
-      <div class="row" style="gap:8px;margin-bottom:12px">
-        <input id="dd-q" type="search" data-i18n-ph="dd_q_ph" placeholder="Medicine name, INN or ATC code" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px" />
-        <button class="btn" type="button" id="dd-go" data-i18n="dd_go">Search</button>
-      </div>
-      <div id="dd-out"></div>
-      <p class="mini" style="margin-top:12px" data-i18n="dd_note">The medicine texts stay in the language the authority publishes them in.</p>
-    </div>
-  </section>
 
   <!-- APIS (draft preview, sample manufacturer data) -->
   <section id="apis">
@@ -1569,6 +1549,11 @@
           <p data-i18n="cvs_p">Add your CV once, and verified companies on Pharmandi's Premium plans can find you. Open to pharmacy, science and commerce graduates and any other qualification.</p>
         </div>
         <button class="btn" type="button" id="cv-open"><span data-i18n="cvs_add">Add your CV</span> +</button>
+      </div>
+      <div class="cv-stats-wrap" id="cv-stats-wrap" style="display:none">
+        <h3 class="cv-stats-h" data-i18n="cvs_stats_h">Candidates on Pharmandi</h3>
+        <p class="mini" data-i18n="cvs_stats_p">How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.</p>
+        <div class="cv-stats" id="cv-stats" aria-live="polite"></div>
       </div>
       <div id="cv-mine" class="cv-mine" style="display:none"></div>
       <div class="cv-layout">
@@ -1974,7 +1959,6 @@
     </div>
   </div>
 </dialog>
-
 
 <script>
 /* ================= DATA ================= */
@@ -2691,6 +2675,8 @@ Object.assign(I18N.ar,{
   api_lock_cta:'شوف الاشتراكات',
   plan_was:'السعر قبل الخصم'
 });
+Object.assign(I18N.en,{cvs_stats_h:'Candidates on Pharmandi',cvs_stats_p:'How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.',cvs_stats_fix:'Recompute the counters'});
+Object.assign(I18N.ar,{cvs_stats_h:'المرشحون على فارماندي',cvs_stats_p:'عدد السير الذاتية المسجلة حسب التخصص. تظهر الأعداد فقط: بدون أسماء أو بيانات تواصل أو ملفات.',cvs_stats_fix:'إعادة حساب الأعداد'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -2703,7 +2689,7 @@ function applyLang(){
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2) ph[j].setAttribute('placeholder', v2); }
   renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
-  renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
+  renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); cvStatsRender(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
@@ -3041,7 +3027,6 @@ function renderQCDist(){
 }
 (function(){ var c=document.getElementById('qc-chip'); if(c) c.addEventListener('click',function(){ qcDistOpen=!qcDistOpen; renderQCDist(); }); })();
 { var _rq2=renderQC; renderQC=function(){ _rq2.apply(this,arguments); renderQCDist(); }; }
-
 
 /* ================= AD APPROVAL SYSTEM (demo, in-memory only) ================= */
 var verifiedCompanies={};
@@ -4449,9 +4434,21 @@ var GOVS=[
 ];
 var CVQUALS=[
   {v:'pharmacy',en:'Pharmacy',ar:'صيدلة'},
+  {v:'medicine',en:'Medicine',ar:'طب'},
   {v:'science',en:'Science',ar:'علوم'},
+  {v:'technical',en:'Technical',ar:'فني'},
+  {v:'engineering',en:'Engineering',ar:'هندسة'},
   {v:'commerce',en:'Commerce',ar:'تجارة'},
   {v:'other',en:'Other qualification',ar:'تخصص آخر'}
+];
+var CVSTATS=[
+  {v:'pharmacy',en:'Pharmacists',ar:'صيادلة'},
+  {v:'medicine',en:'Doctors',ar:'أطباء'},
+  {v:'science',en:'Science graduates',ar:'خريجي علوم'},
+  {v:'technical',en:'Technicians',ar:'فنيين'},
+  {v:'engineering',en:'Engineers',ar:'مهندسين'},
+  {v:'commerce',en:'Commerce graduates',ar:'خريجي تجارة'},
+  {v:'other',en:'Other qualifications',ar:'تخصصات أخرى'}
 ];
 var CVEXP=[
   {v:'0',en:'Less than 1 year',ar:'أقل من سنة'},
@@ -4576,8 +4573,39 @@ function renderCvs(){
   cnt.textContent=cvCountTxt(list.length);
   box.innerHTML = list.length ? list.map(cvCard).join('') : '<p class="empty-note">'+esc(CVS.length?t('cvs_empty'):t('cvs_empty_all'))+'</p>';
 }
+function cvStatsRender(){
+  var wrap=document.getElementById('cv-stats-wrap'), box=document.getElementById('cv-stats');
+  if(!wrap||!box) return;
+  wrap.style.display='';
+  var cache=window.CVSTATS_CACHE||[], counts={};
+  for(var i=0;i<CVSTATS.length;i++) counts[CVSTATS[i].v]=0;
+  for(var j=0;j<cache.length;j++){ if(counts.hasOwnProperty(cache[j].id)) counts[cache[j].id]=cache[j].n||0; }
+  var html=CVSTATS.map(function(q){
+    return '<div class="cv-stat"><b>'+counts[q.v]+'</b><span>'+esc(LANG==='ar'?q.ar:q.en)+'</span></div>';
+  }).join('');
+  if(ownerMode) html+='<button class="btn ghost small cv-stats-fix" type="button" id="cv-stats-fix">'+esc(t('cvs_stats_fix'))+'</button>';
+  box.innerHTML=html;
+  var fix=document.getElementById('cv-stats-fix');
+  if(fix) fix.onclick=function(){ cvStatsRecalc(fix); };
+}
+function cvStatsLoad(tries){
+  tries = tries||0;
+  if(!(BE&&BE.getCvStats)){
+    window.CVSTATS_CACHE=[]; cvStatsRender();
+    if(tries<24) setTimeout(function(){ cvStatsLoad(tries+1); },500);
+    return;
+  }
+  BE.getCvStats().then(function(l){ window.CVSTATS_CACHE=l||[]; cvStatsRender(); }).catch(function(){ window.CVSTATS_CACHE=[]; cvStatsRender(); });
+}
+function cvStatsRecalc(btn){
+  if(btn) btn.disabled=true;
+  var counts={}; CVSTATS.forEach(function(q){ counts[q.v]=0; });
+  (CVS||[]).forEach(function(c){ if((c.status||'pending')==='rejected') return; if(counts.hasOwnProperty(c.qual)) counts[c.qual]++; });
+  Promise.resolve(BE&&BE.setCvStats?BE.setCvStats(counts):null).then(function(){ if(btn) btn.disabled=false; cvStatsLoad(); }).catch(function(){ if(btn) btn.disabled=false; });
+}
 function cvLoad(){
   if(!CVS) CVS=[];
+  cvStatsLoad();
   renderApiGate();
   var v=cvViewer();
   if(BE&&BE.listCvs){
@@ -4789,8 +4817,6 @@ for(var n=0;n<navLinks.length;n++) navLinks[n].addEventListener('click', functio
   document.getElementById('mainnav').classList.remove('open');
 });
 
-
-
 /* ================= ACCOUNT / FAVORITES / CART (demo, kept in this browser) ================= */
 var ACCT=null; var BE=null;
 function tx(k){ return (BE && I18N.en[k+'_be']!==undefined) ? t(k+'_be') : t(k); }
@@ -4895,7 +4921,6 @@ function uiSignOut(){
 document.getElementById('acct-out').addEventListener('click', signOut);
 function nameFromEmail(em){ var n=(em||'').split('@')[0].replace(/[._-]+/g,' ').trim(); return n? n.replace(/\b\w/g,function(c){return c.toUpperCase();}) : 'Guest'; }
 
-
 /* ================= REAL-LOOKING ACCOUNTS (demo, kept in this browser) ================= */
 function usersGet(){ return lsGet('pm_users',{}); }
 function myAds(){ return ACCT?userAds.filter(function(a){ return a.owner===ACCT.email; }):[]; }
@@ -4992,7 +5017,6 @@ function renderAcctPanel(){
   body.innerHTML=(m==='ads'?'':'<p class="mini">'+tx('prof_demo')+'</p>')+rows.join('');
   [].forEach.call(body.querySelectorAll('[data-myad]'),function(b){ b.addEventListener('click',function(){ removeUserAd(this.getAttribute('data-myad')); refreshAcct(); }); });
 }
-
 
 /* ================= FIREBASE BACKEND GLUE (off unless window.PM_FB_CONFIG is set) ================= */
 function beLoadAds(){
@@ -5425,7 +5449,12 @@ showView();
     addRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'requests'),Object.assign({},r,{requesterUid:uid})); },
     addPlanRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'plan_requests'),Object.assign({},r,{requesterUid:uid})); },
     addApplication:function(uid,r){ return fs.addDoc(fs.collection(db,'applications'),Object.assign({},r,{applicantUid:uid})); },
-    addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs')); b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv); await b.commit(); return ref.id; },
+    addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs')); b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv);
+      var q=(pub&&pub.qual)||'other';
+      b.set(fs.doc(db,'cv_stats',q),{n:fs.increment(1),via:ref.id},{merge:true});
+      await b.commit(); return ref.id; },
+    getCvStats:async function(){ return rows(await fs.getDocs(fs.collection(db,'cv_stats'))); },
+    setCvStats:async function(counts){ var b=fs.writeBatch(db); Object.keys(counts).forEach(function(q){ b.set(fs.doc(db,'cv_stats',q),{n:counts[q]},{merge:true}); }); await b.commit(); },
     listCvs:async function(){ var l=rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('status','==','approved'),fs.limit(100)))); return l.sort(function(a,b){return (b.ts||0)-(a.ts||0);}); },
     listCvsAll:async function(){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.orderBy('ts','desc'),fs.limit(100)))); },
     setCvStatus:async function(id,st){ await fs.updateDoc(fs.doc(db,'cvs',id),{status:st}); },
