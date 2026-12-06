@@ -32,6 +32,9 @@
 
   /* ---------- header ---------- */
   header.top{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line)}
+  /* Anchor jumps land below the sticky header (nav + ticker), not under it. The height is measured in JS. */
+  html{scroll-padding-top:var(--hdr-h,170px)}
+  section[id]{scroll-margin-top:8px}
   .topbar{display:flex;align-items:center;gap:18px;padding:12px 0}
   .wordmark{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
   .wordmark span{color:var(--teal)}
@@ -4619,7 +4622,7 @@ function cvStatsRender(){
   for(var i=0;i<CVSTATS.length;i++) counts[CVSTATS[i].v]=0;
   for(var j=0;j<cache.length;j++){ if(counts.hasOwnProperty(cache[j].id)) counts[cache[j].id]=cache[j].n||0; }
   var PAL=['#2c3190','#3f6ad8','#2aa5a0','#7a5cf0','#e08a2e','#8a94a6','#c2416b'];
-  var variant=(String(location.search).match(/cvbars=([ab])/)||[])[1]||'a';
+  var variant='a'; // A is the shipped variant (his pick, 6 Dec 2026); no URL can switch it to B.
   var max=1; CVSTATS.forEach(function(q){ if(counts[q.v]>max) max=counts[q.v]; });
   var total=0; CVSTATS.forEach(function(q){ total+=counts[q.v]; });
   var html='';
@@ -5244,6 +5247,9 @@ function toggleBellMenu(force){
 }
 document.addEventListener('click',function(e){ var m=document.getElementById('bell-menu'); if(m&&m.classList.contains('open')&&(!m.contains(e.target)||e.target.closest('a'))) toggleBellMenu(false); });
 var bellW=window.innerWidth; window.addEventListener('resize',function(){ if(window.innerWidth!==bellW){ bellW=window.innerWidth; toggleBellMenu(false); } });
+function setHeaderOffset(){ var h=document.querySelector('header.top'); if(!h) return; document.documentElement.style.setProperty('--hdr-h',Math.round(h.getBoundingClientRect().height+12)+'px'); }
+setHeaderOffset(); window.addEventListener('resize',setHeaderOffset); window.addEventListener('load',setHeaderOffset);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setHeaderOffset);
 
 document.getElementById('owner-form').addEventListener('submit', function(e){
   e.preventDefault();
