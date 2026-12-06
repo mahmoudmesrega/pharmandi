@@ -1238,6 +1238,7 @@
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#cvs" data-i18n="nav_cvs">CVs</a>
+      <a href="#drugdata" data-i18n="nav_drugdata">Medicine data</a>
       <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
@@ -1473,6 +1474,34 @@
   </section>
 
 
+
+  <!-- MEDICINE DATA (preview: free official sources) -->
+  <section id="drugdata">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="dd_h">Medicine data</h2>
+          <p data-i18n="dd_p">Official medicine data from free public sources. Each list shows its source and the day it was taken.</p>
+        </div>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn" type="button" data-dd-tab="ema" data-i18n="dd_tab_ema">EMA medicines</button>
+        <button class="btn ghost" type="button" data-dd-tab="who" data-i18n="dd_tab_who">WHO prequalified</button>
+        <button class="btn ghost" type="button" data-dd-tab="recalls" data-i18n="dd_tab_recalls">FDA recalls</button>
+        <button class="btn ghost" type="button" data-dd-tab="shortages" data-i18n="dd_tab_short">FDA shortages</button>
+        <button class="btn ghost" type="button" data-dd-tab="mfr" data-i18n="dd_tab_mfr">Manufacturers (FDA)</button>
+        <button class="btn ghost" type="button" data-dd-tab="whomfr" data-i18n="dd_tab_whomfr">WHO suppliers</button>
+        <button class="btn ghost" type="button" data-dd-tab="fda" data-i18n="dd_tab_fda">FDA labels</button>
+      </div>
+      <div class="note-box" id="dd-src" style="margin-bottom:12px"></div>
+      <div class="row" style="gap:8px;margin-bottom:12px">
+        <input id="dd-q" type="search" data-i18n-ph="dd_q_ph" placeholder="Medicine name, INN or ATC code" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px" />
+        <button class="btn" type="button" id="dd-go" data-i18n="dd_go">Search</button>
+      </div>
+      <div id="dd-out"></div>
+      <p class="mini" style="margin-top:12px" data-i18n="dd_note">The medicine texts stay in the language the authority publishes them in.</p>
+    </div>
+  </section>
 
   <!-- APIS (draft preview, sample manufacturer data) -->
   <section id="apis">
@@ -2472,7 +2501,7 @@ function itInit(){
 Object.assign(I18N.en,{qc_p:'QC laboratory and in-process control instruments, by country, brand and model.',qc_step_proc:'Test type',qc_search:'Search a brand or instrument',qc_proc_all:'All test types',qc_part_inst:'Complete instrument',qc_part_note:'This maker has no part list shown here, so only complete instruments are listed.',qc_official:'Official page',qc_none:'No brand or instrument matches your search.'});
 Object.assign(I18N.ar,{qc_p:'أجهزة معامل مراقبة الجودة وأجهزة التحكم أثناء التصنيع (IPC)، حسب الدولة والماركة والموديل.',qc_step_proc:'نوع الفحص',qc_search:'ابحث عن ماركة أو جهاز',qc_proc_all:'كل أنواع الفحص',qc_part_inst:'جهاز كامل',qc_part_note:'هذا المصنّع ليس له قائمة قطع معروضة هنا، فنعرض الأجهزة الكاملة فقط.',qc_official:'الصفحة الرسمية',qc_none:'مفيش ماركة أو جهاز مطابق لبحثك.'});
 Object.assign(I18N.en,{qc_dist_chip:'Authorized distributors',qc_dist_note:'Only distributors the brand itself names for Egypt. Each entry links to the brand page that says so.',qc_dist_site:'Distributor website',qc_dist_src:'Confirmed on the site of'});
-Object.assign(I18N.en,{sup_empty:'No items are published here yet. Press Add your item and your listing appears once Pharmandi approves it.'});
+Object.assign(I18N.en,{dd_q_co2:'Company name',dd_q_co:'Company name or country',dd_tab_mfr:'Manufacturers (FDA)',dd_tab_whomfr:'WHO suppliers',dd_products:'products',dd_src_mfr:'Source: the FDA drug establishment registrations (DRLS), taken 6 December 2026: 8,271 registered manufacturing sites in 83 countries. Registration is not a GMP certificate; it means the site is registered with the FDA.',dd_src_whomfr:'Source: the WHO prequalified product lists, taken 6 December 2026: 191 companies holding prequalified products. WHO publishes no country column in those lists, so none is shown here.',dd_tab_who:'WHO prequalified',dd_tab_recalls:'FDA recalls',dd_tab_short:'FDA shortages',dd_src_who:'Source: the WHO list of prequalified finished pharmaceutical products, taken 6 December 2026: 655 products.',dd_src_recalls:'Source: openFDA drug enforcement reports, all recalls reported in 2026: 829 records.',dd_src_short:'Source: openFDA drug shortages, taken 6 December 2026: 1,597 entries.',dd_hint:'Showing the first 25. Type a name to search the whole list.'});
 Object.assign(I18N.en,{plans_h:'Subscriptions',plans_p:'Anyone can create an account and look around. Everything else needs a subscription.',nav_plans:'Subscriptions',plans_offer:'Basic is 500 EGP a year instead of 1,200 EGP. Premium is 10,000 EGP instead of 15,000 EGP, and Premium Plus is 20,000 EGP instead of 30,000 EGP.',plans_what_h:'What each subscription includes',plans_feature:'Feature',plans_cta:'Create a company profile',plans_cta_note:'You can also create a company profile first, then pick a plan.'});
 Object.assign(I18N.en,{plans_choose:'Choose',plans_choose_free:'Create a free account',plan_h:'Subscription request',plan_p:'Send this request and Pharmandi contacts you to arrange the subscription.',plan_nopay:'There is no online payment on the site yet. Nothing is charged now.',plan_f_name:'Your name',plan_f_co:'Company',plan_f_email:'Email',plan_f_phone:'Phone (WhatsApp)',plan_f_note:'Anything we should know? (optional)',plan_send:'Send request',plan_done_h:'Request sent',plan_done_p:'Pharmandi will contact you to arrange the subscription and payment.',plan_err:'The request was not sent. Try again.',plan_demo:'Demo only — not sent.',own_planreqs:'Subscription requests'});
 Object.assign(I18N.en,{api_h:'APIs & raw materials',api_p:'Search by material name, filter by country of manufacture, and request a quote.',api_draft:'Draft for review',api_sample_t:'Sample data',api_sample_note:'Manufacturer names and counts on this page are sample data, not real companies. The API names themselves are real.',api_sample_note_short:'Manufacturer entries on this page are sample data for the preview.',api_search_ph:'Search by API name, Arabic or English',api_index:'All APIs',api_rfq:'Request a quote',api_back:'All APIs',api_about:'About this API',api_by_country:'Suppliers by country',api_sample_chip:'sample',api_disc:'Pharmandi is an introduction and contact platform. It is not a party to any sale or contract.',api_no_sup:'No verified supplier in the register for this material yet.',sup_role:'Supplier',role_mfr:'Manufacturer',role_sup:'Supplier',rfq_dest:'This request goes to the Pharmandi inbox:',rfq_to:'To',rfq_cc:'Copy to',rfq_cc_note:'Pharmandi gets a copy so requests can be counted.',rfq_nomail:'address not collected yet',cert_legend:'Green: verified in an official register · Grey: not checked yet, or not found in the register we checked. Grey does not mean the company does not hold it. For GMP, green means the site was inspected for this substance, not a guarantee for the current batch.',deal_done:'Deal done',deal_none:'none yet',rate_speed:'Reply speed',rate_ease:'Ease of dealing',ask_mfr:'Ask the manufacturer',ask_sup:'Ask the supplier',deal_src:'Reported by buyers · preview, nothing is stored',dl_preview:'Preview only: nothing was saved.',api_qty:'Quantity',api_unit:'Unit',api_kg:'kg',api_ton:'ton',api_spec:'Spec / grade',api_src:'Source country',api_notes:'Notes',api_send:'Send request',api_sent:'Preview only: the request was not sent',api_close:'Close',api_all:'All countries',api_none:'No match. Try another spelling.',api_show_all:'Show all APIs',api_show_less:'Show less',rate_none:'No ratings yet',sup_details:'View details',sup_hide:'Hide details',fl_title:'Filters',fl_clear:'Clear',fl_show:'Show filters',fl_country:'Country',fl_cert:'Certificate',fl_role:'Role',mf_sup:'Suppliers',api_req:'Request supply',api_cat_all:'All sections',api_qual_all:'All qualifications',api_cat_api:'APIs',lay_label:'Layout',lay_v:'List',lay_2:'2 across',lay_3:'3 across',req_service:'Request service',det_show:'Details',det_hide:'Hide',fl_type:'Type',fl_region:'Production region',fl_qual:'Qualifications',fl_origin:'Country of origin',reg_asia:'Asia',reg_eu:'Europe',reg_na:'North America',reg_other:'Other'});
@@ -2480,7 +2509,9 @@ Object.assign(I18N.en,{mc_api:'API',mc_checked:'Checked in the register',mc_clai
 Object.assign(I18N.en,{mc_checked_no:'Checked in the register, nothing found'});
 Object.assign(I18N.en,{cd_cert:'Certificate',cd_status:'Status',cd_details:'Details',mc_claimed_short:'Claimed',cd_other:'Other registers'});
 Object.assign(I18N.ar,{qc_dist_chip:'الموزعون المعتمدون',qc_dist_note:'فقط الموزعون الذين تذكرهم الماركة نفسها في مصر. كل بند يرتبط بصفحة الماركة التي تذكره.',qc_dist_site:'موقع الموزّع',qc_dist_src:'مؤكد على موقع'});
-Object.assign(I18N.ar,{sup_empty:'مفيش أصناف منشورة هنا لسه. اضغط أضف صنفك، والإعلان بيظهر بعد موافقة فارمادي.'});
+Object.assign(I18N.en,{nav_drugdata:'Medicine data',dd_h:'Medicine data',dd_p:'Official medicine data from free public sources: the FDA in the United States, the EMA in Europe and the WHO prequalification list. Every list shows its source and the day it was taken. Manufacturers and their countries come from the FDA establishment register.',dd_tab_ema:'EMA medicines',dd_tab_fda:'FDA labels',dd_q_ph:'Medicine name, INN or ATC code',dd_go:'Search',dd_src_ema:'Source: the European Medicines Agency download table of all centrally authorised medicines, taken 5 December 2026: 2,767 medicines, human and veterinary.',dd_src_fda:'Source: openFDA drug labels, searched live. openFDA last updated its labels on 4 December 2026 and holds 265,420 labels.',dd_ema_hint:'Type a name, an INN or an ATC code to search the EMA list. Showing the first 25 medicines.',dd_fda_hint:'Type a brand or a generic name to search the FDA labels.',dd_found:'Results:',dd_none:'Nothing found for this search.',dd_loading:'Loading\u2026',dd_err:'The source did not answer. Try again in a moment.',dd_open_ema:'Open the EMA page for this medicine',dd_open_fda:'Open the full label on DailyMed',dd_s_ind:'Indications',dd_s_dose:'Dosage',dd_s_warn:'Warnings',dd_s_adv:'Adverse reactions',dd_note:'The medicine texts stay in the language the authority publishes them in, which is English. Pharmandi adds nothing to them.'});
+Object.assign(I18N.ar,{nav_drugdata:'بيانات الأدوية',dd_h:'بيانات الأدوية',dd_p:'بيانات أدوية رسمية من مصادر عامة مجانية: FDA في أمريكا، وEMA في أوروبا، وقائمة منظمة الصحة العالمية للتأهيل المسبق. وكل قائمة مكتوب عليها مصدرها وتاريخ أخذها. والمصنعون ودولهم من سجل منشآت FDA.',dd_tab_ema:'أدوية EMA',dd_tab_fda:'نشرات FDA',dd_q_ph:'اسم الدواء أو الاسم العلمي أو كود ATC',dd_go:'ابحث',dd_src_ema:'المصدر: جدول التحميل الرسمي لوكالة الأدوية الأوروبية EMA لكل الأدوية المرخصة مركزيا، مأخوذ في 5 ديسمبر 2026: 2,767 دواء، بشري وبيطري.',dd_src_fda:'المصدر: نشرات الأدوية من openFDA، بحث مباشر. آخر تحديث عند openFDA في 4 ديسمبر 2026، وفيه 265,420 نشرة.',dd_ema_hint:'اكتب اسم أو الاسم العلمي أو كود ATC عشان تبحث في قائمة EMA. المعروض أول 25 دواء.',dd_fda_hint:'اكتب الاسم التجاري أو الاسم العلمي عشان تبحث في نشرات FDA.',dd_found:'النتايج:',dd_none:'مفيش نتايج للبحث ده.',dd_loading:'بيحمل…',dd_err:'المصدر ماردش. جرب تاني بعد لحطة.',dd_open_ema:'افتح صفحة الدواء على EMA',dd_open_fda:'افتح النشرة الكاملة على DailyMed',dd_s_ind:'الاستخدامات',dd_s_dose:'الجرعة',dd_s_warn:'التحذيرات',dd_s_adv:'الأعراض الجانبية',dd_note:'نصوص الأدوية بتفضل باللغة اللي الجهة الرسمية بتنشرها بيها، وهي الإنجليزية. فارمادي مش بتضيف عليها حاجة.'});
+Object.assign(I18N.ar,{dd_q_co2:'اسم الشركة',dd_q_co:'اسم الشركة أو الدولة',dd_tab_mfr:'المصنعون (FDA)',dd_tab_whomfr:'موردو منظمة الصحة',dd_products:'منتج',dd_src_mfr:'المصدر: سجل منشآت الأدوية عند FDA (DRLS)، مأخوذ في 6 ديسمبر 2026: 8,271 موقع تصنيع مسجل في 83 دولة. التسجيل مش شهادة GMP، معناه إن الموقع مسجل عند FDA.',dd_src_whomfr:'المصدر: قوائم منظمة الصحة العالمية للمنتجات المؤهلة، مأخوذة في 6 ديسمبر 2026: 191 شركة عندها منتجات مؤهلة. منظمة الصحة مش بتنشر عمود للدولة في القوائم دي، فمفيش دولة معروضة هنا.',dd_tab_who:'تأهيل منظمة الصحة',dd_tab_recalls:'سحوبات FDA',dd_tab_short:'نواقص FDA',dd_src_who:'المصدر: قائمة منظمة الصحة العالمية للمنتجات الصيدلانية المؤهلة مسبقا، مأخوذة في 6 ديسمبر 2026: 655 منتج.',dd_src_recalls:'المصدر: تقارير السحب من openFDA، كل السحوبات المبلغ عنها في 2026: 829 حالة.',dd_src_short:'المصدر: نواقص الأدوية من openFDA، مأخوذة في 6 ديسمبر 2026: 1,597 حالة.',dd_hint:'المعروض أول 25. اكتب اسم عشان تبحث في القائمة كلها.'});
 Object.assign(I18N.ar,{plans_h:'الاشتراكات',plans_p:'أي حد يعمل حساب ويتفرج. والباقي كله محتاج اشتراك.',nav_plans:'الاشتراكات',plans_offer:'أساسي بـ 500 جنيه في السنة بدل 1,200 جنيه. وبريميوم 10,000 جنيه بدل 15,000 جنيه، وبريميوم بلس 20,000 جنيه بدل 30,000 جنيه.',plans_what_h:'كل اشتراك بياخد إيه',plans_feature:'الميزة',plans_cta:'اعمل ملف شركة',plans_cta_note:'أو اعمل ملف الشركة الأول وبعدين اختار الخطة.'});
 Object.assign(I18N.ar,{plans_choose:'اختر',plans_choose_free:'اعمل حساب مجاني',plan_h:'طلب اشتراك',plan_p:'ابعت الطلب وفارمادي هيكلمك علشان نرتب الاشتراك.',plan_nopay:'مفيش دفع أونلاين على الموقع لحد دلوقتي. مش هيتخصم منك أي حاجة دلوقتي.',plan_f_name:'اسمك',plan_f_co:'الشركة',plan_f_email:'الإيميل',plan_f_phone:'الموبايل (واتساب)',plan_f_note:'حاجة تحب تقولها؟ (اختياري)',plan_send:'ابعت الطلب',plan_done_h:'الطلب اتبعت',plan_done_p:'فارمادي هيكلمك علشان نرتب الاشتراك والدفع.',plan_err:'الطلب مابعتهوش. جرب تاني.',plan_demo:'ديمو فقط — مفيش إرسال.',own_planreqs:'طلبات الاشتراك'});
 Object.assign(I18N.en,{comp_copy:'Copy email',comp_copied:'Copied'});
@@ -3172,8 +3203,8 @@ function renderSupplies(){
       '<div class="meta"><span class="price">USD</span><span style="display:flex;gap:12px;align-items:center">'+cartBtn(sid)+'<button class="link-btn" data-supply="'+s.name.en+'">'+t('quote')+'</button></span></div></div></article>';
   });
   var sec2=box.closest('section');
+  if(BE && !html){ if(sec2) sec2.style.display='none'; return; }
   if(sec2) sec2.style.display='';
-  if(BE && !html){ box.innerHTML='<p class="empty-note" style="grid-column:1/-1">'+esc(t('sup_empty'))+'</p>'; return; }
   box.innerHTML=html;
   var qs=box.querySelectorAll('[data-supply]');
   for(var i=0;i<qs.length;i++) qs[i].addEventListener('click', function(){
@@ -4283,8 +4314,12 @@ document.getElementById('sl-files').addEventListener('change', async function(){
       slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
   slRender();
 });
+/* Subscriptions paused (Mahmoud's decision, 6 December 2026): the whole plan system stays
+   built exactly as it is, but it gates nothing while SUBS_PAUSED is true. Set it to false
+   to switch every paywall back on as it was. */
+var SUBS_PAUSED=true;
 var sellNeedsPlan=false;
-function canPublish(){ var p=myAcct().plan; return p==='premium'||p==='plus'; }
+function canPublish(){ if(SUBS_PAUSED) return true; var p=myAcct().plan; return p==='premium'||p==='plus'; }
 function showPublishLock(){
   document.getElementById('plock-title').textContent=t('pub_lock_h');
   document.getElementById('plock-p').textContent=t('pub_lock_p');
@@ -4639,7 +4674,7 @@ function cvInit(){
     e.preventDefault();
     var note=document.getElementById('cv-file-note');
     if(!cvFile){ note.textContent=t('cvs_file_need'); note.style.color='#b42318'; document.getElementById('cv-file').scrollIntoView({block:'center'}); return; }
-    if(!hasPaidPlan()){
+    if(!SUBS_PAUSED && !hasPaidPlan()){
       var dd=document.getElementById('cv-done');
       document.getElementById('cv-form').style.display='none';
       dd.style.display='block';
@@ -5260,6 +5295,20 @@ function renderPlans(){
 (function(){ var _a=applyLang; applyLang=function(){ _a(); renderPlans(); }; })();
 renderPlans();
 
+/* While subscriptions are paused the Subscriptions section and its links can be hidden
+   in one word: set SHOW_PLANS=false. The cards, prices and the plan system stay in the page.
+   Mahmoud's decision, 6 December 2026: hidden from visitors while subscriptions are paused. */
+var SHOW_PLANS=false;
+function applyPlansVisibility(){
+  var st=document.getElementById('plans-off-css');
+  if(SHOW_PLANS){ if(st&&st.parentNode) st.parentNode.removeChild(st); return; }
+  if(st) return;
+  st=document.createElement('style'); st.id='plans-off-css';
+  st.textContent='#plans{display:none!important}a[href="#plans"]{display:none!important}';
+  document.head.appendChild(st);
+}
+applyPlansVisibility();
+
 /* ================= PLAN REQUESTS (preview) ================= */
 function planName(id){
   var L=(typeof LANG!=='undefined' && LANG==='ar')?'ar':'en';
@@ -5409,6 +5458,146 @@ showView();
     verify:function(key,name){ return fs.setDoc(fs.doc(db,'companies',key),{name:name,verified:true}); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
+})();
+</script>
+<script>
+/* ================= MEDICINE DATA (free official sources) ================= */
+var DD={tab:'ema',q:'',cache:{}};
+var DDMETA={
+  ema:{file:'data/ema-medicines.json',src:'dd_src_ema',
+    hay:function(it){return it.n+' '+it.i+' '+it.atc+' '+it.t;},
+    title:function(it){return it.n;},
+    sub:function(it){return [it.e,it.i,(it.atc?'ATC '+it.atc:''),it.s,it.d];},
+    extra:function(it){return it.t;},
+    link:function(it){return it.u?[it.u,t('dd_open_ema')]:null;}},
+  who:{file:'data/who-pq.json',src:'dd_src_who',
+    hay:function(it){return it.p+' '+it.a+' '+it.t+' '+it.r;},
+    title:function(it){return it.p;},
+    sub:function(it){return [it.a,it.t,it.b,it.d];},
+    extra:function(it){return it.r;},
+    link:null},
+  recalls:{file:'data/fda-recalls.json',src:'dd_src_recalls',
+    hay:function(it){return it.f+' '+it.p+' '+it.y+' '+it.co+' '+it.c;},
+    title:function(it){return it.f;},
+    sub:function(it){return [it.c,it.s,[it.co,it.ci,it.st].filter(Boolean).join(', '),it.d];},
+    extra:function(it){return it.p+' \u2014 '+it.y;},
+    link:null},
+  shortages:{file:'data/fda-shortages.json',src:'dd_src_short',
+    hay:function(it){return it.g+' '+it.co+' '+it.t+' '+it.f+' '+it.s;},
+    title:function(it){return it.g;},
+    sub:function(it){return [it.co,it.s,it.f,it.t,it.d];},
+    extra:function(it){return it.pr;},
+    link:null},
+  mfr:{file:'data/fda-establishments.json',src:'dd_src_mfr',
+    hay:function(it){return it.f+' '+it.co+' '+it.o;},
+    title:function(it){return it.f;},
+    sub:function(it){return [it.co,it.o,it.e];},
+    extra:function(it){return it.i?('FEI '+it.i):'';},
+    link:null},
+  whomfr:{file:'data/who-suppliers.json',src:'dd_src_whomfr',
+    hay:function(it){return it.a+' '+it.t+' '+it.k;},
+    title:function(it){return it.a;},
+    sub:function(it){return [it.k,it.n+' '+t('dd_products'),it.t];},
+    extra:null,
+    link:null}
+};
+function ddSrc(){
+  var el=document.getElementById('dd-src'); if(!el) return;
+  el.textContent=t(DD.tab==='fda'?'dd_src_fda':DDMETA[DD.tab].src);
+}
+function ddCard(inner){
+  return '<article style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff">'+inner+'</article>';
+}
+function ddData(tab){
+  if(DD.cache[tab]) return Promise.resolve(DD.cache[tab]);
+  return fetch(DDMETA[tab].file).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(function(j){ DD.cache[tab]=j; return j; });
+}
+function ddRenderList(){
+  var out=document.getElementById('dd-out'); if(!out) return;
+  var meta=DDMETA[DD.tab];
+  out.innerHTML='<p class="mini">'+esc(t('dd_loading'))+'</p>';
+  ddData(DD.tab).then(function(j){
+    var rows=j.items||[], q=DD.q.trim().toLowerCase(), hit=[], cap=40;
+    if(q){
+      for(var i=0;i<rows.length && hit.length<cap;i++){ if(meta.hay(rows[i]).toLowerCase().indexOf(q)>-1) hit.push(rows[i]); }
+    } else { hit=rows.slice(0,25); }
+    var h='<p class="mini">'+esc(t(q?'dd_found':'dd_hint'))+(q?(' '+hit.length+(hit.length>=cap?'+':'')):' '+rows.length)+'</p>';
+    if(!hit.length){ out.innerHTML=h+'<p class="empty-note">'+esc(t('dd_none'))+'</p>'; return; }
+    h+='<div style="display:grid;gap:8px">';
+    hit.forEach(function(it){
+      var sub=(meta.sub(it)||[]).filter(function(x){return x;}).map(esc).join(' \u00b7 ');
+      var ex=meta.extra?meta.extra(it):'';
+      var lk=meta.link?meta.link(it):null;
+      var inner='<b dir="auto">'+esc(meta.title(it))+'</b>'+
+        (sub?'<div class="mini" style="margin-top:4px">'+sub+'</div>':'')+
+        (ex?'<div class="mini" style="margin-top:4px" dir="auto">'+esc(String(ex).slice(0,260))+'</div>':'')+
+        (lk?'<a class="mini" style="margin-top:6px;display:inline-block" href="'+esc(lk[0])+'" target="_blank" rel="noopener">'+esc(lk[1])+'</a>':'');
+      h+=ddCard(inner);
+    });
+    out.innerHTML=h+'</div>';
+  }).catch(function(){ out.innerHTML='<p class="empty-note">'+esc(t('dd_err'))+'</p>'; });
+}
+function ddRenderFda(){
+  var out=document.getElementById('dd-out'); if(!out) return;
+  var q=DD.q.trim();
+  if(!q){ out.innerHTML='<p class="mini">'+esc(t('dd_fda_hint'))+'</p>'; return; }
+  out.innerHTML='<p class="mini">'+esc(t('dd_loading'))+'</p>';
+  var base='https://api.fda.gov/drug/label.json?limit=8&search=';
+  function go(field){
+    return fetch(base+encodeURIComponent('openfda.'+field+':"'+q+'"')).then(function(r){
+      if(r.status===404) return {results:[]};
+      if(!r.ok) throw new Error('http '+r.status);
+      return r.json();
+    });
+  }
+  go('brand_name').then(function(j){ if(j.results && j.results.length) return j; return go('generic_name'); }).then(function(j){
+    var res=(j && j.results)||[];
+    if(!res.length){ out.innerHTML='<p class="empty-note">'+esc(t('dd_none'))+'</p>'; return; }
+    var h='<p class="mini">'+esc(t('dd_found'))+' '+res.length+'</p><div style="display:grid;gap:10px">';
+    res.forEach(function(r){
+      var of=r.openfda||{};
+      var brand=(of.brand_name||[''])[0], gen=(of.generic_name||[''])[0], man=(of.manufacturer_name||[''])[0];
+      var route=(of.route||[]).join(', '), ptype=(of.product_type||[])[0]||'';
+      var secs=[['indications_and_usage','dd_s_ind'],['dosage_and_administration','dd_s_dose'],['warnings','dd_s_warn'],['adverse_reactions','dd_s_adv']];
+      var body='';
+      secs.forEach(function(s){
+        var v=r[s[0]]; if(!v||!v[0]) return;
+        var txt=String(v[0]);
+        body+='<div style="margin-top:8px"><b class="mini">'+esc(t(s[1]))+'</b>'+
+          '<p class="mini" dir="auto" style="margin:2px 0 0">'+esc(txt.slice(0,420))+(txt.length>420?'\u2026':'')+'</p></div>';
+      });
+      var setid=(of.spl_set_id||[''])[0];
+      var meta=[gen?('INN: '+gen):'',man,route,ptype].filter(Boolean).map(esc).join(' \u00b7 ');
+      var inner='<b dir="auto">'+esc(brand||gen)+'</b>'+
+        '<div class="mini" style="margin-top:4px">'+meta+'</div>'+body+
+        (setid?'<a class="mini" style="margin-top:6px;display:inline-block" href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid='+esc(setid)+'" target="_blank" rel="noopener">'+esc(t('dd_open_fda'))+'</a>':'');
+      h+=ddCard(inner);
+    });
+    out.innerHTML=h+'</div>';
+  }).catch(function(){ out.innerHTML='<p class="empty-note">'+esc(t('dd_err'))+'</p>'; });
+}
+function ddRender(){ ddSrc();
+  var qEl=document.getElementById('dd-q');
+  if(qEl) qEl.placeholder=t(DD.tab==='mfr'?'dd_q_co':(DD.tab==='whomfr'?'dd_q_co2':'dd_q_ph'));
+  if(DD.tab==='fda') ddRenderFda(); else ddRenderList(); }
+(function(){
+  var sec=document.getElementById('drugdata'); if(!sec) return;
+  var tabs=sec.querySelectorAll('[data-dd-tab]');
+  function paint(){ for(var j=0;j<tabs.length;j++) tabs[j].className='btn'+(tabs[j].getAttribute('data-dd-tab')===DD.tab?'':' ghost'); }
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].addEventListener('click', function(){
+      DD.tab=this.getAttribute('data-dd-tab'); DD.q=document.getElementById('dd-q').value||'';
+      paint(); ddRender();
+    });
+  }
+  var go=document.getElementById('dd-go'), q=document.getElementById('dd-q');
+  function submit(){ DD.q=q.value||''; ddRender(); }
+  if(go) go.addEventListener('click', submit);
+  if(q) q.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); submit(); } });
+  var _al=applyLang;
+  applyLang=function(){ _al(); paint(); ddRender(); };
+  paint(); ddRender();
 })();
 </script>
 </body>
