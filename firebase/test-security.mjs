@@ -1,18 +1,20 @@
 import { spawn } from 'node:child_process';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, openSync } from 'node:fs';
 mkdirSync('/downloads/rv3',{recursive:true});
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
 const P='pharmandi-sec', AUTH='http://127.0.0.1:9099', FS='http://127.0.0.1:8085';
 const out=[]; const log=(...a)=>{const s=a.join(' ');out.push(s);console.log(s);};
 const H={'Content-Type':'application/json'};
-const emu=spawn('npx',['--yes','firebase-tools@13','emulators:start','--config','firebase.emulator.json','--project',P,'--only','firestore,auth'],{cwd:'/home/sandbox/pharmandi/firebase',stdio:'ignore'});
+const emu=spawn('npx',['--yes','firebase-tools@13','emulators:start','--config','firebase.emulator.json','--project',P,'--only','firestore,auth','--debug'],{cwd:'/home/sandbox/pharmandi/firebase',stdio:['ignore',openSync('/downloads/rv3/emu.log','w'),openSync('/downloads/rv3/emu.log','a')]});
 let up=false;
 for(let i=0;i<100;i++){ try{ const a=await fetch(FS); const b=await fetch(AUTH); if(a.status<500&&b.status<500){up=true;break;} }catch(e){} await sl(1000); }
 log('emulator up:',up); if(!up) process.exit(1);
 const admin={'Authorization':'Bearer owner','Content-Type':'application/json'};
 const put=async(coll,id,fields)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/${coll}?documentId=${id}`,{method:'POST',headers:admin,body:JSON.stringify({fields})}); return r.status; };
+const signin=async(email)=>{ const r=await (await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=fake`,{method:'POST',headers:H,body:JSON.stringify({email,password:'TestPass-123',returnSecureToken:true})})).json(); return {uid:r.localId,tok:r.idToken}; };
+const patch=async(coll,id,fields)=>{ const mask=Object.keys(fields).map(k=>'updateMask.fieldPaths='+k).join('&'); const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/${coll}/${id}?${mask}`,{method:'PATCH',headers:admin,body:JSON.stringify({fields})}); return r.status; };
 const signup=async(email)=>{ const r=await (await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake`,{method:'POST',headers:H,body:JSON.stringify({email,password:'TestPass-123',returnSecureToken:true})})).json(); return {uid:r.localId,tok:r.idToken}; };
-const verify=async(tok)=>{ await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/accounts:update?key=fake`,{method:'POST',headers:H,body:JSON.stringify({idToken:tok,emailVerified:true})}); };
+const verify=async(uid)=>{ const r=await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/projects/${P}/accounts:update`,{method:'POST',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},body:JSON.stringify({localId:uid,emailVerified:true})}); return r.status; };
 const commit=async(tok,writes)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents:commit`,{method:'POST',headers:{Authorization:`Bearer ${tok}`,'Content-Type':'application/json'},body:JSON.stringify({writes})}); const j=await r.json().catch(()=>({})); return {status:r.status,err:j.error&&j.error.status}; };
 const doc=(coll,id,fields)=>({name:`projects/${P}/databases/(default)/documents/${coll}/${id}`,fields});
 const S=(v)=>({stringValue:v}), N=(v)=>({integerValue:String(v)}), B=(v)=>({booleanValue:v});
@@ -20,7 +22,7 @@ const UPLOAD='https://pharmandi-upload.pharmandi9.workers.dev';
 
 const applier=await signup('applicant@example.com');
 const company=await signup('company@example.com');
-const boss=await signup('admin@example.com'); await verify(boss.tok);
+const boss=await signup('admin@example.com'); log('admin verify:', await verify(boss.uid)); const boss2=await signin('admin@example.com');
 await put('admins',boss.uid,{});
 await put('accounts',company.uid,{verified:B(true),company:S('Verified Co'),plan:S('free')});
 log('accounts seeded');
@@ -52,28 +54,34 @@ log('3a quote request (expect 200):', reqOk.status, reqOk.err||'');
 const day=new Date().toISOString().slice(0,10);
 await put('counters','pendingGlobal',{count:N(0)});
 const jobAd={kind:S('job'),company:S('Co'),companyKey:S('co'),contact:S('c@example.com'),title:S('Production pharmacist'),desc:S('Full description'),location:S('Cairo'),cat:S('pharma'),emp:S('full'),logo:{nullValue:null},cond:{nullValue:null},price:{nullValue:null},status:S('pending'),owner:S('a@example.com'),ownerUid:S(applier.uid),day:S(day)};
-const adOk=await commit(applier.tok,[{update:doc('ads','ad1',jobAd)},{update:doc('counters','pendingGlobal',{count:N(1)})}]);
+const adBatch=(adId,ad,ck,pending,dayN)=>[
+  {update:doc('ads',adId,ad)},
+  {update:doc('counters','pendingGlobal',{count:N(pending)})},
+  {update:doc('counters','adDay_'+ck+'_'+day,{count:N(dayN)})},
+  {transform:{document:`projects/${P}/databases/(default)/documents/counters/lastAd_${ck}`,fieldTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}},
+];
+const adOk=await commit(applier.tok,adBatch('ad1',jobAd,'co',1,1));
 log('4a normal job ad (expect 200):', adOk.status, adOk.err||'');
 const adExtra=Object.assign({},jobAd,{sneaky:S('x')});
-const adBad=await commit(applier.tok,[{update:doc('ads','ad2',adExtra)}]);
+const adBad=await commit(applier.tok,adBatch('ad2',adExtra,'co',2,2));
 log('4b job ad with an extra field (expect 403):', adBad.status, adBad.err||'');
-const machAd={kind:S('machine'),section:S('production'),cat:S('machines'),cond:S('used'),company:S('Co'),companyKey:S('co'),contact:S('c@example.com'),title:S('Fette press'),desc:S('Used press'),location:S('Cairo'),price:{integerValue:'1000'},cur:S('USD'),images:{arrayValue:{values:[S(`${UPLOAD}/file/photo/2026/12/a.png`),S(`${UPLOAD}/file/photo/2026/12/b.png`),S(`${UPLOAD}/file/photo/2026/12/c.png`)]}},status:S('pending'),owner:S('a@example.com'),ownerUid:S(applier.uid),day:S(day)};
-const machOk=await commit(applier.tok,[{update:doc('ads','ad3',machAd)},{update:doc('counters','pendingGlobal',{count:N(2)})}]);
+const machAd={kind:S('machine'),section:S('production'),cat:S('machines'),cond:S('used'),company:S('Co'),companyKey:S('co2'),contact:S('c@example.com'),title:S('Fette press'),desc:S('Used press'),location:S('Cairo'),price:{integerValue:'1000'},cur:S('USD'),images:{arrayValue:{values:[S(`${UPLOAD}/file/photo/2026/12/a.png`),S(`${UPLOAD}/file/photo/2026/12/b.png`),S(`${UPLOAD}/file/photo/2026/12/c.png`)]}},status:S('pending'),owner:S('a@example.com'),ownerUid:S(applier.uid),day:S(day)};
+const machOk=await commit(applier.tok,adBatch('ad3',machAd,'co2',2,1));
 log('4c machine ad with 3 images (expect 200):', machOk.status, machOk.err||'');
 const adLogo=Object.assign({},jobAd,{logo:S('data:image/png;base64,'+'A'.repeat(400))});
-const logoBad=await commit(applier.tok,[{update:doc('ads','ad4',adLogo)}]);
+const logoBad=await commit(applier.tok,adBatch('ad4',adLogo,'co3',3,1));
 log('4d job ad with an inline data-URL logo (expect 403):', logoBad.status, logoBad.err||'');
 
 // 5. CV read path
 const readDoc=async(tok,coll,id)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/${coll}/${id}`,{headers:{Authorization:`Bearer ${tok}`}}); return r.status; };
 log('5a company reads a PENDING cv (expect 403):', await readDoc(company.tok,'cvs','cv1'));
 log('5b company reads its private half while pending (expect 403):', await readDoc(company.tok,'cvs_private','cv1'));
-await put('cvs','cv1',Object.assign({},pubOk,{status:S('approved')}));
+log('approve cv1:', await patch('cvs','cv1',{status:S('approved')}));
 log('5c company reads the APPROVED cv (expect 200):', await readDoc(company.tok,'cvs','cv1'));
 log('5d company reads the APPROVED private half (expect 200):', await readDoc(company.tok,'cvs_private','cv1'));
 const stranger=await signup('stranger@example.com');
 log('5e unverified signed-in user reads it (expect 403):', await readDoc(stranger.tok,'cvs','cv1'));
-log('5f admin reads it (expect 200):', await readDoc(boss.tok,'cvs','cv1'));
+log('5f admin reads it (expect 200):', await readDoc(boss2.tok,'cvs','cv1'));
 log('5g owner reads own pending CV (expect 200):', await readDoc(applier.tok,'cvs','cv1'));
 
 // 6. counters
@@ -82,10 +90,26 @@ log('6a counter inflation (expect 403):', inflate.status, inflate.err||'');
 const pubRead=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/cv_stats/medicine`);
 log('6b public read of a counter (expect 200):', pubRead.status);
 
+// 7. cv_stats exactly as the page writes it: setDoc merge + FieldValue.increment(1)
+const incWrite=(qual,cvId)=>({update:{name:`projects/${P}/databases/(default)/documents/cv_stats/${qual}`,fields:{via:S(cvId)}},updateMask:{fieldPaths:['via']},updateTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]});
+const privFor=(via)=>Object.assign({},priv,{cvUrl:S(`${UPLOAD}/file/cv/${applier.uid}/${via}.pdf`)});
+const cvPharm=Object.assign({},pubOk,{name:S('Candidate P'),qual:S('pharmacy')});
+const w7a=await commit(applier.tok,[{update:doc('cvs','cv7a',cvPharm)},{update:doc('cvs_private','cv7a',privFor('cv7a'))},incWrite('pharmacy','cv7a')]);
+log('7a increment on an EMPTY counter + new CV (expect 200):', w7a.status, w7a.err||'');
+const pharmDoc=await (await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/cv_stats/pharmacy`)).json();
+log('7a pharmacy counter after (expect n=1):', JSON.stringify(pharmDoc.fields||{}));
+const cvMed=Object.assign({},pubOk,{name:S('Candidate M')});
+const w7b=await commit(applier.tok,[{update:doc('cvs','cv7b',cvMed)},{update:doc('cvs_private','cv7b',privFor('cv7b'))},incWrite('medicine','cv7b')]);
+log('7b increment on an EXISTING counter + new CV (expect 200):', w7b.status, w7b.err||'');
+const medDoc=await (await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/cv_stats/medicine`)).json();
+log('7b medicine counter after (expect n=2):', JSON.stringify(medDoc.fields||{}));
+const w7c=await commit(applier.tok,[incWrite('medicine','cv1')]);
+log('7c increment alone, no new CV in the batch (inflation check):', w7c.status, w7c.err||'');
+
 // ---- screenshots of the two bar variants ----
-for(const [k,v] of Object.entries({pharmacy:34,medicine:14,science:9,technical:6,engineering:3,commerce:4,other:1})) await put('cv_stats',k,{n:N(v)});
-const srv=spawn('python3',['-m','http.server','8125','--bind','127.0.0.1'],{cwd:'/home/sandbox/pharmandi/dist',stdio:'ignore'});
-const ch=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port=9373','--window-size=1280,800','about:blank'],{stdio:'ignore'});
+for(const [k,v] of Object.entries({pharmacy:34,medicine:14,science:9,technical:6,engineering:3,commerce:4,other:1})) log('seed',k,await patch('cv_stats',k,{n:N(v)}));
+const srv=spawn('python3',['-m','http.server','8125','--bind','127.0.0.1'],{cwd:'/home/sandbox/pharmandi/dist',stdio:['ignore',openSync('/downloads/rv3/srv.log','w'),openSync('/downloads/rv3/srv.log','a')]});
+const ch=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port=9373','--window-size=1280,800','about:blank'],{stdio:['ignore',openSync('/downloads/rv3/chrome.log','w'),openSync('/downloads/rv3/chrome.log','a')]});
 await sl(5000);
 const tabs=await (await fetch('http://127.0.0.1:9373/json')).json();
 const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
