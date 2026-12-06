@@ -845,3 +845,12 @@ INFO: Detected non-HTTP/2 connection.
 [debug] [2026-12-06T19:43:34.461Z] Dec 06, 2026 9:43:34 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
 INFO: Detected non-HTTP/2 connection.
  {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 06, 2026 9:43:34 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\nINFO: Detected non-HTTP/2 connection.\n"}}
+[debug] [2026-12-06T19:43:34.913Z] <<< [apiv2][status] PUT http://127.0.0.1:8085/emulator/v1/projects/pharmandi-sec:securityRules 200
+[debug] [2026-12-06T19:43:34.913Z] <<< [apiv2][body] PUT http://127.0.0.1:8085/emulator/v1/projects/pharmandi-sec:securityRules {"issues":[{"sourcePosition":{"fileName":"security.rules","line":181,"column":28,"currentOffset":10125,"endOffset":10130},"description":"Invalid function name: exists.","severity":"WARNING"},{"sourcePosition":{"fileName":"security.rules","line":181,"column":79,"currentOffset":10176,"endOffset":10182},"description":"Invalid variable name: request.","severity":"WARNING"},{"sourcePosition":{"fileName":"security.rules","line":182,"column":19,"currentOffset":10213,"endOffset":10219},"description":"Invalid variable name: request.","severity":"WARNING"},{"sourcePosition":{"fileName":"security.rules","line":184,"column":14,"currentOffset":10280,"endOffset":10287},"description":"Unused function: paidPlan.","severity":"WARNING"},{"sourcePosition":{"fileName":"security.rules","line":185,"column":14,"currentOffset":10357,"endOffset":10371},"description":"Unused function: verifiedPremium.","severity":"WARNING"},{"sourcePosition":{"fileName":"security.rules","line":187,"column":20,"currentOffset":10455,"endOffset":10461},"description":"Invalid variable name: request.","severity":"WARNING"}]}
+[warn] ⚠  firestore.rules:181:28 - WARNING Invalid function name: exists. 
+[warn] ⚠  firestore.rules:181:79 - WARNING Invalid variable name: request. 
+[warn] ⚠  firestore.rules:182:19 - WARNING Invalid variable name: request. 
+[warn] ⚠  firestore.rules:184:14 - WARNING Unused function: paidPlan. 
+[warn] ⚠  firestore.rules:185:14 - WARNING Unused function: verifiedPremium. 
+[warn] ⚠  firestore.rules:187:20 - WARNING Invalid variable name: request. 
+[info] ✔  firestore: Rules updated. 
