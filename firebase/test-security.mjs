@@ -1,0 +1,113 @@
+import { spawn } from 'node:child_process';
+import { writeFileSync, mkdirSync } from 'node:fs';
+mkdirSync('/downloads/rv3',{recursive:true});
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+const P='pharmandi-sec', AUTH='http://127.0.0.1:9099', FS='http://127.0.0.1:8085';
+const out=[]; const log=(...a)=>{const s=a.join(' ');out.push(s);console.log(s);};
+const H={'Content-Type':'application/json'};
+const emu=spawn('npx',['--yes','firebase-tools@13','emulators:start','--config','firebase.emulator.json','--project',P,'--only','firestore,auth'],{cwd:'/home/sandbox/pharmandi/firebase',stdio:'ignore'});
+let up=false;
+for(let i=0;i<100;i++){ try{ const a=await fetch(FS); const b=await fetch(AUTH); if(a.status<500&&b.status<500){up=true;break;} }catch(e){} await sl(1000); }
+log('emulator up:',up); if(!up) process.exit(1);
+const admin={'Authorization':'Bearer owner','Content-Type':'application/json'};
+const put=async(coll,id,fields)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/${coll}?documentId=${id}`,{method:'POST',headers:admin,body:JSON.stringify({fields})}); return r.status; };
+const signup=async(email)=>{ const r=await (await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake`,{method:'POST',headers:H,body:JSON.stringify({email,password:'TestPass-123',returnSecureToken:true})})).json(); return {uid:r.localId,tok:r.idToken}; };
+const verify=async(tok)=>{ await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/accounts:update?key=fake`,{method:'POST',headers:H,body:JSON.stringify({idToken:tok,emailVerified:true})}); };
+const commit=async(tok,writes)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents:commit`,{method:'POST',headers:{Authorization:`Bearer ${tok}`,'Content-Type':'application/json'},body:JSON.stringify({writes})}); const j=await r.json().catch(()=>({})); return {status:r.status,err:j.error&&j.error.status}; };
+const doc=(coll,id,fields)=>({name:`projects/${P}/databases/(default)/documents/${coll}/${id}`,fields});
+const S=(v)=>({stringValue:v}), N=(v)=>({integerValue:String(v)}), B=(v)=>({booleanValue:v});
+const UPLOAD='https://pharmandi-upload.pharmandi9.workers.dev';
+
+const applier=await signup('applicant@example.com');
+const company=await signup('company@example.com');
+const boss=await signup('admin@example.com'); await verify(boss.tok);
+await put('admins',boss.uid,{});
+await put('accounts',company.uid,{verified:B(true),company:S('Verified Co'),plan:S('free')});
+log('accounts seeded');
+
+// 1. applications
+const poisoned=await commit(applier.tok,[{update:doc('applications','a1',{applicantUid:S(applier.uid),applicantName:S('A'),applicantEmail:S('a@example.com'),job:S('Job'),co:S('Co'),cv:S('cv.pdf'),cvUrl:S('https://evil.example/x.pdf'),ts:N(Date.now())})}]);
+log('1a application with foreign cvUrl (expect 403):', poisoned.status, poisoned.err||'');
+const own=await commit(applier.tok,[{update:doc('applications','a2',{applicantUid:S(applier.uid),applicantName:S('A'),applicantEmail:S('a@example.com'),job:S('Job'),co:S('Co'),cv:S('cv.pdf'),cvUrl:S(`${UPLOAD}/file/cv/${applier.uid}/1234-abcd.pdf`),ts:N(Date.now())})}]);
+log('1b application with own worker cvUrl (expect 200):', own.status, own.err||'');
+
+// 2. cvs create
+const cvId='cv1';
+const pubOk={applicantUid:S(applier.uid),name:S('Preview Candidate'),gov:S('cairo'),city:S('Cairo'),qual:S('medicine'),qualOther:S(''),exp:S('1'),role:S('Production pharmacist'),expText:S('x'),hasCv:B(true),cvUrl:S(`${UPLOAD}/file/cv/${applier.uid}/cv1.pdf`),status:S('pending'),ts:N(Date.now())};
+const priv={applicantUid:S(applier.uid),email:S('a@example.com'),phone:S('0100'),cvName:S('cv.pdf'),cvUrl:S(`${UPLOAD}/file/cv/${applier.uid}/cv1.pdf`),ts:N(Date.now())};
+const cvsOk=await commit(applier.tok,[{update:doc('cvs',cvId,pubOk)},{update:doc('cvs_private',cvId,priv)},{update:doc('cv_stats','medicine',{n:N(1),via:S(cvId)})}]);
+log('2a CV create with exact keys + counter (expect 200):', cvsOk.status, cvsOk.err||'');
+const extra=Object.assign({},pubOk,{sneaky:S('x')});
+const cvsExtra=await commit(applier.tok,[{update:doc('cvs','cv2',extra)}]);
+log('2b CV create with an extra field (expect 403):', cvsExtra.status, cvsExtra.err||'');
+const badUrl=Object.assign({},pubOk,{cvUrl:S('https://evil.example/cv.pdf')});
+const cvsBad=await commit(applier.tok,[{update:doc('cvs','cv3',badUrl)}]);
+log('2c CV create with a foreign cvUrl (expect 403):', cvsBad.status, cvsBad.err||'');
+
+// 3. requests
+const reqOk=await commit(applier.tok,[{update:doc('requests','r1',{requesterUid:S(applier.uid),requesterName:S('A'),requesterEmail:S('a@example.com'),items:{arrayValue:{values:[S('item 1'),S('item 2')]}},ts:N(Date.now())})}]);
+log('3a quote request (expect 200):', reqOk.status, reqOk.err||'');
+
+// 4. ads
+const day=new Date().toISOString().slice(0,10);
+await put('counters','pendingGlobal',{count:N(0)});
+const jobAd={kind:S('job'),company:S('Co'),companyKey:S('co'),contact:S('c@example.com'),title:S('Production pharmacist'),desc:S('Full description'),location:S('Cairo'),cat:S('pharma'),emp:S('full'),logo:{nullValue:null},cond:{nullValue:null},price:{nullValue:null},status:S('pending'),owner:S('a@example.com'),ownerUid:S(applier.uid),day:S(day)};
+const adOk=await commit(applier.tok,[{update:doc('ads','ad1',jobAd)},{update:doc('counters','pendingGlobal',{count:N(1)})}]);
+log('4a normal job ad (expect 200):', adOk.status, adOk.err||'');
+const adExtra=Object.assign({},jobAd,{sneaky:S('x')});
+const adBad=await commit(applier.tok,[{update:doc('ads','ad2',adExtra)}]);
+log('4b job ad with an extra field (expect 403):', adBad.status, adBad.err||'');
+const machAd={kind:S('machine'),section:S('production'),cat:S('machines'),cond:S('used'),company:S('Co'),companyKey:S('co'),contact:S('c@example.com'),title:S('Fette press'),desc:S('Used press'),location:S('Cairo'),price:{integerValue:'1000'},cur:S('USD'),images:{arrayValue:{values:[S(`${UPLOAD}/file/photo/2026/12/a.png`),S(`${UPLOAD}/file/photo/2026/12/b.png`),S(`${UPLOAD}/file/photo/2026/12/c.png`)]}},status:S('pending'),owner:S('a@example.com'),ownerUid:S(applier.uid),day:S(day)};
+const machOk=await commit(applier.tok,[{update:doc('ads','ad3',machAd)},{update:doc('counters','pendingGlobal',{count:N(2)})}]);
+log('4c machine ad with 3 images (expect 200):', machOk.status, machOk.err||'');
+const adLogo=Object.assign({},jobAd,{logo:S('data:image/png;base64,'+'A'.repeat(400))});
+const logoBad=await commit(applier.tok,[{update:doc('ads','ad4',adLogo)}]);
+log('4d job ad with an inline data-URL logo (expect 403):', logoBad.status, logoBad.err||'');
+
+// 5. CV read path
+const readDoc=async(tok,coll,id)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/${coll}/${id}`,{headers:{Authorization:`Bearer ${tok}`}}); return r.status; };
+log('5a company reads a PENDING cv (expect 403):', await readDoc(company.tok,'cvs','cv1'));
+log('5b company reads its private half while pending (expect 403):', await readDoc(company.tok,'cvs_private','cv1'));
+await put('cvs','cv1',Object.assign({},pubOk,{status:S('approved')}));
+log('5c company reads the APPROVED cv (expect 200):', await readDoc(company.tok,'cvs','cv1'));
+log('5d company reads the APPROVED private half (expect 200):', await readDoc(company.tok,'cvs_private','cv1'));
+const stranger=await signup('stranger@example.com');
+log('5e unverified signed-in user reads it (expect 403):', await readDoc(stranger.tok,'cvs','cv1'));
+log('5f admin reads it (expect 200):', await readDoc(boss.tok,'cvs','cv1'));
+log('5g owner reads own pending CV (expect 200):', await readDoc(applier.tok,'cvs','cv1'));
+
+// 6. counters
+const inflate=await commit(applier.tok,[{update:doc('cv_stats','pharmacy',{n:N(999),via:S('cv1')})}]);
+log('6a counter inflation (expect 403):', inflate.status, inflate.err||'');
+const pubRead=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/cv_stats/medicine`);
+log('6b public read of a counter (expect 200):', pubRead.status);
+
+// ---- screenshots of the two bar variants ----
+for(const [k,v] of Object.entries({pharmacy:34,medicine:14,science:9,technical:6,engineering:3,commerce:4,other:1})) await put('cv_stats',k,{n:N(v)});
+const srv=spawn('python3',['-m','http.server','8125','--bind','127.0.0.1'],{cwd:'/home/sandbox/pharmandi/dist',stdio:'ignore'});
+const ch=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port=9373','--window-size=1280,800','about:blank'],{stdio:'ignore'});
+await sl(5000);
+const tabs=await (await fetch('http://127.0.0.1:9373/json')).json();
+const ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
+let id=0;const pend={};ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id]){pend[m.id](m.result);delete pend[m.id]}};
+const send=(m,p={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method:m,params:p}))});
+const ev=async x=>{for(let i=0;i<5;i++){const r=await send('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true});if(r&&!r.exceptionDetails)return r.result?.value;await sl(600)}};
+const shot=async n=>{const s=await send('Page.captureScreenshot',{format:'png'});writeFileSync(`/downloads/rv3/${n}.png`,Buffer.from(s.data,'base64'));log('shot',n);};
+const size=async(w,h)=>{await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:w<600});};
+await send('Page.enable');
+const cfg={config:{apiKey:'fake-key',projectId:P,authDomain:'localhost'},emulator:{auth:AUTH,fs:['127.0.0.1',8085]},sendVerification:false};
+await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.PM_FB_CONFIG=${JSON.stringify(cfg)};`});
+const nav=async u=>{await send('Page.navigate',{url:u});await sl(1800);for(let i=0;i<30&&!(await ev('!!window.BE'));i++)await sl(400);};
+for(const variant of ['a','b']){
+  await size(1280,800);
+  await nav(`http://127.0.0.1:8125/?cvbars=${variant}#cvs`); await sl(2200);
+  log(`variant ${variant} numbers:`, await ev('(document.getElementById("cv-stats")||{}).innerText||""'));
+  await shot(`bars-${variant}-en`);
+  await size(390,844); await sl(1000);
+  await shot(`bars-${variant}-phone`);
+}
+writeFileSync('/downloads/rv3/log.txt',out.join('\n'));
+try{ws.close()}catch(e){}
+srv.kill(); ch.kill(); emu.kill('SIGTERM');
+await sl(1200);
+process.exit(0);
