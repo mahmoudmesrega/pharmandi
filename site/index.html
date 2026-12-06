@@ -5296,14 +5296,16 @@ function renderPlans(){
 renderPlans();
 
 /* While subscriptions are paused the Subscriptions section and its links can be hidden
-   in one word: set SHOW_PLANS=false. The cards, prices and the plan system stay in the page. */
-var SHOW_PLANS=true;
+   in one word: set SHOW_PLANS=false. The cards, prices and the plan system stay in the page.
+   Mahmoud's decision, 6 December 2026: hidden from visitors while subscriptions are paused. */
+var SHOW_PLANS=false;
 function applyPlansVisibility(){
-  var sec=document.getElementById('plans'); if(sec) sec.style.display=SHOW_PLANS?'':'none';
-  var links=document.querySelectorAll('a[href="#plans"]');
-  for(var i=0;i<links.length;i++){
-    if(!links[i].closest||!links[i].closest('#plans')) links[i].style.display=SHOW_PLANS?'':'none';
-  }
+  var st=document.getElementById('plans-off-css');
+  if(SHOW_PLANS){ if(st&&st.parentNode) st.parentNode.removeChild(st); return; }
+  if(st) return;
+  st=document.createElement('style'); st.id='plans-off-css';
+  st.textContent='#plans{display:none!important}a[href="#plans"]{display:none!important}';
+  document.head.appendChild(st);
 }
 applyPlansVisibility();
 
