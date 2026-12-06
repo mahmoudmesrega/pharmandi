@@ -32,6 +32,9 @@
 
   /* ---------- header ---------- */
   header.top{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line)}
+  /* Anchor jumps land below the sticky header (nav + ticker), not under it. The height is measured in JS. */
+  html{scroll-padding-top:var(--hdr-h,170px)}
+  section[id]{scroll-margin-top:8px}
   .topbar{display:flex;align-items:center;gap:18px;padding:12px 0}
   .wordmark{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
   .wordmark span{color:var(--teal)}
@@ -1192,6 +1195,28 @@
   .cv-mine-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:14px;background:var(--teal-soft);padding:12px 16px}
   .cv-mine-in b{display:block;font-size:.95rem}
   .cv-mine-in .mini{display:block}
+
+/* CV qualification counters: aggregate numbers only */
+.cv-stats-wrap{margin:16px 0 6px}
+.cv-stats-h{margin:0 0 4px;font-size:15px}
+.cv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 16px}
+.cv-stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cv-stat b{display:block;font-size:22px;line-height:1.15;color:var(--ink)}
+.cv-stat span{font-size:12.5px;color:#5c6b82}
+.cv-stats .cv-stats-fix{grid-column:1/-1;justify-self:start}
+.cv-bars{margin:10px 0 16px}
+.cvb-row{display:grid;grid-template-columns:150px 1fr 58px;gap:10px;align-items:center;margin:7px 0}
+.cvb-lbl{font-size:13.5px;color:var(--ink-2)}
+.cvb-track{height:12px;background:#eef2f8;border-radius:999px;overflow:hidden}
+.cvb-fill{display:block;height:100%;background:var(--teal);border-radius:999px}
+.cvb-n{font-weight:800;font-size:14px;text-align:end}
+.cvb-seg{display:flex;height:22px;border-radius:999px;overflow:hidden;background:#eef2f8;margin:4px 0 14px}
+.cvb-seg i{display:block;height:100%}
+.cvb-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px}
+.cvb-leg div{display:flex;align-items:center;gap:8px;font-size:13.5px}
+.cvb-dot{width:10px;height:10px;border-radius:3px;flex:none}
+.cvb-leg b{margin-inline-start:auto}
+@media (max-width:640px){.cvb-row{grid-template-columns:92px 1fr 42px;gap:8px}.cvb-lbl{font-size:12.5px}.cvb-leg{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1238,7 +1263,7 @@
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#cvs" data-i18n="nav_cvs">CVs</a>
-      <a href="#drugdata" data-i18n="nav_drugdata">Medicine data</a>
+      <a href="medicine-data.html" data-i18n="nav_drugdata">Medicine data</a>
       <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
@@ -1276,7 +1301,6 @@
       <div class="grid4" id="feat-grid"></div>
     </div>
   </section>
-
 
   <!-- TILES -->
   <section style="padding-top:6px">
@@ -1473,35 +1497,7 @@
     </div>
   </section>
 
-
-
   <!-- MEDICINE DATA (preview: free official sources) -->
-  <section id="drugdata">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="dd_h">Medicine data</h2>
-          <p data-i18n="dd_p">Official medicine data from free public sources. Each list shows its source and the day it was taken.</p>
-        </div>
-      </div>
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">
-        <button class="btn" type="button" data-dd-tab="ema" data-i18n="dd_tab_ema">EMA medicines</button>
-        <button class="btn ghost" type="button" data-dd-tab="who" data-i18n="dd_tab_who">WHO prequalified</button>
-        <button class="btn ghost" type="button" data-dd-tab="recalls" data-i18n="dd_tab_recalls">FDA recalls</button>
-        <button class="btn ghost" type="button" data-dd-tab="shortages" data-i18n="dd_tab_short">FDA shortages</button>
-        <button class="btn ghost" type="button" data-dd-tab="mfr" data-i18n="dd_tab_mfr">Manufacturers (FDA)</button>
-        <button class="btn ghost" type="button" data-dd-tab="whomfr" data-i18n="dd_tab_whomfr">WHO suppliers</button>
-        <button class="btn ghost" type="button" data-dd-tab="fda" data-i18n="dd_tab_fda">FDA labels</button>
-      </div>
-      <div class="note-box" id="dd-src" style="margin-bottom:12px"></div>
-      <div class="row" style="gap:8px;margin-bottom:12px">
-        <input id="dd-q" type="search" data-i18n-ph="dd_q_ph" placeholder="Medicine name, INN or ATC code" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px" />
-        <button class="btn" type="button" id="dd-go" data-i18n="dd_go">Search</button>
-      </div>
-      <div id="dd-out"></div>
-      <p class="mini" style="margin-top:12px" data-i18n="dd_note">The medicine texts stay in the language the authority publishes them in.</p>
-    </div>
-  </section>
 
   <!-- APIS (draft preview, sample manufacturer data) -->
   <section id="apis">
@@ -1584,6 +1580,11 @@
         </div>
       </div>
       <p class="mini cv-priv"><span data-i18n="cvs_priv">CVs are not public. Only companies verified by Pharmandi with a Premium or Premium Plus subscription can open the list, the contact details and the CV files.</span> <a href="#privacy" data-i18n="cvs_priv_link">How we handle CVs</a></p>
+      <div class="cv-stats-wrap" id="cv-stats-wrap" style="display:none">
+        <h3 class="cv-stats-h" data-i18n="cvs_stats_h">Candidates on Pharmandi</h3>
+        <p class="mini" data-i18n="cvs_stats_p">How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.</p>
+        <div class="cv-stats" id="cv-stats" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 
@@ -1974,7 +1975,6 @@
     </div>
   </div>
 </dialog>
-
 
 <script>
 /* ================= DATA ================= */
@@ -2691,6 +2691,18 @@ Object.assign(I18N.ar,{
   api_lock_cta:'شوف الاشتراكات',
   plan_was:'السعر قبل الخصم'
 });
+Object.assign(I18N.en,{pj_logo_failed:'The logo did not upload, so the post was saved without it.',
+  cvs_p:'Add your CV once. Pharmandi reviews every CV before a verified company can see it. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.',
+  cvs_priv:'CVs are not public. Only companies verified by Pharmandi can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.',
+  cvs_lock_h:'CVs are for verified companies only',
+  cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. Pharmandi reviews every CV first. Only a company verified by Pharmandi can open an approved CV and its contact details. A CV that is waiting for review is not shown to anyone.',
+  cvs_stats_h:'Candidates on Pharmandi',cvs_stats_p:'How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.',cvs_stats_fix:'Recompute the counters'});
+Object.assign(I18N.ar,{pj_logo_failed:'الشعار ما اترفعش، فالإعلان اتحفظ من غيره.',
+  cvs_p:'ضيف سيرتك مرة واحدة. فارماندي بتراجع كل سيرة قبل ما أي شركة موثقة تشوفها. مفتوح لخريجي صيدلة وطب وعلوم وهندسة وفنيين وتجارة وأي تخصص تاني.',
+  cvs_priv:'السير الذاتية مش عامة. بس الشركات الموثقة على فارماندي تقدر تفتح السيرة بعد الموافقة عليها وبيانات التواصل. مفيش حاجة بتظهر قبل موافقة فارماندي.',
+  cvs_lock_h:'السير الذاتية للشركات الموثقة بس',
+  cvs_lock_p:'المرشحين بيبعتوا سيرهم لفارماندي، مش للإنترنت المفتوح. فارماندي بتراجع كل سيرة الأول. بس شركة موثقة على فارماندي تقدر تفتح السيرة الموافق عليها وبيانات التواصل. السيرة اللي مستنية المراجعة مش بتظهر لحد.',
+  cvs_stats_h:'المرشحون على فارماندي',cvs_stats_p:'عدد السير الذاتية المسجلة حسب التخصص. تظهر الأعداد فقط: بدون أسماء أو بيانات تواصل أو ملفات.',cvs_stats_fix:'إعادة حساب الأعداد'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -2703,7 +2715,7 @@ function applyLang(){
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2) ph[j].setAttribute('placeholder', v2); }
   renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
-  renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
+  renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); cvStatsRender(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderApprovals(); if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
@@ -3041,7 +3053,6 @@ function renderQCDist(){
 }
 (function(){ var c=document.getElementById('qc-chip'); if(c) c.addEventListener('click',function(){ qcDistOpen=!qcDistOpen; renderQCDist(); }); })();
 { var _rq2=renderQC; renderQC=function(){ _rq2.apply(this,arguments); renderQCDist(); }; }
-
 
 /* ================= AD APPROVAL SYSTEM (demo, in-memory only) ================= */
 var verifiedCompanies={};
@@ -4258,6 +4269,10 @@ function fillJobSelects(){
 }
 /* ===== Photo/CV uploads to Cloudflare R2 via the pharmandi-upload worker ===== */
 var UPLOAD_URL='https://pharmandi-upload.pharmandi9.workers.dev';
+// A CV file URL is only trusted when it points at our own worker, under the uploader's own
+// folder. The admin screens fetch it with an admin token, so any other URL would hand that
+// token to whoever wrote it.
+function cvFileUrl(u){ u=String(u||''); return u.indexOf(UPLOAD_URL+'/file/cv/')===0 ? u : ''; }
 function uploadToR2(blob, kind, name){ return Promise.resolve(window.BE&&BE.token?BE.token():null).then(function(tok){ var h={'Content-Type':blob.type||'application/octet-stream','X-Kind':kind,'X-File-Name':name||'file'}; if(tok) h.Authorization='Bearer '+tok; return fetch(UPLOAD_URL+'/upload',{method:'POST',headers:h,body:blob}); }).then(function(r){ if(!r.ok) throw new Error('upload failed'); return r.json(); }).then(function(j){ if(!j.ok) throw new Error(j.error||'upload failed'); return j.url; }); }
 function deleteCvFile(url){
   if(!url || !window.BE || !BE.token) return Promise.resolve(false);
@@ -4267,15 +4282,19 @@ function deleteCvFile(url){
   }).then(function(r){ return r.ok; }).catch(function(){ return false; });
 }
 function dataUrlToBlob(u){ var a=u.split(','), m=(a[0].match(/:(.*?);/)||[,'application/octet-stream'])[1], b=atob(a[1]), n=new Uint8Array(b.length); for(var i=0;i<b.length;i++) n[i]=b.charCodeAt(i); return new Blob([n],{type:m}); }
-var pjLogo=null;
-function clearPjLogo(){ pjLogo=null; var f=document.getElementById('pa-logo'); f.value=''; document.getElementById('pa-logo-prev').style.display='none'; document.getElementById('pa-logo-clear').style.display='none'; }
+var pjLogo=null, pjLogoWait=null;
+function clearPjLogo(){ pjLogo=null; pjLogoWait=null; var f=document.getElementById('pa-logo'); f.value=''; document.getElementById('pa-logo-prev').style.display='none'; document.getElementById('pa-logo-clear').style.display='none'; }
 document.getElementById('pa-logo').addEventListener('change', function(){
   var f=this.files&&this.files[0]; var note=document.getElementById('pa-logo-note');
   if(!f){ clearPjLogo(); return; }
   if(f.size>2*1024*1024){ clearPjLogo(); note.textContent=t('pj_logo_big'); return; }
   note.textContent=t('pj_logo_hint');
-  var r=new FileReader(); r.onload=function(){ pjLogo=r.result; var pv=document.getElementById('pa-logo-prev'); pv.src=pjLogo; pv.style.display='block'; document.getElementById('pa-logo-clear').style.display='inline-flex'; }; r.readAsDataURL(f);
-  uploadToR2(f,'logo',f.name).then(function(u){ if(pjLogo){ pjLogo=u; document.getElementById('pa-logo-prev').src=u; } }).catch(function(){ /* keep the inline preview if the upload fails */ });
+  // The preview is a local data URL. pjLogo only ever holds a real worker URL: the database
+  // rejects anything longer than a URL, so an inline image would fail the whole post.
+  var r=new FileReader(); r.onload=function(){ var pv=document.getElementById('pa-logo-prev'); pv.src=r.result; pv.style.display='block'; document.getElementById('pa-logo-clear').style.display='inline-flex'; }; r.readAsDataURL(f);
+  pjLogo=null;
+  pjLogoWait=uploadToR2(f,'logo',f.name).then(function(u){ pjLogo=u; document.getElementById('pa-logo-prev').src=u; })
+    .catch(function(){ pjLogo=null; note.textContent=t('pj_logo_failed'); });
 });
 document.getElementById('pa-logo-clear').addEventListener('click', clearPjLogo);
 var openBtns=document.querySelectorAll('.open-postad');
@@ -4288,8 +4307,14 @@ document.getElementById('postad-form').addEventListener('submit', function(e){
   var ad={id:adSeq++, kind:'job', company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cat:document.getElementById('pa-cat').value, emp:document.getElementById('pa-emp').value, logo:pjLogo, cond:null, price:null, status: isVerified(company)?'published':'pending'};
   ad.owner=ACCT?ACCT.email:'';
   var m=document.getElementById('postad-done'); m.style.display='block';
-  if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id; if(ad.logo&&ad.logo.length>200000) ad.logo=null;
-    var self=this; BE.createAd(ad).then(function(nid){ ad.id=nid; userAds.push(ad); m.innerHTML='\u23f3 <b>'+t('pending_badge')+'</b> \u2014 '+t('pending_msg'); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(){ m.textContent=t('auth_err'); });
+  if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id;
+    if(ad.logo && (ad.logo.indexOf('data:')===0 || ad.logo.length>300)) ad.logo=null;
+    var self=this, wantLogo=!!(document.getElementById('pa-logo').files&&document.getElementById('pa-logo').files.length);
+    var go=function(){
+      if(wantLogo && !ad.logo) ad.logo=null;
+      BE.createAd(ad).then(function(nid){ ad.id=nid; userAds.push(ad); m.innerHTML='\u23f3 <b>'+t('pending_badge')+'</b> \u2014 '+t('pending_msg')+(wantLogo&&!ad.logo?' <span class="mini">'+t('pj_logo_failed')+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(){ m.textContent=t('auth_err'); });
+    };
+    if(pjLogoWait && wantLogo && !pjLogo){ pjLogoWait.then(function(){ ad.logo=pjLogo; go(); }).catch(go); } else go();
     return; }
   userAds.push(ad); saveAds();
   if(ad.status==='published'){ m.innerHTML='✓ <b>'+t('published_badge')+'</b> — '+t('published_msg'); renderMarket(); renderJobs(); }
@@ -4449,9 +4474,21 @@ var GOVS=[
 ];
 var CVQUALS=[
   {v:'pharmacy',en:'Pharmacy',ar:'صيدلة'},
+  {v:'medicine',en:'Medicine',ar:'طب'},
   {v:'science',en:'Science',ar:'علوم'},
+  {v:'technical',en:'Technical',ar:'فني'},
+  {v:'engineering',en:'Engineering',ar:'هندسة'},
   {v:'commerce',en:'Commerce',ar:'تجارة'},
   {v:'other',en:'Other qualification',ar:'تخصص آخر'}
+];
+var CVSTATS=[
+  {v:'pharmacy',en:'Pharmacists',ar:'صيادلة'},
+  {v:'medicine',en:'Doctors',ar:'أطباء'},
+  {v:'science',en:'Science graduates',ar:'خريجي علوم'},
+  {v:'technical',en:'Technicians',ar:'فنيين'},
+  {v:'engineering',en:'Engineers',ar:'مهندسين'},
+  {v:'commerce',en:'Commerce graduates',ar:'خريجي تجارة'},
+  {v:'other',en:'Other qualifications',ar:'تخصصات أخرى'}
 ];
 var CVEXP=[
   {v:'0',en:'Less than 1 year',ar:'أقل من سنة'},
@@ -4464,7 +4501,7 @@ var CVS=[], cvF={gov:'',qual:'',exp:''}, cvErr=false, cvFile=null;
 function cvLab(arr,v){ for(var i=0;i<arr.length;i++) if(arr[i].v===v) return arr[i][LANG]||arr[i].en; return ''; }
 function cvStore(){ return lsGet('pm_cvs',[]); }
 function cvInitials(n){ var p=String(n||'').trim().split(/\s+/); return ((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase(); }
-function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,expText:c.expText,hasCv:!!c.cvUrl,ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
+function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,expText:c.expText,hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
 function cvOpts(sel,arr,all,cur){
   if(!sel) return;
   var h='<option value="">'+esc(all)+'</option>';
@@ -4496,8 +4533,9 @@ function myAcct(){
 function hasPaidPlan(){ var p=myAcct().plan; return p==='basic'||p==='premium'||p==='plus'; }
 function canSeeApis(){ return myAcct().plan==='plus'; }
 function cvViewer(){
+  // Subscriptions are paused: a verified company reads approved CVs without a plan.
   var a=myAcct();
-  return {ok:!!(a.verified && (a.plan==='premium'||a.plan==='plus')), plan:a.plan, company:a.company};
+  return {ok:!!a.verified, plan:a.plan, company:a.company};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';
@@ -4576,8 +4614,56 @@ function renderCvs(){
   cnt.textContent=cvCountTxt(list.length);
   box.innerHTML = list.length ? list.map(cvCard).join('') : '<p class="empty-note">'+esc(CVS.length?t('cvs_empty'):t('cvs_empty_all'))+'</p>';
 }
+function cvStatsRender(){
+  var wrap=document.getElementById('cv-stats-wrap'), box=document.getElementById('cv-stats');
+  if(!wrap||!box) return;
+  wrap.style.display='';
+  var cache=window.CVSTATS_CACHE||[], counts={};
+  for(var i=0;i<CVSTATS.length;i++) counts[CVSTATS[i].v]=0;
+  for(var j=0;j<cache.length;j++){ if(counts.hasOwnProperty(cache[j].id)) counts[cache[j].id]=cache[j].n||0; }
+  var PAL=['#2c3190','#3f6ad8','#2aa5a0','#7a5cf0','#e08a2e','#8a94a6','#c2416b'];
+  var variant='a'; // A is the shipped variant (his pick, 6 Dec 2026); no URL can switch it to B.
+  var max=1; CVSTATS.forEach(function(q){ if(counts[q.v]>max) max=counts[q.v]; });
+  var total=0; CVSTATS.forEach(function(q){ total+=counts[q.v]; });
+  var html='';
+  if(variant==='b'){
+    var segs=CVSTATS.map(function(q,i){
+      var n=counts[q.v]; if(!n) return '';
+      return '<i style="width:'+(n/(total||1)*100).toFixed(3)+'%;background:'+PAL[i%PAL.length]+'"></i>';
+    }).join('');
+    var leg=CVSTATS.map(function(q,i){
+      return '<div><span class="cvb-dot" style="background:'+PAL[i%PAL.length]+'"></span><span>'+esc(LANG==='ar'?q.ar:q.en)+'</span><b>'+counts[q.v]+'</b></div>';
+    }).join('');
+    html='<div class="cv-bars cvb-b"><div class="cvb-seg">'+segs+'</div><div class="cvb-leg">'+leg+'</div></div>';
+  } else {
+    html='<div class="cv-bars cvb-a">'+CVSTATS.map(function(q){
+      var n=counts[q.v], w=(n/max*100).toFixed(2);
+      return '<div class="cvb-row"><span class="cvb-lbl">'+esc(LANG==='ar'?q.ar:q.en)+'</span><span class="cvb-track"><span class="cvb-fill" style="width:'+w+'%"></span></span><span class="cvb-n">'+n+'</span></div>';
+    }).join('')+'</div>';
+  }
+  if(ownerMode) html+='<button class="btn ghost small cv-stats-fix" type="button" id="cv-stats-fix">'+esc(t('cvs_stats_fix'))+'</button>';
+  box.innerHTML=html;
+  var fix=document.getElementById('cv-stats-fix');
+  if(fix) fix.onclick=function(){ cvStatsRecalc(fix); };
+}
+function cvStatsLoad(tries){
+  tries = tries||0;
+  if(!(BE&&BE.getCvStats)){
+    window.CVSTATS_CACHE=[]; cvStatsRender();
+    if(tries<24) setTimeout(function(){ cvStatsLoad(tries+1); },500);
+    return;
+  }
+  BE.getCvStats().then(function(l){ window.CVSTATS_CACHE=l||[]; cvStatsRender(); }).catch(function(){ window.CVSTATS_CACHE=[]; cvStatsRender(); });
+}
+function cvStatsRecalc(btn){
+  if(btn) btn.disabled=true;
+  var counts={}; CVSTATS.forEach(function(q){ counts[q.v]=0; });
+  (CVS||[]).forEach(function(c){ if((c.status||'pending')==='rejected') return; if(counts.hasOwnProperty(c.qual)) counts[c.qual]++; });
+  Promise.resolve(BE&&BE.setCvStats?BE.setCvStats(counts):null).then(function(){ if(btn) btn.disabled=false; cvStatsLoad(); }).catch(function(){ if(btn) btn.disabled=false; });
+}
 function cvLoad(){
   if(!CVS) CVS=[];
+  cvStatsLoad();
   renderApiGate();
   var v=cvViewer();
   if(BE&&BE.listCvs){
@@ -4612,8 +4698,8 @@ function cvDownload(id){
     if(!u) return;
     var a=document.createElement('a'); a.href=u; a.download=c.cvName||'cv'; a.target='_blank'; a.rel='noopener'; a.click();
   };
-  var url=c.cvUrl||'';
-  if(!url){ if(BE&&BE.getCvContact) BE.getCvContact(id).then(function(o){ openUrl(o&&o.cvUrl); }).catch(function(){}); return; }
+  var url=cvFileUrl(c.cvUrl||'');
+  if(!url){ if(BE&&BE.getCvContact) BE.getCvContact(id).then(function(o){ openUrl(cvFileUrl(o&&o.cvUrl)); }).catch(function(){}); return; }
   if(BE&&BE.token){
     BE.token().then(function(tok){ return fetch(url,{headers:tok?{Authorization:'Bearer '+tok}:{}}); })
       .then(function(r){ if(!r.ok) throw 0; return r.blob(); })
@@ -4789,8 +4875,6 @@ for(var n=0;n<navLinks.length;n++) navLinks[n].addEventListener('click', functio
   document.getElementById('mainnav').classList.remove('open');
 });
 
-
-
 /* ================= ACCOUNT / FAVORITES / CART (demo, kept in this browser) ================= */
 var ACCT=null; var BE=null;
 function tx(k){ return (BE && I18N.en[k+'_be']!==undefined) ? t(k+'_be') : t(k); }
@@ -4895,7 +4979,6 @@ function uiSignOut(){
 document.getElementById('acct-out').addEventListener('click', signOut);
 function nameFromEmail(em){ var n=(em||'').split('@')[0].replace(/[._-]+/g,' ').trim(); return n? n.replace(/\b\w/g,function(c){return c.toUpperCase();}) : 'Guest'; }
 
-
 /* ================= REAL-LOOKING ACCOUNTS (demo, kept in this browser) ================= */
 function usersGet(){ return lsGet('pm_users',{}); }
 function myAds(){ return ACCT?userAds.filter(function(a){ return a.owner===ACCT.email; }):[]; }
@@ -4992,7 +5075,6 @@ function renderAcctPanel(){
   body.innerHTML=(m==='ads'?'':'<p class="mini">'+tx('prof_demo')+'</p>')+rows.join('');
   [].forEach.call(body.querySelectorAll('[data-myad]'),function(b){ b.addEventListener('click',function(){ removeUserAd(this.getAttribute('data-myad')); refreshAcct(); }); });
 }
-
 
 /* ================= FIREBASE BACKEND GLUE (off unless window.PM_FB_CONFIG is set) ================= */
 function beLoadAds(){
@@ -5093,7 +5175,7 @@ function renderAdminInbox(){
     al.innerHTML = l.length? l.map(function(a){
       return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(a.job||'')+'</h4><p><b>'+esc(a.co||'')+'</b> · '+esc(a.cv||'')+' · '+fmtDate(a.ts)+'</p></div><div class="admin-actions">'+(a.cvUrl?'<button class="btn small" data-cv="'+esc(a.cvUrl)+'">'+t('cv_dl')+'</button>':'')+rmBtn('applications',a.id)+'</div></div>';
     }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
-    [].forEach.call(al.querySelectorAll('[data-cv]'),function(btn){ btn.addEventListener('click',function(){ var u=this.getAttribute('data-cv'); BE.token().then(function(tok){ return fetch(u,{headers:tok?{Authorization:'Bearer '+tok}:{}}); }).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(bl){ var a2=document.createElement('a'); a2.href=URL.createObjectURL(bl); a2.download='cv'; a2.click(); }).catch(function(){}); }); });
+    [].forEach.call(al.querySelectorAll('[data-cv]'),function(btn){ btn.addEventListener('click',function(){ var u=cvFileUrl(this.getAttribute('data-cv')); if(!u) return; BE.token().then(function(tok){ return fetch(u,{headers:tok?{Authorization:'Bearer '+tok}:{}}); }).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(bl){ var a2=document.createElement('a'); a2.href=URL.createObjectURL(bl); a2.download='cv'; a2.click(); }).catch(function(){}); }); });
   }).catch(function(){});
   BE.listAll('requests').then(function(l){
     document.getElementById('reqs-count').textContent=l.length;
@@ -5165,6 +5247,9 @@ function toggleBellMenu(force){
 }
 document.addEventListener('click',function(e){ var m=document.getElementById('bell-menu'); if(m&&m.classList.contains('open')&&(!m.contains(e.target)||e.target.closest('a'))) toggleBellMenu(false); });
 var bellW=window.innerWidth; window.addEventListener('resize',function(){ if(window.innerWidth!==bellW){ bellW=window.innerWidth; toggleBellMenu(false); } });
+function setHeaderOffset(){ var h=document.querySelector('header.top'); if(!h) return; document.documentElement.style.setProperty('--hdr-h',Math.round(h.getBoundingClientRect().height+12)+'px'); }
+setHeaderOffset(); window.addEventListener('resize',setHeaderOffset); window.addEventListener('load',setHeaderOffset);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setHeaderOffset);
 
 document.getElementById('owner-form').addEventListener('submit', function(e){
   e.preventDefault();
@@ -5425,7 +5510,12 @@ showView();
     addRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'requests'),Object.assign({},r,{requesterUid:uid})); },
     addPlanRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'plan_requests'),Object.assign({},r,{requesterUid:uid})); },
     addApplication:function(uid,r){ return fs.addDoc(fs.collection(db,'applications'),Object.assign({},r,{applicantUid:uid})); },
-    addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs')); b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv); await b.commit(); return ref.id; },
+    addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs')); b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv);
+      var q=(pub&&pub.qual)||'other';
+      b.set(fs.doc(db,'cv_stats',q),{n:fs.increment(1),via:ref.id},{merge:true});
+      await b.commit(); return ref.id; },
+    getCvStats:async function(){ return rows(await fs.getDocs(fs.collection(db,'cv_stats'))); },
+    setCvStats:async function(counts){ var b=fs.writeBatch(db); Object.keys(counts).forEach(function(q){ b.set(fs.doc(db,'cv_stats',q),{n:counts[q]},{merge:true}); }); await b.commit(); },
     listCvs:async function(){ var l=rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('status','==','approved'),fs.limit(100)))); return l.sort(function(a,b){return (b.ts||0)-(a.ts||0);}); },
     listCvsAll:async function(){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.orderBy('ts','desc'),fs.limit(100)))); },
     setCvStatus:async function(id,st){ await fs.updateDoc(fs.doc(db,'cvs',id),{status:st}); },
