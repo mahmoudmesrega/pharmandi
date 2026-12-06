@@ -87,6 +87,42 @@ async function isPremiumCompany(user) {
   return verified === true && (plan === 'premium' || plan === 'plus');
 }
 
+// A company verified by Pharmandi. Subscriptions are paused, so no plan is required.
+async function isVerifiedCompany(user) {
+  if (!user) return false;
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/accounts/${user.uid}`, {
+    headers: { Authorization: 'Bearer ' + user.token },
+  });
+  if (!r.ok) return false;
+  const j = await r.json().catch(() => ({}));
+  const f = j.fields || {};
+  return f.verified && f.verified.booleanValue === true;
+}
+
+// True only when the CV record that points at this file has been approved. The lookup runs with
+// the caller's own token, so the CV read rules decide: a pending CV is not returned to anyone.
+async function cvApprovedFor(user, fileUrl) {
+  if (!user) return false;
+  const q = {
+    structuredQuery: {
+      from: [{ collectionId: 'cvs' }],
+      where: { compositeFilter: { op: 'AND', filters: [
+        { fieldFilter: { field: { fieldPath: 'cvUrl' }, op: 'EQUAL', value: { stringValue: fileUrl } } },
+        { fieldFilter: { field: { fieldPath: 'status' }, op: 'EQUAL', value: { stringValue: 'approved' } } },
+      ] } },
+      limit: 1,
+    },
+  };
+  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents:runQuery`, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(q),
+  });
+  if (!r.ok) return false;
+  const rows = await r.json().catch(() => []);
+  return Array.isArray(rows) && rows.some((x) => x && x.document);
+}
+
 async function paidPlan(user) {
   if (!user) return false;
   const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/accounts/${user.uid}`, {
@@ -166,7 +202,12 @@ export default {
       if (key.startsWith('cv/')) {
         const user = await authUser(request);
         const owner = key.split('/')[1];
-        if (!user || (user.uid !== owner && !(await isAdmin(user)) && !(await isPremiumCompany(user)))) return json({ ok: false, error: 'not allowed' }, 403);
+        if (!user) return json({ ok: false, error: 'not allowed' }, 403);
+        if (user.uid !== owner && !(await isAdmin(user))) {
+          // A verified company may open a CV file only once that CV has been approved.
+          if (!(await isVerifiedCompany(user))) return json({ ok: false, error: 'not allowed' }, 403);
+          if (!(await cvApprovedFor(user, `${url.origin}/file/${key}`))) return json({ ok: false, error: 'not allowed' }, 403);
+        }
       }
       const obj = await env.BUCKET.get(key);
       if (!obj) return json({ ok: false, error: 'not found' }, 404);
