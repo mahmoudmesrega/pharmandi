@@ -1,5 +1,7 @@
 rules_version = '2';
-// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-02; updated 2026-12-05 (subscriptions, CVs) and 2026-12-06 (plan_requests). Rules tested in the emulator (see test.mjs).
+// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-02; updated 2026-12-05 (subscriptions, CVs) and 2026-12-06 (plan_requests).
+// 2026-12-06 (not yet deployed): subscriptions paused, so a CV upload needs only a signed-in account.
+// Rules tested in the emulator (see test.mjs).
 // Admin = a signed-in, email-verified account whose UID has a document in /admins (created by hand in the console).
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -163,9 +165,10 @@ service cloud.firestore {
     // CVs: the profile half is readable by verified Premium / Premium Plus companies, by the
     // admin, and by the candidate who owns it. The phone, email and file name live in
     // cvs_private with the same audience, so a public read can never pick up a phone number.
-    // Uploading needs a paid plan (Basic or higher); browsing needs verified Premium AND the
-    // admin's approval: a new CV is saved with status 'pending' and only the admin can move it
-    // to 'approved' or 'rejected'.
+    // Uploading needs only a signed-in account while subscriptions are paused (was: a paid
+    // plan; put paidPlan() back in the two creates below to restore it). Browsing still needs
+    // verified Premium AND the admin's approval: a new CV is saved with status 'pending' and
+    // only the admin can move it to 'approved' or 'rejected'.
     function okCv(d) {
       return d.applicantUid == request.auth.uid
         && d.name is string && d.name.size() > 1 && d.name.size() <= 80
@@ -181,7 +184,7 @@ service cloud.firestore {
     match /cvs/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
         || (verifiedPremium() && resource.data.status == 'approved');
-      allow create: if signedIn() && paidPlan() && okCv(request.resource.data);
+      allow create: if signedIn() && okCv(request.resource.data);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['approved', 'rejected'];
@@ -193,7 +196,7 @@ service cloud.firestore {
     match /cvs_private/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
         || (verifiedPremium() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
-      allow create: if signedIn() && paidPlan()
+      allow create: if signedIn()
         && request.resource.data.applicantUid == request.auth.uid
         && getAfter(/databases/$(database)/documents/cvs/$(cvId)).data.applicantUid == request.auth.uid;
       allow update: if false;
