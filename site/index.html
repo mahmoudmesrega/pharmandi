@@ -4314,8 +4314,12 @@ document.getElementById('sl-files').addEventListener('change', async function(){
       slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
   slRender();
 });
+/* Subscriptions paused (Mahmoud's decision, 6 December 2026): the whole plan system stays
+   built exactly as it is, but it gates nothing while SUBS_PAUSED is true. Set it to false
+   to switch every paywall back on as it was. */
+var SUBS_PAUSED=true;
 var sellNeedsPlan=false;
-function canPublish(){ var p=myAcct().plan; return p==='premium'||p==='plus'; }
+function canPublish(){ if(SUBS_PAUSED) return true; var p=myAcct().plan; return p==='premium'||p==='plus'; }
 function showPublishLock(){
   document.getElementById('plock-title').textContent=t('pub_lock_h');
   document.getElementById('plock-p').textContent=t('pub_lock_p');
@@ -4670,7 +4674,7 @@ function cvInit(){
     e.preventDefault();
     var note=document.getElementById('cv-file-note');
     if(!cvFile){ note.textContent=t('cvs_file_need'); note.style.color='#b42318'; document.getElementById('cv-file').scrollIntoView({block:'center'}); return; }
-    if(!hasPaidPlan()){
+    if(!SUBS_PAUSED && !hasPaidPlan()){
       var dd=document.getElementById('cv-done');
       document.getElementById('cv-form').style.display='none';
       dd.style.display='block';
@@ -5290,6 +5294,18 @@ function renderPlans(){
 }
 (function(){ var _a=applyLang; applyLang=function(){ _a(); renderPlans(); }; })();
 renderPlans();
+
+/* While subscriptions are paused the Subscriptions section and its links can be hidden
+   in one word: set SHOW_PLANS=false. The cards, prices and the plan system stay in the page. */
+var SHOW_PLANS=true;
+function applyPlansVisibility(){
+  var sec=document.getElementById('plans'); if(sec) sec.style.display=SHOW_PLANS?'':'none';
+  var links=document.querySelectorAll('a[href="#plans"]');
+  for(var i=0;i<links.length;i++){
+    if(!links[i].closest||!links[i].closest('#plans')) links[i].style.display=SHOW_PLANS?'':'none';
+  }
+}
+applyPlansVisibility();
 
 /* ================= PLAN REQUESTS (preview) ================= */
 function planName(id){
