@@ -254,16 +254,22 @@ service cloud.firestore {
     // one can move a counter without submitting a CV, and nothing personal is exposed.
     match /cv_stats/{qual} {
       allow read: if true;
+      // A counter can move only when a NEW CV lands with it in the same batch: the CV must not
+      // exist before the batch (!exists) and must exist after it (getAfter), belong to the
+      // caller, and carry this qualification. Without the !exists line, one account holding one
+      // CV could raise the same counter as often as it liked.
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['n','via'])
         && request.resource.data.n == 1
         && request.resource.data.via is string
+        && !exists(/databases/$(database)/documents/cvs/$(request.resource.data.via))
         && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.applicantUid == request.auth.uid
         && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.qual == qual;
       allow update: if signedIn()
         && request.resource.data.keys().hasOnly(['n','via'])
         && request.resource.data.n == resource.data.n + 1
         && request.resource.data.via is string
+        && !exists(/databases/$(database)/documents/cvs/$(request.resource.data.via))
         && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.applicantUid == request.auth.uid
         && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.qual == qual;
       allow write: if isAdmin();

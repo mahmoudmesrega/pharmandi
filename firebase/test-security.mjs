@@ -4,6 +4,7 @@ mkdirSync('/downloads/rv3',{recursive:true});
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
 const P='pharmandi-sec', AUTH='http://127.0.0.1:9099', FS='http://127.0.0.1:8085';
 const out=[]; const log=(...a)=>{const s=a.join(' ');out.push(s);console.log(s);};
+const fails=[]; let oks=0; const expect=(label,actual,want)=>{const ok=String(actual)===String(want); if(ok) oks++; else fails.push(label+' -> '+actual+' (want '+want+')'); console.log((ok?'PASS ':'FAIL ')+label+': '+actual+(ok?'':' (want '+want+')'));};
 const H={'Content-Type':'application/json'};
 const emu=spawn('npx',['--yes','firebase-tools@13','emulators:start','--config','firebase.emulator.json','--project',P,'--only','firestore,auth','--debug'],{cwd:'/home/sandbox/pharmandi/firebase',stdio:['ignore',openSync('/downloads/rv3/emu.log','w'),openSync('/downloads/rv3/emu.log','a')]});
 let up=false;
@@ -29,26 +30,26 @@ log('accounts seeded');
 
 // 1. applications
 const poisoned=await commit(applier.tok,[{update:doc('applications','a1',{applicantUid:S(applier.uid),applicantName:S('A'),applicantEmail:S('a@example.com'),job:S('Job'),co:S('Co'),cv:S('cv.pdf'),cvUrl:S('https://evil.example/x.pdf'),ts:N(Date.now())})}]);
-log('1a application with foreign cvUrl (expect 403):', poisoned.status, poisoned.err||'');
+expect('1a application with foreign cvUrl', poisoned.status, 403);
 const own=await commit(applier.tok,[{update:doc('applications','a2',{applicantUid:S(applier.uid),applicantName:S('A'),applicantEmail:S('a@example.com'),job:S('Job'),co:S('Co'),cv:S('cv.pdf'),cvUrl:S(`${UPLOAD}/file/cv/${applier.uid}/1234-abcd.pdf`),ts:N(Date.now())})}]);
-log('1b application with own worker cvUrl (expect 200):', own.status, own.err||'');
+expect('1b application with own worker cvUrl', own.status, 200);
 
 // 2. cvs create
 const cvId='cv1';
 const pubOk={applicantUid:S(applier.uid),name:S('Preview Candidate'),gov:S('cairo'),city:S('Cairo'),qual:S('medicine'),qualOther:S(''),exp:S('1'),role:S('Production pharmacist'),expText:S('x'),hasCv:B(true),cvUrl:S(`${UPLOAD}/file/cv/${applier.uid}/cv1.pdf`),status:S('pending'),ts:N(Date.now())};
 const priv={applicantUid:S(applier.uid),email:S('a@example.com'),phone:S('0100'),cvName:S('cv.pdf'),cvUrl:S(`${UPLOAD}/file/cv/${applier.uid}/cv1.pdf`),ts:N(Date.now())};
 const cvsOk=await commit(applier.tok,[{update:doc('cvs',cvId,pubOk)},{update:doc('cvs_private',cvId,priv)},{update:doc('cv_stats','medicine',{n:N(1),via:S(cvId)})}]);
-log('2a CV create with exact keys + counter (expect 200):', cvsOk.status, cvsOk.err||'');
+expect('2a CV create with exact keys + counter', cvsOk.status, 200);
 const extra=Object.assign({},pubOk,{sneaky:S('x')});
 const cvsExtra=await commit(applier.tok,[{update:doc('cvs','cv2',extra)}]);
-log('2b CV create with an extra field (expect 403):', cvsExtra.status, cvsExtra.err||'');
+expect('2b CV create with an extra field', cvsExtra.status, 403);
 const badUrl=Object.assign({},pubOk,{cvUrl:S('https://evil.example/cv.pdf')});
 const cvsBad=await commit(applier.tok,[{update:doc('cvs','cv3',badUrl)}]);
-log('2c CV create with a foreign cvUrl (expect 403):', cvsBad.status, cvsBad.err||'');
+expect('2c CV create with a foreign cvUrl', cvsBad.status, 403);
 
 // 3. requests
 const reqOk=await commit(applier.tok,[{update:doc('requests','r1',{requesterUid:S(applier.uid),requesterName:S('A'),requesterEmail:S('a@example.com'),items:{arrayValue:{values:[S('item 1'),S('item 2')]}},ts:N(Date.now())})}]);
-log('3a quote request (expect 200):', reqOk.status, reqOk.err||'');
+expect('3a quote request', reqOk.status, 200);
 
 // 4. ads
 const day=new Date().toISOString().slice(0,10);
@@ -61,50 +62,60 @@ const adBatch=(adId,ad,ck,pending,dayN)=>[
   {transform:{document:`projects/${P}/databases/(default)/documents/counters/lastAd_${ck}`,fieldTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}]}},
 ];
 const adOk=await commit(applier.tok,adBatch('ad1',jobAd,'co',1,1));
-log('4a normal job ad (expect 200):', adOk.status, adOk.err||'');
+expect('4a normal job ad', adOk.status, 200);
 const adExtra=Object.assign({},jobAd,{sneaky:S('x')});
 const adBad=await commit(applier.tok,adBatch('ad2',adExtra,'co',2,2));
-log('4b job ad with an extra field (expect 403):', adBad.status, adBad.err||'');
+expect('4b job ad with an extra field', adBad.status, 403);
 const machAd={kind:S('machine'),section:S('production'),cat:S('machines'),cond:S('used'),company:S('Co'),companyKey:S('co2'),contact:S('c@example.com'),title:S('Fette press'),desc:S('Used press'),location:S('Cairo'),price:{integerValue:'1000'},cur:S('USD'),images:{arrayValue:{values:[S(`${UPLOAD}/file/photo/2026/12/a.png`),S(`${UPLOAD}/file/photo/2026/12/b.png`),S(`${UPLOAD}/file/photo/2026/12/c.png`)]}},status:S('pending'),owner:S('a@example.com'),ownerUid:S(applier.uid),day:S(day)};
 const machOk=await commit(applier.tok,adBatch('ad3',machAd,'co2',2,1));
-log('4c machine ad with 3 images (expect 200):', machOk.status, machOk.err||'');
+expect('4c machine ad with 3 images', machOk.status, 200);
 const adLogo=Object.assign({},jobAd,{logo:S('data:image/png;base64,'+'A'.repeat(400))});
 const logoBad=await commit(applier.tok,adBatch('ad4',adLogo,'co3',3,1));
-log('4d job ad with an inline data-URL logo (expect 403):', logoBad.status, logoBad.err||'');
+expect('4d job ad with an inline data-URL logo', logoBad.status, 403);
 
 // 5. CV read path
 const readDoc=async(tok,coll,id)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/${coll}/${id}`,{headers:{Authorization:`Bearer ${tok}`}}); return r.status; };
-log('5a company reads a PENDING cv (expect 403):', await readDoc(company.tok,'cvs','cv1'));
-log('5b company reads its private half while pending (expect 403):', await readDoc(company.tok,'cvs_private','cv1'));
-log('approve cv1:', await patch('cvs','cv1',{status:S('approved')}));
-log('5c company reads the APPROVED cv (expect 200):', await readDoc(company.tok,'cvs','cv1'));
-log('5d company reads the APPROVED private half (expect 200):', await readDoc(company.tok,'cvs_private','cv1'));
+expect('5a company reads a PENDING cv', await readDoc(company.tok,'cvs','cv1'), 403);
+expect('5b company reads its private half while pending', await readDoc(company.tok,'cvs_private','cv1'), 403);
+expect('approve cv1', await patch('cvs','cv1',{status:S('approved')}), 200);
+expect('5c company reads the APPROVED cv', await readDoc(company.tok,'cvs','cv1'), 200);
+expect('5d company reads the APPROVED private half', await readDoc(company.tok,'cvs_private','cv1'), 200);
 const stranger=await signup('stranger@example.com');
-log('5e unverified signed-in user reads it (expect 403):', await readDoc(stranger.tok,'cvs','cv1'));
-log('5f admin reads it (expect 200):', await readDoc(boss2.tok,'cvs','cv1'));
-log('5g owner reads own pending CV (expect 200):', await readDoc(applier.tok,'cvs','cv1'));
+expect('5e unverified signed-in user reads it', await readDoc(stranger.tok,'cvs','cv1'), 403);
+expect('5f admin reads it', await readDoc(boss2.tok,'cvs','cv1'), 200);
+expect('5g owner reads own pending CV', await readDoc(applier.tok,'cvs','cv1'), 200);
 
 // 6. counters
 const inflate=await commit(applier.tok,[{update:doc('cv_stats','pharmacy',{n:N(999),via:S('cv1')})}]);
-log('6a counter inflation (expect 403):', inflate.status, inflate.err||'');
+expect('6a counter inflation', inflate.status, 403);
 const pubRead=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/cv_stats/medicine`);
-log('6b public read of a counter (expect 200):', pubRead.status);
+expect('6b public read of a counter', pubRead.status, 200);
 
 // 7. cv_stats exactly as the page writes it: setDoc merge + FieldValue.increment(1)
 const incWrite=(qual,cvId)=>({update:{name:`projects/${P}/databases/(default)/documents/cv_stats/${qual}`,fields:{via:S(cvId)}},updateMask:{fieldPaths:['via']},updateTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]});
 const privFor=(via)=>Object.assign({},priv,{cvUrl:S(`${UPLOAD}/file/cv/${applier.uid}/${via}.pdf`)});
-const cvPharm=Object.assign({},pubOk,{name:S('Candidate P'),qual:S('pharmacy')});
-const w7a=await commit(applier.tok,[{update:doc('cvs','cv7a',cvPharm)},{update:doc('cvs_private','cv7a',privFor('cv7a'))},incWrite('pharmacy','cv7a')]);
-log('7a increment on an EMPTY counter + new CV (expect 200):', w7a.status, w7a.err||'');
-const pharmDoc=await (await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/cv_stats/pharmacy`)).json();
-log('7a pharmacy counter after (expect n=1):', JSON.stringify(pharmDoc.fields||{}));
-const cvMed=Object.assign({},pubOk,{name:S('Candidate M')});
-const w7b=await commit(applier.tok,[{update:doc('cvs','cv7b',cvMed)},{update:doc('cvs_private','cv7b',privFor('cv7b'))},incWrite('medicine','cv7b')]);
-log('7b increment on an EXISTING counter + new CV (expect 200):', w7b.status, w7b.err||'');
-const medDoc=await (await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/cv_stats/medicine`)).json();
-log('7b medicine counter after (expect n=2):', JSON.stringify(medDoc.fields||{}));
-const w7c=await commit(applier.tok,[incWrite('medicine','cv1')]);
-log('7c increment alone, no new CV in the batch (inflation check):', w7c.status, w7c.err||'');
+const cvFor=(via,qual,name)=>[ {update:doc('cvs',via,Object.assign({},pubOk,{name:S(name),qual:S(qual)}))}, {update:doc('cvs_private',via,privFor(via))} ];
+const counterN=async(qual)=>{ const d=await (await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/cv_stats/${qual}`)).json(); return (d.fields&&d.fields.n&&d.fields.n.integerValue)||'missing'; };
+
+// 7a a genuinely new CV plus an increment on a counter that does not exist yet
+expect('7a new CV + increment on an EMPTY counter', (await commit(applier.tok,[...cvFor('cv7a','pharmacy','Candidate P'),incWrite('pharmacy','cv7a')])).status, 200);
+expect('7a pharmacy counter after', await counterN('pharmacy'), '1');
+// 7b a genuinely new CV plus an increment on an EXISTING counter (medicine is at 1 from 2a)
+expect('7b new CV + increment on an EXISTING counter', (await commit(applier.tok,[...cvFor('cv7b','medicine','Candidate M'),incWrite('medicine','cv7b')])).status, 200);
+expect('7b medicine counter after', await counterN('medicine'), '2');
+// 7c increment alone, reusing a CV that already exists (cv1) - the inflation hole
+expect('7c increment alone on an existing own CV', (await commit(applier.tok,[incWrite('medicine','cv1')])).status, 403);
+// 7d replay against a CV created by an earlier batch (cv7a)
+expect('7d replay on a CV from an earlier batch', (await commit(applier.tok,[incWrite('pharmacy','cv7a')])).status, 403);
+// 7e a genuinely new CV still moves its own counter (science is empty)
+expect('7e genuine new CV increments', (await commit(applier.tok,[...cvFor('cv7e','science','Candidate S'),incWrite('science','cv7e')])).status, 200);
+// 7f a new CV of one qualification against another qualification's counter
+expect('7f new CV with a mismatched counter', (await commit(applier.tok,[...cvFor('cv7f','technical','Candidate T'),incWrite('science','cv7f')])).status, 403);
+// 7g a second genuine new CV moves the existing science counter from 1 to 2
+expect('7g second genuine new CV increments', (await commit(applier.tok,[...cvFor('cv7g','science','Candidate S2'),incWrite('science','cv7g')])).status, 200);
+expect('7g science counter after', await counterN('science'), '2');
+// 7h the counter cannot be moved twice by the same batch-less CV: a second increment for cv7g
+expect('7h second increment for the same CV', (await commit(applier.tok,[incWrite('science','cv7g')])).status, 403);
 
 // ---- screenshots of the two bar variants ----
 for(const [k,v] of Object.entries({pharmacy:34,medicine:14,science:9,technical:6,engineering:3,commerce:4,other:1})) log('seed',k,await patch('cv_stats',k,{n:N(v)}));
@@ -130,6 +141,8 @@ for(const variant of ['a','b']){
   await size(390,844); await sl(1000);
   await shot(`bars-${variant}-phone`);
 }
+log('SUMMARY: '+oks+' passed, '+fails.length+' failed');
+if(fails.length){ log('FAILED: '+fails.join(' | ')); process.exitCode=1; }
 writeFileSync('/downloads/rv3/log.txt',out.join('\n'));
 try{ws.close()}catch(e){}
 srv.kill(); ch.kill(); emu.kill('SIGTERM');
