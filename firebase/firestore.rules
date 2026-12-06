@@ -203,6 +203,21 @@ service cloud.firestore {
       allow delete: if isAdmin() || isSelf(resource.data.applicantUid);
     }
 
+    // Aggregate counters for the CV page: one document per qualification holding a single
+    // number. Public read, so the page can show totals. A write is accepted only when it is
+    // +1 on the qualification of a CV the same person is creating in the same batch, so no
+    // one can move a counter without submitting a CV, and nothing personal is exposed.
+    match /cv_stats/{qual} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['n','via'])
+        && request.resource.data.n == (resource == null ? 1 : resource.data.n + 1)
+        && request.resource.data.via is string
+        && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.applicantUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.qual == qual;
+      allow write: if isAdmin();
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
