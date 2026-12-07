@@ -22,6 +22,9 @@ const S=(v)=>({stringValue:v}), N=(v)=>({integerValue:String(v)}), B=(v)=>({bool
 const UPLOAD='https://pharmandi-upload.pharmandi9.workers.dev';
 
 const applier=await signup('applicant@example.com');
+// Wave 1, PHM-003 part 2: every write now needs a verified email. Verify the poster and take a
+// fresh token, the same state the site is in after the candidate clicks the link we send them.
+await verify(applier.uid); applier.tok=(await signin('applicant@example.com')).tok;
 const company=await signup('company@example.com');
 const boss=await signup('admin@example.com'); log('admin verify:', await verify(boss.uid)); const boss2=await signin('admin@example.com');
 await put('admins',boss.uid,{});
@@ -116,6 +119,20 @@ expect('7g second genuine new CV increments', (await commit(applier.tok,[...cvFo
 expect('7g science counter after', await counterN('science'), '2');
 // 7h the counter cannot be moved twice by the same batch-less CV: a second increment for cv7g
 expect('7h second increment for the same CV', (await commit(applier.tok,[incWrite('science','cv7g')])).status, 403);
+
+// 11. Wave 1 gates: a verified email is required for every write, and the visit counter is no
+// longer writable by an anonymous client (PHM-002, PHM-003 part 2).
+const anonCommit=async(writes)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents:commit`,{method:'POST',headers:H,body:JSON.stringify({writes})}); return r.status; };
+const statsDoc=(v)=>({update:doc('stats',day,{day:S(day),views:N(v),visits:N(0),pages:{mapValue:{fields:{home:{integerValue:'1'}}}}})});
+const strangerAd=Object.assign({},jobAd,{ownerUid:S(stranger.uid)});
+const strangerCv=[{update:doc('cvs','cv11b',Object.assign({},pubOk,{applicantUid:S(stranger.uid),cvUrl:S(`${UPLOAD}/file/cv/${stranger.uid}/cv11b.pdf`)}))}];
+expect('11a unverified account posts a job ad', (await commit(stranger.tok,adBatch('ad11',strangerAd,'cx',1,1))).status, 403);
+expect('11b unverified account creates a CV', (await commit(stranger.tok,strangerCv)).status, 403);
+expect('11c unverified account writes the visit counter', (await commit(stranger.tok,[statsDoc(1)])).status, 403);
+expect('11d anonymous write to the visit counter', await anonCommit([statsDoc(1)]), 403);
+expect('11e verified account writes the visit counter', (await commit(applier.tok,[statsDoc(1)])).status, 200);
+expect('11f verified account cannot jump the view count', (await commit(applier.tok,[statsDoc(5)])).status, 403);
+expect('11g anonymous read of a visit counter still refused', (await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/stats/${day}`)).status, 403);
 
 // ---- screenshots of the two bar variants ----
 for(const [k,v] of Object.entries({pharmacy:34,medicine:14,science:9,technical:6,engineering:3,commerce:4,other:1})) log('seed',k,await patch('cv_stats',k,{n:N(v)}));
