@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Count the registered accounts and store the number in Firestore (meta/authCount).
 //
-// Runs inside the nightly backup job, which already holds FIREBASE_SA_KEY. One read of Firebase
-// Authentication and one write a day: nothing here runs per page view, so the free plan is never
-// touched by the counter. The site reads this single document; no browser can write it.
+// Runs inside the nightly backup job, which already holds FIREBASE_SA_KEY: the job calls
+// countAndStore() at the end of its run, so there is one read of Firebase Authentication and one
+// write a day. Nothing here runs per page view, so the free plan is never touched by the counter.
+// The site reads this single document; no browser can write it.
 //
 // Environment:
 //   FIREBASE_SA_KEY    service account JSON (or GOOGLE_ACCESS_TOKEN for a one-off run)
@@ -66,7 +67,15 @@ async function writeCount(token, count) {
   return day;
 }
 
-const token = await accessToken('https://www.googleapis.com/auth/identitytoolkit https://www.googleapis.com/auth/datastore');
-const count = await registeredCount(token);
-const day = await writeCount(token, count);
-console.log(`registered accounts: ${count} (written to meta/authCount, ${day})`);
+export async function countAndStore() {
+  const token = await accessToken('https://www.googleapis.com/auth/identitytoolkit https://www.googleapis.com/auth/datastore');
+  const count = await registeredCount(token);
+  await writeCount(token, count);
+  return count;
+}
+
+// `node scripts/count-users.mjs` still works on its own, for a manual run.
+if (process.argv[1] && process.argv[1].endsWith('count-users.mjs')) {
+  const count = await countAndStore();
+  console.log(`registered accounts: ${count} (written to meta/authCount)`);
+}
