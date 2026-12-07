@@ -5145,6 +5145,7 @@ function onBeAuth(u){
   if(!u){ ownerMode=false; if(ACCT) uiSignOut(); beLoadAds(); return; }
   var nm=u.displayName||nameFromEmail(u.email);
   signinDlg.close(); ACCT={name:nm,email:(u.email||'').toLowerCase(),uid:u.uid,verified:(u.emailVerified===true)}; showAccount(ACCT,false);
+  if(BE.markSignup) BE.markSignup(u.uid).catch(function(){});
   Promise.all([BE.getProfile(u.uid),BE.getLists(u.uid),BE.listMine('requests','requesterUid',u.uid),BE.listMine('applications','applicantUid',u.uid),BE.isAdmin(u.uid),BE.myCompany(u.uid)]).then(function(r){
     lsSet(acctKey('profile'),r[0]); if(r[0]&&r[0].name){ ACCT.name=r[0].name; document.getElementById('acct-name').textContent=r[0].name; }
     lsSet(acctKey('fav'),r[1].fav||[]); lsSet(acctKey('cart'),r[1].cart||[]);
@@ -5188,7 +5189,7 @@ function renderStats(days){
   // PHM-002: views and visits are counted by Cloudflare Web Analytics now (anonymous, no cookie),
   // so this box no longer reads /stats. It shows the one number the database owns: registered
   // accounts, written once a day by the nightly job.
-  BE.getMeta('authCount').then(function(m){
+  BE.getCounter().then(function(m){
     var n=(m&&typeof m.count==='number')?m.count:null;
     var since=(m&&m.day)?'<p class="mini">'+t('st_since')+' '+esc(String(m.day))+' (UTC)</p>':'';
     box.innerHTML='<div class="st-tiles"><div><b>'+(n==null?'\u2013':n)+'</b><span>'+t('st_reg')+'</span></div></div>'+since+
@@ -5564,8 +5565,19 @@ showView();
     signOut:function(){ return au.signOut(auth); },
     isAdmin:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'admins',uid)); return d.exists()&&auth.currentUser&&auth.currentUser.emailVerified===true; }catch(e){ return false; } },
     getProfile:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid)); return d.exists()?d.data():{}; },
-    // One small document the nightly job writes once a day (registered account count). Admin read only.
-    getMeta:async function(id){ try{ var d=await fs.getDoc(fs.doc(db,'meta',id)); return d.exists()?d.data():null; }catch(e){ return null; } },
+    // PHM-002: the registered-account number. An account that has never been counted creates its own
+    // marker and adds one to the counter in the same write, so the number is exact and never touched
+    // per page view. Admin read only.
+    getCounter:async function(){ try{ var d=await fs.getDoc(fs.doc(db,'counters','registered')); return d.exists()?d.data():null; }catch(e){ return null; } },
+    markSignup:async function(uid){
+      if(!uid||!auth.currentUser) return;
+      var m=await fs.getDoc(fs.doc(db,'signups',uid));
+      if(m.exists()) return;
+      var b=fs.writeBatch(db);
+      b.set(fs.doc(db,'signups',uid),{ts:Date.now()});
+      b.update(fs.doc(db,'counters','registered'),{count:fs.increment(1)});
+      await b.commit();
+    },
     setProfile:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); },
     getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
