@@ -1,0 +1,49 @@
+name: Firestore backup
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        default: backup
+        type: choice
+        options: [backup, restore]
+      collection:
+        description: collection to restore
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  backup:
+    if: github.event_name == 'schedule' || inputs.mode == 'backup'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        id: gcp
+        with:
+          workload_identity_provider: 'projects/375769849911/locations/global/workloadIdentityPools/github/providers/pharmandi'
+          service_account: 'pharmandi-backup-reader@pharmandi.iam.gserviceaccount.com'
+          token_format: access_token
+      - run: node scripts/backup-firestore.mjs
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
+          BACKUP_URL: 'https://pharmandi-backup-receiver.pharmandi9.workers.dev'
+          FIREBASE_PROJECT: pharmandi
+  restore:
+    if: inputs.mode == 'restore'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        id: gcp
+        with:
+          workload_identity_provider: 'projects/375769849911/locations/global/workloadIdentityPools/github/providers/pharmandi'
+          service_account: 'pharmandi-restore-writer@pharmandi.iam.gserviceaccount.com'
+          token_format: access_token
+      - run: node scripts/restore-firestore.mjs
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
+          BACKUP_URL: 'https://pharmandi-backup-receiver.pharmandi9.workers.dev'
+          FIREBASE_PROJECT: pharmandi
+          COLLECTION: ${{ inputs.collection }}
