@@ -1943,25 +1943,25 @@
     <p data-i18n="cvs_form_p">Companies search this list by governorate, qualification and experience. Fill in the details, then attach your CV file.</p>
     <form id="cv-form">
       <label for="cv-name" data-i18n="cvs_name">Full name</label>
-      <input id="cv-name" required autocomplete="name" />
+      <input id="cv-name" required autocomplete="name" maxlength="80" />
       <label for="cv-email" data-i18n="cvs_email">Email</label>
-      <input id="cv-email" type="email" required autocomplete="email" dir="ltr" />
+      <input id="cv-email" type="email" required autocomplete="email" dir="ltr" maxlength="120" />
       <label for="cv-phone" data-i18n="cvs_phone">Phone (optional)</label>
-      <input id="cv-phone" type="tel" autocomplete="tel" dir="ltr" />
+      <input id="cv-phone" type="tel" autocomplete="tel" dir="ltr" maxlength="40" />
       <div class="cv-2col">
         <div><label for="cv-gov" data-i18n="cvs_gov">Governorate</label><select id="cv-gov" required></select></div>
-        <div><label for="cv-city" data-i18n="cvs_city">City or town</label><input id="cv-city" required data-i18n-ph="cvs_city_ph" placeholder="For example: Shebin El-Kom" /></div>
+        <div><label for="cv-city" data-i18n="cvs_city">City or town</label><input id="cv-city" required data-i18n-ph="cvs_city_ph" placeholder="For example: Shebin El-Kom" maxlength="60" /></div>
       </div>
       <div class="cv-2col">
         <div><label for="cv-qual" data-i18n="cvs_qual">Qualification</label><select id="cv-qual" required></select></div>
-        <div><label for="cv-qual-other" id="cv-qual-other-lab" style="display:none" data-i18n="cvs_qual_other">Which qualification?</label><input id="cv-qual-other" style="display:none" /></div>
+        <div><label for="cv-qual-other" id="cv-qual-other-lab" style="display:none" data-i18n="cvs_qual_other">Which qualification?</label><input id="cv-qual-other" style="display:none" maxlength="40" /></div>
       </div>
       <label for="cv-years" data-i18n="cvs_years">Years of experience</label>
       <select id="cv-years" required></select>
       <label for="cv-role" data-i18n="cvs_role">Current or last job title</label>
-      <input id="cv-role" required data-i18n-ph="cvs_role_ph" placeholder="For example: QC analyst" />
+      <input id="cv-role" required data-i18n-ph="cvs_role_ph" placeholder="For example: QC analyst" maxlength="100" />
       <label for="cv-exp"><span data-i18n="cvs_exp">Your experience</span> <span class="cv-req">*</span></label>
-      <textarea id="cv-exp" rows="4" required></textarea>
+      <textarea id="cv-exp" rows="4" required maxlength="2000"></textarea>
       <p class="mini" data-i18n="cvs_exp_hint">Companies read this first: where you worked, what you did, and the machines or tests you handled.</p>
       <label data-i18n="cvs_file">Your CV file</label>
       <div class="up-box">
@@ -4827,7 +4827,13 @@ function cvInit(){
       uploadToR2(cvFile.file,'cv',cvFile.name)
         .then(function(u){ rec.cvUrl=u||''; return BE.addCv(cvPublic(rec),{applicantUid:rec.applicantUid,email:rec.email,phone:rec.phone,cvName:rec.cvName,cvUrl:rec.cvUrl,ts:rec.ts}); })
         .then(function(){ show(true,t('cvs_saved_be')); })
-        .catch(function(){ show(false,t('cvs_err')); });
+        .catch(function(){
+          // The file is in storage by this point. If the record was refused, remove the file as
+          // well: a stored CV with no record can never be opened by anyone, and leaving it there
+          // means the candidate's file sits unseen while the page only says it could not save.
+          if(rec.cvUrl) deleteCvFile(rec.cvUrl);
+          show(false,t('cvs_err'));
+        });
     } else {
       var l=cvStore(); l.unshift(rec); lsSet('pm_cvs',l); CVS=l; cvErr=false;
       show(true,t('cvs_demo_saved'));
