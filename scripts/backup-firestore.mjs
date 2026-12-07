@@ -159,7 +159,6 @@ async function main() {
   console.log(`stored as ${name} sha256=${sha256}`);
   console.log(putBody);
   if (totalDocs === 0) console.log('warning: the backup contains no documents');
-
 }
 
 main().catch((err) => {
