@@ -34,11 +34,22 @@ function selfSignedJwt(sa, aud) {
   return `${unsigned}.${b64url(signature)}`;
 }
 
-function backupAuthHeader() {
+async function backupAuthHeader() {
   if (BACKUP_TOKEN) return `Bearer ${BACKUP_TOKEN}`;
   const raw = process.env.FIREBASE_SA_KEY;
-  if (!raw) throw new Error('either FIREBASE_SA_KEY or BACKUP_TOKEN is required to reach the backup receiver');
-  return `Bearer ${selfSignedJwt(JSON.parse(raw), BACKUP_URL)}`;
+  if (raw) return `Bearer ${selfSignedJwt(JSON.parse(raw), BACKUP_URL)}`;
+  // Keyless path: inside GitHub Actions, prove who we are with GitHub's own OIDC token, addressed to
+  // the receiver. Nothing long-lived is stored anywhere.
+  const oidcUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+  const oidcToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+  if (oidcUrl && oidcToken) {
+    const res = await fetch(`${oidcUrl}&audience=${encodeURIComponent(BACKUP_URL)}`, {
+      headers: { Authorization: `Bearer ${oidcToken}` },
+    });
+    if (!res.ok) throw new Error(`github oidc token request failed: HTTP ${res.status}`);
+    return `Bearer ${(await res.json()).value}`;
+  }
+  throw new Error('no credential for the backup receiver: set FIREBASE_SA_KEY or BACKUP_TOKEN, or run inside GitHub Actions');
 }
 
 async function accessToken() {
@@ -74,7 +85,7 @@ const stable = (v) => {
 const fingerprint = (fields) => crypto.createHash('sha256').update(JSON.stringify(stable(fields || {}))).digest('hex');
 
 async function listBackups() {
-  const res = await fetch(`${BACKUP_URL}/list`, { headers: { Authorization: backupAuthHeader() } });
+  const res = await fetch(`${BACKUP_URL}/list`, { headers: { Authorization: await backupAuthHeader() } });
   if (!res.ok) throw new Error(`list failed: HTTP ${res.status}`);
   const j = await res.json();
   return (j.objects || []).sort((a, b) => String(b.key).localeCompare(String(a.key)));
@@ -92,7 +103,7 @@ async function main() {
     console.log(`newest backup: ${name} (${objects[0].size} bytes, ${objects[0].uploaded})`);
   }
 
-  const res = await fetch(`${BACKUP_URL}/backup/${encodeURIComponent(name)}`, { headers: { Authorization: backupAuthHeader() } });
+  const res = await fetch(`${BACKUP_URL}/backup/${encodeURIComponent(name)}`, { headers: { Authorization: await backupAuthHeader() } });
   if (!res.ok) throw new Error(`download failed: HTTP ${res.status}`);
   const gz = Buffer.from(await res.arrayBuffer());
   const dump = JSON.parse(gunzipSync(gz).toString('utf8'));
