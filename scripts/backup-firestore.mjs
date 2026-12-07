@@ -14,6 +14,7 @@
 
 import crypto from 'node:crypto';
 import { gzipSync } from 'node:zlib';
+import { countAndStore } from './count-users.mjs';
 
 const PROJECT = process.env.FIREBASE_PROJECT || 'pharmandi';
 const DATABASE = process.env.FIRESTORE_DATABASE || '(default)';
@@ -159,6 +160,16 @@ async function main() {
   console.log(`stored as ${name} sha256=${sha256}`);
   console.log(putBody);
   if (totalDocs === 0) console.log('warning: the backup contains no documents');
+
+  // One number, once a day: the registered account count the site's admin box shows. The page view
+  // and visit numbers are Cloudflare Web Analytics now, so nothing here runs per visit.
+  try {
+    const registered = await countAndStore();
+    console.log(`registered accounts: ${registered} (written to meta/authCount)`);
+  } catch (err) {
+    console.error(`registered account count failed: ${String((err && err.message) || err)}`);
+    process.exitCode = 1;
+  }
 }
 
 main().catch((err) => {
