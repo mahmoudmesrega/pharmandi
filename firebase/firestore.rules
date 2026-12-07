@@ -26,10 +26,23 @@ service cloud.firestore {
         || (u is string && u.matches('^https://pharmandi-upload[.]pharmandi9[.]workers[.]dev/file/cv/' + uid + '/[A-Za-z0-9-]{1,64}[.]([pP][dD][fF]|[dD][oO][cC][xX]?)$'));
     }
 
-    // meta/authCount is the registered account count, written once a day by the nightly backup job
-    // with the Admin SDK (which bypasses these rules). The site can read it, the admin only, and no
-    // browser can ever write it. PHM-002.
-    match /meta/{doc} { allow read: if isAdmin(); allow write: if false; }
+    // PHM-002: the registered-account counter. A signed-in account creates its own marker once and,
+    // in the same atomic write, adds one to the single counter document. Nobody can add twice, and no
+    // browser can set the number. Only the admin reads it.
+    match /signups/{uid} {
+      allow read: if isSelf(uid);
+      allow create: if isSelf(uid) && request.resource.data.keys().hasOnly(['ts']) && request.resource.data.ts is number;
+      allow update, delete: if false;
+    }
+    match /counters/registered {
+      allow read: if isAdmin();
+      allow update: if signedIn()
+        && !exists(/databases/$(database)/documents/signups/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/signups/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count == resource.data.count + 1;
+      allow create, delete: if false;
+    }
 
     // Nobody can create or edit admins from the site. Console only.
     match /admins/{uid} { allow read: if isSelf(uid); allow write: if false; }
