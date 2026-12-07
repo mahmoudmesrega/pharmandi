@@ -1922,7 +1922,21 @@
 </dialog>
 
 <!-- CV FORM -->
-<dialog id="cv-dlg" class="dlg-wide" aria-labelledby="cv-dlg-title">
+<dialog id="vfy-dlg" aria-labelledby="vfy-title">
+    <div class="dlg-in" style="position:relative">
+      <button class="x" data-close aria-label="Close">×</button>
+      <h3 id="vfy-title" data-i18n="vfy_h">Verify your email first</h3>
+      <p data-i18n="vfy_p">We sent you a link when you signed up. Open it, then come back and send this again.</p>
+      <p class="mini" id="vfy-mail" dir="ltr"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" type="button" id="vfy-resend" data-i18n="vfy_btn">Send the link again</button>
+        <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
+      </div>
+      <div class="done-msg" id="vfy-done" style="margin-top:12px"></div>
+    </div>
+  </dialog>
+
+  <dialog id="cv-dlg" class="dlg-wide" aria-labelledby="cv-dlg-title">
   <div class="dlg-in" style="position:relative">
     <button class="x" data-close aria-label="Close">×</button>
     <h3 id="cv-dlg-title" data-i18n="cvs_form_h">Add your CV</h3>
@@ -2603,6 +2617,11 @@ Object.assign(I18N.en,{
   priv_cv_h:'CVs',
   priv_cv_p1:'When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.',
   priv_cv_p2:'CVs are not public. Only companies verified by Pharmandi can open an approved CV and its contact details, and nothing is shown until Pharmandi approves it. Pharmandi admin can also open them to run the site and to remove anything wrong.',
+  vfy_h:'Verify your email first',
+  vfy_p:'We sent you a link when you signed up. Open it, then come back and send this again.',
+  vfy_btn:'Send the link again',
+  vfy_sent:'Link sent. Check your inbox, including the spam folder.',
+  vfy_err:'That did not go through. Try again in a minute.',
   priv_cv_p3:'We keep a CV until you remove it yourself from the CVs page, or ask us to delete it. Removing it deletes the record and the file.',
   priv_acct_h:'Your account',
   priv_acct_p:'We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.',
@@ -2636,6 +2655,11 @@ Object.assign(I18N.ar,{
   priv_cv_h:'السير الذاتية',
   priv_cv_p1:'لما تضيف سيرتك، بنحفظ الاسم، المدينة أو المحافظة، المؤهل، سنين الخبرة، الوظيفة، نص الخبرة، الإيميل اللي على حسابك، رقم الموبايل لو كتبته، والملف اللي رفعته.',
   priv_cv_p2:'السير مش عامة. بس الشركات الموثقة على فارماندي تقدر تفتح السيرة بعد الموافقة عليها وبيانات التواصل، ومفيش حاجة بتظهر قبل موافقة فارماندي. وأدمن فارماندي كمان يقدر يفتحهم عشان يدير الموقع ويشيل أي حاجة غلط.',
+  vfy_h:'أكد إيميلك الأول',
+  vfy_p:'بعتنا لك لينك وقت التسجيل. افتحه وارجع ابعت تاني.',
+  vfy_btn:'ابعت اللينك تاني',
+  vfy_sent:'اللينك اتبعت. بص على إيميلك، وكمان على مجلد الرسائل غير المرغوب فيها.',
+  vfy_err:'مش عارف أبعت اللينك دلوقتي. جرّب تاني بعد شوية.',
   priv_cv_p3:'بنحتفظ بالسيرة لحد ما تحذفها بنفسك من صفحة السير الذاتية أو تطلب مننا حذفها. الحذف بيشيل البيانات والملف.',
   priv_acct_h:'حسابك',
   priv_acct_p:'بنحفظ اسمك وإيميلك، والباسورد بيتعامل معاه Firebase Authentication وإحنا مش بنشوفه. تسجيل الدخول هو اللي بيخلي الموقع يعرف أي سيرة سيرتك.',
@@ -4299,6 +4323,7 @@ for(var ob=0;ob<openBtns.length;ob++) openBtns[ob].addEventListener('click', fun
 });
 document.getElementById('postad-form').addEventListener('submit', function(e){
   e.preventDefault();
+  if(needVerifyEmail()) return;
   var company=document.getElementById('pa-company').value.trim();
   var ad={id:adSeq++, kind:'job', company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cat:document.getElementById('pa-cat').value, emp:document.getElementById('pa-emp').value, logo:pjLogo, cond:null, price:null, status: isVerified(company)?'published':'pending'};
   ad.owner=ACCT?ACCT.email:'';
@@ -4384,6 +4409,7 @@ for(var sb=0;sb<sellBtns.length;sb++) sellBtns[sb].addEventListener('click', fun
 });
 document.getElementById('sell-form').addEventListener('submit', function(e){
   e.preventDefault();
+  if(needVerifyEmail()) return;
   if(sellNeedsPlan && !canPublish()){ showSellPay(); return; }
   var err=document.getElementById('sl-photo-err'), m=document.getElementById('sell-done');
   err.textContent='';
@@ -4439,6 +4465,7 @@ function openApply(job){
 }
 document.getElementById('apply-form').addEventListener('submit', function(e){
   e.preventDefault();
+  if(needVerifyEmail()) return;
   if(!apCv){ var n=document.getElementById('ap-cv-note'); n.textContent=t('ap_cv_need'); n.style.color='#b42318'; document.getElementById('ap-cv').scrollIntoView({block:'center'}); return; }
   var nm=document.getElementById('ap-name').value.trim();
   var finish=function(cvUrl){
@@ -4756,6 +4783,7 @@ function cvInit(){
   });
   var fc=document.getElementById('cv-file-clear'); if(fc) fc.addEventListener('click', clearCvFile);
   document.getElementById('cv-form').addEventListener('submit', function(e){
+  if(needVerifyEmail()) return;
     e.preventDefault();
     var note=document.getElementById('cv-file-note');
     if(!cvFile){ note.textContent=t('cvs_file_need'); note.style.color='#b42318'; document.getElementById('cv-file').scrollIntoView({block:'center'}); return; }
@@ -4943,6 +4971,7 @@ function renderUserDrawer(){
   [].forEach.call(body.querySelectorAll('[data-udrm]'),function(b){ b.addEventListener('click',function(){ toggleIn(isCart?'cart':'fav',this.getAttribute('data-udrm')); }); });
   [].forEach.call(body.querySelectorAll('[data-udcart]'),function(b){ b.addEventListener('click',function(){ var id=this.getAttribute('data-udcart'); if(cartList().indexOf(id)<0) toggleIn('cart',id); else refreshAcct(); }); });
   var q=document.getElementById('cart-quote'); if(q) q.addEventListener('click',function(){
+    if(needVerifyEmail()) return;
     var rl=lsGet(acctKey('reqs'),[]); rl.unshift({ts:Date.now(),items:cartList().map(function(id){ var it=itemOf(id); return it?it.name:id; })}); lsSet(acctKey('reqs'),rl); if(BE&&ACCT&&ACCT.uid) BE.addRequest(ACCT.uid,{ts:rl[0].ts,items:rl[0].items,requesterName:ACCT.name||'',requesterEmail:ACCT.email||''}).catch(function(){}); refreshAcct();
     document.getElementById('ud-body').insertAdjacentHTML('afterbegin','<div class="done-msg" style="display:block;margin-bottom:12px"><b>'+tx('cart_demo')+'</b></div>');
   });
@@ -5083,10 +5112,30 @@ function beLoadAds(){
     renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); refreshAcct();
   }).catch(function(){});
 }
+// Posting needs a confirmed email (rules: verifiedUser). Say so plainly instead of letting the
+// write fail with a generic error, and offer to send the link again.
+function needVerifyEmail(){
+  if(!ACCT || !BE || ACCT.verified) return false;
+  var d=document.getElementById('vfy-dlg'); if(!d) return false;
+  var mail=document.getElementById('vfy-mail'); if(mail) mail.textContent=ACCT.email||'';
+  var done=document.getElementById('vfy-done'); if(done){ done.style.display='none'; done.textContent=''; }
+  var b=document.getElementById('vfy-resend');
+  if(b && !b.__wired){
+    b.__wired=1;
+    b.addEventListener('click', function(){
+      var self=b; self.disabled=true;
+      var pr=(BE&&BE.resendVerification)?BE.resendVerification():Promise.reject(new Error('no be'));
+      pr.then(function(){ var x=document.getElementById('vfy-done'); x.textContent=t('vfy_sent'); x.style.display='block'; self.disabled=false; })
+        .catch(function(){ var x=document.getElementById('vfy-done'); x.textContent=t('vfy_err'); x.style.display='block'; self.disabled=false; });
+    });
+  }
+  if(!d.open) d.showModal();
+  return true;
+}
 function onBeAuth(u){
   if(!u){ ownerMode=false; if(ACCT) uiSignOut(); beLoadAds(); return; }
   var nm=u.displayName||nameFromEmail(u.email);
-  signinDlg.close(); ACCT={name:nm,email:(u.email||'').toLowerCase(),uid:u.uid}; showAccount(ACCT,false);
+  signinDlg.close(); ACCT={name:nm,email:(u.email||'').toLowerCase(),uid:u.uid,verified:(u.emailVerified===true)}; showAccount(ACCT,false);
   Promise.all([BE.getProfile(u.uid),BE.getLists(u.uid),BE.listMine('requests','requesterUid',u.uid),BE.listMine('applications','applicantUid',u.uid),BE.isAdmin(u.uid),BE.myCompany(u.uid)]).then(function(r){
     lsSet(acctKey('profile'),r[0]); if(r[0]&&r[0].name){ ACCT.name=r[0].name; document.getElementById('acct-name').textContent=r[0].name; }
     lsSet(acctKey('fav'),r[1].fav||[]); lsSet(acctKey('cart'),r[1].cart||[]);
@@ -5438,6 +5487,7 @@ document.addEventListener('click',function(e){
       done.innerHTML='<div style="text-align:center;padding:6px 0"><b style="display:block;font-size:1.05rem;margin-bottom:6px">'+esc(head)+'</b><p class="mini">'+esc(body||'')+'</p></div>';
     };
     if(!BE||!ACCT){ show(false,t('plan_demo'),''); return; }
+    if(needVerifyEmail()){ btn.disabled=false; return; }
     BE.addPlanRequest(ACCT.uid,rec).then(function(){ show(true,t('plan_done_h'),t('plan_done_p')); })
       .catch(function(){ show(false,t('plan_err'),''); });
   });
@@ -5499,7 +5549,7 @@ showView();
       if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user); }catch(e){} } return c.user; },
     signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
     google:function(){ return au.signInWithPopup(auth,new au.GoogleAuthProvider()); },
-    reset:function(e){ return au.sendPasswordResetEmail(auth,e); },
+    reset:function(e){ return au.sendPasswordResetEmail(auth,e); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser):Promise.reject(new Error('no user')); },
     signOut:function(){ return au.signOut(auth); },
     isAdmin:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'admins',uid)); return d.exists()&&auth.currentUser&&auth.currentUser.emailVerified===true; }catch(e){ return false; } },
     getProfile:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid)); return d.exists()?d.data():{}; },
@@ -5542,7 +5592,7 @@ showView();
     deleteRecord:function(col,id){ if(col!=='applications'&&col!=='requests') return Promise.reject(); return fs.deleteDoc(fs.doc(db,col,id)); },
     listAll:async function(col){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.orderBy('ts','desc'),fs.limit(50)))); },
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
-    track:function(day,page,src,newVisit){ if(!auth.currentUser||auth.currentUser.emailVerified!==true){ return Promise.resolve(); } var inc=fs.increment; var d={day:day,views:inc(1),visits:inc(newVisit?1:0),pages:{}}; d.pages[page]=inc(1); if(src){ d.src={}; d.src[src]=inc(1); } return fs.setDoc(fs.doc(db,'stats',day),d,{merge:true}); },
+    track:function(day,page,src,newVisit){ var inc=fs.increment; var d={day:day,views:inc(1),visits:inc(newVisit?1:0),pages:{}}; d.pages[page]=inc(1); if(src){ d.src={}; d.src[src]=inc(1); } return fs.setDoc(fs.doc(db,'stats',day),d,{merge:true}); },
     loadStats:async function(fromDay){ return rows(await fs.getDocs(fs.query(fs.collection(db,'stats'),fs.where('day','>=',fromDay)))); },
     verify:function(key,name){ return fs.setDoc(fs.doc(db,'companies',key),{name:name,verified:true}); }
   };
