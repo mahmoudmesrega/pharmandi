@@ -152,8 +152,9 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // Visit counters: one doc per UTC day. Anyone (no sign-in) may add exactly one view per write.
-    // Only the admin can read. No personal data is stored. Limit: a script could still add bogus counts.
+    // Visit counters: one doc per UTC day. PHM-002 (2026-12-07): the write now needs a signed-in
+    // account, so an anonymous script can no longer write here. Only the admin can read. No
+    // personal data is stored.
     match /stats/{day} {
       function okShape(d) {
         return d.keys().hasOnly(['day','views','visits','pages','src'])
@@ -163,10 +164,12 @@ service cloud.firestore {
           && d.get('src', {}).keys().size() <= 60;
       }
       allow read: if isAdmin();
-      allow create: if okShape(request.resource.data)
+      allow create: if signedIn()
+        && okShape(request.resource.data)
         && request.resource.data.views == 1
         && request.resource.data.visits in [0, 1];
-      allow update: if okShape(request.resource.data)
+      allow update: if signedIn()
+        && okShape(request.resource.data)
         && request.resource.data.views == resource.data.views + 1
         && request.resource.data.visits in [resource.data.visits, resource.data.visits + 1];
       allow delete: if false;
