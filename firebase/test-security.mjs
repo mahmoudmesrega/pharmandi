@@ -120,19 +120,18 @@ expect('7g science counter after', await counterN('science'), '2');
 // 7h the counter cannot be moved twice by the same batch-less CV: a second increment for cv7g
 expect('7h second increment for the same CV', (await commit(applier.tok,[incWrite('science','cv7g')])).status, 403);
 
-// 11. Wave 1 gates: a verified email is required for every write, and the visit counter is no
-// longer writable by an anonymous client (PHM-002, PHM-003 part 2).
+// 11. Wave 1 gate: every content write needs a verified email (PHM-003 part 2). PHM-002, the
+// visit counter, is on hold and is asserted here to still behave exactly as it did before.
 const anonCommit=async(writes)=>{ const r=await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents:commit`,{method:'POST',headers:H,body:JSON.stringify({writes})}); return r.status; };
 const statsDoc=(v)=>({update:doc('stats',day,{day:S(day),views:N(v),visits:N(0),pages:{mapValue:{fields:{home:{integerValue:'1'}}}}})});
 const strangerAd=Object.assign({},jobAd,{ownerUid:S(stranger.uid)});
 const strangerCv=[{update:doc('cvs','cv11b',Object.assign({},pubOk,{applicantUid:S(stranger.uid),cvUrl:S(`${UPLOAD}/file/cv/${stranger.uid}/cv11b.pdf`)}))}];
 expect('11a unverified account posts a job ad', (await commit(stranger.tok,adBatch('ad11',strangerAd,'cx',1,1))).status, 403);
 expect('11b unverified account creates a CV', (await commit(stranger.tok,strangerCv)).status, 403);
-expect('11c unverified account writes the visit counter', (await commit(stranger.tok,[statsDoc(1)])).status, 403);
-expect('11d anonymous write to the visit counter', await anonCommit([statsDoc(1)]), 403);
-expect('11e verified account writes the visit counter', (await commit(applier.tok,[statsDoc(1)])).status, 200);
-expect('11f verified account cannot jump the view count', (await commit(applier.tok,[statsDoc(5)])).status, 403);
-expect('11g anonymous read of a visit counter still refused', (await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/stats/${day}`)).status, 403);
+// The visit counter is deliberately NOT part of this release (PHM-002 is on hold), so an
+// anonymous client must still be able to add one view, and only the admin may read it.
+expect('11c anonymous write to the visit counter still allowed', await anonCommit([statsDoc(1)]), 200);
+expect('11d anonymous read of a visit counter still refused', (await fetch(`${FS}/v1/projects/${P}/databases/(default)/documents/stats/${day}`)).status, 403);
 
 // ---- screenshots of the two bar variants ----
 for(const [k,v] of Object.entries({pharmacy:34,medicine:14,science:9,technical:6,engineering:3,commerce:4,other:1})) log('seed',k,await patch('cv_stats',k,{n:N(v)}));
