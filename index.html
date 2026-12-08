@@ -921,7 +921,6 @@
   .lay-list{grid-template-columns:1fr !important;max-width:820px}
   @media (max-width:520px){ .lay-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px} .lay-grid .card .bd{padding:10px} }
   .lay-grid.admin-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-  #owner .st-range,#owner #stats-box{max-width:100%}
   .owner-page .od-head h2{margin:0 0 8px}
   #nav-owner{font-weight:800}
   .od-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -1681,9 +1680,6 @@
   <div class="admin-list" id="reqs-list"></div>
   <h4 class="od-sub"><span data-i18n="own_planreqs">Subscription requests</span> <span class="status-badge status-pending" id="planreqs-count">0</span></h4>
   <div class="admin-list" id="planreqs-list"></div>
-  <h4 class="od-sub" data-i18n="st_h">Visitors</h4>
-  <div class="st-range"><button type="button" class="on" data-st-days="7" data-i18n="st_7">Last 7 days</button><button type="button" data-st-days="30" data-i18n="st_30">Last 30 days</button></div>
-  <div id="stats-box"></div>
 </div></section>
 
 <dialog id="plan-dlg" aria-labelledby="plan-dlg-title">
@@ -5153,44 +5149,7 @@ function onBeAuth(u){
   }).then(function(){ refreshAcct(); refreshCards(); if(window.updateBell) updateBell(); if(window.cvLoad) cvLoad(); }).catch(function(){});
 }
 
-/* ===== First-party visit counter (no cookies, no personal data, counts only on pharmandi.com) ===== */
-var STATS_HOSTS=['pharmandi.com','www.pharmandi.com'];
-function statsHostOk(){ var c=window.PM_FB_CONFIG; var extra=(c&&c.statsHosts)||[]; return STATS_HOSTS.indexOf(location.hostname)>-1 || extra.indexOf(location.hostname)>-1; }
-function statsKey(x){ return String(x||'').toLowerCase().replace(/[^a-z0-9_-]/g,'_').slice(0,40)||'other'; }
-function statsDay(d){ d=d||new Date(); return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2); }
-var statsSeen=false;
-function trackView(){
-  if(!window.BE||!statsHostOk()) return;
-  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl) return;
-  var first=false, src='';
-  try{ if(!sessionStorage.getItem('pm_v')){ sessionStorage.setItem('pm_v','1'); first=true; } }catch(e){ first=!statsSeen; }
-  statsSeen=true;
-  if(first){ var h=''; try{ h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''; }catch(e){}
-    src = (!h || h===location.hostname.replace(/^www\./,'')) ? 'direct' : statsKey(h); }
-  BE.track(statsDay(), statsKey(currentView()), src, first).catch(function(e){ window.__trackErr=(window.__trackErr||'')+(e&&e.code||e); });
-}
-window.addEventListener('hashchange', trackView);
-window.addEventListener('pm-be-ready', trackView);
-function statsFmtList(o,limit){ var a=Object.keys(o).map(function(k){ return [k,o[k]]; }).sort(function(x,y){ return y[1]-x[1]; }).slice(0,limit||8); var max=a.length?a[0][1]:1;
-  return a.map(function(x){ return '<div class="st-row"><span class="st-k">'+esc(x[0].replace(/_/g,'.'))+'</span><span class="st-bar"><i style="width:'+Math.max(4,Math.round(100*x[1]/max))+'%"></i></span><b>'+x[1]+'</b></div>'; }).join(''); }
-function renderStats(days){
-  var box=document.getElementById('stats-box'); if(!box) return;
-  days=days||7;
-  var note='<p class="mini">'+t('st_note')+'</p>';
-  if(!BE){ box.innerHTML='<p class="empty-note">'+t('st_nobe')+'</p>'+note; return; }
-  box.innerHTML='<p class="mini">\u2026</p>';
-  var from=new Date(Date.now()-(days-1)*86400000);
-  BE.loadStats(statsDay(from)).then(function(rows){
-    if(!rows.length){ box.innerHTML='<p class="empty-note"><b>'+t('st_none_h')+'</b><br>'+t('st_none')+'</p>'+note; return; }
-    var v=0,vi=0,pg={},sr={};
-    rows.forEach(function(r){ v+=r.views||0; vi+=r.visits||0; Object.keys(r.pages||{}).forEach(function(k){ pg[k]=(pg[k]||0)+r.pages[k]; }); Object.keys(r.src||{}).forEach(function(k){ sr[k]=(sr[k]||0)+r.src[k]; }); });
-    var first=rows.map(function(r){ return r.day; }).sort()[0];
-    box.innerHTML='<div class="st-tiles"><div><b>'+vi+'</b><span>'+t('st_visits')+'</span></div><div><b>'+v+'</b><span>'+t('st_views')+'</span></div></div>'+
-      '<h5 class="st-h">'+t('st_pages')+'</h5>'+statsFmtList(pg,8)+'<h5 class="st-h">'+t('st_src')+'</h5>'+(Object.keys(sr).length?statsFmtList(sr,8):'<p class="mini">\u2013</p>')+
-      '<p class="mini">'+t('st_since')+' '+first+' (UTC)</p>'+note;
-  }).catch(function(){ box.innerHTML='<p class="empty-note">'+t('auth_err')+'</p>'; });
-}
-document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-st-days]'); if(b){ var n=+b.getAttribute('data-st-days'); [].forEach.call(document.querySelectorAll('[data-st-days]'),function(x){ x.classList.toggle('on',x===b); }); renderStats(n); } });
+/* ===== Visit counting removed on his instruction (2026-12-07): the site does not count or show visits. ===== */
 function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); applyLang(); }
 window.addEventListener('pm-be-ready',beOn);
 if(window.BE) beOn();
@@ -5525,7 +5484,7 @@ var lastView=null;
 function showView(){
   var v=currentView();
   var no=document.getElementById('nav-owner'); if(no) no.style.display=ownerMode?'':'none';
-  if(v==='owner'){ renderApprovals(); renderStats(7); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
+  if(v==='owner'){ renderApprovals(); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
   var kids=document.querySelectorAll('#top > [data-view]');
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
   var links=document.querySelectorAll('nav.main a');
@@ -5598,8 +5557,6 @@ showView();
     deleteRecord:function(col,id){ if(col!=='applications'&&col!=='requests') return Promise.reject(); return fs.deleteDoc(fs.doc(db,col,id)); },
     listAll:async function(col){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.orderBy('ts','desc'),fs.limit(50)))); },
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
-    track:function(day,page,src,newVisit){ var inc=fs.increment; var d={day:day,views:inc(1),visits:inc(newVisit?1:0),pages:{}}; d.pages[page]=inc(1); if(src){ d.src={}; d.src[src]=inc(1); } return fs.setDoc(fs.doc(db,'stats',day),d,{merge:true}); },
-    loadStats:async function(fromDay){ return rows(await fs.getDocs(fs.query(fs.collection(db,'stats'),fs.where('day','>=',fromDay)))); },
     verify:function(key,name){ return fs.setDoc(fs.doc(db,'companies',key),{name:name,verified:true}); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
