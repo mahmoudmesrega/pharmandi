@@ -1897,7 +1897,7 @@
     <button class="x" data-close aria-label="Close">×</button>
     <h3 id="apply-title">—</h3>
     <div id="apply-body">
-      <p data-i18n="apply_p">Demo only: your application is not sent to the company yet. No backend is connected.</p>
+      <p id="apply-intro" data-i18n="apply_p">Demo only: your application is not sent to the company yet. No backend is connected.</p>
       <form id="apply-form" method="dialog">
         <label for="ap-name" data-i18n="ap_name">Full name</label>
         <input id="ap-name" required autocomplete="name" />
@@ -4324,6 +4324,33 @@ function deleteCvFile(url){
     return fetch(url,{method:'DELETE',headers:tok?{Authorization:'Bearer '+tok}:{}});
   }).then(function(r){ return r.ok; }).catch(function(){ return false; });
 }
+// Clears the CVs a replacement has superseded. Never rejects: the new CV is saved by the time
+// this runs, so nothing here may turn a successful save into an error message. The record goes
+// first and its file only once the record is gone, so the page can never show a CV whose file has
+// been deleted. A record that will not delete keeps its file: a visible duplicate is recoverable,
+// a download that 404s is not. A file that will not delete is retried once and then left: it
+// costs stored space, but the candidate still has a working CV.
+function dropOldCvs(list){
+  var res={removed:[],kept:[],orphan:[]};
+  if(!list || !list.length) return Promise.resolve(res);
+  return list.reduce(function(p,c){
+    return p.then(function(){
+      return Promise.resolve(BE&&BE.deleteCv?BE.deleteCv(c.id):null)
+        .then(function(){ res.removed.push(c.id); return true; })
+        .catch(function(){ res.kept.push(c.id); return false; });
+    }).then(function(gone){
+      if(!gone) return null;
+      var u=cvFileUrl(c.cvUrl||'');
+      if(!u) return null;
+      return deleteCvFile(u).then(function(ok){ return ok||deleteCvFile(u); })
+        .then(function(ok){ if(!ok) res.orphan.push(u); })
+        .catch(function(){ res.orphan.push(u); });
+    });
+  }, Promise.resolve()).then(function(){
+    if(res.orphan.length && window.console) console.warn('pharmandi: old CV file left in storage', res.orphan.join(' '));
+    return res;
+  });
+}
 function dataUrlToBlob(u){ var a=u.split(','), m=(a[0].match(/:(.*?);/)||[,'application/octet-stream'])[1], b=atob(a[1]), n=new Uint8Array(b.length); for(var i=0;i<b.length;i++) n[i]=b.charCodeAt(i); return new Blob([n],{type:m}); }
 var pjLogo=null, pjLogoWait=null;
 function clearPjLogo(){ pjLogo=null; pjLogoWait=null; var f=document.getElementById('pa-logo'); f.value=''; document.getElementById('pa-logo-prev').style.display='none'; document.getElementById('pa-logo-clear').style.display='none'; }
@@ -4501,6 +4528,7 @@ function openApply(job){
   currentJob=job;
   document.getElementById('apply-title').textContent = job.title[LANG] + ' — ' + job.co;
   document.getElementById('apply-done').style.display='none';
+  var ai=document.getElementById('apply-intro'); if(ai) ai.style.display='';
   document.getElementById('apply-body').style.display='block';
   document.getElementById('apply-form').reset(); clearApCv();
   document.getElementById('ap-cv-note').textContent=t('ap_cv_hint');
@@ -4511,19 +4539,43 @@ document.getElementById('apply-form').addEventListener('submit', function(e){
   if(needVerifyEmail()) return;
   if(!apCv){ var n=document.getElementById('ap-cv-note'); n.textContent=t('ap_cv_need'); n.style.color='#b42318'; document.getElementById('ap-cv').scrollIntoView({block:'center'}); return; }
   var nm=document.getElementById('ap-name').value.trim();
-  var finish=function(cvUrl){
-    if(ACCT){ var al=lsGet(acctKey('apps'),[]); al.unshift({job:currentJob?(currentJob.title[LANG]||currentJob.title.en):'',co:currentJob?currentJob.co:'',cv:apCv.name,cvUrl:cvUrl||'',ts:Date.now()}); lsSet(acctKey('apps'),al); if(BE&&ACCT&&ACCT.uid) BE.addApplication(ACCT.uid,Object.assign({},al[0],{applicantName:ACCT.name||'',applicantEmail:ACCT.email||''})).catch(function(){}); refreshAcct(); }
-  var m=document.getElementById('apply-done'); m.style.display='block';
-  document.getElementById('apply-body').style.display='none';
-  m.innerHTML='<div style="text-align:center;padding:8px 0"><div style="width:56px;height:56px;border-radius:50%;background:var(--teal-soft);color:var(--teal-deep);display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800">\u2713</div>' +
-    '<h3 style="margin:12px 0 6px">'+t('ap_thanks_h')+' '+esc(nm)+'</h3>' +
-    '<p><b>'+tx('ap_demo')+' '+esc(currentJob?currentJob.co:'')+'.</b></p>' +
-    '<p class="mini">'+t('ap_cv')+': '+esc(apCv.name)+' ('+fmtSize(apCv.size)+')</p>' +
-    '<p class="mini">'+tx('ap_thanks_p')+'</p>' +
-    '<button class="btn" type="button" data-close style="margin-top:10px">'+t('close')+'</button></div>';
-  m.querySelector('[data-close]').addEventListener('click', function(){ applyDlg.close(); });
+  var btn=this.querySelector('button[type=submit]'); btn.disabled=true;
+  var m=document.getElementById('apply-done');
+  var intro=document.getElementById('apply-intro');
+  m.style.display='none'; m.innerHTML='';
+  var rec={job:currentJob?(currentJob.title[LANG]||currentJob.title.en):'',co:currentJob?currentJob.co:'',cv:apCv.name,cvUrl:'',ts:Date.now()};
+  // The local "My applications" list is written only once the record is accepted, so a refused
+  // write never leaves an application in that list which the server does not have.
+  var showOk=function(){
+    if(ACCT){ var al=lsGet(acctKey('apps'),[]); al.unshift(rec); lsSet(acctKey('apps'),al); refreshAcct(); }
+    btn.disabled=false;
+    m.style.display='block';
+    document.getElementById('apply-body').style.display='none';
+    m.innerHTML='<div style="text-align:center;padding:8px 0"><div style="width:56px;height:56px;border-radius:50%;background:var(--teal-soft);color:var(--teal-deep);display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800">\u2713</div>' +
+      '<h3 style="margin:12px 0 6px">'+t('ap_thanks_h')+' '+esc(nm)+'</h3>' +
+      '<p><b>'+tx('ap_demo')+' '+esc(currentJob?currentJob.co:'')+'.</b></p>' +
+      '<p class="mini">'+t('ap_cv')+': '+esc(apCv.name)+' ('+fmtSize(apCv.size)+')</p>' +
+      '<p class="mini">'+tx('ap_thanks_p')+'</p>' +
+      '<button class="btn" type="button" data-close style="margin-top:10px">'+t('close')+'</button></div>';
+    m.querySelector('[data-close]').addEventListener('click', function(){ applyDlg.close(); });
   };
-  if(apCv.file){ uploadToR2(apCv.file,'cv',apCv.name).then(function(u){ finish(u); },function(){ finish(''); }); } else finish('');
+  // A refused write says so and leaves the form on screen so the visitor can send it again. The
+  // wording is the generic failure line, which exists in every language on the site; the intro
+  // above the form promises a saved application, so it goes while the error is up. The uploaded
+  // file goes with it: a stored CV that no record points at can never be opened by anyone.
+  var showErr=function(){
+    if(rec.cvUrl) deleteCvFile(rec.cvUrl);
+    btn.disabled=false;
+    if(intro) intro.style.display='none';
+    m.style.display='block';
+    m.innerHTML='<p style="color:#b42318;font-weight:800;margin:0">'+esc(t('auth_err'))+'</p>';
+  };
+  var finish=function(cvUrl){
+    rec.cvUrl=cvUrl||'';
+    if(!(BE&&ACCT&&ACCT.uid)){ showOk(); return; }   // preview build: nothing leaves this browser
+    BE.addApplication(ACCT.uid,Object.assign({},rec,{applicantName:ACCT.name||'',applicantEmail:ACCT.email||''})).then(showOk,showErr);
+  };
+  if(apCv.file){ uploadToR2(apCv.file,'cv',apCv.name).then(finish,function(){ finish(''); }); } else finish('');
 });
 
 /* ================= CVs: candidates add a CV, companies filter the list ================= */
@@ -4630,11 +4682,14 @@ function cvLockCard(){
 }
 function cvMine(){
   if(!ACCT) return null;
+  // Newest wins. An account can only carry more than one CV if one was uploaded before the page
+  // replaced instead of adding, and in that case the page must show the one last sent.
+  var best=null;
   for(var i=0;i<CVS.length;i++){ var c=CVS[i];
-    if(ACCT.uid && c.applicantUid===ACCT.uid) return c;
-    if(!c.applicantUid && c.email && ACCT.email && c.email===ACCT.email) return c;
+    var mine=(ACCT.uid && c.applicantUid===ACCT.uid) || (!c.applicantUid && c.email && ACCT.email && c.email===ACCT.email);
+    if(mine && (!best || (c.ts||0)>(best.ts||0))) best=c;
   }
-  return null;
+  return best;
 }
 function renderCvMine(){
   var bar=document.getElementById('cv-mine'); if(!bar) return;
@@ -4642,7 +4697,8 @@ function renderCvMine(){
   if(!c){ bar.style.display='none'; bar.innerHTML=''; return; }
   bar.style.display='';
   var st=c.status||'approved';
-  bar.innerHTML='<div class="cv-mine-in"><div><b>'+esc(t('cvs_mine_h'))+'</b><span class="mini">'+esc(t('cvs_mine_p').replace('{d}',fmtDate(c.ts)))+'</span><span class="mini cv-st '+st+'">'+esc(t('cv_st_'+st))+'</span></div>'+
+  var file=c.cvName?'<span class="mini" dir="ltr">'+esc(c.cvName)+'</span>':'';
+  bar.innerHTML='<div class="cv-mine-in"><div><b>'+esc(t('cvs_mine_h'))+'</b><span class="mini">'+esc(t('cvs_mine_p').replace('{d}',fmtDate(c.ts)))+'</span>'+file+'<span class="mini cv-st '+st+'">'+esc(t('cv_st_'+st))+'</span></div>'+
     '<button class="btn ghost small" type="button" data-cv-remove="1">'+esc(t('cvs_mine_rm'))+'</button></div>';
 }
 function cvRemove(btn){
@@ -4740,7 +4796,14 @@ function cvLoad(){
     if(ownerMode && BE.listCvsAll) p = BE.listCvsAll();
     else if(v.ok) p = BE.listCvs();
     else p = (ACCT&&ACCT.uid&&BE.myCvs) ? BE.myCvs(ACCT.uid) : Promise.resolve([]);
-    p.then(function(l){ CVS=l||[]; cvErr=false; renderCvs(); renderCvAdmin(); }).catch(function(){ CVS=[]; cvErr=true; renderCvs(); });
+    p.then(function(l){ CVS=l||[]; cvErr=false; renderCvs(); renderCvAdmin();
+      // The file name lives in cvs_private; the owner may read their own. Showing it lets the
+      // candidate see which file is actually on file.
+      var mine=cvMine();
+      if(mine && BE.getCvContact && !mine.cvName){
+        BE.getCvContact(mine.id).then(function(o){ if(o&&o.cvName){ mine.cvName=o.cvName; renderCvMine(); } }).catch(function(){});
+      }
+    }).catch(function(){ CVS=[]; cvErr=true; renderCvs(); });
   } else { CVS=cvStore(); cvErr=false; renderCvs(); }
 }
 
@@ -4867,8 +4930,19 @@ function cvInit(){
       if(ok){ cvLoad(); renderCvAdmin(); }
     };
     if(BE){
-      uploadToR2(cvFile.file,'cv',cvFile.name)
+      // One CV per account: a second upload replaces the first instead of piling up beside it.
+      // What is already on file is read BEFORE anything is uploaded, and it is removed only AFTER
+      // the new record is written. Every step therefore fails towards a candidate who still has a
+      // CV they can open: a failed read stops before the upload, a refused record takes the new
+      // file back out, and a cleanup that fails leaves the new CV in place.
+      var prev=[];
+      Promise.resolve(BE.myCvs && ACCT && ACCT.uid ? BE.myCvs(ACCT.uid) : [])
+        .then(function(list){
+          prev=(list||[]).filter(function(x){ return x && x.applicantUid===rec.applicantUid && (x.hasCv||x.cvUrl); });
+          return uploadToR2(cvFile.file,'cv',cvFile.name);
+        })
         .then(function(u){ rec.cvUrl=u||''; return BE.addCv(cvPublic(rec),{applicantUid:rec.applicantUid,email:rec.email,phone:rec.phone,cvName:rec.cvName,cvUrl:rec.cvUrl,ts:rec.ts}); })
+        .then(function(){ return dropOldCvs(prev); })
         .then(function(){ show(true,t('cvs_saved_be')); })
         .catch(function(){
           // The file is in storage by this point. If the record was refused, remove the file as
@@ -4878,7 +4952,8 @@ function cvInit(){
           show(false,t('cvs_err'));
         });
     } else {
-      var l=cvStore(); l.unshift(rec); lsSet('pm_cvs',l); CVS=l; cvErr=false;
+      var l=cvStore().filter(function(x){ return x.applicantUid!==rec.applicantUid; });
+      l.unshift(rec); lsSet('pm_cvs',l); CVS=l; cvErr=false;
       show(true,t('cvs_demo_saved'));
     }
   });
