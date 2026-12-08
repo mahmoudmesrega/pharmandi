@@ -1,0 +1,83 @@
+name: Firestore backup
+
+# Daily copy of the whole Firestore database into the private R2 bucket through the backup
+# receiver worker. The repository is only used for this workflow and the two scripts: no dump,
+# no artifact and no branch ever carries the data.
+#
+# The only secret is FIREBASE_SA_KEY. The upload proves it comes from this job with a JWT signed
+# by that same service account key, so the backup bucket needs no second password.
+on:
+  schedule:
+    - cron: '23 1 * * *' # 01:23 UTC every day, 03:23 Cairo
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'backup, or restore one collection into a scratch collection'
+        type: choice
+        options: [backup, restore]
+        default: backup
+      backup_name:
+        description: 'restore only: backup file name (blank = the newest one)'
+        required: false
+      collection:
+        description: 'restore only: collection path, for example ads'
+        required: false
+
+permissions:
+  contents: read
+  issues: write   # PHM-038: a failed backup opens an issue, so a silent failure cannot happen again
+
+jobs:
+  backup:
+    if: github.event_name == 'schedule' || inputs.mode == 'backup'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Dump Firestore into the private backup bucket
+        run: node scripts/backup-firestore.mjs
+        env:
+          FIREBASE_SA_KEY: ${{ secrets.FIREBASE_SA_KEY }}
+          BACKUP_URL: https://pharmandi-backup-receiver.pharmandi9.workers.dev
+          FIREBASE_PROJECT: pharmandi
+
+      # One number, once a day: the site shows registered accounts in the admin box. The page view
+      # counter is Cloudflare Web Analytics, so nothing here runs per visit.
+      - name: Count registered accounts into Firestore
+        run: node scripts/count-users.mjs
+        env:
+          FIREBASE_SA_KEY: ${{ secrets.FIREBASE_SA_KEY }}
+          FIREBASE_PROJECT: pharmandi
+
+      # PHM-038 (9 Dec 2026): the 7 December failure left no trace anywhere except the run list.
+      - name: Open an issue when the nightly backup fails
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Nightly Firestore backup failed (${new Date().toISOString().slice(0, 10)})`,
+              body: `The scheduled backup job failed.\n\nRun: ${run}\n\nNothing was written to the backup bucket for this run. Check the job log, then re-run the workflow with mode=backup.`,
+            });
+
+  restore:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'restore'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Restore one collection into a scratch collection and compare it
+        run: node scripts/restore-firestore.mjs
+        env:
+          FIREBASE_SA_KEY: ${{ secrets.FIREBASE_SA_KEY }}
+          BACKUP_URL: https://pharmandi-backup-receiver.pharmandi9.workers.dev
+          FIREBASE_PROJECT: pharmandi
+          BACKUP_NAME: ${{ inputs.backup_name }}
+          COLLECTION: ${{ inputs.collection }}
