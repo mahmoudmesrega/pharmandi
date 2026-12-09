@@ -1,8 +1,11 @@
 // Backup receiver: writes the nightly Firestore dump into the private R2 bucket and prunes old copies.
 // Nothing in the bucket is reachable except through this worker, and every request must prove it comes
-// from the backup job. Two ways to prove it:
-//   1. a self-signed Google JWT minted by the Firebase service account key (no shared secret needed), or
-//   2. the static BACKUP_TOKEN, kept only for manual maintenance by the agent.
+// from the backup job, with a short-lived JWT: either one signed by the Firebase service account key,
+// or a GitHub Actions OIDC token addressed to this worker.
+//
+// RES-8: the static BACKUP_TOKEN is gone. It was a shared secret that never expired, was tied to no
+// job and no repository, and could not be traced to who used it, while opening list, read, overwrite
+// and delete on every backup. See RES-8_STATIC_TOKEN_REMOVAL.md.
 const JWK_URL = (iss) => `https://www.googleapis.com/service_accounts/v1/jwk/${encodeURIComponent(iss)}`;
 const SA_RE = /^[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com$/;
 // GitHub Actions can prove who it is with its own OIDC token, so the backup job needs no key at all.
@@ -86,7 +89,7 @@ async function authorized(request, env) {
   const auth = request.headers.get('authorization') || '';
   if (!auth.startsWith('Bearer ')) return false;
   const token = auth.slice('Bearer '.length).trim();
-  if (env.BACKUP_TOKEN && token === env.BACKUP_TOKEN) return true;
+  // No static shared secret: anything without a JWT shape is refused before a key is fetched.
   if (!token.includes('.')) return false;
   return !!(await verifyGoogleJwt(token, new URL(request.url).origin));
 }
