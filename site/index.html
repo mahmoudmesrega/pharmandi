@@ -2967,7 +2967,7 @@ function renderBrands(){
         html += '<article class="card">'+ph(img,m.name+' \u2014 '+b.name)+
           '<div class="bd"><span class="card-brand">'+esc(b.name)+arSide(b.name)+'</span><span class="flagline">'+flagTag(e.c.code)+esc(countryName(e.c))+'</span><h3>'+esc(arModel(m.name))+arEnSub(m.name,MODEL_AR)+'</h3><p>'+(LANG==='ar'?(CAP_AR[m.cap]||m.cap):(LANG==='de'&&m.capDe?m.capDe:(LANG==='it'?(IT_D[m.cap]||m.cap):m.cap)))+'</p><p class="mini">'+t(noteKey)+'</p>' +
           '<div class="meta"><span class="price">'+t('price_req')+'</span>' +
-          '<button class="link-btn" data-buy="'+b.name+'|'+m.name+'|'+(m.url||b.url||'')+'">'+t('how_buy')+'</button></div></div></article>';
+          '<button class="link-btn" data-buy="'+esc(b.name)+'|'+esc(m.name)+'|'+esc(m.url||b.url||'')+'">'+t('how_buy')+'</button></div></div></article>';
       });
     });
     html+='</div></div>';
@@ -3591,13 +3591,15 @@ function dTxt(s){
 }
 /* Source links: every link must be a real URL. Labels say what the page is (a general register page, not a per-company record). */
 var FDA_DMF_URL='https://www.fda.gov/drugs/drug-master-files-dmfs/list-drug-master-files-dmfs';
+function urlHost(u){ var m=/^https?:\/\/(?:www\.)?([^\/]+)/i.exec(String(u==null?'':u)); return m?m[1]:''; }
+function hostIs(u,d){ var h=urlHost(u).toLowerCase().split(':')[0]; return h===d||(h.length>d.length&&h.slice(-(d.length+1))==='.'+d); }
 function srcList(sp){
   var seen={}, out=[];
   function add(u){ if(!u||seen[u]) return; seen[u]=1; out.push({u:u}); }
   (sp.src||[]).forEach(function(u){
     u=String(u).replace(/\s*\(CEP\)\s*$/,'');
     if(/^FDA DMF list$/i.test(u)) u=FDA_DMF_URL;
-    if(/fda\.gov\/media\//.test(u)) u=FDA_DMF_URL;
+    if(hostIs(u,'fda.gov')&&/\/media\//.test(u)) u=FDA_DMF_URL;
     if(!/^https?:\/\//.test(u)) return;
     add(u);
   });
@@ -3607,7 +3609,7 @@ function srcList(sp){
 function srcLab2(u,ar){
   if(/edqm\.eu\/.*EXPORT_WEB_CEP/.test(u)) return ar?'سجل EDQM (ملف التصدير)':X('EDQM CEP register (data file)');
   if(/edqm\.eu/.test(u)) return ar?'بحث EDQM (صفحة عامة)':X('EDQM CEP search (general page)');
-  if(/fda\.gov/.test(u)) return ar?'قائمة DMF من FDA (صفحة عامة)':X('FDA DMF list (general page)');
+  if(hostIs(u,'fda.gov')) return ar?'قائمة DMF من FDA (صفحة عامة)':X('FDA DMF list (general page)');
   var m=u.match(/pharmatek\.co\.uk\/directory\/api\/([^\/?#]+)/); if(m) return 'Pharmatek: '+m[1];
   m=u.match(/pharmaoffer\.com\/api-excipient-supplier\/(?:[^\/?#]+\/)?([^\/?#]+)/); if(m) return 'Pharmaoffer: '+m[1];
   m=u.match(/^https?:\/\/(?:www\.)?([^\/]+)/); return m?m[1]:u;
@@ -3618,7 +3620,7 @@ function mfrCardSup(sp,L){
   var chips=certChips(sp,L);
   var gv=(CERT_GMP[sp.n+'|'+sp.api]||[sp.nog?'u':'n'])[0];
   var ev='';
-  function srcLab(u,i){ if(/edqm\.eu/.test(u)) return ar?'سجل EDQM':X('EDQM register'); if(/fda\.gov/.test(u)) return ar?'قائمة DMF من FDA':X('FDA DMF list'); var m=u.match(/^https?:\/\/(?:www\.)?([^\/]+)/); return m?m[1]:u; }
+  function srcLab(u,i){ if(hostIs(u,'edqm.eu')) return ar?'سجل EDQM':X('EDQM register'); if(hostIs(u,'fda.gov')) return ar?'قائمة DMF من FDA':X('FDA DMF list'); var h=urlHost(u); return h||u; }
   if(sp.evl&&sp.evl.length&&(!sp.unv||sp.salt)) sp.evl.forEach(function(e){ ev+='<div class="ev"><span class="sh">'+(sp.dist?'\u2013':'\u2713')+'</span><span style="direction:ltr;unicode-bidi:plaintext">'+esc(dTxt(e))+'</span></div>'; });
   else if(sp.cep&&!sp.unv) ev+='<div class="ev"><span class="sh">\u2713</span><span>'+esc(ar?(sp.cep+' · موثّق في EDQM'):(sp.cep+' · verified at EDQM'))+'</span></div>';
   if(!(sp.evl&&sp.evl.length&&!sp.unv)&&sp.dmf) ev+='<div class="ev"><span class="sh">\u2713</span><span>'+esc(ar?(sp.dmf+' · متسجّل عند FDA'):(sp.dmf+' · on file with FDA'))+'</span></div>';
@@ -4514,7 +4516,7 @@ function openBuy(brand, model, url){
   }
   var link=document.getElementById('buy-link');
   var href=(ag && ag.site) ? ag.site : url;
-  if(href){ link.href=href; link.style.display='inline-flex'; } else { link.style.display='none'; }
+  if(href&&!/^\s*(?:javascript|data|vbscript):/i.test(href)){ link.href=href; link.style.display='inline-flex'; } else { link.style.display='none'; }
   buyDlg.showModal();
 }
 var currentJob=null;
@@ -5347,13 +5349,13 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-rm],[data-rm-yes],[data-rm-no]'); if(!b||!ownerMode) return;
   var box=b.closest('.admin-actions'); if(!box) return;
   if(b.hasAttribute('data-rm')){
-    box.setAttribute('data-keep',box.innerHTML);
+    box.__rmKeep=box.innerHTML;
     box.innerHTML='<span class="mini" style="align-self:center;font-weight:700">'+t('own_rm_q')+'</span><button class="btn small danger" data-rm-yes="'+b.getAttribute('data-rm')+'" data-id="'+b.getAttribute('data-id')+'">'+t('own_rm_yes')+'</button><button class="btn small ghost" data-rm-no="1">'+t('own_rm_no')+'</button>';
   } else if(b.hasAttribute('data-rm-no')){
-    box.innerHTML=box.getAttribute('data-keep')||'';
+    box.innerHTML=box.__rmKeep||'';
   } else {
     b.disabled=true;
-    Promise.resolve(BE.deleteRecord(b.getAttribute('data-rm-yes'),b.getAttribute('data-id'))).then(function(){ renderAdminInbox(); }).catch(function(){ box.innerHTML=box.getAttribute('data-keep')||''; });
+    Promise.resolve(BE.deleteRecord(b.getAttribute('data-rm-yes'),b.getAttribute('data-id'))).then(function(){ renderAdminInbox(); }).catch(function(){ box.innerHTML=box.__rmKeep||''; });
   }
 });
 document.getElementById('owner-bell').addEventListener('click', function(e){ e.stopPropagation(); toggleBellMenu(); });
