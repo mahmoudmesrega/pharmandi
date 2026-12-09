@@ -87,6 +87,12 @@ Verified with `git ls-tree`/`git cat-file` across every remote branch and by byt
 4. **`.github/workflows/ci.yml`** — runs the security suite in the emulator, so a rules change that
    reopens a finding fails the build.
 5. **`.github/workflows/codeql.yml`** — CodeQL for JavaScript (PHM-020's missing piece).
+6. **Admin audit trail (PHM-019)** — a new append-only `/audit` collection, written by the admin
+   client on every ad approve/reject/delete, CV approve/reject, CV recount, application or request
+   delete and company verification, with `actor`, `action`, `target`, `before`, `after` and server
+   time. Rules allow an admin create only and refuse update and delete. 10 tests cover it.
+7. **`firebase/test.mjs`** — refreshed to the current contract; it now passes 55/55 against this
+   ruleset instead of failing 7 of 54 against the live one (NEW-2).
 
 ## 5. Launch decision
 
@@ -100,12 +106,12 @@ Verified with `git ls-tree`/`git cat-file` across every remote branch and by byt
 | Employee CV submission | B — controls test clean, but the live Worker path has not been exercised with a real verified-company token, and no retention period is published |
 | Private CV storage | B — same as above; R2 access is Worker-mediated and correctly gated in code and rules |
 | Recruitment / applications | A — ready |
-| Administrator operations | C — not ready: admin MFA is **NOT VERIFIED**, there is no admin audit trail, and an admin can delete a published ad leaving no record |
+| Administrator operations | B — the audit trail now exists in code (needs the site and rules deploy); admin MFA is **NOT VERIFIED** and cannot be turned on before 15 December because Google locks security changes for seven days after the 7 December password change |
 | Paid subscriptions | N/A — paused, no payment is taken |
 | Online payments | N/A — none on the site |
 
-Paths to A: deploy the counters fix (tested); confirm MFA on the admin Google account and record it;
-add an `audit` collection written on every approve/reject/delete; publish a CV retention period; run
+Paths to A: deploy the counters fix and the audit rules with the site (tested); confirm MFA on the
+admin Google account on or after 15 December and record the date; publish a CV retention period; run
 one full restore into a staging project; refresh the unused npm stack or delete `src/`; version the
 cron Worker; raise HSTS to one year once subdomains are confirmed.
 

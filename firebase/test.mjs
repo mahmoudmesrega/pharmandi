@@ -7,8 +7,8 @@ await env.withSecurityRulesDisabled(async c=>{const d=c.firestore();
  await setDoc(doc(d,'ads/pub1'),{ownerUid:'ALICE',status:'published',title:'x'});
  await setDoc(doc(d,'ads/pend1'),{ownerUid:'ALICE',status:'pending',title:'y'});
  await setDoc(doc(d,'applications/a1'),{applicantUid:'ALICE',job:'j'});
- await setDoc(doc(d,'users/ALICE'),{name:'Alice'});
- await setDoc(doc(d,'users/ALICE/favorites/f1'),{id:'m:0'});
+ await setDoc(doc(d,'users/ALICE'),{name:'Alice',company:'Acme'});
+ await setDoc(doc(d,'users/ALICE/data/lists'),{fav:['m:0'],cart:[]});
  await setDoc(doc(d,'requests/r1'),{requesterUid:'ALICE'});
  await setDoc(doc(d,'counters/pendingGlobal'),{count:1});});
 const anon=env.unauthenticatedContext().firestore();
@@ -27,8 +27,8 @@ await t('anon denied admin list',assertFails(getDoc(doc(anon,'admins/ADMIN'))));
 await t('anon denied companies write',assertFails(setDoc(doc(anon,'companies/k'),{v:1})));
 await t('anon reads companies',assertSucceeds(getDoc(doc(anon,'companies/k'))));
 await t('alice reads own pending ad',assertSucceeds(getDoc(doc(alice,'ads/pend1'))));
-const goodAd={ownerUid:'ALICE',status:'pending',title:'Tablet press',company:'Acme',contact:'a@b.c',location:'Cairo',desc:'good machine',companyKey:'acme',day:'2026-12-01'};
-function adBatch(db,id,ad,pCount,dCount){const b=writeBatch(db);b.set(doc(db,'ads/'+id),ad);b.set(doc(db,'counters/pendingGlobal'),{count:increment(pCount)},{merge:true});b.set(doc(db,'counters/adDay_'+ad.companyKey+'_'+ad.day),{count:increment(dCount)},{merge:true});b.set(doc(db,'counters/lastAd_'+ad.companyKey),{ts:serverTimestamp()},{merge:true});return b.commit();}
+const goodAd={ownerUid:'ALICE',status:'pending',kind:'machine',title:'Tablet press',company:'Acme',contact:'a@b.c',location:'Cairo',desc:'good machine',companyKey:'acme',day:'2026-12-01',ts:serverTimestamp()};
+function adBatch(db,id,ad,pCount,dCount){const b=writeBatch(db);b.set(doc(db,'ads/'+id),ad);b.set(doc(db,'counters/pendingGlobal'),{count:increment(pCount)},{merge:true});b.set(doc(db,'counters/adDay_ALICE_'+ad.day),{count:increment(dCount)},{merge:true});b.set(doc(db,'counters/lastAd_ALICE'),{ts:serverTimestamp()},{merge:true});return b.commit();}
 await t('alice creates pending ad (with counters)',assertSucceeds(adBatch(alice,'n2',goodAd,1,1)));
 await t('alice denied ad within one minute of last',assertFails(adBatch(alice,'gap1',goodAd,1,1)));
 await t('alice denied create without counters',assertFails(setDoc(doc(alice,'ads/n2b'),goodAd)));
@@ -39,12 +39,12 @@ await t('alice denied oversized desc',assertFails(adBatch(alice,'n6',Object.assi
 await t('alice denied approving own ad',assertFails(updateDoc(doc(alice,'ads/pend1'),{status:'published'})));
 {const b=writeBatch(alice);b.delete(doc(alice,'ads/n2'));b.set(doc(alice,'counters/pendingGlobal'),{count:increment(-1)},{merge:true});await t('alice deletes own pending ad (with decrement)',assertSucceeds(b.commit()));}
 await t('alice reads own profile',assertSucceeds(getDoc(doc(alice,'users/ALICE'))));
-await t('alice reads own favorites',assertSucceeds(getDoc(doc(alice,'users/ALICE/favorites/f1'))));
+await t('alice reads own lists document',assertSucceeds(getDoc(doc(alice,'users/ALICE/data/lists'))));
 await t('alice reads own application',assertSucceeds(getDoc(doc(alice,'applications/a1'))));
 await t('alice cannot edit application',assertFails(updateDoc(doc(alice,'applications/a1'),{job:'z'})));
-await t('alice creates own application',assertSucceeds(setDoc(doc(alice,'applications/a2'),{applicantUid:'ALICE'})));
+{const b=writeBatch(alice);b.set(doc(alice,'applications/a2'),{applicantUid:'ALICE',applicantName:'Alice',applicantEmail:'a@b.c',job:'QC analyst',co:'Acme',cv:'cv.pdf',cvUrl:'',ts:serverTimestamp(),day:'2026-12-01'});b.set(doc(alice,'counters/appDay_ALICE_2026-12-01'),{count:increment(1)},{merge:true});await t('alice creates own application',assertSucceeds(b.commit()));}
 await t('bob denied alice profile',assertFails(getDoc(doc(bob,'users/ALICE'))));
-await t('bob denied alice favorites',assertFails(getDoc(doc(bob,'users/ALICE/favorites/f1'))));
+await t('bob denied alice lists document',assertFails(getDoc(doc(bob,'users/ALICE/data/lists'))));
 await t('bob denied alice application',assertFails(getDoc(doc(bob,'applications/a1'))));
 await t('bob denied alice request',assertFails(getDoc(doc(bob,'requests/r1'))));
 await t('bob denied alice pending ad',assertFails(getDoc(doc(bob,'ads/pend1'))));
@@ -56,13 +56,13 @@ await t('unverified-email admin denied approve',assertFails(updateDoc(doc(adminU
 await t('anon denied counter write',assertFails(setDoc(doc(anon,'counters/pendingGlobal'),{count:5})));
 await t('alice denied direct counter reset',assertFails(setDoc(doc(alice,'counters/pendingGlobal'),{count:0},{merge:true})));
 await env.withSecurityRulesDisabled(async c=>{const d=c.firestore();
- await setDoc(doc(d,'counters/adDay_'+goodAd.companyKey+'_'+goodAd.day),{count:19});
- await setDoc(doc(d,'counters/lastAd_'+goodAd.companyKey),{ts:Timestamp.fromMillis(Date.now()-600000)});
+ await setDoc(doc(d,'counters/adDay_ALICE_'+goodAd.day),{count:19});
+ await setDoc(doc(d,'counters/lastAd_ALICE'),{ts:Timestamp.fromMillis(Date.now()-600000)});
  await setDoc(doc(d,'counters/pendingGlobal'),{count:10});});
 await t('alice creates 20th ad of the day (cap 20)',assertSucceeds(adBatch(alice,'cap19',goodAd,1,1)));
 await env.withSecurityRulesDisabled(async c=>{const d=c.firestore();
- await setDoc(doc(d,'counters/lastAd_'+goodAd.companyKey),{ts:Timestamp.fromMillis(Date.now()-600000)});});
-await t('alice denied 21st ad same company same day',assertFails(adBatch(alice,'cap20',goodAd,1,1)));
+ await setDoc(doc(d,'counters/lastAd_ALICE'),{ts:Timestamp.fromMillis(Date.now()-600000)});});
+await t('alice denied 21st ad same day',assertFails(adBatch(alice,'cap20',goodAd,1,1)));
 await t('admin reads application',assertSucceeds(getDoc(doc(admin,'applications/a1'))));
 await t('admin reads request',assertSucceeds(getDoc(doc(admin,'requests/r1'))));
 await t('admin writes companies',assertSucceeds(setDoc(doc(admin,'companies/k'),{v:1})));
@@ -70,12 +70,13 @@ await t('admin denied writing admins doc (console only)',assertFails(setDoc(doc(
 await t('admin denied reading alice private profile',assertFails(getDoc(doc(admin,'users/ALICE'))));
 await t('random collection denied',assertFails(getDoc(doc(alice,'secret/x'))));
 const D='2026-12-01';
-await t('anon creates first stats doc with 1 view',assertSucceeds(setDoc(doc(anon,'stats/'+D),{day:D,views:increment(1),visits:increment(1),pages:{home:increment(1)},src:{direct:increment(1)}},{merge:true})));
-await t('anon adds another view',assertSucceeds(setDoc(doc(anon,'stats/'+D),{day:D,views:increment(1),visits:increment(0),pages:{news:increment(1)}},{merge:true})));
-await t('anon denied +5 views',assertFails(setDoc(doc(anon,'stats/'+D),{day:D,views:increment(5),visits:increment(0),pages:{home:increment(1)}},{merge:true})));
-await t('anon denied extra field (PII)',assertFails(setDoc(doc(anon,'stats/'+D),{day:D,views:increment(1),visits:increment(0),pages:{},src:{},email:'a@b.c'},{merge:true})));
-await t('anon denied wrong day id',assertFails(setDoc(doc(anon,'stats/2026-12-02'),{day:D,views:increment(1),visits:increment(0),pages:{}},{merge:true})));
-await t('anon denied bad doc id',assertFails(setDoc(doc(anon,'stats/evil'),{day:'evil',views:increment(1),visits:increment(0),pages:{}},{merge:true})));
+await t('anon denied creating a stats doc',assertFails(setDoc(doc(anon,'stats/'+D),{day:D,views:increment(1),visits:increment(1),pages:{},src:{}},{merge:true})));
+await t('alice creates first stats doc with 1 view',assertSucceeds(setDoc(doc(alice,'stats/'+D),{day:D,views:increment(1),visits:increment(1),pages:{home:increment(1)},src:{direct:increment(1)}},{merge:true})));
+await t('alice adds another view',assertSucceeds(setDoc(doc(alice,'stats/'+D),{day:D,views:increment(1),visits:increment(0),pages:{news:increment(1)}},{merge:true})));
+await t('alice denied +5 views',assertFails(setDoc(doc(alice,'stats/'+D),{day:D,views:increment(5),visits:increment(0),pages:{home:increment(1)}},{merge:true})));
+await t('alice denied extra field (PII)',assertFails(setDoc(doc(alice,'stats/'+D),{day:D,views:increment(1),visits:increment(0),pages:{},src:{},email:'a@b.c'},{merge:true})));
+await t('alice denied wrong day id',assertFails(setDoc(doc(alice,'stats/2026-12-02'),{day:D,views:increment(1),visits:increment(0),pages:{}},{merge:true})));
+await t('alice denied bad doc id',assertFails(setDoc(doc(alice,'stats/evil'),{day:'evil',views:increment(1),visits:increment(0),pages:{}},{merge:true})));
 await t('anon denied reading stats',assertFails(getDoc(doc(anon,'stats/'+D))));
 await t('alice denied reading stats',assertFails(getDoc(doc(alice,'stats/'+D))));
 await t('admin reads stats',assertSucceeds(getDoc(doc(admin,'stats/'+D))));
