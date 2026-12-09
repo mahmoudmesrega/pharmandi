@@ -1,0 +1,97 @@
+name: Firestore restore (staging only)
+
+# The only path that writes backup data anywhere. Production is refused in a job that runs before
+# any credential is minted, so a wrong dispatch cannot reach Google at all.
+#
+#   target_project  the project to restore INTO; "pharmandi" is refused
+#   scope           a collection path, or "all" for a full restore
+#   confirm         type exactly: restore <target_project> <scope>
+#
+# A single collection writes into a scratch collection (_restore_…) and is removed afterwards.
+# "all" writes at the dump's own collection paths, and only into collections that are empty.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_project:
+        description: 'Project to restore INTO (never pharmandi)'
+        required: true
+      scope:
+        description: 'Collection path, or "all" for a full restore'
+        required: true
+        default: all
+      confirm:
+        description: 'Type exactly: restore <target_project> <scope>'
+        required: true
+      backup_name:
+        description: 'Dump file name (blank = newest)'
+        required: false
+      scratch:
+        description: 'Scratch collection for a one-collection drill (blank = _restore_<timestamp>)'
+        required: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # Same module the restore itself uses. No credential exists in this job.
+      - name: Refuse production and a wrong confirmation before a token exists
+        env:
+          TARGET_PROJECT: ${{ inputs.target_project }}
+          SCOPE: ${{ inputs.scope }}
+          CONFIRM_RESTORE: ${{ inputs.confirm }}
+          SCRATCH: ${{ inputs.scratch }}
+        run: node scripts/check-restore-env.mjs
+
+  restore:
+    needs: guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        id: gcp
+        with:
+          workload_identity_provider: 'projects/375769849911/locations/global/workloadIdentityPools/github/providers/pharmandi'
+          # This account must hold roles/datastore.user on the target project and nothing on
+          # production. See BACKUP_AND_RECOVERY_RUNBOOK.md.
+          service_account: 'pharmandi-restore-writer@pharmandi.iam.gserviceaccount.com'
+          token_format: access_token
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Restore and verify
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
+          BACKUP_URL: 'https://pharmandi-backup-receiver.pharmandi9.workers.dev'
+          BACKUP_NAME: ${{ inputs.backup_name }}
+          TARGET_PROJECT: ${{ inputs.target_project }}
+          SCOPE: ${{ inputs.scope }}
+          CONFIRM_RESTORE: ${{ inputs.confirm }}
+          SCRATCH: ${{ inputs.scratch }}
+          RESTORE_REPORT: restore-report.json
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/restore-firestore.mjs | tee restore.log
+
+      # The report is the evidence a drill happened: per-collection wall clock, counts, mismatches.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restore-report-${{ inputs.target_project }}-${{ inputs.scope }}
+          path: |
+            restore-report.json
+            restore.log
+          if-no-files-found: warn
+          retention-days: 90
