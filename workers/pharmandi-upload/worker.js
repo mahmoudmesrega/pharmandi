@@ -27,7 +27,14 @@ const MAX_USER_DAY_BYTES = 30 * 1024 * 1024; // 30 MB uploaded per account per d
 const MAX_TOTAL_BYTES = 8 * 1024 * 1024 * 1024; // 8 GB across the bucket
 const USAGE_TOTAL_KEY = 'usage/total.json';
 const usageKey = (uid) => `usage/u/${uid}.json`;
-const SUBS_PAUSED = true; // subscriptions paused: the CV upload plan check is off, nothing else changes
+const quotaKey = (uid, day) => `quota/${uid}/${day}`;
+const SUBS_PAUSED = true;
+// PHM-022 (9 Dec 2026): the public web API key the site already ships. It is used here only to ask
+// Google whether the account behind a token is still enabled, and whether the token was issued
+// before the last password change. That key is referrer-restricted, so a server-to-server call has
+// to set the referrer itself.
+const WEB_API_KEY = 'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
+const SITE_ORIGIN = 'https://pharmandi.com'; // subscriptions paused: the CV upload plan check is off, nothing else changes
 
 const KINDS = {
   photo: { types: ['image/png', 'image/jpeg', 'image/webp'], max: 3 * 1024 * 1024 },
@@ -69,10 +76,55 @@ async function authUser(request) {
       new TextEncoder().encode(parts[0] + '.' + parts[1])
     );
     if (!ok) return null;
-    return { uid: payload.user_id || payload.sub, emailVerified: !!payload.email_verified, token: m[1] };
+    return { uid: payload.user_id || payload.sub, emailVerified: !!payload.email_verified, token: m[1], iat: payload.iat || 0 };
   } catch (e) {
     return null;
   }
+}
+
+// PHM-022 (9 Dec 2026): a verified signature only proves the token was minted by Firebase. It says
+// nothing about whether the account has since been disabled or its tokens revoked, so every
+// authenticated request asks Google once. One extra call per upload, and uploads are capped.
+async function accountActive(user) {
+  if (!user) return false;
+  try {
+    const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${WEB_API_KEY}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Referer: SITE_ORIGIN + '/' },
+      body: JSON.stringify({ idToken: user.token }),
+    });
+    if (!r.ok) return false;
+    const j = await r.json().catch(() => ({}));
+    const u = (j.users || [])[0];
+    if (!u) return false;
+    if (u.disabled === true) return false;
+    if (u.validSince && Number(u.validSince) > Number(user.iat || 0)) return false;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Reads at most `max` bytes and gives up as soon as the body passes it.
+async function readCapped(request, max) {
+  if (!request.body) return { bytes: null, tooBig: false };
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      try { await reader.cancel(); } catch (e) {}
+      return { bytes: null, tooBig: true, size };
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) { bytes.set(c, at); at += c.byteLength; }
+  return { bytes, tooBig: false, size };
 }
 
 async function isAdmin(user) {
@@ -144,57 +196,94 @@ async function paidPlan(user) {
   return plan === 'basic' || plan === 'premium' || plan === 'plus';
 }
 
-async function overQuota(env, uid) {
-  const day = new Date().toISOString().slice(0, 10);
-  const key = `quota/${uid}/${day}`;
-  const cur = await env.BUCKET.get(key);
-  const n = cur ? parseInt((await cur.text()) || '0', 10) || 0 : 0;
-  if (n >= DAILY_UPLOAD_CAP) return true;
-  await env.BUCKET.put(key, String(n + 1), { httpMetadata: { contentType: 'text/plain' } });
-  return false;
-}
+// The byte counters and the daily upload count live in R2 objects, so the check and the write have
+// to be one step: read each object with its etag, write it back only if the etag has not moved, and
+// retry when it has. Without this, two uploads that start together both read the same totals, both
+// pass the limits and both write, and the account ends up over quota.
+const RESERVE_TRIES = 8;
 
-async function readUsage(env, key) {
+async function readObj(env, key) {
   const o = await env.BUCKET.get(key);
-  if (!o) return null;
-  try {
-    return JSON.parse((await o.text()) || 'null');
-  } catch {
-    return null;
+  if (!o) return { text: null, etag: null };
+  return { text: (await o.text()) || '', etag: o.etag };
+}
+
+async function putIf(env, key, text, etag, contentType) {
+  const opts = { httpMetadata: { contentType: contentType || 'application/json' } };
+  opts.onlyIf = etag ? { etagMatches: etag } : { etagDoesNotMatch: '*' };
+  const r = await env.BUCKET.put(key, text, opts);
+  return r || null; // R2 returns null when the precondition fails
+}
+
+function parseUsage(text, day) {
+  let v = null;
+  try { v = text ? JSON.parse(text) : null; } catch { v = null; }
+  if (!v) v = { bytes: 0, day, dayBytes: 0 };
+  if (v.day !== day) { v.day = day; v.dayBytes = 0; }
+  return v;
+}
+
+// Takes the space for one upload, or returns the error to send back.
+async function reserve(env, uid, size, day) {
+  for (let i = 0; i < RESERVE_TRIES; i++) {
+    const uo = await readObj(env, usageKey(uid));
+    const user = parseUsage(uo.text, day);
+    if (user.bytes + size > MAX_USER_BYTES) return { error: 'storage limit reached for this account', status: 413 };
+    if (user.dayBytes + size > MAX_USER_DAY_BYTES) return { error: 'daily upload size limit reached', status: 429 };
+    const to = await readObj(env, USAGE_TOTAL_KEY);
+    let total = null;
+    try { total = to.text ? JSON.parse(to.text) : null; } catch { total = null; }
+    if (!total) total = { bytes: 0 };
+    if (total.bytes + size > MAX_TOTAL_BYTES) return { error: 'storage is full', status: 507 };
+    const qo = await readObj(env, quotaKey(uid, day));
+    const count = qo.text ? (parseInt(qo.text, 10) || 0) : 0;
+    if (count >= DAILY_UPLOAD_CAP) return { error: 'daily upload limit reached', status: 429 };
+
+    const nextUser = { bytes: user.bytes + size, day, dayBytes: user.dayBytes + size };
+    const nextTotal = { bytes: total.bytes + size };
+    const q1 = await putIf(env, quotaKey(uid, day), String(count + 1), qo.etag, 'text/plain');
+    if (!q1) continue;
+    const t1 = await putIf(env, USAGE_TOTAL_KEY, JSON.stringify(nextTotal), to.etag);
+    if (!t1) { await putIf(env, quotaKey(uid, day), String(count), q1.etag, 'text/plain'); continue; }
+    const u1 = await putIf(env, usageKey(uid), JSON.stringify(nextUser), uo.etag);
+    if (!u1) {
+      await putIf(env, USAGE_TOTAL_KEY, JSON.stringify(total), t1.etag);
+      await putIf(env, quotaKey(uid, day), String(count), q1.etag, 'text/plain');
+      continue;
+    }
+    return { user: nextUser, total: nextTotal, day, count: count + 1 };
   }
+  return { error: 'busy, try again', status: 503 };
 }
 
-async function writeUsage(env, key, obj) {
-  await env.BUCKET.put(key, JSON.stringify(obj), { httpMetadata: { contentType: 'application/json' } });
-}
-
-// Returns null when the upload fits, or the error to send back.
-async function storageGuard(env, uid, size, day) {
-  const user = (await readUsage(env, usageKey(uid))) || { bytes: 0, day, dayBytes: 0 };
-  if (user.day !== day) {
-    user.day = day;
-    user.dayBytes = 0;
+// Gives the space back: after a failed file write, or when a CV is deleted.
+async function release(env, uid, size, day) {
+  for (let i = 0; i < RESERVE_TRIES; i++) {
+    const uo = await readObj(env, usageKey(uid));
+    const user = parseUsage(uo.text, day);
+    const to = await readObj(env, USAGE_TOTAL_KEY);
+    let total = null;
+    try { total = to.text ? JSON.parse(to.text) : null; } catch { total = null; }
+    if (!total) total = { bytes: 0 };
+    const nextUser = { bytes: Math.max(0, user.bytes - size), day, dayBytes: Math.max(0, user.dayBytes - size) };
+    const nextTotal = { bytes: Math.max(0, total.bytes - size) };
+    const t1 = await putIf(env, USAGE_TOTAL_KEY, JSON.stringify(nextTotal), to.etag);
+    if (!t1) continue;
+    const u1 = await putIf(env, usageKey(uid), JSON.stringify(nextUser), uo.etag);
+    if (!u1) { await putIf(env, USAGE_TOTAL_KEY, JSON.stringify(total), t1.etag); continue; }
+    return { user: nextUser, total: nextTotal };
   }
-  if (user.bytes + size > MAX_USER_BYTES) return { error: 'storage limit reached for this account', status: 413, user };
-  if (user.dayBytes + size > MAX_USER_DAY_BYTES) return { error: 'daily upload size limit reached', status: 429, user };
-  const total = (await readUsage(env, USAGE_TOTAL_KEY)) || { bytes: 0 };
-  if (total.bytes + size > MAX_TOTAL_BYTES) return { error: 'storage is full', status: 507, user, total };
-  return { user, total };
-}
-
-async function addUsage(env, guard, size) {
-  guard.user.bytes += size;
-  guard.user.dayBytes += size;
-  guard.total.bytes += size;
-  await writeUsage(env, usageKey(guard.uid), guard.user);
-  await writeUsage(env, USAGE_TOTAL_KEY, guard.total);
+  return null;
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get('Origin') || '';
-    const allowed = ['https://pharmandi.com', 'https://www.pharmandi.com', 'https://mahmoudmesrega.github.io'];
+    // PHM-034 (9 Dec 2026): the github.io origin was only ever needed by preview builds, which are
+    // gone (every preview path returns 404). Only the two site hostnames may call this Worker from
+    // a browser.
+    const allowed = [SITE_ORIGIN, 'https://www.pharmandi.com'];
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : allowed[0],
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
@@ -210,27 +299,35 @@ export default {
     if (request.method === 'POST' && url.pathname === '/upload') {
       const user = await authUser(request);
       if (!user) return json({ ok: false, error: 'sign in required' }, 401);
+      if (!(await accountActive(user))) return json({ ok: false, error: 'sign in required' }, 401);
       const kind = request.headers.get('X-Kind') || '';
       const type = request.headers.get('Content-Type') || '';
       const name = request.headers.get('X-File-Name') || 'file';
       const rule = KINDS[kind];
       if (!rule) return json({ ok: false, error: 'bad kind' }, 400);
       if (!rule.types.includes(type)) return json({ ok: false, error: 'bad type' }, 415);
-      const body = await request.arrayBuffer();
-      if (!body.byteLength) return json({ ok: false, error: 'empty' }, 400);
-      if (body.byteLength > rule.max) return json({ ok: false, error: 'too big' }, 413);
+      // PHM-039 (9 Dec 2026): refuse an oversized body from its declared length, and stop reading a
+      // streamed body as soon as it passes the limit, instead of buffering the whole thing first.
+      const declared = Number(request.headers.get('Content-Length') || 0);
+      if (declared > rule.max) return json({ ok: false, error: 'too big' }, 413);
+      const read = await readCapped(request, rule.max);
+      if (read.tooBig) return json({ ok: false, error: 'too big' }, 413);
+      const body = read.bytes;
+      if (!body || !body.byteLength) return json({ ok: false, error: 'empty' }, 400);
       if (kind === 'cv' && !SUBS_PAUSED && !(await paidPlan(user))) return json({ ok: false, error: 'subscription required' }, 403);
-      if (await overQuota(env, user.uid)) return json({ ok: false, error: 'daily upload limit reached' }, 429);
       const day = new Date().toISOString().slice(0, 10);
-      const guard = await storageGuard(env, user.uid, body.byteLength, day);
+      const guard = await reserve(env, user.uid, body.byteLength, day);
       if (guard.error) return json({ ok: false, error: guard.error }, guard.status);
-      guard.uid = user.uid;
       const ext = (name.match(/\.([A-Za-z0-9]{1,8})$/) || [])[1] || 'bin';
       const d = new Date();
       const ym = `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
       const key = kind === 'cv' ? `cv/${user.uid}/${crypto.randomUUID()}.${ext}` : `${kind}/${ym}/${crypto.randomUUID()}.${ext}`;
-      await env.BUCKET.put(key, body, { httpMetadata: { contentType: type }, customMetadata: { uid: user.uid } });
-      await addUsage(env, guard, body.byteLength);
+      try {
+        await env.BUCKET.put(key, body, { httpMetadata: { contentType: type }, customMetadata: { uid: user.uid } });
+      } catch (e) {
+        await release(env, user.uid, body.byteLength, day); // the space was taken; give it back
+        return json({ ok: false, error: 'upload failed' }, 500);
+      }
       return json({ ok: true, key, url: `${url.origin}/file/${key}` });
     }
 
@@ -239,6 +336,7 @@ export default {
       if (!key || key.includes('..')) return json({ ok: false, error: 'bad key' }, 400);
       if (!key.startsWith('cv/')) return json({ ok: false, error: 'bad key' }, 400);
       const user = await authUser(request);
+      if (user && !(await accountActive(user))) return json({ ok: false, error: 'not allowed' }, 403);
       const owner = key.split('/')[1];
       if (!user || (user.uid !== owner && !(await isAdmin(user)))) return json({ ok: false, error: 'not allowed' }, 403);
       const obj = await env.BUCKET.get(key);
@@ -246,13 +344,7 @@ export default {
       if (obj) {
         const freed = obj.size || 0;
         const day = new Date().toISOString().slice(0, 10);
-        const u = (await readUsage(env, usageKey(owner))) || { bytes: 0, day, dayBytes: 0 };
-        u.bytes = Math.max(0, (u.bytes || 0) - freed);
-        if (u.day !== day) { u.day = day; u.dayBytes = 0; }
-        await writeUsage(env, usageKey(owner), u);
-        const t = (await readUsage(env, USAGE_TOTAL_KEY)) || { bytes: 0 };
-        t.bytes = Math.max(0, (t.bytes || 0) - freed);
-        await writeUsage(env, USAGE_TOTAL_KEY, t);
+        await release(env, owner, freed, day);
       }
       return json({ ok: true, key });
     }
@@ -263,6 +355,7 @@ export default {
       if (!/^(photo|logo|cv)\//.test(key)) return json({ ok: false, error: 'bad key' }, 400);
       if (key.startsWith('cv/')) {
         const user = await authUser(request);
+        if (user && !(await accountActive(user))) return json({ ok: false, error: 'not allowed' }, 403);
         const owner = key.split('/')[1];
         if (!user) return json({ ok: false, error: 'not allowed' }, 403);
         if (user.uid !== owner && !(await isAdmin(user))) {
@@ -289,3 +382,5 @@ export default {
     return json({ ok: false, error: 'not found' }, 404);
   },
 };
+
+export { reserve, release, readCapped };
