@@ -1,0 +1,219 @@
+// Security regression tests for the Pharmandi Firestore rules.
+//
+// One test per previously reported finding (PHM-xxx) plus the fresh-hunt cases. Every test states
+// the rule it expects: "DENY" means the write or read must be refused, and a test that lets it
+// through fails. Run it against the rules file under test:
+//
+//   cd firebase && firebase emulators:exec --only firestore --project demo-pharmandi \
+//     --config firebase.json "node security-tests.mjs"
+//
+// RULES_FILE=... selects a different rules file. Nothing here touches a real project: the emulator
+// is a throwaway, and every document is synthetic.
+import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
+import { readFileSync } from 'node:fs';
+import {
+  doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where,
+  writeBatch, increment, serverTimestamp, Timestamp,
+} from 'firebase/firestore';
+
+const RULES = readFileSync(process.env.RULES_FILE || 'firestore.rules', 'utf8');
+const env = await initializeTestEnvironment({
+  projectId: 'pharmandi-sec-test',
+  firestore: { rules: RULES, host: '127.0.0.1', port: 8085 },
+});
+
+const DAY = '2026-12-09';
+const results = [];
+
+function record(id, name, want, ok, err) {
+  results.push({ id, name, want, ok, err: err ? String(err.message || err).slice(0, 120) : '' });
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${id} ${name} (expected ${want})${ok ? '' : ' :: ' + String(err && (err.message || err)).slice(0, 120)}`);
+}
+
+async function expectDeny(id, name, fn) {
+  try { await fn(); record(id, name, 'DENY', false, 'the write or read was allowed'); }
+  catch (e) { record(id, name, 'DENY', true, e); }
+}
+async function expectAllow(id, name, fn) {
+  try { await fn(); record(id, name, 'ALLOW', true); }
+  catch (e) { record(id, name, 'ALLOW', false, e); }
+}
+
+// Accepted residuals: admin-only paths whose exposure is documented in VULNERABILITY_REGISTER.md.
+// They are reported, not failed, so the suite stays green for the fixes it can prove.
+const residuals = [];
+async function residual(id, name, fn) {
+  let open = false;
+  let detail = '';
+  try { await fn(); open = true; } catch (e) { detail = String(e.message || e).slice(0, 90); }
+  residuals.push({ id, name, open, detail });
+  console.log(`${open ? 'RESIDUAL-OPEN' : 'RESIDUAL-CLOSED'} ${id} ${name}`);
+}
+
+// ---- fixtures, written with rules off (stands in for the console / an existing database) ----
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'admins/ADMIN'), { note: 'synthetic admin' });
+  await setDoc(doc(db, 'accounts/COMP'), { plan: 'premium', verified: true });
+  await setDoc(doc(db, 'accounts/COMP2'), { plan: 'premium', verified: false });
+  await setDoc(doc(db, 'accounts/BASIC'), { plan: 'basic', verified: true });
+  await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
+  await setDoc(doc(db, 'users/ALICE'), { name: 'Alice', company: 'Acme' });
+  await setDoc(doc(db, 'users/ALICE/favorites/f1'), { id: 'm:0' });
+  await setDoc(doc(db, 'ads/pub1'), { ownerUid: 'ALICE', status: 'published', title: 'Press', company: 'Acme' });
+  await setDoc(doc(db, 'ads/pend1'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
+  await setDoc(doc(db, 'ads/bob1'), { ownerUid: 'BOB', status: 'published', title: 'Mill', company: 'Beta' });
+  await setDoc(doc(db, 'ads/admindel'), { ownerUid: 'ALICE', status: 'published', title: 'Old ad', company: 'Acme' });
+  await setDoc(doc(db, 'cvs/cv1'), {
+    applicantUid: 'ALICE', name: 'Alice A', gov: 'Cairo', city: 'Cairo', qual: 'bachelor', exp: '3-5',
+    role: 'QC analyst', expText: 'five years in QC', status: 'approved', ts: Date.now(),
+    cvUrl: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/ALICE/1.pdf',
+  });
+  await setDoc(doc(db, 'cvs/cv2'), {
+    applicantUid: 'BOB', name: 'Bob B', gov: 'Giza', city: 'Giza', qual: 'bachelor', exp: '0-2',
+    role: 'Operator', expText: 'one year', status: 'pending', ts: Date.now(),
+    cvUrl: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/BOB/2.pdf',
+  });
+  await setDoc(doc(db, 'cvs_private/cv1'), { applicantUid: 'ALICE', phone: '+201000000000', email: 'a@example.invalid', fileName: 'a.pdf' });
+  await setDoc(doc(db, 'cvs_private/cv2'), { applicantUid: 'BOB', phone: '+201000000001', email: 'b@example.invalid', fileName: 'b.pdf' });
+  await setDoc(doc(db, 'applications/a1'), { applicantUid: 'ALICE', job: 'QC', ts: Date.now() });
+  await setDoc(doc(db, 'requests/r1'), { requesterUid: 'ALICE', item: 'HPLC' });
+  await setDoc(doc(db, 'counters/pendingGlobal'), { count: 1 });
+  await setDoc(doc(db, 'counters/adDay_acme_' + DAY), { count: 1 });
+  await setDoc(doc(db, 'counters/lastAd_acme'), { ts: Timestamp.fromMillis(Date.now() - 3600e3) });
+  await setDoc(doc(db, 'stats/' + DAY), { day: DAY, views: 5, visits: 2, pages: {}, src: {} });
+  await setDoc(doc(db, 'companies/acme'), { name: 'Acme' });
+  await setDoc(doc(db, 'cv_stats/other'), { n: 3 });
+});
+
+const anon = env.unauthenticatedContext().firestore();
+const alice = env.authenticatedContext('ALICE', { email_verified: true }).firestore();
+const aliceUnverified = env.authenticatedContext('ALICE', { email_verified: false }).firestore();
+const bob = env.authenticatedContext('BOB', { email_verified: true }).firestore();
+const comp = env.authenticatedContext('COMP', { email_verified: true }).firestore();
+const compUnverified = env.authenticatedContext('COMP2', { email_verified: true }).firestore();
+const free = env.authenticatedContext('FREE', { email_verified: true }).firestore();
+const admin = env.authenticatedContext('ADMIN', { email_verified: true }).firestore();
+const adminNoMail = env.authenticatedContext('ADMIN', { email_verified: false }).firestore();
+
+const ad = (over) => Object.assign({
+  ownerUid: 'ALICE', status: 'pending', title: 'Tablet press', company: 'Acme', contact: 'a@b.c',
+  location: 'Cairo', desc: 'good machine', companyKey: 'acme', day: DAY, ts: serverTimestamp(),
+}, over || {});
+
+function adBatch(db, id, data, pending, dayCount, key) {
+  const b = writeBatch(db);
+  b.set(doc(db, 'ads/' + id), data);
+  b.set(doc(db, 'counters/pendingGlobal'), { count: increment(pending) }, { merge: true });
+  b.set(doc(db, 'counters/adDay_' + (key || data.companyKey) + '_' + data.day), { count: increment(dayCount) }, { merge: true });
+  b.set(doc(db, 'counters/lastAd_' + (key || data.companyKey)), { ts: serverTimestamp() }, { merge: true });
+  return b.commit();
+}
+
+// ---------------- PHM-002: anonymous visit-counter writes ----------------
+await expectDeny('PHM-002', 'anonymous visitor cannot create a stats day', () =>
+  setDoc(doc(anon, 'stats/2026-12-10'), { day: '2026-12-10', views: 1, visits: 1, pages: {}, src: {} }));
+await expectDeny('PHM-002', 'anonymous visitor cannot bump views on an existing day', () =>
+  updateDoc(doc(anon, 'stats/' + DAY), { views: 6 }));
+await expectDeny('PHM-002', 'signed-in user cannot write the visit counter either', () =>
+  updateDoc(doc(alice, 'stats/' + DAY), { views: 7 }));
+
+// ---------------- PHM-007: unbounded user documents and subcollections ----------------
+await expectDeny('PHM-007', 'user cannot create a three-level subcollection under their profile', () =>
+  setDoc(doc(alice, 'users/ALICE/deep/a/b/c'), { big: 'x'.repeat(1000) }));
+await expectAllow('PHM-007', 'user can still save their own lists document', () =>
+  setDoc(doc(alice, 'users/ALICE/data/lists'), { fav: ['m:1'], cart: [] }));
+await expectDeny('PHM-007', 'user cannot write an arbitrary document under users/{uid}', () =>
+  setDoc(doc(alice, 'users/ALICE/random/doc'), { x: 1 }));
+
+// ---------------- PHM-008: unrestricted applications / plan requests ----------------
+await expectDeny('PHM-008', 'application cannot carry fields the form never sends', () =>
+  setDoc(doc(alice, 'applications/a2'), { applicantUid: 'ALICE', job: 'QC', status: 'approved', adminNote: 'x' }));
+await expectDeny('PHM-008', 'plan request cannot pick its own status', () =>
+  setDoc(doc(alice, 'plan_requests/p2'), { plan: 'plus', planName: 'Plus', name: 'A', company: 'Acme', email: 'a@b.c', phone: '1', note: '', status: 'approved', ts: 1, requesterUid: 'ALICE' }));
+
+// ---------------- PHM-014 / 015 / 016 / 017: advertisement integrity ----------------
+await expectDeny('PHM-014', 'ad cannot carry a client-supplied day in the past', () =>
+  adBatch(alice, 'n-past', ad({ day: '2020-01-01' }), 1, 1, 'acme'));
+await expectDeny('PHM-015', 'ad cap cannot be keyed on a company the caller does not own', () =>
+  adBatch(alice, 'n-other', ad({ company: 'Sigma', companyKey: 'sigma' }), 1, 1, 'sigma'));
+await expectDeny('PHM-016', 'ad cannot be posted under a company other than the profile company', () =>
+  adBatch(alice, 'n-imp', ad({ company: 'Sigma' }), 1, 1, 'sigma'));
+await expectDeny('PHM-017', 'user cannot bump the pending counter past the 20-ad ceiling', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'counters/pendingGlobal'), { count: 20 });
+  });
+  await updateDoc(doc(alice, 'counters/pendingGlobal'), { count: increment(1) });
+});
+await expectDeny('PHM-017', 'user cannot reset their own daily ad counter to buy more allowance', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'counters/adDay_ALICE_' + DAY), { count: 7 });
+  });
+  await updateDoc(doc(alice, 'counters/adDay_ALICE_' + DAY), { count: increment(-1) });
+});
+await expectDeny('PHM-017', 'user cannot touch another account daily counter', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'counters/adDay_BOB_' + DAY), { count: 7 });
+  });
+  await updateDoc(doc(alice, 'counters/adDay_BOB_' + DAY), { count: increment(-1) });
+});
+await expectDeny('PHM-017', 'user cannot reset the CV daily cap', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'counters/cvDay_ALICE_' + DAY), { count: 4 });
+  });
+  await updateDoc(doc(alice, 'counters/cvDay_ALICE_' + DAY), { count: increment(-1) });
+});
+await expectDeny('PHM-002b', 'user cannot inflate the registered-accounts counter', () =>
+  updateDoc(doc(alice, 'counters/registered'), { count: increment(1) }));
+await residual('PHM-029', 'admin can still decrement the pending counter by one with no ad changing', () =>
+  updateDoc(doc(admin, 'counters/pendingGlobal'), { count: increment(-1) }));
+await expectDeny('PHM-029', 'pending counter cannot be pushed above the ceiling by anyone', () =>
+  updateDoc(doc(admin, 'counters/pendingGlobal'), { count: 40 }));
+
+// ---------------- PHM-025: applicant identifiers in public CV data ----------------
+await expectDeny('PHM-025', 'anonymous visitor cannot list CVs', () => getDocs(collection(anon, 'cvs')));
+await expectDeny('PHM-025', 'anonymous visitor cannot read the private half of a CV', () => getDoc(doc(anon, 'cvs_private/cv1')));
+await expectDeny('PHM-025', 'unverified company cannot read an approved CV', () => getDoc(doc(compUnverified, 'cvs/cv1')));
+await expectAllow('PHM-025', 'verified premium company can read an approved CV profile', () => getDoc(doc(comp, 'cvs/cv1')));
+await expectDeny('PHM-025', 'verified premium company cannot read a pending CV', () => getDoc(doc(comp, 'cvs/cv2')));
+await expectDeny('PHM-025', 'verified premium company cannot read contact details of a pending CV', () => getDoc(doc(comp, 'cvs_private/cv2')));
+await expectDeny('PHM-025', 'free account cannot read any CV', () => getDoc(doc(free, 'cvs/cv1')));
+
+// ---------------- privilege escalation and admin controls ----------------
+await expectDeny('PHM-003', 'user cannot make themselves an admin', () => setDoc(doc(alice, 'admins/ALICE'), { ok: true }));
+await expectDeny('PHM-003', 'admin without a verified email cannot approve an ad', () =>
+  updateDoc(doc(adminNoMail, 'ads/pend1'), { status: 'published' }));
+await expectDeny('PHM-003', 'user cannot give themselves a paid plan', () => setDoc(doc(alice, 'accounts/ALICE'), { plan: 'plus', verified: true }));
+await expectDeny('PHM-003', 'user cannot edit their own accounts row', () => setDoc(doc(alice, 'accounts/ALICE'), { plan: 'free' }));
+await expectDeny('PHM-016', 'user cannot write the verified companies list', () => setDoc(doc(alice, 'companies/sigma'), { name: 'Sigma' }));
+await expectDeny('PHM-040', 'admin cannot delete a counter with no audit trail', () => deleteDoc(doc(admin, 'counters/pendingGlobal')));
+await residual('PHM-040b', 'admin delete of a published ad leaves no audit record', () => deleteDoc(doc(admin, 'ads/admindel')));
+
+// ---------------- cross-user and cross-company access ----------------
+await expectDeny('AC-1', 'bob cannot read alice profile', () => getDoc(doc(bob, 'users/ALICE')));
+await expectDeny('AC-2', 'bob cannot read alice application', () => getDoc(doc(bob, 'applications/a1')));
+await expectDeny('AC-3', 'bob cannot delete alice ad', () => deleteDoc(doc(bob, 'ads/pub1')));
+await expectDeny('AC-4', 'anonymous cannot list ads (published only, one at a time)', () => getDocs(collection(anon, 'ads')));
+await expectAllow('AC-5', 'anonymous can read one published ad', () => getDoc(doc(anon, 'ads/pub1')));
+await expectDeny('AC-6', 'anonymous cannot read a pending ad', () => getDoc(doc(anon, 'ads/pend1')));
+await expectDeny('AC-7', 'verified email is required for a CV application write', () =>
+  setDoc(doc(aliceUnverified, 'applications/a3'), { applicantUid: 'ALICE', job: 'QC', ts: Date.now() }));
+
+// ---------------- counter integrity: CV stats ----------------
+await expectDeny('PHM-005', 'user cannot inflate cv_stats directly', () =>
+  updateDoc(doc(alice, 'cv_stats/other'), { n: increment(5) }));
+
+await env.cleanup();
+
+const openResiduals = residuals.filter((r) => r.open);
+if (openResiduals.length) {
+  console.log('\naccepted residuals still reachable (documented, admin-only):');
+  for (const r of openResiduals) console.log(`  ${r.id}  ${r.name}`);
+}
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length} pass, ${failed.length} fail`);
+if (failed.length) {
+  console.log('open findings, rules did not hold:');
+  for (const f of failed) console.log(`  ${f.id}  ${f.name}`);
+  process.exit(1);
+}
