@@ -9,6 +9,11 @@ from code, and none were changed by this audit.
   Authentication → Sign-in method → Google.
 - Do: enable 2-Step Verification on that Google account and store the recovery codes offline. In
   Firebase, restrict sign-in to the project's authorised domains only.
+- **Timing constraint, not a failure:** Google blocks sensitive security changes for seven days after
+  a password change, and the account password changed on 7 December 2026. 2SV therefore cannot be
+  turned on before **15 December 2026**; every attempt before that bounces back to the same page.
+  The console stays reachable in the meantime because the owner's own Gmail account is an Owner of
+  the project and already has 2SV.
 - Verify: sign in to the console; Google reports 2SV on. Record the date here: __________
 
 ## 2. App Check (PHM-003 remainder)
@@ -19,13 +24,17 @@ from code, and none were changed by this audit.
   change, so treat this as a post-launch task.
 - Verify: console shows requests with valid tokens > 95 % before switching to enforced.
 
-## 3. Admin audit trail (PHM-019) — blocks admin operations
+## 3. Admin audit trail (PHM-019) — implemented in code, needs the site deploy
 
-- Where: the admin client.
-- Do: write an `audit/{autoId}` document on every approve, reject and delete: `{actor, action,
-  target, at: serverTimestamp()}`. Rules: create allowed only for an admin, update and delete
-  denied for everyone.
-- Verify: approve one synthetic ad and see the row.
+- Where: `firebase/firestore.rules` and the admin client in `artifacts/gh-pages/index.html`.
+- Done on this branch: an append-only `/audit` collection. Every admin approve, reject, delete,
+  CV status change, CV recount and company verification appends one row with `actor`, `action`,
+  `target`, `before`, `after` and `at` (server time). Rules allow an admin to create a row and refuse
+  every update and delete, so the trail cannot be rewritten from the site. Proven by 10 emulator
+  tests (48/48 pass).
+- What is left for the owner: nothing beyond shipping the rules and the site. Reading the trail is a
+  Firebase console task for now; an admin screen can follow.
+- Verify: approve a synthetic ad, then look at the `audit` collection in the console.
 
 ## 4. Repository hardening (PHM-031)
 

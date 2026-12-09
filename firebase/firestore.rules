@@ -403,6 +403,22 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // PHM-019 (9 Dec 2026): the admin audit trail. Append-only: an admin can add a row and nothing
+    // can change or remove one from the site, so an approval, a rejection, a deletion or a counter
+    // edit always leaves who did it, when, and the value before and after.
+    match /audit/{entryId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['actor','action','target','before','after','at'])
+        && request.resource.data.actor == request.auth.uid
+        && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','cv.approve','cv.reject','application.delete','request.delete','counter.cv_stats','company.verify']
+        && request.resource.data.target is string && request.resource.data.target.size() <= 200
+        && request.resource.data.before is string && request.resource.data.before.size() <= 500
+        && request.resource.data.after is string && request.resource.data.after.size() <= 500
+        && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }

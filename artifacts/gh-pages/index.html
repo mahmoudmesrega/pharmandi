@@ -5700,10 +5700,10 @@ showView();
       b.set(fs.doc(db,'cv_stats',q),{n:fs.increment(1),via:ref.id},{merge:true});
       await b.commit(); return ref.id; },
     getCvStats:async function(){ return rows(await fs.getDocs(fs.collection(db,'cv_stats'))); },
-    setCvStats:async function(counts){ var b=fs.writeBatch(db); Object.keys(counts).forEach(function(q){ b.set(fs.doc(db,'cv_stats',q),{n:counts[q]},{merge:true}); }); await b.commit(); },
+    setCvStats:async function(counts){ var b=fs.writeBatch(db); Object.keys(counts).forEach(function(q){ b.set(fs.doc(db,'cv_stats',q),{n:counts[q]},{merge:true}); }); BE.auditAppend(b,'counter.cv_stats',Object.keys(counts).join(','),'recount',JSON.stringify(counts).slice(0,400)); await b.commit(); },
     listCvs:async function(){ var l=rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('status','==','approved'),fs.limit(100)))); return l.sort(function(a,b){return (b.ts||0)-(a.ts||0);}); },
     listCvsAll:async function(){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.orderBy('ts','desc'),fs.limit(100)))); },
-    setCvStatus:async function(id,st){ await fs.updateDoc(fs.doc(db,'cvs',id),{status:st}); },
+    setCvStatus:async function(id,st){ var d=await fs.getDoc(fs.doc(db,'cvs',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.update(fs.doc(db,'cvs',id),{status:st}); BE.auditAppend(b,st==='approved'?'cv.approve':'cv.reject',id,was,st); await b.commit(); },
     getCvContact:async function(id){ var d=await fs.getDoc(fs.doc(db,'cvs_private',id)); return d.exists()?d.data():null; },
     myCompany:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); return d.exists()?d.data():null; }catch(e){ return null; } },
     myCvs:async function(uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('applicantUid','==',uid)))); },
@@ -5734,18 +5734,31 @@ showView();
       if(admin) add(rows(await fs.getDocs(fs.collection(db,'ads'))));
       return Object.keys(out).map(function(k){ return out[k]; });
     },
+    // PHM-019 (9 Dec 2026): every admin action that changes someone else's record appends one row to
+    // /audit - who, what, when, and the value before and after. The client can only add; the rules
+    // refuse update and delete, so the trail cannot be rewritten from the site.
+    auditAppend:function(batch,action,target,before,after){
+      var uid=auth.currentUser&&auth.currentUser.uid; if(!uid) return;
+      var data={actor:uid,action:action,target:String(target||''),before:String(before==null?'':before).slice(0,480),after:String(after==null?'':after).slice(0,480),at:fs.serverTimestamp()};
+      var ref=fs.doc(fs.collection(db,'audit'));
+      if(batch) batch.set(ref,data); else fs.setDoc(ref,data).catch(function(){});
+    },
     setAdStatus:async function(id,st){
       // PHM-029: read the ad first. The pending counter moves only when the ad actually leaves
       // pending, so re-saving an ad that is already published no longer decrements it again.
       var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:'';
       var b=fs.writeBatch(db); b.update(fs.doc(db,'ads',id),{status:st});
       if(was==='pending' && st!=='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1)},{merge:true});
+      BE.auditAppend(b,st==='published'?'ad.approve':'ad.reject',id,was,st);
       await b.commit(); },
-    deleteAd:async function(id,wasPending){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(wasPending) b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1)},{merge:true}); await b.commit(); },
-    deleteRecord:function(col,id){ if(col!=='applications'&&col!=='requests') return Promise.reject(); return fs.deleteDoc(fs.doc(db,col,id)); },
+    deleteAd:async function(id,wasPending){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(wasPending) b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1)},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
+    deleteRecord:async function(col,id){ if(col!=='applications'&&col!=='requests') return Promise.reject();
+      var d=await fs.getDoc(fs.doc(db,col,id)); var b=fs.writeBatch(db); b.delete(fs.doc(db,col,id));
+      BE.auditAppend(b,col==='applications'?'application.delete':'request.delete',id,d.exists()?JSON.stringify(d.data()).slice(0,200):'','deleted');
+      await b.commit(); },
     listAll:async function(col){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.orderBy('ts','desc'),fs.limit(50)))); },
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
-    verify:function(key,name){ return fs.setDoc(fs.doc(db,'companies',key),{name:name,verified:true}); }
+    verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
 })();
