@@ -1,0 +1,140 @@
+// pharmandi-uploads-mirror - keeps one copy of every uploaded object in the backups bucket.
+//
+// Why this exists: R2 object versioning is not available on this account (see R2_OBJECT_BACKUP.md),
+// and pharmandi-uploads has no copy of any kind. Today a CV a user deletes, or a photo deleted from
+// the dashboard by mistake, is gone. This Worker copies every object into pharmandi-backups under
+// mirror/<key> and keeps that copy when the source disappears, so a lost object can be put back.
+//
+// Bindings (set in the dashboard or wrangler.toml, never in this file):
+//   SOURCE  -> pharmandi-uploads
+//   MIRROR  -> pharmandi-backups
+//
+// Cost: one Class A list per run, plus one read and one write per new object. Storage roughly
+// doubles. At the measured 50.62 kB of uploads that is free many times over (R2 free tier: 10 GB
+// stored, 1M Class A and 10M Class B operations a month). MAX_MIRROR_BYTES stops the copy before it
+// could ever leave the free allowance.
+//
+// It answers any fetch with 404. Nothing here is reachable from the internet.
+
+const STATE_KEY = 'mirror/state.json';
+const MAX_MIRROR_BYTES = 4 * 1024 * 1024 * 1024; // 4 GB: half the free allowance, with headroom
+const SKIP_PREFIXES = ['usage/', 'quota/']; // counters, not user data
+const HISTORY = 24;
+
+async function listAll(bucket, prefix) {
+  const out = [];
+  let cursor;
+  do {
+    const page = await bucket.list({ prefix, cursor, limit: 1000 });
+    out.push(...page.objects);
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+  return out;
+}
+
+async function readState(env) {
+  try {
+    const obj = await env.MIRROR.get(STATE_KEY);
+    if (!obj) return { objects: {}, totalBytes: 0, runs: [] };
+    const parsed = JSON.parse(await obj.text());
+    return {
+      objects: parsed.objects && typeof parsed.objects === 'object' ? parsed.objects : {},
+      totalBytes: Number(parsed.totalBytes) || 0,
+      runs: Array.isArray(parsed.runs) ? parsed.runs : [],
+    };
+  } catch (err) {
+    return { objects: {}, totalBytes: 0, runs: [] };
+  }
+}
+
+async function tick(env, now = new Date()) {
+  const at = now.toISOString();
+  const state = await readState(env);
+  const report = { at, scanned: 0, copied: 0, skipped: 0, kept: 0, failed: [], totalBytes: state.totalBytes };
+
+  let objects = [];
+  try {
+    objects = await listAll(env.SOURCE, '');
+  } catch (err) {
+    report.failed.push(`listing the source failed: ${String(err).slice(0, 200)}`);
+    await saveState(env, state, report);
+    return report;
+  }
+
+  const present = new Set();
+  for (const obj of objects) {
+    if (SKIP_PREFIXES.some((p) => obj.key.startsWith(p))) continue;
+    if (!obj.size) continue;
+    present.add(obj.key);
+    report.scanned += 1;
+
+    const known = state.objects[obj.key];
+    if (known && known.size === obj.size && known.etag === obj.etag) {
+      report.skipped += 1;
+      continue;
+    }
+    if (state.totalBytes + obj.size > MAX_MIRROR_BYTES) {
+      report.failed.push(`${obj.key}: mirror budget of ${MAX_MIRROR_BYTES} bytes reached, not copied`);
+      continue;
+    }
+
+    try {
+      const body = await env.SOURCE.get(obj.key);
+      if (!body) {
+        report.failed.push(`${obj.key}: disappeared before it could be read`);
+        continue;
+      }
+      const written = await env.MIRROR.put(`mirror/${obj.key}`, body.body, {
+        httpMetadata: body.httpMetadata,
+        customMetadata: { ...(body.customMetadata || {}), mirroredFrom: 'pharmandi-uploads', mirroredAt: at },
+      });
+      if (!written) {
+        report.failed.push(`${obj.key}: the mirror write returned no object`);
+        continue;
+      }
+      const previous = known ? known.size : 0;
+      state.totalBytes = state.totalBytes - previous + obj.size;
+      state.objects[obj.key] = { size: obj.size, etag: obj.etag, mirroredAt: at, missingSince: null };
+      report.copied += 1;
+    } catch (err) {
+      report.failed.push(`${obj.key}: ${String(err).slice(0, 200)}`);
+    }
+  }
+
+  // Objects that are gone from the source keep their mirror copy: that copy is the recovery.
+  for (const [key, entry] of Object.entries(state.objects)) {
+    if (!present.has(key) && !entry.missingSince) {
+      entry.missingSince = at;
+      report.kept += 1;
+    }
+  }
+
+  report.totalBytes = state.totalBytes;
+  await saveState(env, state, report);
+  console.log(JSON.stringify(report));
+  return report;
+}
+
+async function saveState(env, state, report) {
+  const runs = [report, ...state.runs].slice(0, HISTORY);
+  const payload = {
+    updated_at: report.at,
+    totalBytes: state.totalBytes,
+    mirrored: Object.keys(state.objects).length,
+    objects: state.objects,
+    runs,
+  };
+  await env.MIRROR.put(STATE_KEY, JSON.stringify(payload), {
+    httpMetadata: { contentType: 'application/json' },
+  });
+}
+
+export default {
+  async scheduled(controller, env, ctx) {
+    // Returning the report is what lets the run be tested without deploying it.
+    return await tick(env);
+  },
+  async fetch() {
+    return new Response('not found', { status: 404 });
+  },
+};

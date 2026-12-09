@@ -8,72 +8,20 @@
 // Environment:
 //   FIREBASE_SA_KEY    service account JSON (or GOOGLE_ACCESS_TOKEN for a one-off run)
 //   BACKUP_URL         https://pharmandi-backup-receiver.pharmandi9.workers.dev
-//   BACKUP_TOKEN       bearer token the receiver expects
 //   FIREBASE_PROJECT   default: pharmandi
+//
+// The receiver is authenticated with the service account's own signed JWT, or with the GitHub
+// Actions OIDC token. There is no static shared token on this path (RES-8).
 //   FIRESTORE_DATABASE default: (default)
 
 import crypto from 'node:crypto';
 import { gzipSync } from 'node:zlib';
+import { accessToken, backupAuthHeader } from './lib/gcp-auth.mjs';
 
 const PROJECT = process.env.FIREBASE_PROJECT || 'pharmandi';
 const DATABASE = process.env.FIRESTORE_DATABASE || '(default)';
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/${encodeURIComponent(DATABASE)}/documents`;
 const BACKUP_URL = (process.env.BACKUP_URL || '').replace(/\/$/, '');
-const BACKUP_TOKEN = process.env.BACKUP_TOKEN || '';
-
-const b64url = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-
-// The receiver accepts a self-signed JWT minted with the service account key, so the scheduled job
-// needs no shared secret beyond the key it already holds. BACKUP_TOKEN stays for manual runs.
-function selfSignedJwt(sa, aud) {
-  const now = Math.floor(Date.now() / 1000);
-  const header = { alg: 'RS256', typ: 'JWT', ...(sa.private_key_id ? { kid: sa.private_key_id } : {}) };
-  const payload = { iss: sa.client_email, sub: sa.client_email, aud, iat: now, exp: now + 300 };
-  const unsigned = `${b64url(JSON.stringify(header))}.${b64url(JSON.stringify(payload))}`;
-  const signature = crypto.createSign('RSA-SHA256').update(unsigned).sign(sa.private_key);
-  return `${unsigned}.${b64url(signature)}`;
-}
-
-async function backupAuthHeader() {
-  if (BACKUP_TOKEN) return `Bearer ${BACKUP_TOKEN}`;
-  const raw = process.env.FIREBASE_SA_KEY;
-  if (raw) return `Bearer ${selfSignedJwt(JSON.parse(raw), BACKUP_URL)}`;
-  // Keyless path: inside GitHub Actions, prove who we are with GitHub's own OIDC token, addressed to
-  // the receiver. Nothing long-lived is stored anywhere.
-  const oidcUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
-  const oidcToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
-  if (oidcUrl && oidcToken) {
-    const res = await fetch(`${oidcUrl}&audience=${encodeURIComponent(BACKUP_URL)}`, {
-      headers: { Authorization: `Bearer ${oidcToken}` },
-    });
-    if (!res.ok) throw new Error(`github oidc token request failed: HTTP ${res.status}`);
-    return `Bearer ${(await res.json()).value}`;
-  }
-  throw new Error('no credential for the backup receiver: set FIREBASE_SA_KEY or BACKUP_TOKEN, or run inside GitHub Actions');
-}
-
-async function accessToken() {
-  if (process.env.GOOGLE_ACCESS_TOKEN) return process.env.GOOGLE_ACCESS_TOKEN;
-  const raw = process.env.FIREBASE_SA_KEY;
-  if (!raw) throw new Error('FIREBASE_SA_KEY is not set');
-  const sa = JSON.parse(raw);
-  const now = Math.floor(Date.now() / 1000);
-  const unsigned = `${b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${b64url(JSON.stringify({
-    iss: sa.client_email,
-    scope: 'https://www.googleapis.com/auth/datastore',
-    aud: 'https://oauth2.googleapis.com/token',
-    iat: now,
-    exp: now + 3600,
-  }))}`;
-  const signature = crypto.createSign('RSA-SHA256').update(unsigned).sign(sa.private_key);
-  const res = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${b64url(signature)}` }),
-  });
-  if (!res.ok) throw new Error(`token exchange failed: HTTP ${res.status} ${await res.text()}`);
-  return (await res.json()).access_token;
-}
 
 async function getJson(url, token, init = {}) {
   const res = await fetch(url, {

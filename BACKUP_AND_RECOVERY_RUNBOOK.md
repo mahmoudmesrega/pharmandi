@@ -60,3 +60,28 @@ one that has.
    collection; that is the RTO.
 5. Add R2 versioning plus a lifecycle rule on the uploads bucket, and a monthly copy of the bucket
    listing. Without it, uploaded files have no recovery path.
+
+## Corrections, 9 December 2026
+
+Three things above were wrong or missing. Read these before acting on anything in this file.
+
+1. **The restore service account does not exist.** The workflow authenticated as
+   `pharmandi-restore-writer@pharmandi.iam.gserviceaccount.com`, and the pharmandi project holds only
+   `firebase-adminsdk-fbsvc` and `pharmandi-backup-reader`. A job cannot mint a token for a service
+   account that is not there, so the restore path could not authenticate at all, guards or no guards.
+   The 7 December drill therefore cannot have run through this workflow as committed. See
+   RESTORE_DRILL_STATE.md for the evidence and the two ways to fix it, both of which grant write on
+   `pharmandi-staging` only.
+
+2. **Do not remove the `mode` input from `firestore-backup.yml`.** The `pharmandi-backup-cron` Worker
+   heals a skipped night by dispatching that workflow with `inputs: { mode: "backup" }`. GitHub
+   rejects a dispatch that sends an input the workflow does not declare, so removing or renaming it
+   stops the healing path with a 422 that appears only in the Worker's log. The watchdog job is
+   selected with `mode=verify`.
+
+3. **"RTO, one collection: about 2 minutes for 6 documents" is not an RTO.** The newest dump is 22
+   documents across 9 collections. A restore of that size proves the mechanism, not a recovery time:
+   the cost is per-document round trips, and a dump this small never approaches Firestore's write
+   rate. Record the drill result as "mechanism proven, RTO unmeasured at scale", and make the
+   measurement meaningful with a seeded staging database of at least 10,000 documents across the real
+   collections, restored and timed per collection.
