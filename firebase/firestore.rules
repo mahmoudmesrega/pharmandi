@@ -133,24 +133,6 @@ service cloud.firestore {
         && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) - 1
         && getAfter(p).data.get('count', 0) >= 0;
     }
-    // PHM-041 (9 Dec 2026): a pending-counter move must name the ad it belongs to and prove it in
-    // the same batch. +1 only with an ad created here, by this account, still pending. -1 only with
-    // an ad that exists and leaves pending in this batch (approved, rejected or deleted).
-    function pendAdIncOk(adId) {
-      let a = /databases/$(database)/documents/ads/$(adId);
-      return adId is string && adId.size() > 0 && adId.size() <= 100
-        && !exists(a)
-        && existsAfter(a)
-        && getAfter(a).data.ownerUid == request.auth.uid
-        && getAfter(a).data.status == 'pending';
-    }
-    function pendAdDecOk(adId) {
-      let a = /databases/$(database)/documents/ads/$(adId);
-      return adId is string && adId.size() > 0 && adId.size() <= 100
-        && exists(a)
-        && get(a).data.status == 'pending'
-        && (!existsAfter(a) || getAfter(a).data.status != 'pending');
-    }
     // Per-account daily counters (PHM caps, 8 Dec 2026): the record and its counter are written in
     // one batch, so the cap is enforced on the same atomic write and two parallel creates cannot
     // both pass. Counters live at counters/<prefix>_<uid>_<YYYY-MM-DD>.
@@ -211,9 +193,8 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create: if verifiedUser() && (
         (cid == 'pendingGlobal'
-          && request.resource.data.keys().hasOnly(['count','ad'])
-          && request.resource.data.count == 1
-          && pendAdIncOk(request.resource.data.ad))
+          && request.resource.data.keys().hasOnly(['count'])
+          && request.resource.data.count == 1)
         || (ownAdDay(cid)
           && request.resource.data.keys().hasOnly(['count'])
           && request.resource.data.count == 1)
@@ -225,16 +206,11 @@ service cloud.firestore {
           && request.resource.data.count == 1));
       allow update: if verifiedUser() && (
         (cid == 'pendingGlobal'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','ad'])
-          && request.resource.data.keys().hasOnly(['count','ad'])
-          && (getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
-                == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) + 1
-              && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) <= 20
-              && pendAdIncOk(request.resource.data.ad)
-            || getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
-                == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) - 1
-              && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) >= 0
-              && pendAdDecOk(request.resource.data.ad)))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+          && (request.resource.data.count == resource.data.count + 1
+            ? request.resource.data.count <= 20
+            : request.resource.data.count == resource.data.count - 1
+              && request.resource.data.count >= 0))
         || (ownAdDay(cid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
           && request.resource.data.count == resource.data.count + 1

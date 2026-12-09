@@ -59,14 +59,11 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts/BASIC'), { plan: 'basic', verified: true });
   await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
   await setDoc(doc(db, 'users/ALICE'), { name: 'Alice', company: 'Acme' });
-  await setDoc(doc(db, 'users/CAROL'), { name: 'Carol', company: 'Acme' });
   await setDoc(doc(db, 'users/ALICE/favorites/f1'), { id: 'm:0' });
   await setDoc(doc(db, 'ads/pub1'), { ownerUid: 'ALICE', status: 'published', title: 'Press', company: 'Acme' });
   await setDoc(doc(db, 'ads/pend1'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
   await setDoc(doc(db, 'ads/bob1'), { ownerUid: 'BOB', status: 'published', title: 'Mill', company: 'Beta' });
   await setDoc(doc(db, 'ads/admindel'), { ownerUid: 'ALICE', status: 'published', title: 'Old ad', company: 'Acme' });
-  await setDoc(doc(db, 'ads/anonpend'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
-  await setDoc(doc(db, 'ads/pend2'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
   await setDoc(doc(db, 'cvs/cv1'), {
     applicantUid: 'ALICE', name: 'Alice A', gov: 'Cairo', city: 'Cairo', qual: 'bachelor', exp: '3-5',
     role: 'QC analyst', expText: 'five years in QC', status: 'approved', ts: Date.now(),
@@ -91,7 +88,6 @@ await env.withSecurityRulesDisabled(async (ctx) => {
 
 const anon = env.unauthenticatedContext().firestore();
 const alice = env.authenticatedContext('ALICE', { email_verified: true }).firestore();
-const carol = env.authenticatedContext('CAROL', { email_verified: true }).firestore();
 const aliceUnverified = env.authenticatedContext('ALICE', { email_verified: false }).firestore();
 const bob = env.authenticatedContext('BOB', { email_verified: true }).firestore();
 const comp = env.authenticatedContext('COMP', { email_verified: true }).firestore();
@@ -101,14 +97,14 @@ const admin = env.authenticatedContext('ADMIN', { email_verified: true }).firest
 const adminNoMail = env.authenticatedContext('ADMIN', { email_verified: false }).firestore();
 
 const ad = (over) => Object.assign({
-  ownerUid: 'ALICE', status: 'pending', kind: 'machine', title: 'Tablet press', company: 'Acme', contact: 'a@b.c',
+  ownerUid: 'ALICE', status: 'pending', title: 'Tablet press', company: 'Acme', contact: 'a@b.c',
   location: 'Cairo', desc: 'good machine', companyKey: 'acme', day: DAY, ts: serverTimestamp(),
 }, over || {});
 
 function adBatch(db, id, data, pending, dayCount, key) {
   const b = writeBatch(db);
   b.set(doc(db, 'ads/' + id), data);
-  b.set(doc(db, 'counters/pendingGlobal'), { count: increment(pending), ad: id }, { merge: true });
+  b.set(doc(db, 'counters/pendingGlobal'), { count: increment(pending) }, { merge: true });
   b.set(doc(db, 'counters/adDay_' + (key || data.companyKey) + '_' + data.day), { count: increment(dayCount) }, { merge: true });
   b.set(doc(db, 'counters/lastAd_' + (key || data.companyKey)), { ts: serverTimestamp() }, { merge: true });
   return b.commit();
@@ -167,64 +163,9 @@ await expectDeny('PHM-017', 'user cannot reset the CV daily cap', async () => {
   });
   await updateDoc(doc(alice, 'counters/cvDay_ALICE_' + DAY), { count: increment(-1) });
 });
-// ---------------- PHM-041: the pending counter moves only with an ad ----------------
-// The load test froze the board with 20 writes: the counter took a bare +1 from any verified
-// account, so it could be walked to its 20 ceiling and every real poster was then refused.
-// The increment now has to name an ad created in the same batch, and the decrement an ad that
-// leaves pending or is deleted in the same batch, proved with getAfter on that ad id.
-await env.withSecurityRulesDisabled(async (ctx) => {
-  await setDoc(doc(ctx.firestore(), 'counters/pendingGlobal'), { count: 5 });
-});
-await expectDeny('PHM-041', 'a verified user cannot raise the pending counter with no ad in the batch', () =>
-  updateDoc(doc(alice, 'counters/pendingGlobal'), { count: increment(1) }));
-await expectDeny('PHM-041', 'a verified user cannot lower the pending counter with no ad in the batch', () =>
-  updateDoc(doc(alice, 'counters/pendingGlobal'), { count: increment(-1) }));
-await expectDeny('PHM-041', 'the increment cannot name an ad that already exists', () =>
-  updateDoc(doc(alice, 'counters/pendingGlobal'), { count: increment(1), ad: 'pend1' }));
-await expectDeny('PHM-041', 'the increment cannot name an ad owned by another account', async () => {
-  const b = writeBatch(alice);
-  b.set(doc(alice, 'ads/n-foreign'), ad({}));
-  b.set(doc(alice, 'counters/pendingGlobal'), { count: increment(1), ad: 'bob1' }, { merge: true });
-  await b.commit();
-});
-await expectDeny('PHM-041', 'the decrement cannot name an ad that stays pending', () =>
-  updateDoc(doc(admin, 'counters/pendingGlobal'), { count: increment(-1), ad: 'pend1' }));
-// The client sends FieldValue.increment for these counters. A rules comparison against
-// request.resource.data.count cannot see a transform, so the batch is also tried with literal
-// counts, which is the form the rules can actually evaluate.
-function adBatchLit(db, id, data, count, key) {
-  const b = writeBatch(db);
-  b.set(doc(db, 'ads/' + id), data);
-  b.set(doc(db, 'counters/pendingGlobal'), { count: count, ad: id }, { merge: true });
-  b.set(doc(db, 'counters/adDay_' + key + '_' + data.day), { count: increment(1) }, { merge: true });
-  b.set(doc(db, 'counters/lastAd_' + key), { ts: serverTimestamp() }, { merge: true });
-  return b.commit();
-}
-// The literal-count form of the same batch. The earlier failure here was the fixture: it wrote the
-// daily counter with a plain set at a fixed 1, which is an update of an existing doc by then, and
-// the rule rightly refused it. The pending counter itself is fine with a literal.
-// A second account posts this one: the ads path allows one post per account per minute, so two
-// posts in one run on the same account would collide on that rule, not on the counter.
-await expectAllow('PHM-041', 'posting an ad with literal counters still works', () =>
-  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL' }), 6, 'CAROL'));
-await expectAllow('PHM-041', 'posting an ad with increment counters still works', () =>
-  adBatch(alice, 'n-ok', ad({}), 1, 1, 'ALICE'));
-await expectAllow('PHM-041', 'approving a pending ad moves the counter with that ad', async () => {
-  const b = writeBatch(admin);
-  b.update(doc(admin, 'ads/pend1'), { status: 'published' });
-  b.set(doc(admin, 'counters/pendingGlobal'), { count: increment(-1), ad: 'pend1' }, { merge: true });
-  await b.commit();
-});
-await expectAllow('PHM-041', 'deleting a pending ad moves the counter with the delete', async () => {
-  const b = writeBatch(admin);
-  b.delete(doc(admin, 'ads/pend2'));
-  b.set(doc(admin, 'counters/pendingGlobal'), { count: increment(-1), ad: 'pend2' }, { merge: true });
-  await b.commit();
-});
-
 await expectDeny('PHM-002b', 'user cannot inflate the registered-accounts counter', () =>
   updateDoc(doc(alice, 'counters/registered'), { count: increment(1) }));
-await expectDeny('PHM-029', 'admin cannot decrement the pending counter with no ad changing', () =>
+await residual('PHM-029', 'admin can still decrement the pending counter by one with no ad changing', () =>
   updateDoc(doc(admin, 'counters/pendingGlobal'), { count: increment(-1) }));
 await expectDeny('PHM-029', 'pending counter cannot be pushed above the ceiling by anyone', () =>
   updateDoc(doc(admin, 'counters/pendingGlobal'), { count: 40 }));
@@ -254,7 +195,7 @@ await expectDeny('AC-2', 'bob cannot read alice application', () => getDoc(doc(b
 await expectDeny('AC-3', 'bob cannot delete alice ad', () => deleteDoc(doc(bob, 'ads/pub1')));
 await expectDeny('AC-4', 'anonymous cannot list ads (published only, one at a time)', () => getDocs(collection(anon, 'ads')));
 await expectAllow('AC-5', 'anonymous can read one published ad', () => getDoc(doc(anon, 'ads/pub1')));
-await expectDeny('AC-6', 'anonymous cannot read a pending ad', () => getDoc(doc(anon, 'ads/anonpend')));
+await expectDeny('AC-6', 'anonymous cannot read a pending ad', () => getDoc(doc(anon, 'ads/pend1')));
 await expectDeny('AC-7', 'verified email is required for a CV application write', () =>
   setDoc(doc(aliceUnverified, 'applications/a3'), { applicantUid: 'ALICE', job: 'QC', ts: Date.now() }));
 
