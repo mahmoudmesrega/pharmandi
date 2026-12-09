@@ -4269,8 +4269,8 @@ function approveAd(id){
     if(BE){ BE.setAdStatus(String(id),'published').then(function(){ return BE.verify(normCo(userAds[i].company),userAds[i].company); }).catch(function(){}); } }
   renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); saveAds();
 }
-function rejectAd(id){ if(BE) BE.deleteAd(String(id),true).catch(function(){}); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); }
-function removeUserAd(id){ if(BE) BE.deleteAd(String(id),false).catch(function(){}); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); }
+async function rejectAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); } catch(e){ alert('Could not remove this ad: '+((e&&(e.code||e.message))||e)); } }
+async function removeUserAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); } catch(e){ alert('Could not remove this ad: '+((e&&(e.code||e.message))||e)); } }
 
 /* ================= DIALOGS ================= */
 function fillAdCompany(id){
@@ -5661,7 +5661,12 @@ showView();
     setProfile:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); },
     getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
-    addRequest:function(uid,r){ return fs.addDoc(fs.collection(db,'requests'),Object.assign({},r,{requesterUid:uid,ts:fs.serverTimestamp()})); },
+    // NEW-7 (9 Dec 2026): a quote request carries its day and moves that day's counter in the same
+    // batch, so the rules can cap how many one account sends in a day.
+    addRequest:function(uid,r){ var day=pmDayUTC(); var b=fs.writeBatch(db); var ref=fs.doc(db,'requests',BE.idemKey('req'));
+      b.set(ref,Object.assign({},r,{requesterUid:uid,day:day,ts:fs.serverTimestamp()}));
+      b.set(fs.doc(db,'counters','reqDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
+      return BE.idemCommit(b,ref,'req').then(function(x){ return x.id; }); },
     addPlanRequest:function(uid,r){
       // The request and its per-account day counter go in one atomic write, so two requests fired at
       // the same moment cannot both pass the cap the rules enforce.
@@ -5669,17 +5674,31 @@ showView();
       b.set(ref, Object.assign({},r,{requesterUid:uid,day:day,ts:fs.serverTimestamp()}));
       b.set(fs.doc(db,'counters','planDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
       return b.commit().then(function(){ return ref; }); },
+    // NEW-9 (9 Dec 2026): a submission that is retried - a flaky connection, a double tap - must not
+    // become a second row. Each submission gets one key, the row is created under that key, and the
+    // key is released only when the write lands. A retry that arrives after the first write
+    // succeeded finds its own row and is treated as done instead of creating a duplicate.
+    idemKey:function(kind){ var m=BE._idem||(BE._idem={}); if(!m[kind]) m[kind]=''+Date.now().toString(36)+Math.random().toString(36).slice(2,10); return m[kind]; },
+    idemDone:function(kind){ if(BE._idem) delete BE._idem[kind]; },
+    idemCommit:function(batch,ref,kind){
+      return batch.commit().then(function(){ BE.idemDone(kind); return ref; }, function(e){
+        return fs.getDoc(ref).then(function(d){ if(d.exists()){ BE.idemDone(kind); return ref; } throw e; });
+      });
+    },
     addApplication:function(uid,r){
-      var day=pmDayUTC(), b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'applications'));
+      var day=pmDayUTC(), b=fs.writeBatch(db), ref=fs.doc(db,'applications',BE.idemKey('app'));
       b.set(ref, Object.assign({},r,{applicantUid:uid,day:day,ts:fs.serverTimestamp()}));
       b.set(fs.doc(db,'counters','appDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
-      return b.commit().then(function(){ return ref; }); },
+      return BE.idemCommit(b,ref,'app'); },
     addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs'));
       pub.day=pmDayUTC(); pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp(); var cvUid=(priv&&priv.applicantUid)||'';
       b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv);
       if(cvUid) b.set(fs.doc(db,'counters','cvDay_'+cvUid+'_'+pub.day),{count:fs.increment(1)},{merge:true});
       var q=(pub&&pub.qual)||'other';
-      b.set(fs.doc(db,'cv_stats',q),{n:fs.increment(1),via:ref.id},{merge:true});
+      // RES-2 (9 Dec 2026): the public counter carries only its number. The CV id the rules need to
+      // prove a new CV landed in this batch goes to a document nobody can read from the site.
+      b.set(fs.doc(db,'cv_stats',q),{n:fs.increment(1)},{merge:true});
+      b.set(fs.doc(db,'cv_stats_private',q),{via:ref.id});
       await b.commit(); return ref.id; },
     getCvStats:async function(){ return rows(await fs.getDocs(fs.collection(db,'cv_stats'))); },
     setCvStats:async function(counts){ var b=fs.writeBatch(db); Object.keys(counts).forEach(function(q){ b.set(fs.doc(db,'cv_stats',q),{n:counts[q]},{merge:true}); }); BE.auditAppend(b,'counter.cv_stats',Object.keys(counts).join(','),'recount',JSON.stringify(counts).slice(0,400)); await b.commit(); },
@@ -5708,6 +5727,11 @@ showView();
       b.set(fs.doc(db,'counters','adDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
       b.set(fs.doc(db,'adCounters',ref.id),{uid:uid,day:day});
       b.set(fs.doc(db,'counters','lastAd_'+uid),{ts:fs.serverTimestamp()},{merge:true});
+      // PHM-040 (9 Dec 2026): the ad a company posts leaves one row in the trail, in the same
+      // batch as the ad itself, so a pending ad can never appear on the board with no record of
+      // who put it there. The rules accept this row only when it names an ad the same batch
+      // creates in the poster's own name.
+      BE.auditAppend(b,'ad.create',ref.id,'','pending');
       await b.commit(); return ref.id; },
     loadAds:async function(uid,admin){
       var out={}; function add(l){ l.forEach(function(x){ out[x.id]=x; }); }
@@ -5733,7 +5757,7 @@ showView();
       if(was==='pending' && st!=='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true});
       BE.auditAppend(b,st==='published'?'ad.approve':'ad.reject',id,was,st);
       await b.commit(); },
-    deleteAd:async function(id,wasPending){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(wasPending) b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
+    deleteAd:async function(id){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(was==='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
     deleteRecord:async function(col,id){ if(col!=='applications'&&col!=='requests') return Promise.reject();
       var d=await fs.getDoc(fs.doc(db,col,id)); var b=fs.writeBatch(db); b.delete(fs.doc(db,col,id));
       BE.auditAppend(b,col==='applications'?'application.delete':'request.delete',id,d.exists()?JSON.stringify(d.data()).slice(0,200):'','deleted');
