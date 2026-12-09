@@ -29,6 +29,19 @@ jobs:
           done
           echo "checked $checked files"
 
+  build-parity:
+    name: Build matches the served artifact
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # The page GitHub Pages serves is artifacts/gh-pages/index.html. If a rebuild from site/ no
+      # longer produces those exact bytes, the source tree has drifted from production and this fails.
+      - name: Build site/ and compare with artifacts/gh-pages
+        run: node scripts/check-build-parity.mjs
+
   rules:
     name: Firestore rules compile
     runs-on: ubuntu-latest
