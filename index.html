@@ -86,6 +86,12 @@
   .search-results button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:transparent;
     padding:12px 14px;text-align:start;color:var(--ink);font-weight:600}
   .search-results button:hover{background:var(--teal-soft)}
+  /* A search result opens the section, then puts the one item it names in front of the reader.
+     Outline-based so it reads the same in Arabic and English; motion is opt-out. */
+  .search-hit-flash{outline:3px solid var(--teal-deep);outline-offset:4px;border-radius:16px;
+    animation:hitflash 2.4s ease-out}
+  @keyframes hitflash{0%{box-shadow:0 0 0 0 rgba(13,148,136,.5)}55%{box-shadow:0 0 0 12px rgba(13,148,136,0)}100%{box-shadow:0 0 0 0 rgba(13,148,136,0)}}
+  @media (prefers-reduced-motion: reduce){.search-hit-flash{animation:none}}
   .search-results .tag{font-size:.72rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);
     border-radius:6px;padding:2px 8px;text-transform:uppercase;letter-spacing:.04em}
   .stats{display:flex;gap:clamp(18px,3vw,40px);margin-top:26px;flex-wrap:wrap}
@@ -2976,7 +2982,7 @@ function renderBrands(){
       e.models.forEach(function(m){
         var img = m.noimg ? null : PART_IMG[selPart] || (/Frewitt/.test(m.name) ? 'machines/mill.jpg' : TYPE_IMG[m.type]);
         var ik=b.name+'|'+img; if(img && seenImg[ik]) img=null; else seenImg[ik]=1;
-        html += '<article class="card">'+ph(img,m.name+' \u2014 '+b.name)+
+        html += '<article class="card" data-k="m|'+esc(b.name)+'|'+esc(m.name)+'">'+ph(img,m.name+' \u2014 '+b.name)+
           '<div class="bd"><span class="card-brand">'+esc(b.name)+arSide(b.name)+'</span><span class="flagline">'+flagTag(e.c.code)+esc(countryName(e.c))+'</span><h3>'+esc(arModel(m.name))+arEnSub(m.name,MODEL_AR)+'</h3><p>'+(LANG==='ar'?(CAP_AR[m.cap]||m.cap):(LANG==='de'&&m.capDe?m.capDe:(LANG==='it'?(IT_D[m.cap]||m.cap):m.cap)))+'</p><p class="mini">'+t(noteKey)+'</p>' +
           '<div class="meta"><span class="price">'+t('price_req')+'</span>' +
           '<button class="link-btn" data-buy="'+esc(b.name)+'|'+esc(m.name)+'|'+esc(m.url||b.url||'')+'">'+t('how_buy')+'</button></div></div></article>';
@@ -3153,7 +3159,7 @@ function machineCard(m){
   if(m.cond==='used') badge += ' <span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige','Inserzione di esempio')+'</span>';
   var year = '';
   var mid='m-'+MARKET.indexOf(m);
-  return '<article class="card">'+heartBtn(mid)+ph(m.img,m.name.en)+
+  return '<article class="card" data-k="k|'+esc(m.name.en)+'">'+heartBtn(mid)+ph(m.img,m.name.en)+
     '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge+'</div>' +
     '<h3>'+m.name[LANG]+'</h3><p>'+m.meta[LANG]+'</p>' +
     '<span class="flagline">'+flagImg(m.code)+countryName(co)+'</span>'+year +
@@ -3189,7 +3195,7 @@ function renderMarket(){
   if(!BE && mktCat!=='machine' && (mktFilter==='all'||mktFilter==='new')) SUPPLIES.forEach(function(sp,idx){
     if(sp.cat!=='part') return;
     var sid='s-'+idx;
-    html += '<article class="card">'+heartBtn(sid)+ph(sp.img,sp.name.en)+
+    html += '<article class="card" data-k="p|'+esc(sp.name.en)+'">'+heartBtn(sid)+ph(sp.img,sp.name.en)+
       '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="badge spare">'+t('spare_badge')+'</span> '+'<span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige','Inserzione di esempio')+'</span>'+'</div><h3>'+sp.name[LANG]+'</h3><p>'+sp.note[LANG]+'</p>' +
       '<div class="meta"><span class="price">'+t('price_req2')+'</span><span style="display:flex;gap:12px;align-items:center">'+cartBtn(sid)+'<button class="link-btn" data-mktbuy="'+esc(sp.name.en)+'">'+t('quote')+'</button></span></div></div></article>';
   });
@@ -3226,15 +3232,15 @@ for(var mf=0;mf<mktBtns.length;mf++) mktBtns[mf].addEventListener('click', funct
   for(var q=0;q<mktBtns.length;q++) mktBtns[q].classList.toggle('on', mktBtns[q]===this);
   renderMarket();
 });
-function equipCard(x){
-  return '<article class="card">'+ph(x.img,x.name.en)+
+function equipCard(x,pre){
+  return '<article class="card" data-k="'+(pre||'l')+'|'+esc(x.name.en)+'">'+ph(x.img,x.name.en)+
     '<div class="bd"><h3>'+x.name[LANG]+'</h3><p>'+x.note[LANG]+'</p>' +
     '<div class="meta"><a class="link-btn" href="#production" style="text-decoration:underline">'+t('browse')+'</a></div></div></article>';
 }
 function renderLabIpc(){
   var lab=document.getElementById('lab-grid'), ipc=document.getElementById('ipc-grid');
-  if(lab) lab.innerHTML = LAB.map(equipCard).join('');
-  if(ipc) ipc.innerHTML = IPC.map(equipCard).join('');
+  if(lab) lab.innerHTML = LAB.map(function(x){ return equipCard(x,'l'); }).join('');
+  if(ipc) ipc.innerHTML = IPC.map(function(x){ return equipCard(x,'i'); }).join('');
 }
 function renderSupplies(){
   var box=document.getElementById('supply-grid'); if(!box) return;
@@ -3242,7 +3248,7 @@ function renderSupplies(){
   if(!BE) SUPPLIES.forEach(function(s){
     if(s.cat==='part') return;
     var sid='s-'+SUPPLIES.indexOf(s);
-    html += '<article class="card">'+heartBtn(sid)+ph(s.img,s.name.en)+
+    html += '<article class="card" data-k="p|'+esc(s.name.en)+'">'+heartBtn(sid)+ph(s.img,s.name.en)+
       '<div class="bd"><div style="display:flex;gap:8px">'+'<span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige','Inserzione di esempio')+'</span>'+'</div><h3>'+s.name[LANG]+'</h3><p>'+s.note[LANG]+'</p>' +
       '<div class="meta"><span class="price">USD</span><span style="display:flex;gap:12px;align-items:center">'+cartBtn(sid)+'<button class="link-btn" data-supply="'+s.name.en+'">'+t('quote')+'</button></span></div></div></article>';
   });
@@ -3264,7 +3270,7 @@ function renderCats(){
   var other = LANG==='ar' ? 'en' : ((LANG==='de'||LANG==='it') ? 'en' : 'ar');
   box.innerHTML = CATS.map(function(c){
     var title = I18N[LANG][c.key], sub = I18N[other][c.key];
-    return '<a class="cat-card" href="'+c.target+'"><div class="ph"><img src="'+c.img+'" alt="'+I18N.en[c.key]+'" loading="lazy" /></div>' +
+    return '<a class="cat-card" href="'+c.target+'" data-k="g|'+esc(c.key)+'"><div class="ph"><img src="'+c.img+'" alt="'+I18N.en[c.key]+'" loading="lazy" /></div>' +
       '<div class="bd"><h3>'+title+'</h3><p>'+sub+'</p></div></a>';
   }).join('');
 }
@@ -3360,7 +3366,7 @@ function renderCompanies(){
     if(!c.email && !c.email2 && !c.contact && !c.careers) links+='<span class="co-none">'+t('comp_noemail')+'</span>';
     if(c.contact) links+='<a href="'+esc(c.contact)+'" target="_blank" rel="noopener">'+IE+t('comp_contact')+'</a>';
     if(c.careers) links+='<a href="'+esc(c.careers)+'" target="_blank" rel="noopener">'+IE+t('comp_apply')+'</a>';
-    html+='<article class="card co-card"><div class="bd"><h3>'+esc(title)+verifiedBadge(c.en)+'</h3><span class="co-sub">'+esc(sub)+'</span>'+
+    html+='<article class="card co-card" data-k="c|'+esc(c.en)+'"><div class="bd"><h3>'+esc(title)+verifiedBadge(c.en)+'</h3><span class="co-sub">'+esc(sub)+'</span>'+
       '<div class="co-loc"><img src="flags/'+c.code+'.svg" alt="" />'+esc(LANG==='ar'?c.country+' · '+c.city:ctry(c)+' · '+c.cityEn)+'</div>'+
       '<div class="co-links">'+links+'</div></div></article>';
   });
@@ -3382,7 +3388,7 @@ function renderJobs(){
   JOBS.forEach(function(jb,i){
     if(removedSeed['job-'+i]) return;
     var co=findCountry(jb.code);
-    html += '<article class="card job"><div class="bd" style="padding:18px">' +
+    html += '<article class="card job" data-k="j|'+esc(jb.mono)+'"><div class="bd" style="padding:18px">' +
       '<div class="co"><span class="mono">'+jb.mono+'</span><div><h3 style="font-size:.98rem">'+jb.co+verifiedBadge(jb.co)+'</h3>' +
       '<span class="flagline">'+flagImg(jb.code)+jb.city[LANG]+'</span></div></div>' +
       '<h3>'+jb.title[LANG]+'</h3>' +
@@ -3849,7 +3855,7 @@ function renderApis(){
   if(!apiExpanded && !apiQ.trim() && apiC==='all' && apiCat==='all' && apiQual==='all' && full.length>6){ list=full.slice(0,6); capped=true; }
   var h='';
   list.forEach(function(a){
-    h+='<article class="api-card" onclick="apiOpen(\''+a.id+'\')">'+
+    h+='<article class="api-card" data-k="a|'+esc(a.id)+'" onclick="apiOpen(\''+a.id+'\')">'+
        '<div class="api-nm"><h3>'+esc(apiName(a))+'</h3><button type="button" class="api-req" onclick="event.stopPropagation();apiOpen(\''+a.id+'\')">'+esc(t('api_rfq'))+'</button></div>'+
        '<span class="api-en">'+esc(apiSub(a))+'</span>'+
        '<p class="api-line">'+esc(apiLine(a))+'</p>'+
@@ -5080,34 +5086,133 @@ function renderCvAdmin(){
 
 /* ================= SEARCH ================= */
 var INDEX=[];
+/* Search matches whatever names a record actually carries, in any script, and shows the result in
+   the language the reader is in. One normaliser folds the spelling habits of each script: Latin
+   case and accents, Arabic diacritics, tatweel, alef and hamza forms, ta marbuta and ha, ya and
+   alef maqsura. Nothing is translated or transliterated here: if a record has no name in a
+   language, that language cannot find it, which is the honest behaviour. */
+var NAMELANG=/^(en|ar|de|it|fr|es|tr|zh|ja|ko|hi|ru|pt|nl)$/;
+function collectNames(v, out, depth){
+  out = out || [];
+  if(depth > 3 || v == null) return out;
+  if(typeof v === 'string'){ var t = v.trim(); if(t && t.length <= 160 && out.indexOf(t) < 0) out.push(t); return out; }
+  if(Object.prototype.toString.call(v) === '[object Array]'){ for(var i=0;i<v.length;i++) collectNames(v[i], out, depth+1); return out; }
+  if(typeof v === 'object'){
+    var keys = Object.keys(v);
+    for(var j=0;j<keys.length;j++){
+      var k = keys[j];
+      if(k === 'name' || k === 'title' || k === 'co' || NAMELANG.test(k)) collectNames(v[k], out, depth+1);
+    }
+  }
+  return out;
+}
+function sNorm(v){
+  var s = String(v == null ? '' : v).toLowerCase();
+  s = s.replace(/[\u0300-\u036f]/g, '');                       // Latin accents
+  s = s.replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g, ''); // Arabic harakat, tatweel, Quranic marks
+  s = s.replace(/[\u0622\u0623\u0625\u0671\u0621]/g, '\u0627');  // alef and hamza carriers -> alef
+  s = s.replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A');
+  s = s.replace(/\u0629/g, '\u0647');                           // ta marbuta -> ha
+  s = s.replace(/\u0649/g, '\u064A');                           // alef maqsura -> ya
+  s = s.replace(/[\u200B-\u200F\u202A-\u202E]/g, '');           // invisible direction marks
+  return s.replace(/\s+/g, ' ').trim();
+}
+function idxPush(rec, labelFn, extra, tag, sec, key){
+  var names = collectNames(rec, []);
+  if(extra) names = names.concat(collectNames(extra, []));
+  INDEX.push({label:labelFn, tag:tag, sec:sec, key:key, q:sNorm(names.join(' | '))});
+}
 function buildIndex(){
   INDEX=[];
+  // key: the identity the rendered card carries in data-k. sec: the section it lives in.
+  // label: a function, so the result reads in whatever language the page is in when it is typed.
   Object.keys(CATALOG).forEach(function(code){ CATALOG[code].forEach(function(b){ b.models.forEach(function(m){
-    INDEX.push({label:b.name+' — '+m.name, tag:'Machine', target:'#production'}); }); }); });
-  DIR_COMPANIES.forEach(function(c){ INDEX.push({label:c.en, tag:'Company', target:'#companies'}); });
-  APIS.forEach(function(a){ INDEX.push({label:a.name, tag:'API', target:'#apis'}); });
-  JOBS.forEach(function(j){ INDEX.push({label:j.title.en+' — '+j.co, tag:'Job', target:'#jobs'}); });
-  MARKET.forEach(function(m){ INDEX.push({label:m.name.en, tag:'Marketplace', target:'#marketplace'}); });
-  LAB.forEach(function(x){ INDEX.push({label:x.name.en, tag:'Lab', target:'#quality'}); });
-  IPC.forEach(function(x){ INDEX.push({label:x.name.en, tag:'IPC', target:'#quality'}); });
-  SUPPLIES.forEach(function(s){ INDEX.push(s.cat==='part'?{label:s.name.en, tag:'Spare parts', target:'#marketplace'}:{label:s.name.en, tag:'Supplies', target:'#supplies'}); });
-  CATS.forEach(function(c){ INDEX.push({label:I18N.en[c.key], tag:'Category', target:c.target}); });
+    idxPush({name:m.name}, function(){ return (LANG==='ar' && MODEL_AR && MODEL_AR[m.name]) ? MODEL_AR[m.name]+' \u2014 '+b.name : b.name+' \u2014 '+m.name; },
+      {name:(MODEL_AR && MODEL_AR[m.name]) || ''}, 'Machine', '#production', 'm|'+b.name+'|'+m.name); }); }); });
+  DIR_COMPANIES.forEach(function(c){
+    idxPush(c, function(){ return LANG==='ar' ? (c.name||c.en) : c.en; }, null, 'Company', '#companies', 'c|'+c.en); });
+  APIX.forEach(function(a){ if(!REAL_APIS[a.id]) return;
+    idxPush(a, function(){ return LANG==='ar' ? (a.ar||a.en) : a.en; }, null, 'API', '#apis', 'a|'+a.id); });
+  JOBS.forEach(function(j){
+    idxPush(j, function(){ var ti=j.title[LANG]||j.title.en; return ti+' \u2014 '+j.co; }, null, 'Job', '#jobs', 'j|'+j.mono); });
+  MARKET.forEach(function(m){
+    idxPush(m, function(){ return m.name[LANG]||m.name.en; }, null, 'Marketplace', '#marketplace', 'k|'+m.name.en); });
+  LAB.forEach(function(x){
+    idxPush(x, function(){ return x.name[LANG]||x.name.en; }, null, 'Lab', '#quality', 'l|'+x.name.en); });
+  IPC.forEach(function(x){
+    idxPush(x, function(){ return x.name[LANG]||x.name.en; }, null, 'IPC', '#quality', 'i|'+x.name.en); });
+  SUPPLIES.forEach(function(s){
+    idxPush(s, function(){ return s.name[LANG]||s.name.en; }, null, s.cat==='part'?'Spare parts':'Supplies', s.cat==='part'?'#marketplace':'#supplies', 'p|'+s.name.en); });
+  CATS.forEach(function(c){
+    idxPush({}, function(){ return I18N[LANG][c.key]||I18N.en[c.key]; }, {name:[I18N.en[c.key], (I18N.ar&&I18N.ar[c.key])||'']}, 'Category', c.target, 'g|'+c.key); });
 }
 buildIndex();
 var searchInput=document.getElementById('search'), searchBox=document.getElementById('search-results');
 function doSearch(){
-  var q=searchInput.value.trim().toLowerCase();
+  var q=sNorm(searchInput.value);
   if(q.length<2){ searchBox.classList.remove('open'); return; }
-  var hits=INDEX.filter(function(x){ if(BE && (x.tag==='Marketplace'||x.tag==='Spare parts'||x.tag==='Supplies')) return false; return x.label.toLowerCase().indexOf(q)>-1; }).slice(0,7);
+  var hits=INDEX.filter(function(x){ if(BE && (x.tag==='Marketplace'||x.tag==='Spare parts'||x.tag==='Supplies')) return false; return x.q.indexOf(q)>-1; }).slice(0,7);
   if(!hits.length){ searchBox.innerHTML='<button type="button">'+t('no_results')+'</button>'; }
-  else searchBox.innerHTML=hits.map(function(h){
-    return '<button type="button" data-target="'+h.target+'"><span class="tag">'+h.tag+'</span>'+h.label+'</button>'; }).join('');
+  else searchBox.innerHTML=hits.map(function(h,ix){
+    var lab = typeof h.label==='function' ? h.label() : h.label;
+    return '<button type="button" data-hit="'+ix+'"><span class="tag">'+esc(h.tag)+'</span>'+esc(lab)+'</button>'; }).join('');
   searchBox.classList.add('open');
-  var btns=searchBox.querySelectorAll('[data-target]');
+  var btns=searchBox.querySelectorAll('[data-hit]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
     searchBox.classList.remove('open');
-    location.hash=this.getAttribute('data-target');
+    openSearchHit(hits[parseInt(this.getAttribute('data-hit'),10)]);
   });
+}
+/* A result names one item. Open its section, clear whatever filter was hiding it, then bring that
+   item into view with a short outline. If it cannot be found, the section is all we show: the reader
+   lands at the section top and nothing else happens. */
+function searchResetFor(sec){
+  if(sec==='#companies'){
+    compQ=''; compCountry='all';
+    var ci=document.getElementById('comp-q'); if(ci) ci.value='';
+    renderCompanies();
+  } else if(sec==='#apis'){
+    apiQ=''; apiC='all'; apiCat='all'; apiQual='all'; apiSel=null; apiExpanded=true;
+    var ai=document.getElementById('api-q'); if(ai) ai.value='';
+    renderApis();
+  } else if(sec==='#marketplace'){
+    mktFilter='all'; mktCat='all'; renderMarket();
+  } else if(sec==='#quality'){
+    qcQ=''; qcC='all'; qcProc='all'; qcBN='';
+    var qi=document.getElementById('qc-q'); if(qi) qi.value='';
+    renderQCCountries(); renderQC();
+  } else if(sec==='#production'){
+    prodQ=''; prodCountry='all'; selProc='all'; selBN=''; selPart='machine';
+    var pi=document.getElementById('prod-q'); if(pi) pi.value='';
+    renderBrands();
+  }
+}
+function openSearchHit(h){
+  if(!h) return;
+  searchResetFor(h.sec);
+  if(location.hash!==h.sec) location.hash=h.sec;
+  showView();   // make the section visible before anything is measured or scrolled
+  // The section re-renders while its data settles, which replaces the card we just found. Keep
+  // watching for a moment, scroll once, and keep the outline on whichever node is live, so the
+  // reader sees it land instead of landing at the top of a long list.
+  var tries=0, scrolled=false;
+  (function tick(){
+    var el=null;
+    try{ el=document.querySelector('[data-k="'+String(h.key).replace(/"/g,'\\"')+'"]'); }catch(e){ el=null; }
+    if(el){
+      if(!scrolled){
+        scrolled=true;
+        try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+      }
+      if(!el.classList.contains('search-hit-flash')){
+        el.classList.add('search-hit-flash');
+        (function(node){ setTimeout(function(){ node.classList.remove('search-hit-flash'); }, 2400); })(el);
+      }
+      if(tries++ < 8) setTimeout(tick, 200);
+      return;
+    }
+    if(tries++ < 10) setTimeout(tick, 120);
+  })();
 }
 searchInput.addEventListener('input', doSearch);
 document.getElementById('search-btn').addEventListener('click', doSearch);
