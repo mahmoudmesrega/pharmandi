@@ -59,6 +59,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts/BASIC'), { plan: 'basic', verified: true });
   await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
   await setDoc(doc(db, 'users/ALICE'), { name: 'Alice', company: 'Acme' });
+  await setDoc(doc(db, 'users/CAROL'), { name: 'Carol', company: 'Acme' });
   await setDoc(doc(db, 'users/ALICE/favorites/f1'), { id: 'm:0' });
   await setDoc(doc(db, 'ads/pub1'), { ownerUid: 'ALICE', status: 'published', title: 'Press', company: 'Acme' });
   await setDoc(doc(db, 'ads/pend1'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
@@ -90,6 +91,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
 
 const anon = env.unauthenticatedContext().firestore();
 const alice = env.authenticatedContext('ALICE', { email_verified: true }).firestore();
+const carol = env.authenticatedContext('CAROL', { email_verified: true }).firestore();
 const aliceUnverified = env.authenticatedContext('ALICE', { email_verified: false }).firestore();
 const bob = env.authenticatedContext('BOB', { email_verified: true }).firestore();
 const comp = env.authenticatedContext('COMP', { email_verified: true }).firestore();
@@ -194,15 +196,17 @@ function adBatchLit(db, id, data, count, key) {
   const b = writeBatch(db);
   b.set(doc(db, 'ads/' + id), data);
   b.set(doc(db, 'counters/pendingGlobal'), { count: count, ad: id }, { merge: true });
-  b.set(doc(db, 'counters/adDay_' + key + '_' + data.day), { count: 1 });
+  b.set(doc(db, 'counters/adDay_' + key + '_' + data.day), { count: increment(1) }, { merge: true });
   b.set(doc(db, 'counters/lastAd_' + key), { ts: serverTimestamp() }, { merge: true });
   return b.commit();
 }
-// OPEN (item 1): the literal-count form of the same batch is denied with an evaluation error at
-// the counters update rule that I have not attributed yet. The client sends FieldValue.increment,
-// which is the case below, so this does not gate the fix; it is parked rather than dropped.
-// await expectAllow('PHM-041', 'posting an ad with literal counters still works', () =>
-//   adBatchLit(alice, 'n-ok-lit', ad({}), 6, 'ALICE'));
+// The literal-count form of the same batch. The earlier failure here was the fixture: it wrote the
+// daily counter with a plain set at a fixed 1, which is an update of an existing doc by then, and
+// the rule rightly refused it. The pending counter itself is fine with a literal.
+// A second account posts this one: the ads path allows one post per account per minute, so two
+// posts in one run on the same account would collide on that rule, not on the counter.
+await expectAllow('PHM-041', 'posting an ad with literal counters still works', () =>
+  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL' }), 6, 'CAROL'));
 await expectAllow('PHM-041', 'posting an ad with increment counters still works', () =>
   adBatch(alice, 'n-ok', ad({}), 1, 1, 'ALICE'));
 await expectAllow('PHM-041', 'approving a pending ad moves the counter with that ad', async () => {
