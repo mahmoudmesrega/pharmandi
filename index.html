@@ -5655,33 +5655,14 @@ window.addEventListener('hashchange', showView);
 showView();
 
 </script>
-<script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'},appCheckKey:'6LfEIUMuAAAAADZD1IpSLhv_LNIZV7Oz3De9oMgz'};</script>
+<script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
 <script type="module">
 (async function(){
   var cfg=window.PM_FB_CONFIG; if(!cfg) return;
   var B='https://www.gstatic.com/firebasejs/12.19.0/';
-  // PHM-003 (9 Dec 2026): App Check, registered in the console but NOT enforced. The page now asks
-  // for an App Check token, so that when the owner turns enforcement on, Firestore already knows
-  // which app is calling. Every way this can fail leaves the page exactly as it was before this
-  // block existed: a blocked or slow CDN, an empty key, a domain the reCAPTCHA key does not cover,
-  // or an offline start. The import is started here, in parallel with the other three, and raced
-  // against a short timer, so in the normal case it costs nothing and in the broken case the page
-  // carries on after 1.5 s instead of waiting forever.
-  var acp=(function(){ try{ return Promise.race([
-    import(B+'firebase-app-check.js'),
-    new Promise(function(r){ setTimeout(function(){ r(null); }, 1500); })
-  ]).catch(function(){ return null; }); }catch(e){ return Promise.resolve(null); } })();
   var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
   var app=m[0], au=m[1], fs=m[2];
-  var a=app.initializeApp(cfg.config);
-  try{
-    var ac=await acp;
-    if(ac && ac.initializeAppCheck && cfg.appCheckKey){
-      ac.initializeAppCheck(a,{ provider:new ac.ReCaptchaEnterpriseProvider(cfg.appCheckKey), isTokenAutoRefreshEnabled:true });
-      window.PM_APPCHECK='on';
-    } else { window.PM_APPCHECK='skipped'; }
-  }catch(e){ window.PM_APPCHECK='failed'; }
-  var auth=au.getAuth(a), db=fs.getFirestore(a);
+  var a=app.initializeApp(cfg.config), auth=au.getAuth(a), db=fs.getFirestore(a);
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
   window.BE={
