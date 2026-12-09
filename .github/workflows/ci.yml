@@ -22,7 +22,7 @@ jobs:
         run: |
           set -e
           checked=0
-          for f in workers/*/worker.js scripts/*.mjs firebase/*.mjs; do
+          for f in workers/*/worker.js scripts/*.mjs scripts/lib/*.mjs firebase/*.mjs; do
             [ -e "$f" ] || continue
             node --check "$f"
             checked=$((checked + 1))
@@ -84,3 +84,16 @@ jobs:
       - name: Run the security suite
         working-directory: firebase
         run: npx firebase emulators:exec --only firestore --project demo-pharmandi --config firebase.json "node security-tests.mjs"
+
+  backup-tooling:
+    name: Backup and restore tooling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # The restore guards and the dump checks, with no network and no credentials: every case is
+      # decided before a token is minted, so this is a fast and complete test of the safety rails.
+      - name: Run the backup and restore tests
+        run: node --test tests/*.test.mjs
