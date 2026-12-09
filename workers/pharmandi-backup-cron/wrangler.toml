@@ -1,0 +1,20 @@
+name = "pharmandi-backup-cron"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+
+# The hourly healing dispatch: if the newest dump in the bucket is older than 25 hours and no backup
+# run is queued or in progress, this Worker dispatches firestore-backup.yml on main.
+#
+# This file did not exist before 9 December 2026 (NEW-3): the Worker ran from the dashboard with no
+# source anywhere. worker.js is the deployed bundle, byte for byte. See SOURCE.md.
+
+[triggers]
+crons = ["17 * * * *"]
+
+[[r2_buckets]]
+binding = "BACKUPS"
+bucket_name = "pharmandi-backups"
+
+# Secrets, set with `wrangler secret put` and never in this file:
+#   GITHUB_TOKEN   a fine-grained token with Actions: write on mahmoudmesrega/pharmandi, and nothing
+#                  else. It exists so this Worker can dispatch the backup workflow.
