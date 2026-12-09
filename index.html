@@ -4453,7 +4453,7 @@ var openBtns=document.querySelectorAll('.open-postad');
 for(var ob=0;ob<openBtns.length;ob++) openBtns[ob].addEventListener('click', function(){
   if(!ACCT){ openSignin('signin'); return; } document.getElementById('postad-done').style.display='none'; fillJobSelects(); fillAdCompany('pa-company');
   var pn=document.getElementById('pa-company-note');
-  if(pn) pn.textContent=pick(0,'A new company\'s first ad is checked by Pharmandi before it appears in the public listings.','أول إعلان من أي شركة جديدة بتراجعه فارماندي قبل ما يظهر في القوائم العامة.','Die erste Anzeige einer neuen Firma pr\u00fcft Pharmandi, bevor sie in den \u00f6ffentlichen Listen erscheint.','Il primo annuncio di una nuova azienda viene controllato da Pharmandi prima di apparire negli elenchi pubblici.');
+  if(pn) pn.textContent=pick(0,'Every ad is checked by Pharmandi before it appears in the public listings.','كل إعلان بتراجعه فارماندي قبل ما يظهر في القوائم العامة.','Jede Anzeige pr\u00fcft Pharmandi, bevor sie in den \u00f6ffentlichen Listen erscheint.','Ogni annuncio viene controllato da Pharmandi prima di apparire negli elenchi pubblici.');
   postadDlg.showModal();
 });
 document.getElementById('postad-form').addEventListener('submit', function(e){
@@ -4542,7 +4542,7 @@ for(var sb=0;sb<sellBtns.length;sb++) sellBtns[sb].addEventListener('click', fun
   document.getElementById('sell-form').style.display='block';
   document.getElementById('sell-done').style.display='none'; fillAdCompany('sl-company');
   var sn=document.getElementById('sl-company-note');
-  if(sn) sn.textContent=pick(0,'A new company\'s first ad is checked by Pharmandi before it appears in the public listings.','أول إعلان من أي شركة جديدة بتراجعه فارماندي قبل ما يظهر في القوائم العامة.','Die erste Anzeige einer neuen Firma pr\u00fcft Pharmandi, bevor sie in den \u00f6ffentlichen Listen erscheint.','Il primo annuncio di una nuova azienda viene controllato da Pharmandi prima di apparire negli elenchi pubblici.');
+  if(sn) sn.textContent=pick(0,'Every ad is checked by Pharmandi before it appears in the public listings.','كل إعلان بتراجعه فارماندي قبل ما يظهر في القوائم العامة.','Jede Anzeige pr\u00fcft Pharmandi, bevor sie in den \u00f6ffentlichen Listen erscheint.','Ogni annuncio viene controllato da Pharmandi prima di apparire negli elenchi pubblici.');
   sellDlg.showModal();
 });
 document.getElementById('sell-form').addEventListener('submit', function(e){
