@@ -5722,7 +5722,7 @@ showView();
       ad.company=company; ad.companyKey=company.toLowerCase(); ad.day=day; ad.ts=fs.serverTimestamp();
       var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'ads'));
       b.set(ref,ad);
-      b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(1)},{merge:true});
+      b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(1),ad:ref.id},{merge:true});
       b.set(fs.doc(db,'counters','adDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
       b.set(fs.doc(db,'adCounters',ref.id),{uid:uid,day:day});
       b.set(fs.doc(db,'counters','lastAd_'+uid),{ts:fs.serverTimestamp()},{merge:true});
@@ -5748,10 +5748,10 @@ showView();
       // pending, so re-saving an ad that is already published no longer decrements it again.
       var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:'';
       var b=fs.writeBatch(db); b.update(fs.doc(db,'ads',id),{status:st});
-      if(was==='pending' && st!=='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1)},{merge:true});
+      if(was==='pending' && st!=='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true});
       BE.auditAppend(b,st==='published'?'ad.approve':'ad.reject',id,was,st);
       await b.commit(); },
-    deleteAd:async function(id,wasPending){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(wasPending) b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1)},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
+    deleteAd:async function(id,wasPending){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(wasPending) b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
     deleteRecord:async function(col,id){ if(col!=='applications'&&col!=='requests') return Promise.reject();
       var d=await fs.getDoc(fs.doc(db,col,id)); var b=fs.writeBatch(db); b.delete(fs.doc(db,col,id));
       BE.auditAppend(b,col==='applications'?'application.delete':'request.delete',id,d.exists()?JSON.stringify(d.data()).slice(0,200):'','deleted');
