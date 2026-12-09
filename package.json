@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-site.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "verify-backup": "node scripts/verify-backup.mjs",
+    "check-restore-env": "node scripts/check-restore-env.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",
