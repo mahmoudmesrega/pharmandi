@@ -1229,6 +1229,53 @@
 .cvb-leg b{margin-inline-start:auto}
 @media (max-width:640px){.cvb-row{grid-template-columns:92px 1fr 42px;gap:8px}.cvb-lbl{font-size:12.5px}.cvb-leg{grid-template-columns:1fr 1fr}}
 </style>
+<style>
+  #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
+  #ad-view-dlg .adv-in{width:min(720px,94vw);max-height:calc(100dvh - 16px);display:flex;flex-direction:column;overflow:hidden}
+  #ad-view-dlg .adv-in>h3{flex:0 0 auto}
+  #adv-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  #ad-view-dlg .adv-in p{margin:0 0 8px}
+  .adv-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:4px 0 14px}
+  .adv-gallery img{width:100%;height:104px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--teal-soft)}
+  .adv-kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:12px 0;padding:12px 14px;background:var(--teal-soft);border-radius:12px}
+  .adv-kv dt{font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);align-self:center}
+  .adv-kv dd{margin:0;font-size:.92rem;font-weight:600;color:var(--ink)}
+  .adv-desc{white-space:pre-wrap;line-height:1.65;margin:6px 0 4px;color:var(--ink)}
+  .adv-acts{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto;position:sticky;bottom:0;margin:12px 0 0;padding:10px 0 2px;background:var(--surface);border-top:1px solid var(--line)}
+  .adv-acts .btn{flex:1 1 130px;justify-content:center}
+</style>
+<style>
+  /* Two rectangles in the reference indigo, with the Pharmandi mark tiled behind in white at 12%. */
+  #cvs .sec-head{margin-bottom:12px}
+  #cvs .cv-sq{display:flex;justify-content:center;align-items:stretch;gap:18px;margin:0 0 18px}
+  #cvs .cv-sq-t{position:relative;overflow:hidden;flex:0 0 236px;width:236px;height:104px;display:flex;align-items:center;justify-content:center;gap:12px;
+    text-decoration:none;background-color:#383da2;color:#fff;border:1px solid #2c3190;border-radius:16px;
+    box-shadow:0 6px 18px rgba(33,34,99,.08);
+    transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+  #cvs .cv-sq-t::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;filter:brightness(0) invert(1);
+    background-image:url("mark-gear-p-navy.png");background-repeat:repeat;background-size:54px 54px;
+    background-position:center}
+  #cvs .cv-sq-t:hover{background-color:#2f3490;border-color:#262b7d;transform:translateY(-2px);box-shadow:0 12px 24px rgba(33,34,99,.22)}
+  #cvs .cv-sq-t:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #cvs .cv-sq-t .ic{position:relative;display:flex;flex:none;color:#fff}
+  #cvs .cv-sq-t .lb{position:relative;font-size:.95rem;font-weight:800;line-height:1.2;white-space:nowrap;color:#fff}
+  #cvs .cv-sq-t .ar-t{display:none}
+  [dir="rtl"] #cvs .cv-sq-t .ar-t{display:inline}
+  [dir="rtl"] #cvs .cv-sq-t .en-t{display:none}
+  @media(max-width:560px){
+    #cvs .sec-head{margin-bottom:10px}
+    #cvs .cv-sq{gap:12px;margin:0 0 16px}
+    #cvs .cv-sq-t{flex:1 1 0;width:auto;min-width:0;height:86px;gap:8px;border-radius:14px}
+    #cvs .cv-sq-t .ic svg{width:22px;height:22px}
+    #cvs .cv-sq-t .lb{font-size:.78rem}
+  }
+  /* Admin CV list: one header per status group */
+  #cvs .cv-admin-group{margin:0 0 20px}
+  #cvs .cv-admin-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+  #cvs .cv-admin-n{font-size:.8rem;font-weight:800;color:var(--ink-2)}
+  #cvs .cv-admin-sub{font-size:.78rem;color:var(--ink-2)}
+  #owner .od-sub.cv-open-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
 </head>
 <body>
 
@@ -1577,6 +1624,18 @@
         </div>
         <button class="btn" type="button" id="cv-open"><span data-i18n="cvs_add">Add your CV</span> +</button>
       </div>
+
+      <!-- TWO WAYS IN FROM THE CV PAGE: add a CV, or open the HR emails -->
+      <div class="cv-sq">
+        <a href="#cvs" id="cv-sq-upload" class="cv-sq-t">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11.5v5M9.5 14h5"/></svg></span>
+          <span class="lb" data-i18n="cvs_add">Add your CV</span>
+        </a>
+        <a href="#companies" id="cv-sq-hr" class="cv-sq-t">
+          <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.2 6.6 12 12.6l8.8-6"/></svg></span>
+          <span class="lb"><span class="en-t">HR Emails</span><span class="ar-t">إيميلات الموارد البشرية</span></span>
+        </a>
+      </div>
       <div id="cv-mine" class="cv-mine" style="display:none"></div>
       <div class="cv-layout">
         <aside class="api-filters cv-side" id="cv-side">
@@ -1685,7 +1744,7 @@
   <div class="admin-list" id="published-list"></div>
   <h4 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h4>
   <div class="admin-list" id="apps-list"></div>
-  <h4 class="od-sub"><span data-i18n="own_cvs">CVs from candidates</span> <span class="status-badge status-pending" id="cvs-count">0</span></h4>
+  <h4 class="od-sub cv-open-row"><span data-i18n="own_cvs">CVs from candidates</span> <span class="status-badge status-pending" id="cvs-count">0</span> <a class="btn ghost small" href="#cvs" data-i18n="cvs_open_admin">Open the CVs page</a></h4>
   <div class="admin-list" id="cvs-admin"></div>
   <h4 class="od-sub"><span data-i18n="own_reqs">Quote requests</span> <span class="status-badge status-pending" id="reqs-count">0</span></h4>
   <div class="admin-list" id="reqs-list"></div>
@@ -1985,6 +2044,20 @@
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
     </form>
     <div class="done-msg" id="cv-done" style="margin-top:16px;display:none"></div>
+  </div>
+</dialog>
+
+<!-- ADMIN: THE FULL AD, AS IT WILL APPEAR WHEN PUBLISHED -->
+<dialog id="ad-view-dlg" aria-labelledby="adv-h">
+  <div class="dlg-in adv-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="adv-h">—</h3>
+    <div id="adv-body"></div>
+    <div class="row adv-acts">
+      <button class="btn success" type="button" id="adv-approve"></button>
+      <button class="btn danger" type="button" id="adv-reject"></button>
+      <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
+    </div>
   </div>
 </dialog>
 
@@ -4257,6 +4330,61 @@ function showMfrCard(key, variant){
 }
 renderApis();
 /* ================= APPROVALS PANEL ================= */
+// The submitted date comes from the ad's own ts: a Firestore timestamp once the backend is on,
+// a millisecond number on a device-only post. A missing or unreadable value prints nothing
+// rather than a made-up date.
+function advTs(ts){
+  var d=null;
+  try{
+    if(typeof ts==='number') d=new Date(ts);
+    else if(typeof ts==='string') d=new Date(ts);
+    else if(ts&&ts.toDate) d=ts.toDate();
+    else if(ts&&typeof ts.seconds==='number') d=new Date(ts.seconds*1000);
+    else if(ts&&ts.toMillis) d=new Date(ts.toMillis());
+  }catch(e){ d=null; }
+  if(!d||isNaN(d.getTime())) return '';
+  var loc=(typeof LANG!=='undefined'&&LANG==='ar')?'ar-EG':'en-GB';
+  try{ return d.toLocaleString(loc,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return d.toISOString().slice(0,16).replace('T',' '); }
+}
+// The category and type are stored as the option values of the site's own selects, so the label
+// comes back through the same option text in the current language.
+function advOptLabel(selId,val){
+  var sel=document.getElementById(selId); if(!sel||!val) return val?String(val):'';
+  var o=sel.querySelector('option[value="'+String(val).replace(/"/g,'')+'"]');
+  return o?o.textContent.trim():String(val);
+}
+function openAdView(id){
+  var a=null; userAds.forEach(function(x){ if(sid(x,id)) a=x; });
+  if(!a) return;
+  var kindLbl = a.kind==='job' ? t('job_label') : t('machine_label');
+  var rows='';
+  function kv(k,v,html){ if(!v) return; rows+='<dt>'+esc(k)+'</dt><dd>'+(html||esc(v))+'</dd>'; }
+  kv(t('adv_cat'), a.kind==='job' ? advOptLabel('pa-cat',a.cat) : advOptLabel('sl-cat',a.cat));
+  kv(t('adv_type'), a.kind==='job' ? advOptLabel('pa-emp',a.emp) : advOptLabel('sl-cond',a.cond));
+  kv(t('adv_loc'), a.location);
+  kv(t('adv_price'), (typeof a.price==='number'&&isFinite(a.price)&&a.price>0) ? fmtMoney(a.price,a.cur) : '');
+  kv(t('adv_contact'), a.contact, '<span dir="ltr" style="unicode-bidi:isolate">'+esc(a.contact)+'</span>');
+  kv(t('adv_submitted'), advTs(a.ts));
+  var imgs=(a.images||[]).filter(function(u){ return !!u; });
+  if(a.logo && imgs.indexOf(a.logo)<0) imgs=[a.logo].concat(imgs);
+  var gal = imgs.length ? '<div class="adv-gallery">'+imgs.map(function(u){ return '<img src="'+esc(u)+'" alt="" />'; }).join('')+'</div>' : '';
+  var badges='<span class="pill">'+esc(kindLbl)+'</span>';
+  if(a.kind==='machine') badges+='<span class="badge '+(a.cond==='new'?'new':'used')+'">'+esc(a.cond==='new'?t('mkt_new'):t('mkt_used'))+'</span>';
+  document.getElementById('adv-h').textContent=t('adv_h')+' \u00b7 '+kindLbl;
+  document.getElementById('adv-body').innerHTML =
+    gal+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 8px">'+badges+'<span class="status-badge status-pending">'+t('pending_badge')+'</span></div>'+
+    '<h4 style="margin:0 0 4px;font-size:1.15rem">'+esc(a.title)+'</h4>'+
+    '<p class="mini" style="margin:0 0 10px"><b>'+esc(a.company)+'</b></p>'+
+    '<dl class="adv-kv">'+rows+'</dl>'+
+    '<div class="adv-desc" dir="auto">'+esc(a.desc)+'</div>';
+  var ap=document.getElementById('adv-approve'), rj=document.getElementById('adv-reject');
+  ap.textContent=t('approve'); rj.textContent=t('reject');
+  ap.onclick=function(){ var aid=a.id; adViewDlg.close(); approveAd(aid); };
+  rj.onclick=function(){ var aid=a.id; adViewDlg.close(); rejectAd(aid); };
+  adViewDlg.showModal();
+}
 function renderApprovals(){
   var pl=document.getElementById('pending-list'); if(!pl) return; if(window.updateBell) updateBell();
   var pub=document.getElementById('published-list');
@@ -4267,7 +4395,7 @@ function renderApprovals(){
     pl.innerHTML=pending.map(function(a){
       var kindLbl = a.kind==='job'?t('job_label'):t('machine_label')+(a.cond?' · '+(a.cond==='new'?t('mkt_new'):t('mkt_used')):'');
       var priceTxt = a.kind==='machine'&&(typeof a.price==='number'&&isFinite(a.price)&&a.price>0) ? ' · '+fmtUSD(a.price) : '';
-      return '<div class="admin-card"><div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="status-badge status-pending">'+t('pending_badge')+'</span><span class="pill">'+kindLbl+priceTxt+'</span></div><h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+' · '+esc(a.contact)+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small success" data-approve="'+a.id+'">'+t('approve')+'</button><button class="btn small danger" data-reject="'+a.id+'">'+t('reject')+'</button></div></div>';
+      return '<div class="admin-card"><div style="flex:1;min-width:220px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="status-badge status-pending">'+t('pending_badge')+'</span><span class="pill">'+kindLbl+priceTxt+'</span></div><h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+' · '+esc(a.contact)+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small" data-view="'+a.id+'">'+t('adv_view')+'</button></div></div>';
     }).join('');
   }
   // published management: seeds + user published
@@ -4282,8 +4410,7 @@ function renderApprovals(){
   if(!pubHtml) pubHtml='<p class="empty-note">'+t('no_published')+'</p>';
   if(pub) pub.innerHTML=pubHtml;
   // wire buttons
-  var ap=pl.querySelectorAll('[data-approve]'); for(var i=0;i<ap.length;i++) ap[i].addEventListener('click',function(){ approveAd(this.getAttribute('data-approve')); });
-  var rj=pl.querySelectorAll('[data-reject]'); for(var j=0;j<rj.length;j++) rj[j].addEventListener('click',function(){ rejectAd(this.getAttribute('data-reject')); });
+  var vw=pl.querySelectorAll('[data-view]'); for(var i=0;i<vw.length;i++) vw[i].addEventListener('click',function(){ openAdView(this.getAttribute('data-view')); });
   if(pub){ var rs=pub.querySelectorAll('[data-remove-seed]'); for(var k=0;k<rs.length;k++) rs[k].addEventListener('click',function(){ removedSeed[this.getAttribute('data-remove-seed')]=true; renderFeatured(); renderMarket(); renderJobs(); renderApprovals(); });
     var ru=pub.querySelectorAll('[data-remove-user]'); for(var l=0;l<ru.length;l++) ru[l].addEventListener('click',function(){ removeUserAd(this.getAttribute('data-remove-user')); }); }
 }
@@ -4343,7 +4470,7 @@ function wireDialog(id){
   d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
   return d;
 }
-var cvDlg=wireDialog('cv-dlg'), planLockDlg=wireDialog('plan-lock-dlg'), signinDlg=wireDialog('signin-dlg'), ownerDlg=wireDialog('owner-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), sellDlg=wireDialog('sell-dlg');
+var adViewDlg=wireDialog('ad-view-dlg'), cvDlg=wireDialog('cv-dlg'), planLockDlg=wireDialog('plan-lock-dlg'), signinDlg=wireDialog('signin-dlg'), ownerDlg=wireDialog('owner-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), sellDlg=wireDialog('sell-dlg');
 var JOBCATS=[
   {v:'doctor',en:'Doctor / Pharmacist',ar:'طبيب / صيدلي',de:'Arzt / Apotheker'},
   {v:'technician',en:'Technician',ar:'فني',de:'Techniker'},
@@ -4460,7 +4587,7 @@ document.getElementById('postad-form').addEventListener('submit', function(e){
   e.preventDefault();
   if(needVerifyEmail()) return;
   var company=document.getElementById('pa-company').value.trim();
-  var ad={id:adSeq++, kind:'job', company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cat:document.getElementById('pa-cat').value, emp:document.getElementById('pa-emp').value, logo:pjLogo, cond:null, price:null, status: isVerified(company)?'published':'pending'};
+  var ad={id:adSeq++, ts:Date.now(), kind:'job', company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cat:document.getElementById('pa-cat').value, emp:document.getElementById('pa-emp').value, logo:pjLogo, cond:null, price:null, status: isVerified(company)?'published':'pending'};
   ad.owner=ACCT?ACCT.email:'';
   var m=document.getElementById('postad-done'); m.style.display='block';
   if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id;
@@ -4552,7 +4679,7 @@ document.getElementById('sell-form').addEventListener('submit', function(e){
   var err=document.getElementById('sl-photo-err'), m=document.getElementById('sell-done');
   err.textContent='';
   var pr=document.getElementById('sl-price').value, company=document.getElementById('sl-company').value.trim();
-  var ad={id:adSeq++, kind:'machine', section:(document.getElementById('sl-section')||{}).value||'', cat:document.getElementById('sl-cat').value, cond:document.getElementById('sl-cond').value, company:company, contact:document.getElementById('sl-contact').value.trim(), title:document.getElementById('sl-title').value.trim(), desc:document.getElementById('sl-desc').value.trim(), location:document.getElementById('sl-location').value.trim(), price:pr?+pr:null, cur:document.getElementById('sl-cur').value, images:slImgs.slice(), logo:null, status: isVerified(company)?'published':'pending', owner:ACCT?ACCT.email:''};
+  var ad={id:adSeq++, ts:Date.now(), kind:'machine', section:(document.getElementById('sl-section')||{}).value||'', cat:document.getElementById('sl-cat').value, cond:document.getElementById('sl-cond').value, company:company, contact:document.getElementById('sl-contact').value.trim(), title:document.getElementById('sl-title').value.trim(), desc:document.getElementById('sl-desc').value.trim(), location:document.getElementById('sl-location').value.trim(), price:pr?+pr:null, cur:document.getElementById('sl-cur').value, images:slImgs.slice(), logo:null, status: isVerified(company)?'published':'pending', owner:ACCT?ACCT.email:''};
   m.style.display='block';
   var self=this;
   if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id;
@@ -4580,7 +4707,6 @@ function buySrc(brand, model){
   return (a && a.by==='agent' && a.name) ? a : null;
 }
 function openBuy(brand, model, url){
-  if(!hasPaidPlan()){ showPlanLock('buy'); return; }
   document.getElementById('buy-title').textContent = LANG==='ar' ? arModel(model)+' — '+(BRAND_AR[brand]||brand) : model+' — '+brand;
   var ag=buySrc(brand, model), srcEl=document.getElementById('buy-src');
   if(srcEl){
@@ -4742,7 +4868,14 @@ function canSeeApis(){ if(SUBS_PAUSED) return true; return myAcct().plan==='plus
 function cvViewer(){
   // Subscriptions are paused: a verified company reads approved CVs without a plan.
   var a=myAcct();
-  return {ok:!!a.verified, plan:a.plan, company:a.company};
+  // The admin sees the same list a verified company sees, plus the pending and rejected rows.
+  // ownerMode is the site's own admin flag and it is set in exactly two places: BE.isAdmin(uid),
+  // which is admins/<uid> exists AND the email is verified, the same test the rules' isAdmin()
+  // makes, and the admin passcode sign-in. It never reads the account row's verified field, so an
+  // admin does not need to be a verified company. The rules still decide every read, so a
+  // non-admin who flipped this flag in the console would get a refused query and no records.
+  var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
+  return {ok:(!!a.verified)||admin, plan:a.plan, company:a.company, admin:admin};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';
@@ -4866,9 +4999,27 @@ function renderCvs(){
     if(cvF.exp && c.exp!==cvF.exp) return false;
     return true;
   });
+  if(v.admin){
+    // One header per status group, then that group's cards: approved, waiting, rejected. The badge
+    // and the "no company sees this" line belong to the group, not to every card inside it.
+    var groups={approved:[],pending:[],rejected:[]};
+    list.forEach(function(c){ var st=c.status||'pending'; (groups[st]||(groups[st]=[])).push(c); });
+    var html='<p class="mini" style="margin:0 0 14px">'+esc(t('cvs_admin_note'))+'</p>';
+    ['approved','pending','rejected'].forEach(function(st){
+      var g=groups[st]; if(!g||!g.length) return;
+      var badge='<span class="status-badge '+(st==='approved'?'status-ok':(st==='rejected'?'status-no':'status-pending'))+'">'+esc(t('cv_badge_'+st))+'</span>';
+      var sub = st==='approved' ? '' : '<span class="cv-admin-sub">'+esc(t(st==='rejected'?'cvs_admin_rejected_note':'cvs_admin_pending_note'))+'</span>';
+      html+='<section class="cv-admin-group"><div class="cv-admin-head">'+badge+'<span class="cv-admin-n">'+g.length+'</span>'+sub+'</div>'+g.map(cvCard).join('')+'</section>';
+    });
+    cnt.textContent=cvCountTxt(list.length);
+    box.innerHTML = list.length ? html : '<p class="empty-note">'+esc(t('cvs_empty_all'))+'</p>';
+    return;
+  }
   cnt.textContent=cvCountTxt(list.length);
   box.innerHTML = list.length ? list.map(cvCard).join('') : '<p class="empty-note">'+esc(CVS.length?t('cvs_empty'):t('cvs_empty_all'))+'</p>';
 }
+// Every card in the admin list is the company card, unchanged, so an approved CV looks exactly
+// like what a verified company gets. The status is carried by the group header above the cards.
 function cvStatsRender(){
   var wrap=document.getElementById('cv-stats-wrap'), box=document.getElementById('cv-stats');
   if(!wrap||!box) return;
@@ -4904,8 +5055,23 @@ function cvStatsRender(){
   var fix=document.getElementById('cv-stats-fix');
   if(fix) fix.onclick=function(){ cvStatsRecalc(fix); };
 }
+function cvStatCounts(){
+  var counts={}; CVSTATS.forEach(function(q){ counts[q.v]=0; });
+  (CVS||[]).forEach(function(c){ if((c.status||'pending')!=='approved') return; if(counts.hasOwnProperty(c.qual)) counts[c.qual]++; });
+  return counts;
+}
 function cvStatsLoad(tries){
   tries = tries||0;
+  // Anyone allowed to read the records gets the numbers counted from the records themselves, so
+  // the counter can never disagree with the list under it. A visitor who may not read CVs keeps
+  // the public counter, which is the only number the rules let them have.
+  var v=cvViewer();
+  if(v.ok && CVS && CVS.length){
+    var counts=cvStatCounts();
+    window.CVSTATS_CACHE=Object.keys(counts).map(function(k){ return {id:k,n:counts[k]}; });
+    cvStatsRender();
+    return;
+  }
   if(!(BE&&BE.getCvStats)){
     window.CVSTATS_CACHE=[]; cvStatsRender();
     if(tries<24) setTimeout(function(){ cvStatsLoad(tries+1); },500);
@@ -4913,10 +5079,20 @@ function cvStatsLoad(tries){
   }
   BE.getCvStats().then(function(l){ window.CVSTATS_CACHE=l||[]; cvStatsRender(); }).catch(function(){ window.CVSTATS_CACHE=[]; cvStatsRender(); });
 }
+// After an approval, a rejection or a removal the public counter is rewritten from the records,
+// so the number a visitor sees stays exact instead of drifting on every decision.
+function cvStatsSync(){
+  if(!(ownerMode && BE && BE.listCvsAll && BE.setCvStats)) return Promise.resolve();
+  return BE.listCvsAll().then(function(l){ CVS=l||CVS; var counts=cvStatCounts();
+    return BE.setCvStats(counts).then(function(){
+      window.CVSTATS_CACHE=Object.keys(counts).map(function(k){ return {id:k,n:counts[k]}; });
+      cvStatsRender(); });
+  }).catch(function(){});
+}
 function cvStatsRecalc(btn){
   if(btn) btn.disabled=true;
   var counts={}; CVSTATS.forEach(function(q){ counts[q.v]=0; });
-  (CVS||[]).forEach(function(c){ if((c.status||'pending')==='rejected') return; if(counts.hasOwnProperty(c.qual)) counts[c.qual]++; });
+  (CVS||[]).forEach(function(c){ if((c.status||'pending')!=='approved') return; if(counts.hasOwnProperty(c.qual)) counts[c.qual]++; });
   Promise.resolve(BE&&BE.setCvStats?BE.setCvStats(counts):null).then(function(){ if(btn) btn.disabled=false; cvStatsLoad(); }).catch(function(){ if(btn) btn.disabled=false; });
 }
 function cvLoad(){
@@ -4929,7 +5105,7 @@ function cvLoad(){
     if(ownerMode && BE.listCvsAll) p = BE.listCvsAll();
     else if(v.ok) p = BE.listCvs();
     else p = (ACCT&&ACCT.uid&&BE.myCvs) ? BE.myCvs(ACCT.uid) : Promise.resolve([]);
-    p.then(function(l){ CVS=l||[]; cvErr=false; renderCvs(); renderCvAdmin();
+    p.then(function(l){ CVS=l||[]; cvErr=false; renderCvs(); renderCvAdmin(); cvStatsLoad();
       // The file name lives in cvs_private; the owner may read their own. Showing it lets the
       // candidate see which file is actually on file.
       var mine=cvMine();
@@ -4942,7 +5118,7 @@ function cvLoad(){
 
 function cvSetStatus(id,st,btn){
   if(btn) btn.disabled=true;
-  if(BE&&BE.setCvStatus){ BE.setCvStatus(id,st).then(function(){ cvLoad(); }).catch(function(){ if(btn) btn.disabled=false; }); return; }
+  if(BE&&BE.setCvStatus){ BE.setCvStatus(id,st).then(function(){ cvLoad(); cvStatsSync(); }).catch(function(){ if(btn) btn.disabled=false; }); return; }
   var l=cvStore(); for(var i=0;i<l.length;i++){ if(l[i].id===id) l[i].status=st; }
   lsSet('pm_cvs',l); CVS=l; renderCvs(); renderCvAdmin();
 }
@@ -5314,7 +5490,7 @@ document.addEventListener('click', function(e){
   var f=e.target.closest&&e.target.closest('[data-fav]'), c=e.target.closest&&e.target.closest('[data-cart]');
   if(!f&&!c) return;
   if(!ACCT){ openSignin('signin'); return; }
-  if(f) toggleIn('fav',f.getAttribute('data-fav')); else if(!hasPaidPlan()){ showPlanLock('buy'); } else toggleIn('cart',c.getAttribute('data-cart'));
+  if(f) toggleIn('fav',f.getAttribute('data-fav')); else toggleIn('cart',c.getAttribute('data-cart'));
 });
 var userDrawerMode=null;
 function openUserDrawer(mode){
@@ -5686,14 +5862,24 @@ function layLabels(){ var tgs=document.querySelectorAll('.lay-toggle'); for(var 
   var _al=applyLang; applyLang=function(){ _al(); layLabels(); LAYOUTS.forEach(layApply); };
 })();
 
+/* Admin ad view (labels only; the ad's own category and type come from the site's own lists) */
+Object.assign(I18N.en,{adv_view:'View',adv_h:'Ad details',adv_submitted:'Submitted',adv_price:'Price',adv_contact:'Contact',adv_cat:'Category',adv_type:'Type',adv_images:'Images',adv_loc:'Location'});
+Object.assign(I18N.ar,{adv_view:'عرض',adv_h:'تفاصيل الإعلان',adv_submitted:'تاريخ الإرسال',adv_price:'السعر',adv_contact:'التواصل',adv_cat:'التصنيف',adv_type:'النوع',adv_images:'الصور',adv_loc:'الموقع'});
+if(I18N.de) Object.assign(I18N.de,{adv_view:'Ansehen',adv_h:'Anzeigedetails',adv_submitted:'Eingereicht',adv_price:'Preis',adv_contact:'Kontakt',adv_cat:'Kategorie',adv_type:'Art',adv_images:'Bilder',adv_loc:'Standort'});
+if(I18N.it) Object.assign(I18N.it,{adv_view:'Visualizza',adv_h:'Dettagli annuncio',adv_submitted:'Inviato',adv_price:'Prezzo',adv_contact:'Contatto',adv_cat:'Categoria',adv_type:'Tipo',adv_images:'Immagini',adv_loc:'Posizione'});
+Object.assign(I18N.en,{cvs_admin_note:'Admin view: every CV, approved first. A CV waiting or rejected is marked, and no company can see it.',cvs_admin_pending_note:'Waiting: no company sees this CV until you approve it.',cvs_admin_rejected_note:'Rejected: no company sees this CV.',cvs_open_admin:'Open the CVs page'});
+Object.assign(I18N.ar,{cvs_admin_note:'عرض الأدمن: كل السير، الموافق عليها الأول. المعلقة والمرفوضة معلمة ومفيش شركة بتشوفها.',cvs_admin_pending_note:'معلقة: مفيش شركة بتشوف السيرة دي لحد ما توافق عليها.',cvs_admin_rejected_note:'مرفوضة: مفيش شركة بتشوف السيرة دي.',cvs_open_admin:'افتح صفحة السير'});
+if(I18N.de) Object.assign(I18N.de,{cvs_admin_note:'Admin-Ansicht: alle Lebensläufe, genehmigte zuerst. Ausstehende und abgelehnte sind markiert, kein Unternehmen sieht sie.',cvs_admin_pending_note:'Ausstehend: kein Unternehmen sieht diesen Lebenslauf, bis Sie ihn genehmigen.',cvs_admin_rejected_note:'Abgelehnt: kein Unternehmen sieht diesen Lebenslauf.',cvs_open_admin:'Lebensläufe öffnen'});
+if(I18N.it) Object.assign(I18N.it,{cvs_admin_note:'Vista admin: tutti i CV, prima quelli approvati. In attesa e rifiutati sono segnati e nessuna azienda li vede.',cvs_admin_pending_note:'In attesa: nessuna azienda vede questo CV finché non lo approvi.',cvs_admin_rejected_note:'Rifiutato: nessuna azienda vede questo CV.',cvs_open_admin:'Apri la pagina CV'});
+
 /* ================= PLANS ================= */
 var PLANS=[
  {id:'basic',feat:true,
   name:{en:'Basic',ar:'أساسي'},tag:{en:'Request and buy',ar:'اطلب واشتري'},
   aud:{en:'A company that buys machines, spare parts and supplies through the site, and wants its CV on file.',
        ar:'شركة بتشتري ماكينات وقطع غيار ومستلزمات من الموقع، وعايزة سيرتها الذاتية تكون محفوظة.'},
-  list:{en:['Buy in Marketplace and Supplies, and request quotes','Upload your own CV, so verified companies on Premium and Premium Plus can find you','Your company profile with contact details'],
-        ar:['تشتري من السوق والمستلزمات وتطلب عروض سعر','ترفع سيرتك الذاتية، فتشوفها الشركات الموثقة على بريميوم وبريميوم بلس','ملف شركتك وبيانات التواصل']},
+  list:{en:['Upload your own CV, so verified companies on Premium and Premium Plus can find you','Your company profile with contact details'],
+        ar:['ترفع سيرتك الذاتية، فتشوفها الشركات الموثقة على بريميوم وبريميوم بلس','ملف شركتك وبيانات التواصل']},
   note:{en:'Everything else stays closed: publishing, other companies\u2019 CVs and the APIs section.',
         ar:'والباقي مقفول: النشر، وسير الشركات التانية، وقسم APIs.'}},
  {id:'premium',feat:false,
@@ -5712,7 +5898,6 @@ var PLANS=[
   note:{en:'Pharmandi\u2019s team writes and places the ads for you.',ar:'فريق فارمادي بيكتب الإعلانات ويحطها لك.'}}
 ];
 var PLANROWS=[
- {l:{en:'Buy in Marketplace and Supplies, and request quotes',ar:'تشتري من السوق والمستلزمات وتطلب عروض سعر'},v:[true,true,true]},
  {l:{en:'Your company profile with contact details',ar:'ملف شركتك وبيانات التواصل'},v:[true,true,true]},
  {l:{en:'Upload your own CV',ar:'ترفع سيرتك الذاتية'},v:[true,true,true]},
  {l:{en:'Everything on the site open to read (Production, Quality, Supplies)',ar:'كل حاجة على الموقع مفتوحة للقراءة (الإنتاج والجودة والمستلزمات)'},v:[false,true,true]},
@@ -6158,5 +6343,6 @@ function ddRender(){ ddSrc();
   paint(); ddRender();
 })();
 </script>
+<script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); document.getElementById('cv-open').click(); });</script>
 </body>
 </html>
