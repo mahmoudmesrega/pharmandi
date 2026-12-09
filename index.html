@@ -5151,6 +5151,10 @@ var searchInput=document.getElementById('search'), searchBox=document.getElement
 function doSearch(){
   var q=sNorm(searchInput.value);
   if(q.length<2){ searchBox.classList.remove('open'); return; }
+  // The API names arrive with data/suppliers.json, which used to load only when the reader opened
+  // the APIs section, so a cold page could not find an API at all. Pull it on the first search and
+  // run the same query again when it lands.
+  if(!PM_SUP_READY){ loadSuppliers(function(){ if(sNorm(searchInput.value)===q) doSearch(); }); }
   var hits=INDEX.filter(function(x){ if(BE && (x.tag==='Marketplace'||x.tag==='Spare parts'||x.tag==='Supplies')) return false; return x.q.indexOf(q)>-1; }).slice(0,7);
   if(!hits.length){ searchBox.innerHTML='<button type="button">'+t('no_results')+'</button>'; }
   else searchBox.innerHTML=hits.map(function(h,ix){
