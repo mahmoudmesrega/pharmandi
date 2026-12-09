@@ -187,7 +187,7 @@ await expectDeny('PHM-003', 'user cannot give themselves a paid plan', () => set
 await expectDeny('PHM-003', 'user cannot edit their own accounts row', () => setDoc(doc(alice, 'accounts/ALICE'), { plan: 'free' }));
 await expectDeny('PHM-016', 'user cannot write the verified companies list', () => setDoc(doc(alice, 'companies/sigma'), { name: 'Sigma' }));
 await expectDeny('PHM-040', 'admin cannot delete a counter with no audit trail', () => deleteDoc(doc(admin, 'counters/pendingGlobal')));
-await residual('PHM-040b', 'admin delete of a published ad leaves no audit record', () => deleteDoc(doc(admin, 'ads/admindel')));
+await residual('PHM-040b', 'the rules still allow an admin ad delete with no mandatory audit row (the shipped client now writes one)', () => deleteDoc(doc(admin, 'ads/admindel')));
 
 // ---------------- cross-user and cross-company access ----------------
 await expectDeny('AC-1', 'bob cannot read alice profile', () => getDoc(doc(bob, 'users/ALICE')));
@@ -202,6 +202,21 @@ await expectDeny('AC-7', 'verified email is required for a CV application write'
 // ---------------- counter integrity: CV stats ----------------
 await expectDeny('PHM-005', 'user cannot inflate cv_stats directly', () =>
   updateDoc(doc(alice, 'cv_stats/other'), { n: increment(5) }));
+
+// ---------------- PHM-019: admin audit trail ----------------
+const auditRow = (over) => Object.assign({
+  actor: 'ADMIN', action: 'ad.approve', target: 'ads/pend1', before: 'pending', after: 'published', at: serverTimestamp(),
+}, over || {});
+await expectAllow('PHM-019', 'admin can append an audit row', () => setDoc(doc(admin, 'audit/e1'), auditRow()));
+await expectDeny('PHM-019', 'an ordinary user cannot append an audit row', () => setDoc(doc(alice, 'audit/e2'), auditRow({ actor: 'ALICE' })));
+await expectDeny('PHM-019', 'an audit row cannot be forged in another admin name', () => setDoc(doc(admin, 'audit/e3'), auditRow({ actor: 'SOMEONEELSE' })));
+await expectDeny('PHM-019', 'an audit row cannot carry a client timestamp', () => setDoc(doc(admin, 'audit/e4'), auditRow({ at: Timestamp.fromMillis(Date.now()) })));
+await expectDeny('PHM-019', 'an audit row cannot carry extra fields', () => setDoc(doc(admin, 'audit/e5'), auditRow({ note: 'x' })));
+await expectDeny('PHM-019', 'an audit row cannot be edited', () => updateDoc(doc(admin, 'audit/e1'), { after: 'rejected' }));
+await expectDeny('PHM-019', 'an audit row cannot be deleted', () => deleteDoc(doc(admin, 'audit/e1')));
+await expectDeny('PHM-019', 'anonymous cannot read the audit trail', () => getDoc(doc(anon, 'audit/e1')));
+await expectDeny('PHM-019', 'an ordinary user cannot read the audit trail', () => getDoc(doc(alice, 'audit/e1')));
+await expectAllow('PHM-019', 'an admin can read the audit trail', () => getDoc(doc(admin, 'audit/e1')));
 
 await env.cleanup();
 
