@@ -3591,7 +3591,7 @@ function dTxt(s){
 }
 /* Source links: every link must be a real URL. Labels say what the page is (a general register page, not a per-company record). */
 var FDA_DMF_URL='https://www.fda.gov/drugs/drug-master-files-dmfs/list-drug-master-files-dmfs';
-function urlHost(u){ var m=/^https?:\/\/(?:www\.)?([^\/]+)/i.exec(String(u==null?'':u)); return m?m[1]:''; }
+function urlHost(u){ var m=/^(?:https?:\/\/)?(?:www\.)?([^\/]+)/i.exec(String(u==null?'':u).trim()); return m?m[1]:''; }
 function hostIs(u,d){ var h=urlHost(u).toLowerCase().split(':')[0]; return h===d||(h.length>d.length&&h.slice(-(d.length+1))==='.'+d); }
 function srcList(sp){
   var seen={}, out=[];
@@ -3607,8 +3607,8 @@ function srcList(sp){
   return out;
 }
 function srcLab2(u,ar){
-  if(/edqm\.eu\/.*EXPORT_WEB_CEP/.test(u)) return ar?'سجل EDQM (ملف التصدير)':X('EDQM CEP register (data file)');
-  if(/edqm\.eu/.test(u)) return ar?'بحث EDQM (صفحة عامة)':X('EDQM CEP search (general page)');
+  if(hostIs(u,'edqm.eu')&&/\/.*EXPORT_WEB_CEP/.test(u)) return ar?'سجل EDQM (ملف التصدير)':X('EDQM CEP register (data file)');
+  if(hostIs(u,'edqm.eu')) return ar?'بحث EDQM (صفحة عامة)':X('EDQM CEP search (general page)');
   if(hostIs(u,'fda.gov')) return ar?'قائمة DMF من FDA (صفحة عامة)':X('FDA DMF list (general page)');
   var m=u.match(/pharmatek\.co\.uk\/directory\/api\/([^\/?#]+)/); if(m) return 'Pharmatek: '+m[1];
   m=u.match(/pharmaoffer\.com\/api-excipient-supplier\/(?:[^\/?#]+\/)?([^\/?#]+)/); if(m) return 'Pharmaoffer: '+m[1];
@@ -4516,7 +4516,8 @@ function openBuy(brand, model, url){
   }
   var link=document.getElementById('buy-link');
   var href=(ag && ag.site) ? ag.site : url;
-  if(href&&!/^\s*(?:javascript|data|vbscript):/i.test(href)){ link.href=href; link.style.display='inline-flex'; } else { link.style.display='none'; }
+  var hrefOk=false; if(href){ try{ var pu=new URL(href, location.href); hrefOk=(pu.protocol==='http:'||pu.protocol==='https:'); }catch(e){} }
+  if(hrefOk){ link.href=href; link.style.display='inline-flex'; } else { link.style.display='none'; }
   buyDlg.showModal();
 }
 var currentJob=null;
