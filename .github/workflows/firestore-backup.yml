@@ -1,37 +1,87 @@
 name: Firestore backup
+
+# Nightly dump, then prove the dump is good. A separate watchdog run checks the newest dump every
+# morning even if this job never ran at all, which is the failure mode a green job list hides.
+#
+# The `mode` input is a contract with the pharmandi-backup-cron Worker, which dispatches this
+# workflow with `inputs: { mode: "backup" }` when the newest dump is more than 25 hours old. Do not
+# rename or remove it: GitHub rejects a dispatch that sends an input the workflow does not declare
+# (HTTP 422) and the healing path stops without anyone noticing.
+#
+# Restores do not live here: they are in firestore-restore.yml, which refuses production outright.
+
 on:
   schedule:
-    - cron: '23 1 * * *'
+    - cron: '23 1 * * *' # the dump
+    - cron: '41 4 * * *' # the watchdog
   workflow_dispatch:
     inputs:
       mode:
-        default: backup
+        description: 'backup = dump then verify; verify = check the newest dump only'
         type: choice
-        options: [backup, restore]
-      collection:
-        description: collection to restore
+        options: [backup, verify]
+        default: backup
+
 permissions:
   contents: read
   id-token: write
-  issues: write   # PHM-038: a failed backup opens an issue, so a silent failure cannot happen again
+  issues: write # a failed run still opens an issue; the alert below is what reaches a person
+
+env:
+  BACKUP_URL: 'https://pharmandi-backup-receiver.pharmandi9.workers.dev'
+  FIREBASE_PROJECT: pharmandi
+
 jobs:
   backup:
-    if: github.event_name == 'schedule' || inputs.mode == 'backup'
+    if: |
+      (github.event_name == 'schedule' && github.event.schedule == '23 1 * * *') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'verify')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: google-github-actions/auth@v2
         id: gcp
         with:
           workload_identity_provider: 'projects/375769849911/locations/global/workloadIdentityPools/github/providers/pharmandi'
           service_account: 'pharmandi-backup-reader@pharmandi.iam.gserviceaccount.com'
           token_format: access_token
-      - run: node scripts/backup-firestore.mjs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Write the dump to the backup bucket
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
-          BACKUP_URL: 'https://pharmandi-backup-receiver.pharmandi9.workers.dev'
-          FIREBASE_PROJECT: pharmandi
+        run: node scripts/backup-firestore.mjs
+
+      # PHM-011: a dump is not a backup until it has been compared with the database it came from.
+      # This step fails the run when the file is stale, short, or missing a collection, and it alerts
+      # a person before it exits.
+      - name: Prove the dump is complete
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/verify-backup.mjs
+
       # PHM-038 (9 Dec 2026): the 7 December failure left no trace anywhere except the run list.
+      # The issue is the record; the alert is what reaches a person.
+      - name: Tell a person the backup failed
+        if: failure()
+        env:
+          ALERT_SUBJECT: 'Pharmandi: the nightly Firestore backup failed'
+          ALERT_BODY: |
+            The scheduled backup job failed, so the newest good dump is now older than it should be.
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            Next step: read the failing step, then re-run this workflow with mode=backup.
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/alert.mjs
+
       - name: Open an issue when the nightly backup fails
         if: failure()
         uses: actions/github-script@v7
@@ -42,22 +92,47 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: `Nightly Firestore backup failed (${new Date().toISOString().slice(0, 10)})`,
-              body: `The scheduled backup job failed.\n\nRun: ${run}\n\nNothing was written to the backup bucket for this run. Check the job log, then re-run the workflow with mode=backup.`,
+              body: `The scheduled backup job failed, or the dump it wrote did not match the database.\n\nRun: ${run}\n\nCheck the job log, then re-run the workflow with mode=backup.`,
             });
-  restore:
-    if: inputs.mode == 'restore'
+
+  watchdog:
+    if: |
+      (github.event_name == 'schedule' && github.event.schedule == '41 4 * * *') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'verify')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: google-github-actions/auth@v2
         id: gcp
         with:
           workload_identity_provider: 'projects/375769849911/locations/global/workloadIdentityPools/github/providers/pharmandi'
-          service_account: 'pharmandi-restore-writer@pharmandi.iam.gserviceaccount.com'
+          service_account: 'pharmandi-backup-reader@pharmandi.iam.gserviceaccount.com'
           token_format: access_token
-      - run: node scripts/restore-firestore.mjs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Runs whether or not the 01:23 job ran. A dump that stopped arriving, or that stopped carrying
+      # a collection, is caught here within a day and alerts a person.
+      - name: Check the newest dump against the database
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
-          BACKUP_URL: 'https://pharmandi-backup-receiver.pharmandi9.workers.dev'
-          FIREBASE_PROJECT: pharmandi
-          COLLECTION: ${{ inputs.collection }}
+          MAX_AGE_HOURS: '25'
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/verify-backup.mjs
+
+      - name: Tell a person the check itself could not run
+        if: failure()
+        env:
+          ALERT_SUBJECT: 'Pharmandi: the backup watchdog could not run'
+          ALERT_BODY: |
+            The daily backup check failed to run, so nothing has verified the newest dump today.
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/alert.mjs

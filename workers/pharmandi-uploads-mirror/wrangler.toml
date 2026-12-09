@@ -1,0 +1,18 @@
+name = "pharmandi-uploads-mirror"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+
+# Copies every uploaded object into the backups bucket, because R2 object versioning is not
+# available on this account. Prepared, NOT deployed: deploying a Worker needs the owner's word.
+# See R2_OBJECT_BACKUP.md at the repository root.
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[[r2_buckets]]
+binding = "SOURCE"
+bucket_name = "pharmandi-uploads"
+
+[[r2_buckets]]
+binding = "MIRROR"
+bucket_name = "pharmandi-backups"
