@@ -136,7 +136,7 @@ test('a telegram transport posts to the bot API', async () => {
     fake,
   );
   assert.deepEqual(out, [{ transport: 'telegram', ok: true, status: 200 }]);
-  assert.match(calls[0].url, /api\.telegram\.org\/bottok\/sendMessage/);
+  assert.equal(calls[0].url, 'https://api.telegram.org/bottok/sendMessage');
   assert.equal(calls[0].body.chat_id, '42');
 });
 

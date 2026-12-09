@@ -228,7 +228,48 @@ async function main() {
   console.log(JSON.stringify(report, null, 2));
 
   if (process.env.RESTORE_REPORT) {
-    writeFileSync(process.env.RESTORE_REPORT, JSON.stringify(report, null, 2));
+    // The artifact is built from the field list below, not from the in-memory report: what lands
+    // on disk has a shape this file names, and every value is normalised on the way out.
+    const text = (v, max) => String(v ?? '').replace(/[^\x20-\x7E]/g, '').slice(0, max);
+    const count = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+    const sha = String(report.backup.sha256 ?? '');
+    const artifact = {
+      targetProject: text(report.targetProject, 64),
+      sourceProject: text(report.sourceProject, 64),
+      mode: text(report.mode, 16),
+      scope: text(report.scope, 200),
+      scratch: report.scratch ? text(report.scratch, 200) : null,
+      backup: {
+        name: text(report.backup.name, 200),
+        sha256: /^[0-9a-f]{64}$/.test(sha) ? sha : '',
+        takenAt: text(report.backup.takenAt, 40),
+        bytes: count(report.backup.bytes),
+      },
+      startedAt: text(report.startedAt, 40),
+      finishedAt: text(report.finishedAt, 40),
+      verify: text(report.verify, 16),
+      collections: report.collections.map((c) => ({
+        path: text(c.path, 200),
+        targetPath: text(c.targetPath, 200),
+        documents: count(c.documents),
+        written: count(c.written),
+        matched: count(c.matched),
+        mismatches: count(c.mismatches),
+        elapsedMs: count(c.elapsedMs),
+      })),
+      scratchCleanup: report.scratchCleanup
+        ? {
+            removed: count(report.scratchCleanup.removed),
+            left: report.scratchCleanup.left === null ? null : count(report.scratchCleanup.left),
+          }
+        : null,
+      totalDocuments: count(report.totalDocuments),
+      restoredDocuments: count(report.restoredDocuments),
+      mismatches: count(report.mismatches),
+      elapsedMs: count(report.elapsedMs),
+      ok: report.ok === true,
+    };
+    writeFileSync(process.env.RESTORE_REPORT, JSON.stringify(artifact, null, 2) + '\n');
     console.log(`report written to ${process.env.RESTORE_REPORT}`);
   }
 
