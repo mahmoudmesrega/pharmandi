@@ -48,3 +48,26 @@ jobs:
             --project demo-pharmandi \
             --config firebase/firebase.json \
             'echo "rules compiled"'
+
+  rules-tests:
+    name: Firestore rules security tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      # The rules tests need the client SDK and the emulator harness; they are installed here rather
+      # than added to package.json so the deployed site keeps no test dependency.
+      - name: Install the rules test harness
+        working-directory: firebase
+        run: npm install --no-save --no-audit --no-fund --legacy-peer-deps firebase@10.14.1 @firebase/rules-unit-testing@3.0.4 firebase-tools@13.35.1
+      # A rules change that reopens a finding fails here. security-tests.mjs exits non-zero when any
+      # expected denial is allowed; the two accepted admin residuals print but do not fail.
+      - name: Run the security suite
+        working-directory: firebase
+        run: npx firebase emulators:exec --only firestore --project demo-pharmandi --config firebase.json "node security-tests.mjs"
