@@ -5803,11 +5803,21 @@ showView();
       var company=((pd.exists()&&pd.data().company)||'').trim();
       if(!company) throw new Error('no-company');
       var day=pmDayUTC();
-      ad.company=company; ad.companyKey=company.toLowerCase(); ad.day=day; ad.ts=fs.serverTimestamp();
+      // PHM-042 (9 Dec 2026): the daily cap's window is the UTC day the ad is posted in, and the rules
+      // prove it against the server clock, so the ad carries that day's UTC midnight as a timestamp.
+      // The counter is keyed on the account alone and is read first, because the client has to know
+      // whether the window rolled over: count 1 when it did, previous + 1 when it did not.
+      var dayStart=fs.Timestamp.fromMillis(Date.UTC(parseInt(day.slice(0,4),10),parseInt(day.slice(5,7),10)-1,parseInt(day.slice(8,10),10)));
+      ad.company=company; ad.companyKey=company.toLowerCase(); ad.day=day; ad.dayStart=dayStart; ad.ts=fs.serverTimestamp();
+      var dayRef=fs.doc(db,'counters','adDay_'+uid), dayPrev=null;
+      try{ var ds=await fs.getDoc(dayRef); if(ds.exists()) dayPrev=ds.data(); }catch(e){ dayPrev=null; }
+      var sameWindow=!!(dayPrev&&dayPrev.dayStart&&dayPrev.dayStart.toMillis&&dayPrev.dayStart.toMillis()===dayStart.toMillis());
+      var dayCount=sameWindow?(((dayPrev&&dayPrev.count)||0)+1):1;
+      if(dayCount>20) throw new Error('day-cap');
       var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'ads'));
       b.set(ref,ad);
       b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(1),ad:ref.id},{merge:true});
-      b.set(fs.doc(db,'counters','adDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
+      b.set(dayRef,{count:dayCount,dayStart:dayStart},{merge:true});
       b.set(fs.doc(db,'adCounters',ref.id),{uid:uid,day:day});
       b.set(fs.doc(db,'counters','lastAd_'+uid),{ts:fs.serverTimestamp()},{merge:true});
       // PHM-040 (9 Dec 2026): the ad a company posts leaves one row in the trail, in the same
