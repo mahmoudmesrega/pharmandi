@@ -1,5 +1,14 @@
 import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
+// This test drives the real page against the real Firebase project: the ad it posts lands in
+// production Firestore. It refuses to run unless the operator says so explicitly, because a test
+// that writes to production is the boundary it is supposed to be testing.
+if (process.env.ALLOW_PRODUCTION_WRITES !== '1') {
+  console.error('REFUSED: tests/t26.mjs writes to the production Firestore project (pharmandi). Nothing was written.');
+  console.error('Re-run with ALLOW_PRODUCTION_WRITES=1 only when a real write to production is intended,');
+  console.error('and delete what it creates afterwards.');
+  process.exit(2);
+}
 const base='http://127.0.0.1:8123/';
 async function run(W,H,mobile,port,steps){
   const ch=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--hide-scrollbars','--remote-debugging-port='+port,`--window-size=${W},${H}`,'about:blank'],{stdio:'ignore'});
