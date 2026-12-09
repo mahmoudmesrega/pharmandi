@@ -33,11 +33,16 @@ try{
     const probe=appM.initializeApp(CFG,'appcheck-probe');
     try{
       const pac=acM.initializeAppCheck(probe,{provider:new acM.ReCaptchaEnterpriseProvider(KEY),isTokenAutoRefreshEnabled:false});
-      tok=await Promise.race([
-        acM.getToken(pac).then(t=>{ out('TOKEN OBTAINED in '+(Date.now()-t0)+' ms: length '+t.token.length+', starts '+t.token.slice(0,24)+'…, expires '+new Date(t.expireTimeMillis).toISOString()); return t; },
-          e=>{ out('NO TOKEN after '+(Date.now()-t0)+' ms: '+((e&&e.code)||'')+' | '+((e&&e.message)||String(e))); return null; }),
-        new Promise(r=>setTimeout(()=>{ out('NO TOKEN: no answer in 5 s'); r(null); },5000))
-      ]);
+      const pr=acM.getToken(pac).then(function(t){ return {ok:true,t:t}; }, function(e){ return {ok:false,e:e}; });
+      const res=await Promise.race([pr, new Promise(function(r){ setTimeout(function(){ r({ok:false,e:{code:'timeout',message:'no answer in 5 s'}}); },5000); })]);
+      if(res.ok){
+        tok=res.t;
+        let exp='(no expiry field on the token result)';
+        try{ const ms=(res.t.expireTimeMillis)||(res.t.expirationTime&&res.t.expirationTime.toMillis&&res.t.expirationTime.toMillis()); if(typeof ms==='number'&&isFinite(ms)) exp=new Date(ms).toISOString(); }catch(e2){}
+        out('TOKEN OBTAINED in '+(Date.now()-t0)+' ms: length '+res.t.token.length+', starts '+res.t.token.slice(0,24)+'…, expires '+exp);
+      } else {
+        out('NO TOKEN after '+(Date.now()-t0)+' ms: '+((res.e&&res.e.code)||'')+' | '+((res.e&&res.e.message)||String(res.e)));
+      }
     }catch(e){ out('NO TOKEN: threw '+((e&&e.code)||'')+' | '+((e&&e.message)||String(e))); }
     try{ await appM.deleteApp(probe); }catch(e){}
   }
