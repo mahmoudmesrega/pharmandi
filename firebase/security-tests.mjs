@@ -60,6 +60,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
   await setDoc(doc(db, 'users/ALICE'), { name: 'Alice', company: 'Acme' });
   await setDoc(doc(db, 'users/CAROL'), { name: 'Carol', company: 'Acme' });
+  await setDoc(doc(db, 'users/DAVE'), { name: 'Dave', company: 'Acme' });
   await setDoc(doc(db, 'users/ALICE/favorites/f1'), { id: 'm:0' });
   await setDoc(doc(db, 'ads/pub1'), { ownerUid: 'ALICE', status: 'published', title: 'Press', company: 'Acme' });
   await setDoc(doc(db, 'ads/pend1'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
@@ -92,6 +93,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
 const anon = env.unauthenticatedContext().firestore();
 const alice = env.authenticatedContext('ALICE', { email_verified: true }).firestore();
 const carol = env.authenticatedContext('CAROL', { email_verified: true }).firestore();
+const dave = env.authenticatedContext('DAVE', { email_verified: true }).firestore();
 const aliceUnverified = env.authenticatedContext('ALICE', { email_verified: false }).firestore();
 const bob = env.authenticatedContext('BOB', { email_verified: true }).firestore();
 const comp = env.authenticatedContext('COMP', { email_verified: true }).firestore();
@@ -276,6 +278,43 @@ await expectDeny('PHM-019', 'an audit row cannot be deleted', () => deleteDoc(do
 await expectDeny('PHM-019', 'anonymous cannot read the audit trail', () => getDoc(doc(anon, 'audit/e1')));
 await expectDeny('PHM-019', 'an ordinary user cannot read the audit trail', () => getDoc(doc(alice, 'audit/e1')));
 await expectAllow('PHM-019', 'an admin can read the audit trail', () => getDoc(doc(admin, 'audit/e1')));
+
+
+// ---------------- the shipped page's own payload (standing rule) ----------------
+// A rules test only counts if it uses the payload the shipped client actually produces. The
+// pending-counter rule was published once with a green suite while the page did not send the ad
+// id, and every real ad post was refused. These two cases read the payload out of the page source
+// instead of trusting a hand-written object.
+const PAGE_SRC = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
+const pagePendingWrites = (() => {
+  const out = [];
+  const re = /fs\.doc\(db,'counters','pendingGlobal'\),\{([^}]*)\}/g;
+  let m;
+  while ((m = re.exec(PAGE_SRC))) out.push(m[1]);
+  return out;
+})();
+
+await expectAllow('PHM-041', 'the shipped page names the ad in every pending counter write', async () => {
+  if (pagePendingWrites.length < 3) throw new Error('page has ' + pagePendingWrites.length + ' pendingGlobal writes, expected 3');
+  for (const w of pagePendingWrites) {
+    if (!/(^|[,{])\s*ad\s*:/.test(w)) throw new Error('a page counter write has no ad field: ' + w.trim());
+  }
+});
+
+// Post using exactly the keys the page's create write uses.
+await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is allowed', async () => {
+  const keys = [...pagePendingWrites[0].matchAll(/([A-Za-z_$][\w$]*)\s*:/g)].map((m) => m[1]);
+  if (!keys.includes('count') || !keys.includes('ad')) throw new Error('page create payload keys: ' + keys.join(','));
+  const payload = {};
+  // the page passes the new ad's own id (ref.id) in the ad field
+  for (const k of keys) payload[k] = k === 'count' ? increment(1) : 'n-page';
+  const b = writeBatch(dave);
+  b.set(doc(dave, 'ads/n-page'), ad({ ownerUid: 'DAVE' }));
+  b.set(doc(dave, 'counters/pendingGlobal'), payload, { merge: true });
+  b.set(doc(dave, 'counters/adDay_DAVE_' + DAY), { count: increment(1) }, { merge: true });
+  b.set(doc(dave, 'counters/lastAd_DAVE'), { ts: serverTimestamp() }, { merge: true });
+  await b.commit();
+});
 
 await env.cleanup();
 
