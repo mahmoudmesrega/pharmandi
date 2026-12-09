@@ -5655,43 +5655,14 @@ window.addEventListener('hashchange', showView);
 showView();
 
 </script>
-<script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'},appCheckKey:'6LfEIUMuAAAAADZD1IpSLhv_LNIZV7Oz3De9oMgz'}};</script>
+<script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
 <script type="module">
 (async function(){
   var cfg=window.PM_FB_CONFIG; if(!cfg) return;
   var B='https://www.gstatic.com/firebasejs/12.19.0/';
   var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
   var app=m[0], au=m[1], fs=m[2];
-  var a=app.initializeApp(cfg.config);
-  // PHM-003 (9 Dec 2026, second build). App Check is registered in the console but NOT enforced.
-  // The 13:19 build registered the provider first and only then asked for a token; when the token
-  // fetch failed (the page's Content-Security-Policy blocks the reCAPTCHA script), Firestore stopped
-  // talking to the backend and the marketplace went blank. This build does it the other way round:
-  // it loads the module, asks a throwaway app for one token inside a 3 s budget, and registers the
-  // provider on the real app only if a token actually came back. No token means no registration, and
-  // then Firestore is exactly what it was before this block existed. Cost when App Check is broken:
-  // up to 3 s later before window.BE exists. Cost when it works: one extra token fetch at start-up.
-  try{
-    var acMod=await Promise.race([
-      import(B+'firebase-app-check.js').catch(function(){ return null; }),
-      new Promise(function(r){ setTimeout(function(){ r(null); }, 2000); })
-    ]);
-    var tok=null;
-    if(acMod && acMod.initializeAppCheck && cfg.appCheckKey){
-      var probe=null;
-      try{
-        probe=app.initializeApp(cfg.config,'appcheck-probe');
-        var pac=acMod.initializeAppCheck(probe,{ provider:new acMod.ReCaptchaEnterpriseProvider(cfg.appCheckKey), isTokenAutoRefreshEnabled:false });
-        tok=await Promise.race([acMod.getToken(pac).catch(function(){ return null; }), new Promise(function(r){ setTimeout(function(){ r(null); },3000); })]);
-      }catch(e){ tok=null; }
-      if(probe && app.deleteApp){ try{ await app.deleteApp(probe); }catch(e){} }
-    }
-    if(tok && tok.token){
-      acMod.initializeAppCheck(a,{ provider:new acMod.ReCaptchaEnterpriseProvider(cfg.appCheckKey), isTokenAutoRefreshEnabled:true });
-      window.PM_APPCHECK='on';
-    } else { window.PM_APPCHECK='skipped'; }
-  }catch(e){ window.PM_APPCHECK='failed'; }
-  var auth=au.getAuth(a), db=fs.getFirestore(a);
+  var a=app.initializeApp(cfg.config), auth=au.getAuth(a), db=fs.getFirestore(a);
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
   window.BE={
