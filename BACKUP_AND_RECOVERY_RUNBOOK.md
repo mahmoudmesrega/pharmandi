@@ -85,3 +85,43 @@ Three things above were wrong or missing. Read these before acting on anything i
    rate. Record the drill result as "mechanism proven, RTO unmeasured at scale", and make the
    measurement meaningful with a seeded staging database of at least 10,000 documents across the real
    collections, restored and timed per collection.
+
+## The drill result, 9 December 2026
+
+This supersedes item 1 of the corrections above, which was true when it was written and is not true
+now. The restore service account exists, the workload identity binding exists, and the restore has
+been run end to end against staging.
+
+- Run 48388176580 on `main` at `db4a69b`: guard job success, restore job success, 35s for the job.
+- Inputs: `target_project=pharmandi-staging`, `scope=all`, `confirm=restore pharmandi-staging all`.
+- Source: `firestore-2026-12-09T12-53-33-567Z.json.gz`, 2,203 bytes, sha256 `6a62518c...`.
+- Result: 10 collections, 32 of 32 documents written, 32 matched, 0 mismatches, 24.096s of script
+  wall clock, per-collection timings in the artifact `restore-report-pharmandi-staging-all`, kept on
+  the run for 90 days.
+
+So the credential exchange, the guards, the write, the read-back and the report are all proven. The
+recovery time is not: 32 documents is a mechanism test, not a capacity test. Keep recording it as
+"mechanism proven, RTO unmeasured at scale" until someone seeds staging with at least 10,000 documents
+and times a restore of that.
+
+The staging copy was deleted after the counts were recorded, because it held real candidates' CV
+documents in `cvs` and `cvs_private`. Staging is empty again: ten collections before, none after, with
+the `(default)` database left in place. A drill that leaves production data sitting in a second
+database is a privacy incident waiting for a quiet week.
+
+Also corrected: the 7 December runs (47881753989 failed, 47882261383 succeeded) did run the restore
+job of that day, and that job hardcoded `FIREBASE_PROJECT: pharmandi`, so they targeted production.
+They wrote a scratch `_restore_<stamp>` collection, compared it, and deleted it; production has no
+`_restore_*` collection today. The point of `firestore-restore.yml` is that no restore can be aimed at
+production again.
+
+## Two cautions when granting the restore identity
+
+1. **The Grant access dialog on a service account pre-fills `Service Account Admin`.** Add the
+   principal, then change the role before saving. The role a workload identity binding needs is
+   `Workload Identity User`. Saving the default grants administration of the service account itself.
+2. **The workload identity binding is repository-scoped, not branch-scoped.** It is granted to the
+   `principalSet` for `attribute.repository/mahmoudmesrega/pharmandi`, so any workflow run in that
+   repository can impersonate `pharmandi-restore-writer`. That account can write to
+   `pharmandi-staging` and nothing else, which is what keeps the blast radius small. Do not add a
+   production grant to it to "make a drill easier".
