@@ -4692,7 +4692,7 @@ function myAcct(){
   return {plan:(a&&a.plan)||'free', verified:!!(a&&a.verified===true), company:(a&&a.company)||''};
 }
 function hasPaidPlan(){ var p=myAcct().plan; return p==='basic'||p==='premium'||p==='plus'; }
-function canSeeApis(){ return myAcct().plan==='plus'; }
+function canSeeApis(){ if(SUBS_PAUSED) return true; return myAcct().plan==='plus'; }
 function cvViewer(){
   // Subscriptions are paused: a verified company reads approved CVs without a plan.
   var a=myAcct();
