@@ -1185,8 +1185,6 @@
   .cv-as-cards .cv-av{width:64px;height:64px;font-size:1.25rem}
   .cv-as-cards .cv-body{width:100%;display:flex;flex-direction:column;flex:1}
   .cv-as-cards .cv-act{margin-top:auto}
-  .cv-photo{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-  .cv-photo-prev{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
   /* RTL: the text block follows the page direction, not the direction of its own words, so a
      Latin name still sits beside the avatar on the right; and in the stacked list the actions go
      to the far end of the row instead of under the text. The phone keeps them under the text
@@ -2068,15 +2066,6 @@
         <span class="mini" id="cv-file-name" style="font-weight:700"></span>
         <button class="btn ghost small" type="button" id="cv-file-clear" style="display:none" data-i18n="pj_remove">Remove</button>
         <span class="mini" id="cv-file-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
-      </div>
-      <label data-i18n="cvs_photo">Your photo (optional)</label>
-      <div class="up-box">
-        <label class="btn ghost up-btn" for="cv-photo"><span data-i18n="cvs_photo_choose">Choose a photo</span></label>
-        <input id="cv-photo" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" />
-        <img id="cv-photo-prev" class="cv-photo-prev" style="display:none" alt="" />
-        <span class="mini" id="cv-photo-name" style="font-weight:700"></span>
-        <button class="btn ghost small" type="button" id="cv-photo-clear" style="display:none" data-i18n="pj_remove">Remove</button>
-        <span class="mini" id="cv-photo-note" data-i18n="cvs_photo_hint">JPG, PNG or WebP, up to 500 KB. Optional, and only companies that can open your CV see it.</span>
       </div>
       <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only companies verified by Pharmandi on Premium or Premium Plus. Nobody else can open it, not the public and not other plans. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we delete the entry and the file.</p>
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
@@ -4869,13 +4858,11 @@ var CVEXP=[
   {v:'10',en:'More than 10 years',ar:'أكتر من 10 سنين'}
 ];
 var CVVIEWS=['list','2','3','4'];
-// A photo lives inside the CV record itself, so its size is capped before it can reach the record.
-var CV_PHOTO_MAX=500*1024;
-var CVS=[], cvF={gov:'',qual:'',exp:''}, cvErr=false, cvFile=null, cvPhoto=null, cvView=(function(){ try{ var v=lsGet('pm_cvview','list'); return CVVIEWS.indexOf(v)>=0?v:'list'; }catch(e){ return 'list'; } })();
+var CVS=[], cvF={gov:'',qual:'',exp:''}, cvErr=false, cvFile=null, cvView=(function(){ try{ var v=lsGet('pm_cvview','list'); return CVVIEWS.indexOf(v)>=0?v:'list'; }catch(e){ return 'list'; } })();
 function cvLab(arr,v){ for(var i=0;i<arr.length;i++) if(arr[i].v===v) return arr[i][LANG]||arr[i].en; return ''; }
 function cvStore(){ return lsGet('pm_cvs',[]); }
 function cvInitials(n){ var p=String(n||'').trim().split(/\s+/); return ((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase(); }
-function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,expText:c.expText,hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',photo:c.photo||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
+function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,expText:c.expText,hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
 function cvOpts(sel,arr,all,cur){
   if(!sel) return;
   var h='<option value="">'+esc(all)+'</option>';
@@ -4890,10 +4877,7 @@ function cvCard(c){
   var act = ACCT
     ? '<button class="btn ghost small" type="button" data-cv-contact="'+esc(c.id)+'">'+t('cvs_contact')+'</button>'+((c.hasCv||c.cvUrl)?'<button class="btn small" type="button" data-cv-dl="'+esc(c.id)+'">'+t('cv_dl')+'</button>':'')
     : '<button class="btn ghost small" type="button" data-cv-signin="1">'+t('cvs_signin')+'</button>';
-  // The photo travels inside the record this list already reads, so a card needs no second read
-  // to show it. No photo, or a viewer the record does not reach, means the initials.
-  var av = c.photo ? '<img class="cv-photo" src="'+esc(c.photo)+'" alt="" loading="lazy" />' : esc(cvInitials(c.name));
-  return '<article class="cv-card"><div class="cv-av">'+av+'</div><div class="cv-body">'+
+  return '<article class="cv-card"><div class="cv-av">'+esc(cvInitials(c.name))+'</div><div class="cv-body">'+
     '<h3 class="cv-name" dir="auto">'+esc(c.name||'')+'</h3>'+
     '<div class="cv-role" dir="auto">'+esc(c.role||'')+(c.city?' \u00b7 '+esc(c.city):'')+'</div>'+
     '<div class="cv-tags">'+tags+'</div>'+
@@ -5220,21 +5204,11 @@ function clearCvFile(){
   var n=document.getElementById('cv-file-name'); if(n) n.textContent='';
   var c=document.getElementById('cv-file-clear'); if(c) c.style.display='none';
 }
-// The photo is optional. It is capped at 500 KB before a byte of it is read, because it travels
-// inside the record and a record is one Firestore document, capped at 1 MiB.
-function clearCvPhoto(){
-  cvPhoto=null;
-  var i=document.getElementById('cv-photo'); if(i) i.value='';
-  var n=document.getElementById('cv-photo-name'); if(n) n.textContent='';
-  var p=document.getElementById('cv-photo-prev'); if(p){ p.style.display='none'; p.removeAttribute('src'); }
-  var c=document.getElementById('cv-photo-clear'); if(c) c.style.display='none';
-}
 function openCvForm(){
   var f=document.getElementById('cv-form'); if(!f) return;
   f.reset(); f.style.display='block';
   var d=document.getElementById('cv-done'); d.style.display='none'; d.innerHTML='';
-  clearCvFile(); clearCvPhoto(); fillCvSelects(); cvQualToggle();
-  var pn=document.getElementById('cv-photo-note'); if(pn){ pn.textContent=t('cvs_photo_hint'); pn.style.color=''; }
+  clearCvFile(); fillCvSelects(); cvQualToggle();
   var n=document.getElementById('cv-file-note'); n.textContent=t('ap_cv_hint'); n.style.color='';
   if(ACCT){
     document.getElementById('cv-email').value=ACCT.email||'';
@@ -5260,26 +5234,6 @@ function cvInit(){
     document.getElementById('cv-file-clear').style.display='inline-flex';
   });
   var fc=document.getElementById('cv-file-clear'); if(fc) fc.addEventListener('click', clearCvFile);
-  var ph=document.getElementById('cv-photo');
-  if(ph) ph.addEventListener('change', function(){
-    var f=this.files&&this.files[0], note=document.getElementById('cv-photo-note'); note.style.color='';
-    if(!f){ clearCvPhoto(); return; }
-    if(!/^image\/(jpeg|png|webp)$/i.test(f.type)){ clearCvPhoto(); note.textContent=t('cvs_photo_type'); note.style.color='#b42318'; return; }
-    if(f.size>CV_PHOTO_MAX){ clearCvPhoto(); note.textContent=t('cvs_photo_big'); note.style.color='#b42318'; return; }
-    note.textContent=t('cvs_photo_hint');
-    // The photo is carried as a data URL inside the record: nothing is uploaded for it, no new
-    // upload kind is needed, and the rule that covers the CV covers the photo with it.
-    var rd=new FileReader();
-    rd.onload=function(){
-      cvPhoto={name:f.name,size:f.size,dataUrl:String(rd.result||'')};
-      document.getElementById('cv-photo-name').textContent=f.name+' ('+fmtSize(f.size)+')';
-      var p=document.getElementById('cv-photo-prev');
-      if(p){ p.src=cvPhoto.dataUrl; p.style.display='block'; }
-      document.getElementById('cv-photo-clear').style.display='inline-flex';
-    };
-    rd.readAsDataURL(f);
-  });
-  var pc=document.getElementById('cv-photo-clear'); if(pc) pc.addEventListener('click', clearCvPhoto);
   document.getElementById('cv-form').addEventListener('submit', function(e){
   if(needVerifyEmail()) return;
     e.preventDefault();
@@ -5309,12 +5263,7 @@ function cvInit(){
       role:document.getElementById('cv-role').value.trim(),
       expText:document.getElementById('cv-exp').value.trim(),
       cvName:cvFile.name, cvUrl:'', hasCv:true, applicantUid:(ACCT&&ACCT.uid)||(ACCT?ACCT.email:''), status:'pending' };
-    rec.photo=(cvPhoto&&cvPhoto.dataUrl)?cvPhoto.dataUrl:'';
     var btn=this.querySelector('button[type=submit]'); btn.disabled=true;
-    // A record is one Firestore document, and a document is capped at 1 MiB. The photo is the only
-    // field that can grow, so the record is measured here and refused with a clear message rather
-    // than failing at write time, where the candidate would only see "could not save".
-    if((function(){ try{ return JSON.stringify(cvPublic(rec)).length; }catch(e){ return 0; } })()>1000000){ show(false,t('cvs_photo_big')); return; }
     var show=function(ok,msg){
       btn.disabled=false;
       var d=document.getElementById('cv-done');
@@ -5338,11 +5287,7 @@ function cvInit(){
           prev=(list||[]).filter(function(x){ return x && x.applicantUid===rec.applicantUid && (x.hasCv||x.cvUrl); });
           return uploadToR2(cvFile.file,'cv',cvFile.name);
         })
-        .then(function(u){ rec.cvUrl=u||'';
-          // The photo is already inside rec as a data URL, so the record is written in one step and
-          // the rule that covers the CV covers the photo with it.
-          return BE.addCv(cvPublic(rec),{applicantUid:rec.applicantUid,email:rec.email,phone:rec.phone,cvName:rec.cvName,cvUrl:rec.cvUrl,photo:rec.photo,ts:rec.ts});
-        })
+        .then(function(u){ rec.cvUrl=u||''; return BE.addCv(cvPublic(rec),{applicantUid:rec.applicantUid,email:rec.email,phone:rec.phone,cvName:rec.cvName,cvUrl:rec.cvUrl,ts:rec.ts}); })
         .then(function(){ return dropOldCvs(prev); })
         .then(function(){ show(true,t('cvs_saved_be')); })
         .catch(function(){
@@ -5966,8 +5911,8 @@ function layLabels(){ var tgs=document.querySelectorAll('.lay-toggle'); for(var 
 Object.assign(I18N.en,{adv_view:'View',adv_h:'Ad details',adv_submitted:'Submitted',adv_price:'Price',adv_contact:'Contact',adv_cat:'Category',adv_type:'Type',adv_images:'Images',adv_loc:'Location'});
 Object.assign(I18N.ar,{adv_view:'عرض',adv_h:'تفاصيل الإعلان',adv_submitted:'تاريخ الإرسال',adv_price:'السعر',adv_contact:'التواصل',adv_cat:'التصنيف',adv_type:'النوع',adv_images:'الصور',adv_loc:'الموقع'});
 if(I18N.de) Object.assign(I18N.de,{adv_view:'Ansehen',adv_h:'Anzeigedetails',adv_submitted:'Eingereicht',adv_price:'Preis',adv_contact:'Kontakt',adv_cat:'Kategorie',adv_type:'Art',adv_images:'Bilder',adv_loc:'Standort'});
-Object.assign(I18N.en,{cvs_view_list:'List',cvs_view_2:'2 per row',cvs_view_3:'3 per row',cvs_view_4:'4 per row',cvs_photo:'Your photo (optional)',cvs_photo_choose:'Choose a photo',cvs_photo_hint:'JPG, PNG or WebP, up to 500 KB. Optional, and only companies that can open your CV see it.',cvs_photo_type:'The photo must be JPG, PNG or WebP.',cvs_photo_big:'The photo is larger than 500 KB. Choose a smaller one.'});
-Object.assign(I18N.ar,{cvs_view_list:'\u0628\u0627\u0644\u0637\u0648\u0644',cvs_view_2:'\u0627\u062a\u0646\u064a\u0646 \u0641\u064a \u0635\u0641',cvs_view_3:'\u062a\u0644\u0627\u062a\u0629 \u0641\u064a \u0635\u0641',cvs_view_4:'\u0623\u0631\u0628\u0639\u0629 \u0641\u064a \u0635\u0641',cvs_photo:'\u0635\u0648\u0631\u062a\u0643 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)',cvs_photo_choose:'\u0627\u062e\u062a\u0631 \u0635\u0648\u0631\u0629',cvs_photo_hint:'JPG \u0623\u0648 PNG \u0623\u0648 WebP\u060c \u062d\u062a\u0649 500 \u0643\u064a\u0644\u0648\u0628\u0627\u064a\u062a. \u0627\u062e\u062a\u064a\u0627\u0631\u064a\u060c \u0648\u0628\u064a\u0634\u0648\u0641\u0647\u0627 \u0628\u0633 \u0627\u0644\u0634\u0631\u0643\u0627\u062a \u0627\u0644\u0644\u064a \u062a\u0642\u062f\u0631 \u062a\u0641\u062a\u062d \u0633\u064a\u0631\u062a\u0643.',cvs_photo_type:'\u0627\u0644\u0635\u0648\u0631\u0629 \u0644\u0627\u0632\u0645 \u062a\u0643\u0648\u0646 JPG \u0623\u0648 PNG \u0623\u0648 WebP.',cvs_photo_big:'\u062d\u062c\u0645 \u0627\u0644\u0635\u0648\u0631\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646 500 \u0643\u064a\u0644\u0648\u0628\u0627\u064a\u062a. \u0627\u062e\u062a\u0631 \u0635\u0648\u0631\u0629 \u0623\u0635\u063a\u0631.'});
+Object.assign(I18N.en,{cvs_view_list:'List',cvs_view_2:'2 per row',cvs_view_3:'3 per row',cvs_view_4:'4 per row'});
+Object.assign(I18N.ar,{cvs_view_list:'\u0628\u0627\u0644\u0637\u0648\u0644',cvs_view_2:'\u0627\u062a\u0646\u064a\u0646 \u0641\u064a \u0635\u0641',cvs_view_3:'\u062a\u0644\u0627\u062a\u0629 \u0641\u064a \u0635\u0641',cvs_view_4:'\u0623\u0631\u0628\u0639\u0629 \u0641\u064a \u0635\u0641'});
 if(I18N.it) Object.assign(I18N.it,{adv_view:'Visualizza',adv_h:'Dettagli annuncio',adv_submitted:'Inviato',adv_price:'Prezzo',adv_contact:'Contatto',adv_cat:'Categoria',adv_type:'Tipo',adv_images:'Immagini',adv_loc:'Posizione'});
 Object.assign(I18N.en,{cvs_admin_note:'Admin view: every CV, approved first. A CV waiting or rejected is marked, and no company can see it.',cvs_admin_pending_note:'Waiting: no company sees this CV until you approve it.',cvs_admin_rejected_note:'Rejected: no company sees this CV.',cvs_open_admin:'Open the CVs page'});
 Object.assign(I18N.ar,{cvs_admin_note:'عرض الأدمن: كل السير، الموافق عليها الأول. المعلقة والمرفوضة معلمة ومفيش شركة بتشوفها.',cvs_admin_pending_note:'معلقة: مفيش شركة بتشوف السيرة دي لحد ما توافق عليها.',cvs_admin_rejected_note:'مرفوضة: مفيش شركة بتشوف السيرة دي.',cvs_open_admin:'افتح صفحة السير'});
