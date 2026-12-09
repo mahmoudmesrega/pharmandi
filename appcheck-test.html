@@ -5,42 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>App Check test</title>
-<style>body{font:14px/1.6 system-ui,sans-serif;margin:24px;max-width:900px;color:#111}pre{background:#f4f4f6;border:1px solid #ddd;padding:14px;white-space:pre-wrap;word-break:break-word}h1{font-size:18px}</style>
+<style>body{font:14px/1.6 system-ui,sans-serif;margin:24px;max-width:960px;color:#111}pre{background:#f4f4f6;border:1px solid #ddd;padding:14px;white-space:pre-wrap;word-break:break-word}h1{font-size:18px}code{background:#eee;padding:0 3px}</style>
 </head>
 <body>
 <h1>App Check test (not linked from the site)</h1>
-<p>Registers App Check with the site key, tries to obtain a token, then tries one Firestore read. Nothing is written and nothing else on the site uses this page.</p>
+<p>Same sequence the main page would run: ask for one App Check token on a throwaway app, register the provider on the real app only if a token came back, then read <code>ads</code> from the server (cache bypassed). Nothing is written. Add <code>?badkey=1</code> to the URL to repeat it with a deliberately wrong site key.</p>
 <pre id="log">starting…</pre>
 <script type="module">
-const KEY='6LfEIUMuAAAAADZD1IpSLhv_LNIZV7Oz3De9oMgz';
+const GOOD='6LfEIUMuAAAAADZD1IpSLhv_LNIZV7Oz3De9oMgz';
+const BAD='6LfEIUMuAAAAADZD1IpSLhv_LNIZV7Oz3De9oMgx';
+const bad=new URLSearchParams(location.search).has('badkey');
+const KEY=bad?BAD:GOOD;
 const B='https://www.gstatic.com/firebasejs/12.19.0/';
 const CFG={apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'};
 const log=[];
 const out=(s)=>{ log.push(s); document.getElementById('log').textContent=log.join('\n'); window.__RESULT=log.join('\n'); };
 const t0=Date.now();
+out('site key in use: '+(bad?'deliberately wrong ('+BAD+')':'the real one ('+GOOD+')'));
 try{
-  const mods=await Promise.all([import(B+'firebase-app.js'), import(B+'firebase-app-check.js')]);
-  const appM=mods[0], acM=mods[1];
-  out('modules loaded in '+(Date.now()-t0)+' ms');
-  const app=appM.initializeApp(CFG);
-  out('firebase app initialised');
-  const ac=acM.initializeAppCheck(app,{provider:new acM.ReCaptchaEnterpriseProvider(KEY),isTokenAutoRefreshEnabled:false});
-  out('initializeAppCheck returned '+(ac?'an instance':'nothing'));
-  const tok=await Promise.race([
-    acM.getToken(ac).then(t=>({ok:true,t}),e=>({ok:false,e})),
-    new Promise(r=>setTimeout(()=>r({ok:false,e:{code:'timeout',message:'no answer in 15 s'}}),15000))
-  ]);
-  if(tok.ok){ out('TOKEN OBTAINED: length '+tok.t.token.length+', starts '+tok.t.token.slice(0,24)+'…, expires '+new Date(tok.t.expireTimeMillis).toISOString()); }
-  else { out('NO TOKEN: '+((tok.e&&tok.e.code)||'')+' | '+((tok.e&&tok.e.message)||String(tok.e))); }
+  const appM=await import(B+'firebase-app.js');
   const fsM=await import(B+'firebase-firestore.js');
+  const acM=await Promise.race([import(B+'firebase-app-check.js').catch(()=>null), new Promise(r=>setTimeout(()=>r(null),2000))]);
+  out('firebase modules loaded in '+(Date.now()-t0)+' ms; app-check module: '+(acM?'loaded':'did not load'));
+  const app=appM.initializeApp(CFG);
+  let tok=null;
+  if(acM&&acM.initializeAppCheck){
+    const probe=appM.initializeApp(CFG,'appcheck-probe');
+    try{
+      const pac=acM.initializeAppCheck(probe,{provider:new acM.ReCaptchaEnterpriseProvider(KEY),isTokenAutoRefreshEnabled:false});
+      tok=await Promise.race([
+        acM.getToken(pac).then(t=>{ out('TOKEN OBTAINED in '+(Date.now()-t0)+' ms: length '+t.token.length+', starts '+t.token.slice(0,24)+'…, expires '+new Date(t.expireTimeMillis).toISOString()); return t; },
+          e=>{ out('NO TOKEN after '+(Date.now()-t0)+' ms: '+((e&&e.code)||'')+' | '+((e&&e.message)||String(e))); return null; }),
+        new Promise(r=>setTimeout(()=>{ out('NO TOKEN: no answer in 5 s'); r(null); },5000))
+      ]);
+    }catch(e){ out('NO TOKEN: threw '+((e&&e.code)||'')+' | '+((e&&e.message)||String(e))); }
+    try{ await appM.deleteApp(probe); }catch(e){}
+  }
+  if(tok&&tok.token){ acM.initializeAppCheck(app,{provider:new acM.ReCaptchaEnterpriseProvider(KEY),isTokenAutoRefreshEnabled:true}); window.PM_APPCHECK='on'; }
+  else { window.PM_APPCHECK='skipped'; }
+  out('provider registered on the real app: '+(window.PM_APPCHECK==='on'?'YES':'NO, page behaves as it does today'));
   const db=fsM.getFirestore(app);
   const q=fsM.query(fsM.collection(db,'ads'),fsM.where('status','==','published'));
-  const res=await Promise.race([
-    fsM.getDocs(q).then(s=>({ok:true,n:s.size}),e=>({ok:false,e})),
-    new Promise(r=>setTimeout(()=>r({ok:false,e:{code:'timeout',message:'no answer in 12 s'}}),12000))
-  ]);
-  if(res.ok){ out('FIRESTORE READ OK: '+res.n+' published ads'); }
-  else { out('FIRESTORE READ FAILED: '+((res.e&&res.e.code)||'')+' | '+((res.e&&res.e.message)||String(res.e))); }
+  const t1=Date.now();
+  try{
+    const snap=await fsM.getDocsFromServer(q);
+    out('SERVER READ OK in '+(Date.now()-t1)+' ms: '+snap.size+' published ads, fromCache='+snap.metadata.fromCache);
+  }catch(e){ out('SERVER READ FAILED after '+(Date.now()-t1)+' ms: '+((e&&e.code)||'')+' | '+((e&&e.message)||String(e))); }
 }catch(e){ out('THREW: '+((e&&e.code)||'')+' | '+((e&&e.message)||String(e))); }
 out('done in '+(Date.now()-t0)+' ms');
 </script>
