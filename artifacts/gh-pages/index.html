@@ -3592,7 +3592,7 @@ function dTxt(s){
 /* Source links: every link must be a real URL. Labels say what the page is (a general register page, not a per-company record). */
 var FDA_DMF_URL='https://www.fda.gov/drugs/drug-master-files-dmfs/list-drug-master-files-dmfs';
 function urlHost(u){ var m=/^(?:https?:\/\/)?(?:www\.)?([^\/]+)/i.exec(String(u==null?'':u).trim()); return m?m[1]:''; }
-function hostIs(u,d){ var h=urlHost(u).toLowerCase().split(':')[0]; return h===d||(h.length>d.length&&h.slice(-(d.length+1))==='.'+d); }
+function hostIs(u,d){ var h=urlHost(u).toLowerCase(); h=h.slice(h.lastIndexOf('@')+1).split(':')[0]; if(!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(h)) return false; return h===d||(h.length>d.length&&h.slice(-(d.length+1))==='.'+d); }
 function srcList(sp){
   var seen={}, out=[];
   function add(u){ if(!u||seen[u]) return; seen[u]=1; out.push({u:u}); }
