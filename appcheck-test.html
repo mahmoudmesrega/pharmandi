@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>App Check test</title>
+<style>body{font:14px/1.6 system-ui,sans-serif;margin:24px;max-width:900px;color:#111}pre{background:#f4f4f6;border:1px solid #ddd;padding:14px;white-space:pre-wrap;word-break:break-word}h1{font-size:18px}</style>
+</head>
+<body>
+<h1>App Check test (not linked from the site)</h1>
+<p>Registers App Check with the site key, tries to obtain a token, then tries one Firestore read. Nothing is written and nothing else on the site uses this page.</p>
+<pre id="log">starting…</pre>
+<script type="module">
+const KEY='6LfEIUMuAAAAADZD1IpSLhv_LNIZV7Oz3De9oMgz';
+const B='https://www.gstatic.com/firebasejs/12.19.0/';
+const CFG={apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'};
+const log=[];
+const out=(s)=>{ log.push(s); document.getElementById('log').textContent=log.join('\n'); window.__RESULT=log.join('\n'); };
+const t0=Date.now();
+try{
+  const mods=await Promise.all([import(B+'firebase-app.js'), import(B+'firebase-app-check.js')]);
+  const appM=mods[0], acM=mods[1];
+  out('modules loaded in '+(Date.now()-t0)+' ms');
+  const app=appM.initializeApp(CFG);
+  out('firebase app initialised');
+  const ac=acM.initializeAppCheck(app,{provider:new acM.ReCaptchaEnterpriseProvider(KEY),isTokenAutoRefreshEnabled:false});
+  out('initializeAppCheck returned '+(ac?'an instance':'nothing'));
+  const tok=await Promise.race([
+    acM.getToken(ac).then(t=>({ok:true,t}),e=>({ok:false,e})),
+    new Promise(r=>setTimeout(()=>r({ok:false,e:{code:'timeout',message:'no answer in 15 s'}}),15000))
+  ]);
+  if(tok.ok){ out('TOKEN OBTAINED: length '+tok.t.token.length+', starts '+tok.t.token.slice(0,24)+'…, expires '+new Date(tok.t.expireTimeMillis).toISOString()); }
+  else { out('NO TOKEN: '+((tok.e&&tok.e.code)||'')+' | '+((tok.e&&tok.e.message)||String(tok.e))); }
+  const fsM=await import(B+'firebase-firestore.js');
+  const db=fsM.getFirestore(app);
+  const q=fsM.query(fsM.collection(db,'ads'),fsM.where('status','==','published'));
+  const res=await Promise.race([
+    fsM.getDocs(q).then(s=>({ok:true,n:s.size}),e=>({ok:false,e})),
+    new Promise(r=>setTimeout(()=>r({ok:false,e:{code:'timeout',message:'no answer in 12 s'}}),12000))
+  ]);
+  if(res.ok){ out('FIRESTORE READ OK: '+res.n+' published ads'); }
+  else { out('FIRESTORE READ FAILED: '+((res.e&&res.e.code)||'')+' | '+((res.e&&res.e.message)||String(res.e))); }
+}catch(e){ out('THREW: '+((e&&e.code)||'')+' | '+((e&&e.message)||String(e))); }
+out('done in '+(Date.now()-t0)+' ms');
+</script>
+</body>
+</html>
