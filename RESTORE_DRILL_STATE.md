@@ -144,3 +144,48 @@ a scratch collection behind. `firestore-restore.yml` exists to replace it.
   `mahmoudmesrega/pharmandi` can impersonate `pharmandi-restore-writer`, which can write to
   `pharmandi-staging` and nothing else. That is the normal shape for `google-github-actions/auth`, and
   it is worth stating so nobody assumes the binding is limited to `main`.
+
+## 10 December 2026: two more restores, and what they correct
+
+Two restores ran on 10 December, both into `pharmandi-staging` from objects the backup workflow itself
+wrote. Both are in the run log, and both were checked against the log rather than remembered.
+
+**Restore A.** Run [48503539570](https://github.com/mahmoudmesrega/pharmandi/actions/runs/48503539570),
+started 2026-12-10T08:19:36Z, `scope=all`, source
+`firestore/firestore-2026-12-09T12-53-33-567Z.json.gz`, 2,203 bytes, sha256
+`6a62518c4981689a2902a5b9cc03bfa95d1dddb8106a3fe02b3901395e045137`. Ten collections, 32 documents
+written, 32 matched, 0 mismatches, script elapsed 16,522 ms. This repeats the 9 December drill from the
+same object and gets the same counts.
+
+**Restore B.** Thirteen runs, one collection each, 2026-12-10T11:36:20Z to 11:36:40Z: 48537074322,
+48537077768, 48537080901, 48537084259, 48537087987, 48537092130, 48537095663, 48537099294,
+48537102598, 48537105841, 48537109469, 48537113402, 48537117686. Source
+`firestore/firestore-2026-12-10T10-39-36-922Z.json.gz`, 4,874 bytes, sha256
+`194de7a1b8616c5aef52534d2537819cdb584ae6d0a36dff27c0ef20a79e9220`. Per collection: `adCounters` 9,
+`admins` 1, `ads` 6, `applications` 1, `audit` 14, `counters` 17, `cv_stats` 7, `cv_stats_private` 2,
+`cvs` 3, `cvs_private` 3, `stats` 7, `users` 3, `accounts` 1. Total 74 documents written, 74 matched,
+0 mismatches. Collection by collection because `scope=all` refuses a non-empty target; each run wrote
+to a scratch path `_restore_<stamp>` and the log records "scratch removed: 1 document(s); documents
+left: 0".
+
+**Correction to an earlier figure.** An earlier report gave "13 collections, 74 documents" as the
+result of restoring the 10:39Z dump, which is right, and also described a 12-collection, 73-document
+restore as if it belonged to that same dump. It did not: the 10:37 to 10:40Z burst restored the
+08:32Z dump, which was missing `accounts`, as 12 collections and 73 documents, then took `accounts`,
+1 document, from the newer dump. Two dumps, one number. Restore B above is the clean single-dump run.
+
+**What is still not proved.** The site reading from the restored data. Staging runs production-mode
+rules that deny every client, and no deployed site points at `pharmandi-staging`, so a second
+application instance is a separate piece of work that needs the owner's word.
+
+## Standing rule: a drill deletes its copy the same day
+
+Staging held a copy of production data for two days after the 9 December drill before it was deleted,
+and held another copy overnight on 10 December. `cvs` and `cvs_private` are real candidates' records,
+so a copy left behind is a privacy problem, not a convenience. Restoring takes sixteen seconds, so
+there is nothing to preserve: every drill deletes its copy the same day, and the counts are recorded
+here and in the run artifact before it goes.
+
+The 10 December copy (74 documents across the thirteen collections named in Restore B) is scheduled
+for deletion on the morning of 11 December through Firestore Studio, one collection at a time, and
+this section is updated once it is gone.
