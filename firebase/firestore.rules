@@ -441,8 +441,13 @@ service cloud.firestore {
       // with the control in the admin panel, which writes accounts/<uid>.cvGrant. The grant counts
       // on any row because the admin may set it anywhere; it is harmless on the higher plans. The
       // badge is a display of the plan, never the access test.
-      return signedIn()
+      // PH-25 (10 Dec 2026): verification was missing here, so an unverified company on Premium, or
+      // any company the owner had granted, could read every approved CV and the private half with the
+      // contact details. The upload Worker already tested verified, so the file was harder to pull
+      // than the record. Verification and the plan or grant are now both required, in every layer.
+      return verifiedUser()
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        && acctDoc(request.auth.uid).get('verified', false) == true
         && (
              acctDoc(request.auth.uid).get('plan', '') == 'premium'
           || acctDoc(request.auth.uid).get('plan', '') == 'plus'
