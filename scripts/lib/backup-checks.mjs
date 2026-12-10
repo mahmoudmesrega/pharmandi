@@ -71,6 +71,31 @@ export function compareToSource(summary, sourceCounts) {
   return { ok: failures.length === 0, failures, warnings };
 }
 
+// The uploader sends the sha256 of the bytes it wrote, and the receiver stores it and hands it back on
+// read. Comparing the two is what turns a recorded hash into a check: it catches a dump that changed
+// after it was written, and a download that was corrupted on the way.
+export function compareStoredHash({ name, computed, stored }) {
+  if (!stored) {
+    return {
+      ok: true,
+      failures: [],
+      warnings: [
+        `the receiver recorded no hash for ${name}, so its bytes were not compared against a recorded value`,
+      ],
+    };
+  }
+  if (String(stored).toLowerCase() !== String(computed).toLowerCase()) {
+    return {
+      ok: false,
+      warnings: [],
+      failures: [
+        `the bytes of ${name} hash to ${computed}, but the receiver recorded ${stored}: the object changed after it was written, or the download was corrupted`,
+      ],
+    };
+  }
+  return { ok: true, failures: [], warnings: [] };
+}
+
 export function assess({ objects, dump, sourceCounts, now = new Date(), maxAgeHours = DEFAULT_MAX_AGE_HOURS }) {
   const newest = newestObject(objects);
   if (!newest) {
