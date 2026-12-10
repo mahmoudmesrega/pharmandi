@@ -3294,7 +3294,9 @@ function verifiedBadge(name){
   return ' <span class="vseal '+cls+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg></span>';
 }
 function monoFrom(name){ var p=(name||'?').trim().split(/\s+/); var m=''; for(var i=0;i<p.length&&i<2;i++) m+=p[i].charAt(0).toUpperCase(); return m||'?'; }
-function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+// 10 Dec 2026: esc is called on whatever a record holds, and a quote request holds its items as a
+// list, so (s||'').replace threw a TypeError and the whole My requests panel died. Coerce first.
+function esc(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 /* ================= MARKETPLACE / QUALITY / SUPPLIES ================= */
 var mktFilter='all';
