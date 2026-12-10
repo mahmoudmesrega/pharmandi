@@ -285,6 +285,13 @@
   /* ---------- post ad & approvals ---------- */
   .verified-badge{display:inline-flex;align-items:center;gap:5px;background:#f2f3fb;color:#2c3190;font-weight:800;font-size:.72rem;border-radius:999px;padding:3px 9px;border:1px solid #c3d4ea}
   .vseal{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;vertical-align:-3px;margin-inline-start:6px}
+  /* D4 (10 Dec 2026): an ad may name a company Pharmandi has not verified. It is allowed to stay
+     on the board, and the card says so plainly rather than letting the name pass as vetted. */
+  .vtag{display:inline-flex;align-items:center;font:inherit;font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid;margin-inline-start:6px;vertical-align:1px;white-space:nowrap}
+  .vtag.unverified{color:#8a5a00;background:#fff6e5;border-color:#f0d9a8}
+  .vtag.expired{color:#7a1d1d;background:#fdecec;border-color:#f3c7c7}
+  .vtag.expiring{color:#5a4a00;background:#fffbe6;border-color:#ecdf9a}
+  .card.is-expired .bd h3,.card.is-expired .bd p{opacity:.62}
   .vseal svg{width:17px;height:17px;display:block}
   .vseal path:first-child{fill:currentColor}
   .vseal .ck{fill:none;stroke:#231704;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -2819,6 +2826,10 @@ Object.assign(I18N.ar,{pj_logo_failed:'الشعار ما اترفعش، فالإ
   cvs_lock_h:'السير الذاتية للشركات الموثقة بس',
   cvs_lock_p:'المرشحين بيبعتوا سيرهم لفارماندي، مش للإنترنت المفتوح. فارماندي بتراجع كل سيرة الأول. بس شركة موثقة على فارماندي تقدر تفتح السيرة الموافق عليها وبيانات التواصل. السيرة اللي مستنية المراجعة مش بتظهر لحد.',
   cvs_stats_h:'المرشحون على فارماندي',cvs_stats_p:'عدد السير الذاتية المسجلة حسب التخصص. تظهر الأعداد فقط: بدون أسماء أو بيانات تواصل أو ملفات.',cvs_stats_fix:'إعادة حساب الأعداد'});
+Object.assign(I18N.en,{ad_expired:'Expired',ad_expiring:'{n} days left',ad_expiry_tip:'A listing stays on the board for 90 days. After that it is marked expired and its owner can renew it in one tap.',ad_renew:'Renew 90 days',ad_renewed:'Renewed',ad_renew_failed:'The renewal did not go through. Nothing changed.'});
+Object.assign(I18N.ar,{ad_expired:'منتهي',ad_expiring:'فاضل {n} يوم',ad_expiry_tip:'الإعلان بيفضل على الموقع 90 يوم. بعدها بيتعلم منتهي، وصاحبه يقدر يجدده بضغطة.',ad_renew:'جدد 90 يوم',ad_renewed:'اتجدد',ad_renew_failed:'التجديد ما تمش. مفيش حاجة اتغيرت.'});
+Object.assign(I18N.en,{co_unverified:'Unverified company',co_unverified_tip:'Pharmandi has not verified this company yet. The ad was checked; the company was not.'});
+Object.assign(I18N.ar,{co_unverified:'غير موثقة',co_unverified_tip:'فارماندي لسه ما تحققتش من الشركة دي. الإعلان اتراجع، لكن الشركة نفسها مش موثقة.'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -3180,6 +3191,34 @@ function isVerified(name){ return !!verifiedCompanies[normCo(name)]; }
 var companyPlans={};
 function planOf(name){ return companyPlans[normCo(name)] || ''; }
 function setCompanyPlan(name,plan){ if(!name) return; if(plan) companyPlans[normCo(name)]=plan; else delete companyPlans[normCo(name)]; }
+// D3 (10 Dec 2026): a listing stays on the board for 90 days. The age is read from the ad's own
+// timestamp, which the server writes, so a browser clock cannot make a listing look fresh.
+var AD_TTL_DAYS=90;
+function adAgeDays(a){
+  var t0=a&&a.ts; if(!t0) return 0; var ms=0;
+  if(typeof t0==='number') ms=t0;
+  else if(t0.toMillis) ms=t0.toMillis();
+  else if(t0.seconds) ms=t0.seconds*1000;
+  else ms=Date.parse(t0)||0;
+  if(!ms) return 0;
+  return Math.floor((Date.now()-ms)/86400000);
+}
+function adExpired(a){ return adAgeDays(a)>=AD_TTL_DAYS; }
+function adExpiryTag(a){
+  var d=adAgeDays(a), left=AD_TTL_DAYS-d;
+  if(d<AD_TTL_DAYS-7) return '';
+  var tip=t('ad_expiry_tip');
+  if(left>0) return ' <span class="vtag expiring" title="'+esc(tip)+'">'+esc(t('ad_expiring').replace('{n}',left))+'</span>';
+  return ' <span class="vtag expired" title="'+esc(tip)+'">'+esc(t('ad_expired'))+'</span>';
+}
+function unverifiedLabel(name){
+  // D4 (10 Dec 2026): an ad naming a company Pharmandi has not verified is allowed and carries
+  // this label on the card. It reads the same verified-company list the seal reads, so the two
+  // can never disagree.
+  if(!name || isVerified(name)) return '';
+  var tip=t('co_unverified_tip');
+  return ' <span class="vtag unverified" title="'+esc(tip)+'" aria-label="'+esc(tip)+'">'+esc(t('co_unverified'))+'</span>';
+}
 function verifiedBadge(name){
   if(!isVerified(name)) return '';
   var pl=planOf(name);
@@ -3285,10 +3324,14 @@ function renderMarket(){
     var kb = acat==='part' ? '<span class="badge spare">'+t('spare_badge')+'</span>' : '';
     var price2 = (typeof a.price==='number'&&isFinite(a.price)&&a.price>0) ? fmtMoney(a.price,a.cur) : t('price_req2');
     var img0 = a.images&&a.images.length ? a.images[0] : 'none';
-    html += '<article class="card">'+ph(img0,a.title)+
-      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+kb+verifiedBadge(a.company)+'</div>' +
+    var mine = !!(a.ownerUid && ACCT && a.ownerUid===ACCT.uid);
+    var gone = adExpired(a);
+    html += '<article class="card'+(gone?' is-expired':'')+'">'+ph(img0,a.title)+
+      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+kb+verifiedBadge(a.company)+unverifiedLabel(a.company)+adExpiryTag(a)+'</div>' +
       '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p><p class="mini">'+esc(a.company)+' · '+esc(a.location)+'</p>' +
-      '<div class="meta"><span class="price">'+price2+'</span><button class="link-btn" data-mktbuy="'+esc(a.title)+'">'+t('mkt_view')+'</button></div></div></article>';
+      '<div class="meta"><span class="price">'+price2+'</span>'+
+      (gone&&mine ? '<button class="btn small" type="button" data-renew="'+esc(a.id)+'">'+t('ad_renew')+'</button>'
+                  : '<button class="link-btn" data-mktbuy="'+esc(a.title)+'">'+t('mkt_view')+'</button>')+'</div></div></article>';
   });
   if(!html) html=(mktCat==='all' && mktFilter==='all') ? '<p class="empty-wide">'+t('mkt_empty')+'</p>' : '<p class="empty-note">'+t('no_results')+'</p>';
   box.innerHTML=html;
@@ -3475,7 +3518,7 @@ function renderJobs(){
   userAds.forEach(function(a){
     if(a.status!=='published'||a.kind!=='job') return;
     html += '<article class="card job"><div class="bd" style="padding:18px">' +
-      '<div class="co">'+(a.logo&&safeImg(a.logo)!=='none'?'<span class="mono has-img"><img src="'+safeImg(a.logo)+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
+      '<div class="co">'+(a.logo&&safeImg(a.logo)!=='none'?'<span class="mono has-img"><img src="'+safeImg(a.logo)+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+unverifiedLabel(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
       '<h3>'+esc(a.title)+'</h3><p style="white-space:pre-line">'+esc(a.desc)+'</p>' +
       '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<span class="mini">'+esc(a.contact)+'</span></div></div></article>';
   });
@@ -5492,6 +5535,13 @@ function toggleIn(name,id){
   refreshAcct(); refreshCards();
 }
 document.addEventListener('click', function(e){
+  var rb=e.target.closest&&e.target.closest('[data-renew]'); if(!rb) return;
+  if(!BE||!ACCT){ return; }
+  rb.disabled=true; rb.textContent=t('ad_renewed');
+  BE.renewAd(rb.getAttribute('data-renew')).then(function(){ refreshAcct(); renderMarket(); })
+    .catch(function(){ rb.disabled=false; rb.textContent=t('ad_renew'); window.alert(t('ad_renew_failed')); });
+});
+document.addEventListener('click', function(e){
   var f=e.target.closest&&e.target.closest('[data-fav]'), c=e.target.closest&&e.target.closest('[data-cart]');
   if(!f&&!c) return;
   if(!ACCT){ openSignin('signin'); return; }
@@ -6196,6 +6246,13 @@ showView();
       if(was==='pending' && st!=='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true});
       BE.auditAppend(b,st==='published'?'ad.approve':'ad.reject',id,was,st);
       await b.commit(); },
+    // D3 (10 Dec 2026): one tap puts the listing back on the board for another 90 days. Only the
+    // timestamp and the day move; the ad text, the company and the status are untouched, and the
+    // rules accept exactly those two fields from the owner.
+    renewAd:async function(id){
+      var uid=auth.currentUser&&auth.currentUser.uid; if(!uid) throw new Error('signed-out');
+      await fs.updateDoc(fs.doc(db,'ads',String(id)),{ts:fs.serverTimestamp(),day:pmDayUTC()});
+    },
     deleteAd:async function(id){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(was==='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
     deleteRecord:async function(col,id){ if(col!=='applications'&&col!=='requests') return Promise.reject();
       var d=await fs.getDoc(fs.doc(db,col,id)); var b=fs.writeBatch(db); b.delete(fs.doc(db,col,id));

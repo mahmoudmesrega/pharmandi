@@ -113,6 +113,14 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['published', 'rejected']
         && (resource.data.status != 'pending' || pendDecOk());
+      // D3 (10 Dec 2026): the owner renews their own published listing for another 90 days. Only the
+      // two fields the page moves are accepted, the timestamp must be the server's own, and nothing
+      // about the ad's text, company or status can change on this path.
+      allow update: if isSelf(resource.data.ownerUid)
+        && resource.data.status == 'published'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts','day'])
+        && request.resource.data.ts == request.time
+        && request.resource.data.day is string;
       allow delete: if (isSelf(resource.data.ownerUid) || isAdmin())
         && (resource.data.status != 'pending' || pendDecOk());
     }
