@@ -6044,7 +6044,7 @@ function renderAcctPanel(){
   if(m==='apps') lsGet(acctKey('apps'),[]).forEach(function(r){ rows.push('<div class="ud-item" style="display:block"><b>'+esc(r.job)+'</b> <span class="status-badge status-pending">'+tx('req_badge')+'</span><div class="mini" style="margin-top:6px">'+esc(r.co)+' · '+esc(r.cv)+' · '+fmtDate(r.ts)+'</div></div>'); });
   if(m==='ads') myAds().forEach(function(a){ rows.push('<div class="ud-item" style="display:block"><b>'+esc(a.title||a.name||'')+'</b> <span class="status-badge '+(a.status==='published'?'status-ok':'status-pending')+'">'+(a.status==='published'?t('published_badge'):t('pending_badge'))+'</span><div class="mini" style="margin-top:6px">'+esc(a.company||'')+'</div><button class="btn ghost small" type="button" data-myad="'+a.id+'" style="margin-top:8px">'+t('rm_item')+'</button></div>'); });
   if(!rows.length){ body.innerHTML='<p class="mini">'+t(m+'_empty')+'</p>'; return; }
-  body.innerHTML=(m==='ads'?'':'<p class="mini">'+tx('prof_demo')+'</p>')+rows.join('');
+  body.innerHTML=((m==='ads'||BE)?'':'<p class="mini">'+tx('prof_demo')+'</p>')+rows.join('');
   [].forEach.call(body.querySelectorAll('[data-myad]'),function(b){ b.addEventListener('click',function(){ removeUserAd(this.getAttribute('data-myad')); refreshAcct(); }); });
 }
 
