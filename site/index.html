@@ -6444,19 +6444,28 @@ showView();
     setProfile:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); },
     getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
+    // H1 (10 Dec 2026): the rules make the record's own id carry the day's step, so a batch cannot
+    // create two records on one increment. The page reads its own day counter first to learn the
+    // step, then writes the record at <uid>_<step>. If two tabs race for the same step the second
+    // batch is refused by the rules and the caller sees the plain refusal message.
+    dayStep:async function(prefix,uid,ms){ var d=await fs.getDoc(fs.doc(db,'counters',prefix+'_'+uid+'_'+ms)); var before=d.exists()?(d.data().count||0):0; return before+1; },
+    // A retry has to look at the id it already used rather than minting a new one. If the first
+    // attempt landed, that document is there and the retry is done; if it did not, the step is still
+    // free and the same batch goes out again.
+    dayCommit:async function(b,col,id){ var ref=fs.doc(db,col,id); try{ await b.commit(); return id; }catch(e){ try{ var d=await fs.getDoc(ref); if(d.exists()) return id; }catch(x){} throw e; } },
     // NEW-7 (9 Dec 2026): a quote request carries its day and moves that day's counter in the same
     // batch, so the rules can cap how many one account sends in a day.
-    addRequest:function(uid,r){ var day=pmDayUTC(), ds=pmDayStart(); var b=fs.writeBatch(db); var ref=fs.doc(db,'requests',BE.idemKey('req'));
-      b.set(ref,Object.assign({},r,{requesterUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
+    addRequest:async function(uid,r){ var day=pmDayUTC(), ds=pmDayStart(), st=await BE.dayStep('reqDay',uid,ds.ms), id=uid+'_'+st, b=fs.writeBatch(db);
+      b.set(fs.doc(db,'requests',id),Object.assign({},r,{requesterUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
       b.set(fs.doc(db,'counters','reqDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
-      return BE.idemCommit(b,ref,'req').then(function(x){ return x.id; }); },
-    addPlanRequest:function(uid,r){
-      // The request and its per-account day counter go in one atomic write, so two requests fired at
-      // the same moment cannot both pass the cap the rules enforce.
-      var day=pmDayUTC(), ds=pmDayStart(), b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'plan_requests'));
-      b.set(ref, Object.assign({},r,{requesterUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
+      return BE.dayCommit(b,'requests',id); },
+    addPlanRequest:async function(uid,r){
+      // The request and its per-account day counter go in one atomic write, at the id the rules
+      // require, so two requests fired at the same moment cannot both pass the cap.
+      var day=pmDayUTC(), ds=pmDayStart(), st=await BE.dayStep('planDay',uid,ds.ms), id=uid+'_'+st, b=fs.writeBatch(db);
+      b.set(fs.doc(db,'plan_requests',id), Object.assign({},r,{requesterUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
       b.set(fs.doc(db,'counters','planDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
-      return b.commit().then(function(){ return ref; }); },
+      return BE.dayCommit(b,'plan_requests',id); },
     // NEW-9 (9 Dec 2026): a submission that is retried - a flaky connection, a double tap - must not
     // become a second row. Each submission gets one key, the row is created under that key, and the
     // key is released only when the write lands. A retry that arrives after the first write
@@ -6468,13 +6477,16 @@ showView();
         return fs.getDoc(ref).then(function(d){ if(d.exists()){ BE.idemDone(kind); return ref; } throw e; });
       });
     },
-    addApplication:function(uid,r){
-      var day=pmDayUTC(), ds=pmDayStart(), b=fs.writeBatch(db), ref=fs.doc(db,'applications',BE.idemKey('app'));
-      b.set(ref, Object.assign({},r,{applicantUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
+    addApplication:async function(uid,r){
+      var day=pmDayUTC(), ds=pmDayStart(), st=await BE.dayStep('appDay',uid,ds.ms), id=uid+'_'+st, b=fs.writeBatch(db);
+      b.set(fs.doc(db,'applications',id), Object.assign({},r,{applicantUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
       b.set(fs.doc(db,'counters','appDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
-      return BE.idemCommit(b,ref,'app'); },
-    addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs'));
-      var ds=pmDayStart(); pub.day=pmDayUTC(); pub.dayStart=ds.ts; pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp(); var cvUid=(priv&&priv.applicantUid)||'';
+      return BE.dayCommit(b,'applications',id); },
+    addCv:async function(pub,priv){ var ds=pmDayStart(); var cvUid=(priv&&priv.applicantUid)||'';
+      var st=cvUid?await BE.dayStep('cvDay',cvUid,ds.ms):0;
+      var id=cvUid?(cvUid+'_'+st):fs.doc(fs.collection(db,'cvs')).id;
+      var b=fs.writeBatch(db), ref=fs.doc(db,'cvs',id);
+      pub.day=pmDayUTC(); pub.dayStart=ds.ts; pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp();
       b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv);
       if(cvUid) b.set(fs.doc(db,'counters','cvDay_'+cvUid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       var q=(pub&&pub.qual)||'other';
@@ -6482,7 +6494,7 @@ showView();
       // prove a new CV landed in this batch goes to a document nobody can read from the site.
       b.set(fs.doc(db,'cv_stats',q),{n:fs.increment(1)},{merge:true});
       b.set(fs.doc(db,'cv_stats_private',q),{via:ref.id});
-      await b.commit(); return ref.id; },
+      return BE.dayCommit(b,'cvs',id); },
     getCvStats:async function(){ return rows(await fs.getDocs(fs.collection(db,'cv_stats'))); },
     setCvStats:async function(counts){ var b=fs.writeBatch(db); Object.keys(counts).forEach(function(q){ b.set(fs.doc(db,'cv_stats',q),{n:counts[q]},{merge:true}); }); BE.auditAppend(b,'counter.cv_stats',Object.keys(counts).join(','),'recount',JSON.stringify(counts).slice(0,400)); await b.commit(); },
     listCvs:async function(){ var l=rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('status','==','approved'),fs.limit(100)))); return l.sort(function(a,b){return (b.ts||0)-(a.ts||0);}); },

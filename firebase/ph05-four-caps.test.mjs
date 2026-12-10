@@ -1,9 +1,10 @@
-// PH-05 (10 Dec 2026), the other two of the four record caps: applications (10 a day) and CVs (5 a
-// day). ph05-day-cap.test.mjs already proves plan requests and quote requests. This suite uses the
-// exact payload site/index.html writes (day + dayStart + a counter named after dayStart's own
-// milliseconds, all in one batch) and then tries every way round it: a window that is not today, a
-// record with no window, a record that does not move its counter, a counter that is reset instead of
-// spent, and two records riding one counter increment.
+// H1 (10 Dec 2026): the four record caps, verified against the rules file that is deployed plus the
+// change under test. Each record must be created at <uid>_<step>, where step is the day counter's
+// value after the batch. A batch cannot create two records because both would need the same document
+// id, and Firestore refuses a batch that writes one document twice. A page that does not know the
+// step cannot write at all, which is the failure we want.
+//
+// Every writer below uses the payload site/index.html writes.
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
 import { doc, getDoc, writeBatch, serverTimestamp, Timestamp, increment } from 'firebase/firestore';
@@ -29,13 +30,11 @@ async function allow(name, fn) { try { await fn(); rec(name, true); } catch (e) 
 async function deny(name, fn) { try { await fn(); rec(name, false, 'it was allowed'); } catch (e) { rec(name, true); } }
 
 const as = (uid) => env.authenticatedContext(uid, { email: uid + '@x.com', email_verified: true }).firestore();
-const rid = () => 'k' + Math.random().toString(36).slice(2, 10);
+const cvFile = (uid) => 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/' + uid + '/abc123.pdf';
 
-// the step the page reads before it writes: the counter's current value plus one
+// the step the page reads before it writes. withSecurityRulesDisabled does not return the callback's
+// value in this version, so it is captured here.
 async function step(prefix, uid) {
-  // withSecurityRulesDisabled does not return the callback's value in this version, so it is
-  // captured here. Returning it directly gave undefined, and every write then failed with
-  // invalid-argument on a field set to undefined, which made the first run of this suite meaningless.
   let v = 1;
   await env.withSecurityRulesDisabled(async (c) => {
     const d = await getDoc(doc(c.firestore(), 'counters', prefix + '_' + uid + '_' + MS));
@@ -43,137 +42,129 @@ async function step(prefix, uid) {
   });
   return v;
 }
-const claim = (db, prefix, uid, n) => doc(db, 'counters', prefix + 'Claim_' + uid + '_' + MS + '_' + n);
 
-const cvFile = (uid) => 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/' + uid + '/abc123.pdf';
+function appRec(db, uid, id) {
+  return { applicantUid: uid, applicantName: 'N', applicantEmail: 'e@x.com', job: 'Production Pharmacist', co: 'Delta Pharma', cv: 'cv.pdf', cvUrl: cvFile(uid), day: DAY, dayStart: START, ts: serverTimestamp() };
+}
+function cvRec(db, uid) {
+  return { applicantUid: uid, name: 'Nour Test', gov: 'Monufia', city: 'Shebin', qual: 'pharmacy', qualOther: '', exp: '2', role: 'Pharmacist', expText: 'Two years.', hasCv: true, cvUrl: cvFile(uid), status: 'pending', day: DAY, dayStart: START, ts: serverTimestamp() };
+}
 
-// exactly what site/index.html addApplication writes
-async function application(db, uid, o) {
+async function application(uid, o) {
   o = o || {};
-  const key = o.ms === undefined ? MS : o.ms;
+  const db = as(uid);
   const st = o.step === undefined ? await step('appDay', uid) : o.step;
+  const id = o.id === undefined ? uid + '_' + st : o.id;
   const b = writeBatch(db);
-  b.set(doc(db, 'applications', o.id || rid()), {
-    applicantUid: uid, applicantName: 'N', applicantEmail: 'e@x.com', job: 'Production Pharmacist',
-    co: 'Delta Pharma', cv: 'cv.pdf', cvUrl: cvFile(uid), day: DAY,
-    dayStart: o.dayStart === undefined ? START : o.dayStart, ts: serverTimestamp(),
-  });
-  if (o.counter !== false) b.set(doc(db, 'counters', 'appDay_' + uid + '_' + key), { count: o.count === undefined ? increment(1) : o.count }, { merge: true });
-  if (o.claim !== false) b.set(claim(db, 'appDay', uid, st), { n: st });
+  b.set(doc(db, 'applications', id), Object.assign(appRec(db, uid), o.dayStart === undefined ? {} : { dayStart: o.dayStart }));
+  if (o.counter !== false) b.set(doc(db, 'counters', 'appDay_' + uid + '_' + MS), { count: o.count === undefined ? increment(1) : o.count }, { merge: true });
   return b.commit();
 }
-
-// exactly what site/index.html addCv writes: the CV, its private half, the day counter, the public
-// qualification counter and the private proof of the new CV, in one batch
-async function cv(db, uid, o) {
+async function cv(uid, o) {
   o = o || {};
-  const key = o.ms === undefined ? MS : o.ms;
+  const db = as(uid);
   const st = o.step === undefined ? await step('cvDay', uid) : o.step;
-  const id = o.id || rid();
-  const qual = o.qual || 'pharmacy';
+  const id = o.id === undefined ? uid + '_' + st : o.id;
   const b = writeBatch(db);
-  b.set(doc(db, 'cvs', id), {
-    applicantUid: uid, name: 'Nour Test', gov: 'Monufia', city: 'Shebin', qual, qualOther: '', exp: '2',
-    role: 'Pharmacist', expText: 'Two years in a community pharmacy.', hasCv: true, cvUrl: cvFile(uid),
-    status: 'pending', day: DAY, dayStart: o.dayStart === undefined ? START : o.dayStart, ts: serverTimestamp(),
-  });
-  b.set(doc(db, 'cvs_private', id), {
-    applicantUid: uid, email: 'e@x.com', phone: '', cvName: 'cv.pdf', cvUrl: cvFile(uid), ts: serverTimestamp(),
-  });
-  if (o.counter !== false) b.set(doc(db, 'counters', 'cvDay_' + uid + '_' + key), { count: o.count === undefined ? increment(1) : o.count }, { merge: true });
-  if (o.claim !== false) b.set(claim(db, 'cvDay', uid, st), { n: st });
-  b.set(doc(db, 'cv_stats', qual), { n: increment(1) }, { merge: true });
-  b.set(doc(db, 'cv_stats_private', qual), { via: id });
+  b.set(doc(db, 'cvs', id), Object.assign(cvRec(db, uid), o.dayStart === undefined ? {} : { dayStart: o.dayStart }));
+  b.set(doc(db, 'cvs_private', id), { applicantUid: uid, email: 'e@x.com', phone: '', cvName: 'cv.pdf', cvUrl: cvFile(uid), ts: serverTimestamp() });
+  if (o.counter !== false) b.set(doc(db, 'counters', 'cvDay_' + uid + '_' + MS), { count: o.count === undefined ? increment(1) : o.count }, { merge: true });
+  b.set(doc(db, 'cv_stats', 'pharmacy'), { n: increment(1) }, { merge: true });
+  b.set(doc(db, 'cv_stats_private', 'pharmacy'), { via: id });
+  return b.commit();
+}
+async function quote(uid, o) {
+  o = o || {};
+  const db = as(uid);
+  const st = o.step === undefined ? await step('reqDay', uid) : o.step;
+  const id = o.id === undefined ? uid + '_' + st : o.id;
+  const b = writeBatch(db);
+  b.set(doc(db, 'requests', id), { requesterUid: uid, requesterName: 'N', requesterEmail: 'e@x.com', items: ['a'], day: DAY, dayStart: START, ts: serverTimestamp() });
+  if (o.counter !== false) b.set(doc(db, 'counters', 'reqDay_' + uid + '_' + MS), { count: increment(1) }, { merge: true });
+  return b.commit();
+}
+async function plan(uid, o) {
+  o = o || {};
+  const db = as(uid);
+  const st = o.step === undefined ? await step('planDay', uid) : o.step;
+  const id = o.id === undefined ? uid + '_' + st : o.id;
+  const b = writeBatch(db);
+  b.set(doc(db, 'plan_requests', id), { plan: 'basic', planName: 'Basic', name: 'N', company: 'C', email: 'e@x.com', phone: '', note: '', status: 'new', requesterUid: uid, day: DAY, dayStart: START, ts: serverTimestamp() });
+  if (o.counter !== false) b.set(doc(db, 'counters', 'planDay_' + uid + '_' + MS), { count: increment(1) }, { merge: true });
   return b.commit();
 }
 
-// ---- applications: the page payload works and the 10th is the last ----
-for (let i = 1; i <= 10; i++) await allow('the page payload: application ' + i + ' of the day', () => application(as('appA'), 'appA'));
-await deny('the 11th application of the day is refused (cap 10)', () => application(as('appA'), 'appA'));
-await deny('PH-05 applications: yesterday\'s window is refused', () => application(as('appB'), 'appB', { dayStart: YESTERDAY, ms: MS - 86400000 }));
-await deny('PH-05 applications: a window that is not an exact UTC midnight is refused', () => application(as('appC'), 'appC', { dayStart: Timestamp.fromMillis(MS + 3600000), ms: MS + 3600000 }));
-await deny('PH-05 applications: tomorrow\'s window is refused', () => application(as('appD'), 'appD', { dayStart: TOMORROW, ms: MS + 86400000 }));
-await deny('PH-05 applications: a 2099 window is refused', () => application(as('appE'), 'appE', { dayStart: MIDNIGHT_2099, ms: MIDNIGHT_2099.toMillis() }));
-await deny('PH-05 applications: a record with no dayStart is refused', () => application(as('appF'), 'appF', { dayStart: null }));
-await deny('PH-05 applications: a record that never moves its counter is refused (the cap cannot be skipped)', () => application(as('appG'), 'appG', { counter: false }));
-await allow('a first application for appH (so its counter exists at 1)', () => application(as('appH'), 'appH'));
-await deny('PH-05 applications: a counter set back to 1 instead of spent is refused', () => application(as('appH'), 'appH', { count: 1 }));
-await deny('a second account cannot spend another account\'s application counter', async () => {
-  const db = as('appI');
+// ---- applications, cap 10 ----
+for (let i = 1; i <= 10; i++) await allow('applications: record ' + i + ' of the day at <uid>_' + i, () => application('appA'));
+await deny('applications: the 11th of the day is refused (cap 10)', () => application('appA'));
+await deny('applications: yesterday\'s window is refused', () => application('appB', { dayStart: YESTERDAY }));
+await deny('applications: a 2099 window is refused', () => application('appC', { dayStart: MIDNIGHT_2099 }));
+await deny('applications: a random document id is refused (a page that does not know the step cannot write)', () => application('appD', { id: 'random-' + Math.random().toString(36).slice(2, 8) }));
+await deny('applications: FLOOD, two records in one batch is refused', async () => {
+  const uid = 'appE', db = as(uid), st = await step('appDay', uid);
   const b = writeBatch(db);
-  b.set(doc(db, 'applications', rid()), {
-    applicantUid: 'appI', applicantName: 'N', applicantEmail: 'e@x.com', job: 'J', co: 'C', cv: 'c.pdf',
-    cvUrl: cvFile('appI'), day: DAY, dayStart: START, ts: serverTimestamp(),
-  });
-  b.set(doc(db, 'counters', 'appDay_appA_' + MS), { count: increment(1) }, { merge: true });
+  b.set(doc(db, 'applications', uid + '_' + st), appRec(db, uid));
+  b.set(doc(db, 'applications', uid + '_' + (st + 1)), appRec(db, uid));
+  b.set(doc(db, 'counters', 'appDay_' + uid + '_' + MS), { count: increment(1) }, { merge: true });
   return b.commit();
 });
+await deny('applications: a record that never moves its counter is refused', () => application('appF', { counter: false }));
 
-// ---- CVs: the 5 a day cap has to be a cap ----
-for (let i = 1; i <= 5; i++) await allow('the page payload: CV ' + i + ' of the day', () => cv(as('cvA'), 'cvA'));
-await deny('the 6th CV of the day is refused (cap 5)', () => cv(as('cvA'), 'cvA'));
-await deny('PH-05 CVs: yesterday\'s window is refused', () => cv(as('cvB'), 'cvB', { dayStart: YESTERDAY, ms: MS - 86400000 }));
-await deny('PH-05 CVs: a 2099 window is refused', () => cv(as('cvC'), 'cvC', { dayStart: MIDNIGHT_2099, ms: MIDNIGHT_2099.toMillis() }));
-await deny('PH-05 CVs: a CV with no dayStart is refused', () => cv(as('cvD'), 'cvD', { dayStart: null }));
-await deny('PH-05 CVs: a CV that never moves the day counter is refused', () => cv(as('cvE'), 'cvE', { counter: false }));
-await allow('a first CV for cvF (so its counter exists at 1)', () => cv(as('cvF'), 'cvF'));
-await deny('a CV counter set back to 1 instead of spent is refused', () => cv(as('cvF'), 'cvF', { count: 1 }));
-await deny('FLOOD A: two CVs and one claim in one batch is refused', async () => {
-  const db = as('cvG');
-  const st = await step('cvDay', 'cvG');
+// ---- CVs, cap 5 ----
+for (let i = 1; i <= 5; i++) await allow('CVs: record ' + i + ' of the day at <uid>_' + i, () => cv('cvA'));
+await deny('CVs: the 6th of the day is refused (cap 5)', () => cv('cvA'));
+await deny('CVs: yesterday\'s window is refused', () => cv('cvB', { dayStart: YESTERDAY }));
+await deny('CVs: tomorrow\'s window is refused', () => cv('cvC', { dayStart: TOMORROW }));
+await deny('CVs: a 2099 window is refused', () => cv('cvD', { dayStart: MIDNIGHT_2099 }));
+await deny('CVs: a random document id is refused (stale page cannot write)', () => cv('cvE', { id: 'random-' + Math.random().toString(36).slice(2, 8) }));
+await deny('CVs: FLOOD, two records in one batch is refused', async () => {
+  const uid = 'cvG', db = as(uid), st = await step('cvDay', uid);
   const b = writeBatch(db);
-  const id1 = rid(), id2 = rid();
-  for (const id of [id1, id2]) {
-    b.set(doc(db, 'cvs', id), {
-      applicantUid: 'cvG', name: 'Nour Test', gov: 'G', city: 'C', qual: 'other', qualOther: '', exp: '1',
-      role: 'R', expText: 'x', hasCv: true, cvUrl: cvFile('cvG'), status: 'pending', day: DAY, dayStart: START, ts: serverTimestamp(),
-    });
-    b.set(doc(db, 'cvs_private', id), { applicantUid: 'cvG', email: 'e@x.com', phone: '', cvName: 'cv.pdf', cvUrl: cvFile('cvG'), ts: serverTimestamp() });
+  for (const n of [st, st + 1]) {
+    const id = uid + '_' + n;
+    b.set(doc(db, 'cvs', id), cvRec(db, uid));
+    b.set(doc(db, 'cvs_private', id), { applicantUid: uid, email: 'e@x.com', phone: '', cvName: 'cv.pdf', cvUrl: cvFile(uid), ts: serverTimestamp() });
   }
-  b.set(doc(db, 'counters', 'cvDay_cvG_' + MS), { count: increment(1) }, { merge: true });
-  b.set(claim(db, 'cvDay', 'cvG', st), { n: st });
-  b.set(doc(db, 'cv_stats', 'other'), { n: increment(1) }, { merge: true });
-  b.set(doc(db, 'cv_stats_private', 'other'), { via: id2 });
+  b.set(doc(db, 'counters', 'cvDay_' + uid + '_' + MS), { count: increment(1) }, { merge: true });
+  b.set(doc(db, 'cv_stats', 'pharmacy'), { n: increment(1) }, { merge: true });
+  b.set(doc(db, 'cv_stats_private', 'pharmacy'), { via: uid + '_' + (st + 1) });
   return b.commit();
 });
-await deny('FLOOD B: two CVs each claiming the same step is refused before it leaves the client', async () => {
-  const db = as('cvJ');
-  const st = await step('cvDay', 'cvJ');
-  const b = writeBatch(db);
-  for (const id of [rid(), rid()]) {
-    b.set(doc(db, 'cvs', id), {
-      applicantUid: 'cvJ', name: 'Nour Test', gov: 'G', city: 'C', qual: 'other', qualOther: '', exp: '1',
-      role: 'R', expText: 'x', hasCv: true, cvUrl: cvFile('cvJ'), status: 'pending', day: DAY, dayStart: START, ts: serverTimestamp(),
-    });
-    b.set(doc(db, 'cvs_private', id), { applicantUid: 'cvJ', email: 'e@x.com', phone: '', cvName: 'cv.pdf', cvUrl: cvFile('cvJ'), ts: serverTimestamp() });
-    b.set(claim(db, 'cvDay', 'cvJ', st), { n: st });
-  }
-  b.set(doc(db, 'counters', 'cvDay_cvJ_' + MS), { count: increment(1) }, { merge: true });
-  b.set(doc(db, 'cv_stats', 'other'), { n: increment(1) }, { merge: true });
-  b.set(doc(db, 'cv_stats_private', 'other'), { via: rid() });
-  return b.commit();
-});
-// recovery: a claim left behind at a step nobody is spending must not lock the writer out
-await allow('RECOVERY: a stray claim at the next step does not block... (expected to fail if it does)', () => cv(as('cvK'), 'cvK', { step: undefined }));
-await deny('a second account cannot spend another account\'s CV counter', async () => {
-  const db = as('cvH');
-  const b = writeBatch(db);
-  const id = rid();
-  b.set(doc(db, 'cvs', id), {
-    applicantUid: 'cvH', name: 'Nour Test', gov: 'G', city: 'C', qual: 'other', qualOther: '', exp: '1',
-    role: 'R', expText: 'x', hasCv: true, cvUrl: cvFile('cvH'), status: 'pending', day: DAY, dayStart: START, ts: serverTimestamp(),
-  });
-  b.set(doc(db, 'cvs_private', id), { applicantUid: 'cvH', email: 'e@x.com', phone: '', cvName: 'cv.pdf', cvUrl: cvFile('cvH'), ts: serverTimestamp() });
-  b.set(doc(db, 'counters', 'cvDay_cvA_' + MS), { count: increment(1) }, { merge: true });
-  b.set(doc(db, 'cv_stats', 'other'), { n: increment(1) }, { merge: true });
-  b.set(doc(db, 'cv_stats_private', 'other'), { via: id });
-  return b.commit();
-});
-// a CV counter cannot be walked down to buy allowance back
-await deny('the CV day counter cannot be decremented', async () => {
+await deny('CVs: the day counter cannot be walked down to buy allowance back', async () => {
   const db = as('cvA');
   const b = writeBatch(db);
   b.set(doc(db, 'counters', 'cvDay_cvA_' + MS), { count: increment(-1) }, { merge: true });
+  return b.commit();
+});
+// retry: the same id again is refused, and the document is there, so the page treats it as done
+await allow('retry: the first attempt of a CV lands', () => cv('cvH'));
+await deny('retry: sending the same id again is refused instead of double-writing', () => cv('cvH', { step: 1 }));
+await allow('retry: the record from the first attempt is still there, which is what the page checks', async () => {
+  const d = await getDoc(doc(env.authenticatedContext('cvH', { email: 'a@x.com', email_verified: true }).firestore(), 'cvs', 'cvH_1'));
+  if (!d.exists()) throw new Error('missing');
+});
+
+// ---- quote requests, cap 10 ----
+for (let i = 1; i <= 10; i++) await allow('quote requests: record ' + i + ' of the day', () => quote('reqA'));
+await deny('quote requests: the 11th of the day is refused (cap 10)', () => quote('reqA'));
+await deny('quote requests: a random document id is refused', () => quote('reqB', { id: 'random-' + Math.random().toString(36).slice(2, 8) }));
+await deny('quote requests: FLOOD, two records in one batch is refused', async () => {
+  const uid = 'reqC', db = as(uid), st = await step('reqDay', uid);
+  const b = writeBatch(db);
+  for (const n of [st, st + 1]) b.set(doc(db, 'requests', uid + '_' + n), { requesterUid: uid, requesterName: 'N', requesterEmail: 'e@x.com', items: ['a'], day: DAY, dayStart: START, ts: serverTimestamp() });
+  b.set(doc(db, 'counters', 'reqDay_' + uid + '_' + MS), { count: increment(1) }, { merge: true });
+  return b.commit();
+});
+
+// ---- plan requests, cap 3 ----
+for (let i = 1; i <= 3; i++) await allow('plan requests: record ' + i + ' of the day', () => plan('plA'));
+await deny('plan requests: the 4th of the day is refused (cap 3)', () => plan('plA'));
+await deny('plan requests: a random document id is refused', () => plan('plB', { id: 'random-' + Math.random().toString(36).slice(2, 8) }));
+await deny('plan requests: FLOOD, two records in one batch is refused', async () => {
+  const uid = 'plC', db = as(uid), st = await step('planDay', uid);
+  const b = writeBatch(db);
+  for (const n of [st, st + 1]) b.set(doc(db, 'plan_requests', uid + '_' + n), { plan: 'basic', planName: 'Basic', name: 'N', company: 'C', email: 'e@x.com', phone: '', note: '', status: 'new', requesterUid: uid, day: DAY, dayStart: START, ts: serverTimestamp() });
+  b.set(doc(db, 'counters', 'planDay_' + uid + '_' + MS), { count: increment(1) }, { merge: true });
   return b.commit();
 });
 

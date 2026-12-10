@@ -203,42 +203,32 @@ service cloud.firestore {
         && request.time.toMillis() >= ms
         && request.time.toMillis() < ms + 86400000;
     }
-    function dayIncOk(prefix, cap, d) {
+    function dayIncOk(prefix, cap, d, id) {
       // PH-05: the window is proved from the record's own dayStart (the same proof ads already use)
       // instead of being read out of a day string, and the counter is named after that window.
       //
       // H1 (10 Dec 2026): proving the window was not enough to make this a cap. The rules see the
       // counter as it was before the batch, so every record in one batch reads the same "before + 1"
       // and passes: ten CVs with one increment went through, and one account could fill the queue
-      // with a single write. Each record now has to claim its own step. The claim is a document
-      // named after the step number it is spending, and it may only be created, never updated. Two
-      // records in one batch would need the same claim id, and Firestore refuses a batch that
-      // writes one document twice, so a batch can create one record per step and no more.
+      // with a single write. A claim document was tried first and does not work, because the rules
+      // cannot count how many records a batch creates, so one claim satisfies every record in it.
+      //
+      // What does work is the document id. Each record must be created at <uid>_<step>, where step is
+      // the counter's value after this batch. Two records in one batch would need the same document
+      // id, and Firestore refuses a batch that writes one document twice, so a batch creates one
+      // record per step and no more. A page that does not know the step cannot write at all, which is
+      // the failure we want: it refuses instead of silently double-writing.
       let ms = d.keys().hasAny(['dayStart']) ? d.dayStart.toMillis() : 0;
       let p = /databases/$(database)/documents/counters/$(prefix + '_' + request.auth.uid + '_' + string(ms));
       let before = exists(p) ? get(p).data.get('count', 0) : 0;
       let step = before + 1;
-      let claim = /databases/$(database)/documents/counters/$(prefix + 'Claim_' + request.auth.uid + '_' + string(ms) + '_' + string(step));
       return d.dayStart is timestamp
         && ms % 86400000 == 0
         && request.time >= d.dayStart
         && request.time < d.dayStart + duration.value(24, 'h')
         && getAfter(p).data.get('count', 0) == step
         && getAfter(p).data.get('count', 0) <= cap
-        && !exists(claim)
-        && existsAfter(claim)
-        && getAfter(claim).data.get('n', 0) == step;
-    }
-    // A claim document: counters/<prefix>Claim_<uid>_<windowMs>_<step>. Its own shape is checked
-    // here so nothing else can be smuggled into counters under that name.
-    function ownDayClaim(cid) {
-      let parts = cid.split('_');
-      return parts.size() == 4
-        && (parts[0] == 'planDayClaim' || parts[0] == 'appDayClaim' || parts[0] == 'cvDayClaim' || parts[0] == 'reqDayClaim')
-        && parts[1] == request.auth.uid
-        && parts[2].matches('[0-9]+')
-        && int(parts[2]) % 86400000 == 0
-        && parts[3].matches('[0-9]+');
+        && id == request.auth.uid + '_' + string(step);
     }
     // PHM-042 (9 Dec 2026): the daily cap used to trust a date string the poster chose, so a
     // future date bought a fresh bucket. The window is now proved against the server clock: the ad
@@ -310,10 +300,7 @@ service cloud.firestore {
         || (ownDayCounter(cid)
           && request.resource.data.keys().hasOnly(['count'])
           && request.resource.data.count == 1)
-        || (ownDayClaim(cid)
-          && request.resource.data.keys().hasOnly(['n'])
-          && request.resource.data.n is int
-          && request.resource.data.n > 0));
+        );
       allow update: if verifiedUser() && (
         (cid == 'pendingGlobal'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','ad'])
@@ -358,7 +345,7 @@ service cloud.firestore {
         && request.resource.data.applicantName is string && request.resource.data.applicantName.size() <= 80
         && request.resource.data.applicantEmail is string && request.resource.data.applicantEmail.size() <= 120
         && cvFileOk(request.resource.data.cvUrl, request.auth.uid)
-        && dayIncOk('appDay', 10, request.resource.data);
+        && dayIncOk('appDay', 10, request.resource.data, appId);
       allow update: if false;
       allow delete: if isSelf(resource.data.applicantUid) || isAdmin();
     }
@@ -377,7 +364,7 @@ service cloud.firestore {
         && request.resource.data.items is list && request.resource.data.items.size() <= 50
         && request.resource.data.requesterName is string && request.resource.data.requesterName.size() <= 80
         && request.resource.data.requesterEmail is string && request.resource.data.requesterEmail.size() <= 120
-        && dayIncOk('reqDay', 10, request.resource.data);
+        && dayIncOk('reqDay', 10, request.resource.data, reqId);
       allow update: if false;
       allow delete: if isSelf(resource.data.requesterUid) || isAdmin();
     }
@@ -393,7 +380,7 @@ service cloud.firestore {
       }
       allow read: if isSelf(resource.data.requesterUid) || isAdmin();
       allow create: if verifiedUser() && okPlan(request.resource.data)
-        && dayIncOk('planDay', 3, request.resource.data);
+        && dayIncOk('planDay', 3, request.resource.data, reqId);
       allow update, delete: if isAdmin();
     }
 
@@ -561,7 +548,7 @@ service cloud.firestore {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
         || (cvAccess() && resource.data.status == 'approved');
       allow create: if verifiedUser() && okCv(request.resource.data)
-        && dayIncOk('cvDay', 5, request.resource.data);
+        && dayIncOk('cvDay', 5, request.resource.data, cvId);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['approved', 'rejected'];
