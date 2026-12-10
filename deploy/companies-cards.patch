@@ -170,15 +170,16 @@
      verifyAccount:async function(uid,v){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{verified:v===true}); },
      verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
    };
-@@ -6615,5 +6633,150 @@
+@@ -6615,5 +6633,149 @@
  })();
  </script>
  <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
 +<style id="reg-css">
-+.reg-views{display:flex;gap:6px;align-items:center}
-+.reg-v{display:inline-flex;align-items:center;justify-content:center;width:36px;height:32px;padding:0;border:1px solid #d6dbe9;background:#fff;color:#3a4066;border-radius:8px;font-size:13px;line-height:1;cursor:pointer}
++.reg-views{display:inline-flex;align-items:center;border:1px solid #d6dbe9;border-radius:10px;overflow:hidden;background:#fff}
++.reg-v{display:inline-flex;align-items:center;justify-content:center;width:40px;height:32px;padding:0;border:0;background:#fff;color:#3a4066;font-size:13px;line-height:1;cursor:pointer}
++.reg-v+.reg-v{border-left:1px solid #d6dbe9}
 +.reg-v svg{width:18px;height:18px;display:block}
-+.reg-v.cur{background:#232a52;color:#fff;border-color:#232a52}
++.reg-v.cur{background:#232a52;color:#fff}
 +.reg-grid{display:grid;gap:18px;margin-top:14px}
 +.reg-grid[data-cols="1"]{grid-template-columns:1fr}
 +.reg-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -204,24 +205,22 @@
 +   moves into a pane that the HR Emails button on the CVs page opens. */
 +(function(){
 +  var DIR=false, MENU=null, ROWS={};
-+  var COLS=parseInt(localStorage.getItem('pm_reg_cols')||'3',10); if(!(COLS>=1&&COLS<=4)) COLS=3;
++  /* Owner 10 Dec 2026: the control is the admin panel's own list/grid toggle, two states only.
++     List is one column, grid is the three-column default. An old 2 or 4 in storage reads as grid. */
++  var COLS=parseInt(localStorage.getItem('pm_reg_cols')||'3',10); COLS=(COLS===1)?1:3;
 +  function esc2(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 +  /* View switcher icons (owner 10 Dec 2026: not the numbers, icons like the list and grid icons the
 +     admin panel already uses). One rows icon and three column icons, same stroke as the CVs page's
 +     own .cv-vbtn icons. */
 +  function vlab(n){
-+    var k=n===1?'cvs_view_list':(n===2?'cvs_view_2':(n===3?'cvs_view_3':'cvs_view_4'));
++    var k=n===1?'cvs_view_list':'cvs_view_3';
 +    try{ var v=t(k); if(v&&v!==k) return v; }catch(e){}
-+    return n===1?'List':(n+' per row');
++    return n===1?'List':'3 per row';
 +  }
 +  function vicon(n){
-+    var out='';
-+    if(n===1){
-+      out='<rect x="3" y="4" width="18" height="5" rx="1.6"/><rect x="3" y="15" width="18" height="5" rx="1.6"/>';
-+    } else {
-+      var gap=1.5, w=(18-(n-1)*gap)/n;
-+      for(var i=0;i<n;i++) out+='<rect x="'+(3+i*(w+gap)).toFixed(2)+'" y="4" width="'+w.toFixed(2)+'" height="16" rx="1.4"/>';
-+    }
++    var out=(n===1)
++      ? '<rect x="3" y="4" width="18" height="5" rx="1.6"/><rect x="3" y="15" width="18" height="5" rx="1.6"/>'
++      : '<rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/><rect x="13" y="13" width="8" height="8" rx="1.6"/>';
 +    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">'+out+'</svg>';
 +  }
 +  function badge(p){ return p==='plus'?'<span class="cvx-chip cvx-plus">Premium Plus</span>':(p==='premium'?'<span class="cvx-chip cvx-premium">Premium</span>':''); }
@@ -235,13 +234,13 @@
 +    reg=document.createElement('div'); reg.id='reg-pane';
 +    reg.innerHTML='<div class="sec-head"><div><h2>Companies</h2><p>Pharmaceutical companies registered on Pharmandi.</p></div>'+
 +      '<div class="reg-views" role="group" aria-label="Layout">'+
-+      [1,2,3,4].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" title="'+esc2(vlab(n))+'" aria-label="'+esc2(vlab(n))+'">'+vicon(n)+'</button>';}).join('')+
++      [1,3].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" title="'+esc2(vlab(n))+'" aria-label="'+esc2(vlab(n))+'">'+vicon(n)+'</button>';}).join('')+
 +      '</div></div><div id="reg-grid" class="reg-grid" data-cols="'+COLS+'"></div>'+
 +      '<p class="mini" id="reg-empty" style="display:none">No companies have registered yet.</p>';
 +    wrap.insertBefore(reg,dir);
 +    reg.querySelectorAll('.reg-v').forEach(function(b){
 +      b.addEventListener('click',function(){
-+        COLS=parseInt(this.getAttribute('data-cols'),10)||3;
++        COLS=(parseInt(this.getAttribute('data-cols'),10)===1)?1:3;
 +        localStorage.setItem('pm_reg_cols',String(COLS));
 +        reg.querySelectorAll('.reg-v').forEach(function(x){ x.classList.toggle('cur',x===b); });
 +        var g=document.getElementById('reg-grid'); if(g) g.setAttribute('data-cols',String(COLS));
