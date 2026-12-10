@@ -4532,6 +4532,8 @@ function renderCvAccess(){
         '<div class="cvx-name">'+esc(a.company||a.name||a.id)+'</div>'+
         '<span class="cvx-chip '+chip+'">'+esc(label)+'</span>'+
         '<span class="cvx-state '+(open?'cvx-open':'cvx-closed')+'">'+(open?'CVs open':'CVs closed')+'</span>'+
+        '<span class="cvx-state '+(a.verified===true?'cvx-open':'cvx-closed')+'">'+(a.verified===true?'Verified':'Not verified')+'</span>'+
+        '<button type="button" class="btn small" data-verify="'+esc(a.id)+'" data-v="'+(a.verified===true?'0':'1')+'">'+(a.verified===true?'Remove verification':'Verify this company')+'</button>'+
         ((plan==='premium'&&a.cvGrant!==true)
           ? '<button type="button" class="btn small" data-grant="'+esc(a.id)+'">Open CVs for this company</button>'
           : '')+
@@ -4540,7 +4542,14 @@ function renderCvAccess(){
     [].forEach.call(wrap.querySelectorAll('[data-grant]'),function(b){
       b.addEventListener('click', function(){ grantCvAccess(this.getAttribute('data-grant')); });
     });
+    [].forEach.call(wrap.querySelectorAll('[data-verify]'),function(b){
+      b.addEventListener('click', function(){ verifyAccount(this.getAttribute('data-verify'), this.getAttribute('data-v')==='1'); });
+    });
   }).catch(function(){});
+}
+async function verifyAccount(uid,v){
+  try{ await BE.verifyAccount(uid,v); renderCvAccess(); }
+  catch(e){ alert('Could not change verification: '+((e&&(e.code||e.message))||e)); }
 }
 async function grantCvAccess(uid){
   try{ await BE.grantCv(uid); renderCvAccess(); }
@@ -6294,10 +6303,18 @@ showView();
 </script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
 <script type="module">
+function pmLoadFailed(){
+  if(document.getElementById('pm-loadfail')) return;
+  var d=document.createElement('div'); d.id='pm-loadfail'; d.setAttribute('role','alert');
+  d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a1020;color:#fff;padding:14px 16px;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;text-align:center;box-shadow:0 -2px 12px rgba(0,0,0,.35)';
+  d.innerHTML='<div style="max-width:680px;margin:0 auto">The app could not load, so sign-in and the CVs page are unavailable. Check your connection and try again.<br><span dir="rtl" lang="ar">\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u0641\u064a\u0634 \u0627\u062a\u062d\u0645\u0651\u0644\u060c \u0641\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0648\u0635\u0641\u062d\u0629 \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0645\u0634 \u0634\u063a\u0627\u0644\u064a\u0646. \u0627\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0646\u062a \u0648\u062c\u0631\u0628 \u062a\u0627\u0646\u064a.</span><br><button type="button" id="pm-loadfail-retry" style="margin-top:10px;background:#fff;color:#7a1020;border:0;border-radius:6px;padding:8px 18px;font-weight:700;font-size:15px;cursor:pointer">Retry</button></div>';
+  document.body.appendChild(d);
+  document.getElementById('pm-loadfail-retry').addEventListener('click',function(){ location.reload(); });
+}
 (async function(){
   var cfg=window.PM_FB_CONFIG; if(!cfg) return;
   var B='https://www.gstatic.com/firebasejs/12.19.0/';
-  var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  var m; try{ m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]); }catch(e){ pmLoadFailed(); return; }
   var app=m[0], au=m[1], fs=m[2];
   var a=app.initializeApp(cfg.config), auth=au.getAuth(a), db=fs.getFirestore(a);
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
@@ -6308,6 +6325,7 @@ showView();
     token:function(){ return auth.currentUser?auth.currentUser.getIdToken():Promise.resolve(null); },
     signUp:async function(name,email,pw){ var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
       await fs.setDoc(fs.doc(db,'users',c.user.uid),{name:name,email:email,phone:'',company:'',created:Date.now()});
+      await BE.ensureAccount(c.user.uid,'');
       if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user); }catch(e){} } return c.user; },
     signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
     google:function(){ return au.signInWithPopup(auth,new au.GoogleAuthProvider()); },
@@ -6315,7 +6333,8 @@ showView();
     signOut:function(){ return au.signOut(auth); },
     isAdmin:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'admins',uid)); return d.exists()&&auth.currentUser&&auth.currentUser.emailVerified===true; }catch(e){ return false; } },
     getProfile:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid)); return d.exists()?d.data():{}; },
-    setProfile:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); },
+    setProfile:function(uid,o){ var p=fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); if(o&&o.company) p.then(function(){ return BE.ensureAccount(uid,o.company); }).catch(function(){}); return p; },
+    ensureAccount:async function(uid,company){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); if(!d.exists()) await fs.setDoc(fs.doc(db,'accounts',uid),{plan:'free',verified:false,company:company||'',created:Date.now()}); }catch(e){} },
     getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
     // NEW-7 (9 Dec 2026): a quote request carries its day and moves that day's counter in the same
@@ -6449,6 +6468,7 @@ showView();
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
     loadAccounts:async function(){ return rows(await fs.getDocs(fs.collection(db,'accounts'))); },
     grantCv:async function(uid){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:true}); },
+    verifyAccount:async function(uid,v){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{verified:v===true}); },
     verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
