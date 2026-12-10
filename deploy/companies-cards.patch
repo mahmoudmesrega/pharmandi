@@ -85,7 +85,7 @@
 >       '<div class="acct-field"><label for="pf-city">City</label><input id="pf-city" value="'+esc(u.city||'')+'" /></div>'+
 >       '<div class="acct-field"><label for="pf-site">Company website</label><input id="pf-site" type="url" inputmode="url" dir="ltr" placeholder="https://" value="'+esc(u.siteUrl||'')+'" /><span class="mini">Optional. The company card opens this address in a new tab.</span></div>'+
 >       '<div class="acct-field"><label for="pf-logo">Company logo (optional)</label>'+
->         '<img id="pf-logo-img" alt=""'+(u.logoUrl?' src="'+esc(u.logoUrl)+'"':' style="display:none"')+' style="width:56px;height:56px;border-radius:12px;object-fit:contain;background:#f5f7fb;margin-bottom:8px" />'+
+>         '<img id="pf-logo-img" alt=""'+(u.logoUrl?' src="'+esc(u.logoUrl)+'"':'')+' style="width:56px;height:56px;border-radius:12px;object-fit:contain;background:#f5f7fb;margin-bottom:8px;'+(u.logoUrl?'':'display:none')+'" />'+
 >         '<input id="pf-logo" type="file" accept="image/png,image/jpeg,image/webp" />'+
 >         '<span class="mini" id="pf-logo-note">PNG, JPG or WebP, up to 3 MB.</span></div>'+
 5867a5890,5905
