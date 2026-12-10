@@ -150,7 +150,7 @@
 <     grantCv:async function(uid){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:true}); },
 ---
 >     grantCv:async function(uid,open){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:open===true}); },
-6617a6677,6869
+6617a6677,6872
 > <style id="reg-css">
 > .reg-views{display:inline-flex;align-items:center;border:1px solid #d6dbe9;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(20,30,70,.06)}
 > .reg-v{display:inline-flex;align-items:center;justify-content:center;width:56px;height:45px;padding:0;border:0;background:#fff;color:#3a4066;font-size:13px;line-height:1;cursor:pointer}
@@ -170,7 +170,8 @@
 > /* Owner 10 Dec 2026: a company name is never cut. The name and the badge share one line when they
 >    fit, and when the name is long the badge moves to the next line instead of the name shortening. */
 > .reg-nm{flex:0 1 auto;white-space:nowrap;overflow:visible;text-overflow:clip}
-> .reg-logo{display:block;width:56px;height:56px;margin:0 0 12px;border-radius:12px;object-fit:contain;background:#f5f7fb}
+> .reg-logoslot{width:56px;height:56px;margin:0 0 12px}
+> .reg-logo{display:block;width:100%;height:100%;border-radius:12px;object-fit:contain;background:#f5f7fb}
 > .reg-card h3 .cvx-chip{flex:0 0 auto;font-size:11px;padding:2px 8px}
 > .reg-card.adm:not(.has-logo) h3{padding-right:36px}
 > .reg-sub{display:block;color:#5a6280;font-size:13.5px}
@@ -294,7 +295,9 @@
 >         return '<div class="reg-cell"><article class="reg-card'+(admin?' adm':'')+(logo?' has-logo':'')+'" data-uid="'+esc2(c.id)+'">'+
 >           (site?'<a class="reg-hit" href="'+esc2(site)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc2((c.name||'Company'))+' website"></a>':'')+
 >           (admin?'<button type="button" class="reg-arrow" data-menu="'+esc2(c.id)+'" aria-label="Company controls">&#9662;</button>':'')+
->           (logo?'<img class="reg-logo" src="'+esc2(logo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
+>           // Owner 10 Dec 2026: the logo row is reserved on every card, empty or not, so every name
+>           // in a row starts on the same line. An empty slot is blank space, not a frame.
+>           '<div class="reg-logoslot">'+(logo?'<img class="reg-logo" src="'+esc2(logo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div>'+
 >           '<h3><span class="reg-nm">'+esc2(c.name||'Company')+'</span>'+badge(c.plan)+'</h3>'+
 >           (sub?'<span class="reg-sub">'+esc2(sub)+'</span>':'')+(admin&&MENU===c.id?menuHtml(c):'')+'</article></div>';
 >       }).join('');
@@ -344,5 +347,5 @@
 >   setTimeout(function(){ if(typeof currentView==='function'&&currentView()==='companies') show(); },500);
 > })();
 > </script>
-6618a6871
+6618a6874
 > 
