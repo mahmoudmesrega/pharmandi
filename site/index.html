@@ -4672,6 +4672,10 @@ function pmNetEval(){
 }
 function pmNetWatch(){
   if(!BE || !window.PM_FB_CONFIG) return;
+  // 10 Dec 2026: this function is in the top-level script, so it cannot see the module's fs and db.
+  // It used to reference them directly inside the try below, which threw ReferenceError on every call
+  // and was swallowed, so the offline banner never worked. It reads the handles the module publishes.
+  var F=window.PM_FS||null; if(!F||!F.fs||!F.db) return; var fs=F.fs, db=F.db;
   try{
     window.addEventListener('offline',function(){ PMNET.seen=true; PMNET.fromCache=true; pmNetEval(); });
     window.addEventListener('online',function(){ PMNET.fromCache=false; pmNetEval(); });
@@ -6483,6 +6487,7 @@ showView();
   var db;
   try{ db=fs.initializeFirestore(a,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})}); }
   catch(e){ db=fs.getFirestore(a); }
+    window.PM_FS={fs:fs,db:db}; try{ pmNetWatch(); }catch(e){}
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
   window.BE={
