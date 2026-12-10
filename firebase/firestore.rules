@@ -405,15 +405,28 @@ service cloud.firestore {
     // no access at all, and during the trial a badged company may open an approved CV while an
     // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
     // (ads, quotes, the supplier directory) are untouched by the tighter CV gate.
-    function badgedCompany() {
-      // Field name and shape follow PHARMANDI_P0_RULES_CHANGE_SPEC (10 Dec), so the console grant the
-      // owner makes is the one the document describes: accounts/<uid>.badge == true.
+    function cvAccess() {
+      // Owner rule (10 Dec 2026, dictated): Premium Plus opens CVs on its own; plain Premium opens
+      // them only when he presses the button for that company, which writes accounts/<uid>.cvGrant
+      // from the admin panel; Basic gets nothing. The badge is a display of the plan, never the
+      // access test, so a badge colour cannot open a CV on its own.
       return signedIn()
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
-        && acctDoc(request.auth.uid).get('badge', false) == true;
+        && (
+             acctDoc(request.auth.uid).get('plan', '') == 'plus'
+          || (acctDoc(request.auth.uid).get('plan', '') == 'premium'
+              && acctDoc(request.auth.uid).get('cvGrant', false) == true)
+        );
     }
     match /accounts/{uid} {
       allow read: if isSelf(uid) || isAdmin();
+      // Owner control (10 Dec 2026): from the admin panel he opens CVs for one Premium company at a
+      // time. Only this one field can move, only to a boolean, and only on a Premium account, so the
+      // button cannot change a plan, a badge, or anything else on the row.
+      allow update: if isAdmin()
+        && resource.data.plan == 'premium'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cvGrant'])
+        && request.resource.data.cvGrant is bool;
       allow write: if false;
     }
 
@@ -442,7 +455,7 @@ service cloud.firestore {
     }
     match /cvs/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
-        || (badgedCompany() && resource.data.status == 'approved');
+        || (cvAccess() && resource.data.status == 'approved');
       allow create: if verifiedUser() && okCv(request.resource.data)
         && dayIncOk('cvDay', 5, request.resource.data);
       allow update: if isAdmin()
@@ -455,7 +468,7 @@ service cloud.firestore {
     // (getAfter), and a delete needs only the field on the document itself.
     match /cvs_private/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
-        || (badgedCompany() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
+        || (cvAccess() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
       allow create: if verifiedUser()
         && request.resource.data.applicantUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['applicantUid','email','phone','cvName','cvUrl','ts'])
