@@ -57,8 +57,11 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
   await setDoc(doc(db, 'admins/ADMIN'), { note: 'synthetic admin' });
   await setDoc(doc(db, 'accounts/COMP'), { plan: 'premium', verified: true });
-  // The CV badge (owner decision, 10 Dec 2026): verified alone no longer opens a CV.
-  await setDoc(doc(db, 'accounts/BADGED'), { plan: 'premium', verified: true, badge: true });
+  // CV access follows the plan (owner rule, 10 Dec 2026): Premium Plus opens CVs, plain Premium
+  // opens them only with his per-company grant, and the badge no longer grants anything. This row
+  // carried badge:true until the plan rule replaced it, which is why PHM-025's two ALLOW cases read
+  // cvGrant now.
+  await setDoc(doc(db, 'accounts/BADGED'), { plan: 'premium', verified: true, cvGrant: true });
   await setDoc(doc(db, 'accounts/COMP2'), { plan: 'premium', verified: false });
   await setDoc(doc(db, 'accounts/BASIC'), { plan: 'basic', verified: true });
   await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
