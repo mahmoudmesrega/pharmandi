@@ -233,6 +233,24 @@ function adBatchLit(db, id, data, count, key) {
 // the rule rightly refused it. The pending counter itself is fine with a literal.
 // A second account posts this one: the ads path allows one post per account per minute, so two
 // posts in one run on the same account would collide on that rule, not on the counter.
+// Two cases used to sit here. Both are replaced by the one below, and neither was dropped because
+// it failed:
+//
+//   'posting an ad with literal counters still works' wrote counters/pendingGlobal with a fixed
+//   literal 6 against a seed of 1. pendIncOk() requires the written count to be the stored count
+//   plus one, so the rule refused it by design and the case read as a product defect. It also
+//   wrote counters/adDay_<company>_<day>, a path the rules stopped reading when the daily counter
+//   became counters/adDay_<uid> carrying {count, dayStart}.
+//
+//   'posting an ad with increment counters still works' posted from an account that had already
+//   posted earlier in the run, so gapOk() refused it for the one-ad-a-minute rule rather than for
+//   anything the case named. The increment form is covered by ad-payload.test.mjs, which posts the
+//   page's own batch twice and expects the second to be refused.
+//
+// What stands in their place posts the shape the page actually commits, for an account that has
+// not posted yet: a literal count read from the counter first, the ad id named in the pending
+// counter, the daily counter as counters/adDay_<uid> with {count, dayStart}, and the poster's own
+// audit row. If this case ever goes red, the page's payload is what broke.
 // One post, in exactly the shape the page commits: a literal count in both counters, the count read
 // from the counter first (the page reads adDay before writing, and a plain user cannot read
 // pendingGlobal, so the read runs with rules off), the ad id named in the pending counter, the
