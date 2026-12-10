@@ -27,8 +27,21 @@ await t('anon denied admin list',assertFails(getDoc(doc(anon,'admins/ADMIN'))));
 await t('anon denied companies write',assertFails(setDoc(doc(anon,'companies/k'),{v:1})));
 await t('anon reads companies',assertSucceeds(getDoc(doc(anon,'companies/k'))));
 await t('alice reads own pending ad',assertSucceeds(getDoc(doc(alice,'ads/pend1'))));
-const goodAd={ownerUid:'ALICE',status:'pending',kind:'machine',title:'Tablet press',company:'Acme',contact:'a@b.c',location:'Cairo',desc:'good machine',companyKey:'acme',day:'2026-12-01',ts:serverTimestamp()};
-function adBatch(db,id,ad,pCount,dCount){const b=writeBatch(db);b.set(doc(db,'ads/'+id),ad);b.set(doc(db,'counters/pendingGlobal'),{count:increment(pCount)},{merge:true});b.set(doc(db,'counters/adDay_ALICE_'+ad.day),{count:increment(dCount)},{merge:true});b.set(doc(db,'counters/lastAd_ALICE'),{ts:serverTimestamp()},{merge:true});return b.commit();}
+const TODAY=new Date().toISOString().slice(0,10);
+const TODAY_START=Timestamp.fromMillis(Date.UTC(+TODAY.slice(0,4),+TODAY.slice(5,7)-1,+TODAY.slice(8,10)));
+const goodAd={ownerUid:'ALICE',status:'pending',kind:'machine',title:'Tablet press',company:'Acme',contact:'a@b.c',location:'Cairo',desc:'good machine',companyKey:'acme',day:TODAY,dayStart:TODAY_START,ts:serverTimestamp()};
+// The batch the shipped page commits (createAd in site/index.html): the pending counter names the
+// ad, the daily counter is counters/adDay_<uid> carrying a literal {count, dayStart}, and the
+// poster leaves its own audit row. The literal count is read first, the way the page reads it.
+async function adBatch(db,id,ad,pCount,dCount,uid){const u=uid||'ALICE';
+  const cur=await getDoc(doc(db,'counters/adDay_'+u));
+  const dayCount=((cur.exists()&&cur.data().count)||0)+1;
+  const b=writeBatch(db);b.set(doc(db,'ads/'+id),ad);
+  b.set(doc(db,'counters/pendingGlobal'),{count:increment(pCount),ad:id},{merge:true});
+  b.set(doc(db,'counters/adDay_'+u),{count:dayCount,dayStart:ad.dayStart},{merge:true});
+  b.set(doc(db,'adCounters/'+id),{uid:u,day:ad.day});
+  b.set(doc(db,'audit/'+id),{actor:u,action:'ad.create',target:id,before:'',after:'pending',at:serverTimestamp()});
+  b.set(doc(db,'counters/lastAd_'+u),{ts:serverTimestamp()},{merge:true});return b.commit();}
 await t('alice creates pending ad (with counters)',assertSucceeds(adBatch(alice,'n2',goodAd,1,1)));
 await t('alice denied ad within one minute of last',assertFails(adBatch(alice,'gap1',goodAd,1,1)));
 await t('alice denied create without counters',assertFails(setDoc(doc(alice,'ads/n2b'),goodAd)));
@@ -37,7 +50,7 @@ await t('alice denied create as someone else',assertFails(setDoc(doc(alice,'ads/
 await t('alice denied oversized title',assertFails(adBatch(alice,'n5',Object.assign({},goodAd,{title:'x'.repeat(101)}),1,1)));
 await t('alice denied oversized desc',assertFails(adBatch(alice,'n6',Object.assign({},goodAd,{desc:'x'.repeat(3001)}),1,1)));
 await t('alice denied approving own ad',assertFails(updateDoc(doc(alice,'ads/pend1'),{status:'published'})));
-{const b=writeBatch(alice);b.delete(doc(alice,'ads/n2'));b.set(doc(alice,'counters/pendingGlobal'),{count:increment(-1)},{merge:true});await t('alice deletes own pending ad (with decrement)',assertSucceeds(b.commit()));}
+{const b=writeBatch(alice);b.delete(doc(alice,'ads/n2'));b.set(doc(alice,'counters/pendingGlobal'),{count:increment(-1),ad:'n2'},{merge:true});await t('alice deletes own pending ad (with decrement)',assertSucceeds(b.commit()));}
 await t('alice reads own profile',assertSucceeds(getDoc(doc(alice,'users/ALICE'))));
 await t('alice reads own lists document',assertSucceeds(getDoc(doc(alice,'users/ALICE/data/lists'))));
 await t('alice reads own application',assertSucceeds(getDoc(doc(alice,'applications/a1'))));
@@ -52,11 +65,11 @@ await t('bob denied deleting alice ad',assertFails(deleteDoc(doc(bob,'ads/pub1')
 await t('bob denied writing admins doc',assertFails(setDoc(doc(bob,'admins/BOB'),{ok:true})));
 await t('bob denied approve',assertFails(updateDoc(doc(bob,'ads/pend1'),{status:'published'})));
 await t('unverified-email admin denied approve',assertFails(updateDoc(doc(adminUnverified,'ads/pend1'),{status:'published'})));
-{const b=writeBatch(admin);b.update(doc(admin,'ads/pend1'),{status:'published'});b.set(doc(admin,'counters/pendingGlobal'),{count:increment(-1)},{merge:true});await t('admin approves ad (with decrement)',assertSucceeds(b.commit()));}
+{const b=writeBatch(admin);b.update(doc(admin,'ads/pend1'),{status:'published'});b.set(doc(admin,'counters/pendingGlobal'),{count:increment(-1),ad:'pend1'},{merge:true});await t('admin approves ad (with decrement)',assertSucceeds(b.commit()));}
 await t('anon denied counter write',assertFails(setDoc(doc(anon,'counters/pendingGlobal'),{count:5})));
 await t('alice denied direct counter reset',assertFails(setDoc(doc(alice,'counters/pendingGlobal'),{count:0},{merge:true})));
 await env.withSecurityRulesDisabled(async c=>{const d=c.firestore();
- await setDoc(doc(d,'counters/adDay_ALICE_'+goodAd.day),{count:19});
+ await setDoc(doc(d,'counters/adDay_ALICE'),{count:19,dayStart:TODAY_START});
  await setDoc(doc(d,'counters/lastAd_ALICE'),{ts:Timestamp.fromMillis(Date.now()-600000)});
  await setDoc(doc(d,'counters/pendingGlobal'),{count:10});});
 await t('alice creates 20th ad of the day (cap 20)',assertSucceeds(adBatch(alice,'cap19',goodAd,1,1)));

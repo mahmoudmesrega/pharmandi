@@ -18,7 +18,7 @@ await env.withSecurityRulesDisabled(async (c) => {
   const d = c.firestore();
   await setDoc(doc(d, 'admins/ADMIN'), { ok: true });
   // Badged Premium company: may open an approved CV.
-  await setDoc(doc(d, 'accounts/BADGED'), { verified: true, cvBadge: true, plan: 'premium', company: 'Badged Co' });
+  await setDoc(doc(d, 'accounts/BADGED'), { verified: true, badge: true, plan: 'premium', company: 'Badged Co' });
   // Verified company with no badge: the trial rule says it may not open a CV.
   await setDoc(doc(d, 'accounts/PLAIN'), { verified: true, company: 'Plain Co' });
   // Basic plan, verified: no access at all.

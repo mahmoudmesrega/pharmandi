@@ -4498,7 +4498,15 @@ function postFailHtml(err){
   var msg;
   if(/need-company/.test(code)) msg=pick(0,'Type the company name on the ad, then send it again. Nothing was saved.','اكتب اسم الشركة على الإعلان وابعته تاني. ماحصلش أي حفظ.','Bitte den Firmennamen in die Anzeige eintragen und erneut senden. Es wurde nichts gespeichert.','Scrivi il nome dell\'azienda nell\'annuncio e invia di nuovo. Non \u00e8 stato salvato nulla.');
   else if(/day-cap/.test(code)) msg=pick(0,'This account has reached the daily limit for ads. Nothing was saved. Try again tomorrow.','الحساب ده وصل للحد اليومي للإعلانات. ماحصلش أي حفظ. جرّب بكرة.','Dieses Konto hat das Tageslimit f\u00fcr Anzeigen erreicht. Es wurde nichts gespeichert.','Questo account ha raggiunto il limite giornaliero di annunci. Non \u00e8 stato salvato nulla.');
-  else if(/permission-denied|insufficient/i.test(code)) msg=pick(0,'The site refused the post (permission denied). Nothing was saved.','الموقع رفض النشر (صلاحية مرفوضة). ماحصلش أي حفظ.','Die Seite hat die Anzeige abgelehnt (keine Berechtigung). Es wurde nichts gespeichert.','Il sito ha rifiutato la pubblicazione (permesso negato). Non \u00e8 stato salvato nulla.');
+  else if(/permission-denied|insufficient/i.test(code)) msg=(function(){
+    // PH-16 (10 Dec 2026): rules line 222-227 allow one ad per account per minute, keyed on
+    // counters/lastAd_<uid>, and a post inside that minute is refused as permission-denied. The
+    // old text said "the site refused the post", which told the poster nothing they could act on.
+    var last=0; try{ last=parseInt(localStorage.getItem('pm_lastad')||'0',10)||0; }catch(e){ last=0; }
+    var left=last?(60-Math.floor((Date.now()-last)/1000)):0;
+    if(left>0) return pick(0,'You can post one ad a minute. Try again in '+left+' seconds. Nothing was saved.','تقدر تنشر إعلان واحد كل دقيقة. جرّب تاني بعد '+left+' ثانية. ماحصلش أي حفظ.','Sie k\u00f6nnen eine Anzeige pro Minute aufgeben. Versuchen Sie es in '+left+' Sekunden erneut. Es wurde nichts gespeichert.','Puoi pubblicare un annuncio al minuto. Riprova tra '+left+' secondi. Non \u00e8 stato salvato nulla.');
+    return pick(0,'The site refused the post (permission denied). Nothing was saved. An account can post one ad a minute, so if you posted one in the last minute, wait and send it again.','الموقع رفض النشر (صلاحية مرفوضة). ماحصلش أي حفظ. الحساب يقدر ينشر إعلان واحد كل دقيقة، فلو نشرت إعلان في آخر دقيقة استنى وجرّب تاني.','Die Seite hat die Anzeige abgelehnt (keine Berechtigung). Es wurde nichts gespeichert. Ein Konto kann eine Anzeige pro Minute aufgeben: Wenn Sie gerade eine aufgegeben haben, warten Sie kurz und senden Sie erneut.','Il sito ha rifiutato la pubblicazione (permesso negato). Non \u00e8 stato salvato nulla. Un account pu\u00f2 pubblicare un annuncio al minuto: se ne hai appena pubblicato uno, attendi e invia di nuovo.');
+  })();
   else msg=pick(0,'The post did not go through ('+code+'). Nothing was saved.','النشر ماحصلش ('+code+'). ماحصلش أي حفظ.','Die Anzeige ging nicht durch ('+code+'). Es wurde nichts gespeichert.','La pubblicazione non \u00e8 andata a buon fine ('+code+'). Non \u00e8 stato salvato nulla.');
   return '<div class="form-err" role="alert">\u26a0 '+esc(msg)+'</div>';
 }
@@ -4922,8 +4930,8 @@ function cvViewer(){
   // during the trial an unbadged company may not open a CV even when it is verified. The badge is a
   // field on the account row that Pharmandi grants; the rules enforce the same test, so this gate
   // only decides what to draw, never what a refused query can return.
-  var badged=!!a.cvBadge;
-  return {ok:(!!a.verified&&badged)||admin, plan:a.plan, company:a.company, admin:admin, badged:badged};
+  var badged=!!a.badge;
+  return {ok:badged||admin, plan:a.plan, company:a.company, admin:admin, badged:badged};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';
@@ -4968,7 +4976,7 @@ function renderCvMine(){
   bar.style.display='';
   var st=c.status||'approved';
   var file=c.cvName?'<span class="mini" dir="ltr">'+esc(c.cvName)+'</span>':'';
-  bar.innerHTML='<div class="cv-mine-in"><div><b>'+esc(t('cvs_mine_h'))+'</b><span class="mini">'+esc(t('cvs_mine_p').replace('{d}',fmtDate(c.ts)))+'</span>'+file+'<span class="mini cv-st '+st+'">'+esc(t('cv_st_'+st))+'</span></div>'+
+  bar.innerHTML='<div class="cv-mine-in"><div><b>'+esc(t('cvs_mine_h'))+'</b><span class="mini">'+(function(d){ return d?esc(t('cvs_mine_p').replace('{d}',d)):''; })(fmtDate(c.ts))+'</span>'+file+'<span class="mini cv-st '+st+'">'+esc(t('cv_st_'+st))+'</span></div>'+
     '<button class="btn ghost small" type="button" data-cv-remove="1">'+esc(t('cvs_mine_rm'))+'</button></div>';
 }
 function cvRemove(btn){
@@ -5674,7 +5682,22 @@ document.getElementById('forgot-form').addEventListener('submit',function(e){
 });
 var _ol=document.getElementById('owner-link'); if(_ol) _ol.addEventListener('click',function(e){ e.preventDefault(); if(BE){ openSignin('signin'); return; } document.getElementById('owner-done').style.display='none'; ownerDlg.showModal(); });
 ['profile','reqs','ads','apps'].forEach(function(m){ document.getElementById('acct-'+m).addEventListener('click',function(){ openUserDrawer(m); }); });
-function fmtDate(ts){ try{ return new Date(ts).toLocaleDateString((LOC[LANG]||'en-GB'),{day:'numeric',month:'short',year:'numeric'}); }catch(e){ return ''; } }
+function fmtDate(ts){
+  // PH-14 (10 Dec 2026): the CV record carries a Firestore Timestamp, and new Date(timestamp)
+  // is Invalid Date. Read the milliseconds out of whichever shape arrives, and return '' rather
+  // than a wrong date so the caller can leave the sentence out instead of printing nonsense.
+  try{
+    if(ts==null) return '';
+    var ms=0;
+    if(typeof ts==='number') ms=ts;
+    else if(typeof ts.toMillis==='function') ms=ts.toMillis();
+    else if(typeof ts.seconds==='number') ms=ts.seconds*1000;
+    else if(ts instanceof Date) ms=ts.getTime();
+    else ms=Date.parse(ts);
+    if(!ms||!isFinite(ms)) return '';
+    return new Date(ms).toLocaleDateString((LOC[LANG]||'en-GB'),{day:'numeric',month:'short',year:'numeric'});
+  }catch(e){ return ''; }
+}
 function renderAcctPanel(){
   var m=userDrawerMode, body=document.getElementById('ud-body'), h='';
   document.getElementById('ud-title').textContent=t({profile:'prof_h',reqs:'reqs_h',ads:'ads_h',apps:'apps_h'}[m]);
@@ -6221,7 +6244,9 @@ showView();
       // who put it there. The rules accept this row only when it names an ad the same batch
       // creates in the poster's own name.
       BE.auditAppend(b,'ad.create',ref.id,'','pending');
-      await b.commit(); return ref.id; },
+      await b.commit();
+      try{ localStorage.setItem('pm_lastad',''+Date.now()); }catch(e){}
+      return ref.id; },
     loadAds:async function(uid,admin){
       var out={}; function add(l){ l.forEach(function(x){ out[x.id]=x; }); }
       add(rows(await fs.getDocs(fs.query(fs.collection(db,'ads'),fs.where('status','==','published')))));
