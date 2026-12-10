@@ -2735,7 +2735,7 @@ Object.assign(I18N.en,{
   cvs_form_priv:'Your phone and email are not shown in the public list. Premium and Premium Plus companies can open them to contact you and can download the CV you attach, and a company on any other plan only if Pharmandi opens it for that company.',
   cvs_thanks_h:'Your CV is saved',cvs_err_h:'Not saved',cvs_saved_be:'Saved. Signed-in companies can now find your CV.',
   cvs_demo_saved:'Demo only: saved in this browser. Companies cannot see it until the CV list is connected.',cvs_err:'Could not save right now. Please try again.',
-  cvs_contact:'Show contact',cvs_signin:'Sign in to see contact details and the CV',cvs_no_contact:'No contact details added.'
+  cvs_contact:'Show contact',cvs_signin:'Sign in to see contact details and the CV',cvs_no_contact:'No contact details added.',cv_dl_denied:'This CV is not open to your account, so nothing was downloaded.',cv_dl_fail:'The CV did not download. Check your connection and try again.'
 });
 Object.assign(I18N.ar,{
   nav_cvs:'السير الذاتية',own_cvs:'سير ذاتية من المتقدمين',
@@ -2751,7 +2751,7 @@ Object.assign(I18N.ar,{
   cvs_form_priv:'رقمك وإيميلك مش بيظهروا في القايمة العامة. شركات بريميوم وبريميوم بلس تقدر تفتحهم عشان تكلمك وتنزل ملف السيرة، وأي شركة على خطة تانية مش هتقدر تفتحهم إلا لو فارماندي فتحتها لها.',
   cvs_thanks_h:'سيرتك اتحفظت',cvs_err_h:'متحفظتش',cvs_saved_be:'اتحفظت. الشركات المسجلة دخول تقدر تلاقي سيرتك دلوقتي.',
   cvs_demo_saved:'ديمو بس: اتحفظت في المتصفح ده. الشركات مش شايفاها لحد ما قايمة السير تتوصل.',cvs_err:'مش قادر أحفظ دلوقتي. جرب تاني.',
-  cvs_contact:'اعرض بيانات التواصل',cvs_signin:'سجّل دخول عشان تشوف بيانات التواصل والسيرة',cvs_no_contact:'مفيش بيانات تواصل.'
+  cvs_contact:'اعرض بيانات التواصل',cvs_signin:'سجّل دخول عشان تشوف بيانات التواصل والسيرة',cvs_no_contact:'مفيش بيانات تواصل.',cv_dl_denied:'السيرة دي مش مفتوحة لحسابك، فمفيش حاجة اتنزلت.',cv_dl_fail:'السيرة ما نزلتش. اتأكد من النت وجرّب تاني.'
 });
 Object.assign(I18N.en,{
   cvs_p:'Add your CV once, and companies on Pharmandi Premium and Premium Plus plans can find you. Open to pharmacy, science and commerce graduates and any other qualification.',
@@ -5444,9 +5444,9 @@ function cvDownload(id){
   if(!url){ if(BE&&BE.getCvContact) BE.getCvContact(id).then(function(o){ openUrl(cvFileUrl(o&&o.cvUrl)); }).catch(function(){}); return; }
   if(BE&&BE.token){
     BE.token().then(function(tok){ return fetch(url,{headers:tok?{Authorization:'Bearer '+tok}:{}}); })
-      .then(function(r){ if(!r.ok) throw 0; return r.blob(); })
+      .then(function(r){ if(!r.ok){ window.alert(t('cv_dl_denied')); throw 0; } return r.blob(); })
       .then(function(bl){ var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=c.cvName||'cv'; a.click(); })
-      .catch(function(){});
+      .catch(function(e){ if(!e) return; window.alert(t('cv_dl_fail')); });
   } else openUrl(url);
 }
 function fillCvSelects(){
