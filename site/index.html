@@ -9,6 +9,15 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>Pharmandi — Pharmaceutical Industry, All in One Place</title>
+<meta name="description" content="Pharmandi brings the pharmaceutical industry into one place: used production machines and equipment, supplies, companies, jobs and CVs, with the country named beside every brand." />
+<link rel="canonical" href="https://pharmandi.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Pharmandi" />
+<meta property="og:title" content="Pharmandi — Pharmaceutical Industry, All in One Place" />
+<meta property="og:description" content="Used production machines and equipment, supplies, companies, jobs and CVs for the pharmaceutical industry, with the country named beside every brand." />
+<meta property="og:url" content="https://pharmandi.com/" />
+<meta property="og:image" content="https://pharmandi.com/mark-gear-p.png" />
+<meta name="twitter:card" content="summary" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -139,7 +148,7 @@
     background:linear-gradient(to top,rgba(4,20,44,.84),rgba(4,20,44,.12) 60%)}
   .tile:hover img{transform:scale(1.05)}
   .tile .t-in{padding:20px 22px}
-  .tile h3{margin:0;font-size:1.5rem;font-weight:800}
+  .tile h3,.tile h2{margin:0;font-size:1.5rem;font-weight:800}
   .tile p{margin:2px 0 0;font-size:.88rem;opacity:.92}
   .tile.wide{grid-column:span 2}
 
@@ -1018,7 +1027,9 @@
     header.top .wrap{position:relative}
     .hero{grid-template-columns:1fr}
     .split{grid-template-columns:1fr}
-    .signin-txt{display:none}
+    /* The label stays in the accessibility tree on narrow screens: the button is icon-only to
+       the eye but must still announce its name. Clipped, not display:none. */
+    .signin-txt{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   }
   @media (max-width:520px){
     .tiles,.grid4,.grid3,.cat-grid,.brand-grid,.model-grid{grid-template-columns:1fr}
@@ -1411,31 +1422,31 @@
       <div class="tiles">
         <a class="tile" href="#marketplace">
           <img src="machines/tile-marketplace.webp" width="720" height="480" decoding="async" fetchpriority="high" alt="Used pharmaceutical machines in a factory hall" />
-          <div class="t-in"><h3 data-i18n="nav_market">Marketplace</h3><p data-i18n="tile_market">Used machines only, priced in USD</p></div>
+          <div class="t-in"><h2 data-i18n="nav_market">Marketplace</h2><p data-i18n="tile_market">Used machines only, priced in USD</p></div>
         </a>
         <a class="tile" href="#production">
           <img src="machines/tile-production.webp" width="720" height="480" decoding="async" alt="Vial filling line in a pharmaceutical cleanroom" />
-          <div class="t-in"><h3 data-i18n="nav_production">Production</h3><p data-i18n="tile_production">Lines &amp; machines by country → brand → model</p></div>
+          <div class="t-in"><h2 data-i18n="nav_production">Production</h2><p data-i18n="tile_production">Lines &amp; machines by country → brand → model</p></div>
         </a>
         <a class="tile" href="#quality">
           <img src="machines/tile-quality.webp" width="720" height="480" decoding="async" alt="Pharmaceutical laboratory equipment: dissolution tester, balance, tablet press and hardness tester" />
-          <div class="t-in"><h3 data-i18n="nav_quality">Quality</h3><p data-i18n="tile_quality">Lab equipment &amp; IPC, in one place</p></div>
+          <div class="t-in"><h2 data-i18n="nav_quality">Quality</h2><p data-i18n="tile_quality">Lab equipment &amp; IPC, in one place</p></div>
         </a>
         <a class="tile" href="#supplies">
           <img src="machines/tile-supplies.webp" width="720" height="480" decoding="async" alt="Cleanroom wipes handled by an operator in a gown and gloves" />
-          <div class="t-in"><h3 data-i18n="nav_supplies">Supplies &amp; Parts</h3><p data-i18n="tile_supplies">Wipes, bags, filters, punches &amp; dies</p></div>
+          <div class="t-in"><h2 data-i18n="nav_supplies">Supplies &amp; Parts</h2><p data-i18n="tile_supplies">Wipes, bags, filters, punches &amp; dies</p></div>
         </a>
         <a class="tile" href="#apis">
           <img src="apis/tile-apis.jpg" alt="White powder and granules in glass petri dishes with an amber bottle" />
-          <div class="t-in"><h3 data-i18n="nav_apis">APIs</h3><p data-i18n="tile_apis">Supplier directory — request a quote</p></div>
+          <div class="t-in"><h2 data-i18n="nav_apis">APIs</h2><p data-i18n="tile_apis">Supplier directory — request a quote</p></div>
         </a>
         <a class="tile" href="#companies">
           <img src="sections/tile-companies.jpg" alt="Modern pharmaceutical company building exterior" />
-          <div class="t-in"><h3 data-i18n="nav_companies">Companies</h3><p data-i18n="tile_companies">Browse &amp; learn everything about each company</p></div>
+          <div class="t-in"><h2 data-i18n="nav_companies">Companies</h2><p data-i18n="tile_companies">Browse &amp; learn everything about each company</p></div>
         </a>
         <a class="tile" href="#jobs">
           <img src="sections/tile-jobs.jpg" alt="Team of laboratory scientists at work" />
-          <div class="t-in"><h3 data-i18n="nav_jobs">Jobs</h3><p data-i18n="tile_jobs">Pharmandi's own job board</p></div>
+          <div class="t-in"><h2 data-i18n="nav_jobs">Jobs</h2><p data-i18n="tile_jobs">Pharmandi's own job board</p></div>
         </a>
       </div>
     </div>
@@ -1777,7 +1788,7 @@
 
 <!-- SIGN IN -->
 <div id="bell-menu" class="bell-menu" role="menu"></div>
-<aside id="user-drawer" class="owner-drawer" aria-hidden="true" aria-labelledby="ud-title">
+<aside id="user-drawer" class="owner-drawer" aria-hidden="true" inert aria-labelledby="ud-title">
   <div class="od-head"><h3 id="ud-title">—</h3><button class="x" id="ud-close" aria-label="Close" type="button" style="position:static">×</button></div>
   <div id="ud-body"></div>
 </aside>
@@ -2896,7 +2907,7 @@ function renderLangDD(){
   var cur=LANGS.filter(function(l){return l[0]===LANG;})[0];
   var menu=LANGS.map(function(l){ return '<button type="button" data-lang="'+l[0]+'" class="'+(l[0]===LANG?'sel':'')+'">'+langFlag(l)+'<span>'+l[1]+'</span></button>'; }).join('');
   var wasOpen=box.classList.contains('open');
-  box.innerHTML='<button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-label="Language" aria-expanded="'+wasOpen+'"><span class="lbl">'+GLOBE+'<span>'+cur[1]+'</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
+  box.innerHTML='<button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-label="Language: '+cur[1]+'" aria-expanded="'+wasOpen+'"><span class="lbl">'+GLOBE+'<span>'+cur[1]+'</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
   box.querySelector('.comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); });
   var bs=box.querySelectorAll('[data-lang]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ LANG=this.getAttribute('data-lang'); box.classList.remove('open'); applyLang(); });
@@ -5715,9 +5726,9 @@ document.addEventListener('click', function(e){
 var userDrawerMode=null;
 function openUserDrawer(mode){
   userDrawerMode=mode; document.getElementById('acct-menu').classList.remove('open');
-  var d=document.getElementById('user-drawer'); d.classList.add('open'); d.setAttribute('aria-hidden','false'); renderUserDrawer();
+  var d=document.getElementById('user-drawer'); d.classList.add('open'); d.removeAttribute('inert'); d.setAttribute('aria-hidden','false'); renderUserDrawer();
 }
-function closeUserDrawer(){ userDrawerMode=null; var d=document.getElementById('user-drawer'); d.classList.remove('open'); d.setAttribute('aria-hidden','true'); }
+function closeUserDrawer(){ userDrawerMode=null; var d=document.getElementById('user-drawer'); d.classList.remove('open'); d.setAttribute('inert',''); d.setAttribute('aria-hidden','true'); }
 function renderUserDrawer(){
   if(!userDrawerMode) return;
   if(['profile','reqs','ads','apps'].indexOf(userDrawerMode)>-1){ renderAcctPanel(); return; }
