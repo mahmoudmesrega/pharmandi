@@ -156,9 +156,14 @@ service cloud.firestore {
         && d.ts == request.time;
     }
     function pendIncOk() {
+      // PH-24 (10 Dec 2026): this required the counter document to exist before the batch, so on a
+      // database where counters/pendingGlobal had never been written - a fresh project, a restored
+      // backup, the CI suite's own empty database - the very first ad was refused by a rule whose
+      // whole purpose is to count that ad. The count is now read from the state before the batch,
+      // zero when the document does not exist yet, and the same batch is what creates it.
       let p = /databases/$(database)/documents/counters/pendingGlobal;
-      return exists(p)
-        && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1
+      let before = exists(p) ? get(p).data.get('count', 0) : 0;
+      return getAfter(p).data.get('count', 0) == before + 1
         && getAfter(p).data.get('count', 0) <= 20;
     }
     function pendDecOk() {
