@@ -4563,6 +4563,22 @@ function postResultHtml(pending){
     '</span><span class="mini"><button type="button" class="link-btn" data-open-ads>'+
     esc(pick(0,'Open My ads','افتح إعلاناتي','Meine Anzeigen \u00f6ffnen','Apri I miei annunci'))+'</button></span>';
 }
+// PH-15 (10 Dec 2026): with a local queue a write can sit unsent when the connection drops. Say
+// that on the result line rather than leaving the poster with a dead button, and never claim it went.
+function postWaitingHtml(){
+  return '<div class="form-err" role="status">\u23f3 '+esc(pick(0,
+    'Still sending. The connection dropped, so this is waiting on your device and goes out on its own when you are back online. Do not send it again.',
+    'لسه بيتبعت. الاتصال قطع، فالإعلان مستني على جهازك وهينشر لوحده أول ما النت يرجع. متبعتهوش تاني.',
+    'Wird noch gesendet. Die Verbindung ist abgebrochen, daher wartet die Anzeige auf Ihrem Ger\u00e4t und geht automatisch raus, sobald Sie wieder online sind. Bitte nicht erneut senden.',
+    'Invio ancora in corso. La connessione \u00e8 caduta: l\'annuncio resta in attesa sul tuo dispositivo e parte da solo quando torni online. Non inviarlo di nuovo.'))+'</div>';
+}
+// Returns a cancel function. Offline at submit shows it at once; otherwise it appears only if the
+// commit has not settled in six seconds, which is the point where 'sent' would be a guess.
+function pmWatchSend(m){
+  var delay = (typeof navigator!=='undefined' && navigator.onLine===false) ? 0 : 6000;
+  var t=setTimeout(function(){ m.style.display='block'; m.innerHTML=postWaitingHtml(); }, delay);
+  return function(){ clearTimeout(t); };
+}
 function postFailHtml(err){
   var code=String((err&&(err.code||err.message))||'error');
   var msg;
@@ -4716,7 +4732,8 @@ document.getElementById('postad-form').addEventListener('submit', function(e){
     var self=this, wantLogo=!!(document.getElementById('pa-logo').files&&document.getElementById('pa-logo').files.length);
     var go=function(){
       if(wantLogo && !ad.logo) ad.logo=null;
-      BE.createAd(ad).then(function(nid){ ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ m.style.display='block'; m.innerHTML=postFailHtml(e); });
+      var stopWatch=pmWatchSend(m);
+      BE.createAd(ad).then(function(nid){ stopWatch(); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ stopWatch(); m.style.display='block'; m.innerHTML=postFailHtml(e); });
     };
     if(pjLogoWait && wantLogo && !pjLogo){ pjLogoWait.then(function(){ ad.logo=pjLogo; go(); }).catch(go); } else go();
     return; }
@@ -4804,7 +4821,8 @@ document.getElementById('sell-form').addEventListener('submit', function(e){
   m.style.display='block';
   var self=this;
   if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id;
-    BE.createAd(ad).then(function(nid){ ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true); renderApprovals(); refreshAcct(); self.reset(); slImgs=[]; slRender(); }).catch(function(e){ m.style.display='block'; m.innerHTML=postFailHtml(e); });
+    var stopWatch=pmWatchSend(m);
+    BE.createAd(ad).then(function(nid){ stopWatch(); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true); renderApprovals(); refreshAcct(); self.reset(); slImgs=[]; slRender(); }).catch(function(e){ stopWatch(); m.style.display='block'; m.innerHTML=postFailHtml(e); });
     return; }
   userAds.push(ad);
   try{ saveAds(); }catch(x){}
@@ -6236,7 +6254,14 @@ showView();
   var B='https://www.gstatic.com/firebasejs/12.19.0/';
   var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
   var app=m[0], au=m[1], fs=m[2];
-  var a=app.initializeApp(cfg.config), auth=au.getAuth(a), db=fs.getFirestore(a);
+  var a=app.initializeApp(cfg.config), auth=au.getAuth(a);
+  // PH-15 (10 Dec 2026): keep a local copy of what is written, so a dropped connection queues a
+  // write instead of losing it. The multi-tab manager is what lets a second tab open without the
+  // persistence lock failing the page; if the browser refuses persistence the page still runs, it
+  // just cannot queue.
+  var db;
+  try{ db=fs.initializeFirestore(a,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})}); }
+  catch(e){ db=fs.getFirestore(a); }
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
   window.BE={
@@ -6343,7 +6368,17 @@ showView();
       // who put it there. The rules accept this row only when it names an ad the same batch
       // creates in the poster's own name.
       BE.auditAppend(b,'ad.create',ref.id,'','pending');
-      await b.commit();
+      try{ await b.commit(); }
+      catch(e){
+        // PH-15 (10 Dec 2026): with a local queue a write can drain after the UTC day has turned. The
+        // rules prove the ad's day against the server clock, so that replay is refused with
+        // permission-denied even though nothing is wrong with the ad. Nothing was saved in that case,
+        // so one rebuild with today's day is safe, and the poster is not asked to do anything. The
+        // second attempt cannot loop: ad.day is today by then, so the guard falls through to throw.
+        var perm=/permission-denied/.test(String((e&&(e.code||e.message))||''));
+        if(!perm || ad.day===pmDayUTC()) throw e;
+        return BE.createAd(ad);
+      }
       try{ localStorage.setItem('pm_lastad',''+Date.now()); }catch(e){}
       return ref.id; },
     loadAds:async function(uid,admin){
