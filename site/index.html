@@ -4969,9 +4969,13 @@ document.getElementById('sl-files').addEventListener('change', async function(){
   for(var i=0;i<fl.length;i++){ if(slImgs.length>=5){ err.textContent=pick(0,'Maximum 5 pictures. The others were not added.','أقصى حد 5 صور. الباقي مااتضافش.','Maximal 5 Bilder. Die \u00fcbrigen wurden nicht hinzugef\u00fcgt.','Massimo 5 immagini. Le altre non sono state aggiunte.'); break; }
     if(!/^image\/(png|jpeg|webp)$/.test(fl[i].type)){ err.textContent=pick(0,'"'+fl[i].name+'" skipped: only PNG, JPG or WebP.','"'+fl[i].name+'" اتخطى: PNG أو JPG أو WebP بس.','"'+fl[i].name+'" \u00fcbersprungen: nur PNG, JPG oder WebP.','"'+fl[i].name+'" saltata: solo PNG, JPG o WebP.'); continue; }
     if(fl[i].size>MAX_SRC){ var mb=(fl[i].size/1048576).toFixed(1); err.textContent=pick(0,'"'+fl[i].name+'" is '+mb+' MB. The limit is 8 MB per picture. It was not added.','"'+fl[i].name+'" حجمها '+mb+' ميجا. الحد 8 ميجا للصورة. ماااتضافتش.','"'+fl[i].name+'" hat '+mb+' MB. Das Limit ist 8 MB pro Bild. Nicht hinzugef\u00fcgt.','"'+fl[i].name+'" è di '+mb+' MB. Il limite è 8 MB per immagine. Non è stata aggiunta.'); continue; }
-    try{ var u=await shrinkImage(fl[i]), uu=u; var tot=slImgs.reduce(function(a,b){return a+b.length;},0)+u.length;
-      try{ uu=await uploadToR2(dataUrlToBlob(u),'photo',fl[i].name); tot=0; }catch(x){}
-      if(tot>MAX_TOT){ err.textContent=pick(0,'"'+fl[i].name+'" was not added: the pictures together would reach '+Math.round(tot/1000)+' KB after shrinking. The limit is '+Math.round(MAX_TOT/1000)+' KB in total. Remove one picture first.','"'+fl[i].name+'" ماااتضافتش: الصور مع بعض هتوصل '+Math.round(tot/1000)+' ك.ب بعد التصغير. الحد '+Math.round(MAX_TOT/1000)+' ك.ب. شيل صورة الأول.','"'+fl[i].name+'" nicht hinzugef\u00fcgt: zusammen '+Math.round(tot/1000)+' KB nach dem Verkleinern, Limit '+Math.round(MAX_TOT/1000)+' KB. Bitte zuerst ein Bild entfernen.','"'+fl[i].name+'" non è stata aggiunta: insieme le immagini arriverebbero a '+Math.round(tot/1000)+' KB dopo la riduzione. Il limite totale è '+Math.round(MAX_TOT/1000)+' KB. Rimuovi prima un\'immagine.'); continue; }
+    try{ var u=await shrinkImage(fl[i]), uu=null;
+      /* PH-02 (10 Dec 2026): when the upload failed this kept the shrunk picture as a base64 data URL
+         and stored it inside the ad document, up to 600 KB of payload per ad in a database that is
+         not a file store. A picture now has to reach the upload host: if it cannot, it is not added
+         and the person is told, instead of the document quietly growing an image inside it. */
+      try{ uu=await uploadToR2(dataUrlToBlob(u),'photo',fl[i].name); }catch(x){ uu=null; }
+      if(!uu){ err.textContent=pick(0,'"'+fl[i].name+'" could not be uploaded. Check the connection and add it again.','"'+fl[i].name+'" مقدرتش تترفع. بص على النت وجرب تاني.','"'+fl[i].name+'" konnte nicht hochgeladen werden. Verbindung prüfen und erneut hinzufügen.','"'+fl[i].name+'" non è stata caricata. Controlla la connessione e aggiungila di nuovo.'); continue; }
       slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
   slRender();
 });
