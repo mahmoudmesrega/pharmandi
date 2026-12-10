@@ -33,10 +33,15 @@ const rid = () => 'k' + Math.random().toString(36).slice(2, 10);
 
 // the step the page reads before it writes: the counter's current value plus one
 async function step(prefix, uid) {
-  return env.withSecurityRulesDisabled(async (c) => {
+  // withSecurityRulesDisabled does not return the callback's value in this version, so it is
+  // captured here. Returning it directly gave undefined, and every write then failed with
+  // invalid-argument on a field set to undefined, which made the first run of this suite meaningless.
+  let v = 1;
+  await env.withSecurityRulesDisabled(async (c) => {
     const d = await getDoc(doc(c.firestore(), 'counters', prefix + '_' + uid + '_' + MS));
-    return (d.exists() ? (d.data().count || 0) : 0) + 1;
+    v = (d.exists() ? (d.data().count || 0) : 0) + 1;
   });
+  return v;
 }
 const claim = (db, prefix, uid, n) => doc(db, 'counters', prefix + 'Claim_' + uid + '_' + MS + '_' + n);
 
