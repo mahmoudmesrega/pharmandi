@@ -5756,7 +5756,12 @@ function pmDayUTC(){ return new Date().toISOString().slice(0,10); }
 // PH-05 (10 Dec 2026): the daily caps used to be keyed on the date string above, which the poster
 // chose, so a poster could mint a fresh counter every write. The window is now this UTC midnight as a
 // timestamp the rules can prove, and the counter is named after the same millisecond value.
-function pmDayStart(){ var d=pmDayUTC(); var ms=Date.UTC(parseInt(d.slice(0,4),10),parseInt(d.slice(5,7),10)-1,parseInt(d.slice(8,10),10)); return {ms:ms,ts:fs.Timestamp.fromMillis(ms)}; }
+// 10 Dec 2026, outage: this function lives in the top-level script, but fs is a var inside the
+// module that loads the SDK below, so fs.Timestamp threw ReferenceError and every one of the four
+// writers that call this (quote request, plan request, CV, application) died before touching
+// Firestore. The Firestore SDK turns a JS Date into a Timestamp on write, so the timestamp needs no
+// SDK handle here at all.
+function pmDayStart(){ var d=pmDayUTC(); var ms=Date.UTC(parseInt(d.slice(0,4),10),parseInt(d.slice(5,7),10)-1,parseInt(d.slice(8,10),10)); return {ms:ms,ts:new Date(ms)}; }
 var ACCT=null; var BE=null;
 function tx(k){ return (BE && I18N.en[k+'_be']!==undefined) ? t(k+'_be') : t(k); }
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
