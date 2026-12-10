@@ -5046,7 +5046,9 @@ function cvCard(c){
 var MYCO=null; /* the signed-in account row: {plan:'free'|'basic'|'premium'|'plus', verified, company} */
 function myAcct(){
   var a = BE ? MYCO : lsGet('pm_acct',null);
-  return {plan:(a&&a.plan)||'free', verified:!!(a&&a.verified===true), company:(a&&a.company)||''};
+  // cvGrant has to survive this projection: cvViewer() reads it off this object, so dropping it
+  // here made the admin's per-company grant invisible to the page (found 10 Dec 2026).
+  return {plan:(a&&a.plan)||'free', verified:!!(a&&a.verified===true), company:(a&&a.company)||'', cvGrant:!!(a&&a.cvGrant===true)};
 }
 function hasPaidPlan(){ var p=myAcct().plan; return p==='basic'||p==='premium'||p==='plus'; }
 function canSeeApis(){ if(SUBS_PAUSED) return true; return myAcct().plan==='plus'; }
