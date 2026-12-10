@@ -6512,6 +6512,8 @@ showView();
       if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
       else { await fs.setDoc(ref,data,{merge:true}); } }catch(e){} },
     listCards:async function(){ try{ return rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.orderBy('name')))); }catch(e){ return []; } },
+    // The directory listens instead of asking once, so a cached snapshot is corrected by the server's own answer.
+    watchCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards'),fs.orderBy('name')),function(s){ cb(rows(s), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
     acctRow:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',String(uid))); return d.exists()?d.data():{}; }catch(e){ return {}; } },
     syncCard:async function(uid){ try{ var a=await fs.getDoc(fs.doc(db,'accounts',String(uid))); if(!a.exists()) return;
       var ad=a.data(); await fs.setDoc(fs.doc(db,'companyCards',String(uid)),{plan:String(ad.plan||'free'),ts:Date.now()},{merge:true}); }catch(e){} },
@@ -6932,12 +6934,17 @@ function ddRender(){ ddSrc();
         '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs':'Open CVs')+'</button>')+
       '</div></div>';
   }
-  function render(){
-    var g=document.getElementById('reg-grid'); if(!g) return;
-    var empty=document.getElementById('reg-empty');
-    if(!window.BE||!BE.listCards){ if(empty){empty.style.display='';empty.textContent='Sign-in service unavailable.';} return; }
-    BE.listCards().then(function(list){
-      if(!list.length){ g.innerHTML=''; if(empty) empty.style.display=''; return; }
+  var regUnsub=null, regList=null, regFromCache=true, regPainted=false;
+  function paintReg(){
+      var g=document.getElementById('reg-grid'); if(!g) return;
+      var empty=document.getElementById('reg-empty');
+      var list=regList||[];
+      regPainted=true;
+      // A cache snapshot that is empty does not prove the directory is empty: the server may hold
+      // cards this browser has not seen yet. Only the server's own answer may say "none".
+      if(!list.length){ g.innerHTML='';
+        if(empty){ if(regFromCache){ empty.style.display='none'; } else { empty.style.display=''; empty.textContent='No companies have registered yet.'; } }
+        return; }
       if(empty) empty.style.display='none';
       var admin=(typeof ownerMode!=='undefined')&&!!ownerMode;
       g.innerHTML=list.map(function(c,i){
@@ -6985,7 +6992,23 @@ function ddRender(){ ddSrc();
         if(r.left<8){ mm.style.right='auto'; mm.style.left='0'; r=mm.getBoundingClientRect(); }
         if(r.right>window.innerWidth-8){ mm.style.left='auto'; mm.style.right='0'; }
       }
-    }).catch(function(){ if(empty){ empty.style.display=''; empty.textContent='Could not load companies.'; } });
+  }
+  // 10 Dec 2026: the directory is painted from a live listener, not a one-shot read. The one-shot
+  // read could be answered from the persistent local cache and then never corrected, so a visitor
+  // whose cache predates a registration saw "No companies have registered yet." on a live
+  // directory, and the grid only filled in after a route change. A listener hands over the cached
+  // snapshot at once and the server's answer when it lands, so the grid always ends on the server's
+  // answer and the cache still paints instantly. Nothing about the cache is switched off.
+  function render(){
+    var g=document.getElementById('reg-grid'); if(!g) return;
+    var empty=document.getElementById('reg-empty');
+    if(!window.BE||!BE.watchCards){ if(empty){empty.style.display='';empty.textContent='Sign-in service unavailable.';} return; }
+    if(!regUnsub){
+      regUnsub=BE.watchCards(function(list,fromCache){ regList=list; regFromCache=fromCache; paintReg(); },
+        function(){ if(!regPainted && empty){ empty.style.display=''; empty.textContent='Could not load companies.'; } });
+      return;
+    }
+    paintReg();
   }
 
   document.addEventListener('click',function(ev){
