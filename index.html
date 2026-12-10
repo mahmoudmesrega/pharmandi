@@ -9,10 +9,27 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>Pharmandi — Pharmaceutical Industry, All in One Place</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<meta name="description" content="Pharmandi brings the pharmaceutical industry into one place: used production machines and equipment, supplies, companies, jobs and CVs, with the country named beside every brand." />
+<link rel="canonical" href="https://pharmandi.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Pharmandi" />
+<meta property="og:title" content="Pharmandi — Pharmaceutical Industry, All in One Place" />
+<meta property="og:description" content="Used production machines and equipment, supplies, companies, jobs and CVs for the pharmaceutical industry, with the country named beside every brand." />
+<meta property="og:url" content="https://pharmandi.com/" />
+<meta property="og:image" content="https://pharmandi.com/mark-gear-p.png" />
+<meta name="twitter:card" content="summary" />
+<!-- Fonts are self-hosted: the Google Fonts stylesheet was a render-blocking third-party request
+     (793 ms in the Lighthouse trace). Manrope ships as one variable file covering 400-800, which is
+     the file Google was returning for every weight anyway; the Arabic family keeps its four weights
+     and only loads when Arabic text is on the page. Only the Latin file is preloaded. -->
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url('./fonts/manrope-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/plex-arabic-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url('./fonts/plex-arabic-500-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url('./fonts/plex-arabic-600-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url('./fonts/plex-arabic-700-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+
   :root{
     color-scheme: light;
     --bg:#ffffff; --surface:#ffffff; --surface-2:#ffffff; --ink:#0a1e3c; --ink-2:#44597a;
@@ -142,7 +159,7 @@
     background:linear-gradient(to top,rgba(4,20,44,.84),rgba(4,20,44,.12) 60%)}
   .tile:hover img{transform:scale(1.05)}
   .tile .t-in{padding:20px 22px}
-  .tile h3{margin:0;font-size:1.5rem;font-weight:800}
+  .tile h3,.tile h2{margin:0;font-size:1.5rem;font-weight:800}
   .tile p{margin:2px 0 0;font-size:.88rem;opacity:.92}
   .tile.wide{grid-column:span 2}
 
@@ -1021,7 +1038,9 @@
     header.top .wrap{position:relative}
     .hero{grid-template-columns:1fr}
     .split{grid-template-columns:1fr}
-    .signin-txt{display:none}
+    /* The label stays in the accessibility tree on narrow screens: the button is icon-only to
+       the eye but must still announce its name. Clipped, not display:none. */
+    .signin-txt{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   }
   @media (max-width:520px){
     .tiles,.grid4,.grid3,.cat-grid,.brand-grid,.model-grid{grid-template-columns:1fr}
@@ -1331,7 +1350,7 @@
   <div class="wrap">
     <div class="topbar">
       <button class="burger" id="burger" aria-label="Menu">☰</button>
-      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p.png" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p.png" width="276" height="250" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="searchbox">
         <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
         <button class="btn" id="search-btn" data-i18n="search">Search</button>
@@ -1414,31 +1433,31 @@
       <div class="tiles">
         <a class="tile" href="#marketplace">
           <img src="machines/tile-marketplace.webp" width="720" height="480" decoding="async" fetchpriority="high" alt="Used pharmaceutical machines in a factory hall" />
-          <div class="t-in"><h3 data-i18n="nav_market">Marketplace</h3><p data-i18n="tile_market">Used machines only, priced in USD</p></div>
+          <div class="t-in"><h2 data-i18n="nav_market">Marketplace</h2><p data-i18n="tile_market">Used machines only, priced in USD</p></div>
         </a>
         <a class="tile" href="#production">
           <img src="machines/tile-production.webp" width="720" height="480" decoding="async" alt="Vial filling line in a pharmaceutical cleanroom" />
-          <div class="t-in"><h3 data-i18n="nav_production">Production</h3><p data-i18n="tile_production">Lines &amp; machines by country → brand → model</p></div>
+          <div class="t-in"><h2 data-i18n="nav_production">Production</h2><p data-i18n="tile_production">Lines &amp; machines by country → brand → model</p></div>
         </a>
         <a class="tile" href="#quality">
           <img src="machines/tile-quality.webp" width="720" height="480" decoding="async" alt="Pharmaceutical laboratory equipment: dissolution tester, balance, tablet press and hardness tester" />
-          <div class="t-in"><h3 data-i18n="nav_quality">Quality</h3><p data-i18n="tile_quality">Lab equipment &amp; IPC, in one place</p></div>
+          <div class="t-in"><h2 data-i18n="nav_quality">Quality</h2><p data-i18n="tile_quality">Lab equipment &amp; IPC, in one place</p></div>
         </a>
         <a class="tile" href="#supplies">
           <img src="machines/tile-supplies.webp" width="720" height="480" decoding="async" alt="Cleanroom wipes handled by an operator in a gown and gloves" />
-          <div class="t-in"><h3 data-i18n="nav_supplies">Supplies &amp; Parts</h3><p data-i18n="tile_supplies">Wipes, bags, filters, punches &amp; dies</p></div>
+          <div class="t-in"><h2 data-i18n="nav_supplies">Supplies &amp; Parts</h2><p data-i18n="tile_supplies">Wipes, bags, filters, punches &amp; dies</p></div>
         </a>
         <a class="tile" href="#apis">
-          <img src="apis/tile-apis.jpg" alt="White powder and granules in glass petri dishes with an amber bottle" />
-          <div class="t-in"><h3 data-i18n="nav_apis">APIs</h3><p data-i18n="tile_apis">Supplier directory — request a quote</p></div>
+          <img src="apis/tile-apis.webp" width="720" height="480" loading="lazy" decoding="async" alt="White powder and granules in glass petri dishes with an amber bottle" />
+          <div class="t-in"><h2 data-i18n="nav_apis">APIs</h2><p data-i18n="tile_apis">Supplier directory — request a quote</p></div>
         </a>
         <a class="tile" href="#companies">
-          <img src="sections/tile-companies.jpg" alt="Modern pharmaceutical company building exterior" />
-          <div class="t-in"><h3 data-i18n="nav_companies">Companies</h3><p data-i18n="tile_companies">Browse &amp; learn everything about each company</p></div>
+          <img src="sections/tile-companies.webp" width="720" height="480" loading="lazy" decoding="async" alt="Modern pharmaceutical company building exterior" />
+          <div class="t-in"><h2 data-i18n="nav_companies">Companies</h2><p data-i18n="tile_companies">Browse &amp; learn everything about each company</p></div>
         </a>
         <a class="tile" href="#jobs">
-          <img src="sections/tile-jobs.jpg" alt="Team of laboratory scientists at work" />
-          <div class="t-in"><h3 data-i18n="nav_jobs">Jobs</h3><p data-i18n="tile_jobs">Pharmandi's own job board</p></div>
+          <img src="sections/tile-jobs.webp" width="720" height="480" loading="lazy" decoding="async" alt="Team of laboratory scientists at work" />
+          <div class="t-in"><h2 data-i18n="nav_jobs">Jobs</h2><p data-i18n="tile_jobs">Pharmandi's own job board</p></div>
         </a>
       </div>
     </div>
@@ -1657,7 +1676,7 @@
             <li><span class="ck">✓</span><span><span data-i18n="r3">Scale-up &amp; tech transfer</span><small data-i18n="r3s">Process validation batches and documentation for registration files.</small></span></li>
           </ul>
         </div>
-        <div class="ph"><img src="sections/news.jpg" alt="Scientist pipetting into test tubes during pharmaceutical research" /></div>
+        <div class="ph"><img src="sections/news.webp" width="640" height="426" loading="lazy" decoding="async" alt="Scientist pipetting into test tubes during pharmaceutical research" /></div>
       </div>
     </div>
   </section>
@@ -1710,7 +1729,7 @@
 
   <section id="about">
     <div class="wrap">
-      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="sec-head" style="margin-top:14px"><div><h2 data-i18n="about_h">About us</h2></div></div>
       <div class="about-grid">
         <div><h4 data-i18n="about_v_t">Vision</h4><p data-i18n="about_v_p">To be the first place the pharmaceutical industry turns to for equipment, companies and jobs.</p></div>
@@ -1767,7 +1786,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <br /><small data-i18n="foot_note">Equipment, people and jobs for the pharmaceutical industry.</small>
     </div>
     <nav>
@@ -1780,7 +1799,7 @@
 
 <!-- SIGN IN -->
 <div id="bell-menu" class="bell-menu" role="menu"></div>
-<aside id="user-drawer" class="owner-drawer" aria-hidden="true" aria-labelledby="ud-title">
+<aside id="user-drawer" class="owner-drawer" aria-hidden="true" inert aria-labelledby="ud-title">
   <div class="od-head"><h3 id="ud-title">—</h3><button class="x" id="ud-close" aria-label="Close" type="button" style="position:static">×</button></div>
   <div id="ud-body"></div>
 </aside>
@@ -2899,7 +2918,7 @@ function renderLangDD(){
   var cur=LANGS.filter(function(l){return l[0]===LANG;})[0];
   var menu=LANGS.map(function(l){ return '<button type="button" data-lang="'+l[0]+'" class="'+(l[0]===LANG?'sel':'')+'">'+langFlag(l)+'<span>'+l[1]+'</span></button>'; }).join('');
   var wasOpen=box.classList.contains('open');
-  box.innerHTML='<button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-label="Language" aria-expanded="'+wasOpen+'"><span class="lbl">'+GLOBE+'<span>'+cur[1]+'</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
+  box.innerHTML='<button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-label="Language: '+cur[1]+'" aria-expanded="'+wasOpen+'"><span class="lbl">'+GLOBE+'<span>'+cur[1]+'</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
   box.querySelector('.comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); });
   var bs=box.querySelectorAll('[data-lang]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ LANG=this.getAttribute('data-lang'); box.classList.remove('open'); applyLang(); });
@@ -4532,8 +4551,6 @@ function renderCvAccess(){
         '<div class="cvx-name">'+esc(a.company||a.name||a.id)+'</div>'+
         '<span class="cvx-chip '+chip+'">'+esc(label)+'</span>'+
         '<span class="cvx-state '+(open?'cvx-open':'cvx-closed')+'">'+(open?'CVs open':'CVs closed')+'</span>'+
-        '<span class="cvx-state '+(a.verified===true?'cvx-open':'cvx-closed')+'">'+(a.verified===true?'Verified':'Not verified')+'</span>'+
-        '<button type="button" class="btn small" data-verify="'+esc(a.id)+'" data-v="'+(a.verified===true?'0':'1')+'">'+(a.verified===true?'Remove verification':'Verify this company')+'</button>'+
         ((plan==='premium'&&a.cvGrant!==true)
           ? '<button type="button" class="btn small" data-grant="'+esc(a.id)+'">Open CVs for this company</button>'
           : '')+
@@ -4542,14 +4559,7 @@ function renderCvAccess(){
     [].forEach.call(wrap.querySelectorAll('[data-grant]'),function(b){
       b.addEventListener('click', function(){ grantCvAccess(this.getAttribute('data-grant')); });
     });
-    [].forEach.call(wrap.querySelectorAll('[data-verify]'),function(b){
-      b.addEventListener('click', function(){ verifyAccount(this.getAttribute('data-verify'), this.getAttribute('data-v')==='1'); });
-    });
   }).catch(function(){});
-}
-async function verifyAccount(uid,v){
-  try{ await BE.verifyAccount(uid,v); renderCvAccess(); }
-  catch(e){ alert('Could not change verification: '+((e&&(e.code||e.message))||e)); }
 }
 async function grantCvAccess(uid){
   try{ await BE.grantCv(uid); renderCvAccess(); }
@@ -4619,6 +4629,82 @@ function postResultHtml(pending){
     esc(pick(0,'Your ad is in My ads, under your account, where you can follow its status.','إعلانك موجود في إعلاناتي على حسابك، وتقدر تتابع حالته من هناك.','Ihre Anzeige steht unter Meine Anzeigen in Ihrem Konto, wo Sie den Status verfolgen k\u00f6nnen.','Il tuo annuncio \u00e8 in I miei annunci, nel tuo account, dove puoi seguirne lo stato.'))+
     '</span><span class="mini"><button type="button" class="link-btn" data-open-ads>'+
     esc(pick(0,'Open My ads','افتح إعلاناتي','Meine Anzeigen \u00f6ffnen','Apri I miei annunci'))+'</button></span>';
+}
+// PH-15 (10 Dec 2026): with a local queue a write can sit unsent when the connection drops. Say
+// that on the result line rather than leaving the poster with a dead button, and never claim it went.
+function postWaitingHtml(){
+  return '<div class="form-err" role="status">\u23f3 '+esc(pick(0,
+    'Still sending. The connection dropped, so this is waiting on your device and goes out on its own when you are back online. Do not send it again.',
+    'لسه بيتبعت. الاتصال قطع، فالإعلان مستني على جهازك وهينشر لوحده أول ما النت يرجع. متبعتهوش تاني.',
+    'Wird noch gesendet. Die Verbindung ist abgebrochen, daher wartet die Anzeige auf Ihrem Ger\u00e4t und geht automatisch raus, sobald Sie wieder online sind. Bitte nicht erneut senden.',
+    'Invio ancora in corso. La connessione \u00e8 caduta: l\'annuncio resta in attesa sul tuo dispositivo e parte da solo quando torni online. Non inviarlo di nuovo.'))+'</div>';
+}
+// Returns a cancel function. Offline at submit shows it at once; otherwise it appears only if the
+// commit has not settled in six seconds, which is the point where 'sent' would be a guess.
+/* PH-15 (10 Dec 2026): the page never asked whether it was online. On a weak connection Firestore
+   keeps the write on the device, the button looks dead, the ad lands minutes later, and a second
+   press then hits the one-a-minute rule and reads as a refusal. Three things now: a banner fed by
+   the connection state Firestore itself reports, a send that refuses to start while we know we are
+   offline, and a submit button that cannot be pressed twice. */
+var PMNET={seen:false,off:false,fromCache:true};
+function pmNetBanner(on){
+  var b=document.getElementById('pm-net-banner');
+  if(!b){ b=document.createElement('div'); b.id='pm-net-banner'; b.setAttribute('role','status'); document.body.appendChild(b); }
+  // A modal dialog sits in the top layer, above anything fixed on the page, so while one is open the
+  // banner goes inside it, at the top of its scroll box, where the person sending can actually see it.
+  var dlg=document.querySelector('dialog[open]');
+  var host=dlg?(dlg.querySelector('.dlg-in')||dlg):document.body;
+  if(b.parentNode!==host) host.insertBefore(b, host.firstChild);
+  b.style.cssText = dlg
+    ? 'position:sticky;top:0;z-index:10;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#7a1f1f;color:#fff;font:600 13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;display:'+(on?'block':'none')
+    : 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:12px 16px;background:#7a1f1f;color:#fff;font:600 14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;display:'+(on?'block':'none');
+  if(on) b.textContent=pick(0,
+    'You are offline. Nothing you send now reaches the site until the connection is back.',
+    'انت مش متصل بالنت. أي حاجة تبعتها دلوقتي مش هتوصل للموقع غير لما الاتصال يرجع.',
+    'Sie sind offline. Was Sie jetzt senden, erreicht die Seite erst, wenn die Verbindung wieder da ist.',
+    'Sei offline. Quello che invii ora arriva al sito solo quando la connessione torna.');
+}
+function pmNetEval(){
+  if(!PMNET.seen) return;
+  var off=(typeof navigator!=='undefined' && navigator.onLine===false)||PMNET.fromCache;
+  if(off===PMNET.off) return;
+  PMNET.off=off; pmNetBanner(off);
+}
+function pmNetWatch(){
+  if(!BE || !window.PM_FB_CONFIG) return;
+  try{
+    window.addEventListener('offline',function(){ PMNET.seen=true; PMNET.fromCache=true; pmNetEval(); });
+    window.addEventListener('online',function(){ PMNET.fromCache=false; pmNetEval(); });
+    if(fs.onSnapshotsInSync) fs.onSnapshotsInSync(db,function(){ PMNET.seen=true; pmNetEval(); });
+    fs.onSnapshot(fs.doc(db,'cv_stats','pharmacy'),{includeMetadataChanges:true},function(s){
+      PMNET.fromCache=!!(s&&s.metadata&&s.metadata.fromCache); PMNET.seen=true; pmNetEval();
+    },function(){});
+  }catch(e){}
+}
+function pmOfflineHtml(){
+  return '<div class="form-err" role="alert">'+esc(pick(0,
+    'You are offline, so nothing was sent and nothing was saved. Your text is still in the form. Send it when the connection is back.',
+    'انت مش متصل بالنت، فماحصلش إرسال وماحصلش حفظ. الكلام اللي كتبته لسه في الفورم. ابعته لما النت يرجع.',
+    'Sie sind offline: nichts wurde gesendet und nichts gespeichert. Ihr Text steht noch im Formular. Senden Sie ihn, wenn die Verbindung wieder da ist.',
+    'Sei offline: non \u00e8 stato inviato n\u00e9 salvato nulla. Il testo \u00e8 ancora nel modulo. Invialo quando la connessione torna.'))+'</div>';
+}
+function pmSendBusy(btn,on){
+  if(!btn) return;
+  if(on){ btn.disabled=true; btn.setAttribute('aria-disabled','true'); btn.setAttribute('aria-busy','true'); }
+  else { btn.disabled=false; btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-busy'); }
+}
+function postSlowHtml(){
+  return '<div class="form-err" role="status">\u23f3 '+esc(pick(0,
+    'Still sending after 25 seconds. The connection is slow, so this can take a minute. Do not press Submit again.',
+    'لسه بيتبعت بعد 25 ثانية. النت بطيء، فالموضوع ممكن ياخد دقيقة. متضغطش على النشر تاني.',
+    'Seit 25 Sekunden noch am Senden. Die Verbindung ist langsam, das kann eine Minute dauern. Bitte nicht erneut senden.',
+    'Invio ancora in corso dopo 25 secondi. La connessione \u00e8 lenta: pu\u00f2 richiedere un minuto. Non inviare di nuovo.'))+'</div>';
+}
+function pmWatchSend(m){
+  var delay = (typeof navigator!=='undefined' && navigator.onLine===false) ? 0 : 6000;
+  var t=setTimeout(function(){ m.style.display='block'; m.innerHTML=postWaitingHtml(); }, delay);
+  var t2=setTimeout(function(){ m.style.display='block'; m.innerHTML=postSlowHtml(); }, 25000);
+  return function(){ clearTimeout(t); clearTimeout(t2); };
 }
 function postFailHtml(err){
   var code=String((err&&(err.code||err.message))||'error');
@@ -4764,6 +4850,10 @@ for(var ob=0;ob<openBtns.length;ob++) openBtns[ob].addEventListener('click', fun
 document.getElementById('postad-form').addEventListener('submit', function(e){
   e.preventDefault();
   if(needVerifyEmail()) return;
+  // PH-15: never start a second write, and never start one we know cannot leave the device.
+  var sendBtn=this.querySelector('button[type="submit"]');
+  if(sendBtn && sendBtn.disabled) return;
+  if(BE && PMNET.off){ var offm=document.getElementById('postad-done'); offm.style.display='block'; offm.innerHTML=pmOfflineHtml(); return; }
   var company=document.getElementById('pa-company').value.trim();
   var ad={id:adSeq++, ts:Date.now(), kind:'job', company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cat:document.getElementById('pa-cat').value, emp:document.getElementById('pa-emp').value, logo:pjLogo, cond:null, price:null, status: isVerified(company)?'published':'pending'};
   ad.owner=ACCT?ACCT.email:'';
@@ -4773,7 +4863,8 @@ document.getElementById('postad-form').addEventListener('submit', function(e){
     var self=this, wantLogo=!!(document.getElementById('pa-logo').files&&document.getElementById('pa-logo').files.length);
     var go=function(){
       if(wantLogo && !ad.logo) ad.logo=null;
-      BE.createAd(ad).then(function(nid){ ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ m.style.display='block'; m.innerHTML=postFailHtml(e); });
+      var stopWatch=pmWatchSend(m); pmSendBusy(sendBtn,true);
+      BE.createAd(ad).then(function(nid){ stopWatch(); pmSendBusy(sendBtn,false); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ stopWatch(); pmSendBusy(sendBtn,false); m.style.display='block'; m.innerHTML=postFailHtml(e); });
     };
     if(pjLogoWait && wantLogo && !pjLogo){ pjLogoWait.then(function(){ ad.logo=pjLogo; go(); }).catch(go); } else go();
     return; }
@@ -4853,6 +4944,10 @@ for(var sb=0;sb<sellBtns.length;sb++) sellBtns[sb].addEventListener('click', fun
 document.getElementById('sell-form').addEventListener('submit', function(e){
   e.preventDefault();
   if(needVerifyEmail()) return;
+  // PH-15: same guard as the job form. One write at a time, and nothing while we are offline.
+  var sendBtn=this.querySelector('button[type="submit"]');
+  if(sendBtn && sendBtn.disabled) return;
+  if(BE && PMNET.off){ var offm=document.getElementById('sell-done'); offm.style.display='block'; offm.innerHTML=pmOfflineHtml(); return; }
   if(sellNeedsPlan && !canPublish()){ showSellPay(); return; }
   var err=document.getElementById('sl-photo-err'), m=document.getElementById('sell-done');
   err.textContent='';
@@ -4861,7 +4956,8 @@ document.getElementById('sell-form').addEventListener('submit', function(e){
   m.style.display='block';
   var self=this;
   if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id;
-    BE.createAd(ad).then(function(nid){ ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true); renderApprovals(); refreshAcct(); self.reset(); slImgs=[]; slRender(); }).catch(function(e){ m.style.display='block'; m.innerHTML=postFailHtml(e); });
+    var stopWatch=pmWatchSend(m); pmSendBusy(sendBtn,true);
+    BE.createAd(ad).then(function(nid){ stopWatch(); pmSendBusy(sendBtn,false); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true); renderApprovals(); refreshAcct(); self.reset(); slImgs=[]; slRender(); }).catch(function(e){ stopWatch(); pmSendBusy(sendBtn,false); m.style.display='block'; m.innerHTML=postFailHtml(e); });
     return; }
   userAds.push(ad);
   try{ saveAds(); }catch(x){}
@@ -5713,9 +5809,9 @@ document.addEventListener('click', function(e){
 var userDrawerMode=null;
 function openUserDrawer(mode){
   userDrawerMode=mode; document.getElementById('acct-menu').classList.remove('open');
-  var d=document.getElementById('user-drawer'); d.classList.add('open'); d.setAttribute('aria-hidden','false'); renderUserDrawer();
+  var d=document.getElementById('user-drawer'); d.classList.add('open'); d.removeAttribute('inert'); d.setAttribute('aria-hidden','false'); renderUserDrawer();
 }
-function closeUserDrawer(){ userDrawerMode=null; var d=document.getElementById('user-drawer'); d.classList.remove('open'); d.setAttribute('aria-hidden','true'); }
+function closeUserDrawer(){ userDrawerMode=null; var d=document.getElementById('user-drawer'); d.classList.remove('open'); d.setAttribute('inert',''); d.setAttribute('aria-hidden','true'); }
 function renderUserDrawer(){
   if(!userDrawerMode) return;
   if(['profile','reqs','ads','apps'].indexOf(userDrawerMode)>-1){ renderAcctPanel(); return; }
@@ -5853,6 +5949,14 @@ function fmtDate(ts){
     return new Date(ms).toLocaleDateString((LOC[LANG]||'en-GB'),{day:'numeric',month:'short',year:'numeric'});
   }catch(e){ return ''; }
 }
+var PFLOGO='';
+/* Owner 10 Dec 2026: only an https address can become a card's link, so a stored value can never turn
+   a click into a script or an insecure jump. Anything else leaves the card unlinked. */
+function safeSite(u){
+  var v=String(u==null?'':u).trim();
+  if(!/^https:\/\/[^\s]+$/i.test(v)) return '';
+  try{ var x=new URL(v); return (x.protocol==='https:')?x.href:''; }catch(e){ return ''; }
+}
 function renderAcctPanel(){
   var m=userDrawerMode, body=document.getElementById('ud-body'), h='';
   document.getElementById('ud-title').textContent=t({profile:'prof_h',reqs:'reqs_h',ads:'ads_h',apps:'apps_h'}[m]);
@@ -5863,15 +5967,59 @@ function renderAcctPanel(){
       '<div class="acct-field"><label for="pf-email">'+t('email')+'</label><input id="pf-email" value="'+esc(ACCT.email)+'" disabled /></div>'+
       '<div class="acct-field"><label for="pf-phone">'+t('phone')+'</label><input id="pf-phone" type="tel" value="'+esc(u.phone||'')+'" /></div>'+
       '<div class="acct-field"><label for="pf-co">'+t('company')+'</label><input id="pf-co" value="'+esc(u.company||'')+'" /></div>'+
+      '<div class="acct-field"><label for="pf-country">Country</label><input id="pf-country" value="'+esc(u.country||'')+'" /></div>'+
+      '<div class="acct-field"><label for="pf-city">City</label><input id="pf-city" value="'+esc(u.city||'')+'" /></div>'+
+      '<div class="acct-field"><label for="pf-site">Company website</label><input id="pf-site" type="url" inputmode="url" dir="ltr" placeholder="https://" value="'+esc(u.siteUrl||'')+'" /><span class="mini">Optional. The company card opens this address in a new tab.</span></div>'+
+      '<div class="acct-field"><label for="pf-logo">Company logo (optional)</label>'+
+        '<img id="pf-logo-img" alt=""'+(u.logoUrl?' src="'+esc(u.logoUrl)+'"':'')+' style="width:56px;height:56px;border-radius:12px;object-fit:contain;background:#f5f7fb;margin-bottom:8px;'+(u.logoUrl?'':'display:none')+'" />'+
+        '<input id="pf-logo" type="file" accept="image/png,image/jpeg,image/webp" />'+
+        '<span class="mini" id="pf-logo-note">PNG, JPG or WebP, up to 3 MB.</span></div>'+
       '<button class="btn" type="submit" style="width:100%;justify-content:center">'+t('save')+'</button></form><div class="done-msg" id="pf-done" style="margin-top:12px"></div>';
     body.innerHTML=h;
+    (function(){
+      var lf=document.getElementById('pf-logo'); if(!lf) return;
+      var note=document.getElementById('pf-logo-note');
+      lf.addEventListener('change',function(){
+        var f=lf.files&&lf.files[0]; if(!f) return;
+        if(['image/png','image/jpeg','image/webp'].indexOf(f.type)<0){ if(note) note.textContent='Only PNG, JPG or WebP.'; lf.value=''; return; }
+        if(f.size>3*1024*1024){ if(note) note.textContent='That picture is over 3 MB. Please choose a smaller one.'; lf.value=''; return; }
+        if(!window.BE||!BE.token){ if(note) note.textContent='Sign in to upload a logo.'; return; }
+        if(note) note.textContent='Uploading...';
+        uploadToR2(f,'logo',f.name).then(function(url){
+          PFLOGO=url;
+          var im=document.getElementById('pf-logo-img'); if(im){ im.src=url; im.style.display='block'; }
+          if(note) note.textContent='Logo uploaded. Save to keep it.';
+        }).catch(function(err){ if(note) note.textContent=(err&&err.message)||'Upload failed.'; });
+      });
+    })();
     document.getElementById('prof-form').addEventListener('submit',function(e){
       e.preventDefault(); var U2=usersGet(); var u2=BE?lsGet(acctKey('profile'),{name:ACCT.name}):U2[ACCT.email]; if(!u2){ u2=U2[ACCT.email]={name:ACCT.name}; }
       u2.name=document.getElementById('pf-name').value.trim(); u2.phone=document.getElementById('pf-phone').value.trim(); u2.company=document.getElementById('pf-co').value.trim();
-      if(BE){ lsSet(acctKey('profile'),u2); BE.setProfile(ACCT.uid,{name:u2.name,phone:u2.phone,company:u2.company}).catch(function(){}); } else { lsSet('pm_users',U2); lsSet('pm_session',{name:u2.name,email:ACCT.email}); }
+      // Owner 10 Dec 2026: the website is typed by the company and stored only when it is a real
+      // https address, so a card can never link to something else. The logo comes from the picker.
+      var siteEl=document.getElementById('pf-site'), siteMsg='';
+      var typed=siteEl?String(siteEl.value||'').trim():'';
+      var cand=typed?(/^https?:\/\//i.test(typed)?typed:'https://'+typed):'';
+      var siteOk=safeSite(cand);
+      if(typed && !siteOk) siteMsg='The website must be a full address, for example https://example.com';
+      u2.siteUrl=siteOk; u2.logoUrl=PFLOGO||u2.logoUrl||'';
+      var d=document.getElementById('pf-done');
+      if(BE){ lsSet(acctKey('profile'),u2);
+        // The panel says "saved" only after the write lands. Before this it printed it from local
+        // storage whether or not the server took the write, which is how the 10 Dec card deploy told
+        // every company its profile was saved while nothing was.
+        BE.setProfile(ACCT.uid,{name:u2.name,phone:u2.phone,company:u2.company,siteUrl:u2.siteUrl,logoUrl:u2.logoUrl})
+          .then(function(){ d.style.display='block'; d.textContent=siteMsg||t('saved'); })
+          .catch(function(e){ d.style.display='block';
+            d.textContent=(siteMsg?siteMsg+' ':'')+pick(0,
+              'Your profile was not saved. Check the connection and press Save again.',
+              'بروفايلك ماتحفظش. اتأكد من الاتصال واضغط حفظ تاني.',
+              'Ihr Profil wurde nicht gespeichert. Prüfen Sie die Verbindung und drücken Sie erneut auf Speichern.',
+              'Il tuo profilo non è stato salvato. Controlla la connessione e premi di nuovo Salva.');
+            try{ console.warn('profile save failed', (e&&(e.code||e.message))||e); }catch(x){} });
+      } else { lsSet('pm_users',U2); lsSet('pm_session',{name:u2.name,email:ACCT.email}); d.style.display='block'; d.textContent=siteMsg||t('saved'); }
       ACCT.name=u2.name;
       document.getElementById('acct-name').textContent=u2.name; document.getElementById('avatar-dot').textContent=u2.name.charAt(0).toUpperCase();
-      var d=document.getElementById('pf-done'); d.style.display='block'; d.textContent=t('saved');
     });
     return;
   }
@@ -5885,9 +6033,18 @@ function renderAcctPanel(){
 }
 
 /* ================= FIREBASE BACKEND GLUE (off unless window.PM_FB_CONFIG is set) ================= */
+var beLoadSeq=0;
 function beLoadAds(){
   if(!BE) return Promise.resolve();
-  return Promise.all([BE.loadAds(ACCT&&ACCT.uid,ownerMode),BE.loadVerified()]).then(function(r){
+  // PH-13 (10 Dec 2026): a reload runs this twice, once at boot before anybody signs in and once
+  // from onBeAuth with the account. The boot load cannot contain the account's own ads, so when it
+  // lands last it replaces the list without them and "My ads" reads "You have no ads yet" while a
+  // pending ad exists. Two guards: only the newest load may write, and a load that started before
+  // the account existed is dropped once the account is there, because the sign-in load covers it.
+  var seq=++beLoadSeq, uidAtStart=(ACCT&&ACCT.uid)||'';
+  return Promise.all([BE.loadAds(uidAtStart,ownerMode),BE.loadVerified()]).then(function(r){
+    if(seq!==beLoadSeq) return;
+    if(!uidAtStart && ACCT && ACCT.uid) return;
     userAds=r[0]; verifiedCompanies={}; r[1].forEach(function(c){ verifiedCompanies[c.id]=c.name; });
     renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); refreshAcct();
   }).catch(function(){});
@@ -5928,7 +6085,7 @@ function onBeAuth(u){
 }
 
 /* ===== Visit counting removed on his instruction (2026-12-07): the site does not count or show visits. ===== */
-function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); applyLang(); }
+function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); pmNetWatch(); applyLang(); }
 window.addEventListener('pm-be-ready',beOn);
 if(window.BE) beOn();
 
@@ -6303,20 +6460,24 @@ showView();
 </script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
 <script type="module">
-function pmLoadFailed(){
-  if(document.getElementById('pm-loadfail')) return;
-  var d=document.createElement('div'); d.id='pm-loadfail'; d.setAttribute('role','alert');
-  d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7a1020;color:#fff;padding:14px 16px;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;text-align:center;box-shadow:0 -2px 12px rgba(0,0,0,.35)';
-  d.innerHTML='<div style="max-width:680px;margin:0 auto">The app could not load, so sign-in and the CVs page are unavailable. Check your connection and try again.<br><span dir="rtl" lang="ar">\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u0641\u064a\u0634 \u0627\u062a\u062d\u0645\u0651\u0644\u060c \u0641\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0648\u0635\u0641\u062d\u0629 \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0645\u0634 \u0634\u063a\u0627\u0644\u064a\u0646. \u0627\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0646\u062a \u0648\u062c\u0631\u0628 \u062a\u0627\u0646\u064a.</span><br><button type="button" id="pm-loadfail-retry" style="margin-top:10px;background:#fff;color:#7a1020;border:0;border-radius:6px;padding:8px 18px;font-weight:700;font-size:15px;cursor:pointer">Retry</button></div>';
-  document.body.appendChild(d);
-  document.getElementById('pm-loadfail-retry').addEventListener('click',function(){ location.reload(); });
-}
 (async function(){
   var cfg=window.PM_FB_CONFIG; if(!cfg) return;
+  // The three SDK files are about 350 KB and the landing page has already painted by the time it
+  // needs them, so they are imported after the load event instead of competing with first paint.
+  // Until then the page runs in the same local mode it already runs in while the modules download,
+  // and every caller treats window.BE as optional, so nothing waits on it.
+  await new Promise(function(res){ if(document.readyState==='complete'){ res(); } else { window.addEventListener('load', function(){ res(); }, {once:true}); } });
   var B='https://www.gstatic.com/firebasejs/12.19.0/';
-  var m; try{ m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]); }catch(e){ pmLoadFailed(); return; }
+  var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
   var app=m[0], au=m[1], fs=m[2];
-  var a=app.initializeApp(cfg.config), auth=au.getAuth(a), db=fs.getFirestore(a);
+  var a=app.initializeApp(cfg.config), auth=au.getAuth(a);
+  // PH-15 (10 Dec 2026): keep a local copy of what is written, so a dropped connection queues a
+  // write instead of losing it. The multi-tab manager is what lets a second tab open without the
+  // persistence lock failing the page; if the browser refuses persistence the page still runs, it
+  // just cannot queue.
+  var db;
+  try{ db=fs.initializeFirestore(a,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})}); }
+  catch(e){ db=fs.getFirestore(a); }
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
   window.BE={
@@ -6325,7 +6486,6 @@ function pmLoadFailed(){
     token:function(){ return auth.currentUser?auth.currentUser.getIdToken():Promise.resolve(null); },
     signUp:async function(name,email,pw){ var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
       await fs.setDoc(fs.doc(db,'users',c.user.uid),{name:name,email:email,phone:'',company:'',created:Date.now()});
-      await BE.ensureAccount(c.user.uid,'');
       if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user); }catch(e){} } return c.user; },
     signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
     google:function(){ return au.signInWithPopup(auth,new au.GoogleAuthProvider()); },
@@ -6333,7 +6493,28 @@ function pmLoadFailed(){
     signOut:function(){ return au.signOut(auth); },
     isAdmin:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'admins',uid)); return d.exists()&&auth.currentUser&&auth.currentUser.emailVerified===true; }catch(e){ return false; } },
     getProfile:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid)); return d.exists()?d.data():{}; },
-    setProfile:function(uid,o){ var p=fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); if(o&&o.company) p.then(function(){ return BE.ensureAccount(uid,o.company); }).catch(function(){}); return p; },
+    // 10 Dec 2026: the profile row and the company card carry different fields, and the users rule
+    // allows only name, email, phone, company and created to change. Sending the card's website and
+    // logo along with the profile made the whole write fail, so a company was told "saved" while
+    // nothing was saved. The profile write now carries only the three fields it owns; the website and
+    // the logo go to the card, which is where they belong and where the deployed rules accept them.
+    setProfile:function(uid,o){ var prof={name:o.name,phone:o.phone,company:o.company};
+      var p=fs.setDoc(fs.doc(db,'users',uid),prof,{merge:true});
+      if(o&&o.company) p.then(function(){ return BE.ensureAccount(uid,o.company); }).then(function(){ return BE.cardFromProfile(uid,o); }).catch(function(){});
+      return p; },
+    cardFromProfile:async function(uid,o){ try{ var ce=document.getElementById('pf-country'), ci=document.getElementById('pf-city');
+      var name=(o&&o.company)||'', country=ce?String(ce.value||'').trim():'', city=ci?String(ci.value||'').trim():'';
+      var site=safeSite(o&&o.siteUrl), logo=String((o&&o.logoUrl)||'').trim();
+      var data={name:name,country:country,city:city};
+      if(site) data.siteUrl=site;
+      if(logo && logo.indexOf(UPLOAD_URL+'/file/logo/')===0) data.logoUrl=logo;
+      var ref=fs.doc(db,'companyCards',String(uid)); var cur=await fs.getDoc(ref);
+      if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
+      else { await fs.setDoc(ref,data,{merge:true}); } }catch(e){} },
+    listCards:async function(){ try{ return rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.orderBy('name')))); }catch(e){ return []; } },
+    acctRow:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',String(uid))); return d.exists()?d.data():{}; }catch(e){ return {}; } },
+    syncCard:async function(uid){ try{ var a=await fs.getDoc(fs.doc(db,'accounts',String(uid))); if(!a.exists()) return;
+      var ad=a.data(); await fs.setDoc(fs.doc(db,'companyCards',String(uid)),{plan:String(ad.plan||'free'),ts:Date.now()},{merge:true}); }catch(e){} },
     ensureAccount:async function(uid,company){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); if(!d.exists()) await fs.setDoc(fs.doc(db,'accounts',uid),{plan:'free',verified:false,company:company||'',created:Date.now()}); }catch(e){} },
     getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
@@ -6425,7 +6606,17 @@ function pmLoadFailed(){
       // who put it there. The rules accept this row only when it names an ad the same batch
       // creates in the poster's own name.
       BE.auditAppend(b,'ad.create',ref.id,'','pending');
-      await b.commit();
+      try{ await b.commit(); }
+      catch(e){
+        // PH-15 (10 Dec 2026): with a local queue a write can drain after the UTC day has turned. The
+        // rules prove the ad's day against the server clock, so that replay is refused with
+        // permission-denied even though nothing is wrong with the ad. Nothing was saved in that case,
+        // so one rebuild with today's day is safe, and the poster is not asked to do anything. The
+        // second attempt cannot loop: ad.day is today by then, so the guard falls through to throw.
+        var perm=/permission-denied/.test(String((e&&(e.code||e.message))||''));
+        if(!perm || ad.day===pmDayUTC()) throw e;
+        return BE.createAd(ad);
+      }
       try{ localStorage.setItem('pm_lastad',''+Date.now()); }catch(e){}
       return ref.id; },
     loadAds:async function(uid,admin){
@@ -6468,7 +6659,6 @@ function pmLoadFailed(){
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
     loadAccounts:async function(){ return rows(await fs.getDocs(fs.collection(db,'accounts'))); },
     grantCv:async function(uid){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:true}); },
-    verifyAccount:async function(uid,v){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{verified:v===true}); },
     verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
@@ -6615,5 +6805,202 @@ function ddRender(){ ddSrc();
 })();
 </script>
 <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
+<style id="reg-css">
+.reg-views{display:inline-flex;align-items:center;border:1px solid #d6dbe9;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(20,30,70,.06)}
+.reg-v{display:inline-flex;align-items:center;justify-content:center;width:56px;height:45px;padding:0;border:0;background:#fff;color:#3a4066;font-size:13px;line-height:1;cursor:pointer}
+.reg-v+.reg-v{border-left:1px solid #d6dbe9}
+.reg-v svg{width:25px;height:25px;display:block}
+.reg-v.cur{background:#232a52;color:#fff}
+.reg-grid{display:grid;gap:16px;margin-top:14px}
+/* Owner 10 Dec 2026: the cards are boxes at every width, the same box on a phone and on his laptop,
+   and the row holds at most four. One responsive rule, no breakpoint special cases: a 300 px box
+   gives four across at 1440 and two at 390, because the page wrap caps at 1440 so it can never fit
+   five. The min(300px,45%) is what lets two boxes share a phone screen. */
+.reg-grid[data-cols="1"]{grid-template-columns:1fr}
+.reg-grid[data-cols="3"]{grid-template-columns:repeat(auto-fill,minmax(min(300px,45%),1fr))}
+.reg-cell{container-type:inline-size;display:flex}
+.reg-card{position:relative;flex:1 1 auto;min-height:180px;padding:24px;border-radius:16px;background:#fff;border:1px solid #e3e6ef;box-shadow:0 2px 10px rgba(20,30,70,.06)}
+.reg-card h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:19px;line-height:1.3}
+/* Owner 10 Dec 2026: a company name is never cut. The name and the badge share one line when they
+   fit, and when the name is long the badge moves to the next line instead of the name shortening. */
+.reg-nm{flex:0 1 auto;white-space:nowrap;overflow:visible;text-overflow:clip}
+.reg-logoslot{width:56px;height:56px;margin:0 0 12px}
+.reg-logo{display:block;width:100%;height:100%;border-radius:12px;object-fit:contain;background:#f5f7fb}
+.reg-card h3 .cvx-chip{flex:0 0 auto;font-size:11px;padding:2px 8px}
+.reg-card.adm:not(.has-logo) h3{padding-right:36px}
+.reg-sub{display:block;color:#5a6280;font-size:13.5px}
+.reg-arrow{position:absolute;top:10px;right:10px;z-index:3;width:30px;height:30px;border-radius:50%;border:1px solid #d6dbe9;background:#fff;color:#232a52;font-size:13px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(20,30,70,.10)}
+/* Owner 10 Dec 2026: clicking the company opens the company's own website. The link is a stretched
+   overlay under the content, not a wrapper, because the admin arrow is a button and an anchor cannot
+   contain one. The arrow sits above it, so tapping the arrow opens the menu and never navigates. */
+.reg-hit{position:absolute;inset:0;border-radius:16px;z-index:1}
+.reg-card:has(.reg-hit):hover{border-color:#c3cade;box-shadow:0 6px 18px rgba(20,30,70,.12)}
+.reg-hit:focus-visible{outline:3px solid #7b86c9;outline-offset:2px}
+.reg-menu{position:absolute;top:46px;right:12px;width:min(240px,calc(100vw - 48px));background:#fff;border:1px solid #dfe3ee;border-radius:12px;box-shadow:0 10px 26px rgba(20,30,70,.18);padding:12px 14px;z-index:20;font-size:14px}
+.reg-menu .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
+.reg-menu .mlab{color:#5a6280}
+.reg-menu .mbtn{border:0;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;background:#2b2f7a;color:#fff;cursor:pointer}
+.reg-menu .mbtn.off{background:#eef0f7;color:#3a4066}
+.reg-menu .ok{color:#0f7a44;font-weight:700}
+.reg-menu .no{color:#b3261e;font-weight:700}
+/* A narrow box cannot hold a long name and the plan badge on one line: at 390 px two boxes share
+   the screen and the name would collapse to "Nile...". The badge drops to its own line inside the
+   box, keyed to the box's own width, so the box behaves the same wherever it lands. */
+.reg-card.adm h3{flex-wrap:wrap}
+.reg-card.adm .reg-nm{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}
+@container (max-width: 250px){
+  /* A 171 px phone card with 24 px padding leaves 123 px for text, and the longest fixture word
+     ("Pharmaceuticals") needs 131 px even at 16 px, so a narrow card keeps its shape but tightens
+     the padding to 16 and draws the name at 16 px. Nothing is cut and no word is broken. */
+  .reg-card{padding:16px}
+  .reg-card h3{flex-wrap:wrap}
+  /* A 171 px card holds 123 px of text. At 19 px, and still at 17 px, the longest fixture word
+     ("Pharmaceuticals") measures wider than that and either spilled past the card edge or broke in
+     the middle, so inside a narrow card the name is drawn at 16 px. Nothing is cut, and no word is
+     broken at the size it is drawn. The four-across card keeps the full 19 px. */
+  .reg-nm{flex:1 1 100%;min-width:0;white-space:normal;overflow:visible;overflow-wrap:break-word;text-overflow:clip;font-size:16px}
+  /* Owner 10 Dec 2026: a 36 px reserve on a 171 px card left the name three lines deep. */
+  .reg-arrow{width:26px;height:26px;top:8px;right:8px;font-size:11px}
+  .reg-card.adm:not(.has-logo) h3{padding-right:30px}
+}
+</style>
+<script>
+/* Registered companies in the Companies section (10 Dec 2026). The directory that used to live there
+   moves into a pane that the HR Emails button on the CVs page opens. */
+(function(){
+  var DIR=false, MENU=null, ROWS={}, LOGOBAD={};
+  /* Owner 10 Dec 2026: the control is the admin panel's own list/grid toggle, two states only.
+     List is one column, grid is the three-column default. An old 2 or 4 in storage reads as grid. */
+  var COLS=parseInt(localStorage.getItem('pm_reg_cols')||'3',10); COLS=(COLS===1)?1:3;
+  function esc2(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+  /* View switcher icons (owner 10 Dec 2026: not the numbers, icons like the list and grid icons the
+     admin panel already uses). One rows icon and three column icons, same stroke as the CVs page's
+     own .cv-vbtn icons. */
+  function vlab(n){
+    var k=n===1?'cvs_view_list':'cvs_view_3';
+    try{ var v=t(k); if(v&&v!==k) return v; }catch(e){}
+    return n===1?'List':'3 per row';
+  }
+  function vicon(n){
+    var out=(n===1)
+      ? '<rect x="3" y="4" width="18" height="5" rx="1.6"/><rect x="3" y="15" width="18" height="5" rx="1.6"/>'
+      : '<rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/><rect x="13" y="13" width="8" height="8" rx="1.6"/>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">'+out+'</svg>';
+  }
+  function badge(p){ return p==='plus'?'<span class="cvx-chip cvx-plus">Premium Plus</span>':(p==='premium'?'<span class="cvx-chip cvx-premium">Premium</span>':''); }
+
+  function pane(){
+    var wrap=document.querySelector('#companies .wrap'); if(!wrap) return null;
+    var reg=document.getElementById('reg-pane'); if(reg) return reg;
+    var dir=document.createElement('div'); dir.id='dir-pane'; dir.style.display='none';
+    while(wrap.firstChild) dir.appendChild(wrap.firstChild);
+    wrap.appendChild(dir);
+    reg=document.createElement('div'); reg.id='reg-pane';
+    reg.innerHTML='<div class="sec-head"><div><h2>Companies</h2><p>Pharmaceutical companies registered on Pharmandi.</p></div>'+
+      '<div class="reg-views" role="group" aria-label="Layout">'+
+      [1,3].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" title="'+esc2(vlab(n))+'" aria-label="'+esc2(vlab(n))+'">'+vicon(n)+'</button>';}).join('')+
+      '</div></div><div id="reg-grid" class="reg-grid" data-cols="'+COLS+'"></div>'+
+      '<p class="mini" id="reg-empty" style="display:none">No companies have registered yet.</p>';
+    wrap.insertBefore(reg,dir);
+    reg.querySelectorAll('.reg-v').forEach(function(b){
+      b.addEventListener('click',function(){
+        COLS=(parseInt(this.getAttribute('data-cols'),10)===1)?1:3;
+        localStorage.setItem('pm_reg_cols',String(COLS));
+        reg.querySelectorAll('.reg-v').forEach(function(x){ x.classList.toggle('cur',x===b); });
+        var g=document.getElementById('reg-grid'); if(g) g.setAttribute('data-cols',String(COLS));
+      });
+    });
+    return reg;
+  }
+  function show(){
+    var reg=pane(); if(!reg) return;
+    var d=document.getElementById('dir-pane');
+    reg.style.display=DIR?'none':'';
+    if(d) d.style.display=DIR?'':'none';
+    if(DIR){ if(typeof renderCompanies==='function') renderCompanies(); } else render();
+  }
+  function menuHtml(c){
+    var a=ROWS[c.id]||{}, plan=String(c.plan||'basic');
+    // Premium and Plus both open by themselves; only a Basic row gets the Open/Close button.
+    var high=(plan==='premium')||(plan==='plus');
+    var cvs=high||a.cvGrant===true;
+    return '<div class="reg-menu">'+
+      '<div class="mrow"><span class="mlab">CV access</span><span class="'+(cvs?'ok':'no')+'">'+(cvs?'Open':'Closed')+'</span></div>'+
+      '<div class="mrow"><span class="mlab">Verification</span><span class="'+(a.verified===true?'ok':'no')+'">'+(a.verified===true?'Verified':'Not verified')+'</span></div>'+
+      '<div class="mrow" style="margin-top:4px">'+(high?'<span class="mlab">'+(plan==='plus'?'Premium Plus opens CVs by itself':'Premium opens CVs by itself')+'</span>':
+        '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs':'Open CVs')+'</button>')+
+      '</div></div>';
+  }
+  function render(){
+    var g=document.getElementById('reg-grid'); if(!g) return;
+    var empty=document.getElementById('reg-empty');
+    if(!window.BE||!BE.listCards){ if(empty){empty.style.display='';empty.textContent='Sign-in service unavailable.';} return; }
+    BE.listCards().then(function(list){
+      if(!list.length){ g.innerHTML=''; if(empty) empty.style.display=''; return; }
+      if(empty) empty.style.display='none';
+      var admin=(typeof ownerMode!=='undefined')&&!!ownerMode;
+      g.innerHTML=list.map(function(c,i){
+        var sub=[c.country,c.city].filter(Boolean).join(' · ');
+        // Owner 10 Dec 2026: the card carries the company's own logo above the name. Nothing writes
+        // this field yet, so an empty card renders exactly as before, name at the top, no shrink.
+        var logo=(c.logoUrl&&!LOGOBAD[c.id])?String(c.logoUrl):'';
+        var site=safeSite(c.siteUrl);
+        return '<div class="reg-cell"><article class="reg-card'+(admin?' adm':'')+(logo?' has-logo':'')+'" data-uid="'+esc2(c.id)+'">'+
+          (site?'<a class="reg-hit" href="'+esc2(site)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc2((c.name||'Company'))+' website"></a>':'')+
+          (admin?'<button type="button" class="reg-arrow" data-menu="'+esc2(c.id)+'" aria-label="Company controls">&#9662;</button>':'')+
+          // Owner 10 Dec 2026: the logo row is reserved on every card, empty or not, so every name
+          // in a row starts on the same line. An empty slot is blank space, not a frame.
+          '<div class="reg-logoslot">'+(logo?'<img class="reg-logo" src="'+esc2(logo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div>'+
+          '<h3><span class="reg-nm">'+esc2(c.name||'Company')+'</span>'+badge(c.plan)+'</h3>'+
+          (sub?'<span class="reg-sub">'+esc2(sub)+'</span>':'')+(admin&&MENU===c.id?menuHtml(c):'')+'</article></div>';
+      }).join('');
+      g.querySelectorAll('.reg-logo').forEach(function(im){
+        im.addEventListener('error', function(){ var c=im.closest&&im.closest('.reg-card'); var id=c&&c.getAttribute('data-uid'); if(id){ LOGOBAD[id]=1; render(); } });
+      });
+      g.querySelectorAll('[data-menu]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var id=this.getAttribute('data-menu');
+          if(MENU===id){ MENU=null; render(); return; }
+          MENU=id;
+          if(BE.acctRow){ BE.acctRow(id).then(function(a){ ROWS[id]=a||{}; render(); }).catch(function(){ ROWS[id]={}; render(); }); }
+          else render();
+        });
+      });
+      g.querySelectorAll('[data-cv]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var id=this.getAttribute('data-cv'), v=this.getAttribute('data-v')==='1';
+          b.disabled=true;
+          BE.grantCv(id,v).then(function(){ return BE.acctRow?BE.acctRow(id):null; })
+            .then(function(a){ ROWS[id]=a||{}; return BE.syncCard?BE.syncCard(id):null; })
+            .then(function(){ render(); })
+            .catch(function(e){ b.disabled=false; alert('Could not change CV access: '+((e&&(e.code||e.message))||e)); });
+        });
+      });
+      /* The card is a box now, so a 240 px menu can hang off the edge of a card in the first or last
+         column. Pull it back inside the window after it is drawn; it never leaves the screen. */
+      var mm=g.querySelector('.reg-menu');
+      if(mm){
+        var r=mm.getBoundingClientRect();
+        if(r.left<8){ mm.style.right='auto'; mm.style.left='0'; r=mm.getBoundingClientRect(); }
+        if(r.right>window.innerWidth-8){ mm.style.left='auto'; mm.style.right='0'; }
+      }
+    }).catch(function(){ if(empty){ empty.style.display=''; empty.textContent='Could not load companies.'; } });
+  }
+
+  document.addEventListener('click',function(ev){
+    var hr=ev.target.closest&&ev.target.closest('#cv-sq-hr');
+    if(hr){ DIR=true; setTimeout(show,0); return; }
+    var nav=ev.target.closest&&ev.target.closest('nav.main a[href="#companies"]');
+    if(nav){ DIR=false; setTimeout(show,0); }
+  },true);
+
+  var _sv=window.showView;
+  window.showView=function(){ _sv.apply(null,arguments); if(typeof currentView==='function'&&currentView()==='companies') show(); };
+  window.addEventListener('hashchange',function(){ if(typeof currentView==='function'&&currentView()==='companies') show(); });
+  setTimeout(function(){ if(typeof currentView==='function'&&currentView()==='companies') show(); },500);
+})();
+</script>
 </body>
+
 </html>
