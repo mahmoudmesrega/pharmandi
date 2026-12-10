@@ -5818,9 +5818,18 @@ function renderAcctPanel(){
 }
 
 /* ================= FIREBASE BACKEND GLUE (off unless window.PM_FB_CONFIG is set) ================= */
+var beLoadSeq=0;
 function beLoadAds(){
   if(!BE) return Promise.resolve();
-  return Promise.all([BE.loadAds(ACCT&&ACCT.uid,ownerMode),BE.loadVerified()]).then(function(r){
+  // PH-13 (10 Dec 2026): a reload runs this twice, once at boot before anybody signs in and once
+  // from onBeAuth with the account. The boot load cannot contain the account's own ads, so when it
+  // lands last it replaces the list without them and "My ads" reads "You have no ads yet" while a
+  // pending ad exists. Two guards: only the newest load may write, and a load that started before
+  // the account existed is dropped once the account is there, because the sign-in load covers it.
+  var seq=++beLoadSeq, uidAtStart=(ACCT&&ACCT.uid)||'';
+  return Promise.all([BE.loadAds(uidAtStart,ownerMode),BE.loadVerified()]).then(function(r){
+    if(seq!==beLoadSeq) return;
+    if(!uidAtStart && ACCT && ACCT.uid) return;
     userAds=r[0]; verifiedCompanies={}; r[1].forEach(function(c){ verifiedCompanies[c.id]=c.name; });
     renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); refreshAcct();
   }).catch(function(){});
