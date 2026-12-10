@@ -496,13 +496,17 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cvGrant'])
         && request.resource.data.cvGrant is bool;
-      // Plan control (10 Dec 2026, PH-26): the plan lives on two documents. The Companies page reads
-      // companyCards/<uid>.plan and the account logic reads accounts/<uid>.plan, and until now only
-      // the first could be written by the admin, so the two could never agree. The admin may now set
-      // the plan here too, to one of the four values and nothing else on the row.
+      // Plan in step (10 Dec 2026, PH-26): the plan lives on two documents. The Companies page reads
+      // companyCards/<uid>.plan and the account logic reads accounts/<uid>.plan, and only the first
+      // could be written, so after every approval the two disagreed and the account logic kept reading
+      // 'free'. The owner's rule is that the admin does not choose plans - the company subscribes and
+      // its plan is the one it asked for - so this clause cannot be used to set a plan on its own: it
+      // requires the company's own card to move to the same paid plan in the same batch, which is the
+      // shape the approval writes and nothing else on the site does. 'free' is not accepted here.
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plan'])
-        && request.resource.data.plan in ['free','basic','premium','plus'];
+        && request.resource.data.plan in ['basic','premium','plus']
+        && getAfter(/databases/$(database)/documents/companyCards/$(uid)).data.plan == request.resource.data.plan;
       // Verify action (10 Dec 2026): the admin marks a company verified or unverified. That one
       // boolean field only, nothing else on the row moves.
       allow update: if isAdmin()
