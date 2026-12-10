@@ -2904,6 +2904,10 @@ Object.assign(I18N.en,{ad_expired:'Expired',ad_expiring:'{n} days left',ad_expir
 Object.assign(I18N.ar,{ad_expired:'منتهي',ad_expiring:'فاضل {n} يوم',ad_expiry_tip:'الإعلان بيفضل على الموقع 90 يوم. بعدها بيتعلم منتهي، وصاحبه يقدر يجدده بضغطة.',ad_renew:'جدد 90 يوم',ad_renewed:'اتجدد',ad_renew_failed:'التجديد ما تمش. مفيش حاجة اتغيرت.'});
 Object.assign(I18N.en,{co_unverified:'Unverified company',co_unverified_tip:'Pharmandi has not verified this company yet. The ad was checked; the company was not.'});
 Object.assign(I18N.ar,{co_unverified:'غير موثقة',co_unverified_tip:'فارماندي لسه ما تحققتش من الشركة دي. الإعلان اتراجع، لكن الشركة نفسها مش موثقة.'});
+/* Owner 10 Dec 2026: the registered-companies pane has its own Arabic. Only these four strings
+   differ; the English UI keeps the wording it already has. */
+Object.assign(I18N.en,{reg_h:'Companies',reg_p:'Pharmaceutical companies registered on Pharmandi.',reg_empty_paid:'No subscribed companies yet.',reg_empty_none:'No companies have registered yet.'});
+Object.assign(I18N.ar,{reg_h:'الشركات المشتركة',reg_p:'الشركات المشتركة معانا على فارماندي',reg_empty_paid:'مفيش شركات مشتركة لسه.',reg_empty_none:'مفيش شركات مسجلة لسه.'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -6878,6 +6882,8 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
 .reg-v+.reg-v{border-left:1px solid #d6dbe9}
 .reg-v svg{width:25px;height:25px;display:block}
 .reg-v.cur{background:#232a52;color:#fff}
+  /* Owner 10 Dec 2026: Arabic sentences in this pane keep their own direction and their full stop. */
+  [dir="rtl"] #reg-pane .sec-head h2,[dir="rtl"] #reg-pane .sec-head p,[dir="rtl"] #reg-empty{unicode-bidi:plaintext}
 .reg-grid{display:grid;gap:16px;margin-top:14px}
 /* Owner 10 Dec 2026: the cards are boxes at every width, the same box on a phone and on his laptop,
    and the row holds at most four. One responsive rule, no breakpoint special cases: a 300 px box
@@ -6961,12 +6967,13 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     var wrap=document.querySelector('#companies .wrap'); if(!wrap) return null;
     var reg=document.getElementById('reg-pane'); if(reg) return reg;
     reg=document.createElement('div'); reg.id='reg-pane';
-    reg.innerHTML='<div class="sec-head"><div><h2>Companies</h2><p>Pharmaceutical companies registered on Pharmandi.</p></div>'+
+    reg.innerHTML='<div class="sec-head"><div><h2 data-i18n="reg_h">'+esc2(t('reg_h'))+'</h2><p data-i18n="reg_p">'+esc2(t('reg_p'))+'</p></div>'+
       '<div class="reg-views" role="group" aria-label="Layout">'+
       [1,3].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" title="'+esc2(vlab(n))+'" aria-label="'+esc2(vlab(n))+'">'+vicon(n)+'</button>';}).join('')+
       '</div></div><div id="reg-grid" class="reg-grid" data-cols="'+COLS+'"></div>'+
-      '<p class="mini" id="reg-empty" style="display:none">No companies have registered yet.</p>';
+      '<p class="mini" id="reg-empty" style="display:none">'+esc2(t('reg_empty_none'))+'</p>';
     wrap.appendChild(reg);
+    regTxt();
     reg.querySelectorAll('.reg-v').forEach(function(b){
       b.addEventListener('click',function(){
         COLS=(parseInt(this.getAttribute('data-cols'),10)===1)?1:3;
@@ -7002,9 +7009,21 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       return PAID_PLANS.indexOf(String((c&&c.plan)||'').toLowerCase())>-1;
     });
   }
+  /* Owner 10 Dec 2026: the pane speaks the page's language. Each of its three lines carries its own
+     direction, so an Arabic sentence runs right to left and its full stop sits at the end of the
+     line, not in front of the words. Nothing else about the pane changes. */
+  function regDir(el, ar){ if(!el) return; if(ar) el.setAttribute('dir','rtl'); else el.removeAttribute('dir'); }
+  function regTxt(){
+    var ar=(typeof LANG!=='undefined') && LANG==='ar';
+    var h=document.querySelector('#reg-pane .sec-head h2'), s=document.querySelector('#reg-pane .sec-head p');
+    if(h){ h.textContent=t('reg_h'); regDir(h,ar); }
+    if(s){ s.textContent=t('reg_p'); regDir(s,ar); }
+    var e=document.getElementById('reg-empty'); if(e) regDir(e,ar);
+  }
   function paintReg(){
       var g=document.getElementById('reg-grid'); if(!g) return;
       var empty=document.getElementById('reg-empty');
+      regDir(empty,(typeof LANG!=='undefined') && LANG==='ar');
       var raw=regList||[];
       var list=paidOnly(raw);
       regPainted=true;
@@ -7014,7 +7033,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
         if(empty){ if(regFromCache){ empty.style.display='none'; }
           else { empty.style.display='';
             // New copy (preview): registered companies exist but none of them is on a paid plan.
-            empty.textContent = raw.length ? 'No subscribed companies yet.' : 'No companies have registered yet.'; } }
+            empty.textContent = raw.length ? t('reg_empty_paid') : t('reg_empty_none'); } }
         return; }
       if(empty) empty.style.display='none';
       var admin=(typeof ownerMode!=='undefined')&&!!ownerMode;
@@ -7082,6 +7101,8 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     paintReg();
   }
 
+  var _al=window.applyLang;
+  if(typeof _al==='function'){ window.applyLang=function(){ var r=_al.apply(null,arguments); regTxt(); if(regList) paintReg(); return r; }; }
   var _sv=window.showView;
   window.showView=function(){ _sv.apply(null,arguments); if(currentView()==='companies') show(); };
   window.addEventListener('hashchange',function(){ if(currentView()==='companies') show(); });
