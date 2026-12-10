@@ -5997,8 +5997,9 @@ document.getElementById('email-form').addEventListener('submit',function(e){
     if(authMode==='signup'){ var nm0=document.getElementById('su-name').value.trim();
       if(pw.length<8){ authMsg('pw_min',false); return; } if(pw!==document.getElementById('pw2').value){ authMsg('pw_mismatch',false); return; }
       BE.signUp(nm0,em,pw).then(function(r){
+        if(r && r.profErr && typeof console!=='undefined'&&console.warn) console.warn('profile row not written',r.profErr&&r.profErr.code);
         if(r && r.sendErr){ if(typeof console!=='undefined'&&console.warn) console.warn('verification send failed',r.sendErr&&r.sendErr.code); vfyState('vfy_fail'); }
-      }).catch(beErr); }
+      }).catch(function(e){ beErr(e,true); }); }
     else BE.signIn(em,pw).catch(beErr);
     return; }
   if(authMode==='signup'){
@@ -6013,7 +6014,15 @@ document.getElementById('email-form').addEventListener('submit',function(e){
     sha256(u.salt+pw).then(function(h){ if(h!==u.hash){ authMsg('pw_wrong',false); return; } finishSignin(em,u.name); });
   }
 });
-function beErr(e){ var c=(e&&e.code)||''; authMsg(c==='auth/email-already-in-use'?'acct_exists':(c==='auth/weak-password'?'pw_min':((c.indexOf('credential')>-1||c==='auth/wrong-password'||c==='auth/user-not-found')?'bad_cred':'auth_err')),false); }
+// PH-32 (10 Dec 2026): on sign-up the one error worth acting on is "this email already has an account",
+// and the old page answered it with a sentence on a form that could only fail again. It now puts the
+// person on the sign-in form with their email already in it, so the way forward is one password away.
+function offerSignIn(){ var emEl=document.getElementById('em'), em=emEl?emEl.value.trim().toLowerCase():'';
+  setAuthMode('signin'); if(emEl) emEl.value=em; authMsg('acct_exists',false);
+  var pw=document.getElementById('pw'); if(pw) pw.focus(); }
+function beErr(e,signup){ var c=(e&&e.code)||'';
+  if(signup && c==='auth/email-already-in-use'){ offerSignIn(); return; }
+  authMsg(c==='auth/email-already-in-use'?'acct_exists':(c==='auth/weak-password'?'pw_min':((c.indexOf('credential')>-1||c==='auth/wrong-password'||c==='auth/user-not-found')?'bad_cred':'auth_err')),false); }
 function finishSignin(em,nm){
   authMsg('welcome',true);
   setTimeout(function(){ signinDlg.close(); showAccount({name:nm,email:em},true); ['em','pw','pw2','su-name'].forEach(function(i){ document.getElementById(i).value=''; }); },500);
@@ -6679,13 +6688,19 @@ showView();
     uid:function(){ return auth.currentUser&&auth.currentUser.uid; },
     token:function(){ return auth.currentUser?auth.currentUser.getIdToken():Promise.resolve(null); },
     signUp:async function(name,email,pw){ var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
-      await fs.setDoc(fs.doc(db,'users',c.user.uid),{name:name,email:email,phone:'',company:'',created:Date.now()});
+      /* PH-32 (10 Dec 2026): the profile row was written before the verification mail, and a failure
+         there aborted the whole sign-up, so the account existed, no mail had been sent, and the person's
+         retry was answered "an account with this email already exists". The profile write can no longer
+         stop the mail: its error is kept and returned, the account is usable, and the profile is written
+         again on the next save. */
+      var profErr=null;
+      try{ await fs.setDoc(fs.doc(db,'users',c.user.uid),{name:name,email:email,phone:'',company:'',created:Date.now()}); }catch(e){ profErr=e; }
       /* PH-29 (10 Dec 2026): this was try{ await send }catch(e){} - a refused send was invisible to the
          person and to us. The error goes back to the caller, which says so plainly and opens the resend,
          and the continue URL lands a verified person on our own domain instead of Firebase's page. */
       var sendErr=null;
       if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user,{url:'https://pharmandi.com/#verified'}); }catch(e){ sendErr=e; } }
-      return {user:c.user,sendErr:sendErr}; },
+      return {user:c.user,sendErr:sendErr,profErr:profErr}; },
     signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
     google:function(){ return au.signInWithPopup(auth,new au.GoogleAuthProvider()); },
     reset:function(e){ return au.sendPasswordResetEmail(auth,e); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
