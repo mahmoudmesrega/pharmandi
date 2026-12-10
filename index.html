@@ -4672,6 +4672,10 @@ function pmNetEval(){
 }
 function pmNetWatch(){
   if(!BE || !window.PM_FB_CONFIG) return;
+  // 10 Dec 2026: this function is in the top-level script, so it cannot see the module's fs and db.
+  // It used to reference them directly inside the try below, which threw ReferenceError on every call
+  // and was swallowed, so the offline banner never worked. It reads the handles the module publishes.
+  var F=window.PM_FS||null; if(!F||!F.fs||!F.db) return; var fs=F.fs, db=F.db;
   try{
     window.addEventListener('offline',function(){ PMNET.seen=true; PMNET.fromCache=true; pmNetEval(); });
     window.addEventListener('online',function(){ PMNET.fromCache=false; pmNetEval(); });
@@ -5756,7 +5760,12 @@ function pmDayUTC(){ return new Date().toISOString().slice(0,10); }
 // PH-05 (10 Dec 2026): the daily caps used to be keyed on the date string above, which the poster
 // chose, so a poster could mint a fresh counter every write. The window is now this UTC midnight as a
 // timestamp the rules can prove, and the counter is named after the same millisecond value.
-function pmDayStart(){ var d=pmDayUTC(); var ms=Date.UTC(parseInt(d.slice(0,4),10),parseInt(d.slice(5,7),10)-1,parseInt(d.slice(8,10),10)); return {ms:ms,ts:fs.Timestamp.fromMillis(ms)}; }
+// 10 Dec 2026, outage: this function lives in the top-level script, but fs is a var inside the
+// module that loads the SDK below, so fs.Timestamp threw ReferenceError and every one of the four
+// writers that call this (quote request, plan request, CV, application) died before touching
+// Firestore. The Firestore SDK turns a JS Date into a Timestamp on write, so the timestamp needs no
+// SDK handle here at all.
+function pmDayStart(){ var d=pmDayUTC(); var ms=Date.UTC(parseInt(d.slice(0,4),10),parseInt(d.slice(5,7),10)-1,parseInt(d.slice(8,10),10)); return {ms:ms,ts:new Date(ms)}; }
 var ACCT=null; var BE=null;
 function tx(k){ return (BE && I18N.en[k+'_be']!==undefined) ? t(k+'_be') : t(k); }
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
@@ -6478,6 +6487,7 @@ showView();
   var db;
   try{ db=fs.initializeFirestore(a,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})}); }
   catch(e){ db=fs.getFirestore(a); }
+    window.PM_FS={fs:fs,db:db}; try{ pmNetWatch(); }catch(e){}
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
   window.BE={
