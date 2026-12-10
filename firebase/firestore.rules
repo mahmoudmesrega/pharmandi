@@ -450,6 +450,14 @@ service cloud.firestore {
     }
     match /accounts/{uid} {
       allow read: if isSelf(uid) || isAdmin();
+      // Accounts bootstrap (10 Dec 2026): a company creating its profile creates its own row, and can
+      // only ever create it as a free, unverified account. A plan or a badge cannot be self-granted.
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['plan','verified','company','created'])
+        && request.resource.data.plan == 'free'
+        && request.resource.data.verified == false
+        && request.resource.data.company is string && request.resource.data.company.size() <= 120
+        && request.resource.data.created is int;
       // Owner control (10 Dec 2026): from the admin panel he opens CVs for one Premium company at a
       // time. Only this one field can move, only to a boolean, and only on a Premium account, so the
       // button cannot change a plan, a badge, or anything else on the row.
@@ -457,6 +465,11 @@ service cloud.firestore {
         && resource.data.plan == 'premium'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cvGrant'])
         && request.resource.data.cvGrant is bool;
+      // Verify action (10 Dec 2026): the admin marks a company verified or unverified. That one
+      // boolean field only, nothing else on the row moves.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['verified'])
+        && request.resource.data.verified is bool;
       allow write: if false;
     }
 
