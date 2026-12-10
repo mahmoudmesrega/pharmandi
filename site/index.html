@@ -5313,9 +5313,8 @@ function cvRemove(btn){
 // Admin removal of a CV, from the admin panel. The file in storage goes first and the record only
 // once the file is gone, so a failure at either step leaves the row on screen with its file intact:
 // a row that disappears while the file is still there is a lie, and a record that outlives its file
-// is a download that 404s. Nothing is removed from the list until both writes succeed. There is no
-// audit row: the rules' admin action list has no cv.delete, so writing one would be refused and
-// would take the whole batch with it. That gap is reported, not papered over.
+// is a download that 404s. Nothing is removed from the list until both writes succeed. The removal
+// writes a cv.delete audit row in the same batch as the delete (PH-22, 10 Dec 2026).
 function cvRemoveById(id, btn){
   if(!ownerMode || !BE || !BE.deleteCv) return;
   var c=null; for(var i=0;i<CVS.length;i++){ if(CVS[i].id===id){ c=CVS[i]; break; } }
@@ -5336,7 +5335,7 @@ function cvRemoveById(id, btn){
     if(!window.confirm(msg)){ if(btn) btn.disabled=false; return; }
     return (hasFile?deleteCvFile(u):Promise.resolve(true)).then(function(ok){
       if(hasFile && !ok) throw new Error('file');
-      return BE.deleteCv(c.id);
+      return BE.deleteCv(c.id,{audit:true});
     }).then(function(){
       CVS=CVS.filter(function(x){ return x.id!==id; });
       renderCvAdmin();
@@ -6768,7 +6767,16 @@ showView();
     getCvContact:async function(id){ var d=await fs.getDoc(fs.doc(db,'cvs_private',id)); return d.exists()?d.data():null; },
     myCompany:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); return d.exists()?d.data():null; }catch(e){ return null; } },
     myCvs:async function(uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('applicantUid','==',uid)))); },
-    deleteCv:async function(id){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'cvs',id)); b.delete(fs.doc(db,'cvs_private',id)); await b.commit(); },
+    // PH-22 (10 Dec 2026): an admin could remove a candidate's CV and its private half and leave no
+    // trace at all, because the rules' admin action list had no cv.delete, so the audit row this was
+    // always meant to write would have been refused and taken the batch with it. The action exists now
+    // and the row is written in the same batch as the deletion, carrying what the CV was before it went.
+    // A candidate removing their own CV does not write the row: that action stays admin-only in the rules.
+    deleteCv:async function(id,opts){ var audit=!!(opts&&opts.audit); var was='';
+      if(audit){ try{ var d=await fs.getDoc(fs.doc(db,'cvs',id)); was=d.exists()?String(d.data().status||''):''; }catch(e){} }
+      var b=fs.writeBatch(db); b.delete(fs.doc(db,'cvs',id)); b.delete(fs.doc(db,'cvs_private',id));
+      if(audit) BE.auditAppend(b,'cv.delete',id,was,'deleted');
+      await b.commit(); },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
     createAd:async function(ad){
       // PHM-016/015/017 (9 Dec 2026): the company comes from the poster's own profile, never from a
