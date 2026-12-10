@@ -21,6 +21,28 @@ service cloud.firestore {
     // A CV file URL must point at our own worker, under the uploader's own folder.
     // The admin screens fetch it with an admin token, so any other URL would hand that token out.
     // The extension is matched in any case because the worker keeps the file name as uploaded.
+    // RES-2: the batch that raises a CV counter must create, in the same batch, a CV that did not
+    // exist before, belongs to the caller, and carries this qualification. The id is proved on the
+    // private half, so the public counter never holds one.
+    function cvStatProofOk(qual) {
+      let v = request.resource.data.get('via', '');
+      return v is string && v.size() > 0 && v.size() <= 200
+        && !exists(/databases/$(database)/documents/cvs/$(v))
+        && existsAfter(/databases/$(database)/documents/cvs/$(v))
+        && getAfter(/databases/$(database)/documents/cvs/$(v)).data.applicantUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cvs/$(v)).data.qual == qual;
+    }
+    // The counter itself may move only when the private half is written in the same batch and names
+    // a CV that did not exist before this batch.
+    function cvStatOk(qual) {
+      let p = /databases/$(database)/documents/cv_stats_private/$(qual);
+      let v = existsAfter(p) ? getAfter(p).data.get('via', '') : '';
+      return v is string && v.size() > 0 && v.size() <= 200
+        && !exists(/databases/$(database)/documents/cvs/$(v))
+        && existsAfter(/databases/$(database)/documents/cvs/$(v))
+        && getAfter(/databases/$(database)/documents/cvs/$(v)).data.applicantUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cvs/$(v)).data.qual == qual;
+    }
     function cvFileOk(u, uid) {
       return u == ''
         || (u is string && u.matches('^https://pharmandi-upload[.]pharmandi9[.]workers[.]dev/file/cv/' + uid + '/[A-Za-z0-9-]{1,64}[.]([pP][dD][fF]|[dD][oO][cC][xX]?)$'));
@@ -96,7 +118,7 @@ service cloud.firestore {
     }
 
     function okAd(d) {
-      return d.keys().hasOnly(['kind','section','cat','cond','company','contact','title','desc','location','price','cur','images','logo','emp','status','owner','ownerUid','companyKey','day','ts'])
+      return d.keys().hasOnly(['kind','section','cat','cond','company','contact','title','desc','location','price','cur','images','logo','emp','status','owner','ownerUid','companyKey','day','dayStart','ts'])
         && d.ownerUid == request.auth.uid
         && d.status == 'pending'
         && d.kind in ['job','machine']
@@ -112,11 +134,15 @@ service cloud.firestore {
         && (!d.keys().hasAny(['logo']) || d.logo == null || (d.logo is string && d.logo.size() <= 300))
         && d.companyKey is string && d.companyKey.size() > 0 && d.companyKey.size() <= 100
         && d.day is string && d.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
-        // PHM-016 (9 Dec 2026): the company on an ad is the one on the poster's own profile. A
-        // poster cannot type a different one, and an account with no company on its profile
-        // cannot post at all.
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('company', '') == d.company
+        // PHM-042: the day the cap is counted in is proved, not parsed. dayStart is the UTC
+        // midnight of that day and request.time must fall inside it.
+        && d.dayStart is timestamp
+        && request.time >= d.dayStart
+        && request.time < d.dayStart + duration.value(24, 'h')
+        // PHM-043 (9 Dec 2026): the company on an ad is typed by the poster, so an account with no
+        // company on its profile can post. What keeps it honest is unchanged and untouched: the ad
+        // is created with status 'pending' above, only an admin may move it to 'published', and a
+        // new company's first ad therefore waits for approval before any public listing shows it.
         && d.companyKey == d.company.lower()
         // PHM-014: the timestamp is the server's, never the client's.
         && d.ts == request.time;
@@ -157,7 +183,7 @@ service cloud.firestore {
     function ownDayCounter(cid) {
       let parts = cid.split('_');
       return parts.size() == 3
-        && (parts[0] == 'planDay' || parts[0] == 'appDay' || parts[0] == 'cvDay')
+        && (parts[0] == 'planDay' || parts[0] == 'appDay' || parts[0] == 'cvDay' || parts[0] == 'reqDay')
         && parts[1] == request.auth.uid
         && parts[2].matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
     }
@@ -168,10 +194,19 @@ service cloud.firestore {
         && getAfter(p).data.get('count', 0) == before + 1
         && getAfter(p).data.get('count', 0) <= cap;
     }
+    // PHM-042 (9 Dec 2026): the daily cap used to trust a date string the poster chose, so a
+    // future date bought a fresh bucket. The window is now proved against the server clock: the ad
+    // carries the UTC midnight of its day as a timestamp, the rules require request.time to fall
+    // inside those 24 hours, and the counter is keyed on the account alone with the window start
+    // stored beside the count. A post at 23:59 local is unaffected: the boundary is the UTC day,
+    // exactly as before, not local midnight.
     function adDayOk(d) {
-      let p = /databases/$(database)/documents/counters/$(('adDay_' + request.auth.uid + '_' + d.day));
-      let before = exists(p) ? get(p).data.get('count', 0) : 0;
-      return getAfter(p).data.get('count', 0) == before + 1
+      let p = /databases/$(database)/documents/counters/$(('adDay_' + request.auth.uid));
+      let same = exists(p) && get(p).data.get('dayStart', d.dayStart) == d.dayStart;
+      return getAfter(p).data.keys().hasOnly(['count','dayStart'])
+        && getAfter(p).data.dayStart == d.dayStart
+        && ((same && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1)
+            || (!same && getAfter(p).data.get('count', 0) == 1))
         && getAfter(p).data.get('count', 0) <= 20;
     }
     // PHM-015 (9 Dec 2026): the daily ad cap is per account, not per company text: the counter is
@@ -201,22 +236,26 @@ service cloud.firestore {
     // allowance. counters/registered is not in this block at all: its own rule above requires the
     // one-per-account signups marker.
     function dayCap(prefix) {
-      return prefix == 'cvDay' ? 5 : (prefix == 'appDay' ? 10 : 3);
+      return prefix == 'cvDay' ? 5 : (prefix == 'appDay' || prefix == 'reqDay' ? 10 : 3);
     }
     function ownAdDay(cid) {
-      return cid.matches('^adDay_' + request.auth.uid + '_[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+      return cid == 'adDay_' + request.auth.uid;
     }
     function ownLastAd(cid) { return cid.matches('^lastAd_' + request.auth.uid + '$'); }
     match /counters/{cid} {
-      allow read: if isAdmin();
+      // PHM-042: an account may read its own daily ad counter, because the client has to
+      // know whether the window has rolled over before it writes the next count. That is
+      // one document: its own ad count for the current window, nothing else in counters.
+      allow read: if isAdmin() || cid == ('adDay_' + request.auth.uid);
       allow create: if verifiedUser() && (
         (cid == 'pendingGlobal'
           && request.resource.data.keys().hasOnly(['count','ad'])
           && request.resource.data.count == 1
           && pendAdIncOk(request.resource.data.ad))
         || (ownAdDay(cid)
-          && request.resource.data.keys().hasOnly(['count'])
-          && request.resource.data.count == 1)
+          && request.resource.data.keys().hasOnly(['count','dayStart'])
+          && request.resource.data.count == 1
+          && request.resource.data.dayStart is timestamp)
         || (ownLastAd(cid)
           && request.resource.data.keys().hasOnly(['ts'])
           && request.resource.data.ts == request.time)
@@ -236,8 +275,13 @@ service cloud.firestore {
               && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) >= 0
               && pendAdDecOk(request.resource.data.ad)))
         || (ownAdDay(cid)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
-          && request.resource.data.count == resource.data.count + 1
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','dayStart'])
+          && request.resource.data.keys().hasOnly(['count','dayStart'])
+          && request.resource.data.dayStart is timestamp
+          && ((resource.data.get('dayStart', request.resource.data.dayStart) == request.resource.data.dayStart
+                && request.resource.data.count == resource.data.count + 1)
+              || (resource.data.get('dayStart', request.resource.data.dayStart) != request.resource.data.dayStart
+                && request.resource.data.count == 1))
           && request.resource.data.count <= 20)
         || (ownLastAd(cid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts'])
@@ -270,13 +314,18 @@ service cloud.firestore {
     // Quote requests: same shape as applications. Delivery to sellers is not part of these rules.
     match /requests/{reqId} {
       allow read: if isSelf(resource.data.requesterUid) || isAdmin();
+      // NEW-7 / R3 (9 Dec 2026): a quote request had no counter at all, so one account could create
+      // them without limit and burn the day's writes. It now carries a day and must move that day's
+      // counter in the same batch, capped like an application. The item list is bounded in count and
+      // in total characters, so a request cannot be used as a place to park a large document.
       allow create: if verifiedUser()
         && request.resource.data.requesterUid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['requesterUid','requesterName','requesterEmail','items','ts'])
+        && request.resource.data.keys().hasOnly(['requesterUid','requesterName','requesterEmail','items','ts','day'])
         && request.resource.data.ts == request.time
         && request.resource.data.items is list && request.resource.data.items.size() <= 50
         && request.resource.data.requesterName is string && request.resource.data.requesterName.size() <= 80
-        && request.resource.data.requesterEmail is string && request.resource.data.requesterEmail.size() <= 120;
+        && request.resource.data.requesterEmail is string && request.resource.data.requesterEmail.size() <= 120
+        && dayIncOk('reqDay', 10, request.resource.data);
       allow update: if false;
       allow delete: if isSelf(resource.data.requesterUid) || isAdmin();
     }
@@ -343,6 +392,15 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
         && acctDoc(request.auth.uid).get('verified', false) == true;
     }
+
+    // The CV badge (owner decision, 10 Dec 2026): the owner grants it himself on Premium. Basic has
+    // no access at all, and during the trial a badged company may open an approved CV while an
+    // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
+    // (ads, quotes, the supplier directory) are untouched by the tighter CV gate.
+    function badgedCompany() {
+      return verifiedCompany()
+        && acctDoc(request.auth.uid).get('cvBadge', false) == true;
+    }
     match /accounts/{uid} {
       allow read: if isSelf(uid) || isAdmin();
       allow write: if false;
@@ -373,7 +431,7 @@ service cloud.firestore {
     }
     match /cvs/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
-        || (verifiedCompany() && resource.data.status == 'approved');
+        || (badgedCompany() && resource.data.status == 'approved');
       allow create: if verifiedUser() && okCv(request.resource.data)
         && dayIncOk('cvDay', 5, request.resource.data);
       allow update: if isAdmin()
@@ -386,7 +444,7 @@ service cloud.firestore {
     // (getAfter), and a delete needs only the field on the document itself.
     match /cvs_private/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
-        || (verifiedCompany() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
+        || (badgedCompany() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
       allow create: if verifiedUser()
         && request.resource.data.applicantUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['applicantUid','email','phone','cvName','cvUrl','ts'])
@@ -410,21 +468,33 @@ service cloud.firestore {
       // exist before the batch (!exists) and must exist after it (getAfter), belong to the
       // caller, and carry this qualification. Without the !exists line, one account holding one
       // CV could raise the same counter as often as it liked.
+      // RES-2 (9 Dec 2026): the counter is public, so it must not carry the id of a CV document.
+      // The proof that a real, new CV landed in the same batch now lives in cv_stats_private/{qual},
+      // which nobody can read or write from the site; the counter carries only its number. An update
+      // still accepts a counter document that already holds the old 'via' field, so the counters that
+      // are live today keep working until the field is cleared.
+      // The page sends FieldValue.increment, and the rules cannot see a transform in
+      // request.resource.data, so the size of the step is checked on getAfter against get.
       allow create: if verifiedUser()
-        && request.resource.data.keys().hasOnly(['n','via'])
-        && request.resource.data.n == 1
-        && request.resource.data.via is string
-        && !exists(/databases/$(database)/documents/cvs/$(request.resource.data.via))
-        && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.applicantUid == request.auth.uid
-        && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.qual == qual;
+        && request.resource.data.keys().hasOnly(['n'])
+        && getAfter(/databases/$(database)/documents/cv_stats/$(qual)).data.n == 1
+        && cvStatOk(qual);
       allow update: if verifiedUser()
-        && request.resource.data.keys().hasOnly(['n','via'])
-        && request.resource.data.n == resource.data.n + 1
-        && request.resource.data.via is string
-        && !exists(/databases/$(database)/documents/cvs/$(request.resource.data.via))
-        && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.applicantUid == request.auth.uid
-        && getAfter(/databases/$(database)/documents/cvs/$(request.resource.data.via)).data.qual == qual;
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && getAfter(/databases/$(database)/documents/cv_stats/$(qual)).data.n
+           == get(/databases/$(database)/documents/cv_stats/$(qual)).data.n + 1
+        && cvStatOk(qual);
       allow write: if isAdmin();
+    }
+
+    // The CV id the counter check needs. Nobody can read it from the site, and it can be written
+    // only as part of a batch that also creates a new CV for that qualification.
+    match /cv_stats_private/{qual} {
+      allow read: if false;
+      allow create, update: if verifiedUser()
+        && request.resource.data.keys().hasOnly(['via'])
+        && cvStatProofOk(qual);
+      allow delete, write: if isAdmin();
     }
 
     // PHM-019 (9 Dec 2026): the admin audit trail. Append-only: an admin can add a row and nothing
@@ -432,14 +502,34 @@ service cloud.firestore {
     // edit always leaves who did it, when, and the value before and after.
     match /audit/{entryId} {
       allow read: if isAdmin();
-      allow create: if isAdmin()
+      // PHM-040 (9 Dec 2026): the poster's own ad leaves a row too. A company posting an ad is not
+      // an admin, so its ad.create row is accepted only in the exact shape the page sends, only
+      // when the same batch creates the ad it names, and only when that ad belongs to the caller.
+      // Every other action stays admin-only.
+      allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['actor','action','target','before','after','at'])
         && request.resource.data.actor == request.auth.uid
-        && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','cv.approve','cv.reject','application.delete','request.delete','counter.cv_stats','company.verify']
         && request.resource.data.target is string && request.resource.data.target.size() <= 200
         && request.resource.data.before is string && request.resource.data.before.size() <= 500
         && request.resource.data.after is string && request.resource.data.after.size() <= 500
-        && request.resource.data.at == request.time;
+        && request.resource.data.at == request.time
+        && (
+             (isAdmin()
+               && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','ad.create','cv.approve','cv.reject','application.delete','request.delete','counter.cv_stats','company.verify'])
+          || (request.resource.data.action == 'ad.create'
+               && request.resource.data.before == ''
+               && request.resource.data.after == 'pending'
+               && existsAfter(/databases/$(database)/documents/ads/$(request.resource.data.target))
+               && getAfter(/databases/$(database)/documents/ads/$(request.resource.data.target)).data.ownerUid == request.auth.uid)
+          // A company removing its own ad writes the same kind of row. Without this branch the
+          // poster's own delete is refused, because the batch carries a row the trail only
+          // accepted from an admin, and the ad can never be taken down from the site.
+          || (request.resource.data.action == 'ad.delete'
+               && request.resource.data.after == 'deleted'
+               && exists(/databases/$(database)/documents/ads/$(request.resource.data.target))
+               && get(/databases/$(database)/documents/ads/$(request.resource.data.target)).data.ownerUid == request.auth.uid
+               && !existsAfter(/databases/$(database)/documents/ads/$(request.resource.data.target)))
+        );
       allow update, delete: if false;
     }
 
