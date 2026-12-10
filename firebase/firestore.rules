@@ -645,7 +645,7 @@ service cloud.firestore {
         && request.resource.data.at == request.time
         && (
              (isAdmin()
-               && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','ad.create','cv.approve','cv.reject','application.delete','request.delete','counter.cv_stats','company.verify','company.list'])
+               && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','ad.create','cv.approve','cv.reject','cv.delete','application.delete','request.delete','counter.cv_stats','company.verify','company.list','account.grant','account.suspend']
           || (request.resource.data.action == 'ad.create'
                && request.resource.data.before == ''
                && request.resource.data.after == 'pending'
