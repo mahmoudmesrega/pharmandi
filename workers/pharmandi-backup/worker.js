@@ -1,8 +1,12 @@
 // Backup receiver: writes the nightly Firestore dump into the private R2 bucket and prunes old copies.
 // Nothing in the bucket is reachable except through this worker, and every request must prove it comes
-// from the backup job. Two ways to prove it:
-//   1. a self-signed Google JWT minted by the Firebase service account key (no shared secret needed), or
-//   2. the static BACKUP_TOKEN, kept only for manual maintenance by the agent.
+// from the backup job with a short-lived token and nothing else (RES-8): a self-signed Google JWT minted
+// by the Firebase service account key, or the GitHub Actions OIDC token of the backup job itself.
+// There is no static shared secret any more. The legacy BACKUP_TOKEN branch is gone.
+//
+// A dump is immutable once stored: a second write to the same name is refused unless the caller says
+// x-allow-overwrite: true, the bytes must hash to the x-content-sha256 the caller claims, and every
+// operation that changes the bucket is written to an append-only ops log under ops/YYYY-MM-DD/.
 const JWK_URL = (iss) => `https://www.googleapis.com/service_accounts/v1/jwk/${encodeURIComponent(iss)}`;
 const SA_RE = /^[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com$/;
 // GitHub Actions can prove who it is with its own OIDC token, so the backup job needs no key at all.
@@ -82,19 +86,55 @@ export async function verifyGoogleJwt(jwt, expectedAud, now = Date.now()) {
   return null;
 }
 
-async function authorized(request, env) {
+// Returns who the caller proved it is, or null. There is no other way in.
+async function authorize(request, env) {
   const auth = request.headers.get('authorization') || '';
-  if (!auth.startsWith('Bearer ')) return false;
+  if (!auth.startsWith('Bearer ')) return null;
   const token = auth.slice('Bearer '.length).trim();
-  if (env.BACKUP_TOKEN && token === env.BACKUP_TOKEN) return true;
-  if (!token.includes('.')) return false;
-  return !!(await verifyGoogleJwt(token, new URL(request.url).origin));
+  if (!token.includes('.')) return null;
+  const payload = await verifyGoogleJwt(token, new URL(request.url).origin);
+  if (!payload) return null;
+  return {
+    iss: String(payload.iss || '').slice(0, 120),
+    sub: String(payload.sub || '').slice(0, 120),
+    repository: payload.repository ? String(payload.repository).slice(0, 120) : null,
+    ref: payload.ref ? String(payload.ref).slice(0, 120) : null,
+    sha: payload.sha ? String(payload.sha).slice(0, 60) : null,
+    run_id: payload.run_id ? String(payload.run_id).slice(0, 40) : null,
+  };
+}
+
+const HEX64 = /^[0-9a-f]{64}$/;
+const META_PREFIX = 'meta/';
+const OPS_PREFIX = 'ops/';
+
+async function sha256Hex(buf) {
+  const digest = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// One object per operation, so two operations can never collide and no later request can rewrite the
+// trail. Reading it back is a prefix listing, or GET /ops.
+async function logOp(env, entry) {
+  const at = new Date().toISOString();
+  const key = `${OPS_PREFIX}${at.slice(0, 10)}/${at.replace(/[:.]/g, '-')}-${crypto.randomUUID().slice(0, 8)}.json`;
+  try {
+    await env.BUCKET.put(key, JSON.stringify({ at, ...entry }, null, 2), {
+      httpMetadata: { contentType: 'application/json' },
+    });
+  } catch (err) {
+    console.log(`ops log write failed: ${String(err).slice(0, 200)}`);
+  }
 }
 
 export default {
   async fetch(request, env) {
-    if (!(await authorized(request, env))) return new Response('unauthorized', { status: 401 });
     const url = new URL(request.url);
+    const actor = await authorize(request, env);
+    if (!actor) {
+      await logOp(env, { op: 'auth-failed', method: request.method, path: url.pathname });
+      return new Response('unauthorized', { status: 401 });
+    }
     const prefix = 'firestore/';
     const retentionDays = Number(env.RETENTION_DAYS || '30');
 
@@ -104,11 +144,47 @@ export default {
         return Response.json({ ok: false, error: 'bad name' }, { status: 400 });
       }
       const key = prefix + name;
+      const claimed = (request.headers.get('x-content-sha256') || '').toLowerCase();
+      if (!HEX64.test(claimed)) {
+        await logOp(env, { op: 'put', name, result: 'refused-no-hash', actor });
+        return Response.json(
+          { ok: false, error: 'x-content-sha256 is required: 64 lowercase hex characters' },
+          { status: 400 },
+        );
+      }
       const body = await request.arrayBuffer();
+      const actual = await sha256Hex(body);
+      if (actual !== claimed) {
+        await logOp(env, { op: 'put', name, result: 'refused-hash-mismatch', claimed, actual, actor });
+        return Response.json(
+          { ok: false, error: 'the uploaded bytes do not match x-content-sha256', claimed, actual },
+          { status: 400 },
+        );
+      }
+      const existing = await env.BUCKET.head(key);
+      const overwrite = String(request.headers.get('x-allow-overwrite') || '').toLowerCase() === 'true';
+      if (existing && !overwrite) {
+        await logOp(env, { op: 'put', name, result: 'refused-existing', actor });
+        return Response.json(
+          { ok: false, error: 'a backup with this name already exists; overwriting it needs x-allow-overwrite: true' },
+          { status: 409 },
+        );
+      }
+      const uploadedAt = new Date().toISOString();
       await env.BUCKET.put(key, body, {
         httpMetadata: { contentType: request.headers.get('content-type') || 'application/octet-stream' },
-        customMetadata: { sha256: request.headers.get('x-content-sha256') || '' },
+        customMetadata: {
+          sha256: actual,
+          size: String(body.byteLength),
+          uploaded_at: uploadedAt,
+          uploaded_by: String(actor.repository || actor.iss || '').slice(0, 100),
+        },
       });
+      await env.BUCKET.put(
+        `${META_PREFIX}${name}.json`,
+        JSON.stringify({ name, sha256: actual, size: body.byteLength, uploaded_at: uploadedAt, overwrite, actor }, null, 2),
+        { httpMetadata: { contentType: 'application/json' } },
+      );
       const cutoff = Date.now() - retentionDays * 864e5;
       let cursor;
       const removed = [];
@@ -122,7 +198,16 @@ export default {
         }
         cursor = page.truncated ? page.cursor : undefined;
       } while (cursor);
-      return Response.json({ ok: true, key, size: body.byteLength, removed });
+      await logOp(env, {
+        op: 'put',
+        name,
+        result: overwrite ? 'overwritten' : 'stored',
+        sha256: actual,
+        size: body.byteLength,
+        removed,
+        actor,
+      });
+      return Response.json({ ok: true, key, size: body.byteLength, sha256: actual, overwrite, removed });
     }
 
     if (request.method === 'GET' && url.pathname === '/list') {
@@ -138,14 +223,46 @@ export default {
       const obj = await env.BUCKET.get(key);
       if (!obj) return new Response('not found', { status: 404 });
       return new Response(obj.body, {
-        headers: { 'Content-Type': obj.httpMetadata?.contentType || 'application/octet-stream' },
+        headers: {
+          'Content-Type': obj.httpMetadata?.contentType || 'application/octet-stream',
+          'x-stored-sha256': obj.customMetadata?.sha256 || '',
+          'x-object-size': String(obj.size ?? ''),
+          'x-uploaded-at': obj.customMetadata?.uploaded_at || '',
+        },
       });
     }
 
     if (request.method === 'DELETE' && url.pathname.startsWith('/backup/')) {
-      const key = prefix + url.pathname.slice('/backup/'.length);
+      const name = url.pathname.slice('/backup/'.length);
+      const key = prefix + name;
+      if (String(request.headers.get('x-confirm-delete') || '') !== name) {
+        await logOp(env, { op: 'delete', name, result: 'refused-no-confirmation', actor });
+        return Response.json(
+          { ok: false, error: 'deleting a backup needs x-confirm-delete set to the object name' },
+          { status: 400 },
+        );
+      }
       await env.BUCKET.delete(key);
+      await logOp(env, { op: 'delete', name, result: 'deleted', actor });
       return Response.json({ ok: true, key });
+    }
+
+    if (request.method === 'GET' && url.pathname === '/ops') {
+      const limit = Math.min(Number(new URL(request.url).searchParams.get('limit') || '50') || 50, 200);
+      const page = await env.BUCKET.list({ prefix: OPS_PREFIX });
+      const keys = page.objects.map((o) => o.key).sort().reverse().slice(0, limit);
+      const entries = [];
+      for (const k of keys) {
+        const obj = await env.BUCKET.get(k);
+        if (!obj) continue;
+        try {
+          entries.push(JSON.parse(await obj.text()));
+        } catch {
+          entries.push({ key: k, error: 'unreadable' });
+        }
+      }
+      entries.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')) || String(b.key || '').localeCompare(String(a.key || '')));
+      return Response.json({ ok: true, count: entries.length, entries });
     }
 
     return Response.json({ ok: false, error: 'bad request' }, { status: 400 });

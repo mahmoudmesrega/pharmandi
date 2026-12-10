@@ -86,3 +86,37 @@ The receiver can list, download, overwrite and delete every backup in the bucket
 that opens it is the highest-value credential in this system after the service-account key, and it is
 the only one that cannot be revoked per-job. With it gone, every request to the bucket is provably
 made by a named Google service account or a named GitHub Actions run.
+
+## Implemented on branch `security/backup-h6-integrity` (10 December 2026, not deployed)
+
+The receiver, the verifier and their tests are changed in that branch. Nothing is deployed: deploying
+the receiver needs the owner's word, and until it is deployed the live Worker still accepts the static
+token.
+
+What the branch changes:
+
+- `workers/pharmandi-backup/worker.js`
+  - the `env.BACKUP_TOKEN` branch is deleted; `authorize()` now returns the caller's proven identity
+    (Google service account or GitHub OIDC) and nothing else opens the bucket;
+  - an upload must carry `x-content-sha256`, the Worker hashes the bytes it received, and a mismatch is
+    refused with HTTP 400 before anything is written, so a corrupted or tampered upload never lands;
+  - a name that already exists is refused with HTTP 409 unless the caller sends
+    `x-allow-overwrite: true`, and the overwrite is logged;
+  - the stored hash, size, upload time and uploader are kept in the object's metadata and written to a
+    sidecar at `meta/<name>.json`;
+  - `GET /backup/<name>` returns `x-stored-sha256`, so a reader can compare instead of trusting;
+  - `DELETE` needs `x-confirm-delete: <object name>`;
+  - every mutation, every refusal and every failed authentication is appended to an append-only log at
+    `ops/YYYY-MM-DD/<timestamp>-<random>.json`, readable through `GET /ops?limit=N`.
+- `scripts/verify-backup.mjs` compares the recomputed sha256 against the stored one and fails the check
+  when they differ; a dump with no recorded hash is reported as a warning instead of passing silently.
+- `tests/backup-receiver.test.mjs` (12 checks, real RS256 token, fake R2) and
+  `tests/stored-hash.test.mjs` (4 checks) prove each of those behaviours. Full suite: 77 checks green.
+
+What is still needed to close RES-8:
+
+1. Deploy the receiver (`wrangler deploy` in `workers/pharmandi-backup`), then delete the
+   `BACKUP_TOKEN` secret from the Worker's settings so the value stops existing.
+2. Confirm one nightly run end to end after the deploy: the upload must be accepted with only the OIDC
+   token, and the watchdog must report `backup check: OK`.
+3. Anything that used the static token for manual maintenance now needs a GitHub Actions run instead.
