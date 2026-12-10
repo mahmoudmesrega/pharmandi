@@ -4546,14 +4546,16 @@ function renderCvAccess(){
     if(!list.length){ wrap.innerHTML='<p class="mini">'+esc(pick(0,'No company accounts yet.','مفيش حسابات شركات لسه.'))+'</p>'; return; }
     wrap.innerHTML=list.map(function(a){
       var plan=String(a.plan||'basic');
-      var open=(plan==='plus')||(plan==='premium'&&a.cvGrant===true);
+      // Same test as cvViewer() and the rules: Premium and Premium Plus open by themselves, and the
+      // grant opens any plan. The row must not say "CVs closed" for a company the rules let in.
+      var open=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
       var chip=plan==='plus'?'cvx-plus':(plan==='premium'?'cvx-premium':'cvx-basic');
       var label=plan==='plus'?'Premium Plus':(plan==='premium'?'Premium':'Basic');
       return '<div class="cvx-row">'+
         '<div class="cvx-name">'+esc(a.company||a.name||a.id)+'</div>'+
         '<span class="cvx-chip '+chip+'">'+esc(label)+'</span>'+
         '<span class="cvx-state '+(open?'cvx-open':'cvx-closed')+'">'+(open?'CVs open':'CVs closed')+'</span>'+
-        ((plan==='premium'&&a.cvGrant!==true)
+        ((plan!=='premium'&&plan!=='plus'&&a.cvGrant!==true)
           ? '<button type="button" class="btn small" data-grant="'+esc(a.id)+'">Open CVs for this company</button>'
           : '')+
         '</div>';
@@ -5158,16 +5160,16 @@ function cvViewer(){
   // admin does not need to be a verified company. The rules still decide every read, so a
   // non-admin who flipped this flag in the console would get a refused query and no records.
   var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
-  // Owner decision (10 Dec 2026): the CV list is for badged companies only. Basic gets nothing, and
-  // during the trial an unbadged company may not open a CV even when it is verified. The badge is a
-  // field on the account row that Pharmandi grants; the rules enforce the same test, so this gate
-  // only decides what to draw, never what a refused query can return.
-  // Owner rule (10 Dec 2026): CVs follow the plan, plus his per-company grant for Premium. The
-  // badge only shows the plan; the rules make the same test, so this gate decides what to draw and
-  // never what a refused read can return.
+  // Owner rule (10 Dec 2026, current): CVs follow the plan, plus his per-company grant, which opens
+  // any plan including Basic. This gate only decides what to draw; the rules make the same test, so
+  // a wrong answer here shows the wrong card but can never return a record the rules refuse.
   var plan=String(a.plan||'basic');
-  var badged=(plan==='plus')||(plan==='premium'&&a.cvGrant===true);
-  return {ok:badged||admin, plan:a.plan, company:a.company, admin:admin, badged:badged};
+  // Owner rule (10 Dec 2026, the current one): Premium and Premium Plus open the CVs by themselves,
+  // and the grant he sets in the panel opens them on any plan, Basic included. This is the same
+  // test as cvAccess() in firestore.rules and cvAccess() in the upload Worker, so what the page
+  // draws and what the rules allow cannot drift apart again. The plan badge stays a display only.
+  var open=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
+  return {ok:open||admin, plan:a.plan, company:a.company, admin:admin, badged:open};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';
