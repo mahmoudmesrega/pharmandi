@@ -4641,10 +4641,70 @@ function postWaitingHtml(){
 }
 // Returns a cancel function. Offline at submit shows it at once; otherwise it appears only if the
 // commit has not settled in six seconds, which is the point where 'sent' would be a guess.
+/* PH-15 (10 Dec 2026): the page never asked whether it was online. On a weak connection Firestore
+   keeps the write on the device, the button looks dead, the ad lands minutes later, and a second
+   press then hits the one-a-minute rule and reads as a refusal. Three things now: a banner fed by
+   the connection state Firestore itself reports, a send that refuses to start while we know we are
+   offline, and a submit button that cannot be pressed twice. */
+var PMNET={seen:false,off:false,fromCache:true};
+function pmNetBanner(on){
+  var b=document.getElementById('pm-net-banner');
+  if(!b){ b=document.createElement('div'); b.id='pm-net-banner'; b.setAttribute('role','status'); document.body.appendChild(b); }
+  // A modal dialog sits in the top layer, above anything fixed on the page, so while one is open the
+  // banner goes inside it, at the top of its scroll box, where the person sending can actually see it.
+  var dlg=document.querySelector('dialog[open]');
+  var host=dlg?(dlg.querySelector('.dlg-in')||dlg):document.body;
+  if(b.parentNode!==host) host.insertBefore(b, host.firstChild);
+  b.style.cssText = dlg
+    ? 'position:sticky;top:0;z-index:10;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#7a1f1f;color:#fff;font:600 13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;display:'+(on?'block':'none')
+    : 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:12px 16px;background:#7a1f1f;color:#fff;font:600 14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;display:'+(on?'block':'none');
+  if(on) b.textContent=pick(0,
+    'You are offline. Nothing you send now reaches the site until the connection is back.',
+    'انت مش متصل بالنت. أي حاجة تبعتها دلوقتي مش هتوصل للموقع غير لما الاتصال يرجع.',
+    'Sie sind offline. Was Sie jetzt senden, erreicht die Seite erst, wenn die Verbindung wieder da ist.',
+    'Sei offline. Quello che invii ora arriva al sito solo quando la connessione torna.');
+}
+function pmNetEval(){
+  if(!PMNET.seen) return;
+  var off=(typeof navigator!=='undefined' && navigator.onLine===false)||PMNET.fromCache;
+  if(off===PMNET.off) return;
+  PMNET.off=off; pmNetBanner(off);
+}
+function pmNetWatch(){
+  if(!BE || !window.PM_FB_CONFIG) return;
+  try{
+    window.addEventListener('offline',function(){ PMNET.seen=true; PMNET.fromCache=true; pmNetEval(); });
+    window.addEventListener('online',function(){ PMNET.fromCache=false; pmNetEval(); });
+    if(fs.onSnapshotsInSync) fs.onSnapshotsInSync(db,function(){ PMNET.seen=true; pmNetEval(); });
+    fs.onSnapshot(fs.doc(db,'cv_stats','pharmacy'),{includeMetadataChanges:true},function(s){
+      PMNET.fromCache=!!(s&&s.metadata&&s.metadata.fromCache); PMNET.seen=true; pmNetEval();
+    },function(){});
+  }catch(e){}
+}
+function pmOfflineHtml(){
+  return '<div class="form-err" role="alert">'+esc(pick(0,
+    'You are offline, so nothing was sent and nothing was saved. Your text is still in the form. Send it when the connection is back.',
+    'انت مش متصل بالنت، فماحصلش إرسال وماحصلش حفظ. الكلام اللي كتبته لسه في الفورم. ابعته لما النت يرجع.',
+    'Sie sind offline: nichts wurde gesendet und nichts gespeichert. Ihr Text steht noch im Formular. Senden Sie ihn, wenn die Verbindung wieder da ist.',
+    'Sei offline: non \u00e8 stato inviato n\u00e9 salvato nulla. Il testo \u00e8 ancora nel modulo. Invialo quando la connessione torna.'))+'</div>';
+}
+function pmSendBusy(btn,on){
+  if(!btn) return;
+  if(on){ btn.disabled=true; btn.setAttribute('aria-disabled','true'); btn.setAttribute('aria-busy','true'); }
+  else { btn.disabled=false; btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-busy'); }
+}
+function postSlowHtml(){
+  return '<div class="form-err" role="status">\u23f3 '+esc(pick(0,
+    'Still sending after 25 seconds. The connection is slow, so this can take a minute. Do not press Submit again.',
+    'لسه بيتبعت بعد 25 ثانية. النت بطيء، فالموضوع ممكن ياخد دقيقة. متضغطش على النشر تاني.',
+    'Seit 25 Sekunden noch am Senden. Die Verbindung ist langsam, das kann eine Minute dauern. Bitte nicht erneut senden.',
+    'Invio ancora in corso dopo 25 secondi. La connessione \u00e8 lenta: pu\u00f2 richiedere un minuto. Non inviare di nuovo.'))+'</div>';
+}
 function pmWatchSend(m){
   var delay = (typeof navigator!=='undefined' && navigator.onLine===false) ? 0 : 6000;
   var t=setTimeout(function(){ m.style.display='block'; m.innerHTML=postWaitingHtml(); }, delay);
-  return function(){ clearTimeout(t); };
+  var t2=setTimeout(function(){ m.style.display='block'; m.innerHTML=postSlowHtml(); }, 25000);
+  return function(){ clearTimeout(t); clearTimeout(t2); };
 }
 function postFailHtml(err){
   var code=String((err&&(err.code||err.message))||'error');
@@ -4790,6 +4850,10 @@ for(var ob=0;ob<openBtns.length;ob++) openBtns[ob].addEventListener('click', fun
 document.getElementById('postad-form').addEventListener('submit', function(e){
   e.preventDefault();
   if(needVerifyEmail()) return;
+  // PH-15: never start a second write, and never start one we know cannot leave the device.
+  var sendBtn=this.querySelector('button[type="submit"]');
+  if(sendBtn && sendBtn.disabled) return;
+  if(BE && PMNET.off){ var offm=document.getElementById('postad-done'); offm.style.display='block'; offm.innerHTML=pmOfflineHtml(); return; }
   var company=document.getElementById('pa-company').value.trim();
   var ad={id:adSeq++, ts:Date.now(), kind:'job', company:company, contact:document.getElementById('pa-contact').value.trim(), title:document.getElementById('pa-title').value.trim(), desc:document.getElementById('pa-desc').value.trim(), location:document.getElementById('pa-location').value.trim(), cat:document.getElementById('pa-cat').value, emp:document.getElementById('pa-emp').value, logo:pjLogo, cond:null, price:null, status: isVerified(company)?'published':'pending'};
   ad.owner=ACCT?ACCT.email:'';
@@ -4799,8 +4863,8 @@ document.getElementById('postad-form').addEventListener('submit', function(e){
     var self=this, wantLogo=!!(document.getElementById('pa-logo').files&&document.getElementById('pa-logo').files.length);
     var go=function(){
       if(wantLogo && !ad.logo) ad.logo=null;
-      var stopWatch=pmWatchSend(m);
-      BE.createAd(ad).then(function(nid){ stopWatch(); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ stopWatch(); m.style.display='block'; m.innerHTML=postFailHtml(e); });
+      var stopWatch=pmWatchSend(m); pmSendBusy(sendBtn,true);
+      BE.createAd(ad).then(function(nid){ stopWatch(); pmSendBusy(sendBtn,false); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ stopWatch(); pmSendBusy(sendBtn,false); m.style.display='block'; m.innerHTML=postFailHtml(e); });
     };
     if(pjLogoWait && wantLogo && !pjLogo){ pjLogoWait.then(function(){ ad.logo=pjLogo; go(); }).catch(go); } else go();
     return; }
@@ -4880,6 +4944,10 @@ for(var sb=0;sb<sellBtns.length;sb++) sellBtns[sb].addEventListener('click', fun
 document.getElementById('sell-form').addEventListener('submit', function(e){
   e.preventDefault();
   if(needVerifyEmail()) return;
+  // PH-15: same guard as the job form. One write at a time, and nothing while we are offline.
+  var sendBtn=this.querySelector('button[type="submit"]');
+  if(sendBtn && sendBtn.disabled) return;
+  if(BE && PMNET.off){ var offm=document.getElementById('sell-done'); offm.style.display='block'; offm.innerHTML=pmOfflineHtml(); return; }
   if(sellNeedsPlan && !canPublish()){ showSellPay(); return; }
   var err=document.getElementById('sl-photo-err'), m=document.getElementById('sell-done');
   err.textContent='';
@@ -4888,8 +4956,8 @@ document.getElementById('sell-form').addEventListener('submit', function(e){
   m.style.display='block';
   var self=this;
   if(BE){ ad.status='pending'; ad.ownerUid=BE.uid(); delete ad.id;
-    var stopWatch=pmWatchSend(m);
-    BE.createAd(ad).then(function(nid){ stopWatch(); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true); renderApprovals(); refreshAcct(); self.reset(); slImgs=[]; slRender(); }).catch(function(e){ stopWatch(); m.style.display='block'; m.innerHTML=postFailHtml(e); });
+    var stopWatch=pmWatchSend(m); pmSendBusy(sendBtn,true);
+    BE.createAd(ad).then(function(nid){ stopWatch(); pmSendBusy(sendBtn,false); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true); renderApprovals(); refreshAcct(); self.reset(); slImgs=[]; slRender(); }).catch(function(e){ stopWatch(); pmSendBusy(sendBtn,false); m.style.display='block'; m.innerHTML=postFailHtml(e); });
     return; }
   userAds.push(ad);
   try{ saveAds(); }catch(x){}
@@ -5965,7 +6033,7 @@ function onBeAuth(u){
 }
 
 /* ===== Visit counting removed on his instruction (2026-12-07): the site does not count or show visits. ===== */
-function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); applyLang(); }
+function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); pmNetWatch(); applyLang(); }
 window.addEventListener('pm-be-ready',beOn);
 if(window.BE) beOn();
 
