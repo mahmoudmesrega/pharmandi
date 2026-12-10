@@ -106,7 +106,7 @@ service cloud.firestore {
     // Ads: public can read only published ads. Poster sees and deletes their own. Only admin approves.
     match /ads/{adId} {
       allow read: if resource.data.status == 'published' || isSelf(resource.data.ownerUid) || isAdmin();
-      allow create: if verifiedUser() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
+      allow create: if verifiedUser() && notSuspended() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
       // PHM-029: the admin may change the status and nothing else, and the pending counter is
       // required to move only when the ad actually leaves pending.
       allow update: if isAdmin()
@@ -244,7 +244,7 @@ service cloud.firestore {
     // it can only be created alongside that ad, in the same batch, by the account that owns it.
     match /adCounters/{adId} {
       allow read: if isAdmin();
-      allow create: if verifiedUser()
+      allow create: if verifiedUser() && notSuspended()
         && request.resource.data.keys().hasOnly(['uid','day'])
         && request.resource.data.uid == request.auth.uid
         && !exists(/databases/$(database)/documents/ads/$(adId))
@@ -318,7 +318,7 @@ service cloud.firestore {
     // CV files are not covered: they upload to Cloudflare R2 via the pharmandi-upload worker.
     match /applications/{appId} {
       allow read: if isSelf(resource.data.applicantUid) || isAdmin();
-      allow create: if verifiedUser()
+      allow create: if verifiedUser() && notSuspended()
         && request.resource.data.applicantUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['applicantUid','applicantName','applicantEmail','job','co','cv','cvUrl','ts','day','dayStart'])
         && request.resource.data.ts == request.time
@@ -340,7 +340,7 @@ service cloud.firestore {
       // them without limit and burn the day's writes. It now carries a day and must move that day's
       // counter in the same batch, capped like an application. The item list is bounded in count and
       // in total characters, so a request cannot be used as a place to park a large document.
-      allow create: if verifiedUser()
+      allow create: if verifiedUser() && notSuspended()
         && request.resource.data.requesterUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['requesterUid','requesterName','requesterEmail','items','ts','day','dayStart'])
         && request.resource.data.ts == request.time
@@ -435,6 +435,14 @@ service cloud.firestore {
     // no access at all, and during the trial a badged company may open an approved CV while an
     // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
     // (ads, quotes, the supplier directory) are untouched by the tighter CV gate.
+    // Suspend (10 Dec 2026, owner's own control): a company he suspends keeps its account and its data
+    // but cannot write anything on the site and cannot read a CV, and its card leaves the directory.
+    // The flag lives on the accounts row. A missing row counts as not suspended, which is the state a
+    // candidate account is in; a suspended company always has a row, because the admin action needs one.
+    function notSuspended() {
+      return !exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        || acctDoc(request.auth.uid).get('suspended', false) != true;
+    }
     function cvAccess() {
       // Owner rule (10 Dec 2026, changed twice that day; this is the current one): Premium and
       // Premium Plus both open the CVs by themselves. Basic does not, and he opens it per company
@@ -443,6 +451,8 @@ service cloud.firestore {
       // badge is a display of the plan, never the access test.
       return signedIn()
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        // suspend: a suspended company reads no CVs, whatever its plan or grant says.
+        && acctDoc(request.auth.uid).get('suspended', false) != true
         && (
              acctDoc(request.auth.uid).get('plan', '') == 'premium'
           || acctDoc(request.auth.uid).get('plan', '') == 'plus'
@@ -509,6 +519,15 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cvGrant'])
         && request.resource.data.cvGrant is bool;
+      // Suspend (10 Dec 2026, owner's control): he stops a company that causes trouble, or lets it back
+      // in. The flag and the short reason move together on this row and nothing else on the account
+      // moves. Every write path and the CV read test the flag; the page flips the card's listed flag in
+      // the same batch, so a suspended company also leaves the public directory.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['suspended','suspendReason'])
+        && request.resource.data.suspended is bool
+        && request.resource.data.suspendReason is string
+        && request.resource.data.suspendReason.size() <= 200;
       // Verify action (10 Dec 2026): the admin marks a company verified or unverified. That one
       // boolean field only, nothing else on the row moves.
       allow update: if isAdmin()
@@ -543,7 +562,7 @@ service cloud.firestore {
     match /cvs/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
         || (cvAccess() && resource.data.status == 'approved');
-      allow create: if verifiedUser() && okCv(request.resource.data)
+      allow create: if verifiedUser() && notSuspended() && okCv(request.resource.data)
         && dayIncOk('cvDay', 5, request.resource.data);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
@@ -556,7 +575,7 @@ service cloud.firestore {
     match /cvs_private/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
         || (cvAccess() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
-      allow create: if verifiedUser()
+      allow create: if verifiedUser() && notSuspended()
         && request.resource.data.applicantUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['applicantUid','email','phone','cvName','cvUrl','ts'])
         && request.resource.data.ts == request.time
@@ -586,7 +605,7 @@ service cloud.firestore {
       // are live today keep working until the field is cleared.
       // The page sends FieldValue.increment, and the rules cannot see a transform in
       // request.resource.data, so the size of the step is checked on getAfter against get.
-      allow create: if verifiedUser()
+      allow create: if verifiedUser() && notSuspended()
         && request.resource.data.keys().hasOnly(['n'])
         && getAfter(/databases/$(database)/documents/cv_stats/$(qual)).data.n == 1
         && cvStatOk(qual);
