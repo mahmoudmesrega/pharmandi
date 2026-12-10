@@ -5685,6 +5685,10 @@ for(var n=0;n<navLinks.length;n++) navLinks[n].addEventListener('click', functio
 /* ================= ACCOUNT / FAVORITES / CART (demo, kept in this browser) ================= */
 /* UTC day stamp: the key the per-account daily caps use. */
 function pmDayUTC(){ return new Date().toISOString().slice(0,10); }
+// PH-05 (10 Dec 2026): the daily caps used to be keyed on the date string above, which the poster
+// chose, so a poster could mint a fresh counter every write. The window is now this UTC midnight as a
+// timestamp the rules can prove, and the counter is named after the same millisecond value.
+function pmDayStart(){ var d=pmDayUTC(); var ms=Date.UTC(parseInt(d.slice(0,4),10),parseInt(d.slice(5,7),10)-1,parseInt(d.slice(8,10),10)); return {ms:ms,ts:fs.Timestamp.fromMillis(ms)}; }
 var ACCT=null; var BE=null;
 function tx(k){ return (BE && I18N.en[k+'_be']!==undefined) ? t(k+'_be') : t(k); }
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
@@ -6374,16 +6378,16 @@ showView();
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
     // NEW-7 (9 Dec 2026): a quote request carries its day and moves that day's counter in the same
     // batch, so the rules can cap how many one account sends in a day.
-    addRequest:function(uid,r){ var day=pmDayUTC(); var b=fs.writeBatch(db); var ref=fs.doc(db,'requests',BE.idemKey('req'));
-      b.set(ref,Object.assign({},r,{requesterUid:uid,day:day,ts:fs.serverTimestamp()}));
-      b.set(fs.doc(db,'counters','reqDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
+    addRequest:function(uid,r){ var day=pmDayUTC(), ds=pmDayStart(); var b=fs.writeBatch(db); var ref=fs.doc(db,'requests',BE.idemKey('req'));
+      b.set(ref,Object.assign({},r,{requesterUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
+      b.set(fs.doc(db,'counters','reqDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       return BE.idemCommit(b,ref,'req').then(function(x){ return x.id; }); },
     addPlanRequest:function(uid,r){
       // The request and its per-account day counter go in one atomic write, so two requests fired at
       // the same moment cannot both pass the cap the rules enforce.
-      var day=pmDayUTC(), b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'plan_requests'));
-      b.set(ref, Object.assign({},r,{requesterUid:uid,day:day,ts:fs.serverTimestamp()}));
-      b.set(fs.doc(db,'counters','planDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
+      var day=pmDayUTC(), ds=pmDayStart(), b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'plan_requests'));
+      b.set(ref, Object.assign({},r,{requesterUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
+      b.set(fs.doc(db,'counters','planDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       return b.commit().then(function(){ return ref; }); },
     // NEW-9 (9 Dec 2026): a submission that is retried - a flaky connection, a double tap - must not
     // become a second row. Each submission gets one key, the row is created under that key, and the
@@ -6397,14 +6401,14 @@ showView();
       });
     },
     addApplication:function(uid,r){
-      var day=pmDayUTC(), b=fs.writeBatch(db), ref=fs.doc(db,'applications',BE.idemKey('app'));
-      b.set(ref, Object.assign({},r,{applicantUid:uid,day:day,ts:fs.serverTimestamp()}));
-      b.set(fs.doc(db,'counters','appDay_'+uid+'_'+day),{count:fs.increment(1)},{merge:true});
+      var day=pmDayUTC(), ds=pmDayStart(), b=fs.writeBatch(db), ref=fs.doc(db,'applications',BE.idemKey('app'));
+      b.set(ref, Object.assign({},r,{applicantUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
+      b.set(fs.doc(db,'counters','appDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       return BE.idemCommit(b,ref,'app'); },
     addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs'));
-      pub.day=pmDayUTC(); pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp(); var cvUid=(priv&&priv.applicantUid)||'';
+      var ds=pmDayStart(); pub.day=pmDayUTC(); pub.dayStart=ds.ts; pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp(); var cvUid=(priv&&priv.applicantUid)||'';
       b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv);
-      if(cvUid) b.set(fs.doc(db,'counters','cvDay_'+cvUid+'_'+pub.day),{count:fs.increment(1)},{merge:true});
+      if(cvUid) b.set(fs.doc(db,'counters','cvDay_'+cvUid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       var q=(pub&&pub.qual)||'other';
       // RES-2 (9 Dec 2026): the public counter carries only its number. The CV id the rules need to
       // prove a new CV landed in this batch goes to a document nobody can read from the site.
