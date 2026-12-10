@@ -468,7 +468,15 @@ service cloud.firestore {
               && d.siteUrl.matches('https://[^ ]+')));
     }
     match /companyCards/{uid} {
-      allow read: if true;
+      // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the
+      // moment a company creates one, before anybody has looked at it, so a world read let anyone
+      // enumerate every company that had ever tried to join, with its city, its website and the date
+      // it signed up. The public read is now the listed cards only. A company still reads its own
+      // card, and the admin reads any card. Split into get and list so a signed-out visitor's
+      // directory query is provable against the listed field, while the admin's full list rests on
+      // the auth check alone.
+      allow get: if isSelf(uid) || isAdmin() || resource.data.get('listed', false) == true;
+      allow list: if isAdmin() || resource.data.get('listed', false) == true;
       allow create: if isSelf(uid)
         && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl'])
         && okCard(request.resource.data);
@@ -478,6 +486,11 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plan'])
         && request.resource.data.plan in ['free','basic','premium','plus'];
+      // PH-33 (10 Dec 2026): the admin decides which cards appear in the public directory. One
+      // boolean field only, so this control cannot touch a name, a plan or anything else.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['listed'])
+        && request.resource.data.listed is bool;
       allow delete: if isAdmin();
     }
     match /accounts/{uid} {
@@ -613,7 +626,7 @@ service cloud.firestore {
         && request.resource.data.at == request.time
         && (
              (isAdmin()
-               && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','ad.create','cv.approve','cv.reject','application.delete','request.delete','counter.cv_stats','company.verify'])
+               && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','ad.create','cv.approve','cv.reject','application.delete','request.delete','counter.cv_stats','company.verify','company.list'])
           || (request.resource.data.action == 'ad.create'
                && request.resource.data.before == ''
                && request.resource.data.after == 'pending'
