@@ -21,7 +21,7 @@ import crypto from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { accessToken, backupAuthHeader } from './lib/gcp-auth.mjs';
 import { firestoreBase } from './lib/firestore-url.mjs';
-import { DEFAULT_MAX_AGE_HOURS, assess } from './lib/backup-checks.mjs';
+import { DEFAULT_MAX_AGE_HOURS, assess, compareStoredHash } from './lib/backup-checks.mjs';
 import { AlertNotConfigured, configuredTransports, dispatch } from './lib/alert.mjs';
 
 const BACKUP_URL = (process.env.BACKUP_URL || '').replace(/\/$/, '');
@@ -119,8 +119,14 @@ async function main() {
 
   const res = await fetch(`${BACKUP_URL}/backup/${encodeURIComponent(name)}`, { headers: { Authorization: authHeader } });
   if (!res.ok) throw new Error(`downloading ${name} failed: HTTP ${res.status}`);
+  const storedSha = String(res.headers.get('x-stored-sha256') || '').trim();
   const gz = Buffer.from(await res.arrayBuffer());
   const sha256 = crypto.createHash('sha256').update(gz).digest('hex');
+  const hashCheck = compareStoredHash({ name, computed: sha256, stored: storedSha });
+  if (!hashCheck.ok) {
+    await report({ ok: false, failures: hashCheck.failures, warnings: [], name, sha256, objects: objects.length });
+    process.exit(1);
+  }
   let dump;
   try {
     dump = JSON.parse(gunzipSync(gz).toString('utf8'));
@@ -142,6 +148,7 @@ async function main() {
   const token = await accessToken();
   const inventory = await sourceInventory(token, sourceProject);
   const result = assess({ objects, dump, sourceCounts: inventory.counts, now: startedAt, maxAgeHours: MAX_AGE_HOURS });
+  result.warnings.push(...hashCheck.warnings);
   if (inventory.truncated) {
     result.warnings.push(
       `the source walk stopped after ${inventory.visited} documents (MAX_WALK=${MAX_WALK}), so collections below that point were not compared`,
