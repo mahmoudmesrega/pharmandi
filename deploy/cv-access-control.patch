@@ -1,0 +1,61 @@
+--- a/site/index.html
++++ b/site/index.html
+@@ -4525,7 +4525,7 @@
+     if(!list.length){ wrap.innerHTML='<p class="mini">'+esc(pick(0,'No company accounts yet.','مفيش حسابات شركات لسه.'))+'</p>'; return; }
+     wrap.innerHTML=list.map(function(a){
+       var plan=String(a.plan||'basic');
+-      var open=(plan==='plus')||(plan==='premium'&&a.cvGrant===true);
++      var open=(plan==='plus')||(a.cvGrant===true);
+       var chip=plan==='plus'?'cvx-plus':(plan==='premium'?'cvx-premium':'cvx-basic');
+       var label=plan==='plus'?'Premium Plus':(plan==='premium'?'Premium':'Basic');
+       return '<div class="cvx-row">'+
+@@ -4534,13 +4534,13 @@
+         '<span class="cvx-state '+(open?'cvx-open':'cvx-closed')+'">'+(open?'CVs open':'CVs closed')+'</span>'+
+         '<span class="cvx-state '+(a.verified===true?'cvx-open':'cvx-closed')+'">'+(a.verified===true?'Verified':'Not verified')+'</span>'+
+         '<button type="button" class="btn small" data-verify="'+esc(a.id)+'" data-v="'+(a.verified===true?'0':'1')+'">'+(a.verified===true?'Remove verification':'Verify this company')+'</button>'+
+-        ((plan==='premium'&&a.cvGrant!==true)
+-          ? '<button type="button" class="btn small" data-grant="'+esc(a.id)+'">Open CVs for this company</button>'
+-          : '')+
++        ((plan==='plus')
++          ? '<button type="button" class="btn small" disabled title="Premium Plus opens CVs by itself">CVs open on Premium Plus</button>'
++          : '<button type="button" class="btn small" data-grant="'+esc(a.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs for this company':'Open CVs for this company')+'</button>')+
+         '</div>';
+     }).join('');
+     [].forEach.call(wrap.querySelectorAll('[data-grant]'),function(b){
+-      b.addEventListener('click', function(){ grantCvAccess(this.getAttribute('data-grant')); });
++      b.addEventListener('click', function(){ grantCvAccess(this.getAttribute('data-grant'), this.getAttribute('data-v')==='1'); });
+     });
+     [].forEach.call(wrap.querySelectorAll('[data-verify]'),function(b){
+       b.addEventListener('click', function(){ verifyAccount(this.getAttribute('data-verify'), this.getAttribute('data-v')==='1'); });
+@@ -4551,8 +4551,8 @@
+   try{ await BE.verifyAccount(uid,v); renderCvAccess(); }
+   catch(e){ alert('Could not change verification: '+((e&&(e.code||e.message))||e)); }
+ }
+-async function grantCvAccess(uid){
+-  try{ await BE.grantCv(uid); renderCvAccess(); }
++async function grantCvAccess(uid,open){
++  try{ await BE.grantCv(uid,open); renderCvAccess(); }
+   catch(e){ alert('Could not open CVs: '+((e&&(e.code||e.message))||e)); }
+ }
+ function renderApprovals(){
+@@ -5064,7 +5064,10 @@
+   // badge only shows the plan; the rules make the same test, so this gate decides what to draw and
+   // never what a refused read can return.
+   var plan=String(a.plan||'basic');
+-  var badged=(plan==='plus')||(plan==='premium'&&a.cvGrant===true);
++  // Owner decision (10 Dec 2026, widened the same day): Premium Plus opens CVs on its own, and on
++  // every other plan he opens or closes them himself with one control per company in the admin
++  // panel. cvGrant therefore counts on any plan, not only Premium.
++  var badged=(plan==='plus')||(a.cvGrant===true);
+   return {ok:badged||admin, plan:a.plan, company:a.company, admin:admin, badged:badged};
+ }
+ function showPlanLock(kind){
+@@ -6467,7 +6470,7 @@
+     listAll:async function(col){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.orderBy('ts','desc'),fs.limit(50)))); },
+     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
+     loadAccounts:async function(){ return rows(await fs.getDocs(fs.collection(db,'accounts'))); },
+-    grantCv:async function(uid){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:true}); },
++    grantCv:async function(uid,open){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:open===true}); },
+     verifyAccount:async function(uid,v){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{verified:v===true}); },
+     verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
+   };

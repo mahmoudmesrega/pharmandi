@@ -436,16 +436,15 @@ service cloud.firestore {
     // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
     // (ads, quotes, the supplier directory) are untouched by the tighter CV gate.
     function cvAccess() {
-      // Owner rule (10 Dec 2026, dictated): Premium Plus opens CVs on its own; plain Premium opens
-      // them only when he presses the button for that company, which writes accounts/<uid>.cvGrant
-      // from the admin panel; Basic gets nothing. The badge is a display of the plan, never the
-      // access test, so a badge colour cannot open a CV on its own.
+      // Owner rule (10 Dec 2026, dictated, widened the same day): Premium Plus opens CVs on its own,
+      // and for every other plan he opens or closes them himself with one control per company in the
+      // admin panel, which writes accounts/<uid>.cvGrant. cvGrant therefore counts on any plan, not
+      // only Premium. The badge is a display of the plan, never the access test.
       return signedIn()
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
         && (
              acctDoc(request.auth.uid).get('plan', '') == 'plus'
-          || (acctDoc(request.auth.uid).get('plan', '') == 'premium'
-              && acctDoc(request.auth.uid).get('cvGrant', false) == true)
+          || acctDoc(request.auth.uid).get('cvGrant', false) == true
         );
     }
     match /accounts/{uid} {
@@ -458,11 +457,10 @@ service cloud.firestore {
         && request.resource.data.verified == false
         && request.resource.data.company is string && request.resource.data.company.size() <= 120
         && request.resource.data.created is int;
-      // Owner control (10 Dec 2026): from the admin panel he opens CVs for one Premium company at a
-      // time. Only this one field can move, only to a boolean, and only on a Premium account, so the
-      // button cannot change a plan, a badge, or anything else on the row.
+      // Owner control (10 Dec 2026): from the admin panel he opens or closes CVs for one company at a
+      // time, on any plan. Only this one field can move and only to a boolean, so the control cannot
+      // change a plan, a badge, or anything else on the row.
       allow update: if isAdmin()
-        && resource.data.plan == 'premium'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cvGrant'])
         && request.resource.data.cvGrant is bool;
       // Verify action (10 Dec 2026): the admin marks a company verified or unverified. That one
