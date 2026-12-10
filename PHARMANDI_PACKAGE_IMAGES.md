@@ -8,7 +8,7 @@ set is complete. Nothing here has been deployed.
 | --- | --- | --- |
 | PH-14 | CV card no longer prints "Added on Invalid Date" | ph14-en-desktop.png, ph14-ar-desktop.png, ph14-en-phone.png, ph14-ar-phone.png |
 | PH-16 | the one-ad-a-minute refusal says the real thing, with the seconds left | ph16-en-desktop.png, ph16-ar-desktop.png, ph16-en-phone.png, ph16-ar-phone.png |
-| D1 | company and supplier addresses moved out of the page into one file each, read when that company is opened | d1-before-en-desktop.png (before), d1-after-en-desktop.png, d1-after-ar-desktop.png, d1-after-en-phone.png, d1-reveal-en-desktop.png (after the click) |
+| D1 | company and supplier addresses moved out of the page into one file each, read when that company is opened | d1-before-en-desktop.png (before), d1-after-en-desktop.png, d1-after-ar-desktop.png, d1-after-en-phone.png, d1-reveal-en-desktop.png (after the click), d1-loading-en-desktop.png (weak connection), d1-fail-en-desktop.png and d1-fail-ar-desktop.png (the fetch did not come back) |
 | D2 | retention is twelve months with a yearly review | d2-en-desktop.png, d2-ar-desktop.png |
 | D3 | 90-day expiry, one-click renewal, expiry notice | d4d3-en-desktop.png, d4d3-ar-desktop.png, d4d3-en-phone.png, d4d3-ar-phone.png |
 | D4 | an ad naming an unverified company carries غير موثقة | same four d4d3 pictures (the two changes render on the same cards) |

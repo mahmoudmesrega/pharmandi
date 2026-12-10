@@ -27,6 +27,14 @@ await t('anon denied admin list',assertFails(getDoc(doc(anon,'admins/ADMIN'))));
 await t('anon denied companies write',assertFails(setDoc(doc(anon,'companies/k'),{v:1})));
 await t('anon reads companies',assertSucceeds(getDoc(doc(anon,'companies/k'))));
 await t('alice reads own pending ad',assertSucceeds(getDoc(doc(alice,'ads/pend1'))));
+// Four cases in this file used to be red for fixture reasons, not because the rules were wrong.
+// The old fixture built an ad stamped day:'2026-12-01', wrote counters/adDay_<companyKey>_<day>
+// with a bare count, and moved counters/pendingGlobal without naming the ad. Against the rules as
+// they stand that fails four ways: the day is proved against the server clock (PHM-042), so a
+// hardcoded day is in the past; the daily counter is counters/adDay_<uid> with {count, dayStart},
+// so the old path is unreadable and getAfter() returns null; the pending counter must name the ad
+// created in the same batch (PHM-041); and the poster leaves its own audit row (PHM-040). The
+// fixture below now does what the page does, so a red case here means the product changed.
 const TODAY=new Date().toISOString().slice(0,10);
 const TODAY_START=Timestamp.fromMillis(Date.UTC(+TODAY.slice(0,4),+TODAY.slice(5,7)-1,+TODAY.slice(8,10)));
 const goodAd={ownerUid:'ALICE',status:'pending',kind:'machine',title:'Tablet press',company:'Acme',contact:'a@b.c',location:'Cairo',desc:'good machine',companyKey:'acme',day:TODAY,dayStart:TODAY_START,ts:serverTimestamp()};
