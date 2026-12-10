@@ -1347,7 +1347,7 @@
   <div class="wrap">
     <div class="topbar">
       <button class="burger" id="burger" aria-label="Menu">☰</button>
-      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p.png" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p.png" width="276" height="250" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="searchbox">
         <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
         <button class="btn" id="search-btn" data-i18n="search">Search</button>
@@ -1445,15 +1445,15 @@
           <div class="t-in"><h2 data-i18n="nav_supplies">Supplies &amp; Parts</h2><p data-i18n="tile_supplies">Wipes, bags, filters, punches &amp; dies</p></div>
         </a>
         <a class="tile" href="#apis">
-          <img src="apis/tile-apis.jpg" alt="White powder and granules in glass petri dishes with an amber bottle" />
+          <img src="apis/tile-apis.webp" width="720" height="480" loading="lazy" decoding="async" alt="White powder and granules in glass petri dishes with an amber bottle" />
           <div class="t-in"><h2 data-i18n="nav_apis">APIs</h2><p data-i18n="tile_apis">Supplier directory — request a quote</p></div>
         </a>
         <a class="tile" href="#companies">
-          <img src="sections/tile-companies.jpg" alt="Modern pharmaceutical company building exterior" />
+          <img src="sections/tile-companies.webp" width="720" height="480" loading="lazy" decoding="async" alt="Modern pharmaceutical company building exterior" />
           <div class="t-in"><h2 data-i18n="nav_companies">Companies</h2><p data-i18n="tile_companies">Browse &amp; learn everything about each company</p></div>
         </a>
         <a class="tile" href="#jobs">
-          <img src="sections/tile-jobs.jpg" alt="Team of laboratory scientists at work" />
+          <img src="sections/tile-jobs.webp" width="720" height="480" loading="lazy" decoding="async" alt="Team of laboratory scientists at work" />
           <div class="t-in"><h2 data-i18n="nav_jobs">Jobs</h2><p data-i18n="tile_jobs">Pharmandi's own job board</p></div>
         </a>
       </div>
@@ -1673,7 +1673,7 @@
             <li><span class="ck">✓</span><span><span data-i18n="r3">Scale-up &amp; tech transfer</span><small data-i18n="r3s">Process validation batches and documentation for registration files.</small></span></li>
           </ul>
         </div>
-        <div class="ph"><img src="sections/news.jpg" alt="Scientist pipetting into test tubes during pharmaceutical research" /></div>
+        <div class="ph"><img src="sections/news.webp" width="640" height="426" loading="lazy" decoding="async" alt="Scientist pipetting into test tubes during pharmaceutical research" /></div>
       </div>
     </div>
   </section>
@@ -1726,7 +1726,7 @@
 
   <section id="about">
     <div class="wrap">
-      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="sec-head" style="margin-top:14px"><div><h2 data-i18n="about_h">About us</h2></div></div>
       <div class="about-grid">
         <div><h4 data-i18n="about_v_t">Vision</h4><p data-i18n="about_v_p">To be the first place the pharmaceutical industry turns to for equipment, companies and jobs.</p></div>
@@ -1783,7 +1783,7 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <br /><small data-i18n="foot_note">Equipment, people and jobs for the pharmaceutical industry.</small>
     </div>
     <nav>
@@ -6322,6 +6322,11 @@ showView();
 <script type="module">
 (async function(){
   var cfg=window.PM_FB_CONFIG; if(!cfg) return;
+  // The three SDK files are about 350 KB and the landing page has already painted by the time it
+  // needs them, so they are imported after the load event instead of competing with first paint.
+  // Until then the page runs in the same local mode it already runs in while the modules download,
+  // and every caller treats window.BE as optional, so nothing waits on it.
+  await new Promise(function(res){ if(document.readyState==='complete'){ res(); } else { window.addEventListener('load', function(){ res(); }, {once:true}); } });
   var B='https://www.gstatic.com/firebasejs/12.19.0/';
   var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
   var app=m[0], au=m[1], fs=m[2];
