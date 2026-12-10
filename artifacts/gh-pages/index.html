@@ -962,6 +962,14 @@
   .od-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .od-head h3{margin:0}
   .od-sub{margin:18px 0 8px;display:flex;gap:8px;align-items:center}
+  /* Preview (10 Dec 2026) variant B: the same HR Emails tile treatment, but the rectangle hugs the
+     title block instead of spanning the panel. */
+  #owner .od-sub{margin:18px 0 8px;display:inline-flex;align-items:center;gap:10px;max-width:100%;text-align:start;
+    background-color:#383da2;border:1px solid #2c3190;border-radius:16px;
+    box-shadow:0 6px 18px rgba(33,34,99,.08);color:#fff;font-size:.95rem;font-weight:800;
+    padding:8px 16px}
+  #owner .od-sub .btn.ghost{color:#fff;border-color:rgba(255,255,255,.65)}
+  #owner .od-sub .btn.ghost:hover{background:rgba(255,255,255,.12)}
   .dlg-wide{max-width:min(620px,94vw)}
   .dlg-in select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink)}
   .up-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
@@ -1237,6 +1245,13 @@
   .cv-tag{background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:800}
   .cv-tag.exp{background:#eef8f2;color:#14663f}
   .cv-exp{margin:10px 0 0;font-size:.9rem;color:var(--ink-2);white-space:pre-line}
+  /* Preview (10 Dec 2026): the experience text sits on two lines and the rest opens on demand, so a
+     company reads five CVs without scrolling through five paragraphs. */
+  #cv-list .cv-card{padding:12px 14px}
+  #cv-list .cv-exp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0}
+  #cv-list .cv-card.exp-open .cv-exp{display:block;-webkit-line-clamp:unset;overflow:visible}
+  .cv-more{display:inline-flex;align-items:center;background:none;border:0;padding:0 2px;color:#2c3190;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  .cv-more:hover{text-decoration:none}
   .cv-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .cv-ct{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
   .cv-ct:empty{display:none}
@@ -1342,6 +1357,8 @@
   #cvs .cv-admin-n{font-size:.8rem;font-weight:800;color:var(--ink-2)}
   #cvs .cv-admin-sub{font-size:.78rem;color:var(--ink-2)}
   #owner .od-sub.cv-open-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  /* Variant B: the CVs row is a pill too, so it must not fall back to the full-width flex row. */
+  #owner .od-sub.cv-open-row{display:inline-flex;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1591,21 +1608,7 @@
 
   <!-- COMPANIES -->
   <section id="companies">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="comp_h">Pharma companies</h2>
-          <p data-i18n="comp_p2">Real medicine manufacturers across 17 countries to send your CV to.</p>
-        </div>
-      </div>
-      <div class="note-box" style="margin-bottom:16px" data-i18n="comp_note">Real medicine manufacturers (not distributors) across 17 countries. Emails and links are taken from each company's official website; where a company publishes no verified email, its official application or contact page is linked instead.</div>
-      <div class="comp-tools">
-        <div class="comp-search"><input id="comp-q" type="search" data-i18n-ph="comp_search" placeholder="Search a company or city" autocomplete="off" /></div>
-        <div class="comp-dd" id="comp-dd"></div>
-      </div>
-      <div class="comp-count" id="comp-count"></div>
-      <div class="grid3" id="company-grid"></div>
-    </div>
+    <div class="wrap"></div>
   </section>
 
   <!-- JOBS -->
@@ -1697,10 +1700,25 @@
           <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11.5v5M9.5 14h5"/></svg></span>
           <span class="lb" data-i18n="cvs_add">Add your CV</span>
         </a>
-        <a href="#companies" id="cv-sq-hr" class="cv-sq-t">
+        <a href="#cvs" id="cv-sq-hr" class="cv-sq-t" role="button" aria-expanded="false" aria-controls="cv-hr-panel">
           <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.2 6.6 12 12.6l8.8-6"/></svg></span>
           <span class="lb"><span class="en-t">HR Emails</span><span class="ar-t">إيميلات الموارد البشرية</span></span>
         </a>
+      </div>
+      <div id="cv-hr-panel" hidden>
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="hr_emails_h">HR Emails</h2>
+          <p data-i18n="comp_p2">Real medicine manufacturers across 17 countries to send your CV to.</p>
+        </div>
+      </div>
+      <div class="note-box" style="margin-bottom:16px" data-i18n="comp_note">Real medicine manufacturers (not distributors) across 17 countries. Emails and links are taken from each company's official website; where a company publishes no verified email, its official application or contact page is linked instead.</div>
+      <div class="comp-tools">
+        <div class="comp-search"><input id="comp-q" type="search" data-i18n-ph="comp_search" placeholder="Search a company or city" autocomplete="off" /></div>
+        <div class="comp-dd" id="comp-dd"></div>
+      </div>
+      <div class="comp-count" id="comp-count"></div>
+      <div class="grid3" id="company-grid"></div>
       </div>
       <div id="cv-mine" class="cv-mine" style="display:none"></div>
       <div class="cv-layout">
@@ -2896,6 +2914,10 @@ Object.assign(I18N.en,{ad_expired:'Expired',ad_expiring:'{n} days left',ad_expir
 Object.assign(I18N.ar,{ad_expired:'منتهي',ad_expiring:'فاضل {n} يوم',ad_expiry_tip:'الإعلان بيفضل على الموقع 90 يوم. بعدها بيتعلم منتهي، وصاحبه يقدر يجدده بضغطة.',ad_renew:'جدد 90 يوم',ad_renewed:'اتجدد',ad_renew_failed:'التجديد ما تمش. مفيش حاجة اتغيرت.'});
 Object.assign(I18N.en,{co_unverified:'Unverified company',co_unverified_tip:'Pharmandi has not verified this company yet. The ad was checked; the company was not.'});
 Object.assign(I18N.ar,{co_unverified:'غير موثقة',co_unverified_tip:'فارماندي لسه ما تحققتش من الشركة دي. الإعلان اتراجع، لكن الشركة نفسها مش موثقة.'});
+/* Owner 10 Dec 2026: the registered-companies pane has its own Arabic. Only these four strings
+   differ; the English UI keeps the wording it already has. */
+Object.assign(I18N.en,{reg_h:'Companies',reg_p:'Pharmaceutical companies registered on Pharmandi.',reg_empty_paid:'No subscribed companies yet.',reg_empty_none:'No companies have registered yet.'});
+Object.assign(I18N.ar,{reg_h:'الشركات المشتركة',reg_p:'الشركات المشتركة معانا على فارماندي',reg_empty_paid:'مفيش شركات مشتركة لسه.',reg_empty_none:'مفيش شركات مسجلة لسه.'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -5105,6 +5127,8 @@ var CVSTATS=[
   {v:'commerce',en:'Commerce graduates',ar:'خريجي تجارة'},
   {v:'other',en:'Other qualifications',ar:'تخصصات أخرى'}
 ];
+Object.assign(I18N.en,{cvs_more:'Show more',cvs_less:'Show less',hr_emails_h:'HR Emails'});
+Object.assign(I18N.ar,{cvs_more:'اعرض المزيد',cvs_less:'اعرض أقل',hr_emails_h:'إيميلات الموارد البشرية'});
 var CVEXP=[
   {v:'0',en:'Less than 1 year',ar:'أقل من سنة'},
   {v:'1',en:'1-3 years',ar:'من سنة لـ 3 سنين'},
@@ -5129,9 +5153,11 @@ function cvCard(c){
   var tags='<span class="cv-tag">'+esc(cvLab(GOVS,c.gov))+'</span>'+
     '<span class="cv-tag">'+esc(cvLab(CVQUALS,c.qual)+(c.qual==='other'&&c.qualOther?' - '+c.qualOther:''))+'</span>'+
     '<span class="cv-tag exp">'+esc(cvLab(CVEXP,c.exp))+'</span>';
+  var more = (c.expText && String(c.expText).length>150)
+    ? '<button class="cv-more" type="button" data-cv-more="'+esc(c.id)+'" aria-expanded="false">'+esc(t('cvs_more'))+'</button>' : '';
   var act = ACCT
-    ? '<button class="btn ghost small" type="button" data-cv-contact="'+esc(c.id)+'">'+t('cvs_contact')+'</button>'+((c.hasCv||c.cvUrl)?'<button class="btn small" type="button" data-cv-dl="'+esc(c.id)+'">'+t('cv_dl')+'</button>':'')
-    : '<button class="btn ghost small" type="button" data-cv-signin="1">'+t('cvs_signin')+'</button>';
+    ? more+'<button class="btn ghost small" type="button" data-cv-contact="'+esc(c.id)+'">'+t('cvs_contact')+'</button>'+((c.hasCv||c.cvUrl)?'<button class="btn small" type="button" data-cv-dl="'+esc(c.id)+'">'+t('cv_dl')+'</button>':'')
+    : more+'<button class="btn ghost small" type="button" data-cv-signin="1">'+t('cvs_signin')+'</button>';
   return '<article class="cv-card"><div class="cv-av">'+esc(cvInitials(c.name))+'</div><div class="cv-body">'+
     '<h3 class="cv-name" dir="auto">'+esc(c.name||'')+'</h3>'+
     '<div class="cv-role" dir="auto">'+esc(c.role||'')+(c.city?' \u00b7 '+esc(c.city):'')+'</div>'+
@@ -5578,7 +5604,7 @@ function cvInit(){
       try{ lsSet('pm_cvview',cvView); }catch(e2){}
       renderCvs(); return;
     }
-    var b=e.target.closest&&e.target.closest('[data-cv-dl],[data-cv-contact],[data-cv-signin],[data-cv-remove],[data-cv-remove-cv],[data-cv-approve],[data-cv-reject]');
+    var b=e.target.closest&&e.target.closest('[data-cv-dl],[data-cv-contact],[data-cv-signin],[data-cv-remove],[data-cv-remove-cv],[data-cv-approve],[data-cv-reject],[data-cv-more]');
     if(!b) return;
     if(b.hasAttribute('data-cv-approve')){ cvSetStatus(b.getAttribute('data-cv-approve'),'approved',b); return; }
     if(b.hasAttribute('data-cv-reject')){ cvSetStatus(b.getAttribute('data-cv-reject'),'rejected',b); return; }
@@ -5586,6 +5612,7 @@ function cvInit(){
     if(b.hasAttribute('data-cv-remove')){ cvRemove(b); return; }
     if(b.hasAttribute('data-cv-signin')){ openSignin('signin'); return; }
     if(b.hasAttribute('data-cv-contact')){ cvShowContact(b.getAttribute('data-cv-contact')); return; }
+    if(b.hasAttribute('data-cv-more')){ var card=b.closest('.cv-card'); if(!card) return; var open=card.classList.toggle('exp-open'); b.setAttribute('aria-expanded',open?'true':'false'); b.textContent=t(open?'cvs_less':'cvs_more'); return; }
     cvDownload(b.getAttribute('data-cv-dl'));
   });
   cvLoad();
@@ -6843,12 +6870,30 @@ function ddRender(){ ddSrc();
 })();
 </script>
 <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
+<script>
+/* Preview (10 Dec 2026): the HR Emails tile opens the manufacturer directory on this page, in place.
+   No route change, no navigation, and the Companies section is never involved. */
+document.getElementById('cv-sq-hr').addEventListener('click',function(e){
+  e.preventDefault();
+  var p=document.getElementById('cv-hr-panel'); if(!p) return;
+  var opening=p.hasAttribute('hidden');
+  if(opening){
+    p.removeAttribute('hidden');
+    if(typeof renderCompanies==='function') renderCompanies();
+    var r=p.getBoundingClientRect();
+    if(r.top<0 || r.top>window.innerHeight-140){ p.scrollIntoView({behavior:'smooth',block:'start'}); }
+  } else { p.setAttribute('hidden',''); }
+  this.setAttribute('aria-expanded', opening?'true':'false');
+});
+</script>
 <style id="reg-css">
 .reg-views{display:inline-flex;align-items:center;border:1px solid #d6dbe9;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(20,30,70,.06)}
 .reg-v{display:inline-flex;align-items:center;justify-content:center;width:56px;height:45px;padding:0;border:0;background:#fff;color:#3a4066;font-size:13px;line-height:1;cursor:pointer}
 .reg-v+.reg-v{border-left:1px solid #d6dbe9}
 .reg-v svg{width:25px;height:25px;display:block}
 .reg-v.cur{background:#232a52;color:#fff}
+  /* Owner 10 Dec 2026: Arabic sentences in this pane keep their own direction and their full stop. */
+  [dir="rtl"] #reg-pane .sec-head h2,[dir="rtl"] #reg-pane .sec-head p,[dir="rtl"] #reg-empty{unicode-bidi:plaintext}
 .reg-grid{display:grid;gap:16px;margin-top:14px}
 /* Owner 10 Dec 2026: the cards are boxes at every width, the same box on a phone and on his laptop,
    and the row holds at most four. One responsive rule, no breakpoint special cases: a 300 px box
@@ -6906,7 +6951,7 @@ function ddRender(){ ddSrc();
 /* Registered companies in the Companies section (10 Dec 2026). The directory that used to live there
    moves into a pane that the HR Emails button on the CVs page opens. */
 (function(){
-  var DIR=false, MENU=null, ROWS={}, LOGOBAD={};
+  var MENU=null, ROWS={}, LOGOBAD={};
   /* Owner 10 Dec 2026: the control is the admin panel's own list/grid toggle, two states only.
      List is one column, grid is the three-column default. An old 2 or 4 in storage reads as grid. */
   var COLS=parseInt(localStorage.getItem('pm_reg_cols')||'3',10); COLS=(COLS===1)?1:3;
@@ -6931,16 +6976,14 @@ function ddRender(){ ddSrc();
   function pane(){
     var wrap=document.querySelector('#companies .wrap'); if(!wrap) return null;
     var reg=document.getElementById('reg-pane'); if(reg) return reg;
-    var dir=document.createElement('div'); dir.id='dir-pane'; dir.style.display='none';
-    while(wrap.firstChild) dir.appendChild(wrap.firstChild);
-    wrap.appendChild(dir);
     reg=document.createElement('div'); reg.id='reg-pane';
-    reg.innerHTML='<div class="sec-head"><div><h2>Companies</h2><p>Pharmaceutical companies registered on Pharmandi.</p></div>'+
+    reg.innerHTML='<div class="sec-head"><div><h2 data-i18n="reg_h">'+esc2(t('reg_h'))+'</h2><p data-i18n="reg_p">'+esc2(t('reg_p'))+'</p></div>'+
       '<div class="reg-views" role="group" aria-label="Layout">'+
       [1,3].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" title="'+esc2(vlab(n))+'" aria-label="'+esc2(vlab(n))+'">'+vicon(n)+'</button>';}).join('')+
       '</div></div><div id="reg-grid" class="reg-grid" data-cols="'+COLS+'"></div>'+
-      '<p class="mini" id="reg-empty" style="display:none">No companies have registered yet.</p>';
-    wrap.insertBefore(reg,dir);
+      '<p class="mini" id="reg-empty" style="display:none">'+esc2(t('reg_empty_none'))+'</p>';
+    wrap.appendChild(reg);
+    regTxt();
     reg.querySelectorAll('.reg-v').forEach(function(b){
       b.addEventListener('click',function(){
         COLS=(parseInt(this.getAttribute('data-cols'),10)===1)?1:3;
@@ -6951,13 +6994,10 @@ function ddRender(){ ddSrc();
     });
     return reg;
   }
-  function show(){
-    var reg=pane(); if(!reg) return;
-    var d=document.getElementById('dir-pane');
-    reg.style.display=DIR?'none':'';
-    if(d) d.style.display=DIR?'':'none';
-    if(DIR){ if(typeof renderCompanies==='function') renderCompanies(); } else render();
-  }
+  /* Preview (10 Dec 2026): this section is the registered companies and nothing else. The
+     manufacturer directory was moved out of it, so no flag, no second pane, no other page can
+     make Companies show manufacturers. */
+  function show(){ pane(); render(); }
   function menuHtml(c){
     var a=ROWS[c.id]||{}, plan=String(c.plan||'basic');
     // Premium and Plus both open by themselves; only a Basic row gets the Open/Close button.
@@ -6971,15 +7011,39 @@ function ddRender(){ ddSrc();
       '</div></div>';
   }
   var regUnsub=null, regList=null, regFromCache=true, regPainted=false;
+  /* Owner model (10 Dec 2026): Companies means the companies subscribed with us, so the grid carries
+     paid plans only. Basic keeps no chip, exactly as before; free and rows with no plan stay out. */
+  var PAID_PLANS=['basic','premium','plus'];
+  function paidOnly(list){
+    return (list||[]).filter(function(c){
+      return PAID_PLANS.indexOf(String((c&&c.plan)||'').toLowerCase())>-1;
+    });
+  }
+  /* Owner 10 Dec 2026: the pane speaks the page's language. Each of its three lines carries its own
+     direction, so an Arabic sentence runs right to left and its full stop sits at the end of the
+     line, not in front of the words. Nothing else about the pane changes. */
+  function regDir(el, ar){ if(!el) return; if(ar) el.setAttribute('dir','rtl'); else el.removeAttribute('dir'); }
+  function regTxt(){
+    var ar=(typeof LANG!=='undefined') && LANG==='ar';
+    var h=document.querySelector('#reg-pane .sec-head h2'), s=document.querySelector('#reg-pane .sec-head p');
+    if(h){ h.textContent=t('reg_h'); regDir(h,ar); }
+    if(s){ s.textContent=t('reg_p'); regDir(s,ar); }
+    var e=document.getElementById('reg-empty'); if(e) regDir(e,ar);
+  }
   function paintReg(){
       var g=document.getElementById('reg-grid'); if(!g) return;
       var empty=document.getElementById('reg-empty');
-      var list=regList||[];
+      regDir(empty,(typeof LANG!=='undefined') && LANG==='ar');
+      var raw=regList||[];
+      var list=paidOnly(raw);
       regPainted=true;
       // A cache snapshot that is empty does not prove the directory is empty: the server may hold
       // cards this browser has not seen yet. Only the server's own answer may say "none".
       if(!list.length){ g.innerHTML='';
-        if(empty){ if(regFromCache){ empty.style.display='none'; } else { empty.style.display=''; empty.textContent='No companies have registered yet.'; } }
+        if(empty){ if(regFromCache){ empty.style.display='none'; }
+          else { empty.style.display='';
+            // New copy (preview): registered companies exist but none of them is on a paid plan.
+            empty.textContent = raw.length ? t('reg_empty_paid') : t('reg_empty_none'); } }
         return; }
       if(empty) empty.style.display='none';
       var admin=(typeof ownerMode!=='undefined')&&!!ownerMode;
@@ -7047,17 +7111,12 @@ function ddRender(){ ddSrc();
     paintReg();
   }
 
-  document.addEventListener('click',function(ev){
-    var hr=ev.target.closest&&ev.target.closest('#cv-sq-hr');
-    if(hr){ DIR=true; setTimeout(show,0); return; }
-    var nav=ev.target.closest&&ev.target.closest('nav.main a[href="#companies"]');
-    if(nav){ DIR=false; setTimeout(show,0); }
-  },true);
-
+  var _al=window.applyLang;
+  if(typeof _al==='function'){ window.applyLang=function(){ var r=_al.apply(null,arguments); regTxt(); if(regList) paintReg(); return r; }; }
   var _sv=window.showView;
-  window.showView=function(){ _sv.apply(null,arguments); if(typeof currentView==='function'&&currentView()==='companies') show(); };
-  window.addEventListener('hashchange',function(){ if(typeof currentView==='function'&&currentView()==='companies') show(); });
-  setTimeout(function(){ if(typeof currentView==='function'&&currentView()==='companies') show(); },500);
+  window.showView=function(){ _sv.apply(null,arguments); if(currentView()==='companies') show(); };
+  window.addEventListener('hashchange',function(){ if(currentView()==='companies') show(); });
+  setTimeout(function(){ if(currentView()==='companies') show(); },500);
 })();
 </script>
 </body>
