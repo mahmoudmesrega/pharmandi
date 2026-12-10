@@ -6660,7 +6660,10 @@ showView();
     listAll:async function(col){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.orderBy('ts','desc'),fs.limit(50)))); },
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
     loadAccounts:async function(){ return rows(await fs.getDocs(fs.collection(db,'accounts'))); },
-    grantCv:async function(uid){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:true}); },
+    // 10 Dec 2026: the card menu sends the state it wants (true for Open CVs, false for Close CVs).
+    // This ignored the second argument and always wrote true, so pressing Close CVs opened them.
+    // One argument still means open, which is what the older admin panel sends.
+    grantCv:async function(uid,on){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:(on===false)?false:true}); },
     verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
