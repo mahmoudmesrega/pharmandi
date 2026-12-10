@@ -968,7 +968,6 @@
     background-color:#383da2;border:1px solid #2c3190;border-radius:16px;
     box-shadow:0 6px 18px rgba(33,34,99,.08);color:#fff;font-size:.95rem;font-weight:800;
     padding:8px 16px}
-  #owner .od-sub.cv-open-row{display:inline-flex;flex-wrap:wrap}
   #owner .od-sub .btn.ghost{color:#fff;border-color:rgba(255,255,255,.65)}
   #owner .od-sub .btn.ghost:hover{background:rgba(255,255,255,.12)}
   .dlg-wide{max-width:min(620px,94vw)}
@@ -1358,6 +1357,8 @@
   #cvs .cv-admin-n{font-size:.8rem;font-weight:800;color:var(--ink-2)}
   #cvs .cv-admin-sub{font-size:.78rem;color:var(--ink-2)}
   #owner .od-sub.cv-open-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  /* Variant B: the CVs row is a pill too, so it must not fall back to the full-width flex row. */
+  #owner .od-sub.cv-open-row{display:inline-flex;flex-wrap:wrap}
 </style>
 </head>
 <body>
