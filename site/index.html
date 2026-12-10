@@ -6994,15 +6994,27 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       '</div></div>';
   }
   var regUnsub=null, regList=null, regFromCache=true, regPainted=false;
+  /* Owner model (10 Dec 2026): Companies means the companies subscribed with us, so the grid carries
+     paid plans only. Basic keeps no chip, exactly as before; free and rows with no plan stay out. */
+  var PAID_PLANS=['basic','premium','plus'];
+  function paidOnly(list){
+    return (list||[]).filter(function(c){
+      return PAID_PLANS.indexOf(String((c&&c.plan)||'').toLowerCase())>-1;
+    });
+  }
   function paintReg(){
       var g=document.getElementById('reg-grid'); if(!g) return;
       var empty=document.getElementById('reg-empty');
-      var list=regList||[];
+      var raw=regList||[];
+      var list=paidOnly(raw);
       regPainted=true;
       // A cache snapshot that is empty does not prove the directory is empty: the server may hold
       // cards this browser has not seen yet. Only the server's own answer may say "none".
       if(!list.length){ g.innerHTML='';
-        if(empty){ if(regFromCache){ empty.style.display='none'; } else { empty.style.display=''; empty.textContent='No companies have registered yet.'; } }
+        if(empty){ if(regFromCache){ empty.style.display='none'; }
+          else { empty.style.display='';
+            // New copy (preview): registered companies exist but none of them is on a paid plan.
+            empty.textContent = raw.length ? 'No subscribed companies yet.' : 'No companies have registered yet.'; } }
         return; }
       if(empty) empty.style.display='none';
       var admin=(typeof ownerMode!=='undefined')&&!!ownerMode;
