@@ -15,6 +15,8 @@ const MS = Date.UTC(+DAY.slice(0, 4), +DAY.slice(5, 7) - 1, +DAY.slice(8, 10));
 const START = Timestamp.fromMillis(MS);
 const YESTERDAY = Timestamp.fromMillis(MS - 86400000);
 
+await env.clearFirestore();
+
 let pass = 0, fail = 0;
 function rec(name, ok, err) {
   if (ok) { pass++; console.log('PASS ' + name); }

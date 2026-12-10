@@ -206,7 +206,7 @@ service cloud.firestore {
     function dayIncOk(prefix, cap, d) {
       // PH-05: the window is proved from the record's own dayStart (the same proof ads already use)
       // instead of being read out of a day string, and the counter is named after that window.
-      let ms = d.dayStart is timestamp ? d.dayStart.toMillis() : 0;
+      let ms = d.keys().hasAny(['dayStart']) ? d.dayStart.toMillis() : 0;
       let p = /databases/$(database)/documents/counters/$(prefix + '_' + request.auth.uid + '_' + string(ms));
       let before = exists(p) ? get(p).data.get('count', 0) : 0;
       return d.dayStart is timestamp
