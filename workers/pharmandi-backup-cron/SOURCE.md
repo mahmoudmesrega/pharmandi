@@ -1,6 +1,7 @@
-# pharmandi-backup-cron — provenance
+# pharmandi-backup-cron — provenance and behaviour
 
-This Worker was running in production with no source in the repository (NEW-3). It is now versioned.
+This Worker was running in production with no source in the repository (NEW-3). It is now versioned,
+and it is the component that sets the backup cadence.
 
 ## What it is
 
@@ -8,49 +9,90 @@ A scheduled Worker that runs at minute 17 of every hour (`17 * * * *`) and keeps
 from being skipped:
 
 1. lists `firestore/` in the `pharmandi-backups` bucket and finds the newest object;
-2. if it is younger than 25 hours, it does nothing (`skip-fresh`);
+2. if it is younger than 23 hours, it does nothing (`skip-fresh`);
 3. otherwise it asks GitHub whether a run of `firestore-backup.yml` is queued or in progress, and if
    one is, it does nothing (`skip-running`);
 4. otherwise it dispatches `firestore-backup.yml` on `main` with `inputs: { mode: "backup" }`;
-5. it appends the result to `cron/last-check.json` in the same bucket, keeping the last 24 checks.
+5. it appends the result to `cron/last-check.json` in the same bucket, keeping the last 24 checks;
+6. it alerts a person when the backup cannot be started or stays stale (see below).
 
 It answers any `fetch` with 404. It is not the backup receiver: that is `pharmandi-backup`, which
 only has a `fetch` handler. The two are separate deployments with separate code.
 
-## How `worker.js` was obtained, and why it is a bundle
+## Why the Worker sets the cadence and not the GitHub schedule
 
-`worker.js` is the deployed artifact, exported from the Cloudflare API on 9 December 2026:
+The workflow still carries `23 1 * * *`, but GitHub's scheduler delivered it 10.5 and 11.5 hours
+late on 8 and 9 December 2026 and did not deliver it at all on 10 December by the time the gap was
+found. A schedule that late cannot be relied on for a daily dump, and an in-workflow watchdog
+inherits the same delay. So the Worker now dispatches at 23 hours, before the workflow's own
+schedule would matter, and the GitHub schedule has become a redundant second path that the Worker's
+`skip-fresh` / `skip-running` checks absorb.
+
+## Alerting
+
+The Worker alerts when:
+
+- a dispatch attempt fails (`dispatch-failed`), or
+- the newest dump is 26 hours old or older, or
+- the bucket holds no dump at all.
+
+One alert per condition: a repeat of the same failure in the next hourly tick does not send a second
+alert, and a stale dump does not re-alert every hour. Each alert's outcome is recorded in the
+`alert` field of that check in `cron/last-check.json`, so the bucket itself shows whether the alert
+left the building.
+
+Transports are read from Worker secrets, and the payload matches `scripts/lib/alert.mjs` so one
+transport configuration serves both:
+
+- `ALERT_WEBHOOK_URL` — any endpoint that accepts `{"text": "..."}`;
+- `TELEGRAM_BOT_TOKEN` plus `TELEGRAM_CHAT_ID` — a Telegram bot.
+
+Neither is set on this Worker today, so alerts are written as `alert: "no transport"` in
+`cron/last-check.json` and reach nobody. Setting one is the remaining step; it needs a value only
+the owner can supply (the same webhook URL or bot token he would put in the repository secrets).
+
+## Current deployment
+
+- version 7, deployed 2026-12-10T08:34:30Z from this directory's `worker.js`
+- `etag` `b233aad087797629b1656da602b951d64f452a4ef01bea574a889872f8b115d7`
+- `deployment_id` `102a0a2bf5a941438c578757026f019a`
+- deployed payload sha256 `87b3d7223be0713f79481f5e187e5da345647d8faa9663b8d2e937bb5c0fbfed`, 6,628 bytes
+  (read back from `GET /accounts/<account>/workers/services/pharmandi-backup-cron/environments/production/content`
+  and byte-identical to the committed `worker.js`)
+- compatibility date `2026-12-02`, no compatibility flags
+- bindings: `BACKUPS` (R2 bucket `pharmandi-backups`), `GITHUB_TOKEN` (secret)
+- cron trigger `17 * * * *`, created 2026-12-09T05:36:55Z, unchanged by the deploy
+
+## How the source got here
+
+Version 6 was obtained as the deployed artifact, exported from the Cloudflare API on 9 December 2026:
 
 ```
 GET /accounts/<account>/workers/services/pharmandi-backup-cron/environments/production/content
 ```
 
-It is the esbuild output that `wrangler deploy` produced (`__name` helpers, a `//# sourceMappingURL`
-footer), not hand-written source. It is committed unchanged so that what is in the repository is
-exactly what is running, which is the point of versioning it at all. De-minifying it by hand would
-produce a file that no longer matches the deployment and could not be proven equivalent.
-
-- sha256 `1d59db5bd13094cb01b8fb56a7e7d3a07c8eac24ed9357e9338cc0f1ae0fad18`
-- 4,249 bytes
-- deployed version 6, created `2026-12-09T07:20:32Z`, `last_deployed_from: wrangler`
-- cron trigger `17 * * * *`, created `2026-12-09T05:36:55Z`
-
-To confirm a redeploy from this directory reproduces the deployment, compare the uploaded version's
-`etag` (`1ba6289541b14c00633aeb524c404ff9b0ef0749ced93570627afa98a2580cfd`) before and after.
+That export was the esbuild output of a `wrangler deploy` (`__name` helpers, a `//# sourceMappingURL`
+footer). It is what this file is derived from; the only changes since are `FRESH_HOURS` 25 → 23,
+the stale-alert threshold, and the alert function and its call sites. The file keeps the bundle's
+shape so that a diff against the old export shows exactly those changes and nothing else.
 
 ## Deploying
 
 ```
 cd workers/pharmandi-backup-cron
-wrangler deploy            # needs the account's Workers permission
+node test/worker.test.mjs     # 18 checks, fakes R2 and GitHub
+wrangler deploy               # needs the account's Workers permission
 wrangler secret put GITHUB_TOKEN
+wrangler secret put ALERT_WEBHOOK_URL   # or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
 ```
 
-Deploying this Worker is not required to fix anything today: it is running, and it works. The
-change here is that its source is in the repository and it can be rebuilt.
+A deploy must keep the existing `GITHUB_TOKEN` secret. Uploading the script through the API replaces
+the binding list, so pass `keep_bindings: ["secret_text"]` in the upload metadata (or deploy with
+wrangler, which preserves secrets) and then read `/secrets` back to confirm it survived.
 
 ## The contract it depends on
 
 `firestore-backup.yml` must keep accepting `workflow_dispatch` with an input named `mode` whose
 value `backup` runs the dump. If that input is renamed or removed, GitHub rejects the dispatch with
-HTTP 422 and the healing path stops silently. The workflow keeps the input for this reason.
+HTTP 422, the Worker records `dispatch-failed`, and with no alert transport set the healing path
+stops silently. The workflow keeps the input for this reason.
