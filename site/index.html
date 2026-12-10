@@ -962,6 +962,15 @@
   .od-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .od-head h3{margin:0}
   .od-sub{margin:18px 0 8px;display:flex;gap:8px;align-items:center}
+  /* Preview (10 Dec 2026) variant B: the same HR Emails tile treatment, but the rectangle hugs the
+     title block instead of spanning the panel. */
+  #owner .od-sub{margin:18px 0 8px;display:inline-flex;align-items:center;gap:10px;max-width:100%;text-align:start;
+    background-color:#383da2;border:1px solid #2c3190;border-radius:16px;
+    box-shadow:0 6px 18px rgba(33,34,99,.08);color:#fff;font-size:.95rem;font-weight:800;
+    padding:8px 16px}
+  #owner .od-sub.cv-open-row{display:inline-flex;flex-wrap:wrap}
+  #owner .od-sub .btn.ghost{color:#fff;border-color:rgba(255,255,255,.65)}
+  #owner .od-sub .btn.ghost:hover{background:rgba(255,255,255,.12)}
   .dlg-wide{max-width:min(620px,94vw)}
   .dlg-in select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink)}
   .up-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px dashed var(--line);border-radius:12px;padding:12px}
