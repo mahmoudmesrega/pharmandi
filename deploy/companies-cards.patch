@@ -1,5 +1,5 @@
---- a/dist/index.html
-+++ b/dist/index.html
+--- /tmp/w4/site/index.html	2026-12-10 11:01:46.129659787 +0200
++++ /tmp/w6/site/index.html	2026-12-10 12:06:08.609505437 +0200
 @@ -2748,9 +2748,9 @@
    cv_remove_done_apps:'The CV of {name} was deleted, along with its application records ({n}).',
    cv_remove_apps_failed:'The CV of {name} was deleted, but {bad} application record(s) could not be deleted and still point at the file. {done} were deleted.',
@@ -170,7 +170,7 @@
      verifyAccount:async function(uid,v){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{verified:v===true}); },
      verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
    };
-@@ -6615,5 +6633,149 @@
+@@ -6615,5 +6633,168 @@
  })();
  </script>
  <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
@@ -180,25 +180,36 @@
 +.reg-v+.reg-v{border-left:1px solid #d6dbe9}
 +.reg-v svg{width:25px;height:25px;display:block}
 +.reg-v.cur{background:#232a52;color:#fff}
-+.reg-grid{display:grid;gap:18px;margin-top:14px}
++.reg-grid{display:grid;gap:16px;margin-top:14px}
++/* Owner 10 Dec 2026: the cards are boxes at every width, the same box on a phone and on his laptop,
++   and the row holds at most four. One responsive rule, no breakpoint special cases: a 300 px box
++   gives four across at 1440 and two at 390, because the page wrap caps at 1440 so it can never fit
++   five. The min(300px,45%) is what lets two boxes share a phone screen. */
 +.reg-grid[data-cols="1"]{grid-template-columns:1fr}
-+.reg-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
-+.reg-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-+.reg-grid[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
-+.reg-card{position:relative;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid #e3e6ef;box-shadow:0 2px 10px rgba(20,30,70,.06)}
-+.reg-card h3{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin:0 0 6px;font-size:18px}
++.reg-grid[data-cols="3"]{grid-template-columns:repeat(auto-fill,minmax(min(300px,45%),1fr))}
++.reg-card{position:relative;container-type:inline-size;padding:14px;border-radius:14px;background:#fff;border:1px solid #e3e6ef;box-shadow:0 2px 10px rgba(20,30,70,.06)}
++.reg-card h3{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:0 0 6px;font-size:16px}
 +.reg-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-+.reg-card h3 .cvx-chip{flex:0 0 auto}
-+.reg-card.adm h3{padding-right:44px}
-+.reg-sub{display:block;color:#5a6280;font-size:14px}
-+.reg-arrow{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid #d6dbe9;background:#fff;color:#232a52;font-size:14px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(20,30,70,.10)}
-+.reg-menu{position:absolute;top:50px;right:12px;width:240px;background:#fff;border:1px solid #dfe3ee;border-radius:12px;box-shadow:0 10px 26px rgba(20,30,70,.18);padding:12px 14px;z-index:20;font-size:14px}
++.reg-card h3 .cvx-chip{flex:0 0 auto;font-size:11px;padding:2px 8px}
++.reg-card.adm h3{padding-right:36px}
++.reg-sub{display:block;color:#5a6280;font-size:13.5px}
++.reg-arrow{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #d6dbe9;background:#fff;color:#232a52;font-size:13px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(20,30,70,.10)}
++.reg-menu{position:absolute;top:46px;right:12px;width:min(240px,calc(100vw - 48px));background:#fff;border:1px solid #dfe3ee;border-radius:12px;box-shadow:0 10px 26px rgba(20,30,70,.18);padding:12px 14px;z-index:20;font-size:14px}
 +.reg-menu .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
 +.reg-menu .mlab{color:#5a6280}
 +.reg-menu .mbtn{border:0;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;background:#2b2f7a;color:#fff;cursor:pointer}
 +.reg-menu .mbtn.off{background:#eef0f7;color:#3a4066}
 +.reg-menu .ok{color:#0f7a44;font-weight:700}
 +.reg-menu .no{color:#b3261e;font-weight:700}
++/* A narrow box cannot hold a long name and the plan badge on one line: at 390 px two boxes share
++   the screen and the name would collapse to "Nile...". The badge drops to its own line inside the
++   box, keyed to the box's own width, so the box behaves the same wherever it lands. */
++.reg-card.adm h3{flex-wrap:wrap}
++.reg-card.adm .reg-nm{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}
++@container (max-width: 250px){
++  .reg-card h3{flex-wrap:wrap}
++  .reg-nm{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip}
++}
 +</style>
 +<script>
 +/* Registered companies in the Companies section (10 Dec 2026). The directory that used to live there
@@ -263,7 +274,7 @@
 +    return '<div class="reg-menu">'+
 +      '<div class="mrow"><span class="mlab">CV access</span><span class="'+(cvs?'ok':'no')+'">'+(cvs?'Open':'Closed')+'</span></div>'+
 +      '<div class="mrow"><span class="mlab">Verification</span><span class="'+(a.verified===true?'ok':'no')+'">'+(a.verified===true?'Verified':'Not verified')+'</span></div>'+
-+      '<div class="mrow" style="margin-top:4px">'+(high?'<span class="mlab">'+(plan==='plus'?'Plus opens CVs by itself':'Premium opens CVs by itself')+'</span>':
++      '<div class="mrow" style="margin-top:4px">'+(high?'<span class="mlab">'+(plan==='plus'?'Premium Plus opens CVs by itself':'Premium opens CVs by itself')+'</span>':
 +        '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs':'Open CVs')+'</button>')+
 +      '</div></div>';
 +  }
@@ -275,7 +286,7 @@
 +      if(!list.length){ g.innerHTML=''; if(empty) empty.style.display=''; return; }
 +      if(empty) empty.style.display='none';
 +      var admin=(typeof ownerMode!=='undefined')&&!!ownerMode;
-+      g.innerHTML=list.map(function(c){
++      g.innerHTML=list.map(function(c,i){
 +        var sub=[c.country,c.city].filter(Boolean).join(' · ');
 +        return '<article class="reg-card'+(admin?' adm':'')+'" data-uid="'+esc2(c.id)+'">'+
 +          (admin?'<button type="button" class="reg-arrow" data-menu="'+esc2(c.id)+'" aria-label="Company controls">&#9662;</button>':'')+
@@ -301,6 +312,14 @@
 +            .catch(function(e){ b.disabled=false; alert('Could not change CV access: '+((e&&(e.code||e.message))||e)); });
 +        });
 +      });
++      /* The card is a box now, so a 240 px menu can hang off the edge of a card in the first or last
++         column. Pull it back inside the window after it is drawn; it never leaves the screen. */
++      var mm=g.querySelector('.reg-menu');
++      if(mm){
++        var r=mm.getBoundingClientRect();
++        if(r.left<8){ mm.style.right='auto'; mm.style.left='0'; r=mm.getBoundingClientRect(); }
++        if(r.right>window.innerWidth-8){ mm.style.left='auto'; mm.style.right='0'; }
++      }
 +    }).catch(function(){ if(empty){ empty.style.display=''; empty.textContent='Could not load companies.'; } });
 +  }
 +
