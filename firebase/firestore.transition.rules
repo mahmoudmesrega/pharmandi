@@ -1,0 +1,602 @@
+rules_version = '2';
+// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-02; updated 2026-12-05 (subscriptions, CVs) and 2026-12-06 (plan_requests).
+// 2026-12-06 (not yet deployed): subscriptions paused, so a CV upload needs only a signed-in account.
+// Rules tested in the emulator (see test.mjs).
+// Admin = a signed-in, email-verified account whose UID has a document in /admins (created by hand in the console).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    // Wave 1, PHM-003 part 2: a write needs a proven email, not just a session. An account made
+    // with a throwaway address can sign in but cannot post until it clicks the link we send at
+    // sign-up. Reads are untouched, so nothing a visitor sees changes.
+    function verifiedUser() { return signedIn() && request.auth.token.email_verified == true; }
+
+    // A CV file URL must point at our own worker, under the uploader's own folder.
+    // The admin screens fetch it with an admin token, so any other URL would hand that token out.
+    // The extension is matched in any case because the worker keeps the file name as uploaded.
+    // RES-2: the batch that raises a CV counter must create, in the same batch, a CV that did not
+    // exist before, belongs to the caller, and carries this qualification. The id is proved on the
+    // private half, so the public counter never holds one.
+    function cvStatProofOk(qual) {
+      let v = request.resource.data.get('via', '');
+      return v is string && v.size() > 0 && v.size() <= 200
+        && !exists(/databases/$(database)/documents/cvs/$(v))
+        && existsAfter(/databases/$(database)/documents/cvs/$(v))
+        && getAfter(/databases/$(database)/documents/cvs/$(v)).data.applicantUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cvs/$(v)).data.qual == qual;
+    }
+    // The counter itself may move only when the private half is written in the same batch and names
+    // a CV that did not exist before this batch.
+    function cvStatOk(qual) {
+      let p = /databases/$(database)/documents/cv_stats_private/$(qual);
+      let v = existsAfter(p) ? getAfter(p).data.get('via', '') : '';
+      return v is string && v.size() > 0 && v.size() <= 200
+        && !exists(/databases/$(database)/documents/cvs/$(v))
+        && existsAfter(/databases/$(database)/documents/cvs/$(v))
+        && getAfter(/databases/$(database)/documents/cvs/$(v)).data.applicantUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/cvs/$(v)).data.qual == qual;
+    }
+    function cvFileOk(u, uid) {
+      return u == ''
+        || (u is string && u.matches('^https://pharmandi-upload[.]pharmandi9[.]workers[.]dev/file/cv/' + uid + '/[A-Za-z0-9-]{1,64}[.]([pP][dD][fF]|[dD][oO][cC][xX]?)$'));
+    }
+
+    // PHM-002: the registered-account counter. A signed-in account creates its own marker once and,
+    // in the same atomic write, adds one to the single counter document. Nobody can add twice, and no
+    // browser can set the number. Only the admin reads it.
+    match /signups/{uid} {
+      allow read: if isSelf(uid);
+      allow create: if isSelf(uid) && request.resource.data.keys().hasOnly(['ts']) && request.resource.data.ts is number;
+      allow update, delete: if false;
+    }
+    match /counters/registered {
+      allow read: if isAdmin();
+      allow update: if signedIn()
+        && !exists(/databases/$(database)/documents/signups/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/signups/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count == resource.data.count + 1;
+      allow create, delete: if false;
+    }
+
+    // Nobody can create or edit admins from the site. Console only.
+    match /admins/{uid} { allow read: if isSelf(uid); allow write: if false; }
+
+    // Private per-user data: profile, favorites, cart, quote drafts. Only that user.
+    // PHM-007 (9 Dec 2026): a user may write only their own profile document and their own lists
+    // document. The old rule let the owner write any document under users/{uid} with no limit, so
+    // one account could add documents and subcollections without end.
+    // The profile is checked on the fields the write touches, not on the whole document, so a
+    // document that already carries an extra field can still be updated and nothing breaks.
+    function okProfileFields(d) {
+      return (!('name' in d) || (d.name is string && d.name.size() <= 80))
+        && (!('email' in d) || (d.email is string && d.email.size() <= 120))
+        && (!('phone' in d) || (d.phone is string && d.phone.size() <= 30))
+        && (!('company' in d) || (d.company is string && d.company.size() <= 120))
+        && (!('created' in d) || d.created is number);
+    }
+    function okLists(d) {
+      return d.keys().hasOnly(['fav','cart'])
+        && (!('fav' in d) || (d.fav is list && d.fav.size() <= 500))
+        && (!('cart' in d) || (d.cart is list && d.cart.size() <= 500));
+    }
+    match /users/{uid} {
+      allow read: if isSelf(uid);
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['name','email','phone','company','created'])
+        && okProfileFields(request.resource.data);
+      allow update: if isSelf(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','email','phone','company','created'])
+        && okProfileFields(request.resource.data);
+      allow delete: if isSelf(uid);
+      match /data/lists {
+        allow read: if isSelf(uid);
+        allow create, update: if isSelf(uid) && okLists(request.resource.data);
+        allow delete: if isSelf(uid);
+      }
+    }
+
+    // Ads: public can read only published ads. Poster sees and deletes their own. Only admin approves.
+    match /ads/{adId} {
+      allow read: if resource.data.status == 'published' || isSelf(resource.data.ownerUid) || isAdmin();
+      allow create: if verifiedUser() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
+      // PHM-029: the admin may change the status and nothing else, and the pending counter is
+      // required to move only when the ad actually leaves pending.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['published', 'rejected']
+        && (resource.data.status != 'pending' || pendDecOk());
+      // D3 (10 Dec 2026): the owner renews their own published listing for another 90 days. Only the
+      // two fields the page moves are accepted, the timestamp must be the server's own, and nothing
+      // about the ad's text, company or status can change on this path.
+      allow update: if isSelf(resource.data.ownerUid)
+        && resource.data.status == 'published'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts','day'])
+        && request.resource.data.ts == request.time
+        && request.resource.data.day is string;
+      allow delete: if (isSelf(resource.data.ownerUid) || isAdmin())
+        && (resource.data.status != 'pending' || pendDecOk());
+    }
+
+    function okAd(d) {
+      return d.keys().hasOnly(['kind','section','cat','cond','company','contact','title','desc','location','price','cur','images','logo','emp','status','owner','ownerUid','companyKey','day','dayStart','ts'])
+        && d.ownerUid == request.auth.uid
+        && d.status == 'pending'
+        && d.kind in ['job','machine']
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 100
+        && d.company is string && d.company.size() > 0 && d.company.size() <= 100
+        && d.location is string && d.location.size() <= 100
+        && d.contact is string && d.contact.size() <= 150
+        && d.desc is string && d.desc.size() <= 1000
+        && (!d.keys().hasAny(['price']) || d.price == null || d.price is number)
+        && (!d.keys().hasAny(['cond']) || d.cond == null || d.cond in ['new','used'])
+        && (!d.keys().hasAny(['cur']) || d.cur in ['USD','EGP'])
+        && (!d.keys().hasAny(['images']) || (d.images is list && d.images.size() <= 6))
+        && (!d.keys().hasAny(['logo']) || d.logo == null || (d.logo is string && d.logo.size() <= 300))
+        && d.companyKey is string && d.companyKey.size() > 0 && d.companyKey.size() <= 100
+        && d.day is string && d.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        // PHM-042: the day the cap is counted in is proved, not parsed. dayStart is the UTC
+        // midnight of that day and request.time must fall inside it.
+        && d.dayStart is timestamp
+        && request.time >= d.dayStart
+        && request.time < d.dayStart + duration.value(24, 'h')
+        // PHM-043 (9 Dec 2026): the company on an ad is typed by the poster, so an account with no
+        // company on its profile can post. What keeps it honest is unchanged and untouched: the ad
+        // is created with status 'pending' above, only an admin may move it to 'published', and a
+        // new company's first ad therefore waits for approval before any public listing shows it.
+        && d.companyKey == d.company.lower()
+        // PHM-014: the timestamp is the server's, never the client's.
+        && d.ts == request.time;
+    }
+    function pendIncOk() {
+      let p = /databases/$(database)/documents/counters/pendingGlobal;
+      return exists(p)
+        && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1
+        && getAfter(p).data.get('count', 0) <= 20;
+    }
+    function pendDecOk() {
+      let p = /databases/$(database)/documents/counters/pendingGlobal;
+      return exists(p)
+        && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) - 1
+        && getAfter(p).data.get('count', 0) >= 0;
+    }
+    // PHM-041 (9 Dec 2026): a pending-counter move must name the ad it belongs to and prove it in
+    // the same batch. +1 only with an ad created here, by this account, still pending. -1 only with
+    // an ad that exists and leaves pending in this batch (approved, rejected or deleted).
+    function pendAdIncOk(adId) {
+      let a = /databases/$(database)/documents/ads/$(adId);
+      return adId is string && adId.size() > 0 && adId.size() <= 100
+        && !exists(a)
+        && existsAfter(a)
+        && getAfter(a).data.ownerUid == request.auth.uid
+        && getAfter(a).data.status == 'pending';
+    }
+    function pendAdDecOk(adId) {
+      let a = /databases/$(database)/documents/ads/$(adId);
+      return adId is string && adId.size() > 0 && adId.size() <= 100
+        && exists(a)
+        && get(a).data.status == 'pending'
+        && (!existsAfter(a) || getAfter(a).data.status != 'pending');
+    }
+    // Per-account daily counters (PHM caps, 8 Dec 2026): the record and its counter are written in
+    // one batch, so the cap is enforced on the same atomic write and two parallel creates cannot
+    // both pass. Counters live at counters/<prefix>_<uid>_<YYYY-MM-DD>.
+    // PH-05 transition (10 Dec 2026): this version exists only for the window in which the page is
+    // being replaced. It accepts the old shape (a date string the poster typed, counters named after
+    // it) and the new one (a proved dayStart, counters named after that window's milliseconds), so
+    // neither the page that is live nor the page that replaces it hits a refusal. Delete this file
+    // once the new page is out; firestore.rules is the strict version that follows.
+    function ownDayCounter(cid) {
+      let parts = cid.split('_');
+      let ms = (parts.size() == 3 && parts[2].matches('[0-9]+')) ? int(parts[2]) : 0;
+      return parts.size() == 3
+        && (parts[0] == 'planDay' || parts[0] == 'appDay' || parts[0] == 'cvDay' || parts[0] == 'reqDay')
+        && parts[1] == request.auth.uid
+        && ((ms > 0
+            && ms % 86400000 == 0
+            && request.time.toMillis() >= ms
+            && request.time.toMillis() < ms + 86400000)
+          || parts[2].matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'));
+    }
+    function dayIncOk(prefix, cap, d) {
+      // PH-05 transition: the new shape is proved exactly as in firestore.rules. The old shape keeps
+      // working, with the same weakness it has today, until the new page is live.
+      let hasStart = d.keys().hasAny(['dayStart']);
+      let ms = hasStart ? d.dayStart.toMillis() : 0;
+      let pNew = /databases/$(database)/documents/counters/$(prefix + '_' + request.auth.uid + '_' + string(ms));
+      let pOld = /databases/$(database)/documents/counters/$(prefix + '_' + request.auth.uid + '_' + d.day);
+      let newShape = hasStart
+        && d.dayStart is timestamp
+        && ms % 86400000 == 0
+        && request.time >= d.dayStart
+        && request.time < d.dayStart + duration.value(24, 'h');
+      let oldShape = !hasStart
+        && d.day is string
+        && d.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
+      let p = newShape ? pNew : pOld;
+      let before = exists(p) ? get(p).data.get('count', 0) : 0;
+      return (newShape || oldShape)
+        && getAfter(p).data.get('count', 0) == before + 1
+        && getAfter(p).data.get('count', 0) <= cap;
+    }
+    // PHM-042 (9 Dec 2026): the daily cap used to trust a date string the poster chose, so a
+    // future date bought a fresh bucket. The window is now proved against the server clock: the ad
+    // carries the UTC midnight of its day as a timestamp, the rules require request.time to fall
+    // inside those 24 hours, and the counter is keyed on the account alone with the window start
+    // stored beside the count. A post at 23:59 local is unaffected: the boundary is the UTC day,
+    // exactly as before, not local midnight.
+    function adDayOk(d) {
+      let p = /databases/$(database)/documents/counters/$(('adDay_' + request.auth.uid));
+      let same = exists(p) && get(p).data.get('dayStart', d.dayStart) == d.dayStart;
+      return getAfter(p).data.keys().hasOnly(['count','dayStart'])
+        && getAfter(p).data.dayStart == d.dayStart
+        && ((same && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1)
+            || (!same && getAfter(p).data.get('count', 0) == 1))
+        && getAfter(p).data.get('count', 0) <= 20;
+    }
+    // PHM-015 (9 Dec 2026): the daily ad cap is per account, not per company text: the counter is
+    // keyed on the uid, so renaming the company cannot buy a fresh allowance.
+    // One ad per account per minute: the batch must stamp lastAd_<uid> with server time, at least
+    // 60 s after the previous stamp.
+    function gapOk(d) {
+      let p = /databases/$(database)/documents/counters/$(('lastAd_' + request.auth.uid));
+      return getAfter(p).data.ts == request.time
+        && (!exists(p) || request.time >= get(p).data.ts + duration.value(60, 's'));
+    }
+    // PHM-017 (9 Dec 2026): the per-ad counter is keyed by the ad's own id (adCounters/<adId>), so
+    // it can only be created alongside that ad, in the same batch, by the account that owns it.
+    match /adCounters/{adId} {
+      allow read: if isAdmin();
+      allow create: if verifiedUser()
+        && request.resource.data.keys().hasOnly(['uid','day'])
+        && request.resource.data.uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/ads/$(adId))
+        && getAfter(/databases/$(database)/documents/ads/$(adId)).data.ownerUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+    // PHM-017 (9 Dec 2026): a counter may move only in the direction, and up to the bound, that its
+    // own feature needs, and only on the caller's own rows. The branch below used to accept a +/-1
+    // change on any counter id, so one verified account could push pendingGlobal past the 20-ad
+    // ceiling (which blocks every poster) or reset another account's daily counters to buy more
+    // allowance. counters/registered is not in this block at all: its own rule above requires the
+    // one-per-account signups marker.
+    function dayCap(prefix) {
+      return prefix == 'cvDay' ? 5 : (prefix == 'appDay' || prefix == 'reqDay' ? 10 : 3);
+    }
+    function ownAdDay(cid) {
+      return cid == 'adDay_' + request.auth.uid;
+    }
+    function ownLastAd(cid) { return cid.matches('^lastAd_' + request.auth.uid + '$'); }
+    match /counters/{cid} {
+      // PHM-042: an account may read its own daily ad counter, because the client has to
+      // know whether the window has rolled over before it writes the next count. That is
+      // one document: its own ad count for the current window, nothing else in counters.
+      allow read: if isAdmin() || cid == ('adDay_' + request.auth.uid);
+      allow create: if verifiedUser() && (
+        (cid == 'pendingGlobal'
+          && request.resource.data.keys().hasOnly(['count','ad'])
+          && request.resource.data.count == 1
+          && pendAdIncOk(request.resource.data.ad))
+        || (ownAdDay(cid)
+          && request.resource.data.keys().hasOnly(['count','dayStart'])
+          && request.resource.data.count == 1
+          && request.resource.data.dayStart is timestamp)
+        || (ownLastAd(cid)
+          && request.resource.data.keys().hasOnly(['ts'])
+          && request.resource.data.ts == request.time)
+        || (ownDayCounter(cid)
+          && request.resource.data.keys().hasOnly(['count'])
+          && request.resource.data.count == 1));
+      allow update: if verifiedUser() && (
+        (cid == 'pendingGlobal'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','ad'])
+          && request.resource.data.keys().hasOnly(['count','ad'])
+          && (getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
+                == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) + 1
+              && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) <= 20
+              && pendAdIncOk(request.resource.data.ad)
+            || getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
+                == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) - 1
+              && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) >= 0
+              && pendAdDecOk(request.resource.data.ad)))
+        || (ownAdDay(cid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','dayStart'])
+          && request.resource.data.keys().hasOnly(['count','dayStart'])
+          && request.resource.data.dayStart is timestamp
+          && ((resource.data.get('dayStart', request.resource.data.dayStart) == request.resource.data.dayStart
+                && request.resource.data.count == resource.data.count + 1)
+              || (resource.data.get('dayStart', request.resource.data.dayStart) != request.resource.data.dayStart
+                && request.resource.data.count == 1))
+          && request.resource.data.count <= 20)
+        || (ownLastAd(cid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts'])
+          && request.resource.data.ts == request.time)
+        || (ownDayCounter(cid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+          && request.resource.data.count == resource.data.count + 1
+          && request.resource.data.count <= dayCap(cid.split('_')[0])));
+      allow delete: if false;
+    }
+    // Job applications: the applicant and the admin can read. Nobody edits. Applicant can withdraw.
+    // CV files are not covered: they upload to Cloudflare R2 via the pharmandi-upload worker.
+    match /applications/{appId} {
+      allow read: if isSelf(resource.data.applicantUid) || isAdmin();
+      allow create: if verifiedUser()
+        && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['applicantUid','applicantName','applicantEmail','job','co','cv','cvUrl','ts','day','dayStart'])
+        && request.resource.data.ts == request.time
+        && request.resource.data.job is string && request.resource.data.job.size() <= 160
+        && request.resource.data.co is string && request.resource.data.co.size() <= 160
+        && request.resource.data.cv is string && request.resource.data.cv.size() <= 200
+        && request.resource.data.applicantName is string && request.resource.data.applicantName.size() <= 80
+        && request.resource.data.applicantEmail is string && request.resource.data.applicantEmail.size() <= 120
+        && cvFileOk(request.resource.data.cvUrl, request.auth.uid)
+        && dayIncOk('appDay', 10, request.resource.data);
+      allow update: if false;
+      allow delete: if isSelf(resource.data.applicantUid) || isAdmin();
+    }
+
+    // Quote requests: same shape as applications. Delivery to sellers is not part of these rules.
+    match /requests/{reqId} {
+      allow read: if isSelf(resource.data.requesterUid) || isAdmin();
+      // NEW-7 / R3 (9 Dec 2026): a quote request had no counter at all, so one account could create
+      // them without limit and burn the day's writes. It now carries a day and must move that day's
+      // counter in the same batch, capped like an application. The item list is bounded in count and
+      // in total characters, so a request cannot be used as a place to park a large document.
+      allow create: if verifiedUser()
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['requesterUid','requesterName','requesterEmail','items','ts','day','dayStart'])
+        && request.resource.data.ts == request.time
+        && request.resource.data.items is list && request.resource.data.items.size() <= 50
+        && request.resource.data.requesterName is string && request.resource.data.requesterName.size() <= 80
+        && request.resource.data.requesterEmail is string && request.resource.data.requesterEmail.size() <= 120
+        && dayIncOk('reqDay', 10, request.resource.data);
+      allow update: if false;
+      allow delete: if isSelf(resource.data.requesterUid) || isAdmin();
+    }
+
+    // Subscription requests (deployed 2026-12-06): a signed-in user asks for a plan. No payment is taken on the site.
+    match /plan_requests/{reqId} {
+      function okPlan(d) {
+        return d.keys().hasOnly(['plan','planName','name','company','email','phone','note','status','ts','requesterUid','day','dayStart'])
+          && d.plan in ['basic','premium','plus']
+          && d.status == 'new'
+          && d.requesterUid == request.auth.uid
+          && d.ts == request.time;
+      }
+      allow read: if isSelf(resource.data.requesterUid) || isAdmin();
+      allow create: if verifiedUser() && okPlan(request.resource.data)
+        && dayIncOk('planDay', 3, request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    // Visit counters: one doc per UTC day. PHM-002 (2026-12-07): the write now needs a signed-in
+    // account, so an anonymous script can no longer write here. Only the admin can read. No
+    // personal data is stored.
+    match /stats/{day} {
+      function okShape(d) {
+        return d.keys().hasOnly(['day','views','visits','pages','src'])
+          && d.day == day
+          && day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && d.pages.keys().size() <= 40
+          && d.get('src', {}).keys().size() <= 60;
+      }
+      allow read: if isAdmin();
+      allow create: if signedIn()
+        && okShape(request.resource.data)
+        && request.resource.data.views == 1
+        && request.resource.data.visits in [0, 1];
+      allow update: if signedIn()
+        && okShape(request.resource.data)
+        && request.resource.data.views == resource.data.views + 1
+        && request.resource.data.visits in [resource.data.visits, resource.data.visits + 1];
+      allow delete: if false;
+    }
+
+    // Verified companies list: public read, admin write.
+    // Companies are public to read and only the admin writes them. The page has exactly one write
+    // site for this collection, the admin's verify button (site/index.html: BE.verify), which sets
+    // { name, verified:true } and nothing else; no worker and no script in the tree writes it
+    // (enumerated 10 Dec 2026). The key whitelist admits exactly that pair, so a compromised admin
+    // session cannot smuggle other fields in. Delete is unchanged.
+    match /companies/{key} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'verified'])
+        && request.resource.data.name is string
+        && request.resource.data.verified is bool;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified'])
+        && request.resource.data.name is string
+        && request.resource.data.verified is bool;
+      allow delete: if isAdmin();
+    }
+
+    // ---- Subscriptions and CVs (deployed 2026-12-05) ----
+    // accounts/{uid} holds the plan a user is on: 'free' (the default), 'basic', 'premium' or
+    // 'plus', plus verified:true for a company we checked by hand. Console only, like /admins:
+    // nothing on the site can give itself a plan. The site reads its own row to show or hide
+    // the locked sections (Marketplace buying, APIs, CVs).
+    function acctDoc(uid) { return get(/databases/$(database)/documents/accounts/$(uid)).data; }
+    function myPlan() {
+      return signedIn() && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        ? acctDoc(request.auth.uid).get('plan', 'free') : 'free';
+    }
+    function paidPlan() { return myPlan() in ['basic', 'premium', 'plus']; }
+    function verifiedPremium() {
+      return signedIn() && myPlan() in ['premium', 'plus']
+        && acctDoc(request.auth.uid).get('verified', false) == true;
+    }
+    // Subscriptions are paused: a company verified by Pharmandi reads approved CVs with no plan.
+    function verifiedCompany() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        && acctDoc(request.auth.uid).get('verified', false) == true;
+    }
+
+    // The CV badge (owner decision, 10 Dec 2026): the owner grants it himself on Premium. Basic has
+    // no access at all, and during the trial a badged company may open an approved CV while an
+    // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
+    // (ads, quotes, the supplier directory) are untouched by the tighter CV gate.
+    function cvAccess() {
+      // Owner rule (10 Dec 2026, dictated): Premium Plus opens CVs on its own; plain Premium opens
+      // them only when he presses the button for that company, which writes accounts/<uid>.cvGrant
+      // from the admin panel; Basic gets nothing. The badge is a display of the plan, never the
+      // access test, so a badge colour cannot open a CV on its own.
+      return signedIn()
+        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        && (
+             acctDoc(request.auth.uid).get('plan', '') == 'plus'
+          || (acctDoc(request.auth.uid).get('plan', '') == 'premium'
+              && acctDoc(request.auth.uid).get('cvGrant', false) == true)
+        );
+    }
+    match /accounts/{uid} {
+      allow read: if isSelf(uid) || isAdmin();
+      // Owner control (10 Dec 2026): from the admin panel he opens CVs for one Premium company at a
+      // time. Only this one field can move, only to a boolean, and only on a Premium account, so the
+      // button cannot change a plan, a badge, or anything else on the row.
+      allow update: if isAdmin()
+        && resource.data.plan == 'premium'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cvGrant'])
+        && request.resource.data.cvGrant is bool;
+      allow write: if false;
+    }
+
+    // CVs: the profile half is readable by verified Premium / Premium Plus companies, by the
+    // admin, and by the candidate who owns it. The phone, email and file name live in
+    // cvs_private with the same audience, so a public read can never pick up a phone number.
+    // Uploading needs only a signed-in account while subscriptions are paused (was: a paid
+    // plan; put paidPlan() back in the two creates below to restore it). Browsing still needs
+    // verified Premium AND the admin's approval: a new CV is saved with status 'pending' and
+    // only the admin can move it to 'approved' or 'rejected'.
+    function okCv(d) {
+      return d.applicantUid == request.auth.uid
+        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day','dayStart'])
+        && cvFileOk(d.cvUrl, request.auth.uid)
+        && d.hasCv is bool
+        && d.qualOther is string && d.qualOther.size() <= 40
+        && d.name is string && d.name.size() > 1 && d.name.size() <= 80
+        && d.gov is string && d.gov.size() <= 40
+        && d.city is string && d.city.size() <= 60
+        && d.qual is string && d.qual.size() <= 40
+        && d.exp is string && d.exp.size() <= 8
+        && d.role is string && d.role.size() <= 100
+        && d.expText is string && d.expText.size() <= 2000
+        && d.status == 'pending'
+        && d.ts == request.time;
+    }
+    match /cvs/{cvId} {
+      allow read: if isAdmin() || isSelf(resource.data.applicantUid)
+        || (cvAccess() && resource.data.status == 'approved');
+      allow create: if verifiedUser() && okCv(request.resource.data)
+        && dayIncOk('cvDay', 5, request.resource.data);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['approved', 'rejected'];
+      allow delete: if isSelf(resource.data.applicantUid) || isAdmin();
+    }
+    // The private half carries applicantUid too, so the owner is known without reading the
+    // other document. A create is checked against the profile written in the same batch
+    // (getAfter), and a delete needs only the field on the document itself.
+    match /cvs_private/{cvId} {
+      allow read: if isAdmin() || isSelf(resource.data.applicantUid)
+        || (cvAccess() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
+      allow create: if verifiedUser()
+        && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['applicantUid','email','phone','cvName','cvUrl','ts'])
+        && request.resource.data.ts == request.time
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 40
+        && request.resource.data.cvName is string && request.resource.data.cvName.size() <= 200
+        && cvFileOk(request.resource.data.cvUrl, request.auth.uid)
+        && getAfter(/databases/$(database)/documents/cvs/$(cvId)).data.applicantUid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isAdmin() || isSelf(resource.data.applicantUid);
+    }
+
+    // Aggregate counters for the CV page: one document per qualification holding a single
+    // number. Public read, so the page can show totals. A write is accepted only when it is
+    // +1 on the qualification of a CV the same person is creating in the same batch, so no
+    // one can move a counter without submitting a CV, and nothing personal is exposed.
+    match /cv_stats/{qual} {
+      allow read: if true;
+      // A counter can move only when a NEW CV lands with it in the same batch: the CV must not
+      // exist before the batch (!exists) and must exist after it (getAfter), belong to the
+      // caller, and carry this qualification. Without the !exists line, one account holding one
+      // CV could raise the same counter as often as it liked.
+      // RES-2 (9 Dec 2026): the counter is public, so it must not carry the id of a CV document.
+      // The proof that a real, new CV landed in the same batch now lives in cv_stats_private/{qual},
+      // which nobody can read or write from the site; the counter carries only its number. An update
+      // still accepts a counter document that already holds the old 'via' field, so the counters that
+      // are live today keep working until the field is cleared.
+      // The page sends FieldValue.increment, and the rules cannot see a transform in
+      // request.resource.data, so the size of the step is checked on getAfter against get.
+      allow create: if verifiedUser()
+        && request.resource.data.keys().hasOnly(['n'])
+        && getAfter(/databases/$(database)/documents/cv_stats/$(qual)).data.n == 1
+        && cvStatOk(qual);
+      allow update: if verifiedUser()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && getAfter(/databases/$(database)/documents/cv_stats/$(qual)).data.n
+           == get(/databases/$(database)/documents/cv_stats/$(qual)).data.n + 1
+        && cvStatOk(qual);
+      allow write: if isAdmin();
+    }
+
+    // The CV id the counter check needs. Nobody can read it from the site, and it can be written
+    // only as part of a batch that also creates a new CV for that qualification.
+    match /cv_stats_private/{qual} {
+      allow read: if false;
+      allow create, update: if verifiedUser()
+        && request.resource.data.keys().hasOnly(['via'])
+        && cvStatProofOk(qual);
+      allow delete, write: if isAdmin();
+    }
+
+    // PHM-019 (9 Dec 2026): the admin audit trail. Append-only: an admin can add a row and nothing
+    // can change or remove one from the site, so an approval, a rejection, a deletion or a counter
+    // edit always leaves who did it, when, and the value before and after.
+    match /audit/{entryId} {
+      allow read: if isAdmin();
+      // PHM-040 (9 Dec 2026): the poster's own ad leaves a row too. A company posting an ad is not
+      // an admin, so its ad.create row is accepted only in the exact shape the page sends, only
+      // when the same batch creates the ad it names, and only when that ad belongs to the caller.
+      // Every other action stays admin-only.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['actor','action','target','before','after','at'])
+        && request.resource.data.actor == request.auth.uid
+        && request.resource.data.target is string && request.resource.data.target.size() <= 200
+        && request.resource.data.before is string && request.resource.data.before.size() <= 500
+        && request.resource.data.after is string && request.resource.data.after.size() <= 500
+        && request.resource.data.at == request.time
+        && (
+             (isAdmin()
+               && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','ad.create','cv.approve','cv.reject','application.delete','request.delete','counter.cv_stats','company.verify'])
+          || (request.resource.data.action == 'ad.create'
+               && request.resource.data.before == ''
+               && request.resource.data.after == 'pending'
+               && existsAfter(/databases/$(database)/documents/ads/$(request.resource.data.target))
+               && getAfter(/databases/$(database)/documents/ads/$(request.resource.data.target)).data.ownerUid == request.auth.uid)
+          // A company removing its own ad writes the same kind of row. Without this branch the
+          // poster's own delete is refused, because the batch carries a row the trail only
+          // accepted from an admin, and the ad can never be taken down from the site.
+          || (request.resource.data.action == 'ad.delete'
+               && request.resource.data.after == 'deleted'
+               && exists(/databases/$(database)/documents/ads/$(request.resource.data.target))
+               && get(/databases/$(database)/documents/ads/$(request.resource.data.target)).data.ownerUid == request.auth.uid
+               && !existsAfter(/databases/$(database)/documents/ads/$(request.resource.data.target)))
+        );
+      allow update, delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
