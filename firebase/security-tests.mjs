@@ -125,6 +125,8 @@ function adBatch(db, id, data, pending, dayCount, key) {
   b.set(doc(db, 'counters/pendingGlobal'), { count: increment(pending), ad: id }, { merge: true });
   data.dayStart = data.dayStart || dayStartOf(data.day);
   b.set(doc(db, 'counters/adDay_' + (key || data.ownerUid)), { count: increment(dayCount), dayStart: data.dayStart }, { merge: true });
+  b.set(doc(db, 'adCounters/' + id), { uid: data.ownerUid, day: data.day });
+  b.set(doc(db, 'audit/' + id), { actor: data.ownerUid, action: 'ad.create', target: id, before: '', after: 'pending', at: serverTimestamp() });
   b.set(doc(db, 'counters/lastAd_' + (key || data.ownerUid)), { ts: serverTimestamp() }, { merge: true });
   return b.commit();
 }
@@ -213,6 +215,8 @@ function adBatchLit(db, id, data, count, key) {
   b.set(doc(db, 'counters/pendingGlobal'), { count: count, ad: id }, { merge: true });
   data.dayStart = data.dayStart || dayStartOf(data.day);
   b.set(doc(db, 'counters/adDay_' + key), { count: increment(1), dayStart: data.dayStart }, { merge: true });
+  b.set(doc(db, 'adCounters/' + id), { uid: data.ownerUid || key, day: data.day });
+  b.set(doc(db, 'audit/' + id), { actor: data.ownerUid || key, action: 'ad.create', target: id, before: '', after: 'pending', at: serverTimestamp() });
   b.set(doc(db, 'counters/lastAd_' + key), { ts: serverTimestamp() }, { merge: true });
   return b.commit();
 }
