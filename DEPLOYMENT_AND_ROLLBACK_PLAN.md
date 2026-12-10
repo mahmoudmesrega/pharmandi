@@ -47,3 +47,26 @@ PHM-034 and PHM-039 in one step. Merge first, deploy second, never the other way
 
 `gh-pages` `1dc85a0` (site 968,954 bytes), rules `03ed54f7…`, Worker `398fedcf…`. Tag them before
 merging so the rollback target has a name.
+
+## Rule, 10 Dec 2026: what goes live is built from the repository
+
+This is a rule for the rest of the remediation, not only for one release.
+
+1. **An artifact that goes live must be built from a commit on this repository.** No page, rules file
+   or Worker bundle may be produced from a working copy, a scratch directory, or a copy of the live
+   page. If the repository does not contain it, it does not deploy.
+2. **The deploy records the commit it came from.** Every deploy states the commit sha, the sha256 and
+   byte size of the artifact, and, for the page, the sha256 and byte size actually served after
+   propagation. Those four values go in the deploy report, not just in the terminal.
+3. **The parse gate runs on the bytes that ship.** `scripts/predeploy-check.mjs` on the built file, and
+   the same parse check against the served bytes once they are live.
+4. **A page that expects rules that are not live does not deploy.** Rules and page deploy together
+   when either depends on the other, and the pair is recorded in one place.
+
+Why it is written here. On 10 Dec 2026 at 12:30 the company card was deployed from
+`/tmp/w6/site/index.html`, a working copy that was never committed. It went live, broke every company
+profile save on the real site, and was rolled back at 12:31. The failure itself had a second cause
+(the page wrote two fields the deployed `users` rule refuses), but the reason an unreviewed page
+reached production at all is this one: the artifact was not the repository's. The same class of gap
+caused the 10 Dec 08:11 outage, and `scripts/check-build-parity.mjs` now measures the build against
+the served page for exactly this reason.
