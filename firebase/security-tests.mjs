@@ -110,12 +110,22 @@ const ad = (over) => Object.assign({
   location: 'Cairo', desc: 'good machine', companyKey: 'acme', day: DAY, ts: serverTimestamp(),
 }, over || {});
 
+// The daily ad counter is counters/adDay_<uid> carrying {count, dayStart}, and the rules compare its
+// dayStart with the ad's own. The suite used to write counters/adDay_<companyKey>_<day> with only a
+// count, which the rules no longer read: getAfter() came back null and the rule raised an evaluation
+// error, so the write was refused for a fixture reason. This keeps the fixtures on the page's shape.
+function dayStartOf(day) {
+  const [y, m, d] = String(day).split('-').map(Number);
+  return Timestamp.fromMillis(Date.UTC(y, m - 1, d));
+}
+
 function adBatch(db, id, data, pending, dayCount, key) {
   const b = writeBatch(db);
   b.set(doc(db, 'ads/' + id), data);
   b.set(doc(db, 'counters/pendingGlobal'), { count: increment(pending), ad: id }, { merge: true });
-  b.set(doc(db, 'counters/adDay_' + (key || data.companyKey) + '_' + data.day), { count: increment(dayCount) }, { merge: true });
-  b.set(doc(db, 'counters/lastAd_' + (key || data.companyKey)), { ts: serverTimestamp() }, { merge: true });
+  data.dayStart = data.dayStart || dayStartOf(data.day);
+  b.set(doc(db, 'counters/adDay_' + (key || data.ownerUid)), { count: increment(dayCount), dayStart: data.dayStart }, { merge: true });
+  b.set(doc(db, 'counters/lastAd_' + (key || data.ownerUid)), { ts: serverTimestamp() }, { merge: true });
   return b.commit();
 }
 
@@ -201,7 +211,8 @@ function adBatchLit(db, id, data, count, key) {
   const b = writeBatch(db);
   b.set(doc(db, 'ads/' + id), data);
   b.set(doc(db, 'counters/pendingGlobal'), { count: count, ad: id }, { merge: true });
-  b.set(doc(db, 'counters/adDay_' + key + '_' + data.day), { count: increment(1) }, { merge: true });
+  data.dayStart = data.dayStart || dayStartOf(data.day);
+  b.set(doc(db, 'counters/adDay_' + key), { count: increment(1), dayStart: data.dayStart }, { merge: true });
   b.set(doc(db, 'counters/lastAd_' + key), { ts: serverTimestamp() }, { merge: true });
   return b.commit();
 }
