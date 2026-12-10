@@ -175,10 +175,10 @@
  </script>
  <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
 +<style id="reg-css">
-+.reg-views{display:inline-flex;align-items:center;border:1px solid #d6dbe9;border-radius:10px;overflow:hidden;background:#fff}
-+.reg-v{display:inline-flex;align-items:center;justify-content:center;width:40px;height:32px;padding:0;border:0;background:#fff;color:#3a4066;font-size:13px;line-height:1;cursor:pointer}
++.reg-views{display:inline-flex;align-items:center;border:1px solid #d6dbe9;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(20,30,70,.06)}
++.reg-v{display:inline-flex;align-items:center;justify-content:center;width:56px;height:45px;padding:0;border:0;background:#fff;color:#3a4066;font-size:13px;line-height:1;cursor:pointer}
 +.reg-v+.reg-v{border-left:1px solid #d6dbe9}
-+.reg-v svg{width:18px;height:18px;display:block}
++.reg-v svg{width:25px;height:25px;display:block}
 +.reg-v.cur{background:#232a52;color:#fff}
 +.reg-grid{display:grid;gap:18px;margin-top:14px}
 +.reg-grid[data-cols="1"]{grid-template-columns:1fr}
