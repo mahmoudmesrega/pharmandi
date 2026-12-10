@@ -8,8 +8,9 @@
 //                X-File-Name, Content-Type) -> { ok, key, url }
 //   Requires a signed-in user. CVs land under cv/<uid>/ and count against a daily quota.
 // GET  /file/photo|logo/<key>  -> public (listing images).
-// GET  /file/cv/<uid>/<key>    -> the uploader, an admin, or a verified company on Premium /
-//                                 Premium Plus (accounts/{uid}: verified true + plan premium|plus).
+// GET  /file/cv/<uid>/<key>    -> the uploader, an admin, or a company with CV access
+//                                 (accounts/{uid}: verified true AND cvGrant true; the plan never
+//                                 opens a CV by itself), and only once that CV is approved.
 // DELETE /file/cv/<uid>/<key>  -> the uploader or an admin. Removes the stored file, so a
 //                                 candidate who removes their CV removes the file too.
 // CV upload: subscriptions are paused (Mahmoud's decision, 6 December 2026), so any signed-in
@@ -135,29 +136,26 @@ async function isAdmin(user) {
   return r.ok;
 }
 
-async function isPremiumCompany(user) {
-  if (!user) return false;
+// CV access, the same test the Firestore rules make (owner rule, 10 Dec 2026): the owner opens CVs
+// himself, per company, with the control that writes accounts/<uid>.cvGrant. The plan never opens a
+// CV by itself, not even Premium Plus, and the company must also be verified, in the accounts row
+// and in its own token. The badge only shows the plan.
+//
+// The deployed script before this change opened CVs on premium OR plus OR a grant, which let a paid
+// company read every approved CV, email, phone and file address, without the owner opening
+// anything. This is the correction, and it has to match the Firestore rules byte for byte in
+// meaning: one layer wider than the other leaves the file open.
+async function cvAccess(user) {
+  if (!user || !user.emailVerified) return false;
   const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/accounts/${user.uid}`, {
     headers: { Authorization: 'Bearer ' + user.token },
   });
   if (!r.ok) return false;
   const j = await r.json().catch(() => ({}));
   const f = j.fields || {};
-  const plan = f.plan && f.plan.stringValue;
-  const verified = f.verified && f.verified.booleanValue;
-  return verified === true && (plan === 'premium' || plan === 'plus');
-}
-
-// A company verified by Pharmandi. Subscriptions are paused, so no plan is required.
-async function isVerifiedCompany(user) {
-  if (!user) return false;
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/accounts/${user.uid}`, {
-    headers: { Authorization: 'Bearer ' + user.token },
-  });
-  if (!r.ok) return false;
-  const j = await r.json().catch(() => ({}));
-  const f = j.fields || {};
-  return f.verified && f.verified.booleanValue === true;
+  const verified = f.verified && f.verified.booleanValue === true;
+  const grant = f.cvGrant && f.cvGrant.booleanValue === true;
+  return verified === true && grant === true;
 }
 
 // True only when the CV record that points at this file has been approved. The lookup runs with
@@ -359,8 +357,8 @@ export default {
         const owner = key.split('/')[1];
         if (!user) return json({ ok: false, error: 'not allowed' }, 403);
         if (user.uid !== owner && !(await isAdmin(user))) {
-          // A verified company may open a CV file only once that CV has been approved.
-          if (!(await isVerifiedCompany(user))) return json({ ok: false, error: 'not allowed' }, 403);
+          // A company may open a CV file only when it has CV access and that CV is approved.
+          if (!(await cvAccess(user))) return json({ ok: false, error: 'not allowed' }, 403);
           if (!(await cvApprovedFor(user, `${url.origin}/file/${key}`))) return json({ ok: false, error: 'not allowed' }, 403);
         }
       }

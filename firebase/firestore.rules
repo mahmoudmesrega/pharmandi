@@ -436,19 +436,17 @@ service cloud.firestore {
     // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
     // (ads, quotes, the supplier directory) are untouched by the tighter CV gate.
     function cvAccess() {
-      // Owner rule (10 Dec 2026, changed twice that day; this is the current one): Premium and
-      // Premium Plus both open the CVs by themselves. Basic does not, and he opens it per company
-      // with the control in the admin panel, which writes accounts/<uid>.cvGrant. The grant counts
-      // on any row because the admin may set it anywhere; it is harmless on the higher plans. The
-      // badge is a display of the plan, never the access test.
-      return signedIn()
+      // Owner rule (10 Dec 2026, his words): a company subscribed to Premium only does not get the
+      // CVs. He opens CV visibility himself, per company, with the control in the admin panel that
+      // writes accounts/<uid>.cvGrant, and it is not automatic with any subscription. So the grant
+      // is the whole access test and the plan is never one, and the company must also be verified,
+      // in the row and in its own token. The badge only displays the plan.
+      return verifiedUser()
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
-        && (
-             acctDoc(request.auth.uid).get('plan', '') == 'premium'
-          || acctDoc(request.auth.uid).get('plan', '') == 'plus'
-          || acctDoc(request.auth.uid).get('cvGrant', false) == true
-        );
+        && acctDoc(request.auth.uid).get('verified', false) == true
+        && acctDoc(request.auth.uid).get('cvGrant', false) == true;
     }
+
     // Public company cards (10 Dec 2026): the Companies section shows the registered companies to
     // visitors, so this collection holds the display copy only - name, country, city and the plan
     // badge. The CV flag and the verification state never live here; they stay on the private
