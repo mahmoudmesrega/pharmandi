@@ -4875,7 +4875,12 @@ function cvViewer(){
   // admin does not need to be a verified company. The rules still decide every read, so a
   // non-admin who flipped this flag in the console would get a refused query and no records.
   var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
-  return {ok:(!!a.verified)||admin, plan:a.plan, company:a.company, admin:admin};
+  // Owner decision (10 Dec 2026): the CV list is for badged companies only. Basic gets nothing, and
+  // during the trial an unbadged company may not open a CV even when it is verified. The badge is a
+  // field on the account row that Pharmandi grants; the rules enforce the same test, so this gate
+  // only decides what to draw, never what a refused query can return.
+  var badged=!!a.cvBadge;
+  return {ok:(!!a.verified&&badged)||admin, plan:a.plan, company:a.company, admin:admin, badged:badged};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';
