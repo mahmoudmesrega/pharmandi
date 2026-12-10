@@ -188,17 +188,31 @@ service cloud.firestore {
     // Per-account daily counters (PHM caps, 8 Dec 2026): the record and its counter are written in
     // one batch, so the cap is enforced on the same atomic write and two parallel creates cannot
     // both pass. Counters live at counters/<prefix>_<uid>_<YYYY-MM-DD>.
+    // PH-05 (10 Dec 2026): the counter key used to end in a date string the poster chose. A poster
+    // could send a different string on every write and get a fresh counter each time, so the cap
+    // never bound anything. The key now ends in the window's own millisecond value, which is not a
+    // string anyone can pick: it must be an exact UTC midnight and it must contain request.time.
     function ownDayCounter(cid) {
       let parts = cid.split('_');
+      let ms = (parts.size() == 3 && parts[2].matches('[0-9]+')) ? int(parts[2]) : 0;
       return parts.size() == 3
         && (parts[0] == 'planDay' || parts[0] == 'appDay' || parts[0] == 'cvDay' || parts[0] == 'reqDay')
         && parts[1] == request.auth.uid
-        && parts[2].matches('[0-9]{4}-[0-9]{2}-[0-9]{2}');
+        && ms > 0
+        && ms % 86400000 == 0
+        && request.time.toMillis() >= ms
+        && request.time.toMillis() < ms + 86400000;
     }
     function dayIncOk(prefix, cap, d) {
-      let p = /databases/$(database)/documents/counters/$(prefix + '_' + request.auth.uid + '_' + d.day);
+      // PH-05: the window is proved from the record's own dayStart (the same proof ads already use)
+      // instead of being read out of a day string, and the counter is named after that window.
+      let ms = d.dayStart is timestamp ? d.dayStart.toMillis() : 0;
+      let p = /databases/$(database)/documents/counters/$(prefix + '_' + request.auth.uid + '_' + string(ms));
       let before = exists(p) ? get(p).data.get('count', 0) : 0;
-      return d.day is string && d.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+      return d.dayStart is timestamp
+        && ms % 86400000 == 0
+        && request.time >= d.dayStart
+        && request.time < d.dayStart + duration.value(24, 'h')
         && getAfter(p).data.get('count', 0) == before + 1
         && getAfter(p).data.get('count', 0) <= cap;
     }
@@ -306,7 +320,7 @@ service cloud.firestore {
       allow read: if isSelf(resource.data.applicantUid) || isAdmin();
       allow create: if verifiedUser()
         && request.resource.data.applicantUid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['applicantUid','applicantName','applicantEmail','job','co','cv','cvUrl','ts','day'])
+        && request.resource.data.keys().hasOnly(['applicantUid','applicantName','applicantEmail','job','co','cv','cvUrl','ts','day','dayStart'])
         && request.resource.data.ts == request.time
         && request.resource.data.job is string && request.resource.data.job.size() <= 160
         && request.resource.data.co is string && request.resource.data.co.size() <= 160
@@ -328,7 +342,7 @@ service cloud.firestore {
       // in total characters, so a request cannot be used as a place to park a large document.
       allow create: if verifiedUser()
         && request.resource.data.requesterUid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['requesterUid','requesterName','requesterEmail','items','ts','day'])
+        && request.resource.data.keys().hasOnly(['requesterUid','requesterName','requesterEmail','items','ts','day','dayStart'])
         && request.resource.data.ts == request.time
         && request.resource.data.items is list && request.resource.data.items.size() <= 50
         && request.resource.data.requesterName is string && request.resource.data.requesterName.size() <= 80
@@ -341,7 +355,7 @@ service cloud.firestore {
     // Subscription requests (deployed 2026-12-06): a signed-in user asks for a plan. No payment is taken on the site.
     match /plan_requests/{reqId} {
       function okPlan(d) {
-        return d.keys().hasOnly(['plan','planName','name','company','email','phone','note','status','ts','requesterUid','day'])
+        return d.keys().hasOnly(['plan','planName','name','company','email','phone','note','status','ts','requesterUid','day','dayStart'])
           && d.plan in ['basic','premium','plus']
           && d.status == 'new'
           && d.requesterUid == request.auth.uid
@@ -455,7 +469,7 @@ service cloud.firestore {
     // only the admin can move it to 'approved' or 'rejected'.
     function okCv(d) {
       return d.applicantUid == request.auth.uid
-        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day'])
+        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day','dayStart'])
         && cvFileOk(d.cvUrl, request.auth.uid)
         && d.hasCv is bool
         && d.qualOther is string && d.qualOther.size() <= 40
