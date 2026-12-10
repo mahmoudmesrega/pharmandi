@@ -1195,6 +1195,27 @@
   header.top{background:linear-gradient(135deg,#212263 0%,#2c3190 55%,#3c41a9 100%)}
   header.top nav.main{background:transparent}
   @media (max-width:760px){ header.top nav.main{background:#2c3190;padding:50px 16px 16px} }
+  /* PH-28 (10 Dec 2026): the row of links needs about 900 px at its smallest type, and between 761 and
+     1100 px it was clipped with no sideways scroller and no menu button, so Subscriptions and Admin
+     could not be reached at 768 px at all. In that band the menu button and the dropdown the phone
+     layout already uses take over. Below 760 px and above 1100 px nothing changes. */
+  @media (min-width:761px) and (max-width:1100px){
+    header.top .wrap{position:relative}
+    .burger{display:grid;place-items:center}
+    /* The menu button needs 44 px the topbar did not have: at 768 px the actions already ran 32 px
+       past the edge and the Sign in button was cut. The search box drops to its own row here, the
+       same way it already does below 760 px. */
+    header.top .topbar{flex-wrap:wrap}
+    header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
+    /* The news band that follows the topbar paints over the top of this panel, so the links start
+       below it: 43 px of ticker plus the 14 px the links need, the same clearance the phone layout
+       uses below 760 px. */
+    header.top nav.main{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;
+      gap:2px;padding:57px 16px 16px;background:#2c3190;border-bottom:1px solid rgba(255,255,255,.18);
+      max-height:calc(100vh - 64px);overflow-y:auto;box-shadow:0 14px 28px rgba(6,14,36,.3)}
+    header.top nav.main.open{display:flex}
+    header.top nav.main a{padding:12px 10px;font-size:.95rem}
+  }
   header.top .wordmark span{color:#b9c0f5}
   header.top nav.main a.cur{background:#fff;color:#212263}
   header.top .searchbox .btn{background:#212263;border-color:#212263}
@@ -4672,7 +4693,13 @@ function postWaitingHtml(){
    press then hits the one-a-minute rule and reads as a refusal. Three things now: a banner fed by
    the connection state Firestore itself reports, a send that refuses to start while we know we are
    offline, and a submit button that cannot be pressed twice. */
-var PMNET={seen:false,off:false,fromCache:true};
+/* PH-27 (10 Dec 2026): PMNET.fromCache started true, so the first snapshot of every cold load - which
+   always comes from the local cache - turned the offline banner on while the connection was fine. A
+   cached read now counts for nothing on its own: the banner follows navigator.onLine and the online
+   and offline events, and a cache-only snapshot only counts once the server has stayed silent for
+   PMNET_GRACE ms. */
+var PMNET={seen:false,off:false,cacheOnly:0,cacheTimer:null};
+var PMNET_GRACE=8000;
 function pmNetBanner(on){
   var b=document.getElementById('pm-net-banner');
   if(!b){ b=document.createElement('div'); b.id='pm-net-banner'; b.setAttribute('role','status'); document.body.appendChild(b); }
@@ -4692,7 +4719,7 @@ function pmNetBanner(on){
 }
 function pmNetEval(){
   if(!PMNET.seen) return;
-  var off=(typeof navigator!=='undefined' && navigator.onLine===false)||PMNET.fromCache;
+  var off=(typeof navigator!=='undefined' && navigator.onLine===false)||PMNET.cacheOnly>0;
   if(off===PMNET.off) return;
   PMNET.off=off; pmNetBanner(off);
 }
@@ -4703,11 +4730,29 @@ function pmNetWatch(){
   // and was swallowed, so the offline banner never worked. It reads the handles the module publishes.
   var F=window.PM_FS||null; if(!F||!F.fs||!F.db) return; var fs=F.fs, db=F.db;
   try{
-    window.addEventListener('offline',function(){ PMNET.seen=true; PMNET.fromCache=true; pmNetEval(); });
-    window.addEventListener('online',function(){ PMNET.fromCache=false; pmNetEval(); });
+    window.addEventListener('offline',function(){ PMNET.seen=true; pmNetEval(); });
+    window.addEventListener('online',function(){
+      PMNET.cacheOnly=0; if(PMNET.cacheTimer){ clearTimeout(PMNET.cacheTimer); PMNET.cacheTimer=null; }
+      PMNET.seen=true; pmNetEval();
+    });
     if(fs.onSnapshotsInSync) fs.onSnapshotsInSync(db,function(){ PMNET.seen=true; pmNetEval(); });
     fs.onSnapshot(fs.doc(db,'cv_stats','pharmacy'),{includeMetadataChanges:true},function(s){
-      PMNET.fromCache=!!(s&&s.metadata&&s.metadata.fromCache); PMNET.seen=true; pmNetEval();
+      PMNET.seen=true;
+      var cached=!!(s&&s.metadata&&s.metadata.fromCache);
+      if(!cached){
+        PMNET.cacheOnly=0;
+        if(PMNET.cacheTimer){ clearTimeout(PMNET.cacheTimer); PMNET.cacheTimer=null; }
+        pmNetEval(); return;
+      }
+      // A cached read is normal at the start of every load. Only a server that stays silent past the
+      // grace window is evidence that this device is cut off.
+      if(!PMNET.cacheTimer && !PMNET.cacheOnly){
+        PMNET.cacheTimer=setTimeout(function(){
+          PMNET.cacheTimer=null;
+          if(typeof navigator!=='undefined' && navigator.onLine===false) return; // the offline event shows it
+          PMNET.cacheOnly=1; pmNetEval();
+        },PMNET_GRACE);
+      }
     },function(){});
   }catch(e){}
 }
