@@ -5242,11 +5242,12 @@ function cvViewer(){
   // any plan including Basic. This gate only decides what to draw; the rules make the same test, so
   // a wrong answer here shows the wrong card but can never return a record the rules refuse.
   var plan=String(a.plan||'basic');
-  // Owner rule (10 Dec 2026, the current one): Premium and Premium Plus open the CVs by themselves,
-  // and the grant he sets in the panel opens them on any plan, Basic included. This is the same
-  // test as cvAccess() in firestore.rules and cvAccess() in the upload Worker, so what the page
-  // draws and what the rules allow cannot drift apart again. The plan badge stays a display only.
-  var open=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
+  // Owner rule (10 Dec 2026, his words): a company subscribed to Premium only does not get the CVs.
+  // He opens CV visibility himself, per company, with the grant in the admin panel, and it is not
+  // automatic with any plan. The same test as cvAccess() in firestore.rules and cvAccess() in the
+  // upload Worker: verified in the account row and in the email, plus the grant. The plan badge
+  // stays a display only. Page-side only; the rules decide every read.
+  var open=(a.verified===true)&&(a.cvGrant===true);
   return {ok:open||admin, plan:a.plan, company:a.company, admin:admin, badged:open};
 }
 function showPlanLock(kind){
