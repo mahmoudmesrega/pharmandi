@@ -2109,8 +2109,11 @@
       <h3 id="vfy-title" data-i18n="vfy_h">Verify your email first</h3>
       <p data-i18n="vfy_p">We sent you a link when you signed up. Open it, then come back and send this again.</p>
       <p class="mini" id="vfy-mail" dir="ltr"></p>
+      <p class="mini" id="vfy-note" style="display:none"></p>
+      <p class="mini" id="vfy-out" style="display:none" data-i18n="vfy_out">Sign in to your account and we will send a fresh verification link.</p>
       <div class="row" style="margin-top:12px">
         <button class="btn" type="button" id="vfy-resend" data-i18n="vfy_btn">Send the link again</button>
+        <button class="btn ghost" type="button" id="vfy-signin" style="display:none" data-i18n="signin">Sign in</button>
         <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
       </div>
       <div class="done-msg" id="vfy-done" style="margin-top:12px"></div>
@@ -5987,7 +5990,9 @@ document.getElementById('email-form').addEventListener('submit',function(e){
   if(BE){
     if(authMode==='signup'){ var nm0=document.getElementById('su-name').value.trim();
       if(pw.length<8){ authMsg('pw_min',false); return; } if(pw!==document.getElementById('pw2').value){ authMsg('pw_mismatch',false); return; }
-      BE.signUp(nm0,em,pw).catch(beErr); }
+      BE.signUp(nm0,em,pw).then(function(r){
+        if(r && r.sendErr){ if(typeof console!=='undefined'&&console.warn) console.warn('verification send failed',r.sendErr&&r.sendErr.code); vfyState('vfy_fail'); }
+      }).catch(beErr); }
     else BE.signIn(em,pw).catch(beErr);
     return; }
   if(authMode==='signup'){
@@ -6155,23 +6160,78 @@ function beLoadAds(){
 }
 // Posting needs a confirmed email (rules: verifiedUser). Say so plainly instead of letting the
 // write fail with a generic error, and offer to send the link again.
+/* PH-29 / PH-31 (10 Dec 2026). Before this there was one door to the verification mail: a protected
+   write from a signed-in unverified account. A person who came back from an expired or already-used
+   link had no way in at all, and the signup send failed silently. Now the dialog has three states -
+   signed out, signed in, and the answer from a verification link landing on our own domain - and the
+   resend carries a cooldown so a stuck person cannot hammer Firebase's sender. */
+var VFY_COOL=0, VFY_TICK=null;
+function vfyState(noteKey){
+  var d=document.getElementById('vfy-dlg'); if(!d) return;
+  var signedIn=!!(ACCT && ACCT.email && BE && BE.uid && BE.uid());
+  var mail=document.getElementById('vfy-mail');
+  if(mail){ mail.textContent=signedIn?(ACCT.email||''):''; mail.style.display=signedIn?'':'none'; }
+  var out=document.getElementById('vfy-out'); if(out) out.style.display=signedIn?'none':'';
+  var rs=document.getElementById('vfy-resend'); if(rs) rs.style.display=signedIn?'':'none';
+  var sg=document.getElementById('vfy-signin'); if(sg) sg.style.display=signedIn?'none':'';
+  var nt=document.getElementById('vfy-note');
+  if(nt){ if(noteKey){ nt.textContent=t(noteKey); nt.style.display='block'; } else { nt.textContent=''; nt.style.display='none'; } }
+  var x=document.getElementById('vfy-done'); if(x && noteKey!=='vfy_ok'){ x.style.display='none'; x.textContent=''; }
+  if(!d.open) d.showModal();
+}
+function vfyCooldown(sec){
+  var b=document.getElementById('vfy-resend'); if(!b) return;
+  var lab=b.getAttribute('data-lbl')||b.textContent;
+  b.setAttribute('data-lbl',lab);
+  VFY_COOL=sec; b.disabled=true;
+  if(VFY_TICK) clearInterval(VFY_TICK);
+  var paint=function(){
+    b.textContent = VFY_COOL>0 ? lab+' \u00b7 '+VFY_COOL+'s' : lab;
+    if(VFY_COOL<=0){ b.disabled=false; if(VFY_TICK){ clearInterval(VFY_TICK); VFY_TICK=null; } }
+  };
+  paint();
+  VFY_TICK=setInterval(function(){ VFY_COOL--; paint(); },1000);
+}
+function vfySend(){
+  var b=document.getElementById('vfy-resend'), x=document.getElementById('vfy-done');
+  if(!b || b.disabled) return;
+  if(!BE || !BE.resendVerification){ if(x){ x.textContent=t('vfy_err'); x.style.display='block'; } return; }
+  b.disabled=true;
+  BE.resendVerification().then(function(){
+    if(x){ x.textContent=t('vfy_sent'); x.style.display='block'; }
+    vfyCooldown(60);
+  }).catch(function(e){
+    if(x){ x.textContent=t('vfy_err')+(e&&e.code?' ('+e.code+')':''); x.style.display='block'; }
+    b.disabled=false;
+  });
+}
+function vfyRoute(){
+  var h=(location.hash||'').replace(/^#/,'');
+  if(h==='verify'){ vfyState(''); return; }
+  if(h!=='verified') return;
+  if(!BE || !BE.uid || !BE.uid()){ vfyState(''); return; }
+  vfyState('');
+  BE.reloadUser().then(function(r){
+    if(r && r.emailVerified){ if(ACCT) ACCT.verified=true; return BE.freshToken().then(function(){ return 'ok'; }); }
+    return 'pending';
+  }).then(function(res){
+    if(res==='ok'){
+      if(ACCT) showAccount(ACCT,false);
+      vfyState('');
+      var x=document.getElementById('vfy-done'); if(x){ x.textContent=t('vfy_ok'); x.style.display='block'; }
+      var rs=document.getElementById('vfy-resend'); if(rs) rs.style.display='none';
+    } else { vfyState('vfy_exp'); }
+  }).catch(function(){ vfyState('vfy_exp'); });
+}
+(function(){
+  var d=document.getElementById('vfy-dlg'); if(!d) return;
+  var b=document.getElementById('vfy-resend'); if(b) b.addEventListener('click',vfySend);
+  var sg=document.getElementById('vfy-signin');
+  if(sg) sg.addEventListener('click', function(){ d.close(); openSignin('signin'); });
+})();
 function needVerifyEmail(){
   if(!ACCT || !BE || ACCT.verified) return false;
-  var d=document.getElementById('vfy-dlg'); if(!d) return false;
-  var mail=document.getElementById('vfy-mail'); if(mail) mail.textContent=ACCT.email||'';
-  var done=document.getElementById('vfy-done'); if(done){ done.style.display='none'; done.textContent=''; }
-  var b=document.getElementById('vfy-resend');
-  if(b && !b.__wired){
-    b.__wired=1;
-    b.addEventListener('click', function(){
-      var self=b; self.disabled=true;
-      var pr=(BE&&BE.resendVerification)?BE.resendVerification():Promise.reject(new Error('no be'));
-      pr.then(function(){ var x=document.getElementById('vfy-done'); x.textContent=t('vfy_sent'); x.style.display='block'; self.disabled=false; })
-        .catch(function(){ var x=document.getElementById('vfy-done'); x.textContent=t('vfy_err'); x.style.display='block'; self.disabled=false; });
-    });
-  }
-  if(!d.open) d.showModal();
-  return true;
+  vfyState(''); return true;
 }
 function onBeAuth(u){
   if(!u){ ownerMode=false; if(ACCT) uiSignOut(); beLoadAds(); return; }
@@ -6513,6 +6573,17 @@ if(I18N.de) Object.assign(I18N.de,{"mkt_empty": "Noch nichts gelistet. Maschinen
   "jobs_empty": "Noch nichts gelistet. Stellen erscheinen hier, sobald sie eingetragen sind."});
 Object.assign(I18N.en,{"sup_empty": "Nothing listed here yet. Use \u201cAdd your item\u201d and yours shows up here."});
 Object.assign(I18N.ar,{"sup_empty": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0633\u062a\u0644\u0632\u0645\u0627\u062a \u0645\u0636\u0627\u0641\u0629 \u0628\u0639\u062f. \u0627\u0633\u062a\u062e\u062f\u0645 \u0632\u0631 \u00ab\u0623\u0636\u0641 \u0645\u0646\u062a\u062c\u0643\u00bb \u0644\u0639\u0631\u0636 \u0645\u0646\u062a\u062c\u0643."});
+/* PH-29 / PH-31 (10 Dec 2026): the verification dialog's own words. Other locales fall back to English. */
+Object.assign(I18N.en,{
+  vfy_out:"Sign in to your account and we will send a fresh verification link.",
+  vfy_exp:"That link has expired or was already used. A verification link works once and lasts about an hour. Send a fresh one below.",
+  vfy_ok:"Your email is verified. You can carry on.",
+  vfy_fail:"Your account was created, but the verification email could not be sent. Press the button to try again."});
+Object.assign(I18N.ar,{
+  vfy_out:"\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643 \u0648\u0625\u062d\u0646\u0627 \u0647\u0646\u0628\u0639\u062a\u0644\u0643 \u0644\u064a\u0646\u0643 \u062a\u062d\u0642\u0642 \u062c\u062f\u064a\u062f.",
+  vfy_exp:"\u0627\u0644\u0644\u064a\u0646\u0643 \u062f\u0647 \u0627\u0646\u062a\u0647\u062a \u0635\u0644\u0627\u062d\u064a\u062a\u0647 \u0623\u0648 \u0627\u062a\u0633\u062a\u062e\u062f\u0645 \u0642\u0628\u0644 \u0643\u062f\u0647. \u0627\u0644\u0644\u064a\u0646\u0643 \u0628\u064a\u0634\u062a\u063a\u0644 \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629 \u0648\u0635\u0644\u0627\u062d\u064a\u062a\u0647 \u0633\u0627\u0639\u0629 \u062a\u0642\u0631\u064a\u0628\u064b\u0627. \u0627\u0628\u0639\u062a \u0648\u0627\u062d\u062f \u062c\u062f\u064a\u062f \u0645\u0646 \u062a\u062d\u062a.",
+  vfy_ok:"\u0625\u064a\u0645\u064a\u0644\u0643 \u0627\u062a\u0623\u0643\u062f. \u062a\u0642\u062f\u0631 \u062a\u0643\u0645\u0644.",
+  vfy_fail:"\u062d\u0633\u0627\u0628\u0643 \u0627\u062a\u0639\u0645\u0644\u060c \u0628\u0633 \u0625\u064a\u0645\u064a\u0644 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0627\u0628\u0639\u062a\u0634. \u062f\u0648\u0633 \u0639\u0644\u0649 \u0627\u0644\u0632\u0631\u0627\u0631 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a."});
 if(I18N.de) Object.assign(I18N.de,{"sup_empty": "Noch nichts gelistet. \u00dcber \u201eArtikel hinzuf\u00fcgen\u201c erscheint Ihr Angebot hier."});
 Object.assign(I18N.en,{"buy_p_agent": "Buying goes through the company's agent in your country. Here is exactly how it works:", "buy1_agent": "Open the agent's page for this model."});
 Object.assign(I18N.ar,{"buy_agent_h": "\u0645\u0646 \u0623\u064a\u0646 \u062a\u0634\u062a\u0631\u064a",
@@ -6548,6 +6619,7 @@ Object.assign(I18N.ru,{nav_home:"Главная"});
 var lastView=null;
 function showView(){
   var v=currentView();
+  vfyRoute();
   var no=document.getElementById('nav-owner'); if(no) no.style.display=ownerMode?'':'none';
   if(v==='owner'){ renderApprovals(); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
   var kids=document.querySelectorAll('#top > [data-view]');
@@ -6591,10 +6663,17 @@ showView();
     token:function(){ return auth.currentUser?auth.currentUser.getIdToken():Promise.resolve(null); },
     signUp:async function(name,email,pw){ var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
       await fs.setDoc(fs.doc(db,'users',c.user.uid),{name:name,email:email,phone:'',company:'',created:Date.now()});
-      if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user); }catch(e){} } return c.user; },
+      /* PH-29 (10 Dec 2026): this was try{ await send }catch(e){} - a refused send was invisible to the
+         person and to us. The error goes back to the caller, which says so plainly and opens the resend,
+         and the continue URL lands a verified person on our own domain instead of Firebase's page. */
+      var sendErr=null;
+      if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user,{url:'https://pharmandi.com/#verified'}); }catch(e){ sendErr=e; } }
+      return {user:c.user,sendErr:sendErr}; },
     signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
     google:function(){ return au.signInWithPopup(auth,new au.GoogleAuthProvider()); },
-    reset:function(e){ return au.sendPasswordResetEmail(auth,e); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser):Promise.reject(new Error('no user')); },
+    reset:function(e){ return au.sendPasswordResetEmail(auth,e); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
+    reloadUser:function(){ var u=auth.currentUser; if(!u) return Promise.resolve(null); return u.reload().then(function(){ return {uid:u.uid,emailVerified:u.emailVerified===true}; }); },
+    freshToken:function(){ var u=auth.currentUser; return u?u.getIdToken(true):Promise.resolve(null); },
     signOut:function(){ return au.signOut(auth); },
     isAdmin:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'admins',uid)); return d.exists()&&auth.currentUser&&auth.currentUser.emailVerified===true; }catch(e){ return false; } },
     getProfile:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid)); return d.exists()?d.data():{}; },
