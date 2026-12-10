@@ -5194,7 +5194,10 @@ function cvViewer(){
   // and the grant he sets in the panel opens them on any plan, Basic included. This is the same
   // test as cvAccess() in firestore.rules and cvAccess() in the upload Worker, so what the page
   // draws and what the rules allow cannot drift apart again. The plan badge stays a display only.
-  var open=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
+  // PH-25 (10 Dec 2026): the rules now require a verified company as well as the plan or the grant,
+  // so this test carries the same condition. A wrong answer here only draws the wrong card; the
+  // rules still refuse the read.
+  var open=(a.verified===true)&&((plan==='premium')||(plan==='plus')||(a.cvGrant===true));
   return {ok:open||admin, plan:a.plan, company:a.company, admin:admin, badged:open};
 }
 function showPlanLock(kind){
