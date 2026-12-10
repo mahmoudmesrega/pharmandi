@@ -4594,15 +4594,22 @@ function openAdView(id){
 function renderCvAccess(){
   var wrap=document.getElementById('cv-access-list'); if(!wrap) return;
   if(!BE || !ownerMode) return;
-  BE.loadAccounts().then(function(list){
+  // PH-33 (10 Dec 2026): each row also says whether that company's card is in the public directory,
+  // with one control to change it, plus one action that lists the cards the site already shows.
+  Promise.all([BE.loadAccounts(), (BE.cardsAll?BE.cardsAll():Promise.resolve([]))]).then(function(res){
+    var list=res[0]||[], cards=res[1]||[];
+    var byId={}; cards.forEach(function(c){ byId[String(c.id)]=c; });
     if(!list.length){ wrap.innerHTML='<p class="mini">'+esc(pick(0,'No company accounts yet.','مفيش حسابات شركات لسه.'))+'</p>'; return; }
-    wrap.innerHTML=list.map(function(a){
+    var head='<div class="cvx-row"><button type="button" class="btn small" id="cvx-list-all">'+
+      esc(pick(0,'List the cards that exist now in the directory','اعرض الكروت الموجودة دلوقتي في الدليل'))+'</button></div>';
+    wrap.innerHTML=head+list.map(function(a){
       var plan=String(a.plan||'basic');
       // Same test as cvViewer() and the rules: Premium and Premium Plus open by themselves, and the
       // grant opens any plan. The row must not say "CVs closed" for a company the rules let in.
       var open=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
       var chip=plan==='plus'?'cvx-plus':(plan==='premium'?'cvx-premium':'cvx-basic');
       var label=plan==='plus'?'Premium Plus':(plan==='premium'?'Premium':'Basic');
+      var card=byId[String(a.id)]; var listed=!!(card && card.listed===true);
       return '<div class="cvx-row">'+
         '<div class="cvx-name">'+esc(a.company||a.name||a.id)+'</div>'+
         '<span class="cvx-chip '+chip+'">'+esc(label)+'</span>'+
@@ -4610,10 +4617,27 @@ function renderCvAccess(){
         ((plan!=='premium'&&plan!=='plus'&&a.cvGrant!==true)
           ? '<button type="button" class="btn small" data-grant="'+esc(a.id)+'">Open CVs for this company</button>'
           : '')+
+        '<button type="button" class="btn small" data-list="'+esc(a.id)+'" data-on="'+(listed?'0':'1')+'">'+
+          (listed?esc(pick(0,'Hide from the directory','شيلها من الدليل'))
+                 :esc(pick(0,'Show in the directory','اعرضها في الدليل')))+'</button>'+
         '</div>';
     }).join('');
     [].forEach.call(wrap.querySelectorAll('[data-grant]'),function(b){
       b.addEventListener('click', function(){ grantCvAccess(this.getAttribute('data-grant')); });
+    });
+    [].forEach.call(wrap.querySelectorAll('[data-list]'),function(b){
+      b.addEventListener('click', function(){ var uid=this.getAttribute('data-list'), on=this.getAttribute('data-on')==='1';
+        var self=this; self.disabled=true;
+        BE.setListed(uid,on).then(function(){ renderCvAccess(); }).catch(function(e){ self.disabled=false;
+          alert(pick(0,'Could not change the directory entry. ','مش قادر أغيّر حالة الدليل. ')+(e&&e.message?e.message:'')); });
+      });
+    });
+    var all=document.getElementById('cvx-list-all');
+    if(all) all.addEventListener('click', function(){
+      if(!confirm(pick(0,'List every company card that exists now in the public directory?','أعرض كل كروت الشركات الموجودة في الدليل العام؟'))) return;
+      all.disabled=true;
+      BE.listEveryCard().then(function(){ renderCvAccess(); }).catch(function(e){ all.disabled=false;
+        alert(pick(0,'Could not update the directory. ','مش قادر أحدّث الدليل. ')+(e&&e.message?e.message:'')); });
     });
   }).catch(function(){});
 }
@@ -6674,6 +6698,8 @@ showView();
     window.PM_FS={fs:fs,db:db}; try{ pmNetWatch(); }catch(e){}
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
+  // PH-33 (10 Dec 2026): the directory query carries no orderBy, so the page sorts the cards itself.
+  function sortCards(list){ return (list||[]).slice().sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||'')); }); }
   window.BE={
     onAuth:function(cb){ return au.onAuthStateChanged(auth,cb); },
     uid:function(){ return auth.currentUser&&auth.currentUser.uid; },
@@ -6712,9 +6738,26 @@ showView();
       var ref=fs.doc(db,'companyCards',String(uid)); var cur=await fs.getDoc(ref);
       if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
       else { await fs.setDoc(ref,data,{merge:true}); } }catch(e){} },
-    listCards:async function(){ try{ return rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.orderBy('name')))); }catch(e){ return []; } },
+    // PH-33 (10 Dec 2026): the public directory asks for the cards the admin has listed, so an
+    // unlisted card is never sent to a visitor. Sorted here rather than in the query, because a
+    // where plus an orderBy on another field would need a composite index.
+    listCards:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true))))); }catch(e){ return []; } },
     // The directory listens instead of asking once, so a cached snapshot is corrected by the server's own answer.
-    watchCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards'),fs.orderBy('name')),function(s){ cb(rows(s), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
+    watchCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true)),function(s){ cb(sortCards(rows(s)), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
+    // PH-33: the admin's own list of every card, listed or not, so the panel can show and change the
+    // directory state of each company. The rules let an admin list the whole collection.
+    cardsAll:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.collection(db,'companyCards')))); }catch(e){ return []; } },
+    setListed:async function(uid,on){ var b=fs.writeBatch(db);
+      b.update(fs.doc(db,'companyCards',String(uid)),{listed:(on===false)?false:true});
+      BE.auditAppend(b,'company.list',String(uid),(on===false)?'listed':'unlisted',(on===false)?'unlisted':'listed');
+      return b.commit(); },
+    // One action to bring the cards that exist today into the public directory, so the narrowing
+    // does not empty a directory the site already shows.
+    listEveryCard:async function(){ var all=await BE.cardsAll(); var todo=all.filter(function(c){ return c.listed!==true; });
+      if(!todo.length) return 0; var b=fs.writeBatch(db);
+      todo.forEach(function(c){ b.update(fs.doc(db,'companyCards',String(c.id)),{listed:true}); });
+      BE.auditAppend(b,'company.list','all','unlisted','listed');
+      await b.commit(); return todo.length; },
     acctRow:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',String(uid))); return d.exists()?d.data():{}; }catch(e){ return {}; } },
     syncCard:async function(uid){ try{ var a=await fs.getDoc(fs.doc(db,'accounts',String(uid))); if(!a.exists()) return;
       var ad=a.data(); await fs.setDoc(fs.doc(db,'companyCards',String(uid)),{plan:String(ad.plan||'free'),ts:Date.now()},{merge:true}); }catch(e){} },
