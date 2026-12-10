@@ -20,7 +20,7 @@ const CV = { name: 'Ahmed Samir', city: 'Shebin', gov: 'Menoufia', qual: 'bachel
 
 await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
-  for (const [uid, plan, extra] of [['plus1', 'plus', {}], ['prem1', 'premium', {}], ['prem2', 'premium', { cvGrant: true }], ['basic1', 'basic', {}]]) {
+  for (const [uid, plan, extra] of [['plus1', 'plus', {}], ['prem1', 'premium', {}], ['prem2', 'premium', { cvGrant: true }], ['basic1', 'basic', {}], ['free1', 'free', {}]]) {
     await setDoc(doc(db, 'accounts', uid), Object.assign({ company: 'Co ' + uid, plan, verified: true }, extra));
   }
   await setDoc(doc(db, 'cvs', 'cv1'), CV);
@@ -39,7 +39,18 @@ await deny('a Premium company without the grant cannot read the phone and email 
 // the admin button: one field, boolean, Premium only
 await allow('the admin opens CVs for a Premium company', () => updateDoc(doc(as('admin1'), 'accounts', 'prem1'), { cvGrant: true }));
 await deny('the admin cannot move the plan with the same button', () => updateDoc(doc(as('admin1'), 'accounts', 'prem1'), { plan: 'plus' }));
-await deny('the admin cannot grant on a Basic account', () => updateDoc(doc(as('admin1'), 'accounts', 'basic1'), { cvGrant: true }));
+// Changed 10 Dec 2026 on the owner's word ("an admin button so that he can make a company see the
+// CVs or not... he checks the company himself"). This case used to assert the opposite - that the
+// admin could not grant on a Basic account - because cvGrant only counted on Premium. It now counts
+// on any plan, so the grant is allowed and the cases below prove it opens the CVs.
+await allow('the admin grants CV access to a Basic account', () => updateDoc(doc(as('admin1'), 'accounts', 'basic1'), { cvGrant: true }));
+await allow('a Basic company with his grant opens an approved CV', () => getDoc(doc(as('basic1'), 'cvs', 'cv1')));
+await allow('and reads the phone and email with it', () => getDoc(doc(as('basic1'), 'cvs_private', 'cv1')));
+await allow('the admin closes it again', () => updateDoc(doc(as('admin1'), 'accounts', 'basic1'), { cvGrant: false }));
+await deny('and the same Basic company is refused once it is closed', () => getDoc(doc(as('basic1'), 'cvs', 'cv1')));
+await deny('a free account without a grant cannot open a CV', () => getDoc(doc(as('free1'), 'cvs', 'cv1')));
+await allow('the admin can grant on a free account too', () => updateDoc(doc(as('admin1'), 'accounts', 'free1'), { cvGrant: true }));
+await allow('and that free account then opens the CV', () => getDoc(doc(as('free1'), 'cvs', 'cv1')));
 await deny('a non-admin cannot grant CV access', () => updateDoc(doc(as('prem1'), 'accounts', 'prem1'), { cvGrant: true }));
 
 await env.cleanup();
