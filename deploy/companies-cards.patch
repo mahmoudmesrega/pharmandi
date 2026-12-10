@@ -1,0 +1,159 @@
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -5866,6 +5866,8 @@
+       '<div class="acct-field"><label for="pf-email">'+t('email')+'</label><input id="pf-email" value="'+esc(ACCT.email)+'" disabled /></div>'+
+       '<div class="acct-field"><label for="pf-phone">'+t('phone')+'</label><input id="pf-phone" type="tel" value="'+esc(u.phone||'')+'" /></div>'+
+       '<div class="acct-field"><label for="pf-co">'+t('company')+'</label><input id="pf-co" value="'+esc(u.company||'')+'" /></div>'+
++      '<div class="acct-field"><label for="pf-country">Country</label><input id="pf-country" value="'+esc(u.country||'')+'" /></div>'+
++      '<div class="acct-field"><label for="pf-city">City</label><input id="pf-city" value="'+esc(u.city||'')+'" /></div>'+
+       '<button class="btn" type="submit" style="width:100%;justify-content:center">'+t('save')+'</button></form><div class="done-msg" id="pf-done" style="margin-top:12px"></div>';
+     body.innerHTML=h;
+     document.getElementById('prof-form').addEventListener('submit',function(e){
+@@ -6336,7 +6338,16 @@
+     signOut:function(){ return au.signOut(auth); },
+     isAdmin:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'admins',uid)); return d.exists()&&auth.currentUser&&auth.currentUser.emailVerified===true; }catch(e){ return false; } },
+     getProfile:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid)); return d.exists()?d.data():{}; },
+-    setProfile:function(uid,o){ var p=fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); if(o&&o.company) p.then(function(){ return BE.ensureAccount(uid,o.company); }).catch(function(){}); return p; },
++    setProfile:function(uid,o){ var p=fs.setDoc(fs.doc(db,'users',uid),o,{merge:true}); if(o&&o.company) p.then(function(){ return BE.ensureAccount(uid,o.company); }).then(function(){ return BE.cardFromProfile(uid,o); }).catch(function(){}); return p; },
++    cardFromProfile:async function(uid,o){ try{ var ce=document.getElementById('pf-country'), ci=document.getElementById('pf-city');
++      var name=(o&&o.company)||'', country=ce?String(ce.value||'').trim():'', city=ci?String(ci.value||'').trim():'';
++      var ref=fs.doc(db,'companyCards',String(uid)); var cur=await fs.getDoc(ref);
++      if(!cur.exists()){ await fs.setDoc(ref,{name:name,country:country,city:city,ts:Date.now()}); }
++      else { await fs.setDoc(ref,{name:name,country:country,city:city},{merge:true}); } }catch(e){} },
++    listCards:async function(){ try{ return rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.orderBy('name')))); }catch(e){ return []; } },
++    acctRow:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',String(uid))); return d.exists()?d.data():{}; }catch(e){ return {}; } },
++    syncCard:async function(uid){ try{ var a=await fs.getDoc(fs.doc(db,'accounts',String(uid))); if(!a.exists()) return;
++      var ad=a.data(); await fs.setDoc(fs.doc(db,'companyCards',String(uid)),{plan:String(ad.plan||'free'),ts:Date.now()},{merge:true}); }catch(e){} },
+     ensureAccount:async function(uid,company){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); if(!d.exists()) await fs.setDoc(fs.doc(db,'accounts',uid),{plan:'free',verified:false,company:company||'',created:Date.now()}); }catch(e){} },
+     getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
+     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
+@@ -6618,5 +6629,129 @@
+ })();
+ </script>
+ <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
++<style id="reg-css">
++.reg-views{display:flex;gap:6px;align-items:center}
++.reg-v{width:34px;height:30px;border:1px solid #d6dbe9;background:#fff;color:#3a4066;border-radius:8px;font-size:13px;line-height:1;cursor:pointer}
++.reg-v.cur{background:#232a52;color:#fff;border-color:#232a52}
++.reg-grid{display:grid;gap:18px;margin-top:14px}
++.reg-grid[data-cols="1"]{grid-template-columns:1fr}
++.reg-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
++.reg-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
++.reg-grid[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
++.reg-card{position:relative;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid #e3e6ef;box-shadow:0 2px 10px rgba(20,30,70,.06)}
++.reg-card h3{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin:0 0 6px;font-size:18px}
++.reg-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
++.reg-card h3 .cvx-chip{flex:0 0 auto}
++.reg-card.adm h3{padding-right:44px}
++.reg-sub{display:block;color:#5a6280;font-size:14px}
++.reg-arrow{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid #d6dbe9;background:#fff;color:#232a52;font-size:14px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(20,30,70,.10)}
++.reg-menu{position:absolute;top:50px;right:12px;width:240px;background:#fff;border:1px solid #dfe3ee;border-radius:12px;box-shadow:0 10px 26px rgba(20,30,70,.18);padding:12px 14px;z-index:20;font-size:14px}
++.reg-menu .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
++.reg-menu .mlab{color:#5a6280}
++.reg-menu .mbtn{border:0;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;background:#2b2f7a;color:#fff;cursor:pointer}
++.reg-menu .mbtn.off{background:#eef0f7;color:#3a4066}
++.reg-menu .ok{color:#0f7a44;font-weight:700}
++.reg-menu .no{color:#b3261e;font-weight:700}
++</style>
++<script>
++/* Registered companies in the Companies section (10 Dec 2026). The directory that used to live there
++   moves into a pane that the HR Emails button on the CVs page opens. */
++(function(){
++  var DIR=false, MENU=null, ROWS={};
++  var COLS=parseInt(localStorage.getItem('pm_reg_cols')||'3',10); if(!(COLS>=1&&COLS<=4)) COLS=3;
++  function esc2(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
++  function badge(p){ return p==='plus'?'<span class="cvx-chip cvx-plus">Premium Plus</span>':(p==='premium'?'<span class="cvx-chip cvx-premium">Premium</span>':''); }
++
++  function pane(){
++    var wrap=document.querySelector('#companies .wrap'); if(!wrap) return null;
++    var reg=document.getElementById('reg-pane'); if(reg) return reg;
++    var dir=document.createElement('div'); dir.id='dir-pane'; dir.style.display='none';
++    while(wrap.firstChild) dir.appendChild(wrap.firstChild);
++    wrap.appendChild(dir);
++    reg=document.createElement('div'); reg.id='reg-pane';
++    reg.innerHTML='<div class="sec-head"><div><h2>Companies</h2><p>Pharmaceutical companies registered on Pharmandi.</p></div>'+
++      '<div class="reg-views" role="group" aria-label="Layout">'+
++      [1,2,3,4].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" aria-label="'+n+' columns">'+n+'</button>';}).join('')+
++      '</div></div><div id="reg-grid" class="reg-grid" data-cols="'+COLS+'"></div>'+
++      '<p class="mini" id="reg-empty" style="display:none">No companies have registered yet.</p>';
++    wrap.insertBefore(reg,dir);
++    reg.querySelectorAll('.reg-v').forEach(function(b){
++      b.addEventListener('click',function(){
++        COLS=parseInt(this.getAttribute('data-cols'),10)||3;
++        localStorage.setItem('pm_reg_cols',String(COLS));
++        reg.querySelectorAll('.reg-v').forEach(function(x){ x.classList.toggle('cur',x===b); });
++        var g=document.getElementById('reg-grid'); if(g) g.setAttribute('data-cols',String(COLS));
++      });
++    });
++    return reg;
++  }
++  function show(){
++    var reg=pane(); if(!reg) return;
++    var d=document.getElementById('dir-pane');
++    reg.style.display=DIR?'none':'';
++    if(d) d.style.display=DIR?'':'none';
++    if(DIR){ if(typeof renderCompanies==='function') renderCompanies(); } else render();
++  }
++  function menuHtml(c){
++    var a=ROWS[c.id]||{}, plus=(c.plan==='plus');
++    var cvs=plus||a.cvGrant===true;
++    return '<div class="reg-menu">'+
++      '<div class="mrow"><span class="mlab">CV access</span><span class="'+(cvs?'ok':'no')+'">'+(cvs?'Open':'Closed')+'</span></div>'+
++      '<div class="mrow"><span class="mlab">Verification</span><span class="'+(a.verified===true?'ok':'no')+'">'+(a.verified===true?'Verified':'Not verified')+'</span></div>'+
++      '<div class="mrow" style="margin-top:4px">'+(plus?'<span class="mlab">Plus opens CVs by itself</span>':
++        '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs':'Open CVs')+'</button>')+
++      '</div></div>';
++  }
++  function render(){
++    var g=document.getElementById('reg-grid'); if(!g) return;
++    var empty=document.getElementById('reg-empty');
++    if(!window.BE||!BE.listCards){ if(empty){empty.style.display='';empty.textContent='Sign-in service unavailable.';} return; }
++    BE.listCards().then(function(list){
++      if(!list.length){ g.innerHTML=''; if(empty) empty.style.display=''; return; }
++      if(empty) empty.style.display='none';
++      var admin=(typeof ownerMode!=='undefined')&&!!ownerMode;
++      g.innerHTML=list.map(function(c){
++        var sub=[c.country,c.city].filter(Boolean).join(' · ');
++        return '<article class="reg-card'+(admin?' adm':'')+'" data-uid="'+esc2(c.id)+'">'+
++          (admin?'<button type="button" class="reg-arrow" data-menu="'+esc2(c.id)+'" aria-label="Company controls">&#9662;</button>':'')+
++          '<h3><span class="reg-nm">'+esc2(c.name||'Company')+'</span>'+badge(c.plan)+'</h3>'+
++          (sub?'<span class="reg-sub">'+esc2(sub)+'</span>':'')+(admin&&MENU===c.id?menuHtml(c):'')+'</article>';
++      }).join('');
++      g.querySelectorAll('[data-menu]').forEach(function(b){
++        b.addEventListener('click',function(){
++          var id=this.getAttribute('data-menu');
++          if(MENU===id){ MENU=null; render(); return; }
++          MENU=id;
++          if(BE.acctRow){ BE.acctRow(id).then(function(a){ ROWS[id]=a||{}; render(); }).catch(function(){ ROWS[id]={}; render(); }); }
++          else render();
++        });
++      });
++      g.querySelectorAll('[data-cv]').forEach(function(b){
++        b.addEventListener('click',function(){
++          var id=this.getAttribute('data-cv'), v=this.getAttribute('data-v')==='1';
++          b.disabled=true;
++          BE.grantCv(id,v).then(function(){ return BE.acctRow?BE.acctRow(id):null; })
++            .then(function(a){ ROWS[id]=a||{}; return BE.syncCard?BE.syncCard(id):null; })
++            .then(function(){ render(); })
++            .catch(function(e){ b.disabled=false; alert('Could not change CV access: '+((e&&(e.code||e.message))||e)); });
++        });
++      });
++    }).catch(function(){ if(empty){ empty.style.display=''; empty.textContent='Could not load companies.'; } });
++  }
++
++  document.addEventListener('click',function(ev){
++    var hr=ev.target.closest&&ev.target.closest('#cv-sq-hr');
++    if(hr){ DIR=true; setTimeout(show,0); return; }
++    var nav=ev.target.closest&&ev.target.closest('nav.main a[href="#companies"]');
++    if(nav){ DIR=false; setTimeout(show,0); }
++  },true);
++
++  var _sv=window.showView;
++  window.showView=function(){ _sv.apply(null,arguments); if(typeof currentView==='function'&&currentView()==='companies') show(); };
++  window.addEventListener('hashchange',function(){ if(typeof currentView==='function'&&currentView()==='companies') show(); });
++  setTimeout(function(){ if(typeof currentView==='function'&&currentView()==='companies') show(); },500);
++})();
++</script>
+ </body>
++
+ </html>
