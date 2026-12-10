@@ -156,7 +156,12 @@ async function cvAccess(user) {
   const f = j.fields || {};
   const plan = f.plan && f.plan.stringValue;
   const grant = f.cvGrant && f.cvGrant.booleanValue === true;
-  return plan === 'plus' || (plan === 'premium' && grant);
+  // Parity with the deployed Firestore rules (cvAccess, lines 438-446): Premium and Premium Plus
+  // open the CVs by themselves, and a grant counts on any row because the admin may set it
+  // anywhere. The Worker used to keep the older test (Plus, or Premium only with a grant), which
+  // refused the file for a Premium company and for a Basic company he had granted, while the
+  // rules let both read the record and its contact details.
+  return plan === 'premium' || plan === 'plus' || grant === true;
 }
 
 // True only when the CV record that points at this file has been approved. The lookup runs with
