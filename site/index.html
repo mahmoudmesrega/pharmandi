@@ -6542,16 +6542,13 @@ showView();
         return fs.getDoc(ref).then(function(d){ if(d.exists()){ BE.idemDone(kind); return ref; } throw e; });
       });
     },
-    addApplication:async function(uid,r){
-      var day=pmDayUTC(), ds=pmDayStart(), st=await BE.dayStep('appDay',uid,ds.ms), id=uid+'_'+st, b=fs.writeBatch(db);
-      b.set(fs.doc(db,'applications',id), Object.assign({},r,{applicantUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
+    addApplication:function(uid,r){
+      var day=pmDayUTC(), ds=pmDayStart(), b=fs.writeBatch(db), ref=fs.doc(db,'applications',BE.idemKey('app'));
+      b.set(ref, Object.assign({},r,{applicantUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
       b.set(fs.doc(db,'counters','appDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
-      return BE.dayCommit(b,'applications',id); },
-    addCv:async function(pub,priv){ var ds=pmDayStart(); var cvUid=(priv&&priv.applicantUid)||'';
-      var st=cvUid?await BE.dayStep('cvDay',cvUid,ds.ms):0;
-      var id=cvUid?(cvUid+'_'+st):fs.doc(fs.collection(db,'cvs')).id;
-      var b=fs.writeBatch(db), ref=fs.doc(db,'cvs',id);
-      pub.day=pmDayUTC(); pub.dayStart=ds.ts; pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp();
+      return BE.idemCommit(b,ref,'app'); },
+    addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs'));
+      var ds=pmDayStart(); pub.day=pmDayUTC(); pub.dayStart=ds.ts; pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp(); var cvUid=(priv&&priv.applicantUid)||'';
       b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv);
       if(cvUid) b.set(fs.doc(db,'counters','cvDay_'+cvUid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       var q=(pub&&pub.qual)||'other';
@@ -6559,7 +6556,7 @@ showView();
       // prove a new CV landed in this batch goes to a document nobody can read from the site.
       b.set(fs.doc(db,'cv_stats',q),{n:fs.increment(1)},{merge:true});
       b.set(fs.doc(db,'cv_stats_private',q),{via:ref.id});
-      return BE.dayCommit(b,'cvs',id); },
+      await b.commit(); return ref.id; },
     getCvStats:async function(){ return rows(await fs.getDocs(fs.collection(db,'cv_stats'))); },
     setCvStats:async function(counts){ var b=fs.writeBatch(db); Object.keys(counts).forEach(function(q){ b.set(fs.doc(db,'cv_stats',q),{n:counts[q]},{merge:true}); }); BE.auditAppend(b,'counter.cv_stats',Object.keys(counts).join(','),'recount',JSON.stringify(counts).slice(0,400)); await b.commit(); },
     listCvs:async function(){ var l=rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('status','==','approved'),fs.limit(100)))); return l.sort(function(a,b){return (b.ts||0)-(a.ts||0);}); },
