@@ -55,6 +55,8 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
   await setDoc(doc(db, 'admins/ADMIN'), { note: 'synthetic admin' });
   await setDoc(doc(db, 'accounts/COMP'), { plan: 'premium', verified: true });
+  // The CV badge (owner decision, 10 Dec 2026): verified alone no longer opens a CV.
+  await setDoc(doc(db, 'accounts/BADGED'), { plan: 'premium', verified: true, cvBadge: true });
   await setDoc(doc(db, 'accounts/COMP2'), { plan: 'premium', verified: false });
   await setDoc(doc(db, 'accounts/BASIC'), { plan: 'basic', verified: true });
   await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
@@ -97,6 +99,7 @@ const dave = env.authenticatedContext('DAVE', { email_verified: true }).firestor
 const aliceUnverified = env.authenticatedContext('ALICE', { email_verified: false }).firestore();
 const bob = env.authenticatedContext('BOB', { email_verified: true }).firestore();
 const comp = env.authenticatedContext('COMP', { email_verified: true }).firestore();
+const compBadged = env.authenticatedContext('BADGED', { email_verified: true }).firestore();
 const compUnverified = env.authenticatedContext('COMP2', { email_verified: true }).firestore();
 const free = env.authenticatedContext('FREE', { email_verified: true }).firestore();
 const admin = env.authenticatedContext('ADMIN', { email_verified: true }).firestore();
@@ -235,7 +238,10 @@ await expectDeny('PHM-029', 'pending counter cannot be pushed above the ceiling 
 await expectDeny('PHM-025', 'anonymous visitor cannot list CVs', () => getDocs(collection(anon, 'cvs')));
 await expectDeny('PHM-025', 'anonymous visitor cannot read the private half of a CV', () => getDoc(doc(anon, 'cvs_private/cv1')));
 await expectDeny('PHM-025', 'unverified company cannot read an approved CV', () => getDoc(doc(compUnverified, 'cvs/cv1')));
-await expectAllow('PHM-025', 'verified premium company can read an approved CV profile', () => getDoc(doc(comp, 'cvs/cv1')));
+await expectDeny('PHM-025', 'verified premium company without the badge cannot read an approved CV', () => getDoc(doc(comp, 'cvs/cv1')));
+await expectAllow('PHM-025', 'badged premium company can read an approved CV profile', () => getDoc(doc(compBadged, 'cvs/cv1')));
+await expectAllow('PHM-025', 'badged premium company can read the contact details of an approved CV', () => getDoc(doc(compBadged, 'cvs_private/cv1')));
+await expectDeny('PHM-025', 'badged premium company cannot read a pending CV profile', () => getDoc(doc(compBadged, 'cvs/cv2')));
 await expectDeny('PHM-025', 'verified premium company cannot read a pending CV', () => getDoc(doc(comp, 'cvs/cv2')));
 await expectDeny('PHM-025', 'verified premium company cannot read contact details of a pending CV', () => getDoc(doc(comp, 'cvs_private/cv2')));
 await expectDeny('PHM-025', 'free account cannot read any CV', () => getDoc(doc(free, 'cvs/cv1')));
