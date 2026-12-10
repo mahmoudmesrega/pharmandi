@@ -406,8 +406,11 @@ service cloud.firestore {
     // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
     // (ads, quotes, the supplier directory) are untouched by the tighter CV gate.
     function badgedCompany() {
-      return verifiedCompany()
-        && acctDoc(request.auth.uid).get('cvBadge', false) == true;
+      // Field name and shape follow PHARMANDI_P0_RULES_CHANGE_SPEC (10 Dec), so the console grant the
+      // owner makes is the one the document describes: accounts/<uid>.badge == true.
+      return signedIn()
+        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        && acctDoc(request.auth.uid).get('badge', false) == true;
     }
     match /accounts/{uid} {
       allow read: if isSelf(uid) || isAdmin();

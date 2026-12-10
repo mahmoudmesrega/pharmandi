@@ -22,7 +22,9 @@ const env = await initializeTestEnvironment({
   firestore: { rules: RULES, host: '127.0.0.1', port: 8085 },
 });
 
-const DAY = '2026-12-09';
+// The rules prove an ad's day against the server clock (PHM-042), so this has to be the day the
+// suite runs. A hardcoded date quietly became "yesterday" and the ad cases failed for that.
+const DAY = new Date().toISOString().slice(0, 10);
 const results = [];
 
 function record(id, name, want, ok, err) {
@@ -56,7 +58,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'admins/ADMIN'), { note: 'synthetic admin' });
   await setDoc(doc(db, 'accounts/COMP'), { plan: 'premium', verified: true });
   // The CV badge (owner decision, 10 Dec 2026): verified alone no longer opens a CV.
-  await setDoc(doc(db, 'accounts/BADGED'), { plan: 'premium', verified: true, cvBadge: true });
+  await setDoc(doc(db, 'accounts/BADGED'), { plan: 'premium', verified: true, badge: true });
   await setDoc(doc(db, 'accounts/COMP2'), { plan: 'premium', verified: false });
   await setDoc(doc(db, 'accounts/BASIC'), { plan: 'basic', verified: true });
   await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
@@ -104,6 +106,12 @@ const compUnverified = env.authenticatedContext('COMP2', { email_verified: true 
 const free = env.authenticatedContext('FREE', { email_verified: true }).firestore();
 const admin = env.authenticatedContext('ADMIN', { email_verified: true }).firestore();
 const adminNoMail = env.authenticatedContext('ADMIN', { email_verified: false }).firestore();
+// Three throwaway accounts for the three ad-posting cases below. gapOk() allows one ad per account
+// per minute, so a case that reused an account which had already posted in the same run would fail
+// on the minute gap, not on the rule it names.
+const ivy = env.authenticatedContext('IVY', { email_verified: true }).firestore();
+const grace = env.authenticatedContext('GRACE', { email_verified: true }).firestore();
+const henry = env.authenticatedContext('HENRY', { email_verified: true }).firestore();
 
 const ad = (over) => Object.assign({
   ownerUid: 'ALICE', status: 'pending', kind: 'machine', title: 'Tablet press', company: 'Acme', contact: 'a@b.c',
@@ -124,7 +132,7 @@ function adBatch(db, id, data, pending, dayCount, key) {
   b.set(doc(db, 'ads/' + id), data);
   b.set(doc(db, 'counters/pendingGlobal'), { count: increment(pending), ad: id }, { merge: true });
   data.dayStart = data.dayStart || dayStartOf(data.day);
-  b.set(doc(db, 'counters/adDay_' + (key || data.ownerUid)), { count: increment(dayCount), dayStart: data.dayStart }, { merge: true });
+  b.set(doc(db, 'counters/adDay_' + (key || data.ownerUid)), { count: dayCount, dayStart: data.dayStart }, { merge: true });
   b.set(doc(db, 'adCounters/' + id), { uid: data.ownerUid, day: data.day });
   b.set(doc(db, 'audit/' + id), { actor: data.ownerUid, action: 'ad.create', target: id, before: '', after: 'pending', at: serverTimestamp() });
   b.set(doc(db, 'counters/lastAd_' + (key || data.ownerUid)), { ts: serverTimestamp() }, { merge: true });
@@ -214,7 +222,7 @@ function adBatchLit(db, id, data, count, key) {
   b.set(doc(db, 'ads/' + id), data);
   b.set(doc(db, 'counters/pendingGlobal'), { count: count, ad: id }, { merge: true });
   data.dayStart = data.dayStart || dayStartOf(data.day);
-  b.set(doc(db, 'counters/adDay_' + key), { count: increment(1), dayStart: data.dayStart }, { merge: true });
+  b.set(doc(db, 'counters/adDay_' + key), { count: 1, dayStart: data.dayStart }, { merge: true });
   b.set(doc(db, 'adCounters/' + id), { uid: data.ownerUid || key, day: data.day });
   b.set(doc(db, 'audit/' + id), { actor: data.ownerUid || key, action: 'ad.create', target: id, before: '', after: 'pending', at: serverTimestamp() });
   b.set(doc(db, 'counters/lastAd_' + key), { ts: serverTimestamp() }, { merge: true });
@@ -225,10 +233,29 @@ function adBatchLit(db, id, data, count, key) {
 // the rule rightly refused it. The pending counter itself is fine with a literal.
 // A second account posts this one: the ads path allows one post per account per minute, so two
 // posts in one run on the same account would collide on that rule, not on the counter.
-await expectAllow('PHM-041', 'posting an ad with literal counters still works', () =>
-  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL' }), 6, 'CAROL'));
-await expectAllow('PHM-041', 'posting an ad with increment counters still works', () =>
-  adBatch(alice, 'n-ok', ad({}), 1, 1, 'ALICE'));
+// One post, in exactly the shape the page commits: a literal count in both counters, the count read
+// from the counter first (the page reads adDay before writing, and a plain user cannot read
+// pendingGlobal, so the read runs with rules off), the ad id named in the pending counter, the
+// poster's own audit row. The increment form and the 60-second refusal are covered by
+// ad-payload.test.mjs, which posts the page's own batch twice against the same rules.
+await expectAllow('PHM-041', 'posting an ad with the page\'s literal counters still works', async () => {
+  let next = 1;
+  await env.withSecurityRulesDisabled(async (c) => {
+    const snap = await getDoc(doc(c.firestore(), 'counters/pendingGlobal'));
+    next = ((snap.exists() && snap.data().count) || 0) + 1;
+  });
+  const data = ad({ ownerUid: 'IVY', dayStart: dayStartOf(DAY) });
+  const b = writeBatch(ivy);
+  b.set(doc(ivy, 'ads/n-ok-lit'), data);
+  b.set(doc(ivy, 'counters/pendingGlobal'), { count: next, ad: 'n-ok-lit' }, { merge: true });
+  b.set(doc(ivy, 'counters/adDay_IVY'), { count: 1, dayStart: data.dayStart }, { merge: true });
+  b.set(doc(ivy, 'adCounters/n-ok-lit'), { uid: 'IVY', day: DAY });
+  b.set(doc(ivy, 'audit/n-ok-lit'), {
+    actor: 'IVY', action: 'ad.create', target: 'n-ok-lit', before: '', after: 'pending', at: serverTimestamp(),
+  });
+  b.set(doc(ivy, 'counters/lastAd_IVY'), { ts: serverTimestamp() }, { merge: true });
+  await b.commit();
+});
 await expectAllow('PHM-041', 'approving a pending ad moves the counter with that ad', async () => {
   const b = writeBatch(admin);
   b.update(doc(admin, 'ads/pend1'), { status: 'published' });
@@ -329,11 +356,12 @@ await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is al
   const payload = {};
   // the page passes the new ad's own id (ref.id) in the ad field
   for (const k of keys) payload[k] = k === 'count' ? increment(1) : 'n-page';
-  const b = writeBatch(dave);
-  b.set(doc(dave, 'ads/n-page'), ad({ ownerUid: 'DAVE' }));
-  b.set(doc(dave, 'counters/pendingGlobal'), payload, { merge: true });
-  b.set(doc(dave, 'counters/adDay_DAVE_' + DAY), { count: increment(1) }, { merge: true });
-  b.set(doc(dave, 'counters/lastAd_DAVE'), { ts: serverTimestamp() }, { merge: true });
+  const b = writeBatch(henry);
+  b.set(doc(henry, 'ads/n-page'), ad({ ownerUid: 'HENRY', dayStart: dayStartOf(DAY) }));
+  b.set(doc(henry, 'counters/pendingGlobal'), payload, { merge: true });
+  // the page's own daily counter: counters/adDay_<uid> carrying {count, dayStart}
+  b.set(doc(henry, 'counters/adDay_HENRY'), { count: 1, dayStart: dayStartOf(DAY) }, { merge: true });
+  b.set(doc(henry, 'counters/lastAd_HENRY'), { ts: serverTimestamp() }, { merge: true });
   await b.commit();
 });
 
