@@ -124,3 +124,30 @@ case from here means the product changed.
   Firestore channel drops, writes land late). Queued as the block after this package, PH-13 first.
 - The 103 per-ID findings, as the second wave.
 - Nothing deployed: no frontend, no rules, no Worker.
+
+## Shipped — 10 Dec 2026, on the owner's تمام
+
+The page and the rules went out in one window, page first. **The page that shipped is not the page
+this document describes.** `origin/main`'s `site/index.html` was behind the live page: gh-pages had
+two commits after `7627c30` (`18142a3`, the CV view cycle and the candidate photo; `8925fba`, which
+took the photo key back out because the live rules rejected it). Deploying the branch page as built
+would have removed the view-cycle button and the Arabic card alignment from the live site. The page
+was therefore merged three ways, with `7627c30`'s `site/index.html` as the base, the branch page as
+ours and `origin/gh-pages:index.html` as theirs: zero conflicts, both change sets present, checked on
+the merged render (the List/بالطول button and the new status line together).
+
+What shipped:
+
+| Half | Identity | Bytes | sha256 |
+| --- | --- | --- | --- |
+| Page | gh-pages `76ae40e00f650bd996d5743be21470b358f981f9`, 230 files (index.html, 33 `co/`, 196 `sup/`) | 1,006,712 | `bd004f2f2f97727bd351f4c706723e76f9cb1c612ccfc1e9f5c54a95dd4cda25` |
+| Served page | `https://pharmandi.com/` after Cloudflare's 491-byte email obfuscation | 1,007,203 | `dbc73ae91799a9e1417a65e606d32e565eb60978a69b1efde2124f33daf85679` |
+| Rules | ruleset `284808f3-54fa-4108-a585-71cbc92b9a3d`, released 2026-12-10T06:11:50Z | 33,385 | `7b852242b3ddadc0658057c4c857a477341ed958544072451829220d27ee0852` |
+
+The hashes in the package messages above (`eae593c1` page, `7b852242` rules) are superseded for the
+page by `bd004f2f`; the rules hash did not move.
+
+Payload-key audit before the first byte: 20 write sites over 9 collections, every payload's keys
+inside a `hasOnly`/`affectedKeys` list of the new ruleset, nothing missing. The candidate status line
+now reads "Approved. Companies that Pharmandi has verified and given the badge can open it." in
+English and Arabic; the CV form notice was not touched.
