@@ -1,5 +1,8 @@
-// The plan gate (owner rule, 10 Dec 2026): Premium Plus opens CVs, plain Premium opens them only with
-// his per-company grant, Basic gets nothing, and the admin's grant button can move exactly one field.
+// The plan gate (owner rule, 10 Dec 2026, changed the same day to its current form): Premium and
+// Premium Plus both open the CVs by themselves, Basic opens only with his per-company grant, and the
+// admin's grant button can move exactly one field.
+// Two cases below used to assert the opposite for plain Premium (no grant, no CVs). They were
+// rewritten when he changed the rule, and the old assertions are recorded here rather than deleted.
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
 import { doc, setDoc, getDoc, updateDoc } from 'firebase/firestore';
@@ -31,10 +34,11 @@ const as = (uid) => env.authenticatedContext(uid, { email: uid + '@x.com', email
 
 await allow('Premium Plus opens an approved CV', () => getDoc(doc(as('plus1'), 'cvs', 'cv1')));
 await allow('Premium with his grant opens an approved CV', () => getDoc(doc(as('prem2'), 'cvs', 'cv1')));
-await deny('Premium without the grant cannot open a CV', () => getDoc(doc(as('prem1'), 'cvs', 'cv1')));
+await allow('Premium opens an approved CV with no grant (was: denied, before the rule changed)', () => getDoc(doc(as('prem1'), 'cvs', 'cv1')));
+await allow('and Premium reads the phone and email with it', () => getDoc(doc(as('prem1'), 'cvs_private', 'cv1')));
 await deny('Basic cannot open a CV', () => getDoc(doc(as('basic1'), 'cvs', 'cv1')));
 await deny('a signed-out visitor cannot open a CV', () => getDoc(doc(env.unauthenticatedContext().firestore(), 'cvs', 'cv1')));
-await deny('a Premium company without the grant cannot read the phone and email either', () => getDoc(doc(as('prem1'), 'cvs_private', 'cv1')));
+
 
 // the admin button: one field, boolean, Premium only
 await allow('the admin opens CVs for a Premium company', () => updateDoc(doc(as('admin1'), 'accounts', 'prem1'), { cvGrant: true }));
