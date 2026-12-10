@@ -17,8 +17,10 @@ const env = await initializeTestEnvironment({
 await env.withSecurityRulesDisabled(async (c) => {
   const d = c.firestore();
   await setDoc(doc(d, 'admins/ADMIN'), { ok: true });
-  // Badged Premium company: may open an approved CV.
-  await setDoc(doc(d, 'accounts/BADGED'), { verified: true, badge: true, plan: 'premium', company: 'Badged Co' });
+  // Premium with his per-company grant: may open an approved CV. The badge alone no longer grants
+  // access (owner rule 10 Dec 2026: Premium Plus opens CVs, plain Premium needs his grant); this
+  // fixture used badge:true until then, which is why cases 1a and 1b changed.
+  await setDoc(doc(d, 'accounts/BADGED'), { verified: true, plan: 'premium', cvGrant: true, company: 'Badged Co' });
   // Verified company with no badge: the trial rule says it may not open a CV.
   await setDoc(doc(d, 'accounts/PLAIN'), { verified: true, company: 'Plain Co' });
   // Basic plan, verified: no access at all.

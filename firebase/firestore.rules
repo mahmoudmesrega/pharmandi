@@ -377,7 +377,23 @@ service cloud.firestore {
     }
 
     // Verified companies list: public read, admin write.
-    match /companies/{key} { allow read: if true; allow write: if isAdmin(); }
+    // Companies are public to read and only the admin writes them. The page has exactly one write
+    // site for this collection, the admin's verify button (site/index.html: BE.verify), which sets
+    // { name, verified:true } and nothing else; no worker and no script in the tree writes it
+    // (enumerated 10 Dec 2026). The key whitelist admits exactly that pair, so a compromised admin
+    // session cannot smuggle other fields in. Delete is unchanged.
+    match /companies/{key} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'verified'])
+        && request.resource.data.name is string
+        && request.resource.data.verified is bool;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified'])
+        && request.resource.data.name is string
+        && request.resource.data.verified is bool;
+      allow delete: if isAdmin();
+    }
 
     // ---- Subscriptions and CVs (deployed 2026-12-05) ----
     // accounts/{uid} holds the plan a user is on: 'free' (the default), 'basic', 'premium' or
