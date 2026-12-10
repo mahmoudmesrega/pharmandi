@@ -10,7 +10,8 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 const sha = (b) => createHash('sha256').update(b).digest('hex').slice(0, 16);
-const git = (...a) => execFileSync('git', a, { encoding: 'buffer' });
+// the served page is over a megabyte, past execFileSync's 1 MB default buffer
+const git = (...a) => execFileSync('git', a, { encoding: 'buffer', maxBuffer: 128 * 1024 * 1024 });
 
 execFileSync('node', ['scripts/build-site.mjs'], { stdio: 'inherit' });
 
