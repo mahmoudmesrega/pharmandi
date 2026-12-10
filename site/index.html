@@ -2107,7 +2107,7 @@
     <div class="dlg-in" style="position:relative">
       <button class="x" data-close aria-label="Close">×</button>
       <h3 id="vfy-title" data-i18n="vfy_h">Verify your email first</h3>
-      <p data-i18n="vfy_p">We sent you a link when you signed up. Open it, then come back and send this again.</p>
+      <p id="vfy-p" data-i18n="vfy_p">We sent you a link when you signed up. Open it, then come back and send this again.</p>
       <p class="mini" id="vfy-mail" dir="ltr"></p>
       <p class="mini" id="vfy-note" style="display:none"></p>
       <p class="mini" id="vfy-out" style="display:none" data-i18n="vfy_out">Sign in to your account and we will send a fresh verification link.</p>
@@ -2830,6 +2830,7 @@ Object.assign(I18N.en,{
   vfy_p:'We sent you a link when you signed up. Open it, then come back and send this again.',
   vfy_btn:'Send the link again',
   vfy_sent:'Link sent. Check your inbox, including the spam folder.',
+  vfy_p_nosend:'Your email is not verified yet. Press the button and we will send a fresh link to this address.',
   vfy_err:'That did not go through. Try again in a minute.',
   priv_cv_p3:'We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.',
   priv_acct_h:'Your account',
@@ -2874,6 +2875,7 @@ Object.assign(I18N.ar,{
   vfy_p:'بعتنا لك لينك وقت التسجيل. افتحه وارجع ابعت تاني.',
   vfy_btn:'ابعت اللينك تاني',
   vfy_sent:'اللينك اتبعت. بص على إيميلك، وكمان على مجلد الرسائل غير المرغوب فيها.',
+  vfy_p_nosend:'إيميلك لسه ماتأكدش. اضغط على الزر وحنبعتلك لينك جديد على العنوان ده.',
   vfy_err:'مش عارف أبعت اللينك دلوقتي. جرّب تاني بعد شوية.',
   priv_cv_p3:'بنحتفط بسيرتك لحد ما تحذفها بنفسك أو فارماندي تحذفها، ومفيش حذف أوتوماتيك بعد مدة معينة. تقدر تحذفها من صفحة السير في أي وقت، أو تطلب مننا نحذفها. ولما تحذفها بتتشال من الموقع. ولو عايز الملف نفسه يتمسح كمان، اكتب لنا وإحنا نمسحه.',
   priv_acct_h:'حسابك',
@@ -5997,7 +5999,8 @@ document.getElementById('email-form').addEventListener('submit',function(e){
     if(authMode==='signup'){ var nm0=document.getElementById('su-name').value.trim();
       if(pw.length<8){ authMsg('pw_min',false); return; } if(pw!==document.getElementById('pw2').value){ authMsg('pw_mismatch',false); return; }
       BE.signUp(nm0,em,pw).then(function(r){
-        if(r && r.sendErr){ if(typeof console!=='undefined'&&console.warn) console.warn('verification send failed',r.sendErr&&r.sendErr.code); vfyState('vfy_fail'); }
+        if(r && r.sendErr){ if(typeof console!=='undefined'&&console.warn) console.warn('verification send failed',r.sendErr&&r.sendErr.code); VFY_SENT=false; vfyState('vfy_fail'); }
+        else if(r){ VFY_SENT=true; }
       }).catch(beErr); }
     else BE.signIn(em,pw).catch(beErr);
     return; }
@@ -6172,6 +6175,10 @@ function beLoadAds(){
    signed out, signed in, and the answer from a verification link landing on our own domain - and the
    resend carries a cooldown so a stuck person cannot hammer Firebase's sender. */
 var VFY_COOL=0, VFY_TICK=null;
+/* PH-29 remainder (10 Dec 2026): the dialog used to state "we sent you a link" whatever had happened,
+   so a person whose send was refused read a claim that was not true. The sentence now follows a real
+   answer from Firebase: sent in this session, or not sent yet. */
+var VFY_SENT=false;
 function vfyState(noteKey){
   var d=document.getElementById('vfy-dlg'); if(!d) return;
   var signedIn=!!(ACCT && ACCT.email && BE && BE.uid && BE.uid());
@@ -6180,6 +6187,7 @@ function vfyState(noteKey){
   var out=document.getElementById('vfy-out'); if(out) out.style.display=signedIn?'none':'';
   var rs=document.getElementById('vfy-resend'); if(rs) rs.style.display=signedIn?'':'none';
   var sg=document.getElementById('vfy-signin'); if(sg) sg.style.display=signedIn?'none':'';
+  var pp=document.getElementById('vfy-p'); if(pp) pp.textContent=t(VFY_SENT?'vfy_p':'vfy_p_nosend');
   var nt=document.getElementById('vfy-note');
   if(nt){ if(noteKey){ nt.textContent=t(noteKey); nt.style.display='block'; } else { nt.textContent=''; nt.style.display='none'; } }
   var x=document.getElementById('vfy-done'); if(x && noteKey!=='vfy_ok'){ x.style.display='none'; x.textContent=''; }
@@ -6204,6 +6212,7 @@ function vfySend(){
   if(!BE || !BE.resendVerification){ if(x){ x.textContent=t('vfy_err'); x.style.display='block'; } return; }
   b.disabled=true;
   BE.resendVerification().then(function(){
+    VFY_SENT=true; var pp=document.getElementById('vfy-p'); if(pp) pp.textContent=t('vfy_p');
     if(x){ x.textContent=t('vfy_sent'); x.style.display='block'; }
     vfyCooldown(60);
   }).catch(function(e){
