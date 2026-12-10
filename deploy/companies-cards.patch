@@ -1,6 +1,45 @@
 --- a/dist/index.html
 +++ b/dist/index.html
-@@ -5866,6 +5866,8 @@
+@@ -4525,7 +4525,10 @@
+     if(!list.length){ wrap.innerHTML='<p class="mini">'+esc(pick(0,'No company accounts yet.','مفيش حسابات شركات لسه.'))+'</p>'; return; }
+     wrap.innerHTML=list.map(function(a){
+       var plan=String(a.plan||'basic');
+-      var open=(plan==='plus')||(a.cvGrant===true);
++      // Owner rule (10 Dec 2026, second change of the day): Premium and Premium Plus both open the
++      // CVs by themselves; Basic opens only when he grants it, so the button is a Basic row's alone.
++      var high=(plan==='premium')||(plan==='plus');
++      var open=high||(a.cvGrant===true);
+       var chip=plan==='plus'?'cvx-plus':(plan==='premium'?'cvx-premium':'cvx-basic');
+       var label=plan==='plus'?'Premium Plus':(plan==='premium'?'Premium':'Basic');
+       return '<div class="cvx-row">'+
+@@ -4534,8 +4537,8 @@
+         '<span class="cvx-state '+(open?'cvx-open':'cvx-closed')+'">'+(open?'CVs open':'CVs closed')+'</span>'+
+         '<span class="cvx-state '+(a.verified===true?'cvx-open':'cvx-closed')+'">'+(a.verified===true?'Verified':'Not verified')+'</span>'+
+         '<button type="button" class="btn small" data-verify="'+esc(a.id)+'" data-v="'+(a.verified===true?'0':'1')+'">'+(a.verified===true?'Remove verification':'Verify this company')+'</button>'+
+-        ((plan==='plus')
+-          ? '<button type="button" class="btn small" disabled title="Premium Plus opens CVs by itself">CVs open on Premium Plus</button>'
++        (high
++          ? '<button type="button" class="btn small" disabled title="'+(plan==='plus'?'Premium Plus opens CVs by itself':'Premium opens CVs by itself')+'">'+(plan==='plus'?'CVs open on Premium Plus':'CVs open on Premium')+'</button>'
+           : '<button type="button" class="btn small" data-grant="'+esc(a.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs for this company':'Open CVs for this company')+'</button>')+
+         '</div>';
+     }).join('');
+@@ -5064,10 +5067,11 @@
+   // badge only shows the plan; the rules make the same test, so this gate decides what to draw and
+   // never what a refused read can return.
+   var plan=String(a.plan||'basic');
+-  // Owner decision (10 Dec 2026, widened the same day): Premium Plus opens CVs on its own, and on
+-  // every other plan he opens or closes them himself with one control per company in the admin
+-  // panel. cvGrant therefore counts on any plan, not only Premium.
+-  var badged=(plan==='plus')||(a.cvGrant===true);
++  // Owner rule (10 Dec 2026, changed twice that day, this is the second and current one): Premium
++  // and Premium Plus both open the CVs by themselves. Basic opens only when he grants it, and his
++  // grant counts on any row because the rules let the admin set it anywhere. Premium and Plus are
++  // identical on the CV side; what separates them is ads, which is not built here.
++  var badged=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
+   return {ok:badged||admin, plan:a.plan, company:a.company, admin:admin, badged:badged};
+ }
+ function showPlanLock(kind){
+@@ -5866,6 +5870,8 @@
        '<div class="acct-field"><label for="pf-email">'+t('email')+'</label><input id="pf-email" value="'+esc(ACCT.email)+'" disabled /></div>'+
        '<div class="acct-field"><label for="pf-phone">'+t('phone')+'</label><input id="pf-phone" type="tel" value="'+esc(u.phone||'')+'" /></div>'+
        '<div class="acct-field"><label for="pf-co">'+t('company')+'</label><input id="pf-co" value="'+esc(u.company||'')+'" /></div>'+
@@ -9,7 +48,7 @@
        '<button class="btn" type="submit" style="width:100%;justify-content:center">'+t('save')+'</button></form><div class="done-msg" id="pf-done" style="margin-top:12px"></div>';
      body.innerHTML=h;
      document.getElementById('prof-form').addEventListener('submit',function(e){
-@@ -6336,7 +6338,16 @@
+@@ -6336,7 +6342,16 @@
      signOut:function(){ return au.signOut(auth); },
      isAdmin:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'admins',uid)); return d.exists()&&auth.currentUser&&auth.currentUser.emailVerified===true; }catch(e){ return false; } },
      getProfile:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid)); return d.exists()?d.data():{}; },
@@ -27,7 +66,7 @@
      ensureAccount:async function(uid,company){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); if(!d.exists()) await fs.setDoc(fs.doc(db,'accounts',uid),{plan:'free',verified:false,company:company||'',created:Date.now()}); }catch(e){} },
      getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
      setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
-@@ -6618,5 +6629,129 @@
+@@ -6618,5 +6633,131 @@
  })();
  </script>
  <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
@@ -95,12 +134,14 @@
 +    if(DIR){ if(typeof renderCompanies==='function') renderCompanies(); } else render();
 +  }
 +  function menuHtml(c){
-+    var a=ROWS[c.id]||{}, plus=(c.plan==='plus');
-+    var cvs=plus||a.cvGrant===true;
++    var a=ROWS[c.id]||{}, plan=String(c.plan||'basic');
++    // Premium and Plus both open by themselves; only a Basic row gets the Open/Close button.
++    var high=(plan==='premium')||(plan==='plus');
++    var cvs=high||a.cvGrant===true;
 +    return '<div class="reg-menu">'+
 +      '<div class="mrow"><span class="mlab">CV access</span><span class="'+(cvs?'ok':'no')+'">'+(cvs?'Open':'Closed')+'</span></div>'+
 +      '<div class="mrow"><span class="mlab">Verification</span><span class="'+(a.verified===true?'ok':'no')+'">'+(a.verified===true?'Verified':'Not verified')+'</span></div>'+
-+      '<div class="mrow" style="margin-top:4px">'+(plus?'<span class="mlab">Plus opens CVs by itself</span>':
++      '<div class="mrow" style="margin-top:4px">'+(high?'<span class="mlab">'+(plan==='plus'?'Plus opens CVs by itself':'Premium opens CVs by itself')+'</span>':
 +        '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs':'Open CVs')+'</button>')+
 +      '</div></div>';
 +  }

@@ -23,8 +23,12 @@ await env.withSecurityRulesDisabled(async (c) => {
   await setDoc(doc(d, 'accounts/BADGED'), { verified: true, plan: 'premium', cvGrant: true, company: 'Badged Co' });
   // Verified company with no badge: the trial rule says it may not open a CV.
   await setDoc(doc(d, 'accounts/PLAIN'), { verified: true, company: 'Plain Co' });
+  // Premium with no grant: since the owner's second rule of 10 Dec 2026 Premium opens by itself.
+  await setDoc(doc(d, 'accounts/PREM'), { verified: true, plan: 'premium', company: 'Prem Co' });
   // Basic plan, verified: no access at all.
   await setDoc(doc(d, 'accounts/BASIC'), { verified: true, plan: 'basic', company: 'Basic Co' });
+  // Basic with his per-company grant: he can open CVs for a Basic company himself.
+  await setDoc(doc(d, 'accounts/BASICG'), { verified: true, plan: 'basic', cvGrant: true, company: 'Basic Granted Co' });
   await setDoc(doc(d, 'cvs/approved1'), { applicantUid: 'CAND', status: 'approved', name: 'Candidate', city: 'cairo', gov: 'cairo', qual: 'pharm', qualOther: '', exp: '1-3', role: 'pharmacist', expText: '', hasCv: true, cvUrl: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/CAND/abc123.pdf', ts: 1, day: '2026-12-10' });
   await setDoc(doc(d, 'cvs/pending1'), { applicantUid: 'CAND', status: 'pending', name: 'Candidate', city: 'cairo', gov: 'cairo', qual: 'pharm', qualOther: '', exp: '1-3', role: 'pharmacist', expText: '', hasCv: true, cvUrl: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/CAND/abc124.pdf', ts: 2, day: '2026-12-10' });
   await setDoc(doc(d, 'cvs_private/approved1'), { applicantUid: 'CAND', email: 'c@example.com', phone: '', cvName: 'cv.pdf', cvUrl: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/CAND/abc123.pdf', ts: 1 });
@@ -34,6 +38,8 @@ const as = (uid, extra = {}) => env.authenticatedContext(uid, { email_verified: 
 const badged = as('BADGED');
 const plain = as('PLAIN');
 const basic = as('BASIC');
+const prem = as('PREM');
+const basicg = as('BASICG');
 const cand = as('CAND');
 const admin = as('ADMIN');
 const anon = env.unauthenticatedContext().firestore();
@@ -51,8 +57,15 @@ await t('1b badged company reads its private half', assertSucceeds(getDoc(doc(ba
 await t('2a verified unbadged company denied an approved CV', assertFails(getDoc(doc(plain, 'cvs/approved1'))));
 await t('2b verified unbadged company denied the private half', assertFails(getDoc(doc(plain, 'cvs_private/approved1'))));
 
+// Case 2c-2d: Premium with no grant opens an approved CV by itself (owner rule 10 Dec 2026).
+await t('2c Premium without a grant reads an approved CV', assertSucceeds(getDoc(doc(prem, 'cvs/approved1'))));
+await t('2d Premium without a grant reads its private half', assertSucceeds(getDoc(doc(prem, 'cvs_private/approved1'))));
+
 // Case 3: Basic has no access at all, and a badged company cannot open a CV that is not approved.
 await t('3a Basic plan denied an approved CV', assertFails(getDoc(doc(basic, 'cvs/approved1'))));
+await t('3a2 Basic plan denied the private half', assertFails(getDoc(doc(basic, 'cvs_private/approved1'))));
+await t('3a3 Basic with his grant reads an approved CV', assertSucceeds(getDoc(doc(basicg, 'cvs/approved1'))));
+await t('3a4 Basic with his grant reads the private half', assertSucceeds(getDoc(doc(basicg, 'cvs_private/approved1'))));
 await t('3b badged company denied a pending CV', assertFails(getDoc(doc(badged, 'cvs/pending1'))));
 
 // Case 4: the candidate always opens their own CV (D7); the public never does.

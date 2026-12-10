@@ -436,14 +436,16 @@ service cloud.firestore {
     // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
     // (ads, quotes, the supplier directory) are untouched by the tighter CV gate.
     function cvAccess() {
-      // Owner rule (10 Dec 2026, dictated, widened the same day): Premium Plus opens CVs on its own,
-      // and for every other plan he opens or closes them himself with one control per company in the
-      // admin panel, which writes accounts/<uid>.cvGrant. cvGrant therefore counts on any plan, not
-      // only Premium. The badge is a display of the plan, never the access test.
+      // Owner rule (10 Dec 2026, changed twice that day; this is the current one): Premium and
+      // Premium Plus both open the CVs by themselves. Basic does not, and he opens it per company
+      // with the control in the admin panel, which writes accounts/<uid>.cvGrant. The grant counts
+      // on any row because the admin may set it anywhere; it is harmless on the higher plans. The
+      // badge is a display of the plan, never the access test.
       return signedIn()
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
         && (
-             acctDoc(request.auth.uid).get('plan', '') == 'plus'
+             acctDoc(request.auth.uid).get('plan', '') == 'premium'
+          || acctDoc(request.auth.uid).get('plan', '') == 'plus'
           || acctDoc(request.auth.uid).get('cvGrant', false) == true
         );
     }
