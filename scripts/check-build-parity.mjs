@@ -23,6 +23,7 @@
 //   same    byte-identical.
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { checkPageParses } from './lib/page-parse.mjs';
 
 const DIST = 'dist';
 const ARTIFACT = 'artifacts/gh-pages';
@@ -183,6 +184,18 @@ if (existsSync(ARTIFACT + '/index.html') && !process.env.PARITY_BASELINE_FILE) {
 }
 
 console.log('');
+
+// The build's own JavaScript has to parse. A syntax error stops the whole page script at once, and
+// the drift checks above cannot see it: on 10 Dec 2026 a malformed i18n string passed every byte
+// and marker check here and went live. This is the check that catches it, before it is a candidate.
+const parse = checkPageParses(BUILD_PAGE);
+if (!parse.ok) {
+  console.log('FAILED: ' + BUILD_PAGE + ' has a script that does not parse.');
+  for (const f of parse.failures) console.log('  script ' + f.index + ': ' + f.message);
+  process.exit(1);
+}
+console.log('parse: ok, ' + parse.scripts + ' inline script(s) compile');
+
 if (missingData) {
   console.log(missingData + ' data file(s) the page asks for are not in the build. A card would show its retry state in production.');
   process.exit(1);
