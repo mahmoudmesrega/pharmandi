@@ -1263,6 +1263,16 @@
 .cvb-dot{width:10px;height:10px;border-radius:3px;flex:none}
 .cvb-leg b{margin-inline-start:auto}
 @media (max-width:640px){.cvb-row{grid-template-columns:92px 1fr 42px;gap:8px}.cvb-lbl{font-size:12.5px}.cvb-leg{grid-template-columns:1fr 1fr}}
+.cvx-list{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.cvx-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cvx-name{font-weight:700;flex:1 1 160px;min-width:0}
+.cvx-chip{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;color:#fff}
+.cvx-plus{background:#f2b705;color:#3a2c00}
+.cvx-premium{background:#2b4ea2}
+.cvx-basic{background:#8a8f98}
+.cvx-state{font-size:.8rem;font-weight:800}
+.cvx-open{color:#0a7d4f}
+.cvx-closed{color:#a3321f}
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -1773,6 +1783,10 @@
 </aside>
 
 <section id="owner" class="owner-page" aria-labelledby="owner-title"><div class="wrap owner-wrap">
+  <!-- Owner control (10 Dec 2026): one row per company account, its plan, whether CVs are open, and
+       the button that opens them for a Premium company. -->
+  <div class="od-head"><h2>CV access by company</h2></div>
+  <div id="cv-access-list" class="cvx-list"><p class="mini">Loading companies…</p></div>
   <div class="od-head"><h2 id="owner-title" data-i18n="own_h">Admin notifications</h2></div>
   <p class="mini" data-i18n="own_p">Only you see this. Someone wants to post. Approve to publish and verify the company, or reject.</p>
   <h4 class="od-sub"><span data-i18n="pending_h">Pending approval</span> <span class="status-badge status-pending" id="pending-count">0</span></h4>
@@ -4498,6 +4512,37 @@ function openAdView(id){
   rj.onclick=function(){ var aid=a.id; adViewDlg.close(); rejectAd(aid); };
   adViewDlg.showModal();
 }
+// Owner control (10 Dec 2026): the admin sees each company's plan and whether its CVs are open, and
+// opens them for a Premium company with one button. Premium Plus is already open, Basic has nothing,
+// and the badge is only the plan's colour.
+function renderCvAccess(){
+  var wrap=document.getElementById('cv-access-list'); if(!wrap) return;
+  if(!BE || !ownerMode) return;
+  BE.loadAccounts().then(function(list){
+    if(!list.length){ wrap.innerHTML='<p class="mini">'+esc(pick(0,'No company accounts yet.','مفيش حسابات شركات لسه.'))+'</p>'; return; }
+    wrap.innerHTML=list.map(function(a){
+      var plan=String(a.plan||'basic');
+      var open=(plan==='plus')||(plan==='premium'&&a.cvGrant===true);
+      var chip=plan==='plus'?'cvx-plus':(plan==='premium'?'cvx-premium':'cvx-basic');
+      var label=plan==='plus'?'Premium Plus':(plan==='premium'?'Premium':'Basic');
+      return '<div class="cvx-row">'+
+        '<div class="cvx-name">'+esc(a.company||a.name||a.id)+'</div>'+
+        '<span class="cvx-chip '+chip+'">'+esc(label)+'</span>'+
+        '<span class="cvx-state '+(open?'cvx-open':'cvx-closed')+'">'+(open?'CVs open':'CVs closed')+'</span>'+
+        ((plan==='premium'&&a.cvGrant!==true)
+          ? '<button type="button" class="btn small" data-grant="'+esc(a.id)+'">Open CVs for this company</button>'
+          : '')+
+        '</div>';
+    }).join('');
+    [].forEach.call(wrap.querySelectorAll('[data-grant]'),function(b){
+      b.addEventListener('click', function(){ grantCvAccess(this.getAttribute('data-grant')); });
+    });
+  }).catch(function(){});
+}
+async function grantCvAccess(uid){
+  try{ await BE.grantCv(uid); renderCvAccess(); }
+  catch(e){ alert('Could not open CVs: '+((e&&(e.code||e.message))||e)); }
+}
 function renderApprovals(){
   var pl=document.getElementById('pending-list'); if(!pl) return; if(window.updateBell) updateBell();
   var pub=document.getElementById('published-list');
@@ -5019,7 +5064,11 @@ function cvViewer(){
   // during the trial an unbadged company may not open a CV even when it is verified. The badge is a
   // field on the account row that Pharmandi grants; the rules enforce the same test, so this gate
   // only decides what to draw, never what a refused query can return.
-  var badged=!!a.badge;
+  // Owner rule (10 Dec 2026): CVs follow the plan, plus his per-company grant for Premium. The
+  // badge only shows the plan; the rules make the same test, so this gate decides what to draw and
+  // never what a refused read can return.
+  var plan=String(a.plan||'basic');
+  var badged=(plan==='plus')||(plan==='premium'&&a.cvGrant===true);
   return {ok:badged||admin, plan:a.plan, company:a.company, admin:admin, badged:badged};
 }
 function showPlanLock(kind){
@@ -6242,6 +6291,7 @@ function showView(){
   for(var j=0;j<links.length;j++) links[j].classList.toggle('cur', links[j].getAttribute('href')==='#'+v);
   if(lastView!==v) window.scrollTo(0,0); lastView=v;
   if(v==='apis') loadSuppliers();
+  if(v==='owner') renderCvAccess();
 }
 window.addEventListener('hashchange', showView);
 showView();
@@ -6419,6 +6469,8 @@ showView();
       await b.commit(); },
     listAll:async function(col){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.orderBy('ts','desc'),fs.limit(50)))); },
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ return {id:c.id,name:c.name}; }); },
+    loadAccounts:async function(){ return rows(await fs.getDocs(fs.collection(db,'accounts'))); },
+    grantCv:async function(uid){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:true}); },
     verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
