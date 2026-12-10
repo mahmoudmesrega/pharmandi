@@ -1598,21 +1598,7 @@
 
   <!-- COMPANIES -->
   <section id="companies">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 data-i18n="comp_h">Pharma companies</h2>
-          <p data-i18n="comp_p2">Real medicine manufacturers across 17 countries to send your CV to.</p>
-        </div>
-      </div>
-      <div class="note-box" style="margin-bottom:16px" data-i18n="comp_note">Real medicine manufacturers (not distributors) across 17 countries. Emails and links are taken from each company's official website; where a company publishes no verified email, its official application or contact page is linked instead.</div>
-      <div class="comp-tools">
-        <div class="comp-search"><input id="comp-q" type="search" data-i18n-ph="comp_search" placeholder="Search a company or city" autocomplete="off" /></div>
-        <div class="comp-dd" id="comp-dd"></div>
-      </div>
-      <div class="comp-count" id="comp-count"></div>
-      <div class="grid3" id="company-grid"></div>
-    </div>
+    <div class="wrap"></div>
   </section>
 
   <!-- JOBS -->
@@ -1704,10 +1690,25 @@
           <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11.5v5M9.5 14h5"/></svg></span>
           <span class="lb" data-i18n="cvs_add">Add your CV</span>
         </a>
-        <a href="#hr-emails" id="cv-sq-hr" class="cv-sq-t">
+        <a href="#cvs" id="cv-sq-hr" class="cv-sq-t" role="button" aria-expanded="false" aria-controls="cv-hr-panel">
           <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.2 6.6 12 12.6l8.8-6"/></svg></span>
           <span class="lb"><span class="en-t">HR Emails</span><span class="ar-t">إيميلات الموارد البشرية</span></span>
         </a>
+      </div>
+      <div id="cv-hr-panel" hidden>
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="hr_emails_h">HR Emails</h2>
+          <p data-i18n="comp_p2">Real medicine manufacturers across 17 countries to send your CV to.</p>
+        </div>
+      </div>
+      <div class="note-box" style="margin-bottom:16px" data-i18n="comp_note">Real medicine manufacturers (not distributors) across 17 countries. Emails and links are taken from each company's official website; where a company publishes no verified email, its official application or contact page is linked instead.</div>
+      <div class="comp-tools">
+        <div class="comp-search"><input id="comp-q" type="search" data-i18n-ph="comp_search" placeholder="Search a company or city" autocomplete="off" /></div>
+        <div class="comp-dd" id="comp-dd"></div>
+      </div>
+      <div class="comp-count" id="comp-count"></div>
+      <div class="grid3" id="company-grid"></div>
       </div>
       <div id="cv-mine" class="cv-mine" style="display:none"></div>
       <div class="cv-layout">
@@ -5112,8 +5113,8 @@ var CVSTATS=[
   {v:'commerce',en:'Commerce graduates',ar:'خريجي تجارة'},
   {v:'other',en:'Other qualifications',ar:'تخصصات أخرى'}
 ];
-Object.assign(I18N.en,{cvs_more:'Show more',cvs_less:'Show less'});
-Object.assign(I18N.ar,{cvs_more:'اعرض المزيد',cvs_less:'اعرض أقل'});
+Object.assign(I18N.en,{cvs_more:'Show more',cvs_less:'Show less',hr_emails_h:'HR Emails'});
+Object.assign(I18N.ar,{cvs_more:'اعرض المزيد',cvs_less:'اعرض أقل',hr_emails_h:'إيميلات الموارد البشرية'});
 var CVEXP=[
   {v:'0',en:'Less than 1 year',ar:'أقل من سنة'},
   {v:'1',en:'1-3 years',ar:'من سنة لـ 3 سنين'},
@@ -6855,6 +6856,22 @@ function ddRender(){ ddSrc();
 })();
 </script>
 <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
+<script>
+/* Preview (10 Dec 2026): the HR Emails tile opens the manufacturer directory on this page, in place.
+   No route change, no navigation, and the Companies section is never involved. */
+document.getElementById('cv-sq-hr').addEventListener('click',function(e){
+  e.preventDefault();
+  var p=document.getElementById('cv-hr-panel'); if(!p) return;
+  var opening=p.hasAttribute('hidden');
+  if(opening){
+    p.removeAttribute('hidden');
+    if(typeof renderCompanies==='function') renderCompanies();
+    var r=p.getBoundingClientRect();
+    if(r.top<0 || r.top>window.innerHeight-140){ p.scrollIntoView({behavior:'smooth',block:'start'}); }
+  } else { p.setAttribute('hidden',''); }
+  this.setAttribute('aria-expanded', opening?'true':'false');
+});
+</script>
 <style id="reg-css">
 .reg-views{display:inline-flex;align-items:center;border:1px solid #d6dbe9;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(20,30,70,.06)}
 .reg-v{display:inline-flex;align-items:center;justify-content:center;width:56px;height:45px;padding:0;border:0;background:#fff;color:#3a4066;font-size:13px;line-height:1;cursor:pointer}
@@ -6918,7 +6935,7 @@ function ddRender(){ ddSrc();
 /* Registered companies in the Companies section (10 Dec 2026). The directory that used to live there
    moves into a pane that the HR Emails button on the CVs page opens. */
 (function(){
-  var DIR=false, MENU=null, ROWS={}, LOGOBAD={};
+  var MENU=null, ROWS={}, LOGOBAD={};
   /* Owner 10 Dec 2026: the control is the admin panel's own list/grid toggle, two states only.
      List is one column, grid is the three-column default. An old 2 or 4 in storage reads as grid. */
   var COLS=parseInt(localStorage.getItem('pm_reg_cols')||'3',10); COLS=(COLS===1)?1:3;
@@ -6943,16 +6960,13 @@ function ddRender(){ ddSrc();
   function pane(){
     var wrap=document.querySelector('#companies .wrap'); if(!wrap) return null;
     var reg=document.getElementById('reg-pane'); if(reg) return reg;
-    var dir=document.createElement('div'); dir.id='dir-pane'; dir.style.display='none';
-    while(wrap.firstChild) dir.appendChild(wrap.firstChild);
-    wrap.appendChild(dir);
     reg=document.createElement('div'); reg.id='reg-pane';
     reg.innerHTML='<div class="sec-head"><div><h2>Companies</h2><p>Pharmaceutical companies registered on Pharmandi.</p></div>'+
       '<div class="reg-views" role="group" aria-label="Layout">'+
       [1,3].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" title="'+esc2(vlab(n))+'" aria-label="'+esc2(vlab(n))+'">'+vicon(n)+'</button>';}).join('')+
       '</div></div><div id="reg-grid" class="reg-grid" data-cols="'+COLS+'"></div>'+
       '<p class="mini" id="reg-empty" style="display:none">No companies have registered yet.</p>';
-    wrap.insertBefore(reg,dir);
+    wrap.appendChild(reg);
     reg.querySelectorAll('.reg-v').forEach(function(b){
       b.addEventListener('click',function(){
         COLS=(parseInt(this.getAttribute('data-cols'),10)===1)?1:3;
@@ -6963,13 +6977,10 @@ function ddRender(){ ddSrc();
     });
     return reg;
   }
-  function show(){
-    var reg=pane(); if(!reg) return;
-    var d=document.getElementById('dir-pane');
-    reg.style.display=DIR?'none':'';
-    if(d) d.style.display=DIR?'':'none';
-    if(DIR){ if(typeof renderCompanies==='function') renderCompanies(); } else render();
-  }
+  /* Preview (10 Dec 2026): this section is the registered companies and nothing else. The
+     manufacturer directory was moved out of it, so no flag, no second pane, no other page can
+     make Companies show manufacturers. */
+  function show(){ pane(); render(); }
   function menuHtml(c){
     var a=ROWS[c.id]||{}, plan=String(c.plan||'basic');
     // Premium and Plus both open by themselves; only a Basic row gets the Open/Close button.
@@ -7059,29 +7070,10 @@ function ddRender(){ ddSrc();
     paintReg();
   }
 
-  /* Preview (10 Dec 2026): the directory has an address of its own. #hr-emails shows the same
-     directory under the HR Emails name; #companies keeps the registered companies as they are. Both
-     are one section, so the nav keeps Companies marked and a refresh lands where it was. No list is
-     copied and no second grid is built: the same pane is reached by two addresses. */
-  var _cv=window.currentView;
-  window.currentView=function(){
-    var h=(location.hash||'').replace('#','');
-    if(h==='hr-emails') return 'companies';
-    return _cv.apply(null,arguments);
-  };
-  function hrRoute(){ return (location.hash||'')==='#hr-emails'; }
-  function hrHead(){
-    var h2=document.querySelector('#dir-pane .sec-head h2'); if(!h2) return;
-    h2.removeAttribute('data-i18n');
-    h2.textContent = hrRoute() ? (LANG==='ar'?'إيميلات الموارد البشرية':'HR Emails') : t('comp_h');
-  }
-  var _al=window.applyLang;
-  window.applyLang=function(){ _al.apply(null,arguments); if(currentView()==='companies') hrHead(); };
-  function sync(){ if(typeof _sv==='function') _sv(); if(currentView()==='companies'){ DIR=hrRoute(); show(); hrHead(); } }
   var _sv=window.showView;
-  window.showView=function(){ _sv.apply(null,arguments); sync(); };
-  window.addEventListener('hashchange',sync);
-  setTimeout(sync,500);
+  window.showView=function(){ _sv.apply(null,arguments); if(currentView()==='companies') show(); };
+  window.addEventListener('hashchange',function(){ if(currentView()==='companies') show(); });
+  setTimeout(function(){ if(currentView()==='companies') show(); },500);
 })();
 </script>
 </body>
