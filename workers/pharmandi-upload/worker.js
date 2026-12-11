@@ -8,8 +8,9 @@
 //                X-File-Name, Content-Type) -> { ok, key, url }
 //   Requires a signed-in user. CVs land under cv/<uid>/ and count against a daily quota.
 // GET  /file/photo|logo/<key>  -> public (listing images).
-// GET  /file/cv/<uid>/<key>    -> the uploader, an admin, or a verified company on Premium /
-//                                 Premium Plus (accounts/{uid}: verified true + plan premium|plus).
+// GET  /file/cv/<uid>/<key>    -> the uploader, an admin, or a company the CVs are open for: verified,
+//                                 not suspended, and on Premium, Premium Plus or the owner's grant.
+//                                 This is the same test as cvAccess() in firestore.rules.
 // DELETE /file/cv/<uid>/<key>  -> the uploader or an admin. Removes the stored file, so a
 //                                 candidate who removes their CV removes the file too.
 // CV upload: subscriptions are paused (Mahmoud's decision, 6 December 2026), so any signed-in
@@ -105,6 +106,42 @@ async function accountActive(user) {
   }
 }
 
+// One read of the account row, shared by the gates below. Suspension is checked here, so a company
+// the owner has stopped cannot upload a file, open a CV or delete one whatever its plan says.
+async function accountRow(user) {
+  if (!user) return null;
+  try {
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/accounts/${user.uid}`, {
+      headers: { Authorization: 'Bearer ' + user.token },
+    });
+    if (!r.ok) return null;
+    const j = await r.json().catch(() => ({}));
+    return j.fields || null;
+  } catch (e) {
+    return null;
+  }
+}
+const fieldStr = (f, k) => (f && f[k] && typeof f[k].stringValue === 'string') ? f[k].stringValue : '';
+const fieldBool = (f, k) => !!(f && f[k] && f[k].booleanValue === true);
+
+async function isSuspended(user) {
+  const f = await accountRow(user);
+  return !!(f && fieldBool(f, 'suspended'));
+}
+
+// The CV read test, identical to cvAccess() in firestore.rules: the account is verified, it is not
+// suspended, and it is on Premium or Premium Plus or the owner has opened CVs for it. Before this the
+// Worker let any verified company open an approved CV file whatever its plan or grant, so the record
+// and the file answered differently.
+async function cvReader(user) {
+  const f = await accountRow(user);
+  if (!f) return false;
+  if (fieldBool(f, 'suspended')) return false;
+  if (!fieldBool(f, 'verified')) return false;
+  const plan = fieldStr(f, 'plan');
+  return plan === 'premium' || plan === 'plus' || fieldBool(f, 'cvGrant');
+}
+
 // Reads at most `max` bytes and gives up as soon as the body passes it.
 async function readCapped(request, max) {
   if (!request.body) return { bytes: null, tooBig: false };
@@ -146,18 +183,6 @@ async function isPremiumCompany(user) {
   const plan = f.plan && f.plan.stringValue;
   const verified = f.verified && f.verified.booleanValue;
   return verified === true && (plan === 'premium' || plan === 'plus');
-}
-
-// A company verified by Pharmandi. Subscriptions are paused, so no plan is required.
-async function isVerifiedCompany(user) {
-  if (!user) return false;
-  const r = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/accounts/${user.uid}`, {
-    headers: { Authorization: 'Bearer ' + user.token },
-  });
-  if (!r.ok) return false;
-  const j = await r.json().catch(() => ({}));
-  const f = j.fields || {};
-  return f.verified && f.verified.booleanValue === true;
 }
 
 // True only when the CV record that points at this file has been approved. The lookup runs with
@@ -300,6 +325,9 @@ export default {
       const user = await authUser(request);
       if (!user) return json({ ok: false, error: 'sign in required' }, 401);
       if (!(await accountActive(user))) return json({ ok: false, error: 'sign in required' }, 401);
+      // Suspend (11 Dec 2026): the rules refuse a suspended account's writes, and this is the other
+      // door to stored files. A suspended company uploads nothing.
+      if (await isSuspended(user)) return json({ ok: false, error: 'account suspended' }, 403);
       const kind = request.headers.get('X-Kind') || '';
       const type = request.headers.get('Content-Type') || '';
       const name = request.headers.get('X-File-Name') || 'file';
@@ -337,6 +365,7 @@ export default {
       if (!key.startsWith('cv/')) return json({ ok: false, error: 'bad key' }, 400);
       const user = await authUser(request);
       if (user && !(await accountActive(user))) return json({ ok: false, error: 'not allowed' }, 403);
+      if (user && (await isSuspended(user))) return json({ ok: false, error: 'not allowed' }, 403);
       const owner = key.split('/')[1];
       if (!user || (user.uid !== owner && !(await isAdmin(user)))) return json({ ok: false, error: 'not allowed' }, 403);
       const obj = await env.BUCKET.get(key);
@@ -359,8 +388,9 @@ export default {
         const owner = key.split('/')[1];
         if (!user) return json({ ok: false, error: 'not allowed' }, 403);
         if (user.uid !== owner && !(await isAdmin(user))) {
-          // A verified company may open a CV file only once that CV has been approved.
-          if (!(await isVerifiedCompany(user))) return json({ ok: false, error: 'not allowed' }, 403);
+          // CVs are open only for a company the rules would also let read the record: verified, not
+          // suspended, Premium or Premium Plus or the owner's grant. And only once the CV is approved.
+          if (!(await cvReader(user))) return json({ ok: false, error: 'not allowed' }, 403);
           if (!(await cvApprovedFor(user, `${url.origin}/file/${key}`))) return json({ ok: false, error: 'not allowed' }, 403);
         }
       }
