@@ -89,7 +89,7 @@
   /* The ticker stays one thin scrolling line even when the phone asks for reduced motion (the owner asked for a slow scrolling ticker). */
 
   /* ---------- hero ---------- */
-  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);
+  .hero{display:grid;grid-template-columns:1fr;gap:0;
     padding:clamp(28px,5vw,64px) 0 clamp(24px,4vw,48px);align-items:center;position:relative;isolation:isolate}
   .hero::before{content:"";position:absolute;z-index:-1;inset-inline-end:-5%;top:4%;width:47%;height:92%;
     background:#ffffff;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;opacity:.7}
@@ -155,12 +155,16 @@
   .tile{position:relative;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;
     min-height:190px;aspect-ratio:3/2;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
+  /* 11 Dec 2026: the words sit on a photograph. The old wash reached .84 only in the last few pixels
+     and .12 by 60% of the way up, so on a pale picture (a white cleanroom, a white machine) the
+     heading sat on something close to white. The floor is darker and reaches higher, and the words
+     carry a shadow of their own, so contrast holds whatever the picture behind them is. */
   .tile::after{content:"";position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(to top,rgba(4,20,44,.84),rgba(4,20,44,.12) 60%)}
+    background:linear-gradient(to top,rgba(4,20,44,.92) 0%,rgba(4,20,44,.72) 32%,rgba(4,20,44,.28) 62%,rgba(4,20,44,.10) 100%)}
   .tile:hover img{transform:scale(1.05)}
   .tile .t-in{padding:20px 22px}
-  .tile h3,.tile h2{margin:0;font-size:1.5rem;font-weight:800}
-  .tile p{margin:2px 0 0;font-size:.88rem;opacity:.92}
+  .tile h3,.tile h2{margin:0;font-size:1.5rem;font-weight:800;text-shadow:0 1px 3px rgba(2,10,24,.7)}
+  .tile p{margin:2px 0 0;font-size:.92rem;opacity:1;color:#eef2f8;text-shadow:0 1px 2px rgba(2,10,24,.8)}
   .tile.wide{grid-column:span 2}
 
   /* ---------- explorer ---------- */
@@ -1439,15 +1443,14 @@
 <main id="top">
   <!-- HERO -->
   <div class="wrap">
+    <!-- 11 Dec 2026: the Advertising card stood in the hero with an empty list and a "Coming soon"
+         pill, on every visit. There is no advertising product yet, so the card is gone rather than
+         labelled. The hero is the heading and the line that says what the site actually holds. -->
     <div class="hero">
       <div>
         <h1 data-i18n="hero_h">Everything the pharma industry needs, <em>in one place</em></h1>
+        <p class="lead" data-i18n="hero_p">A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.</p>
       </div>
-      <aside class="closing-panel">
-        <span class="closing-badge"><span data-i18n="ad_pill">Advertising</span></span>
-        <div id="closing-list"></div>
-        <span class="closing-all closing-soon" data-i18n="ad_soon">Coming soon</span>
-      </aside>
     </div>
   </div>
 
@@ -1828,9 +1831,13 @@
       <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <br /><small data-i18n="foot_note">Equipment, people and jobs for the pharmaceutical industry.</small>
     </div>
+    <!-- 11 Dec 2026: only pages that exist are linked. Privacy is a real section on this page; the
+         terms, cookie, supplier-verification, disclaimer and company-information pages do not exist
+         yet, and a footer link to a page that is not there is worse than no link. -->
     <nav>
       <a href="#about" data-i18n="about_h">About us</a>
       <a href="#contact" data-i18n="contact_h">Contact us</a>
+      <a href="#privacy" data-i18n="priv_h">Privacy</a>
     </nav>
   </div>
   <div class="wrap foot-bar"><small>&copy; 2026 Pharmandi</small></div>
@@ -2977,9 +2984,18 @@ document.addEventListener('click', function(e){ var d=document.getElementById('l
 
 /* ================= TICKER ================= */
 function renderTicker(){
+  /* 11 Dec 2026: this band carried six identical "Coming soon" labels and nothing else, on every
+     page load, directly under the header. A placeholder repeated six times reads as an unfinished
+     site, so the band is taken out of the page until there is a real headline to run in it. Nothing
+     here invents one: TICKER_ITEMS is the only thing that puts the band back, and it is empty. */
+  var items=(window.TICKER_ITEMS||[]);
+  var band=document.querySelector('header.top .ticker');
+  var tt=document.getElementById('ticker-track'); if(!tt) return;
+  if(!items.length){ tt.innerHTML=''; if(band){ band.style.display='none'; band.setAttribute('aria-hidden','true'); } return; }
   var html='';
-  for(var r=0;r<6;r++) html += '<span class="soon">'+t('tick_soon')+'</span>';
-  var tt=document.getElementById('ticker-track'); tt.innerHTML = html;
+  for(var r=0;r<2;r++){ for(var i=0;i<items.length;i++) html += '<span>'+esc(items[i])+'</span>'; }
+  if(band){ band.style.display=''; band.removeAttribute('aria-hidden'); }
+  tt.innerHTML = html;
   /* slow, readable speed: about 45 pixels per second whatever the number of headlines */
   var fit=function(){var h=tt.scrollWidth/2; if(h>0) tt.style.animationDuration=Math.round(h/45)+'s';}; fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); window.addEventListener('load',fit);
 }
