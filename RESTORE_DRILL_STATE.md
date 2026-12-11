@@ -186,9 +186,29 @@ so a copy left behind is a privacy problem, not a convenience. Restoring takes s
 there is nothing to preserve: every drill deletes its copy the same day, and the counts are recorded
 here and in the run artifact before it goes.
 
-The 10 December copy (74 documents across the thirteen collections named in Restore B) is scheduled
-for deletion on the morning of 11 December through Firestore Studio, one collection at a time, and
-this section is updated once it is gone.
+## The 10 December copy was deleted on 11 December, and the count was wrong
+
+Deleted on 11 December 2026, 05:57 to 05:59Z (07:57 to 07:59 EET), through the Firebase console for
+`pharmandi-staging`: Firestore Database, each collection's action menu, Delete collection, collection ID
+typed to confirm. Ten collections, one confirmed action each. Read back after a reload of the data
+panel: no collections at all, "Your database is ready to go. Just add data.", and the `(default)`
+database itself still active in `me-central1` on the Spark plan. Nothing in the `pharmandi` project was
+touched.
+
+**Correction to the count.** This file said the copy was 74 documents across thirteen collections, and
+that was wrong. Fourteen minutes before deleting, the data panel listed ten collections: `adCounters`,
+`admins`, `applications`, `audit`, `counters`, `cv_stats`, `cvs`, `cvs_private`, `stats`, `users`, which
+are exactly the ten that Restore A wrote in place. Restore B's thirteen runs wrote each collection into a
+scratch path `_restore_<stamp>` and the log records "scratch removed: 1 document(s); documents left: 0",
+so Restore B left nothing behind. The 74-document figure was the amount Restore B *moved through*
+staging, not what stayed in it. What stayed, and what was deleted on 11 December, was Restore A's copy:
+32 documents, in the per-collection counts Restore A recorded (`adCounters` 3, `admins` 1,
+`applications` 1, `audit` 2, `counters` 8, `cv_stats` 7, `cvs` 1, `cvs_private` 1, `stats` 6, `users` 2).
+`ads`, `cv_stats_private` and `accounts` were never left in staging at all.
+
+The lesson for the next drill is worth more than the count: a run that writes to a scratch path and
+deletes it afterwards leaves the target as it found it, so "we restored 74 documents into staging" and
+"staging holds 74 documents" are different claims. Check the target, not the run report.
 
 ## Dump firestore-2026-12-10T15-26-53-614Z.json.gz is the only copy of the QA rows
 
