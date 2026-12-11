@@ -519,6 +519,18 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cvGrant'])
         && request.resource.data.cvGrant is bool;
+      // Plan in step (11 Dec 2026, PH-26): the plan lives on two documents. The Companies page reads
+      // companyCards/<uid>.plan and the account logic reads accounts/<uid>.plan, and only the first
+      // could be written, so after every approval the two disagreed and the account logic kept
+      // reading 'free'. The owner's rule is that the admin does not choose plans - the company
+      // subscribes and its plan is the one it asked for - so this clause cannot be used to set a plan
+      // on its own: it requires the company's own card to move to the same plan in the same batch,
+      // which is the shape the approval writes and nothing else on the site does. 'free' is not
+      // accepted here.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plan'])
+        && request.resource.data.plan in ['basic','premium','plus']
+        && getAfter(/databases/$(database)/documents/companyCards/$(uid)).data.plan == request.resource.data.plan;
       // Suspend (10 Dec 2026, owner's control): he stops a company that causes trouble, or lets it back
       // in. The flag and the short reason move together on this row and nothing else on the account
       // moves. Every write path and the CV read test the flag; the page flips the card's listed flag in
@@ -645,7 +657,7 @@ service cloud.firestore {
         && request.resource.data.at == request.time
         && (
              (isAdmin()
-               && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','ad.create','cv.approve','cv.reject','cv.delete','application.delete','request.delete','counter.cv_stats','company.verify','company.list','account.grant','account.suspend']
+               && request.resource.data.action in ['ad.approve','ad.reject','ad.delete','ad.create','cv.approve','cv.reject','cv.delete','application.delete','request.delete','counter.cv_stats','company.verify','company.list','account.grant','account.suspend'])
           || (request.resource.data.action == 'ad.create'
                && request.resource.data.before == ''
                && request.resource.data.after == 'pending'

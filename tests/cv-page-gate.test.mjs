@@ -3,12 +3,13 @@
 //   Premium opens the CVs, Premium Plus opens them, and the owner's per-company grant opens them on
 //   any plan, Basic included. A Basic company with no grant gets nothing.
 //
-// The page keeps three copies of that test (cvViewer() draws the list or the lock, renderCvAccess()
-// writes the admin row, menuHtml() writes the directory menu). They drifted apart twice today: the
-// viewer and the admin row were still on the superseded "Plus, or Premium with a grant" rule while
-// the rules and the Worker had moved on, so a Premium company was shown a lock while the data
-// underneath was readable. This test reads the delivered page source and fails if any of the three
-// stops matching the rule.
+// The page keeps two copies of that test (cvViewer() draws the list or the lock, menuHtml() writes the
+// company's card menu). They drifted apart twice: the viewer was still on the superseded "Plus, or
+// Premium with a grant" rule while the rules and the Worker had moved on, so a Premium company was
+// shown a lock while the data underneath was readable. This test reads the delivered page source and
+// fails if either copy stops matching the rule. The third copy, the separate admin CV access list,
+// was removed on 11 Dec 2026 with the section itself: the same switches now live on the company card,
+// which is the copy menuHtml() draws and the one this test covers.
 //
 // Run: node --test tests/cv-page-gate.test.mjs
 // Point it at another copy of the page with CV_PAGE=/path/to/index.html.
@@ -35,28 +36,6 @@ function viewer(plan, grant, admin = false) {
   return cvViewer(() => row, admin)().ok;
 }
 
-// --- the admin CV access row -------------------------------------------------------------------
-const adminSrc = slice('function renderCvAccess(){', 'async function grantCvAccess(');
-const openExpr = adminSrc.match(/var open=([^;]+);/);
-assert.ok(openExpr, 'renderCvAccess has no `var open=` line');
-const adminOpen = new Function('plan', 'a', `return ${openExpr[1]};`);
-
-const buttonExpr = adminSrc.match(/'CVs closed'\)\+[\s\S]*?\(\(([^?]+)\?/);
-assert.ok(buttonExpr, 'renderCvAccess has no grant-button condition');
-function compile(expr, params) {
-  // the capture can carry the closing parenthesis of the enclosing call, so trim until it parses
-  let candidate = expr.trim();
-  for (;;) {
-    try {
-      return new Function(...params, `return ${candidate};`);
-    } catch (e) {
-      if (!candidate.endsWith(')')) throw e;
-      candidate = candidate.slice(0, -1).trim();
-    }
-  }
-}
-const adminGrantButton = compile(buttonExpr[1], ['plan', 'a']);
-
 // --- the company directory menu ----------------------------------------------------------------
 const menuSrc = slice('function menuHtml(c){', 'var regUnsub=');
 const menuHighExpr = menuSrc.match(/var high=([^;]+);/)[1];
@@ -66,30 +45,21 @@ const menuCvs = new Function('plan', 'a', `var high=${menuHighExpr}; return ${me
 const menu = new Function('ROWS', 'esc2', `${menuSrc}\nreturn menuHtml;`);
 
 const CASES = [
-  // plan, grant, viewer opens, admin row says open, directory menu says open, grant button
-  ['premium', false, true, true, true, false],
-  ['premium', true, true, true, true, false],
-  ['plus', false, true, true, true, false],
-  ['plus', true, true, true, true, false],
-  ['basic', true, true, true, true, false],
-  ['basic', false, false, false, false, true],
-  ['free', false, false, false, false, true],
+  // plan, grant, viewer opens, directory menu says open
+  ['premium', false, true, true],
+  ['premium', true, true, true],
+  ['plus', false, true, true],
+  ['plus', true, true, true],
+  ['basic', true, true, true],
+  ['basic', false, false, false],
+  ['free', false, false, false],
 ];
 
-for (const [plan, grant, opens, adminSays, menuSays, grantButton] of CASES) {
+for (const [plan, grant, opens, menuSays] of CASES) {
   const label = `${plan}${grant ? ' with a grant' : ' with no grant'}`;
 
   test(`viewer gate: ${label}`, () => {
     assert.strictEqual(viewer(plan, grant), opens, `cvViewer().ok for ${label}`);
-  });
-
-  test(`admin CV access row: ${label}`, () => {
-    assert.strictEqual(adminOpen(plan, { cvGrant: grant }), adminSays, `row status for ${label}`);
-    assert.strictEqual(
-      adminGrantButton(plan, { cvGrant: grant }),
-      grantButton,
-      `grant button shown for ${label}`
-    );
   });
 
   test(`company directory menu: ${label}`, () => {

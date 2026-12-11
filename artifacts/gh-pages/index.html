@@ -1844,10 +1844,6 @@
 </aside>
 
 <section id="owner" class="owner-page" aria-labelledby="owner-title"><div class="wrap owner-wrap">
-  <!-- Owner control (10 Dec 2026): one row per company account, its plan, whether CVs are open, and
-       the button that opens them for a Premium company. -->
-  <div class="od-head"><h2>CV access by company</h2></div>
-  <div id="cv-access-list" class="cvx-list"><p class="mini">Loading companies…</p></div>
   <div class="od-head"><h2 id="owner-title" data-i18n="own_h">Admin notifications</h2></div>
   <p class="mini" data-i18n="own_p">Only you see this. Someone wants to post. Approve to publish and verify the company, or reject.</p>
   <h4 class="od-sub"><span data-i18n="pending_h">Pending approval</span> <span class="status-badge status-pending" id="pending-count">0</span></h4>
@@ -1971,7 +1967,8 @@
         <div class="full"><label for="sl-desc" data-i18n="sell_desc">Description</label>
           <textarea id="sl-desc" rows="6" required maxlength="1000" style="min-height:130px;resize:vertical" data-i18n-ph="sell_desc_ph" placeholder="Brand, model, year, running condition"></textarea></div>
         <div class="full"><label for="sl-contact" data-i18n="sell_contact">How buyers reach you (email or phone)</label>
-          <input id="sl-contact" required maxlength="150" autocomplete="email" /></div>
+          <input id="sl-contact" required maxlength="150" autocomplete="email" />
+          <div class="mini" data-i18n="sell_contact_note">This appears on your public listing, so anyone can see it. Use an address or number you are happy to publish.</div></div>
         <div class="full">
           <label data-i18n="sell_photos">Photos</label>
           <div class="up-box">
@@ -2050,6 +2047,7 @@
         <div class="full">
           <label for="pa-contact" data-i18n="pj_contact">How to apply (email or phone)</label>
           <input id="pa-contact" required maxlength="150" placeholder="hr@company.com · +20…" autocomplete="email" />
+          <div class="mini" data-i18n="pj_contact_note">This appears on your public job listing, so anyone can see it. Use an address or number you are happy to publish.</div>
         </div>
         <div class="full">
           <label data-i18n="pj_logo">Company logo or picture (optional)</label>
@@ -4588,39 +4586,6 @@ function openAdView(id){
   rj.onclick=function(){ var aid=a.id; adViewDlg.close(); rejectAd(aid); };
   adViewDlg.showModal();
 }
-// Owner control (10 Dec 2026): the admin sees each company's plan and whether its CVs are open, and
-// opens them for a Premium company with one button. Premium Plus is already open, Basic has nothing,
-// and the badge is only the plan's colour.
-function renderCvAccess(){
-  var wrap=document.getElementById('cv-access-list'); if(!wrap) return;
-  if(!BE || !ownerMode) return;
-  BE.loadAccounts().then(function(list){
-    if(!list.length){ wrap.innerHTML='<p class="mini">'+esc(pick(0,'No company accounts yet.','مفيش حسابات شركات لسه.'))+'</p>'; return; }
-    wrap.innerHTML=list.map(function(a){
-      var plan=String(a.plan||'basic');
-      // Same test as cvViewer() and the rules: Premium and Premium Plus open by themselves, and the
-      // grant opens any plan. The row must not say "CVs closed" for a company the rules let in.
-      var open=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
-      var chip=plan==='plus'?'cvx-plus':(plan==='premium'?'cvx-premium':'cvx-basic');
-      var label=plan==='plus'?'Premium Plus':(plan==='premium'?'Premium':'Basic');
-      return '<div class="cvx-row">'+
-        '<div class="cvx-name">'+esc(a.company||a.name||a.id)+'</div>'+
-        '<span class="cvx-chip '+chip+'">'+esc(label)+'</span>'+
-        '<span class="cvx-state '+(open?'cvx-open':'cvx-closed')+'">'+(open?'CVs open':'CVs closed')+'</span>'+
-        ((plan!=='premium'&&plan!=='plus'&&a.cvGrant!==true)
-          ? '<button type="button" class="btn small" data-grant="'+esc(a.id)+'">Open CVs for this company</button>'
-          : '')+
-        '</div>';
-    }).join('');
-    [].forEach.call(wrap.querySelectorAll('[data-grant]'),function(b){
-      b.addEventListener('click', function(){ grantCvAccess(this.getAttribute('data-grant')); });
-    });
-  }).catch(function(){});
-}
-async function grantCvAccess(uid){
-  try{ await BE.grantCv(uid); renderCvAccess(); }
-  catch(e){ alert('Could not open CVs: '+((e&&(e.code||e.message))||e)); }
-}
 function renderApprovals(){
   var pl=document.getElementById('pending-list'); if(!pl) return; if(window.updateBell) updateBell();
   var pub=document.getElementById('published-list');
@@ -5313,9 +5278,8 @@ function cvRemove(btn){
 // Admin removal of a CV, from the admin panel. The file in storage goes first and the record only
 // once the file is gone, so a failure at either step leaves the row on screen with its file intact:
 // a row that disappears while the file is still there is a lie, and a record that outlives its file
-// is a download that 404s. Nothing is removed from the list until both writes succeed. There is no
-// audit row: the rules' admin action list has no cv.delete, so writing one would be refused and
-// would take the whole batch with it. That gap is reported, not papered over.
+// is a download that 404s. Nothing is removed from the list until both writes succeed. The removal
+// writes a cv.delete audit row in the same batch as the delete (PH-22, 10 Dec 2026).
 function cvRemoveById(id, btn){
   if(!ownerMode || !BE || !BE.deleteCv) return;
   var c=null; for(var i=0;i<CVS.length;i++){ if(CVS[i].id===id){ c=CVS[i]; break; } }
@@ -5336,7 +5300,7 @@ function cvRemoveById(id, btn){
     if(!window.confirm(msg)){ if(btn) btn.disabled=false; return; }
     return (hasFile?deleteCvFile(u):Promise.resolve(true)).then(function(ok){
       if(hasFile && !ok) throw new Error('file');
-      return BE.deleteCv(c.id);
+      return BE.deleteCv(c.id,{audit:true});
     }).then(function(){
       CVS=CVS.filter(function(x){ return x.id!==id; });
       renderCvAdmin();
@@ -6589,6 +6553,14 @@ if(I18N.de) Object.assign(I18N.de,{"mkt_empty": "Noch nichts gelistet. Maschinen
   "comp_empty": "Noch nichts gelistet. Firmen erscheinen hier, sobald sie eingetragen sind.",
   "jobs_empty": "Noch nichts gelistet. Stellen erscheinen hier, sobald sie eingetragen sind."});
 Object.assign(I18N.en,{"sup_empty": "Nothing listed here yet. Use \u201cAdd your item\u201d and yours shows up here."});
+/* 11 Dec 2026: the two forms ask for a contact answer that is published with the listing. They now
+   say so, on the line where the answer is typed. */
+Object.assign(I18N.en,{
+  sell_contact_note:"This appears on your public listing, so anyone can see it. Use an address or number you are happy to publish.",
+  pj_contact_note:"This appears on your public job listing, so anyone can see it. Use an address or number you are happy to publish."});
+Object.assign(I18N.ar,{
+  sell_contact_note:"\u0627\u0644\u062d\u0627\u062c\u0629 \u062f\u064a \u0628\u062a\u0638\u0647\u0631 \u0641\u064a \u0625\u0639\u0644\u0627\u0646\u0643 \u0627\u0644\u0639\u0627\u0645\u060c \u064a\u0639\u0646\u064a \u0623\u064a \u062d\u062f \u064a\u0642\u062f\u0631 \u064a\u0634\u0648\u0641\u0647\u0627. \u0627\u0643\u062a\u0628 \u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0631\u0642\u0645 \u0645\u0648\u0627\u0641\u0642 \u062a\u0646\u0634\u0631\u0647.",
+  pj_contact_note:"\u0627\u0644\u062d\u0627\u062c\u0629 \u062f\u064a \u0628\u062a\u0638\u0647\u0631 \u0641\u064a \u0625\u0639\u0644\u0627\u0646 \u0627\u0644\u0648\u0637\u064a\u0641\u0629 \u0627\u0644\u0639\u0627\u0645\u060c \u064a\u0639\u0646\u064a \u0623\u064a \u062d\u062f \u064a\u0642\u062f\u0631 \u064a\u0634\u0648\u0641\u0647. \u0627\u0643\u062a\u0628 \u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0631\u0642\u0645 \u0645\u0648\u0627\u0641\u0642 \u062a\u0646\u0634\u0631\u0647."});
 Object.assign(I18N.ar,{"sup_empty": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0633\u062a\u0644\u0632\u0645\u0627\u062a \u0645\u0636\u0627\u0641\u0629 \u0628\u0639\u062f. \u0627\u0633\u062a\u062e\u062f\u0645 \u0632\u0631 \u00ab\u0623\u0636\u0641 \u0645\u0646\u062a\u062c\u0643\u00bb \u0644\u0639\u0631\u0636 \u0645\u0646\u062a\u062c\u0643."});
 /* PH-29 / PH-31 (10 Dec 2026): the verification dialog's own words. Other locales fall back to English. */
 Object.assign(I18N.en,{
@@ -6645,7 +6617,6 @@ function showView(){
   for(var j=0;j<links.length;j++) links[j].classList.toggle('cur', links[j].getAttribute('href')==='#'+v);
   if(lastView!==v) window.scrollTo(0,0); lastView=v;
   if(v==='apis') loadSuppliers();
-  if(v==='owner') renderCvAccess();
 }
 window.addEventListener('hashchange', showView);
 showView();
@@ -6674,6 +6645,8 @@ showView();
     window.PM_FS={fs:fs,db:db}; try{ pmNetWatch(); }catch(e){}
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
+  // PH-33 (10 Dec 2026): the directory query carries no orderBy, so the page sorts the cards itself.
+  function sortCards(list){ return (list||[]).slice().sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||'')); }); }
   window.BE={
     onAuth:function(cb){ return au.onAuthStateChanged(auth,cb); },
     uid:function(){ return auth.currentUser&&auth.currentUser.uid; },
@@ -6712,9 +6685,26 @@ showView();
       var ref=fs.doc(db,'companyCards',String(uid)); var cur=await fs.getDoc(ref);
       if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
       else { await fs.setDoc(ref,data,{merge:true}); } }catch(e){} },
-    listCards:async function(){ try{ return rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.orderBy('name')))); }catch(e){ return []; } },
+    // PH-33 (10 Dec 2026): the public directory asks for the cards the admin has listed, so an
+    // unlisted card is never sent to a visitor. Sorted here rather than in the query, because a
+    // where plus an orderBy on another field would need a composite index.
+    listCards:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true))))); }catch(e){ return []; } },
     // The directory listens instead of asking once, so a cached snapshot is corrected by the server's own answer.
-    watchCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards'),fs.orderBy('name')),function(s){ cb(rows(s), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
+    watchCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true)),function(s){ cb(sortCards(rows(s)), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
+    // PH-33: the admin's own list of every card, listed or not, so the panel can show and change the
+    // directory state of each company. The rules let an admin list the whole collection.
+    cardsAll:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.collection(db,'companyCards')))); }catch(e){ return []; } },
+    setListed:async function(uid,on){ var b=fs.writeBatch(db);
+      b.update(fs.doc(db,'companyCards',String(uid)),{listed:(on===false)?false:true});
+      BE.auditAppend(b,'company.list',String(uid),(on===false)?'listed':'unlisted',(on===false)?'unlisted':'listed');
+      return b.commit(); },
+    // One action to bring the cards that exist today into the public directory, so the narrowing
+    // does not empty a directory the site already shows.
+    listEveryCard:async function(){ var all=await BE.cardsAll(); var todo=all.filter(function(c){ return c.listed!==true; });
+      if(!todo.length) return 0; var b=fs.writeBatch(db);
+      todo.forEach(function(c){ b.update(fs.doc(db,'companyCards',String(c.id)),{listed:true}); });
+      BE.auditAppend(b,'company.list','all','unlisted','listed');
+      await b.commit(); return todo.length; },
     acctRow:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',String(uid))); return d.exists()?d.data():{}; }catch(e){ return {}; } },
     syncCard:async function(uid){ try{ var a=await fs.getDoc(fs.doc(db,'accounts',String(uid))); if(!a.exists()) return;
       var ad=a.data(); await fs.setDoc(fs.doc(db,'companyCards',String(uid)),{plan:String(ad.plan||'free'),ts:Date.now()},{merge:true}); }catch(e){} },
@@ -6768,7 +6758,16 @@ showView();
     getCvContact:async function(id){ var d=await fs.getDoc(fs.doc(db,'cvs_private',id)); return d.exists()?d.data():null; },
     myCompany:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); return d.exists()?d.data():null; }catch(e){ return null; } },
     myCvs:async function(uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('applicantUid','==',uid)))); },
-    deleteCv:async function(id){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'cvs',id)); b.delete(fs.doc(db,'cvs_private',id)); await b.commit(); },
+    // PH-22 (10 Dec 2026): an admin could remove a candidate's CV and its private half and leave no
+    // trace at all, because the rules' admin action list had no cv.delete, so the audit row this was
+    // always meant to write would have been refused and taken the batch with it. The action exists now
+    // and the row is written in the same batch as the deletion, carrying what the CV was before it went.
+    // A candidate removing their own CV does not write the row: that action stays admin-only in the rules.
+    deleteCv:async function(id,opts){ var audit=!!(opts&&opts.audit); var was='';
+      if(audit){ try{ var d=await fs.getDoc(fs.doc(db,'cvs',id)); was=d.exists()?String(d.data().status||''):''; }catch(e){} }
+      var b=fs.writeBatch(db); b.delete(fs.doc(db,'cvs',id)); b.delete(fs.doc(db,'cvs_private',id));
+      if(audit) BE.auditAppend(b,'cv.delete',id,was,'deleted');
+      await b.commit(); },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
     createAd:async function(ad){
       // PHM-016/015/017 (9 Dec 2026): the company comes from the poster's own profile, never from a
@@ -6871,8 +6870,15 @@ showView();
       var card=await fs.getDoc(ref);
       if(!card.exists()) throw new Error('no-card');
       var d=await fs.getDoc(fs.doc(db,'plan_requests',String(reqId)));
+      /* PH-26 (11 Dec 2026): the plan lives on two documents. The Companies page reads
+         companyCards/<uid>.plan and the account logic reads accounts/<uid>.plan, and only the first
+         was ever written, so after every approval the two disagreed and the account kept reading
+         'free'. The approval writes both, to the plan the request itself carries. */
+      var aref=fs.doc(db,'accounts',String(uid));
+      var acct=await fs.getDoc(aref);
       var b=fs.writeBatch(db);
       b.update(ref,{plan:p});
+      if(acct.exists()) b.update(aref,{plan:p});
       b.delete(fs.doc(db,'plan_requests',String(reqId)));
       BE.auditAppend(b,'request.delete',reqId,d.exists()?JSON.stringify(d.data()).slice(0,200):'','approved: '+p);
       await b.commit();
@@ -6883,7 +6889,39 @@ showView();
     // 10 Dec 2026: the card menu sends the state it wants (true for Open CVs, false for Close CVs).
     // This ignored the second argument and always wrote true, so pressing Close CVs opened them.
     // One argument still means open, which is what the older admin panel sends.
-    grantCv:async function(uid,on){ await fs.updateDoc(fs.doc(db,'accounts',String(uid)),{cvGrant:(on===false)?false:true}); },
+    // 11 Dec 2026: the grant writes its own audit row. It used to change what a company can open and
+    // leave no trace of who opened it or when.
+    grantCv:async function(uid,on){
+      var aref=fs.doc(db,'accounts',String(uid));
+      var cur=await fs.getDoc(aref);
+      if(!cur.exists()) throw new Error('no-row');
+      var was=(cur.data().cvGrant===true)?'open':'closed';
+      var b=fs.writeBatch(db);
+      b.update(aref,{cvGrant:(on===false)?false:true});
+      BE.auditAppend(b,'account.grant',String(uid),was,(on===false)?'closed':'open');
+      await b.commit();
+    },
+    /* Suspend (11 Dec 2026). One batch: the flag and the reason on the account, and the company's card
+       out of the public directory. The rules refuse a suspended company's writes and its CV reads, so
+       the button is the third piece and never the only one. Restoring clears the flag and the reason
+       and leaves the card unlisted: the owner decides separately whether the company goes back in the
+       directory. */
+    suspend:async function(uid,on,reason){
+      var aref=fs.doc(db,'accounts',String(uid));
+      var cur=await fs.getDoc(aref);
+      if(!cur.exists()) throw new Error('no-row');
+      var was=(cur.data().suspended===true)?'suspended':'active';
+      var b=fs.writeBatch(db);
+      b.update(aref,{suspended:(on===false)?false:true,suspendReason:(on===false)?'':String(reason||'').slice(0,200)});
+      if(on!==false){
+        var cref=fs.doc(db,'companyCards',String(uid));
+        var card=await fs.getDoc(cref);
+        if(card.exists()) b.update(cref,{listed:false});
+      }
+      BE.auditAppend(b,'account.suspend',String(uid),was,(on===false)?'active':'suspended');
+      await b.commit();
+    },
+    watchAllCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards')),function(s){ cb(sortCards(rows(s)), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
     verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
@@ -7158,19 +7196,31 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
      manufacturer directory was moved out of it, so no flag, no second pane, no other page can
      make Companies show manufacturers. */
   function show(){ pane(); render(); }
+  /* Owner control (11 Dec 2026): the CVs switch, the directory entry and the suspend switch all live
+     here, on the company's own card, and nowhere else. The separate "CV access by company" list above
+     the admin inbox is gone: it drew a second copy of the same companies, and two places to open the
+     same CVs is one place too many. Each switch that changes access asks once before it writes, and
+     every one of them leaves an audit row. */
   function menuHtml(c){
     var a=ROWS[c.id]||{}, plan=String(c.plan||'basic');
-    // Premium and Plus both open by themselves; only a Basic row gets the Open/Close button.
     var high=(plan==='premium')||(plan==='plus');
     var cvs=high||a.cvGrant===true;
+    var listed=c.listed===true;
+    var susp=a.suspended===true;
+    var cvRow=high
+      ? '<span class="mlab">'+(plan==='plus'?'Premium Plus opens CVs by itself':'Premium opens CVs by itself')+'</span>'
+      : '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs':'Open CVs')+'</button>';
     return '<div class="reg-menu">'+
       '<div class="mrow"><span class="mlab">CV access</span><span class="'+(cvs?'ok':'no')+'">'+(cvs?'Open':'Closed')+'</span></div>'+
       '<div class="mrow"><span class="mlab">Verification</span><span class="'+(a.verified===true?'ok':'no')+'">'+(a.verified===true?'Verified':'Not verified')+'</span></div>'+
-      '<div class="mrow" style="margin-top:4px">'+(high?'<span class="mlab">'+(plan==='plus'?'Premium Plus opens CVs by itself':'Premium opens CVs by itself')+'</span>':
-        '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs':'Open CVs')+'</button>')+
-      '</div></div>';
+      '<div class="mrow"><span class="mlab">Directory</span><span class="'+(listed?'ok':'no')+'">'+(listed?'Listed':'Not listed')+'</span></div>'+
+      (susp?'<div class="mrow"><span class="mlab">Account</span><span class="no">Suspended'+(a.suspendReason?' \u00b7 '+esc2(a.suspendReason):'')+'</span></div>':'')+
+      '<div class="mrow" style="margin-top:4px">'+cvRow+'</div>'+
+      '<div class="mrow"><button type="button" class="mbtn" data-list="'+esc2(c.id)+'" data-on="'+(listed?'0':'1')+'">'+(listed?'Hide from the directory':'Show in the directory')+'</button></div>'+
+      '<div class="mrow"><button type="button" class="mbtn'+(susp?' off':'')+'" data-susp="'+esc2(c.id)+'" data-v="'+(susp?'0':'1')+'">'+(susp?'Restore this company':'Suspend this company')+'</button></div>'+
+      '</div>';
   }
-  var regUnsub=null, regList=null, regFromCache=true, regPainted=false;
+  var regUnsub=null, regAdmin=null, regList=null, regFromCache=true, regPainted=false;
   /* Owner model (10 Dec 2026): Companies means the companies subscribed with us, so the grid carries
      paid plans only. Basic keeps no chip, exactly as before; free and rows with no plan stay out. */
   var PAID_PLANS=['basic','premium','plus'];
@@ -7234,18 +7284,62 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
           else render();
         });
       });
+      /* Each switch that changes what a company can do asks once before it writes: the first press
+         turns the button into the question, and only the second press writes. Five seconds of no
+         second press puts the button back. */
+      function armed(btn,label){
+        if(btn.getAttribute('data-armed')==='1') return true;
+        var was=btn.textContent;
+        btn.setAttribute('data-armed','1');
+        btn.textContent=label;
+        setTimeout(function(){ if(btn.isConnected && btn.getAttribute('data-armed')==='1'){ btn.removeAttribute('data-armed'); btn.textContent=was; } },5000);
+        return false;
+      }
+      function afterWrite(id){
+        return function(){ return BE.acctRow?BE.acctRow(id):null; };
+      }
       g.querySelectorAll('[data-cv]').forEach(function(b){
         b.addEventListener('click',function(){
           var id=this.getAttribute('data-cv'), v=this.getAttribute('data-v')==='1';
+          if(!armed(this, v?'Open CVs for this company?':'Close CVs for this company?')) return;
           b.disabled=true;
           /* Owner decision (10 Dec 2026): the card's plan is the plan the owner approved, so the CV
-             button must not copy the account's plan over it. accounts.plan is always 'free' (no rule
-             lets it move), so this copy reset an approved plan to free every time the owner opened or
-             closed CVs for a company. */
-          BE.grantCv(id,v).then(function(){ return BE.acctRow?BE.acctRow(id):null; })
+             button must not copy the account's plan over it. The grant is the only field this writes,
+             and it now leaves an audit row like every other admin action. */
+          BE.grantCv(id,v).then(afterWrite(id))
             .then(function(a){ ROWS[id]=a||{}; })
             .then(function(){ render(); })
             .catch(function(e){ b.disabled=false; alert('Could not change CV access: '+((e&&(e.code||e.message))||e)); });
+        });
+      });
+      g.querySelectorAll('[data-list]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var id=this.getAttribute('data-list'), on=this.getAttribute('data-on')==='1';
+          b.disabled=true;
+          BE.setListed(id,on).then(function(){ render(); })
+            .catch(function(e){ b.disabled=false; alert('Could not change the directory entry: '+((e&&(e.code||e.message))||e)); });
+        });
+      });
+      g.querySelectorAll('[data-susp]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var id=this.getAttribute('data-susp'), back=this.getAttribute('data-v')==='1';
+          if(back){
+            if(!armed(this,'Restore this company?')) return;
+            b.disabled=true;
+            BE.suspend(id,false,'').then(afterWrite(id))
+              .then(function(a){ ROWS[id]=a||{}; })
+              .then(function(){ render(); })
+              .catch(function(e){ b.disabled=false; alert('Could not restore this company: '+((e&&(e.code||e.message))||e)); });
+            return;
+          }
+          if(!armed(this,'Suspend this company?')) return;
+          var why=window.prompt('Why is this company being suspended? Up to 200 characters. Only you see this.','');
+          if(why===null){ b.removeAttribute('data-armed'); render(); return; }
+          b.disabled=true;
+          BE.suspend(id,true,String(why||'')).then(afterWrite(id))
+            .then(function(a){ ROWS[id]=a||{}; })
+            .then(function(){ render(); })
+            .catch(function(e){ b.disabled=false; alert('Could not suspend this company: '+((e&&(e.code||e.message))||e)); });
         });
       });
       /* The card is a box now, so a 240 px menu can hang off the edge of a card in the first or last
@@ -7267,8 +7361,16 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     var g=document.getElementById('reg-grid'); if(!g) return;
     var empty=document.getElementById('reg-empty');
     if(!window.BE||!BE.watchCards){ if(empty){empty.style.display='';empty.textContent='Sign-in service unavailable.';} return; }
+    /* The public grid asks only for listed cards. The admin's grid must not: hiding a card would
+       take it out of the only list the admin has, and there would be no way back. So the admin
+       subscribes to every card, and a switch between the two subscriptions happens when the admin
+       session starts or ends. */
+    var adminNow=(typeof ownerMode!=='undefined')&&!!ownerMode;
+    if(regUnsub && regAdmin!==adminNow){ try{ regUnsub(); }catch(e){} regUnsub=null; }
+    regAdmin=adminNow;
     if(!regUnsub){
-      regUnsub=BE.watchCards(function(list,fromCache){ regList=list; regFromCache=fromCache; paintReg(); },
+      var watcher=(adminNow && BE.watchAllCards)?BE.watchAllCards:BE.watchCards;
+      regUnsub=watcher(function(list,fromCache){ regList=list; regFromCache=fromCache; paintReg(); },
         function(){ if(!regPainted && empty){ empty.style.display=''; empty.textContent='Could not load companies.'; } });
       return;
     }
