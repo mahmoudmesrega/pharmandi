@@ -189,3 +189,13 @@ here and in the run artifact before it goes.
 The 10 December copy (74 documents across the thirteen collections named in Restore B) is scheduled
 for deletion on the morning of 11 December through Firestore Studio, one collection at a time, and
 this section is updated once it is gone.
+
+## Dump firestore-2026-12-10T15-26-53-614Z.json.gz is the only copy of the QA rows
+
+The 15:26Z dump (16 collections, 101 documents, sha256
+`4a50c45f7c8120a2c685a813a92b080d02ae0f04d86452df31ca174e9988f4d8`) holds `requests`, `applications`,
+`ads`, `cvs` and `cvs_private` rows that were emptied from production on purpose on 10-11 December
+(admin-panel removals, then the audit's cleanup of QA rows and seven QA sign-up documents). That dump is
+now the only place those rows still exist. Keep it until the owner says the QA data can go. The
+watchdog's warnings that these collections are "in the dump and no longer in the source" are this
+cleanup, not a failure.
