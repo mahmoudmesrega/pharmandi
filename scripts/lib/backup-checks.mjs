@@ -48,27 +48,47 @@ export function summarize(dump) {
   return { collections: Object.keys(byPath).length, documents, byPath, takenAt: dump?.takenAt ?? null, project: dump?.project ?? null };
 }
 
+// Coverage against the live database is only exact right after the dump. The backup job checks its own
+// dump within seconds of writing it, so there any shortfall is a real defect and fails (strict). The
+// watchdog runs hours later, when the database has grown: a collection that holds more now than the dump
+// does is normal growth, not a bad backup, and failing on it teaches people to ignore the alert.
+// So after STRICT_WITHIN_MINUTES a shortfall is a warning, unless it is gross: more than
+// GROSS_FACTOR times what the dump holds plus GROSS_FLOOR documents, or a collection missing from the
+// dump that holds more than GROSS_FLOOR documents now. Those still fail loudly. Truncation of a small
+// collection after the fact cannot be told from growth by counts alone; the dump's own internal checks
+// (claimed count vs documents carried) and the stored hash cover that case.
+export const STRICT_WITHIN_MINUTES = 15;
+export const GROSS_FACTOR = 2;
+export const GROSS_FLOOR = 25;
+
 // sourceCounts: { [collectionPath]: count } read from the live database.
-export function compareToSource(summary, sourceCounts) {
+// dumpAgeMinutes: minutes between the dump being taken and this check; null or unknown means strict.
+export function compareToSource(summary, sourceCounts, { dumpAgeMinutes = null } = {}) {
   const failures = [];
   const warnings = [];
   const source = sourceCounts || {};
+  const strict = !(typeof dumpAgeMinutes === 'number' && Number.isFinite(dumpAgeMinutes) && dumpAgeMinutes > STRICT_WITHIN_MINUTES);
+  const grew = (path, why) => warnings.push(`collection "${path}" ${why}; the dump is ${Math.round(dumpAgeMinutes)} min old, so this is read as growth since the dump`);
 
   for (const [path, count] of Object.entries(source)) {
     if (!(path in summary.byPath)) {
-      failures.push(`collection "${path}" holds ${count} document(s) in the source and is missing from the dump`);
+      if (strict || count > GROSS_FLOOR) failures.push(`collection "${path}" holds ${count} document(s) in the source and is missing from the dump`);
+      else grew(path, `holds ${count} document(s) in the source and is not in the dump`);
       continue;
     }
     const inDump = summary.byPath[path];
-    if (inDump < count) failures.push(`collection "${path}" is short: ${inDump} in the dump, ${count} in the source`);
-    else if (inDump > count) warnings.push(`collection "${path}" holds more in the dump (${inDump}) than in the source (${count}): the source shrank after the dump was taken`);
+    if (inDump < count) {
+      const msg = `collection "${path}" is short: ${inDump} in the dump, ${count} in the source`;
+      if (strict || count > GROSS_FACTOR * inDump + GROSS_FLOOR) failures.push(msg);
+      else grew(path, `holds ${count} in the source against ${inDump} in the dump`);
+    } else if (inDump > count) warnings.push(`collection "${path}" holds more in the dump (${inDump}) than in the source (${count}): the source shrank after the dump was taken`);
   }
 
   for (const path of Object.keys(summary.byPath)) {
     if (!(path in source)) warnings.push(`collection "${path}" is in the dump and no longer in the source`);
   }
 
-  return { ok: failures.length === 0, failures, warnings };
+  return { ok: failures.length === 0, failures, warnings, strict };
 }
 
 // The uploader sends the sha256 of the bytes it wrote, and the receiver stores it and hands it back on
@@ -123,7 +143,9 @@ export function assess({ objects, dump, sourceCounts, now = new Date(), maxAgeHo
     }
   }
 
-  const coverage = compareToSource(summary, sourceCounts);
+  const taken = new Date(summary.takenAt || '');
+  const dumpAgeMinutes = Number.isNaN(taken.getTime()) ? null : (now.getTime() - taken.getTime()) / 60000;
+  const coverage = compareToSource(summary, sourceCounts, { dumpAgeMinutes });
   failures.push(...coverage.failures);
   warnings.push(...coverage.warnings);
 

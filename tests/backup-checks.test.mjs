@@ -67,10 +67,72 @@ test('a collection missing from the dump is a failure', () => {
   assert.match(result.failures.join(' '), /"users" holds 40 document\(s\).*missing from the dump/);
 });
 
-test('a short collection is a failure', () => {
-  const result = assess({ objects: OBJECTS, dump: dump(), sourceCounts: { ...SOURCE, ads: 20 }, now: NOW });
+// Strict: the check runs right after the dump (the backup job's own check), so any shortfall is a defect.
+test('right after the dump, a short collection is a failure', () => {
+  const now = new Date('2026-12-09T07:21:00Z'); // 1 min after takenAt
+  const result = assess({ objects: OBJECTS, dump: dump(), sourceCounts: { ...SOURCE, ads: 20 }, now });
   assert.equal(result.ok, false);
   assert.match(result.failures.join(' '), /"ads" is short: 12 in the dump, 20 in the source/);
+});
+
+test('right after the dump, a collection missing from the dump is a failure', () => {
+  const now = new Date('2026-12-09T07:21:00Z');
+  const result = assess({ objects: OBJECTS, dump: dump(), sourceCounts: { ...SOURCE, accounts: 1 }, now });
+  assert.equal(result.ok, false);
+  assert.match(result.failures.join(' '), /"accounts" holds 1 document\(s\) in the source and is missing from the dump/);
+});
+
+// Tolerant: the watchdog runs hours later and the database has grown.
+test('hours later, ordinary growth is a warning and the check passes', () => {
+  // the real 10 Dec numbers: audit 14 in the dump and 40 in the source, users 3 and 8, 4.7 h later
+  const d = dump({ takenAt: '2026-12-10T15:26:53.614Z', collections: [
+    { path: 'audit', count: 14, documents: Array.from({ length: 14 }, (_, i) => ({ name: `a/${i}` })) },
+    { path: 'users', count: 3, documents: Array.from({ length: 3 }, (_, i) => ({ name: `u/${i}` })) },
+  ] });
+  const now = new Date('2026-12-10T20:07:48Z');
+  const objects = [{ key: 'firestore/firestore-2026-12-10T15-26-53-614Z.json.gz', size: 6517, uploaded: '2026-12-10T15:27:17Z' }];
+  const result = assess({ objects, dump: d, sourceCounts: { audit: 40, users: 8 }, now });
+  assert.equal(result.ok, true, JSON.stringify(result.failures));
+  assert.match(result.warnings.join(' '), /"audit" holds 40 in the source against 14 in the dump/);
+  assert.match(result.warnings.join(' '), /read as growth since the dump/);
+});
+
+test('hours later, a small new collection absent from the dump is a warning', () => {
+  const now = new Date('2026-12-09T09:00:00Z');
+  const result = compareToSource(summarize(dump()), { ...SOURCE, accounts: 3 }, { dumpAgeMinutes: 100 });
+  assert.equal(result.ok, true);
+  assert.equal(result.strict, false);
+});
+
+test('hours later, a gross shortfall still fails loudly', () => {
+  // 12 in the dump, 80 in the source: more than 2 x 12 + 25
+  const result = compareToSource(summarize(dump()), { ...SOURCE, ads: 80 }, { dumpAgeMinutes: 280 });
+  assert.equal(result.ok, false);
+  assert.match(result.failures.join(' '), /"ads" is short: 12 in the dump, 80 in the source/);
+});
+
+test('hours later, a large collection missing from the dump still fails loudly', () => {
+  const result = compareToSource(summarize(dump()), { ...SOURCE, requests: 200 }, { dumpAgeMinutes: 280 });
+  assert.equal(result.ok, false);
+  assert.match(result.failures.join(' '), /"requests" holds 200 document\(s\) in the source and is missing from the dump/);
+});
+
+test('hours later, the boundary is exact: 2x + 25 passes, one more fails', () => {
+  const at = (n) => compareToSource(summarize(dump()), { ...SOURCE, ads: n }, { dumpAgeMinutes: 280 }).ok;
+  assert.equal(at(12 * 2 + 25), true);
+  assert.equal(at(12 * 2 + 26), false);
+});
+
+test('an unknown dump age is strict, never tolerant', () => {
+  assert.equal(compareToSource(summarize(dump()), { ...SOURCE, ads: 20 }).ok, false);
+  assert.equal(compareToSource(summarize(dump()), { ...SOURCE, ads: 20 }, { dumpAgeMinutes: NaN }).ok, false);
+});
+
+test('hours later, an internally truncated dump still fails regardless of growth', () => {
+  const broken = dump();
+  broken.collections[0] = { path: 'ads', count: 12, documents: broken.collections[0].documents.slice(0, 5) };
+  const result = assess({ objects: OBJECTS, dump: broken, sourceCounts: SOURCE, now: NOW });
+  assert.equal(result.ok, false);
 });
 
 test('a dump that is internally inconsistent is a failure', () => {
