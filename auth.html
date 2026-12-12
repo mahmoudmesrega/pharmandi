@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<title>Opening your link — Pharmandi</title>
+<!-- 12 Dec 2026: the Firebase console's "Customise action URL" is one URL for every mail template -
+     password reset, address verification, email change and MFA alike. Point it at reset.html and a
+     verification link lands on the password form; point it at verify.html and a reset lands in the
+     wrong place. This page is that one URL. It reads mode from the query string and forwards to the
+     page that handles it, keeping the whole query string untouched, oobCode included.
+     It never sends the code anywhere and never consumes it: the code is only spent by the page that
+     handles it, and only when the visitor submits. An unknown mode gets a plain page with the way
+     back, not a redirect, so nothing can bounce in a loop. -->
+<style>
+  :root{ color-scheme: light; --ink:#0a1e3c; --ink-2:#44597a; --line:#d7e0ec; --teal-deep:#212263; --teal-soft:#f2f3fb; }
+  @font-face{ font-family:'Manrope'; font-style:normal; font-weight:400 800; font-display:swap; src:url('./fonts/manrope-latin.woff2') format('woff2'); }
+  @font-face{ font-family:'IBM Plex Sans Arabic'; font-style:normal; font-weight:400; font-display:swap; src:url('./fonts/plex-arabic-400-arabic.woff2') format('woff2'); }
+  @font-face{ font-family:'IBM Plex Sans Arabic'; font-style:normal; font-weight:700; font-display:swap; src:url('./fonts/plex-arabic-700-arabic.woff2') format('woff2'); }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+        background:linear-gradient(180deg,#f7f9fd,#eef2fb); color:var(--ink);
+        font:16px/1.5 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
+  html[dir="rtl"] body{ font-family:'IBM Plex Sans Arabic', 'Manrope', system-ui, Arial, sans-serif; }
+  .card{ width:100%; max-width:460px; background:#fff; border:1px solid var(--line); border-radius:18px;
+         box-shadow:0 14px 40px rgba(33,34,99,.10); padding:28px; }
+  .brand{ display:flex; align-items:center; gap:10px; margin-bottom:18px; text-decoration:none; color:var(--ink); }
+  .brand img{ width:33px; height:30px; }
+  .brand span{ font-weight:800; font-size:1.15rem; letter-spacing:-.01em; }
+  h1{ font-size:1.3rem; margin:0 0 8px; letter-spacing:-.01em; }
+  .lead{ color:var(--ink-2); margin:0 0 18px; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px 16px;
+        border:0; border-radius:12px; background:var(--teal-deep); color:#fff; font:inherit; font-weight:700;
+        text-decoration:none; cursor:pointer; }
+  .btn:hover{ background:#1a1b52; }
+  .foot{ margin:14px 0 0; font-size:.9rem; }
+  .foot a{ color:var(--teal-deep); }
+  .hide{ display:none; }
+</style>
+</head>
+<body>
+<main class="card">
+  <a class="brand" href="https://pharmandi.com/"><img src="mark-gear-p-66.png" alt="" width="33" height="30" /><span>Pharmandi</span></a>
+
+  <!-- shown for the moment it takes to forward, and left in place if forwarding is blocked -->
+  <section id="s-go">
+    <h1 data-t="go_h">Opening your link…</h1>
+    <p class="lead" data-t="go_p">One moment. If nothing happens, use the links below.</p>
+    <p class="foot"><a href="/reset.html" id="ln-reset" data-t="ln_reset">Reset a password</a> · <a href="/verify.html" id="ln-verify" data-t="ln_verify">Confirm an address</a></p>
+  </section>
+
+  <!-- a mode this page does not know: no redirect, so there is nothing to loop -->
+  <section id="s-other" class="hide">
+    <h1 data-t="other_h">This link cannot be opened here</h1>
+    <p class="lead" data-t="other_p">The link is not one of the ones this page handles. Nothing has been used up. Go back to Pharmandi and sign in, and ask for a new link if you need one.</p>
+    <a class="btn" href="https://pharmandi.com/" data-t="other_btn">Back to pharmandi.com</a>
+  </section>
+
+  <noscript>
+    <p class="lead">This page needs JavaScript to open your link. You can still go to
+      <a href="/reset.html">password reset</a> or <a href="/verify.html">address confirmation</a>.</p>
+  </noscript>
+</main>
+<script>
+(function () {
+  'use strict';
+  var T = {
+    en: { go_h: 'Opening your link…', go_p: 'One moment. If nothing happens, use the links below.',
+          ln_reset: 'Reset a password', ln_verify: 'Confirm an address',
+          other_h: 'This link cannot be opened here',
+          other_p: 'The link is not one of the ones this page handles. Nothing has been used up. Go back to Pharmandi and sign in, and ask for a new link if you need one.',
+          other_btn: 'Back to pharmandi.com', title: 'Opening your link' },
+    ar: { go_h: 'بنجهّز اللينك بتاعك…', go_p: 'لحظة واحدة. لو مفيش حاجة حصلت، استخدم اللينكات اللي تحت.',
+          ln_reset: 'تغيير كلمة السر', ln_verify: 'تأكيد الإيميل',
+          other_h: 'اللينك ده مش بيتفتح من هنا',
+          other_p: 'اللينك مش من اللينكات اللي الصفحة دي بتتعامل معاها. مفيش حاجة اتستخدمت. ارجع لفارماندي وادخل، واطلب لينك جديد لو محتاج.',
+          other_btn: 'رجوع لفارماندي', title: 'بنجهّز اللينك' }
+  };
+
+  // The whole query string is carried across untouched. Nothing here reads or sends oobCode, so a
+  // mail scanner that opens this page cannot spend the link.
+  var query = location.search || '';
+  var params = new URLSearchParams(query);
+  var mode = (params.get('mode') || '').trim();
+
+  // Firebase sends the reader's language with the link; the site's own stored choice is the fallback.
+  var lang = 'en';
+  try {
+    var fromLink = (params.get('lang') || '').toLowerCase();
+    if (fromLink.indexOf('ar') === 0) lang = 'ar';
+    else if (!fromLink) { var stored = localStorage.getItem('pm_lang'); if (stored === 'ar') lang = 'ar'; }
+  } catch (e) { /* a blocked localStorage must not stop the link from working */ }
+
+  var t = T[lang] || T.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.title + ' — Pharmandi';
+  var nodes = document.querySelectorAll('[data-t]');
+  for (var i = 0; i < nodes.length; i++) {
+    var k = nodes[i].getAttribute('data-t');
+    if (t[k]) nodes[i].textContent = t[k];
+  }
+  document.getElementById('ln-reset').setAttribute('href', '/reset.html' + query);
+  document.getElementById('ln-verify').setAttribute('href', '/verify.html' + query);
+
+  var target = '';
+  if (mode === 'verifyEmail') target = '/verify.html';
+  else if (mode === '' || mode === 'resetPassword') target = '/reset.html';
+
+  if (!target) {
+    // An email-change or MFA link, or a mode nobody has taught this page about. Show the message and
+    // stop: a redirect here could only bounce back to this same page.
+    document.getElementById('s-go').className = 'hide';
+    document.getElementById('s-other').className = '';
+    return;
+  }
+  // replace(), not assign(): no back-button entry for the hop, and no way to bounce.
+  location.replace(target + query);
+})();
+</script>
+</body>
+</html>
