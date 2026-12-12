@@ -26,6 +26,8 @@ let m;
 while ((m = inline.exec(source)) !== null) {
   const body = m[2];
   if (body.trim().length < 400) continue;
+  // never minify a data block: JSON-LD is not JavaScript
+  if (/type\s*=\s*["']?application\/(ld\+json|json)/i.test(m[1] || '')) continue;
   const out = await minify(body, { compress: true, mangle: true, format: { ascii_only: false } });
   if (!out.code) throw new Error('terser returned nothing for an inline script at ' + m.index);
   parts.push(source.slice(pos, m.index));

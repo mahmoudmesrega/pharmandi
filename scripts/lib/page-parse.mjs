@@ -20,6 +20,8 @@ export function inlineScripts(html) {
   while ((m = re.exec(html))) {
     const attrs = m[1] || '';
     if (/\bsrc\s*=/.test(attrs)) continue;          // external file, nothing to parse here
+    // a data block is not JavaScript: JSON-LD is checked as JSON by its own test, not compiled here
+    if (/type\s*=\s*["']?application\/(ld\+json|json)/i.test(attrs)) continue;
     out.push({ attrs, code: m[2], at: m.index });
   }
   return out;

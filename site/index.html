@@ -19,6 +19,16 @@
 <meta property="og:image" content="https://pharmandi.com/mark-gear-p.png" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Pharmandi — Pharmaceutical Industry, All in One Place" />
+<!-- PH-S2 (12 Dec 2026): the page carried no structured data at all, so a search engine had only the
+     title and the description to work with. This states what the site is, in the one shape search
+     engines agree on. It says nothing that is not already true on the page: no address, no phone, no
+     opening hours, no ratings. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"Organization","@id":"https://pharmandi.com/#org","name":"Pharmandi","url":"https://pharmandi.com/","logo":"https://pharmandi.com/mark-gear-p.png"},
+  {"@type":"WebSite","@id":"https://pharmandi.com/#site","name":"Pharmandi","url":"https://pharmandi.com/","inLanguage":["en","ar","de","it","zh","hi","fr","es","tr","ko","ja","ru"],"publisher":{"@id":"https://pharmandi.com/#org"}}
+]}
+</script>
 <!-- Fonts are self-hosted: the Google Fonts stylesheet was a render-blocking third-party request
      (793 ms in the Lighthouse trace). Manrope ships as one variable file covering 400-800, which is
      the file Google was returning for every weight anyway; the Arabic family keeps its four weights
