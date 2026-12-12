@@ -362,6 +362,12 @@ service cloud.firestore {
       function okPlan(d) {
         return d.keys().hasOnly(['plan','planName','name','company','email','phone','note','status','ts','requesterUid','day','dayStart'])
           && d.plan in ['basic','premium','plus']
+          && d.planName is string && d.planName.size() <= 80
+          && d.name is string && d.name.size() <= 80
+          && d.company is string && d.company.size() <= 160
+          && d.email is string && d.email.size() <= 120
+          && d.phone is string && d.phone.size() <= 40
+          && d.note is string && d.note.size() <= 1000
           && d.status == 'new'
           && d.requesterUid == request.auth.uid
           && d.ts == request.time;
