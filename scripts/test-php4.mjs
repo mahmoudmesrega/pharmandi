@@ -51,13 +51,10 @@ if (state.dbs === 'checked') dbs = await ev("indexedDB.databases().then(function
 console.log(`[${label}] 1. plain visit: firebase files fetched = ${sdk.join(', ') || 'none'}; window.PM_FS = ${state.pmfs}; BE = ${state.be}; indexedDB = ${typeof dbs === 'string' ? dbs : 'n/a'}`);
 
 // ---- 2. when does BE appear (a signed-in visitor's header depends on it) ----
-const t = await ev("JSON.stringify(window.__beAt||null)");
-await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__beAt=null;(function w(){if(window.BE){window.__beAt=Math.round(performance.now());return;}setTimeout(w,10);})();" });
-reqs = [];
-const t0 = Date.now();
-await send('Page.reload'); await sl(6000);
-const beAt = await ev("window.__beAt");
-console.log(`[${label}] 2. window.BE ready at ${beAt} ms after navigation start (measured from a cold reload)`);
+await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__be=null;window.addEventListener('pm-be-ready',function(){window.__be=Math.round(performance.now());});" });
+await send('Page.reload'); await sl(5000);
+const beAt = await ev("window.__be");
+console.log(`[${label}] 2. window.BE ready at ${beAt} ms after navigation start (pm-be-ready event)`);
 
 // ---- 3. a cold data view ----
 await send('Page.navigate', { url: URL }); await sl(2500);
