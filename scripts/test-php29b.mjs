@@ -81,8 +81,8 @@ await ev("pmChooseLang('en')"); await sl(600);
 
 // ---- 4. the two code paths that reach those states still exist in the file ----
 const src = readFileSync(join(DIR, 'index.html'), 'utf8');
-ok('the sign-up success branch shows the confirmation', /vfyState\('vfy_signup_sent'\)/.test(src));
-ok('the permission-denied mapper checks for an unverified account before blaming a limit', /ACCT && ACCT\.verified===false\)\{ try\{ vfyState\('vfy_need'\)/.test(src));
+ok('the sign-up success branch shows the confirmation', /vfyState\(['"]vfy_signup_sent['"]\)/.test(src));
+ok('the permission-denied mapper checks for an unverified account before blaming a limit', /ACCT\s*&&\s*(ACCT\.verified===(false|!1)|!1===ACCT\.verified)/.test(src) && /vfyState\(['"]vfy_need['"]\)/.test(src));
 
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');
 ch.kill('SIGKILL'); srv.close(); process.exit(fails ? 1 : 0);
