@@ -1882,6 +1882,12 @@
   <div class="admin-list" id="reqs-list"></div>
   <h4 class="od-sub"><span data-i18n="own_planreqs">Subscription requests</span> <span class="status-badge status-pending" id="planreqs-count">0</span></h4>
   <div class="admin-list" id="planreqs-list"></div>
+  <!-- 12 Dec 2026: the trail every admin action leaves, readable. Until now the rows existed in the
+       database and nowhere a person could see them. Read only: no control on this list writes, edits
+       or deletes anything, and the rules already refuse an audit read to anyone but the admin. -->
+  <h4 class="od-sub"><span data-i18n="own_audit">Audit trail</span> <span class="status-badge status-pending" id="audit-count">0</span></h4>
+  <div class="admin-list" id="audit-list"></div>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn small" id="audit-more" style="display:none" data-i18n="audit_more">Show older entries</button></div>
 </div></section>
 
 <dialog id="plan-dlg" aria-labelledby="plan-dlg-title">
@@ -2985,6 +2991,7 @@ function applyLang(){
   /* The admin inbox is drawn by script, not by data-i18n, so a language switch left its empty notes
      and its buttons in the previous language. Redraw it with the rest of the page. */
   if(typeof renderAdminInbox==='function') renderAdminInbox();
+  if(typeof paintAudit==='function') paintAudit();
   if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
@@ -4621,6 +4628,77 @@ function openAdView(id){
   ap.onclick=function(){ var aid=a.id; adViewDlg.close(); approveAd(aid); };
   rj.onclick=function(){ var aid=a.id; adViewDlg.close(); rejectAd(aid); };
   adViewDlg.showModal();
+}
+/* ---------- audit trail (12 Dec 2026) ---------- */
+var AUDIT_PAGE=25;
+var AUDIT={rows:[],last:null,more:false,busy:false,loaded:false};
+/* The action names are the ones the writes use; these are the words a person reads. Anything not in
+   this map is shown as it is stored rather than guessed at. */
+(function(){
+  var b=document.getElementById('audit-more');
+  if(b) b.addEventListener('click', function(){ renderAudit(false); });
+})();
+var AUDIT_LABEL={
+  'cv.delete':['CV removed','حذف سيرة ذاتية'],
+  'cv.approve':['CV approved','اعتماد سيرة ذاتية'],
+  'cv.reject':['CV rejected','رفض سيرة ذاتية'],
+  'account.grant':['CVs opened or closed for a company','فتح أو قفل السير الذاتية لشركة'],
+  'account.suspend':['Company suspended or restored','إيقاف أو رجوع شركة'],
+  'company.list':['Directory entry changed','تغيير الظهور في الدليل'],
+  'company.verify':['Company verified','توثيق شركة'],
+  'ad.approve':['Ad approved','اعتماد إعلان'],
+  'ad.reject':['Ad rejected','رفض إعلان'],
+  'ad.delete':['Ad removed','حذف إعلان'],
+  'ad.create':['Ad posted','نشر إعلان'],
+  'application.delete':['Job application removed','حذف تقديم وظيفة'],
+  'request.delete':['Quote request removed','حذف طلب عرض سعر'],
+  'counter.cv_stats':['CV counter corrected','تصحيح عدّاد السير الذاتية']
+};
+function auditLabel(a){ var m=AUDIT_LABEL[a]; return m?pick(0,m[0],m[1]):String(a||''); }
+function auditWhen(v){
+  if(!v) return '';
+  var d=null;
+  try{ d=(typeof v.toDate==='function')?v.toDate():new Date(v); }catch(e){ d=null; }
+  if(!d||!isFinite(d)) return '';
+  try{ return d.toLocaleString(LANG==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return d.toISOString().slice(0,16).replace('T',' '); }
+}
+function auditRowHtml(r){
+  var who=String(r.actor||'');
+  var mine=(BE&&BE.uid&&BE.uid()===who);
+  var change=[r.before,r.after].filter(function(x){ return x!==''&&x!=null; }).join(' → ');
+  return '<div class="admin-card"><div style="flex:1;min-width:220px">'+
+    '<p style="margin:0"><b dir="auto">'+esc(auditLabel(r.action))+'</b> <span class="mini" dir="ltr">'+esc(String(r.action||''))+'</span></p>'+
+    '<p class="mini" style="margin:4px 0 0">'+esc(auditWhen(r.at))+(r.target?' · '+esc(String(r.target)).slice(0,60):'')+'</p>'+
+    (change?'<p class="mini" style="margin:2px 0 0" dir="auto">'+esc(change).slice(0,160)+'</p>':'')+
+    '<p class="mini" style="margin:2px 0 0" dir="ltr">'+(mine?pick(0,'by you','بواسطتك'):esc(who).slice(0,28))+'</p>'+
+    '</div></div>';
+}
+function paintAudit(){
+  var box=document.getElementById('audit-list'); if(!box) return;
+  var cnt=document.getElementById('audit-count'), more=document.getElementById('audit-more');
+  if(cnt) cnt.textContent=String(AUDIT.rows.length)+(AUDIT.more?'+':'');
+  box.innerHTML=AUDIT.rows.length?AUDIT.rows.map(auditRowHtml).join('')
+    :'<p class="empty-note">'+esc(pick(0,'Nothing recorded yet.','مفيش حاجة متسجلة لسه.'))+'</p>';
+  if(more) more.style.display=AUDIT.more?'':'none';
+}
+function renderAudit(reset){
+  var box=document.getElementById('audit-list'); if(!box) return;
+  if(!BE||!ownerMode||!BE.auditPage){ box.innerHTML=''; return; }
+  if(reset){ AUDIT={rows:[],last:null,more:false,busy:false,loaded:false}; box.innerHTML=''; }
+  if(AUDIT.busy) return;
+  AUDIT.busy=true;
+  var cnt=document.getElementById('audit-count'), more=document.getElementById('audit-more');
+  if(!AUDIT.loaded) box.innerHTML='<p class="mini">'+esc(pick(0,'Loading the trail…','بحمّل السجل…'))+'</p>';
+  BE.auditPage(AUDIT.last,AUDIT_PAGE).then(function(res){
+    AUDIT.busy=false; AUDIT.loaded=true;
+    AUDIT.rows=AUDIT.rows.concat(res.rows||[]);
+    AUDIT.last=res.last||AUDIT.last; AUDIT.more=!!res.more;
+    paintAudit();
+  }).catch(function(e){
+    AUDIT.busy=false;
+    box.innerHTML='<p class="empty-note">'+esc(pick(0,'Could not read the trail. ','مش قادر أقرأ السجل. ')+(e&&(e.code||e.message)||''))+'</p>';
+  });
 }
 function renderApprovals(){
   var pl=document.getElementById('pending-list'); if(!pl) return; if(window.updateBell) updateBell();
@@ -6588,7 +6666,7 @@ Object.assign(I18N.ar,{"mkt_empty": "\u0644\u0627 \u064a\u0648\u062c\u062f \u063
 if(I18N.de) Object.assign(I18N.de,{"mkt_empty": "Noch nichts gelistet. Maschinen und Ersatzteile erscheinen hier, sobald sie eingetragen sind.",
   "comp_empty": "Noch nichts gelistet. Firmen erscheinen hier, sobald sie eingetragen sind.",
   "jobs_empty": "Noch nichts gelistet. Stellen erscheinen hier, sobald sie eingetragen sind."});
-Object.assign(I18N.en,{"sup_empty": "Nothing listed here yet. Use \u201cAdd your item\u201d and yours shows up here."});
+Object.assign(I18N.en,{"sup_empty": "Nothing listed here yet. Use \u201cAdd your item\u201d and yours shows up here.",own_audit:"Audit trail",audit_more:"Show older entries"});
 /* 11 Dec 2026: the two forms ask for a contact answer that is published with the listing. They now
    say so, on the line where the answer is typed. */
 Object.assign(I18N.en,{
@@ -6597,7 +6675,7 @@ Object.assign(I18N.en,{
 Object.assign(I18N.ar,{
   sell_contact_note:"\u0627\u0644\u062d\u0627\u062c\u0629 \u062f\u064a \u0628\u062a\u0638\u0647\u0631 \u0641\u064a \u0625\u0639\u0644\u0627\u0646\u0643 \u0627\u0644\u0639\u0627\u0645\u060c \u064a\u0639\u0646\u064a \u0623\u064a \u062d\u062f \u064a\u0642\u062f\u0631 \u064a\u0634\u0648\u0641\u0647\u0627. \u0627\u0643\u062a\u0628 \u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0631\u0642\u0645 \u0645\u0648\u0627\u0641\u0642 \u062a\u0646\u0634\u0631\u0647.",
   pj_contact_note:"\u0627\u0644\u062d\u0627\u062c\u0629 \u062f\u064a \u0628\u062a\u0638\u0647\u0631 \u0641\u064a \u0625\u0639\u0644\u0627\u0646 \u0627\u0644\u0648\u0637\u064a\u0641\u0629 \u0627\u0644\u0639\u0627\u0645\u060c \u064a\u0639\u0646\u064a \u0623\u064a \u062d\u062f \u064a\u0642\u062f\u0631 \u064a\u0634\u0648\u0641\u0647. \u0627\u0643\u062a\u0628 \u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0631\u0642\u0645 \u0645\u0648\u0627\u0641\u0642 \u062a\u0646\u0634\u0631\u0647."});
-Object.assign(I18N.ar,{"sup_empty": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0633\u062a\u0644\u0632\u0645\u0627\u062a \u0645\u0636\u0627\u0641\u0629 \u0628\u0639\u062f. \u0627\u0633\u062a\u062e\u062f\u0645 \u0632\u0631 \u00ab\u0623\u0636\u0641 \u0645\u0646\u062a\u062c\u0643\u00bb \u0644\u0639\u0631\u0636 \u0645\u0646\u062a\u062c\u0643."});
+Object.assign(I18N.ar,{"own_audit":"سجل التغييرات","audit_more":"اعرض الأقدم","sup_empty": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0633\u062a\u0644\u0632\u0645\u0627\u062a \u0645\u0636\u0627\u0641\u0629 \u0628\u0639\u062f. \u0627\u0633\u062a\u062e\u062f\u0645 \u0632\u0631 \u00ab\u0623\u0636\u0641 \u0645\u0646\u062a\u062c\u0643\u00bb \u0644\u0639\u0631\u0636 \u0645\u0646\u062a\u062c\u0643."});
 /* PH-29 / PH-31 (10 Dec 2026): the verification dialog's own words. Other locales fall back to English. */
 Object.assign(I18N.en,{
   vfy_out:"Sign in to your account and we will send a fresh verification link.",
@@ -6646,7 +6724,7 @@ function showView(){
   var v=currentView();
   vfyRoute();
   var no=document.getElementById('nav-owner'); if(no) no.style.display=ownerMode?'':'none';
-  if(v==='owner'){ renderApprovals(); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
+  if(v==='owner'){ renderApprovals(); renderAdminInbox(); renderAudit(true); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
   var kids=document.querySelectorAll('#top > [data-view]');
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
   var links=document.querySelectorAll('nav.main a');
@@ -6742,6 +6820,16 @@ showView();
       BE.auditAppend(b,'company.list','all','unlisted','listed');
       await b.commit(); return todo.length; },
     acctRow:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',String(uid))); return d.exists()?d.data():{}; }catch(e){ return {}; } },
+    /* One page of the audit trail, newest first. `after` is the last document of the previous page, so
+       the next page continues exactly where that one stopped. Nothing here writes. */
+    auditPage:async function(after,n){
+      var lim=fs.limit(n||AUDIT_PAGE);
+      var parts=[fs.collection(db,'audit'),fs.orderBy('at','desc')];
+      if(after) parts.push(fs.startAfter(after));
+      parts.push(lim);
+      var snap=await fs.getDocs(fs.query.apply(null,parts));
+      return {rows:rows(snap), last:snap.docs.length?snap.docs[snap.docs.length-1]:null, more:snap.docs.length===(n||AUDIT_PAGE)};
+    },
     syncCard:async function(uid){ try{ var a=await fs.getDoc(fs.doc(db,'accounts',String(uid))); if(!a.exists()) return;
       var ad=a.data(); await fs.setDoc(fs.doc(db,'companyCards',String(uid)),{plan:String(ad.plan||'free'),ts:Date.now()},{merge:true}); }catch(e){} },
     ensureAccount:async function(uid,company){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); if(!d.exists()) await fs.setDoc(fs.doc(db,'accounts',uid),{plan:'free',verified:false,company:company||'',created:Date.now()}); }catch(e){} },
