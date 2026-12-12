@@ -12,7 +12,7 @@
  *   node scripts/test-flow-ad-create.mjs
  */
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
 const PORT = Number(process.env.PM_FLOW_PORT || 8099);
@@ -132,6 +132,36 @@ try {
   check('an audit row naming another ad is refused', r.status, 403, r.body);
   check('  and no ad was left behind', await exists('ads/AD6'), false);
 } finally { emu.kill('SIGKILL'); }
+
+/* ---------- the page and the rules this test stands on ---------- */
+{
+  const pageHtml = readFileSync('site/index.html', 'utf8');
+  const rulesSrc = readFileSync(RULES, 'utf8');
+  const block = (src, header) => {
+    const start = src.indexOf(header);
+    if (start < 0) throw new Error('not found: ' + header);
+    let depth = 0;
+    for (let j = src.indexOf('{', start); j < src.length; j++) {
+      if (src[j] === '{') depth++;
+      else if (src[j] === '}') { depth--; if (depth === 0) return src.slice(start, j + 1); }
+    }
+    throw new Error('unbalanced braces after: ' + header);
+  };
+  const createAdSrc = block(pageHtml, 'createAd:async function(ad){');
+  check('the page still writes all six documents this test sends',
+    ['ads', 'pendingGlobal', 'adDay_', 'adCounters', 'lastAd_', 'auditAppend'].every(x => createAdSrc.includes(x)), true);
+  check('the page still marks the ad pending before it posts', pageHtml.includes("ad.status='pending'"), true);
+
+  // every field this test sends must still be one the rules accept on an ad
+  const okAd = block(rulesSrc, 'function okAd(d) {');
+  const allowed = new Set((okAd.match(/hasOnly\(\[([^\]]*)\]\)/) || [, ''])[1].split(',').map(x => x.trim().replace(/'/g, '')).filter(Boolean));
+  const sent = new Set(Object.keys(adBatch('SHAPE', 'SHAPE1').writes[0].update.fields).concat(['ts']));
+  const extras = [...sent].filter(k => !allowed.has(k));
+  check('every field this test sends is one the rules accept', extras.length, 0, 'not allowed: ' + extras.join(','));
+  check('the rules still accept the whole set this test relies on',
+    ['kind', 'section', 'cat', 'cond', 'company', 'contact', 'title', 'desc', 'location', 'price', 'cur', 'status', 'owner', 'ownerUid', 'companyKey', 'day', 'dayStart', 'ts']
+      .every(k => allowed.has(k)), true);
+}
 
 let pass = 0;
 for (const t of results) { if (t.ok) pass++; console.log(`${t.ok ? 'PASS' : 'FAIL'}  ${t.name}  expected ${t.want}, got ${t.got}${t.ok ? '' : '  ' + t.extra}`); }
