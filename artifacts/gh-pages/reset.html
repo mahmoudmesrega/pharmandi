@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<title>Choose a new password — Pharmandi</title>
+<!-- PH-31 (12 Dec 2026): the password reset link used to land on Firebase's own action page at
+     pharmandi.firebaseapp.com, which shows a dead end ("expired or already used") with no form and
+     no way back. This page is the reset handler: it verifies the code, takes the new password, and
+     sends the visitor back to sign in. It only consumes the code when the form is submitted, so a
+     mail scanner that opens the link cannot burn it.
+     Set this page as the action link for the Password reset template in the Firebase console. -->
+<style>
+  :root{ color-scheme: light; --ink:#0a1e3c; --ink-2:#44597a; --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb; --bad:#b42318; --good:#067647; --radius:14px; }
+  @font-face{ font-family:'Manrope'; font-style:normal; font-weight:400 800; font-display:swap; src:url('./fonts/manrope-latin.woff2') format('woff2'); }
+  @font-face{ font-family:'IBM Plex Sans Arabic'; font-style:normal; font-weight:400; font-display:swap; src:url('./fonts/plex-arabic-400-arabic.woff2') format('woff2'); }
+  @font-face{ font-family:'IBM Plex Sans Arabic'; font-style:normal; font-weight:700; font-display:swap; src:url('./fonts/plex-arabic-700-arabic.woff2') format('woff2'); }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+        background:linear-gradient(180deg,#f7f9fd,#eef2fb); color:var(--ink);
+        font:16px/1.5 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
+  html[dir="rtl"] body{ font-family:'IBM Plex Sans Arabic', 'Manrope', system-ui, Arial, sans-serif; }
+  .card{ width:100%; max-width:460px; background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 14px 40px rgba(33,34,99,.10); padding:28px; }
+  .brand{ display:flex; align-items:center; gap:10px; margin-bottom:18px; text-decoration:none; color:var(--ink); }
+  .brand img{ width:33px; height:30px; }
+  .brand span{ font-weight:800; font-size:1.15rem; letter-spacing:-.01em; }
+  h1{ font-size:1.35rem; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em; }
+  p.lead{ margin:0 0 18px; color:var(--ink-2); font-size:.95rem; }
+  label{ display:block; font-weight:700; font-size:.88rem; margin:14px 0 6px; }
+  input{ width:100%; padding:12px 14px; font:inherit; color:var(--ink); background:#fff;
+         border:1.5px solid var(--line); border-radius:12px; }
+  input:focus{ outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(44,49,144,.14); }
+  input[readonly]{ background:var(--teal-soft); color:var(--ink-2); }
+  button{ width:100%; margin-top:18px; padding:13px 16px; font:inherit; font-weight:800; color:#fff;
+          background:var(--teal-deep); border:0; border-radius:12px; cursor:pointer; }
+  button:disabled{ opacity:.55; cursor:default; }
+  .msg{ margin-top:14px; font-weight:700; font-size:.92rem; }
+  .msg.bad{ color:var(--bad); }
+  .msg.good{ color:var(--good); }
+  .foot{ margin-top:18px; font-size:.9rem; color:var(--ink-2); }
+  .foot a, .linkback a{ color:var(--teal-deep); font-weight:700; }
+  .hide{ display:none !important; }
+  .langs{ display:flex; gap:8px; justify-content:flex-end; margin-bottom:6px; }
+  .langs button{ width:auto; margin:0; padding:6px 10px; font-size:.82rem; font-weight:700;
+                 color:var(--teal-deep); background:var(--teal-soft); border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="langs">
+    <button type="button" id="lang-en" aria-pressed="true">English</button>
+    <button type="button" id="lang-ar" aria-pressed="false" lang="ar">العربية</button>
+  </div>
+  <a class="brand" href="https://pharmandi.com/"><img src="mark-gear-p-66.png" alt="" width="33" height="30" /><span>Pharmandi</span></a>
+
+  <!-- state 1: working out whether the link is any good -->
+  <section id="s-check">
+    <h1 data-t="checking_h">Checking your link…</h1>
+    <p class="lead" data-t="checking_p">One moment.</p>
+  </section>
+
+  <!-- state 2: a good link, take the new password -->
+  <section id="s-form" class="hide">
+    <h1 data-t="form_h">Choose a new password</h1>
+    <p class="lead" data-t="form_p">Set a password for this account and you can sign in again.</p>
+    <form id="f" novalidate>
+      <label for="email" data-t="email_l">Email</label>
+      <input id="email" type="email" readonly autocomplete="username" />
+      <label for="pw" data-t="pw_l">New password</label>
+      <input id="pw" type="password" autocomplete="new-password" minlength="8" />
+      <label for="pw2" data-t="pw2_l">Type it again</label>
+      <input id="pw2" type="password" autocomplete="new-password" minlength="8" />
+      <button type="submit" id="go" data-t="go">Save the new password</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- state 3: done -->
+  <section id="s-done" class="hide">
+    <h1 data-t="done_h">Your password is changed</h1>
+    <p class="lead" data-t="done_p">Sign in with the new password. Nothing else about your account has changed.</p>
+    <p class="linkback"><a href="https://pharmandi.com/#signin" data-t="signin">Go to sign in</a></p>
+  </section>
+
+  <!-- state 4: the link is spent or broken; do not dead-end -->
+  <section id="s-bad" class="hide">
+    <h1 data-t="bad_h">This link has expired or has already been used</h1>
+    <p class="lead" data-t="bad_p">That happens if the link was opened before, or if it is older than an hour. Ask for a fresh one and it will work.</p>
+    <form id="fr" novalidate>
+      <label for="email2" data-t="email_l">Email</label>
+      <input id="email2" type="email" autocomplete="username" />
+      <button type="submit" id="go2" data-t="send">Send me a new link</button>
+      <p class="msg" id="msg2" role="status" aria-live="polite"></p>
+    </form>
+    <p class="foot"><a href="https://pharmandi.com/#signin" data-t="signin">Go to sign in</a></p>
+  </section>
+
+  <p class="foot"><a href="https://pharmandi.com/" data-t="back">Back to Pharmandi</a></p>
+</main>
+<script src="reset.js"></script>
+</body>
+</html>
