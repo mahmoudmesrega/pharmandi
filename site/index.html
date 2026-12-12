@@ -1448,7 +1448,11 @@
         <div class="search-results" id="search-results"></div>
       </div>
       <div class="top-actions">
-        <div class="comp-dd lang-dd" id="lang-dd"></div>
+        <!-- PH-CLS (12 Dec 2026): the language control used to be an empty box until the Firebase module
+     loaded and filled it, which made the header grow a row about three seconds in and pushed the
+     whole page down. It is drawn here from the first paint, and the script replaces it with the
+     same control in the visitor's language. -->
+        <div class="comp-dd lang-dd" id="lang-dd"><button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-label="Language: English" aria-expanded="false"><span class="lbl"><svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>English</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="comp-dd-menu" role="listbox"></div></div>
         <button class="bell" id="owner-bell" type="button" style="display:none" aria-label="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-n" id="bell-n">0</span></button>
         <button class="cart-btn" id="cart-btn" type="button" style="display:none" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="bell-n" id="cart-n">0</span></button>
         <div class="acct" id="acct" data-v="a">
@@ -1484,7 +1488,11 @@
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
   </div>
-  <div class="ticker" aria-label="Latest news">
+  <!-- 12 Dec 2026: the band starts hidden, not shown-then-hidden. renderTicker() takes it out of the page
+       whenever TICKER_ITEMS is empty (which it is), so leaving it visible in the static markup made the
+       header 43 px taller on first paint and everything below jump up when the module ran (CLS 0.039 on a
+       throttled phone). renderTicker() sets display:'' and drops aria-hidden as soon as there is a headline. -->
+  <div class="ticker" aria-label="Latest news" style="display:none" aria-hidden="true">
     <div class="ticker-track" id="ticker-track"></div>
   </div>
 </header>
