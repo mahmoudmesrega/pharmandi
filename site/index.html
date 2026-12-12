@@ -7036,18 +7036,38 @@ showView();
       await fs.setDoc(fs.doc(db,'users',uid),{name:name||'',email:String(email||'').toLowerCase(),phone:'',company:'',created:Date.now()});
       return {created:true};
     },
-    signUp:async function(name,email,pw){ pmSyncMailLang(); var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
-      /* PH-32: a refused profile write used to leave an account with no profile and no way to retry.
-         It is reported to the caller now, and the next sign-in finishes the job through
-         ensureProfile(), which is the same call that just failed. */
-      var profileErr=null;
-      try{ await BE.ensureProfile(c.user,name,email); }catch(e){ profileErr=e; }
-      /* PH-29 (10 Dec 2026): this was try{ await send }catch(e){} - a refused send was invisible to the
-         person and to us. The error goes back to the caller, which says so plainly and opens the resend,
-         and the continue URL lands a verified person on our own domain instead of Firebase's page. */
+    signUp:async function(name,email,pw){
+      pmSyncMailLang();
+      var c=null;
+      try{ c=await au.createUserWithEmailAndPassword(auth,email,pw); }
+      catch(e){
+        /* PH-32 (12 Dec 2026): a first attempt that died after the account was made used to leave a
+           dead end - the account exists, so pressing the button again answered "email already in
+           use" and the person could never get back to where they were. If the address is already an
+           account and the password is the one they typed, sign in and finish the job instead of
+           refusing them. A wrong password still refuses, and the page then says the account exists,
+           which is the true reason. */
+        if(e && e.code==='auth/email-already-in-use'){
+          var s=null;
+          try{ s=await au.signInWithEmailAndPassword(auth,email,pw); }catch(_){ throw e; }
+          var done=await BE.signUpFinish(s.user,name,email);
+          done.existing=true;
+          return done;
+        }
+        throw e;
+      }
+      try{ await au.updateProfile(c.user,{displayName:name}); }catch(e){}
+      return BE.signUpFinish(c.user,name,email); },
+    /* PH-32 (12 Dec 2026): the mail goes out BEFORE the profile is written, so a profile write that
+       fails can no longer strand an account with no confirmation mail - the one thing the person
+       needs to get back in. Both failures are reported to the caller; the profile repairs itself on
+       the next sign-in through ensureProfile(), which is idempotent and never overwrites. */
+    signUpFinish:async function(user,name,email){
       var sendErr=null;
-      if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user,{url:'https://pharmandi.com/#verified'}); }catch(e){ sendErr=e; } }
-      return {user:c.user,sendErr:sendErr,profileErr:profileErr}; },
+      if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(user,{url:'https://pharmandi.com/#verified'}); }catch(e){ sendErr=e; } }
+      var profileErr=null;
+      try{ await BE.ensureProfile(user,name,email); }catch(e){ profileErr=e; }
+      return {user:user,sendErr:sendErr,profileErr:profileErr}; },
     signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
     /* PH-38 (12 Dec 2026): a Google account arrives with no users/{uid} document. This is the entry
        point for that path, so it finishes the profile here; ensureProfile() is idempotent and never
