@@ -3591,7 +3591,7 @@ function renderMarket(){
     var mine = !!(a.ownerUid && ACCT && a.ownerUid===ACCT.uid);
     var gone = adExpired(a);
     html += '<article class="card'+(gone?' is-expired':'')+'">'+ph(img0,a.title)+
-      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+kb+verifiedBadge(a.company)+unverifiedLabel(a.company)+adExpiryTag(a)+'</div>' +
+      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+kb+adExpiryTag(a)+'</div>' +
       '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p><p class="mini">'+esc(a.company)+' · '+esc(a.location)+'</p>' +
       '<div class="meta"><span class="price">'+price2+'</span>'+
       (gone&&mine ? '<button class="btn small" type="button" data-renew="'+esc(a.id)+'">'+t('ad_renew')+'</button>'
@@ -4840,7 +4840,9 @@ function renderCompaniesAdmin(){
   var h=document.getElementById('co-badge-h'); if(h) h.textContent=W.h;
   var names={};
   Object.keys(verifiedCompanies).forEach(function(k){ if(verifiedCompanies[k]) names[verifiedCompanies[k]]=true; });
-  userAds.forEach(function(a){ if(a.company) names[a.company]=true; });
+  // The list is the companies directory and the companies already verified - never the names
+  // people type on an ad. A poster cannot put a company in front of the admin as a badge candidate.
+  (typeof COMPANIES!=='undefined'?COMPANIES:[]).forEach(function(c){ if(c&&c.en) names[c.en]=true; });
   var list=Object.keys(names).sort(function(a,b){ return a.toLowerCase()<b.toLowerCase()?-1:1; });
   var cnt=document.getElementById('co-count'); if(cnt) cnt.textContent=list.length;
   if(!list.length){ box.innerHTML='<p class="empty-note">'+esc(W.none)+'</p>'; return; }
