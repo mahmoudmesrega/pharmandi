@@ -22,7 +22,11 @@ const env = await initializeTestEnvironment({
   firestore: { rules: RULES, host: '127.0.0.1', port: 8085 },
 });
 
-const DAY = '2026-12-09';
+// okAd() requires request.time to fall inside the ad's own dayStart window, so the day has to be
+// the day the suite runs. A frozen date made every ad post impossible after that day passed.
+const DAY = new Date().toISOString().slice(0, 10);
+const dayStartFor = (day) => Timestamp.fromMillis(Date.parse(day + 'T00:00:00Z'));
+const DAY_START = dayStartFor(DAY);
 const results = [];
 
 function record(id, name, want, ok, err) {
@@ -83,7 +87,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'applications/a1'), { applicantUid: 'ALICE', job: 'QC', ts: Date.now() });
   await setDoc(doc(db, 'requests/r1'), { requesterUid: 'ALICE', item: 'HPLC' });
   await setDoc(doc(db, 'counters/pendingGlobal'), { count: 1 });
-  await setDoc(doc(db, 'counters/adDay_acme_' + DAY), { count: 1 });
+  await setDoc(doc(db, 'counters/adDay_ALICE'), { count: 0, dayStart: DAY_START });
   await setDoc(doc(db, 'counters/lastAd_acme'), { ts: Timestamp.fromMillis(Date.now() - 3600e3) });
   await setDoc(doc(db, 'stats/' + DAY), { day: DAY, views: 5, visits: 2, pages: {}, src: {} });
   await setDoc(doc(db, 'companies/acme'), { name: 'Acme' });
@@ -102,17 +106,39 @@ const free = env.authenticatedContext('FREE', { email_verified: true }).firestor
 const admin = env.authenticatedContext('ADMIN', { email_verified: true }).firestore();
 const adminNoMail = env.authenticatedContext('ADMIN', { email_verified: false }).firestore();
 
-const ad = (over) => Object.assign({
-  ownerUid: 'ALICE', status: 'pending', kind: 'machine', title: 'Tablet press', company: 'Acme', contact: 'a@b.c',
-  location: 'Cairo', desc: 'good machine', companyKey: 'acme', day: DAY, ts: serverTimestamp(),
-}, over || {});
+// dayStart is the UTC midnight of the ad's own day, and okAd() checks request.time against it.
+// Without the field the rule errors on a missing key, which reads as a rule fault when the fault
+// is the fixture. A case that overrides day gets the matching dayStart, so "a day in the past"
+// stays a real denial.
+const ad = (over) => {
+  const o = over || {};
+  const day = o.day || DAY;
+  return Object.assign({
+    ownerUid: 'ALICE', status: 'pending', kind: 'machine', title: 'Tablet press', company: 'Acme', contact: 'a@b.c',
+    location: 'Cairo', desc: 'good machine', companyKey: 'acme', day, dayStart: dayStartFor(day), ts: serverTimestamp(),
+  }, o);
+};
 
-function adBatch(db, id, data, pending, dayCount, key) {
+// The batch createAd() in site/index.html sends, document for document:
+//   ads/{id}                        the ad, pending, with day and dayStart
+//   counters/pendingGlobal          increment(1) and the ad id
+//   counters/adDay_{uid}            a literal count for the window, and that window's dayStart.
+//                                   The rules read counters/adDay_<uid> with no suffix, allow only
+//                                   ['count','dayStart'], and compare the literal count, so a
+//                                   transform cannot satisfy them and a suffixed path is a miss.
+//   counters/lastAd_{uid}           serverTimestamp
+//   adCounters/{id}                 {uid, day}
+//   audit/{entry}                   ad.create, before '', after 'pending'
+// counterUid names the account whose day counter is written; it defaults to the poster's own.
+function adBatch(db, id, data, pending, dayCount, counterUid) {
+  const uid = data.ownerUid;
   const b = writeBatch(db);
   b.set(doc(db, 'ads/' + id), data);
   b.set(doc(db, 'counters/pendingGlobal'), { count: increment(pending), ad: id }, { merge: true });
-  b.set(doc(db, 'counters/adDay_' + (key || data.companyKey) + '_' + data.day), { count: increment(dayCount) }, { merge: true });
-  b.set(doc(db, 'counters/lastAd_' + (key || data.companyKey)), { ts: serverTimestamp() }, { merge: true });
+  b.set(doc(db, 'counters/adDay_' + (counterUid || uid)), { count: dayCount, dayStart: data.dayStart }, { merge: true });
+  b.set(doc(db, 'counters/lastAd_' + (counterUid || uid)), { ts: serverTimestamp() }, { merge: true });
+  b.set(doc(db, 'adCounters/' + id), { uid, day: data.day });
+  b.set(doc(db, 'audit/a-' + id), { actor: uid, action: 'ad.create', target: id, before: '', after: 'pending', at: serverTimestamp() });
   return b.commit();
 }
 
@@ -140,11 +166,11 @@ await expectDeny('PHM-008', 'plan request cannot pick its own status', () =>
 
 // ---------------- PHM-014 / 015 / 016 / 017: advertisement integrity ----------------
 await expectDeny('PHM-014', 'ad cannot carry a client-supplied day in the past', () =>
-  adBatch(alice, 'n-past', ad({ day: '2020-01-01' }), 1, 1, 'acme'));
-await expectDeny('PHM-015', 'ad cap cannot be keyed on a company the caller does not own', () =>
-  adBatch(alice, 'n-other', ad({ company: 'Sigma', companyKey: 'sigma' }), 1, 1, 'sigma'));
+  adBatch(alice, 'n-past', ad({ day: '2020-01-01' }), 1, 1));
+await expectDeny('PHM-015', "ad cannot be posted by moving another account's daily counter", () =>
+  adBatch(alice, 'n-other', ad({ company: 'Sigma', companyKey: 'sigma' }), 1, 1, 'BOB'));
 await expectDeny('PHM-016', 'ad cannot be posted under a company other than the profile company', () =>
-  adBatch(alice, 'n-imp', ad({ company: 'Sigma' }), 1, 1, 'sigma'));
+  adBatch(alice, 'n-imp', ad({ company: 'Sigma' }), 1, 1));
 await expectDeny('PHM-017', 'user cannot bump the pending counter past the 20-ad ceiling', async () => {
   await env.withSecurityRulesDisabled(async (ctx) => {
     await setDoc(doc(ctx.firestore(), 'counters/pendingGlobal'), { count: 20 });
@@ -194,12 +220,17 @@ await expectDeny('PHM-041', 'the decrement cannot name an ad that stays pending'
 // The client sends FieldValue.increment for these counters. A rules comparison against
 // request.resource.data.count cannot see a transform, so the batch is also tried with literal
 // counts, which is the form the rules can actually evaluate.
-function adBatchLit(db, id, data, count, key) {
+// The same batch with literal counts instead of transforms, which is the form the rules can compare
+// directly. The caller seeds the window first, exactly as the page reads the counter before posting.
+function adBatchLit(db, id, data, pendingCount, dayCount) {
+  const uid = data.ownerUid;
   const b = writeBatch(db);
   b.set(doc(db, 'ads/' + id), data);
-  b.set(doc(db, 'counters/pendingGlobal'), { count: count, ad: id }, { merge: true });
-  b.set(doc(db, 'counters/adDay_' + key + '_' + data.day), { count: increment(1) }, { merge: true });
-  b.set(doc(db, 'counters/lastAd_' + key), { ts: serverTimestamp() }, { merge: true });
+  b.set(doc(db, 'counters/pendingGlobal'), { count: pendingCount, ad: id }, { merge: true });
+  b.set(doc(db, 'counters/adDay_' + uid), { count: dayCount, dayStart: data.dayStart }, { merge: true });
+  b.set(doc(db, 'counters/lastAd_' + uid), { ts: serverTimestamp() }, { merge: true });
+  b.set(doc(db, 'adCounters/' + id), { uid, day: data.day });
+  b.set(doc(db, 'audit/a-' + id), { actor: uid, action: 'ad.create', target: id, before: '', after: 'pending', at: serverTimestamp() });
   return b.commit();
 }
 // The literal-count form of the same batch. The earlier failure here was the fixture: it wrote the
@@ -207,10 +238,21 @@ function adBatchLit(db, id, data, count, key) {
 // the rule rightly refused it. The pending counter itself is fine with a literal.
 // A second account posts this one: the ads path allows one post per account per minute, so two
 // posts in one run on the same account would collide on that rule, not on the counter.
+// Both forms the page can send. The daily counter carries a literal count, so the window is seeded
+// and the batch sends previous + 1, which is what createAd() computes after reading it.
+await env.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), 'counters/adDay_CAROL'), { count: 5, dayStart: DAY_START });
+});
+// The literal pending count is previous + 1, which is what createAd() computes after reading the
+// counter. Hardcoding it made the fixture depend on how many ads earlier cases had posted.
+const pendingBefore = await (async () => {
+  const d = await getDoc(doc(admin, 'counters/pendingGlobal'));
+  return d.exists() ? Number(d.data().count || 0) : 0;
+})();
 await expectAllow('PHM-041', 'posting an ad with literal counters still works', () =>
-  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL' }), 6, 'CAROL'));
+  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL' }), pendingBefore + 1, 6));
 await expectAllow('PHM-041', 'posting an ad with increment counters still works', () =>
-  adBatch(alice, 'n-ok', ad({}), 1, 1, 'ALICE'));
+  adBatch(alice, 'n-ok', ad({}), 1, 1));
 await expectAllow('PHM-041', 'approving a pending ad moves the counter with that ad', async () => {
   const b = writeBatch(admin);
   b.update(doc(admin, 'ads/pend1'), { status: 'published' });
@@ -311,8 +353,11 @@ await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is al
   const b = writeBatch(dave);
   b.set(doc(dave, 'ads/n-page'), ad({ ownerUid: 'DAVE' }));
   b.set(doc(dave, 'counters/pendingGlobal'), payload, { merge: true });
-  b.set(doc(dave, 'counters/adDay_DAVE_' + DAY), { count: increment(1) }, { merge: true });
+  // DAVE's first ad in this window: the account's own counter, count 1, with the window's dayStart.
+  b.set(doc(dave, 'counters/adDay_DAVE'), { count: 1, dayStart: DAY_START }, { merge: true });
   b.set(doc(dave, 'counters/lastAd_DAVE'), { ts: serverTimestamp() }, { merge: true });
+  b.set(doc(dave, 'adCounters/n-page'), { uid: 'DAVE', day: DAY });
+  b.set(doc(dave, 'audit/a-n-page'), { actor: 'DAVE', action: 'ad.create', target: 'n-page', before: '', after: 'pending', at: serverTimestamp() });
   await b.commit();
 });
 
