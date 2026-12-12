@@ -4842,7 +4842,7 @@ function renderCompaniesAdmin(){
   Object.keys(verifiedCompanies).forEach(function(k){ if(verifiedCompanies[k]) names[verifiedCompanies[k]]=true; });
   // The list is the companies directory and the companies already verified - never the names
   // people type on an ad. A poster cannot put a company in front of the admin as a badge candidate.
-  (typeof COMPANIES!=='undefined'?COMPANIES:[]).forEach(function(c){ if(c&&c.en) names[c.en]=true; });
+  (typeof COMPANIES!=='undefined'?COMPANIES:[]).forEach(function(c){ var n=c&&(c.name||c.en); if(n) names[n]=true; });
   var list=Object.keys(names).sort(function(a,b){ return a.toLowerCase()<b.toLowerCase()?-1:1; });
   var cnt=document.getElementById('co-count'); if(cnt) cnt.textContent=list.length;
   if(!list.length){ box.innerHTML='<p class="empty-note">'+esc(W.none)+'</p>'; return; }
