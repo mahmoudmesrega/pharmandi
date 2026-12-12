@@ -6,22 +6,25 @@ const FILE = process.argv[2] || '/tmp/rep/site/index.html';
 const LABEL = process.argv[3] || 'page';
 const src = readFileSync(FILE, 'utf8');
 
-// The page is one long object literal; each BE member ends where the next one starts, so the
-// extraction is by the neighbouring key rather than by counting braces through comments.
-const NEXT = { signUp: '\n    signIn:function(', ensureProfile: '\n    signUp:async function(' };
+// Each BE member is lifted by its header and closed by brace counting, so a member that gains a
+// step (PH-32 added signUpFinish) does not shift what the next one extracts.
 function extract(name) {
-  const marker = name + ':async function(';
-  const start = src.indexOf(marker);
+  const header = name + ':async function(';
+  const start = src.indexOf(header);
   if (start < 0) return null;
-  const end = src.indexOf(NEXT[name], start);
-  if (end < 0) return null;
-  return src.slice(start, end).replace(/,\s*$/, '');
+  let depth = 0, i = src.indexOf('{', start);
+  for (let j = i; j < src.length; j++) {
+    if (src[j] === '{') depth++;
+    else if (src[j] === '}') { depth--; if (depth === 0) return src.slice(start, j + 1); }
+  }
+  return null;
 }
 
 const signUpSrc = extract('signUp');
+const finishSrc = extract('signUpFinish');
 const ensureSrc = extract('ensureProfile');
 console.log('== ' + LABEL);
-console.log('signUp found:', !!signUpSrc, '| ensureProfile found:', !!ensureSrc);
+console.log('signUp found:', !!signUpSrc, '| signUpFinish found:', !!finishSrc, '| ensureProfile found:', !!ensureSrc);
 
 // fakes: one auth user is created; the profile write fails the first time if asked to
 function makeEnv(failFirstWrite) {
@@ -38,8 +41,8 @@ function makeEnv(failFirstWrite) {
     setDoc: async (ref, val) => { writes++; if (failFirstWrite && writes === 1) { const e = new Error('permission-denied'); e.code = 'permission-denied'; throw e; } docs.set(ref.id, val); },
   };
   const BE = {};
-  const body = 'return ({' + (signUpSrc ? signUpSrc + ',' : '') + (ensureSrc ? ensureSrc + ',' : '') + '});';
-  const built = new Function('au', 'auth', 'cfg', 'fs', 'db', 'BE', body)(au, {}, {}, fs, {}, BE);
+  const body = 'return ({' + (signUpSrc ? signUpSrc + ',' : '') + (finishSrc ? finishSrc + ',' : '') + (ensureSrc ? ensureSrc + ',' : '') + '});';
+  const built = new Function('au', 'auth', 'cfg', 'fs', 'db', 'BE', 'pmSyncMailLang', body)(au, {}, {}, fs, {}, BE, () => {});
   Object.assign(BE, built);
   return { BE, docs, stats: () => ({ writes, created, sends }), au, fs, db: {} };
 }
@@ -75,7 +78,7 @@ const rec = (n, ok, detail) => rows.push({ n, ok, detail });
 }
 
 // 5. the page wires it where it matters
-rec('sign-up reports the profile failure to the caller', /profileErr/.test(signUpSrc || ''), 'signUp returns profileErr');
+rec('sign-up reports the profile failure to the caller', /profileErr/.test((finishSrc || '') + (signUpSrc || '')), 'the step that writes the profile returns profileErr');
 rec('every sign-in repairs a missing profile', /ensureProfile\(u,nm,u\.email\)/.test(src), 'onBeAuth');
 
 let pass = 0;
