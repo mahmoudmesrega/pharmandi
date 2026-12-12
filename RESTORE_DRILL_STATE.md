@@ -219,3 +219,56 @@ The 15:26Z dump (16 collections, 101 documents, sha256
 now the only place those rows still exist. Keep it until the owner says the QA data can go. The
 watchdog's warnings that these collections are "in the dump and no longer in the source" are this
 cleanup, not a failure.
+
+## PH-12, 12 December 2026: a third restore, from a real scheduled dump, with an independent read
+
+`pharmandi-staging` is a separate Firebase project and it works as the staging target. This drill is the
+one that answers PH-12 directly: a dump produced by the scheduled backup, restored into staging, counted,
+read back by something other than the script that wrote it, then deleted the same day.
+
+| | |
+|---|---|
+| Run | [48999876477](https://github.com/mahmoudmesrega/pharmandi/actions/runs/48999876477) |
+| Trigger | `workflow_dispatch`, from `main`, 2026-12-12T16:49:12Z |
+| Guard job | success (production refused before any credential existed) |
+| Restore job | success |
+| Inputs | `target_project=pharmandi-staging`, `scope=all`, `confirm=restore pharmandi-staging all` |
+| Source dump | `firestore/firestore-2026-12-12T15-39-46-460Z.json.gz`, written by scheduled run 48992742455 |
+| Dump sha256 | `c93ca3135d2ab98c841d8577de0429d02fb9a41dbde115e521c213bf1538adf2` |
+| Documents | 88 of 88 written, 88 matched, 0 mismatches |
+| Script elapsed | 39,422 ms |
+| Pre-flight | every target collection was empty |
+
+Per collection:
+
+| Collection | Documents | Matched | Mismatches | Elapsed |
+|---|---|---|---|---|
+| `adCounters` | 9 | 9 | 0 | 4,173 ms |
+| `admins` | 2 | 2 | 0 | 725 ms |
+| `audit` | 42 | 42 | 0 | 16,005 ms |
+| `counters` | 15 | 15 | 0 | 7,066 ms |
+| `cv_stats` | 8 | 8 | 0 | 2,864 ms |
+| `cv_stats_private` | 3 | 3 | 0 | 1,065 ms |
+| `stats` | 7 | 7 | 0 | 2,518 ms |
+| `users` | 2 | 2 | 0 | 723 ms |
+
+That is 0.36 to 0.47 s per document, the same band as the 10 December drill (0.45 to 0.65), on a larger
+sample. 88 documents in 39 s still says nothing measured about 88,000: the cost is per-document round
+trips, so the extrapolation stays an extrapolation.
+
+**The independent read.** After the restore, the Firebase console for `pharmandi-staging` was opened and
+read by hand, which is a reader that is not the restore script: it listed exactly the eight collections
+above and no others, and opening `admins` showed its two documents with a readable `email` field, not
+just keys. So the data is present, complete at the collection level, and readable.
+
+**What it still does not prove.** An application reading from staging. `pharmandi-staging` runs
+production-mode rules that deny every client, and no deployed site points at it. Turning that on needs
+the Firebase Rules API on the staging project, which needs a credential with `firebaserules` permission;
+the restore identity holds `roles/datastore.user` on staging and nothing else, so that step is genuinely
+the owner's account, not ours. The `firebase.json`/site work to point a build at staging is ours and
+would take a staging Pages project, but it is pointless until the rules allow a read.
+
+**Deleted the same day**, per the standing rule. All eight collections removed through the console at
+06:50 to 06:51Z on 12 December, one confirmed action each, then the data panel reloaded: no collections,
+"Your database is ready to go. Just add data.", `(default)` still active in `me-central1`. Production was
+never opened.
