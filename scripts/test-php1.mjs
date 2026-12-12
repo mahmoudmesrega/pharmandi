@@ -20,7 +20,7 @@ const revArg = process.argv.indexOf('--rev');
 const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
 const PORT = 8195, DBG = 9515;
 
-let DIR = '/tmp/rep/site';
+let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php1-before-'));
   writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
