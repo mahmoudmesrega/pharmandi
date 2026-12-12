@@ -6983,7 +6983,7 @@ document.addEventListener('click',function(e){
     if(!BE||!ACCT){ show(false,t('plan_demo'),''); return; }
     if(needVerifyEmail()){ btn.disabled=false; return; }
     BE.addPlanRequest(ACCT.uid,rec).then(function(){ show(true,t('plan_done_h'),t('plan_done_p')); })
-      .catch(function(){ show(false,t('plan_err'),''); });
+      .catch(function(e){ show(false,t('plan_err'),(e&&e.message)?e.message:''); });
   });
 })();
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
@@ -7279,14 +7279,23 @@ showView();
     addPlanRequest:function(uid,r){
       // The rules cap every free-text field (planName 80, name 80, company 160, email 120, phone 40,
       // note 1000). planName and email are filled from the account, where a maxlength attribute does
-      // nothing, so they are trimmed here to the same caps rather than refused with a generic error.
-      // A display name trimmed to nothing falls back to the plan label, so the admin's list never
-      // shows a blank row; the other fields may legitimately be empty.
-      var cap=function(v,n,fb){ var t=String(v==null?'':v).trim().slice(0,n); return t||fb; };
+      // nothing.
+      // A cut name, plan name or note is a tidier record. A cut email address or phone number is a
+      // wrong way to reach somebody that nobody notices until a reply bounces, so those two are
+      // never shortened: if either runs past its cap the write is refused here, with the field and
+      // the limit named, and the person can fix it. An email or phone that is only spaces is empty
+      // after the trim and is refused the same way, not sent as an empty string.
+      var cut=function(v,n){ return String(v==null?'':v).trim().slice(0,n); };
+      var over=function(v,n){ return String(v==null?'':v).trim().length>n; };
+      var say=function(en,ar,de,it){ return pick(0,en,ar,de,it); };
+      var email=String(r.email==null?'':r.email).trim(), phone=String(r.phone==null?'':r.phone).trim();
+      if(!email) return Promise.reject(new Error(say('Enter an email address.','اكتب إيميل.','Bitte eine E-Mail-Adresse eingeben.','Inserisci un indirizzo e-mail.')));
+      if(over(email,120)) return Promise.reject(new Error(say('The email address is longer than 120 characters. Shorten it and send again.','الإيميل أطول من ١٢٠ حرف. قصّره وابعت تاني.','Die E-Mail-Adresse ist länger als 120 Zeichen. Bitte kürzen und erneut senden.','L\'indirizzo e-mail supera i 120 caratteri. Accorcialo e invia di nuovo.')));
+      if(over(phone,40)) return Promise.reject(new Error(say('The phone number is longer than 40 characters. Shorten it and send again.','رقم التليفون أطول من ٤٠ حرف. قصّره وابعت تاني.','Die Telefonnummer ist länger als 40 Zeichen. Bitte kürzen und erneut senden.','Il numero di telefono supera i 40 caratteri. Accorcialo e invia di nuovo.')));
       r=Object.assign({},r,{
-        planName:cap(r.planName,80,String(r.plan||'')),
-        name:cap(r.name,80,''), company:cap(r.company,160,''),
-        email:cap(r.email,120,''), phone:cap(r.phone,40,''), note:cap(r.note,1000,'')
+        planName:cut(r.planName,80)||String(r.plan||''),
+        name:cut(r.name,80), company:cut(r.company,160),
+        email:email, phone:phone, note:cut(r.note,1000)
       });
       // The request and its per-account day counter go in one atomic write, so two requests fired at
       // the same moment cannot both pass the cap the rules enforce.
