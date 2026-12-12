@@ -6872,7 +6872,7 @@ function pmSetTitle(){
   var tw=document.querySelector('meta[name="twitter:title"]'); if(tw) tw.setAttribute('content',title);
 }
 var pmApplyLang0=applyLang;
-applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ pmSetTitle(); }catch(e){} };
+applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} };
 function showView(){
   var v=currentView();
   vfyRoute();
@@ -6903,6 +6903,18 @@ showView();
   var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
   var app=m[0], au=m[1], fs=m[2];
   var a=app.initializeApp(cfg.config), auth=au.getAuth(a);
+  /* PH-29c (12 Dec 2026): the mail Firebase sends follows auth.languageCode, and the page never set
+     it, so a visitor reading the site in Arabic could still get an English email (the SDK falls back
+     to the browser's language). The language is taken from the visitor's own choice on the site, and
+     refreshed before every send in case they switched after the page loaded. */
+  function pmMailLang(){
+    try{ var l=JSON.parse(localStorage.getItem('pm_lang')||'"en"'); if(typeof l==='string'&&/^[a-z]{2}$/.test(l)) return l; }catch(e){}
+    return 'en';
+  }
+  function pmSyncMailLang(){ try{ auth.languageCode=pmMailLang(); }catch(e){} return pmMailLang(); }
+  pmSyncMailLang();
+  window.PM_MAIL_LANG=function(){ return auth.languageCode; };
+  window.PM_SYNC_MAIL_LANG=pmSyncMailLang;
   // PH-15 (10 Dec 2026): keep a local copy of what is written, so a dropped connection queues a
   // write instead of losing it. The multi-tab manager is what lets a second tab open without the
   // persistence lock failing the page; if the browser refuses persistence the page still runs, it
@@ -6930,7 +6942,7 @@ showView();
       await fs.setDoc(fs.doc(db,'users',uid),{name:name||'',email:String(email||'').toLowerCase(),phone:'',company:'',created:Date.now()});
       return {created:true};
     },
-    signUp:async function(name,email,pw){ var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
+    signUp:async function(name,email,pw){ pmSyncMailLang(); var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
       /* PH-32: a refused profile write used to leave an account with no profile and no way to retry.
          It is reported to the caller now, and the next sign-in finishes the job through
          ensureProfile(), which is the same call that just failed. */
@@ -6953,7 +6965,7 @@ showView();
       if(u&&BE.ensureProfile){ try{ await BE.ensureProfile(u,u.displayName||nameFromEmail(u.email),u.email); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('profile write after Google sign-in failed; the sign-in handler will retry',e&&e.code); } }
       return r; },
     /* PH-31 (12 Dec 2026): the reset mail now carries a continue URL on our own domain, so the flow comes back to the site whether or not the console template has been pointed at reset.html yet. */
-    reset:function(e){ return au.sendPasswordResetEmail(auth,e,{url:'https://pharmandi.com/#signin'}); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
+    reset:function(e){ pmSyncMailLang(); return au.sendPasswordResetEmail(auth,e,{url:'https://pharmandi.com/#signin'}); },     resendVerification:function(){ pmSyncMailLang(); return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
     reloadUser:function(){ var u=auth.currentUser; if(!u) return Promise.resolve(null); return u.reload().then(function(){ return {uid:u.uid,emailVerified:u.emailVerified===true}; }); },
     freshToken:function(){ var u=auth.currentUser; return u?u.getIdToken(true):Promise.resolve(null); },
     signOut:function(){ return au.signOut(auth); },
