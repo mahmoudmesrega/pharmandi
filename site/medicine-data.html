@@ -30,6 +30,11 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  /* 12 Dec 2026: WCAG 2.4.7, a visible focus ring on every control. */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #3c41a9;outline-offset:2px}
+  header.top a:focus-visible,header.top button:focus-visible,header.top input:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #212263}
+  @media (max-width:760px){ header.top .btn,header.top .signin-btn{min-height:44px;min-width:44px} footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+    header.top nav.main a{display:inline-flex;align-items:center;min-height:44px} }
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Manrope","IBM Plex Sans Arabic","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans KR","Malgun Gothic","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;line-height:1.55}
   [dir="rtl"] body, body.ar{font-family:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif}
@@ -1303,7 +1308,9 @@ function applyLang(){
   var els=document.querySelectorAll('[data-i18n]');
   for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-i18n'); var v=I18N[LANG][k]||I18N.en[k]; if(v) els[i].innerHTML=v; }
   var ph=document.querySelectorAll('[data-i18n-ph]');
-  for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2) ph[j].setAttribute('placeholder',v2); }
+  for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2){ ph[j].setAttribute('placeholder',v2);
+    /* 12 Dec 2026: a placeholder is not a label, so the field carries an aria-label in the same words. */
+    if(!ph[j].getAttribute('aria-label')) ph[j].setAttribute('aria-label',v2); } }
   var b=document.getElementById('lang-btn'); if(b) b.textContent = LANG==='ar'?'English':'العربية';
   var p=document.getElementById('priv-link'); if(p) p.textContent = LANG==='ar'?'كيف نتعامل مع البيانات':'How we handle data';
   document.title = LANG==='ar' ? "بيانات الأدوية — قوائم EMA وWHO وFDA | فارماندي" : "Medicine data — EMA, WHO and FDA lists | Pharmandi";
