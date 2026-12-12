@@ -1958,9 +1958,9 @@
       <label for="plan-co" data-i18n="plan_f_co">Company</label>
       <input id="plan-co" required maxlength="100" autocomplete="organization" />
       <label for="plan-email" data-i18n="plan_f_email">Email</label>
-      <input id="plan-email" type="email" required autocomplete="email" dir="ltr" />
+      <input id="plan-email" type="email" required autocomplete="email" dir="ltr"  maxlength="120" />
       <label for="plan-phone" data-i18n="plan_f_phone">Phone (WhatsApp)</label>
-      <input id="plan-phone" type="tel" required autocomplete="tel" dir="ltr" />
+      <input id="plan-phone" type="tel" required autocomplete="tel" dir="ltr"  maxlength="40" />
       <label for="plan-note" data-i18n="plan_f_note">Anything we should know? (optional)</label>
       <textarea id="plan-note" rows="3" maxlength="500"></textarea>
       <div class="row">
@@ -1986,7 +1986,7 @@
       <form id="email-form" method="dialog">
         <div id="su-name-row" style="display:none"><label for="su-name" data-i18n="full_name">Full name</label><input id="su-name" type="text" autocomplete="name" /></div>
         <label for="em" data-i18n="email">Email</label>
-        <input id="em" type="email" required autocomplete="email" />
+        <input id="em" type="email" required autocomplete="email"  maxlength="120" />
         <label for="pw" data-i18n="password">Password</label>
         <input id="pw" type="password" required autocomplete="current-password" />
         <div id="su-pw2-row" style="display:none"><label for="pw2" data-i18n="confirm_pw">Confirm password</label><input id="pw2" type="password" autocomplete="new-password" /></div>
@@ -2000,7 +2000,7 @@
       <h4 style="margin:4px 0" data-i18n="forgot_h">Reset your password</h4>
       <p class="mini" data-i18n="forgot_demo">Demo only.</p>
       <label for="fg-em" data-i18n="email">Email</label>
-      <input id="fg-em" type="email" required autocomplete="email" />
+      <input id="fg-em" type="email" required autocomplete="email"  maxlength="120" />
       <label for="fg-pw" data-i18n="new_pw" class="demo-auth">New password</label>
       <input id="fg-pw" type="password" autocomplete="new-password" class="demo-auth" />
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="reset_btn">Reset password</button></div>
@@ -2155,7 +2155,7 @@
         <label for="ap-name" data-i18n="ap_name">Full name</label>
         <input id="ap-name" required autocomplete="name" />
         <label for="ap-email" data-i18n="email">Email</label>
-        <input id="ap-email" type="email" required autocomplete="email" />
+        <input id="ap-email" type="email" required autocomplete="email"  maxlength="120" />
         <label for="ap-msg" data-i18n="ap_msg">Short cover note</label>
         <textarea id="ap-msg" rows="4"></textarea>
         <label data-i18n="ap_cv">Your CV</label>
@@ -3591,7 +3591,7 @@ function renderMarket(){
     var mine = !!(a.ownerUid && ACCT && a.ownerUid===ACCT.uid);
     var gone = adExpired(a);
     html += '<article class="card'+(gone?' is-expired':'')+'">'+ph(img0,a.title)+
-      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+kb+verifiedBadge(a.company)+unverifiedLabel(a.company)+adExpiryTag(a)+'</div>' +
+      '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+badge2+kb+adExpiryTag(a)+'</div>' +
       '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p><p class="mini">'+esc(a.company)+' · '+esc(a.location)+'</p>' +
       '<div class="meta"><span class="price">'+price2+'</span>'+
       (gone&&mine ? '<button class="btn small" type="button" data-renew="'+esc(a.id)+'">'+t('ad_renew')+'</button>'
@@ -4430,8 +4430,8 @@ function apiRfqOpen(id,supName){
    '<label class="full">'+esc(t('rfq_to'))+'<select id="rfq-to" onchange="rfqToUpdate()">'+toOpts+'</select></label>'+
    '<label>'+esc(t('full_name'))+' *<input id="rfq-name" type="text" autocomplete="name" value="'+esc(ACCT&&ACCT.name&&ACCT.email!=='owner (demo)'?ACCT.name:'')+'" /></label>'+
    '<label>'+esc(t('company'))+' *<input id="rfq-co" type="text" autocomplete="organization" /></label>'+
-   '<label>'+esc(t('email'))+' *<input id="rfq-email" type="email" autocomplete="email" dir="ltr" value="'+esc(ACCT&&ACCT.email&&ACCT.email!=='owner (demo)'?ACCT.email:'')+'" /></label>'+
-   '<label>'+esc(t('phone'))+'<input id="rfq-phone" type="tel" autocomplete="tel" dir="ltr" /></label>'+
+   '<label>'+esc(t('email'))+' *<input id="rfq-email" type="email" autocomplete="email" dir="ltr" value="'+esc(ACCT&&ACCT.email&&ACCT.email!=='owner (demo)'?ACCT.email:'')+'"  maxlength="120" /></label>'+
+   '<label>'+esc(t('phone'))+'<input id="rfq-phone" type="tel" autocomplete="tel" dir="ltr"  maxlength="40" /></label>'+
    '<label>'+esc(t('api_qty'))+'<input id="rfq-qty" type="text" inputmode="numeric" value="1000" /></label>'+
    '<label>'+esc(t('api_unit'))+'<select id="rfq-unit"><option>'+esc(t('api_kg'))+'</option><option>'+esc(t('api_ton'))+'</option></select></label>'+
    '<label class="full">'+esc(t('api_spec'))+'<select id="rfq-spec"><option>USP</option><option>EP</option><option>BP</option><option>IP</option></select></label>'+
@@ -4840,7 +4840,9 @@ function renderCompaniesAdmin(){
   var h=document.getElementById('co-badge-h'); if(h) h.textContent=W.h;
   var names={};
   Object.keys(verifiedCompanies).forEach(function(k){ if(verifiedCompanies[k]) names[verifiedCompanies[k]]=true; });
-  userAds.forEach(function(a){ if(a.company) names[a.company]=true; });
+  // The list is the companies directory and the companies already verified - never the names
+  // people type on an ad. A poster cannot put a company in front of the admin as a badge candidate.
+  (typeof COMPANIES!=='undefined'?COMPANIES:[]).forEach(function(c){ if(c&&c.en) names[c.en]=true; });
   var list=Object.keys(names).sort(function(a,b){ return a.toLowerCase()<b.toLowerCase()?-1:1; });
   var cnt=document.getElementById('co-count'); if(cnt) cnt.textContent=list.length;
   if(!list.length){ box.innerHTML='<p class="empty-note">'+esc(W.none)+'</p>'; return; }
@@ -6443,7 +6445,7 @@ function renderAcctPanel(){
     h='<p class="mini">'+t(BE?'prof_note_be':'prof_demo')+'</p><form id="prof-form" method="dialog">'+
       '<div class="acct-field"><label for="pf-name">'+t('full_name')+'</label><input id="pf-name" value="'+esc(u.name||ACCT.name)+'" required /></div>'+
       '<div class="acct-field"><label for="pf-email">'+t('email')+'</label><input id="pf-email" value="'+esc(ACCT.email)+'" disabled /></div>'+
-      '<div class="acct-field"><label for="pf-phone">'+t('phone')+'</label><input id="pf-phone" type="tel" value="'+esc(u.phone||'')+'" /></div>'+
+      '<div class="acct-field"><label for="pf-phone">'+t('phone')+'</label><input id="pf-phone" type="tel" value="'+esc(u.phone||'')+'"  maxlength="40" /></div>'+
       '<div class="acct-field"><label for="pf-co">'+t('company')+'</label><input id="pf-co" value="'+esc(u.company||'')+'" /></div>'+
       '<div class="acct-field"><label for="pf-country">Country</label><input id="pf-country" value="'+esc(u.country||'')+'" /></div>'+
       '<div class="acct-field"><label for="pf-city">City</label><input id="pf-city" value="'+esc(u.city||'')+'" /></div>'+
