@@ -1,13 +1,23 @@
 // PH-05: can a client move the day window and buy extra usage?
-//   node /tmp/ph05.mjs <rules file> <port> <label>
+//   node scripts/test-ph05.mjs [rules file] [port] [label]
+//
+// PH-07 (12 Dec 2026): run with no arguments this test used to pass --rules=undefined to the
+// emulator, which never started, and every request then failed to connect - a red that said
+// nothing about the rules. It now defaults to the repository's ruleset, honours PM_FS_JAR for the
+// emulator jar the other suites use, and exits non-zero when a row is wrong instead of always 0.
 import { spawn } from 'node:child_process';
-const RULES = process.argv[2];
+import { existsSync } from 'node:fs';
+const RULES = process.argv[2] || new URL('../firebase/firestore.rules', import.meta.url).pathname;
 const PORT = process.argv[3] || '8087';
 const LABEL = process.argv[4] || 'rules';
 const PROJ = 'pharmandi', FS = 'http://127.0.0.1:' + PORT;
 const BASE = `${FS}/v1/projects/${PROJ}/databases/(default)/documents`;
 const doc = `projects/${PROJ}/databases/(default)/documents`;
-const emu = spawn('/usr/bin/java', ['-jar', process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar', '--rules=' + RULES, '--port=' + PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const JAR = process.env.PM_FS_JAR || process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar';
+if (!existsSync(RULES)) { console.error('no rules file at ' + RULES); process.exit(2); }
+if (!existsSync(JAR)) { console.error('no Firestore emulator jar at ' + JAR + ' (set PM_FS_JAR)'); process.exit(2); }
+const emu = spawn('/usr/bin/java', ['-jar', JAR, '--rules=' + RULES, '--port=' + PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+process.on('exit', () => { try { emu.kill('SIGKILL'); } catch (e) { } });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function ready() { for (let i = 0; i < 90; i++) { try { const r = await fetch(`${BASE}/zz`); if (r.status < 500) return true; } catch (e) { } await sleep(500); } return false; }
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -23,7 +33,7 @@ const MID = (() => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d
 const T = ms => ({ timestampValue: new Date(ms).toISOString() });
 const DAY = new Date(MID).toISOString().slice(0, 10);
 
-await ready();
+if (!(await ready())) { console.error('the emulator did not come up on ' + FS); emu.kill('SIGKILL'); process.exit(2); }
 await seed('admins/ADM', {});
 await seed('accounts/CAND', { plan: 'free', verified: true, suspended: false, company: '' });
 await seed('accounts/CAND2', { plan: 'free', verified: true, suspended: false, company: '' });
@@ -82,4 +92,4 @@ let pass = 0;
 console.log('== ' + LABEL);
 for (const r of rows) { const ok = r.g === r.e; if (ok) pass++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${r.n}  expected ${r.e}  actual ${r.g} (${r.s})`); }
 console.log(`${pass}/${rows.length} passed`);
-process.exit(0);
+process.exit(pass === rows.length ? 0 : 1);
