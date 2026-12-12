@@ -1914,6 +1914,11 @@
   <div class="admin-list" id="pending-list"></div>
   <h4 class="od-sub" data-i18n="published_h">Published ads, admin can remove anytime</h4>
   <div class="admin-list" id="published-list"></div>
+  <!-- 12 Dec 2026: the companies that are on board, with the one control that gives or takes the
+       badge. Granting writes companies/{normCo(name)} through BE.verify, so the badge is real for
+       every visitor; removing deletes that document, so a wrong badge can be corrected. -->
+  <h4 class="od-sub"><span id="co-badge-h">Companies and their badge</span> <span class="status-badge status-pending" id="co-count">0</span></h4>
+  <div class="admin-list" id="co-badge-list"></div>
   <h4 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h4>
   <div class="admin-list" id="apps-list"></div>
   <h4 class="od-sub cv-open-row"><span data-i18n="own_cvs">CVs from candidates</span> <span class="status-badge status-pending" id="cvs-count">0</span> <a class="btn ghost small" href="#cvs" data-i18n="cvs_open_admin">Open the CVs page</a></h4>
@@ -1930,6 +1935,17 @@
   <div class="row" style="margin-top:10px"><button type="button" class="btn small" id="audit-more" style="display:none" data-i18n="audit_more">Show older entries</button></div>
 </div></section>
 
+<dialog id="co-badge-dlg" aria-labelledby="co-badge-title">
+  <div class="dlg-in" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="co-badge-title">—</h3>
+    <p class="mini" id="co-badge-p">—</p>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn" id="co-badge-off">—</button>
+      <button type="button" class="btn ghost" id="co-badge-on">—</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="plan-dlg" aria-labelledby="plan-dlg-title">
   <div class="dlg-in" style="position:relative">
     <button class="x" data-close aria-label="Close">×</button>
@@ -4805,9 +4821,72 @@ function renderAudit(reset){
     box.innerHTML='<p class="empty-note">'+esc(pick(0,'Could not read the trail. ','مش قادر أقرأ السجل. ')+(e&&(e.code||e.message)||''))+'</p>';
   });
 }
+function coBadgeWords(){
+  return {
+    h: pick(0,'Companies and their badge','الشركات ولوجوها','Unternehmen und ihr Logo','Aziende e il loro logo'),
+    give: pick(0,'Give the badge','إدع اللوجو','Logo geben','Assegna il logo'),
+    take: pick(0,'Remove the badge','شيل اللوجو','Logo entfernen','Togli il logo'),
+    none: pick(0,'No companies yet.','لا توجد شركات بعد.','Noch keine Unternehmen.','Ancora nessuna azienda.'),
+    has: pick(0,'has the badge','عليها اللوجو','hat das Logo','ha il logo'),
+    hasnot: pick(0,'no badge','بدون لوجو','kein Logo','nessun logo'),
+    badge: pick(0,'Badge','اللوجو','Logo','Logo'),
+    given: pick(0,'The badge is on','تم وضع اللوجو على','Das Logo ist an','Il logo è su'),
+    taken: pick(0,'The badge is off','تم شيل اللوجو من','Das Logo ist weg von','Il logo è stato tolto a'),
+    ask: pick(0,'Only you see this. The badge shows on every ad and company card for every visitor.','إنت بس اللي شايف ده. اللوجو بيظهر على كل إعلان وكارت شركة لكل الزوار.','Nur Sie sehen das. Das Logo erscheint bei jedem Besucher auf jeder Anzeige und jeder Firmenkarte.','Solo tu vedi questo. Il logo appare a ogni visitatore su ogni annuncio e scheda azienda.')
+  };
+}
+function renderCompaniesAdmin(){
+  var box=document.getElementById('co-badge-list'); if(!box) return;
+  var W=coBadgeWords();
+  var h=document.getElementById('co-badge-h'); if(h) h.textContent=W.h;
+  var names={};
+  Object.keys(verifiedCompanies).forEach(function(k){ if(verifiedCompanies[k]) names[verifiedCompanies[k]]=true; });
+  userAds.forEach(function(a){ if(a.company) names[a.company]=true; });
+  var list=Object.keys(names).sort(function(a,b){ return a.toLowerCase()<b.toLowerCase()?-1:1; });
+  var cnt=document.getElementById('co-count'); if(cnt) cnt.textContent=list.length;
+  if(!list.length){ box.innerHTML='<p class="empty-note">'+esc(W.none)+'</p>'; return; }
+  box.innerHTML=list.map(function(n){
+    var v=isVerified(n);
+    return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin:0">'+esc(n)+'</h4>'+
+      '<p class="mini">'+(v?'✓ '+esc(W.has):esc(W.hasnot))+'</p></div>'+
+      '<div class="admin-actions"><button class="btn small" type="button" data-co-badge="'+esc(n)+'">'+esc(W.badge)+'</button></div></div>';
+  }).join('');
+  var bs=box.querySelectorAll('[data-co-badge]');
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ openCoBadge(this.getAttribute('data-co-badge')); });
+}
+function openCoBadge(name){
+  var dlg=document.getElementById('co-badge-dlg'); if(!dlg) return;
+  var W=coBadgeWords();
+  document.getElementById('co-badge-title').textContent=name;
+  document.getElementById('co-badge-p').textContent=W.ask;
+  var off=document.getElementById('co-badge-off'), on=document.getElementById('co-badge-on');
+  off.textContent=W.give; on.textContent=W.take;
+  off.onclick=function(){ grantBadge(name); dlg.close(); };
+  on.onclick=function(){ removeBadge(name); dlg.close(); };
+  dlg.showModal();
+}
+async function grantBadge(name){
+  // The badge is a document in the companies collection, written by the admin only (the rules
+  // refuse anyone else). It is what every visitor's page reads, so this is not a local flag.
+  try{
+    if(BE) await BE.verify(normCo(name), name);
+    verifiedCompanies[normCo(name)]=name;
+    renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
+    pmSay(coBadgeWords().given+' '+name);
+  }catch(e){ pmWarn('granting a company badge',e); pmSay(t('pm_action_failed')); }
+}
+async function removeBadge(name){
+  try{
+    if(BE) await BE.unverify(normCo(name), name);
+    delete verifiedCompanies[normCo(name)];
+    renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
+    pmSay(coBadgeWords().taken+' '+name);
+  }catch(e){ pmWarn('removing a company badge',e); pmSay(t('pm_action_failed')); }
+}
 function renderApprovals(){
   var pl=document.getElementById('pending-list'); if(!pl) return; if(window.updateBell) updateBell();
   var pub=document.getElementById('published-list');
+  renderCompaniesAdmin();
   var pending=userAds.filter(function(a){ return a.status==='pending'; });
   var cnt=document.getElementById('pending-count'); if(cnt) cnt.textContent=pending.length+' · '+t('pending_badge');
   if(!pending.length){ pl.innerHTML='<p class="empty-note">'+t('no_pending')+'</p>'; }
@@ -6732,7 +6811,7 @@ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setHeaderOffs
 
 (function(){ var v=(location.search.match(/menu=([abc])/)||[])[1]; if(v) document.getElementById('acct').setAttribute('data-v',v); })();
 /* ================= INIT ================= */
-(function(){ if(window.PM_FB_CONFIG) return; var sv=lsGet('pm_userads',[]); if(sv&&sv.length){ userAds=sv; var mx=0; sv.forEach(function(a){ if(a.id>mx) mx=a.id; if(a.status==='published') verifiedCompanies[normCo(a.company)]=a.company; }); adSeq=mx+1; } })();
+(function(){ if(window.PM_FB_CONFIG) return; var sv=lsGet('pm_userads',[]); if(sv&&sv.length){ userAds=sv; var mx=0; sv.forEach(function(a){ if(a.id>mx) mx=a.id; }); adSeq=mx+1; } })();
 itInit();
 applyLang();
 cvInit();
@@ -7401,7 +7480,8 @@ showView();
       await b.commit();
     },
     watchAllCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards')),function(s){ cb(sortCards(rows(s)), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
-    verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); }
+    verify:function(key,name){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,verified:true}); BE.auditAppend(b,'company.verify',key,'',name); return b.commit(); },
+    unverify:function(key,name){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'companies',key)); BE.auditAppend(b,'company.unverify',key,name,''); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
 })();
