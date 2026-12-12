@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+/* Section 7 flow: a company posts an ad, with exactly the batch the page sends.
+ *
+ * createAd() in site/index.html writes six documents in one atomic batch:
+ *   ads/{id}                    the ad, status 'pending'
+ *   counters/pendingGlobal      +1, naming the ad
+ *   counters/adDay_{uid}        the day's count and its UTC-midnight dayStart
+ *   adCounters/{id}             {uid, day} - proves the ad exists in this batch
+ *   counters/lastAd_{uid}       the server's time, for the one-a-minute gap
+ *   audit/{entry}               ad.create, before '', after 'pending'
+ *
+ *   node scripts/test-flow-ad-create.mjs
+ */
+import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
+
+const PORT = Number(process.env.PM_FLOW_PORT || 8099);
+const PROJ = 'pharmandi';
+const BASE = `http://127.0.0.1:${PORT}/v1/projects/${PROJ}/databases/(default)/documents`;
+const DOCS = `projects/${PROJ}/databases/(default)/documents`;
+const JAVA = process.env.PM_JAVA || (existsSync('/usr/bin/java') ? '/usr/bin/java' : 'java');
+const JAR = process.env.PM_FS_JAR || homedir() + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar';
+const RULES = process.argv.includes('--rules') ? process.argv[process.argv.indexOf('--rules') + 1] : 'firebase/firestore.rules';
+
+const DAY_MS = Date.UTC(2026, 11, 12);
+const DAY = '2026-12-12';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+const token = (uid, verified = true) => {
+  const now = Math.floor(Date.now() / 1000);
+  return b64({ alg: 'none', typ: 'JWT' }) + '.' + b64({ iss: 'https://securetoken.google.com/' + PROJ, aud: PROJ, sub: uid, user_id: uid,
+    email: uid.toLowerCase() + '@example.test', email_verified: verified, iat: now - 60, exp: now + 3600 }) + '.';
+};
+const OWNER = { authorization: 'Bearer owner', 'content-type': 'application/json' };
+const H = t => ({ authorization: 'Bearer ' + t, 'content-type': 'application/json' });
+const str = v => ({ stringValue: v });
+const int = v => ({ integerValue: String(v) });
+const bool = v => ({ booleanValue: v });
+const stamp = ms => ({ timestampValue: new Date(ms).toISOString() });
+const doc = p => ({ name: `${DOCS}/${p}` });
+const tdoc = p => ({ document: `${DOCS}/${p}` });
+const REQ = [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }];
+
+async function seed(path, fields) {
+  const r = await fetch(`${BASE}/${path}`, { method: 'PATCH', headers: OWNER, body: JSON.stringify({ fields }) });
+  if (!r.ok) throw new Error('seed ' + path + ' -> ' + r.status + ' ' + (await r.text()).slice(0, 200));
+}
+function adBatch(uid, adId, opts = {}) {
+  const company = 'Test Pharma Co';
+  const ad = {
+    kind: str(opts.kind || 'machine'), section: str('production'), cat: str('Tablet press'), cond: str('used'),
+    company: str(company), companyKey: str(company.toLowerCase()), contact: str('sales@testpharma.test'),
+    title: str('Fette 1200i tablet press, 2019'), desc: str('One owner, full service history, available now.'),
+    location: str('Cairo'), price: int(45000), cur: str('USD'), status: str('pending'), owner: str('Test Poster'),
+    ownerUid: str(uid), day: str(DAY), dayStart: stamp(DAY_MS)
+  };
+  const writes = [
+    { update: { ...doc('ads/' + adId), fields: ad }, updateTransforms: REQ },
+    // one write per document: a transform and an update on the same document in one batch is invalid
+    { update: { ...doc('counters/pendingGlobal'), fields: { ad: str(adId) } }, updateMask: { fieldPaths: ['ad'] },
+      updateTransforms: [{ fieldPath: 'count', increment: int(1) }] },
+    { update: { ...doc(`counters/adDay_${uid}`), fields: { count: int(opts.dayCount || 1), dayStart: stamp(DAY_MS) } } },
+    { update: { ...doc('adCounters/' + adId), fields: { uid: str(uid), day: str(DAY) } } },
+    { transform: { ...tdoc(`counters/lastAd_${uid}`), fieldTransforms: REQ } }
+  ];
+  if (!opts.noAudit) {
+    writes.push({ update: { ...doc('audit/A' + adId), fields: {
+      actor: str(uid), action: str('ad.create'), target: str(opts.auditTarget || adId), before: str(''), after: str('pending')
+    } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] });
+  }
+  return { writes };
+}
+async function commit(batch, uid, verified = true) {
+  const r = await fetch(`${BASE}:commit`, { method: 'POST', headers: uid ? H(token(uid, verified)) : { 'content-type': 'application/json' }, body: JSON.stringify(batch) });
+  return { status: r.status, body: r.status === 200 ? '' : (await r.text()).slice(0, 160) };
+}
+async function num(path, field) {
+  const r = await fetch(`${BASE}/${path}`, { headers: OWNER });
+  if (r.status === 404) return 0;
+  const j = await r.json();
+  const f = j.fields && j.fields[field];
+  return f && f.integerValue != null ? Number(f.integerValue) : (f ? 1 : 0);
+}
+async function exists(path) { const r = await fetch(`${BASE}/${path}`, { headers: OWNER }); return r.status === 200; }
+
+const emu = spawn(JAVA, ['-jar', JAR, '--rules=' + RULES, '--port=' + String(PORT), '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+let emuErr = '';
+emu.stderr.on('data', d => { emuErr += d; });
+async function ready() {
+  for (let i = 0; i < 90; i++) { try { const r = await fetch(`${BASE}/zz`); if (r.status < 500) return true; } catch { } await sleep(500); }
+  return false;
+}
+const results = [];
+const check = (name, got, want, extra = '') => results.push({ name, got, want, ok: got === want, extra });
+try {
+  if (!(await ready())) throw new Error('emulator did not start' + (emuErr ? ': ' + emuErr.slice(0, 300) : ''));
+  await seed('accounts/SUSP', { plan: str('basic'), verified: bool(true), suspended: bool(true) });
+
+  // 1. the page's own batch, verified company
+  let r = await commit(adBatch('CO', 'AD1'), 'CO');
+  check("a verified company posts the page's batch", r.status, 200, r.body);
+  check('  the ad is on the board, pending', await exists('ads/AD1'), true);
+  check('  pendingGlobal is 1', await num('counters/pendingGlobal', 'count'), 1);
+  check('  the daily counter is 1', await num('counters/adDay_CO', 'count'), 1);
+  check('  adCounters proves the ad', await exists('adCounters/AD1'), true);
+  check('  the audit row landed', await exists('audit/AAD1'), true);
+
+  // 2. an unverified email
+  r = await commit(adBatch('UNV', 'AD2'), 'UNV', false);
+  check('an unverified email is refused', r.status, 403, r.body);
+  check('  and pendingGlobal did not move', await num('counters/pendingGlobal', 'count'), 1);
+  check('  and no ad was left behind', await exists('ads/AD2'), false);
+
+  // 3. a suspended account
+  r = await commit(adBatch('SUSP', 'AD3'), 'SUSP');
+  check('a suspended account is refused', r.status, 403, r.body);
+  check('  and pendingGlobal did not move', await num('counters/pendingGlobal', 'count'), 1);
+
+  // 4. the daily cap: the page's own guard stops at 20, and the rules must stop it too
+  r = await commit(adBatch('CAP', 'AD4', { dayCount: 21 }), 'CAP');
+  check('a 21st ad in one day is refused', r.status, 403, r.body);
+  check('  and pendingGlobal did not move', await num('counters/pendingGlobal', 'count'), 1);
+
+  // 5. the one-a-minute gap: a stamp from seconds ago
+  await seed('counters/lastAd_FAST', { ts: stamp(Date.now()) });
+  r = await commit(adBatch('FAST', 'AD5'), 'FAST');
+  check('a second ad within the same minute is refused', r.status, 403, r.body);
+
+  // 6. an audit row that names an ad the batch does not create
+  r = await commit(adBatch('LIAR', 'AD6', { auditTarget: 'SOMEONE-ELSE' }), 'LIAR');
+  check('an audit row naming another ad is refused', r.status, 403, r.body);
+  check('  and no ad was left behind', await exists('ads/AD6'), false);
+} finally { emu.kill('SIGKILL'); }
+
+let pass = 0;
+for (const t of results) { if (t.ok) pass++; console.log(`${t.ok ? 'PASS' : 'FAIL'}  ${t.name}  expected ${t.want}, got ${t.got}${t.ok ? '' : '  ' + t.extra}`); }
+console.log(`${pass}/${results.length} passed`);
+process.exit(pass === results.length ? 0 : 1);
