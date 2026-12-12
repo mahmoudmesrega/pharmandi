@@ -94,7 +94,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'counters/pendingGlobal'), { count: 1 });
   await setDoc(doc(db, 'counters/adDay_ALICE'), { count: 0, dayStart: DAY_START });
   await setDoc(doc(db, 'counters/lastAd_acme'), { ts: Timestamp.fromMillis(Date.now() - 3600e3) });
-  await setDoc(doc(db, 'stats/' + DAY), { day: DAY, views: 5, visits: 2, pages: {}, src: {} });
+  await setDoc(doc(db, 'stats/' + DAY), { day: DAY, dayStart: DAY_START, views: 5, visits: 2, pages: {}, src: {} });
   await setDoc(doc(db, 'companies/acme'), { name: 'Acme' });
   await setDoc(doc(db, 'cv_stats/other'), { n: 3 });
 });
@@ -155,8 +155,8 @@ await expectDeny('PHM-002', 'anonymous visitor cannot create a stats day', () =>
   setDoc(doc(anon, 'stats/2026-12-10'), { day: '2026-12-10', views: 1, visits: 1, pages: {}, src: {} }));
 await expectDeny('PHM-002', 'anonymous visitor cannot bump views on an existing day', () =>
   updateDoc(doc(anon, 'stats/' + DAY), { views: 6 }));
-await expectDeny('PHM-002', 'signed-in user cannot write the visit counter either', () =>
-  updateDoc(doc(alice, 'stats/' + DAY), { views: 7 }));
+await expectAllow('PHM-002', 'a signed-in visitor can add one view to today', () =>
+  updateDoc(doc(alice, 'stats/' + DAY), { views: 6 }));
 
 // ---------------- PHM-007: unbounded user documents and subcollections ----------------
 await expectDeny('PHM-007', 'user cannot create a three-level subcollection under their profile', () =>
@@ -381,6 +381,24 @@ await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is al
   b.set(doc(dave, 'adCounters/n-page'), { uid: 'DAVE', day: DAY });
   b.set(doc(dave, 'audit/a-n-page'), { actor: 'DAVE', action: 'ad.create', target: 'n-page', before: '', after: 'pending', at: serverTimestamp() });
   await b.commit();
+});
+
+/* ---------- PH-10: the visit counter may only be written for the day it is now ---------- */
+const YDAY = new Date(Date.parse(DAY + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
+await expectDeny('PH-10', "a visit counter for another day, carrying that day's own midnight", async () => {
+  await setDoc(doc(dave, 'stats/' + YDAY), { day: YDAY, dayStart: dayStartFor(YDAY), views: 1, visits: 1, pages: {}, src: {} });
+});
+await expectDeny('PH-10', 'a counter whose recorded midnight is not the day it is now', async () => {
+  await setDoc(doc(carol, 'stats/' + YDAY + '-b'), { day: YDAY, dayStart: Timestamp.fromMillis(DAY_START.toMillis() + 2 * 86400000), views: 1, visits: 1, pages: {}, src: {} });
+});
+await expectDeny('PH-10', 'moving the window of the day that is already counting', async () => {
+  await updateDoc(doc(alice, 'stats/' + DAY), { dayStart: Timestamp.fromMillis(DAY_START.toMillis() - 86400000), views: 7 });
+});
+await expectDeny('PH-10', 'a visit counter from a signed-out client', async () => {
+  await updateDoc(doc(anon, 'stats/' + DAY), { views: 7 });
+});
+await expectDeny('PH-10', 'a view that jumps the counter instead of adding one', async () => {
+  await updateDoc(doc(alice, 'stats/' + DAY), { views: 9, visits: 2 });
 });
 
 await env.cleanup();
