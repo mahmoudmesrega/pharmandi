@@ -389,17 +389,28 @@ const planData = (over = {}) => Object.assign({
   email: 'a@example.invalid', phone: '+201000000000', note: '',
   status: 'new', ts: serverTimestamp(), requesterUid: 'ALICE', day: DAY, dayStart: DAY_START,
 }, over);
+// Each attempt moves that account's own plan-day counter, so the accepted case runs as a
+// different account: a refused write does not commit, but a write that wrongly succeeds does, and
+// then the accepted case behind it would fail on the counter rather than on the rule under test.
 const planBatch = (id, data) => {
   const b = writeBatch(alice);
   b.set(doc(alice, 'plan_requests/' + id), data);
   b.set(doc(alice, 'counters/planDay_ALICE_' + DAY_START.toMillis()), { count: 1 });
   return b.commit();
 };
+const planBatchAs = (db, uid, id, data) => {
+  const b = writeBatch(db);
+  b.set(doc(db, 'plan_requests/' + id), Object.assign({}, data, { requesterUid: uid }));
+  b.set(doc(db, 'counters/planDay_' + uid + '_' + DAY_START.toMillis()), { count: 1 });
+  return b.commit();
+};
 await expectDeny('PH-10', 'a plan request whose plan name runs past 80 characters', () => planBatch('pl-name', planData({ planName: 'x'.repeat(81) })));
 await expectDeny('PH-10', 'a plan request whose email runs past 120 characters', () => planBatch('pl-email', planData({ email: 'a'.repeat(110) + '@example.invalid' })));
 await expectDeny('PH-10', 'a plan request whose phone runs past 40 characters', () => planBatch('pl-phone', planData({ phone: '+2' + '0'.repeat(40) })));
 await expectDeny('PH-10', 'a plan request whose note runs past 1000 characters', () => planBatch('pl-note', planData({ note: 'x'.repeat(1001) })));
-await expectAllow('PH-10', 'a plan request at every limit is accepted', () => planBatch('pl-ok', planData({
+await expectDeny('PH-10', 'a plan request whose contact name runs past 80 characters', () => planBatch('pl-cname', planData({ name: 'y'.repeat(81) })));
+await expectDeny('PH-10', 'a plan request whose company runs past 160 characters', () => planBatch('pl-co', planData({ company: 'z'.repeat(161) })));
+await expectAllow('PH-10', 'a plan request at every limit is accepted', () => planBatchAs(carol, 'CAROL', 'pl-ok', planData({
   planName: 'x'.repeat(80), name: 'y'.repeat(80), company: 'z'.repeat(160),
   email: 'a'.repeat(104) + '@example.invalid', phone: '+2' + '0'.repeat(38), note: 'n'.repeat(1000),
 })));
