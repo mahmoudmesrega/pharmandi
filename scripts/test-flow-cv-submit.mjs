@@ -3,7 +3,7 @@
  * node scripts/test-flow-cv-submit.mjs
  */
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
 const PORT = Number(process.env.PM_FLOW_PORT || 8093);
@@ -111,6 +111,41 @@ try {
   check('a CV counter without its proof is refused', r.status, 403, r.body);
   check('  and their daily counter did not move', await dayCount('NOPROOF'), 0);
 } finally { emu.kill('SIGKILL'); }
+
+/* ---------- the page's own shape, so this test cannot drift from what the page sends ---------- */
+{
+  const PAGE = 'site/index.html';
+  const pageHtml = readFileSync(PAGE, 'utf8');
+  const block = (src, header) => {
+    const start = src.indexOf(header);
+    if (start < 0) throw new Error('not found in the page: ' + header);
+    let depth = 0;
+    for (let j = src.indexOf('{', start); j < src.length; j++) {
+      if (src[j] === '{') depth++;
+      else if (src[j] === '}') { depth--; if (depth === 0) return src.slice(start, j + 1); }
+    }
+    throw new Error('unbalanced braces after: ' + header);
+  };
+  const cvPublic = new Function(block(pageHtml, 'function cvPublic(c){') + '\nreturn cvPublic;')();
+  const pagePubKeys = Object.keys(cvPublic({ name: 'a', city: 'b', gov: 'c', qual: 'd', exp: '1', role: 'e', expText: 'f', cvUrl: '', applicantUid: 'u', status: 'pending' }));
+  const addCvSrc = block(pageHtml, 'addCv:async function(pub,priv){');
+  const expectedPub = new Set(pagePubKeys.concat(addCvSrc.includes('pub.day=') ? ['day'] : [], addCvSrc.includes('pub.dayStart=') ? ['dayStart'] : []));
+  const call = pageHtml.match(/BE\.addCv\(cvPublic\(rec\),\s*\{([^}]*)\}/);
+  const pagePrivKeys = call ? call[1].split(',').map(x => x.split(':')[0].trim()).filter(Boolean) : [];
+  const batch = pageBatch('SHAPE', 'SHAPE1');
+  // ts is sent as a server-timestamp transform, not as a field, so it counts as written
+  const written = w => [...Object.keys(w.update.fields), ...(w.updateTransforms || []).map(t => t.fieldPath)];
+  const testPub = new Set(written(batch.writes[0]));
+  const testPriv = new Set(written(batch.writes[1]));
+  const same = (a, b) => a.size === b.size && [...a].every(k => b.has(k));
+  check('the page still writes the public fields this test sends', same(testPub, expectedPub), true,
+    'test has [' + [...testPub].sort().join(',') + '], page has [' + [...expectedPub].sort().join(',') + ']');
+  check('the page still writes the private fields this test sends', same(testPriv, new Set(pagePrivKeys)), true,
+    'test has [' + [...testPriv].sort().join(',') + '], page has [' + pagePrivKeys.sort().join(',') + ']');
+  check('the page still writes all five documents this test sends', ['cvs_private', 'counters', "cvDay_", 'cv_stats', 'cv_stats_private']
+    .every(x => addCvSrc.includes(x)), true);
+  check('the page still increments both counters rather than setting them', (addCvSrc.match(/increment\(1\)/g) || []).length, 2);
+}
 
 let pass = 0;
 for (const t of results) { if (t.ok) pass++; console.log(`${t.ok ? 'PASS' : 'FAIL'}  ${t.name}  expected ${t.want}, got ${t.got}${t.ok ? '' : '  ' + t.extra}`); }
