@@ -17,6 +17,12 @@
  *   node scripts/test-ph37-cv-gate-parity.mjs
  *   node scripts/test-ph37-cv-gate-parity.mjs --rules path/to/firestore.rules   (another ruleset)
  *
+ * Run it against a copy of the ruleset the live project enforces and the difference is the point:
+ * on 12 Dec 2026 that run reported four disagreements (unverified Premium, unverified Basic with the
+ * grant, and both suspended states), because the deployed ruleset does not make the verification and
+ * suspend tests the repository's ruleset makes. That is why the rules have to be published before
+ * the panel, the page and the Worker can be said to agree with what production enforces.
+ *
  * Exits 1 when any state gets two different answers.
  */
 import { spawn } from 'node:child_process';
