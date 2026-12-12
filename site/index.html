@@ -4937,7 +4937,13 @@ function fillJobSelects(){
   if(cv) c.value=cv; if(ev) e.value=ev;
 }
 /* ===== Photo/CV uploads to Cloudflare R2 via the pharmandi-upload worker ===== */
-var UPLOAD_URL='https://pharmandi-upload.pharmandi9.workers.dev';
+/* PH-D3 (12 Dec 2026): the host was written into the page in one place, which meant a host change was
+   a code edit and a redeploy of the whole site. It is declared once here and may be overridden before
+   the page boots (a staging worker, or a move to a custom domain), with the current host as the
+   default so nothing changes for the live site. The trust check on a CV address below still pins the
+   worker's own /file/cv/ path, so an override cannot widen what the admin token is sent to. */
+var PM_UPLOAD_HOST=(window.PM_CONFIG&&window.PM_CONFIG.uploadHost)||'https://pharmandi-upload.pharmandi9.workers.dev';
+var UPLOAD_URL=PM_UPLOAD_HOST;
 // A CV file URL is only trusted when it points at our own worker, under the uploader's own
 // folder. The admin screens fetch it with an admin token, so any other URL would hand that
 // token to whoever wrote it.
@@ -5614,7 +5620,7 @@ function cvLoad(){
       // candidate see which file is actually on file.
       var mine=cvMine();
       if(mine && BE.getCvContact && !mine.cvName){
-        BE.getCvContact(mine.id).then(function(o){ if(o&&o.cvName){ mine.cvName=o.cvName; renderCvMine(); } }).catch(function(){});
+        BE.getCvContact(mine.id).then(function(o){ if(o&&o.cvName){ mine.cvName=o.cvName; renderCvMine(); } }).catch(function(e){ pmWarn('reading my own CV file name',e); });
       }
     }).catch(function(){ CVS=[]; cvErr=true; renderCvs(); });
   } else { CVS=cvStore(); cvErr=false; renderCvs(); }
@@ -5644,7 +5650,7 @@ function cvDownload(id){
     var a=document.createElement('a'); a.href=u; a.download=c.cvName||'cv'; a.target='_blank'; a.rel='noopener'; a.click();
   };
   var url=cvFileUrl(c.cvUrl||'');
-  if(!url){ if(BE&&BE.getCvContact) BE.getCvContact(id).then(function(o){ openUrl(cvFileUrl(o&&o.cvUrl)); }).catch(function(){}); return; }
+  if(!url){ if(BE&&BE.getCvContact) BE.getCvContact(id).then(function(o){ openUrl(cvFileUrl(o&&o.cvUrl)); }).catch(function(e){ pmWarn('reading a CV file address',e); }); return; }
   if(BE&&BE.token){
     BE.token().then(function(tok){ return fetch(url,{headers:tok?{Authorization:'Bearer '+tok}:{}}); })
       .then(function(r){ if(!r.ok) throw 0; return r.blob(); })
