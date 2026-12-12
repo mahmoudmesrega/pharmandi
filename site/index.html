@@ -7277,6 +7277,17 @@ showView();
       b.set(fs.doc(db,'counters','reqDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       return BE.idemCommit(b,ref,'req').then(function(x){ return x.id; }); },
     addPlanRequest:function(uid,r){
+      // The rules cap every free-text field (planName 80, name 80, company 160, email 120, phone 40,
+      // note 1000). planName and email are filled from the account, where a maxlength attribute does
+      // nothing, so they are trimmed here to the same caps rather than refused with a generic error.
+      // A display name trimmed to nothing falls back to the plan label, so the admin's list never
+      // shows a blank row; the other fields may legitimately be empty.
+      var cap=function(v,n,fb){ var t=String(v==null?'':v).trim().slice(0,n); return t||fb; };
+      r=Object.assign({},r,{
+        planName:cap(r.planName,80,String(r.plan||'')),
+        name:cap(r.name,80,''), company:cap(r.company,160,''),
+        email:cap(r.email,120,''), phone:cap(r.phone,40,''), note:cap(r.note,1000,'')
+      });
       // The request and its per-account day counter go in one atomic write, so two requests fired at
       // the same moment cannot both pass the cap the rules enforce.
       var day=pmDayUTC(), ds=pmDayStart(), b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'plan_requests'));
