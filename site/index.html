@@ -18,6 +18,7 @@
 <meta property="og:url" content="https://pharmandi.com/" />
 <meta property="og:image" content="https://pharmandi.com/mark-gear-p.png" />
 <meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Pharmandi — Pharmaceutical Industry, All in One Place" />
 <!-- Fonts are self-hosted: the Google Fonts stylesheet was a render-blocking third-party request
      (793 ms in the Lighthouse trace). Manrope ships as one variable file covering 400-800, which is
      the file Google was returning for every weight anyway; the Arabic family keeps its four weights
@@ -6843,6 +6844,27 @@ Object.assign(I18N.ru,{nav_home:"Главная"});
   for(var k in N){ if(!I18N[k]) I18N[k]={}; I18N[k].cvs_priv=N[k].n; I18N[k].priv_cv_p2=N[k].p; }
 })();
 var lastView=null;
+/* PH-S1 (12 Dec 2026): every in-app route served the same document title, so tabs were
+   indistinguishable, a shared link always carried the home page's title, and a search result could
+   only ever describe the home page. Each route now titles itself from its own nav label, in the
+   language the visitor is reading, and keeps og:title and twitter:title in step. */
+var PM_HOME_TITLE=document.title;
+function pmRouteLabel(v){
+  if(!v||v==='home') return '';
+  var a=document.querySelector('nav.main a[href="#'+v+'"]');
+  if(a){ var t0=String(a.textContent||'').trim(); if(t0) return t0; }
+  var f=document.querySelector('#top [data-view="'+v+'"] h1, #top [data-view="'+v+'"] h2');
+  if(f){ var t1=String(f.textContent||'').trim(); if(t1) return t1; }
+  return v.charAt(0).toUpperCase()+v.slice(1);
+}
+function pmSetTitle(){
+  var v=currentView(), lbl=pmRouteLabel(v), title=lbl?(lbl+' — Pharmandi'):PM_HOME_TITLE;
+  if(document.title!==title) document.title=title;
+  var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',title);
+  var tw=document.querySelector('meta[name="twitter:title"]'); if(tw) tw.setAttribute('content',title);
+}
+var pmApplyLang0=applyLang;
+applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ pmSetTitle(); }catch(e){} };
 function showView(){
   var v=currentView();
   vfyRoute();
@@ -6853,6 +6875,7 @@ function showView(){
   var links=document.querySelectorAll('nav.main a');
   for(var j=0;j<links.length;j++) links[j].classList.toggle('cur', links[j].getAttribute('href')==='#'+v);
   if(lastView!==v) window.scrollTo(0,0); lastView=v;
+  try{ pmSetTitle(); }catch(e){}
   if(v==='apis') loadSuppliers();
 }
 window.addEventListener('hashchange', showView);
