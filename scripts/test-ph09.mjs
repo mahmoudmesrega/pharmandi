@@ -18,7 +18,15 @@ const bodies = names.map(n => extractFn(n)).filter(Boolean);
 console.log('== ' + LABEL);
 console.log('found:', names.map(n => n + ':' + !!extractFn(n)).join(' '));
 
-const gatedRecord = /if\(!ok\)\{ renderCvs\(\); window\.alert\(t\('cv_remove_file_failed'\)\); return null; \}/.test(src);
+/* PH-09 (12 Dec 2026): this used to match window.alert(...) literally. The page stopped using
+   blocking alerts - it shows the same sentence through pmSay() - and the check went red against
+   code that does the right thing. It now asks the behavioural question: is there a guard on the
+   file's result that returns before the record is deleted, and does it tell the person? */
+const removeFn = src.slice(src.indexOf('function cvRemove('), src.indexOf('function cvRemoveById('));
+const gatedRecord = /if\(!ok\)/.test(removeFn)
+  && /return null;/.test(removeFn)
+  && removeFn.indexOf('if(!ok)') < removeFn.indexOf('BE.deleteCv(c.id)')
+  && /(pmSay|window\.alert)\(t\('cv_remove_file_failed'\)\)/.test(removeFn);
 const dropUsesHelper = !/deleteCvFile\(u\)\.then\(function\(ok\)\{ return ok\|\|deleteCvFile\(u\); \}\)/.test(src);
 const loadFlushes = /flushCvOrphans\(\);/.test(src);
 
