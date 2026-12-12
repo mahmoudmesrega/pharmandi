@@ -6804,7 +6804,15 @@ showView();
       if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user,{url:'https://pharmandi.com/#verified'}); }catch(e){ sendErr=e; } }
       return {user:c.user,sendErr:sendErr,profileErr:profileErr}; },
     signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
-    google:function(){ return au.signInWithPopup(auth,new au.GoogleAuthProvider()); },
+    /* PH-38 (12 Dec 2026): a Google account arrives with no users/{uid} document. This is the entry
+       point for that path, so it finishes the profile here; ensureProfile() is idempotent and never
+       overwrites, and the sign-in handler repeats it for any account that still has none, so a
+       failure here is not the only chance. */
+    google:async function(){
+      var r=await au.signInWithPopup(auth,new au.GoogleAuthProvider());
+      var u=r&&r.user;
+      if(u&&BE.ensureProfile){ try{ await BE.ensureProfile(u,u.displayName||nameFromEmail(u.email),u.email); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('profile write after Google sign-in failed; the sign-in handler will retry',e&&e.code); } }
+      return r; },
     reset:function(e){ return au.sendPasswordResetEmail(auth,e); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
     reloadUser:function(){ var u=auth.currentUser; if(!u) return Promise.resolve(null); return u.reload().then(function(){ return {uid:u.uid,emailVerified:u.emailVerified===true}; }); },
     freshToken:function(){ var u=auth.currentUser; return u?u.getIdToken(true):Promise.resolve(null); },
