@@ -6944,7 +6944,8 @@ showView();
       var u=r&&r.user;
       if(u&&BE.ensureProfile){ try{ await BE.ensureProfile(u,u.displayName||nameFromEmail(u.email),u.email); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('profile write after Google sign-in failed; the sign-in handler will retry',e&&e.code); } }
       return r; },
-    reset:function(e){ return au.sendPasswordResetEmail(auth,e); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
+    /* PH-31 (12 Dec 2026): the reset mail now carries a continue URL on our own domain, so the flow comes back to the site whether or not the console template has been pointed at reset.html yet. */
+    reset:function(e){ return au.sendPasswordResetEmail(auth,e,{url:'https://pharmandi.com/#signin'}); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
     reloadUser:function(){ var u=auth.currentUser; if(!u) return Promise.resolve(null); return u.reload().then(function(){ return {uid:u.uid,emailVerified:u.emailVerified===true}; }); },
     freshToken:function(){ var u=auth.currentUser; return u?u.getIdToken(true):Promise.resolve(null); },
     signOut:function(){ return au.signOut(auth); },
