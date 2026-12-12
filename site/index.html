@@ -5260,8 +5260,8 @@ var CVSTATS=[
   {v:'commerce',en:'Commerce graduates',ar:'خريجي تجارة'},
   {v:'other',en:'Other qualifications',ar:'تخصصات أخرى'}
 ];
-Object.assign(I18N.en,{cvs_more:'Show more',cvs_less:'Show less',hr_emails_h:'HR Emails'});
-Object.assign(I18N.ar,{cvs_more:'اعرض المزيد',cvs_less:'اعرض أقل',hr_emails_h:'إيميلات الموارد البشرية'});
+Object.assign(I18N.en,{acct_profile_fail:'Your account was created, but your profile could not be saved. Sign in again and it finishes on its own.',cvs_more:'Show more',cvs_less:'Show less',hr_emails_h:'HR Emails'});
+Object.assign(I18N.ar,{acct_profile_fail:'حسابك اتعمل، بس بروفايلك ماتحفظش. سجل دخول تاني وهو هيكمل لوحده.',cvs_more:'اعرض المزيد',cvs_less:'اعرض أقل',hr_emails_h:'إيميلات الموارد البشرية'});
 var CVEXP=[
   {v:'0',en:'Less than 1 year',ar:'أقل من سنة'},
   {v:'1',en:'1-3 years',ar:'من سنة لـ 3 سنين'},
@@ -6081,6 +6081,7 @@ document.getElementById('email-form').addEventListener('submit',function(e){
     if(authMode==='signup'){ var nm0=document.getElementById('su-name').value.trim();
       if(pw.length<8){ authMsg('pw_min',false); return; } if(pw!==document.getElementById('pw2').value){ authMsg('pw_mismatch',false); return; }
       BE.signUp(nm0,em,pw).then(function(r){
+        if(r && r.profileErr){ authMsg('acct_profile_fail',false); }
         if(r && r.sendErr){ if(typeof console!=='undefined'&&console.warn) console.warn('verification send failed',r.sendErr&&r.sendErr.code); vfyState('vfy_fail'); }
       }).catch(beErr); }
     else BE.signIn(em,pw).catch(beErr);
@@ -6328,6 +6329,14 @@ function onBeAuth(u){
   var nm=u.displayName||nameFromEmail(u.email);
   signinDlg.close(); ACCT={name:nm,email:(u.email||'').toLowerCase(),uid:u.uid,verified:(u.emailVerified===true)}; showAccount(ACCT,false);
   Promise.all([BE.getProfile(u.uid),BE.getLists(u.uid),BE.listMine('requests','requesterUid',u.uid),BE.listMine('applications','applicantUid',u.uid),BE.isAdmin(u.uid),BE.myCompany(u.uid)]).then(function(r){
+    /* PH-32 (12 Dec 2026): an account whose profile write failed at sign-up, or a Google account that
+       arrived without one, gets it here, on the next sign-in, and the page reads it back as if it had
+       been there all along. A profile that exists is left alone. */
+    if(!r[0] && BE.ensureProfile){
+      return BE.ensureProfile(u,nm,u.email).then(function(){ return BE.getProfile(u.uid); }).catch(function(){ return null; }).then(function(p){ r[0]=p; return r; });
+    }
+    return r;
+  }).then(function(r){
     lsSet(acctKey('profile'),r[0]); if(r[0]&&r[0].name){ ACCT.name=r[0].name; document.getElementById('acct-name').textContent=r[0].name; }
     lsSet(acctKey('fav'),r[1].fav||[]); lsSet(acctKey('cart'),r[1].cart||[]);
     lsSet(acctKey('reqs'),r[2].sort(function(a,b){ return b.ts-a.ts; })); lsSet(acctKey('apps'),r[3].sort(function(a,b){ return b.ts-a.ts; }));
@@ -6771,14 +6780,29 @@ showView();
     onAuth:function(cb){ return au.onAuthStateChanged(auth,cb); },
     uid:function(){ return auth.currentUser&&auth.currentUser.uid; },
     token:function(){ return auth.currentUser?auth.currentUser.getIdToken():Promise.resolve(null); },
+    /* PH-32 (12 Dec 2026): the profile write is the step that could strand an account. It is one
+       idempotent step now: it creates the profile only when there is none, so a retry, a second
+       sign-in or a Google account that arrived without one all end in the same place, and an
+       existing profile is never overwritten. */
+    ensureProfile:async function(user,name,email){
+      var uid=(user&&user.uid)||''; if(!uid) throw new Error('no user');
+      var d=await fs.getDoc(fs.doc(db,'users',uid));
+      if(d.exists()) return {created:false};
+      await fs.setDoc(fs.doc(db,'users',uid),{name:name||'',email:String(email||'').toLowerCase(),phone:'',company:'',created:Date.now()});
+      return {created:true};
+    },
     signUp:async function(name,email,pw){ var c=await au.createUserWithEmailAndPassword(auth,email,pw); await au.updateProfile(c.user,{displayName:name});
-      await fs.setDoc(fs.doc(db,'users',c.user.uid),{name:name,email:email,phone:'',company:'',created:Date.now()});
+      /* PH-32: a refused profile write used to leave an account with no profile and no way to retry.
+         It is reported to the caller now, and the next sign-in finishes the job through
+         ensureProfile(), which is the same call that just failed. */
+      var profileErr=null;
+      try{ await BE.ensureProfile(c.user,name,email); }catch(e){ profileErr=e; }
       /* PH-29 (10 Dec 2026): this was try{ await send }catch(e){} - a refused send was invisible to the
          person and to us. The error goes back to the caller, which says so plainly and opens the resend,
          and the continue URL lands a verified person on our own domain instead of Firebase's page. */
       var sendErr=null;
       if(cfg.sendVerification!==false){ try{ await au.sendEmailVerification(c.user,{url:'https://pharmandi.com/#verified'}); }catch(e){ sendErr=e; } }
-      return {user:c.user,sendErr:sendErr}; },
+      return {user:c.user,sendErr:sendErr,profileErr:profileErr}; },
     signIn:function(e,p){ return au.signInWithEmailAndPassword(auth,e,p); },
     google:function(){ return au.signInWithPopup(auth,new au.GoogleAuthProvider()); },
     reset:function(e){ return au.sendPasswordResetEmail(auth,e); },     resendVerification:function(){ return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
