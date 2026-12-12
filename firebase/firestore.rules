@@ -384,11 +384,16 @@ service cloud.firestore {
           && d.get('src', {}).keys().size() <= 60;
       }
       allow read: if isAdmin();
-      allow create: if signedIn()
+      /* PH-10 (12 Dec 2026): the page stopped counting visits on the owner's instruction on 6 December,
+         so no client writes this collection any more - and it was left open to any signed-in account,
+         which let one account invent a history for any day id it liked. Writing is the admin's alone
+         now, and the shape and counter checks below are unchanged for it. Re-opening the public
+         counter means restoring the signedIn() writer here and the day it may write. */
+      allow create: if isAdmin()
         && okShape(request.resource.data)
         && request.resource.data.views == 1
         && request.resource.data.visits in [0, 1];
-      allow update: if signedIn()
+      allow update: if isAdmin()
         && okShape(request.resource.data)
         && request.resource.data.views == resource.data.views + 1
         && request.resource.data.visits in [resource.data.visits, resource.data.visits + 1];
