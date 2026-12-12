@@ -1,7 +1,8 @@
 // PH-D1: a swallowed write failure is now visible to us, and stays invisible to the visitor.
-//   node /tmp/phd1.mjs <page file> <label>
+//   node scripts/test-phd1.mjs [page file] [label]
 import { readFileSync } from 'node:fs';
-const FILE = process.argv[2], LABEL = process.argv[3] || 'page';
+import { SITE_DIR } from './lib/repo.mjs';
+const FILE = process.argv[2] || SITE_DIR + '/index.html', LABEL = process.argv[3] || 'page';
 const src = readFileSync(FILE, 'utf8');
 const hasWarn = /function pmWarn\(where,err\)/.test(src);
 const used = (src.match(/pmWarn\(/g) || []).length - (hasWarn ? 1 : 0);
@@ -21,3 +22,4 @@ console.log('== ' + LABEL);
 let pass = 0;
 for (const r of rows) { if (r.ok) pass++; console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.n}${r.detail ? '  (' + r.detail + ')' : ''}`); }
 console.log(`${pass}/${rows.length} passed`);
+process.exit(pass === rows.length ? 0 : 1);

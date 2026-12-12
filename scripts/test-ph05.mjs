@@ -5,18 +5,18 @@
 // emulator, which never started, and every request then failed to connect - a red that said
 // nothing about the rules. It now defaults to the repository's ruleset, honours PM_FS_JAR for the
 // emulator jar the other suites use, and exits non-zero when a row is wrong instead of always 0.
+import { JAR, JAVA, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 const RULES = process.argv[2] || new URL('../firebase/firestore.rules', import.meta.url).pathname;
-const PORT = process.argv[3] || '8087';
+const PORT = process.argv[3] || await freePort();
 const LABEL = process.argv[4] || 'rules';
 const PROJ = 'pharmandi', FS = 'http://127.0.0.1:' + PORT;
 const BASE = `${FS}/v1/projects/${PROJ}/databases/(default)/documents`;
 const doc = `projects/${PROJ}/databases/(default)/documents`;
-const JAR = process.env.PM_FS_JAR || process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar';
 if (!existsSync(RULES)) { console.error('no rules file at ' + RULES); process.exit(2); }
 if (!existsSync(JAR)) { console.error('no Firestore emulator jar at ' + JAR + ' (set PM_FS_JAR)'); process.exit(2); }
-const emu = spawn('/usr/bin/java', ['-jar', JAR, '--rules=' + RULES, '--port=' + PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const emu = spawn(JAVA, ['-jar', JAR, '--rules=' + RULES, '--port=' + PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
 process.on('exit', () => { try { emu.kill('SIGKILL'); } catch (e) { } });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function ready() { for (let i = 0; i < 90; i++) { try { const r = await fetch(`${BASE}/zz`); if (r.status < 500) return true; } catch (e) { } await sleep(500); } return false; }

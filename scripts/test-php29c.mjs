@@ -5,6 +5,7 @@
 // Firebase picks the mail template from auth.languageCode. The page never set it, so the SDK fell back
 // to the browser's language: a person reading the site in Arabic with an English browser got English
 // mail. This checks the value actually set on the real auth instance, in a real page.
+import { REPO_ROOT, SITE_DIR, CHROME, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -14,11 +15,11 @@ import { execSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
 const before = process.argv.includes('--before');
-const PORT = 8210, DBG = 9530;
-let DIR = '/tmp/rep/site';
+const PORT = await freePort(), DBG = await freePort();
+let DIR = SITE_DIR;
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php29c-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: REPO_ROOT }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {
@@ -28,7 +29,7 @@ const srv = createServer(async (q, r) => {
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
 const sl = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=420,900', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=420,900', 'about:blank'], { stdio: 'ignore' });
 await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);

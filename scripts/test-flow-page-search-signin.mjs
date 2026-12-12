@@ -9,6 +9,7 @@
  * need the live Firebase project and a real account. Those are named at the end of the output as
  * NOT TESTED rather than counted as passes.
  */
+import { CHROME, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -17,7 +18,7 @@ import { extname, join, resolve } from 'node:path';
 // The page the site actually serves. Defaulting to dist/ was wrong: dist/ is not in the repo, so a
 // fresh clone served nothing and every check failed for the wrong reason.
 const DIR = resolve(process.env.PM_SITE_DIR || 'artifacts/gh-pages');
-const PORT = Number(process.env.PM_PAGE_PORT || 8271);
+const PORT = Number(process.env.PM_PAGE_PORT || await freePort());
 const DBG = Number(process.env.PM_PAGE_DEBUG || 9601);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
@@ -30,7 +31,7 @@ const srv = createServer(async (q, r) => {
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
+const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
   '--remote-debugging-port=' + DBG, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
 
 const results = [];

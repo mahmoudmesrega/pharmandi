@@ -10,6 +10,7 @@
 //   - every window.X the source assigns is still assigned in the built page
 //   - the built page loads and walks four views with no console error
 //   - and it reports the byte and gzip difference it is paying for
+import { REPO_ROOT, CHROME, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -19,7 +20,7 @@ import { gzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
-const ROOT = '/tmp/rep';
+const ROOT = REPO_ROOT;
 execFileSync('node', [ROOT + '/scripts/build-site.mjs'], { stdio: 'inherit' });
 const src = readFileSync(ROOT + '/site/index.html', 'utf8');
 const built = readFileSync(ROOT + '/dist/index.html', 'utf8');
@@ -47,7 +48,7 @@ ok('the built page is smaller than the source', built.length < src.length, `${sr
 ok('no <script src> tag was turned into an inline one', (built.match(/<script[^>]*\bsrc=/g) || []).length === (src.match(/<script[^>]*\bsrc=/g) || []).length);
 
 // ---- the built page runs: four views, no console error ----
-const PORT = 8203, DBG = 9523;
+const PORT = await freePort(), DBG = await freePort();
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html';
@@ -56,7 +57,7 @@ const srv = createServer(async (q, r) => {
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
 const sl = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=1400,900', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=1400,900', 'about:blank'], { stdio: 'ignore' });
 await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);

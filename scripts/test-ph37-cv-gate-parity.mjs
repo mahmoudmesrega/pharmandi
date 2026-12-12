@@ -25,6 +25,7 @@
  *
  * Exits 1 when any state gets two different answers.
  */
+import { JAR, JAVA, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
@@ -32,7 +33,7 @@ import { homedir } from 'node:os';
 const RULES = (process.argv.includes('--rules') ? process.argv[process.argv.indexOf('--rules') + 1] : null) || 'firebase/firestore.rules';
 const WORKER = 'workers/pharmandi-upload/worker.js';
 const PAGE = 'site/index.html';
-const PORT = Number(process.env.PM_PH37_PORT || 8091);
+const PORT = Number(process.env.PM_PH37_PORT || await freePort());
 const PROJ = 'pharmandi';
 const BASE = `http://127.0.0.1:${PORT}/v1/projects/${PROJ}/databases/(default)/documents`;
 
@@ -97,7 +98,7 @@ const STATES = [
 
 /* ---------- the rules, running for real ---------- */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const emu = spawn('/usr/bin/java', ['-jar', homedir() + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar',
+const emu = spawn(JAVA, ['-jar', JAR,
   '--rules=' + RULES, '--port=' + String(PORT), '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
 let emuErr = '';
 emu.stderr.on('data', d => { emuErr += d; });
