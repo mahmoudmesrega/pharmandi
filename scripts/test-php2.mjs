@@ -50,6 +50,7 @@ await send('Page.enable'); await send('Runtime.enable'); await send('Network.ena
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1.75, mobile: true });
 
 let fails = 0;
+const waitFor = async (expr, ms = 6000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await ev(expr) === true) return true; await sl(120); } return false; };
 const ok = (name, cond, detail = '') => { if (!cond) fails++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${detail ? '  [' + detail + ']' : ''}`); };
 
 reqs = [];
@@ -64,11 +65,22 @@ ok('the header wordmark is the small file', reqs.some(u => u === 'mark-gear-p-66
 const wm = JSON.parse(await ev("JSON.stringify((function(){var i=document.querySelector('.topbar .wm-mark');var r=i.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),nw:i.naturalWidth,src:i.getAttribute('src')};})())"));
 ok('the wordmark is still drawn at about 33x30', Math.abs(wm.w - 33) <= 2 && Math.abs(wm.h - 30) <= 2, JSON.stringify(wm));
 
-// Known gap, not asserted as passing: images inside a closed dropdown still load in Chrome even
-// with loading="lazy", so those flag files are fetched anyway. Building them on open is the fix,
-// tracked as PH-P2b.
+const closedMenus = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('.comp-dd-menu img')].filter(i=>i.closest('.comp-dd')&&!i.closest('.comp-dd').classList.contains('open')).map(i=>({src:i.getAttribute('data-src')||i.getAttribute('src'),complete:i.complete,nw:i.naturalWidth})))"));
+const leaked = closedMenus.filter(i => i.complete && i.nw > 0);
+ok('nothing inside a closed dropdown has been fetched', closedMenus.length > 0 && leaked.length === 0, closedMenus.length + ' images in closed menus, ' + leaked.length + ' fetched: ' + leaked.map(i => i.src).join(','));
 const s1 = await send('Page.captureScreenshot', { format: 'png' });
 writeFileSync(join(OUT, 'php2-mobile.png'), Buffer.from(s1.data, 'base64'));
+
+// every dropdown in turn: closed = nothing fetched, open = every image in it loaded
+for (const mid of ['lang-dd', 'prod-dd', 'qc-dd', 'comp-dd']) {
+  const btn = `#${mid} .comp-dd-btn`;
+  await ev(`(document.querySelector(${JSON.stringify(btn)})||{click:function(){}}).click()`);
+  // give the images a moment: they are only requested now
+  const settled = await waitFor(`(function(){var m=document.getElementById(${JSON.stringify(mid)});var a=[...m.querySelectorAll('.comp-dd-menu img')];return a.length>0 && a.every(i=>i.complete);})()`, 6000);
+  const r1 = JSON.parse(await ev(`JSON.stringify((function(){var m=document.getElementById(${JSON.stringify(mid)});var a=[...m.querySelectorAll('.comp-dd-menu img')];var lead=m.querySelector('.comp-dd-btn img');return {open:m.classList.contains('open'), imgs:a.length, loaded:a.filter(i=>i.complete&&i.naturalWidth>0).length, lead:lead?lead.complete:null, settled:${settled}};})())`));
+  ok(`menu ${mid} opens with every flag loaded`, r1.open === true && r1.imgs > 0 && r1.loaded === r1.imgs && r1.lead !== false, JSON.stringify(r1));
+  await ev(`document.getElementById(${JSON.stringify(mid)}).classList.remove('open')`); await sl(150);
+}
 
 // open the language menu: its flags should arrive now
 await ev("document.querySelector('#lang-dd .comp-dd-btn').click()"); await sl(1200);
