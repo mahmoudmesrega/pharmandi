@@ -1777,7 +1777,7 @@
           <div class="cv-list" id="cv-list"></div>
         </div>
       </div>
-      <p class="mini cv-priv"><span data-i18n="cvs_priv">CVs are not public. Only companies verified by Pharmandi can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.</span> <a href="#privacy" data-i18n="cvs_priv_link">How we handle CVs</a></p>
+      <p class="mini cv-priv"><span data-i18n="cvs_priv">CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.</span> <a href="#privacy" data-i18n="cvs_priv_link">How we handle CVs</a></p>
       <div class="cv-stats-wrap" id="cv-stats-wrap" style="display:none">
         <h3 class="cv-stats-h" data-i18n="cvs_stats_h">Candidates on Pharmandi</h3>
         <p class="mini" data-i18n="cvs_stats_p">How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.</p>
@@ -1811,7 +1811,7 @@
         <div>
           <h4 data-i18n="priv_cv_h">CVs</h4>
           <p data-i18n="priv_cv_p1">When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.</p>
-          <p data-i18n="priv_cv_p2">CVs are not public. Premium and Premium Plus companies can open an approved CV and its contact details. A company on any other plan can open one only if Pharmandi opens it for that company. Nothing is shown to any company until Pharmandi approves the CV. Pharmandi's admin can also open them to run the site and to remove anything wrong.</p>
+          <p data-i18n="priv_cv_p2">CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV. Pharmandi's admin can also open them to run the site and to remove anything wrong.</p>
           <p data-i18n="priv_cv_p3">We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.</p>
         </div>
         <div>
@@ -2183,7 +2183,7 @@
         <button class="btn ghost small" type="button" id="cv-file-clear" style="display:none" data-i18n="pj_remove">Remove</button>
         <span class="mini" id="cv-file-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
       </div>
-      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: Premium and Premium Plus companies can open it, and a company on any other plan only if Pharmandi opens it for that company. Nobody else can open it, not the public and not other plans. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.</p>
+      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.</p>
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
     </form>
     <div class="done-msg" id="cv-done" style="margin-top:16px;display:none"></div>
@@ -2804,7 +2804,7 @@ Object.assign(I18N.en,{
   cvs_qual:'Qualification',cvs_qual_other:'Which qualification?',cvs_years:'Years of experience',cvs_role:'Current or last job title',cvs_role_ph:'For example: QC analyst',
   cvs_exp:'Your experience',cvs_exp_hint:'Companies read this first: where you worked, what you did, and the machines or tests you handled.',
   cvs_file:'Your CV file',cvs_file_choose:'Choose your CV',cvs_file_need:'Attach your CV file.',cvs_submit:'Add my CV',
-  cvs_form_priv:'Your phone and email are not shown in the public list. Premium and Premium Plus companies can open them to contact you and can download the CV you attach, and a company on any other plan only if Pharmandi opens it for that company.',
+  cvs_form_priv:'Your phone and email are not shown in the public list. Only a company Pharmandi has verified can open them to contact you and can download the CV you attach.',
   cvs_thanks_h:'Your CV is saved',cvs_err_h:'Not saved',cvs_saved_be:'Saved. Signed-in companies can now find your CV.',
   cvs_demo_saved:'Demo only: saved in this browser. Companies cannot see it until the CV list is connected.',cvs_err:'Could not save right now. Please try again.',
   cvs_contact:'Show contact',cvs_signin:'Sign in to see contact details and the CV',cvs_no_contact:'No contact details added.'
@@ -2820,15 +2820,15 @@ Object.assign(I18N.ar,{
   cvs_qual:'المؤهل',cvs_qual_other:'إيه المؤهل؟',cvs_years:'سنين الخبرة',cvs_role:'الوظيفة الحالية أو الأخيرة',cvs_role_ph:'مثلاً: محلل مراقبة جودة',
   cvs_exp:'خبرتك',cvs_exp_hint:'الشركات بتقرأ ده الأول: اشتغلت فين، عملت إيه، وإيه الماكينات أو الاختبارات اللي اشتغلت عليها.',
   cvs_file:'ملف السيرة الذاتية',cvs_file_choose:'اختار ملف السيرة',cvs_file_need:'ارفع ملف السيرة الذاتية.',cvs_submit:'أضف سيرتي',
-  cvs_form_priv:'رقمك وإيميلك مش بيظهروا في القايمة العامة. شركات بريميوم وبريميوم بلس تقدر تفتحهم عشان تكلمك وتنزل ملف السيرة، وأي شركة على خطة تانية مش هتقدر تفتحهم إلا لو فارماندي فتحتها لها.',
+  cvs_form_priv:'رقمك وإيميلك مش بيظهروا في القايمة العامة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحهم عشان تكلمك وتنزل ملف السيرة.',
   cvs_thanks_h:'سيرتك اتحفظت',cvs_err_h:'متحفظتش',cvs_saved_be:'اتحفظت. الشركات المسجلة دخول تقدر تلاقي سيرتك دلوقتي.',
   cvs_demo_saved:'ديمو بس: اتحفظت في المتصفح ده. الشركات مش شايفاها لحد ما قايمة السير تتوصل.',cvs_err:'مش قادر أحفظ دلوقتي. جرب تاني.',
   cvs_contact:'اعرض بيانات التواصل',cvs_signin:'سجّل دخول عشان تشوف بيانات التواصل والسيرة',cvs_no_contact:'مفيش بيانات تواصل.'
 });
 Object.assign(I18N.en,{
-  cvs_p:'Add your CV once, and companies on Pharmandi Premium and Premium Plus plans can find you. Open to pharmacy, science and commerce graduates and any other qualification.',
+  cvs_p:'Add your CV once, and companies Pharmandi has verified can find you. Open to pharmacy, science and commerce graduates and any other qualification.',
   cvs_priv_link:'How we handle CVs',
-  cvs_form_priv:'Who can see this: Premium and Premium Plus companies can open it, and a company on any other plan only if Pharmandi opens it for that company. Nobody else can open it, not the public and not other plans. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.',
+  cvs_form_priv:'Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.',
   cvs_saved_be:'Saved. Pharmandi reviews it before companies can see it.',
   cv_approve:'Approve',cv_reject:'Reject',cv_badge_pending:'Pending',cv_badge_approved:'Approved',cv_badge_rejected:'Rejected',
   cv_remove:'Remove',cv_anon:'this applicant',
@@ -2839,11 +2839,11 @@ Object.assign(I18N.en,{
   cv_remove_done_apps:'The CV of {name} was deleted, along with its application records ({n}).',
   cv_remove_apps_failed:'The CV of {name} was deleted, but {bad} application record(s) could not be deleted and still point at the file. {done} were deleted.',
   cv_st_pending:'Waiting for Pharmandi to approve it. Companies cannot see it yet.',
-  cv_st_approved:'Approved. Premium and Premium Plus companies can open it. A company on any other plan can open it only if Pharmandi opens it for that company.',
+  cv_st_approved:'Approved. Only a company Pharmandi has verified can open it.',
   cv_st_rejected:'Not approved. Write to pharmandi9@gmail.com if you think this is a mistake.',
-  cvs_lock_h:'CVs open to Premium and Premium Plus companies. A company on any other plan can open one only when Pharmandi opens it for that company.',
-  cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and they are not shown to other plans.',
-  cvs_lock_signin:'Sign in as a company',
+  cvs_lock_h:'CVs open only to companies Pharmandi has verified.',
+  cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and an unverified company never sees them.',
+  cvs_lock_signin:'Sign in as a company',cvs_lock_unv:'This account is not verified. Write to pharmandi9@gmail.com and ask Pharmandi to verify your company.',
   cvs_lock_plans:'See subscriptions',
   cvs_lock_note:'Already subscribed? Sign in with the company account Pharmandi gave you.',
   cvs_mine_h:'Your CV',
@@ -2853,7 +2853,7 @@ Object.assign(I18N.en,{
   priv_h:'Privacy',priv_p:'What we hold, who can see it, and how to have it removed. Plain words, no legal code.',
   priv_cv_h:'CVs',
   priv_cv_p1:'When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.',
-  priv_cv_p2:'CVs are not public. Premium and Premium Plus companies can open an approved CV and its contact details. A company on any other plan can open one only if Pharmandi opens it for that company. Nothing is shown to any company until Pharmandi approves the CV.',
+  priv_cv_p2:'CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV.',
   vfy_h:'Verify your email first',
   vfy_p:'We sent you a link when you signed up. Open it, then come back and send this again.',
   vfy_btn:'Send the link again',
@@ -2871,9 +2871,9 @@ Object.assign(I18N.en,{
   priv_contact_p:'Write to pharmandi9@gmail.com, including to have a CV deleted.'
 });
 Object.assign(I18N.ar,{
-  cvs_p:'ارفع سيرتك الذاتية مرة واحدة، والشركات على اشتراكات بريميوم وبريميوم بلس تلاقيك. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',
+  cvs_p:'ارفع سيرتك الذاتية مرة واحدة، والشركات اللي فارماندي وثّقتها هي اللي تلاقيك. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',
   cvs_priv_link:'بنعالج السير إزاي',
-  cvs_form_priv:'مين يشوف ده: شركات بريميوم وبريميوم بلس تقدر تفتحها، وأي شركة على خطة تانية مش هتقدر تفتحها إلا لو فارماندي فتحتها لها. غير كده مفيش حد يقدر يفتحها، لا الجمهور ولا باقي الاشتراكات. فريق فارماندي يقدر يفتحها للمراجعة أو لو في مشكلة. عشان تشيلها: سجل دخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو ابعت لـ pharmandi9@gmail.com وإحنا نشيلها من الموقع ونمسح الملف.',
+  cvs_form_priv:'مين يشوف ده: الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحها. غير كده مفيش حد يقدر يفتحها، لا الجمهور ولا أي شركة مش موثقة. فريق فارماندي يقدر يفتحها للمراجعة أو لو في مشكلة. عشان تشيلها: سجل دخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو ابعت لـ pharmandi9@gmail.com وإحنا نشيلها من الموقع ونمسح الملف.',
   cvs_saved_be:'اتحفظت. فارماندي بتراجعها قبل ما الشركات تشوفها.',
   cv_approve:'موافقة',cv_reject:'رفض',cv_remove:'حذف',cv_anon:'هذا المتقدم',
   cv_remove_confirm:'حذف السيرة الذاتية الخاصة بـ {name} نهائيًا؟ سيُحذف الملف من التخزين ويُحذف السجل معه. لا يمكن التراجع عن هذا.',
@@ -2883,11 +2883,11 @@ Object.assign(I18N.ar,{
   cv_remove_done_apps:'تم حذف السيرة الذاتية الخاصة بـ {name}، ومعها سجلات التقديم المرتبطة بها ({n}).',
   cv_remove_apps_failed:'تم حذف السيرة الذاتية الخاصة بـ {name}، لكن {bad} من سجلات التقديم لم تُحذف وما زالت تشير إلى الملف. تم حذف {done}.',
   cv_st_pending:'مستنية موافقة فارماندي. الشركات مش شايفاها لسه.',
-  cv_st_approved:'مقبولة. شركات بريميوم وبريميوم بلس تقدر تفتحها. أي شركة على خطة تانية مش هتقدر تفتحها إلا لو فارماندي فتحتها لها.',
+  cv_st_approved:'مقبولة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحها.',
   cv_st_rejected:'مش مقبولة. ابعت لـ pharmandi9@gmail.com لو حاسس إن ده غلط.',
-  cvs_lock_h:'السير مفتوحة لشركات بريميوم وبريميوم بلس. أي شركة على خطة تانية مش هتقدر تفتحها إلا لو فارماندي فتحتها لها.',
-  cvs_lock_p:'المتقدمين بيبعتوا سيرهم لفارماندي، مش للإنترنت المفتوح. القايمة وبيانات التواصل وملفات السير مش عامة، ومش بتظهر لباقي الاشتراكات.',
-  cvs_lock_signin:'سجّل دخول كشركة',
+  cvs_lock_h:'السير بتفتحها بس الشركات اللي فارماندي وثّقتها.',
+  cvs_lock_p:'المتقدمين بيبعتوا سيرهم لفارماندي، مش للويب المفتوح. القايمة وبيانات التواصل وملفات السير مش عامة، وأي شركة مش موثقة عمرها ما تشوفها.',
+  cvs_lock_signin:'سجّل دخول كشركة',cvs_lock_unv:'الحساب ده لسه مش موثق. ابعت لـ pharmandi9@gmail.com واطلب من فارماندي توثّق شركتك.',
   cvs_lock_plans:'شوف الاشتراكات',
   cvs_lock_note:'مشترك بالفعل؟ سجّل دخول بحساب الشركة اللي فارماندي عملتهولك.',
   cvs_mine_h:'سيرتك الذاتية',
@@ -2897,7 +2897,7 @@ Object.assign(I18N.ar,{
   priv_h:'الخصوصية',priv_p:'بنحفظ إيه، ومين يقدر يشوفه، وإزاي تطلب حذفه. بكلام بسيط من غير لغة قانونية.',
   priv_cv_h:'السير الذاتية',
   priv_cv_p1:'لما تضيف سيرتك، بنحفظ الاسم، المدينة أو المحافظة، المؤهل، سنين الخبرة، الوظيفة، نص الخبرة، الإيميل اللي على حسابك، رقم الموبايل لو كتبته، والملف اللي رفعته.',
-  priv_cv_p2:'السير مش عامة. شركات بريميوم وبريميوم بلس تقدر تفتح السيرة المعتمدة وبيانات التواصل. أي شركة على خطة تانية مش هتقدر تفتحها إلا لو فارماندي فتحتها لها. ومفيش أي شركة بتشوف حاجة قبل ما فارماندي توافق على السيرة.',
+  priv_cv_p2:'السير مش عامة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتح السيرة المعتمدة وبيانات التواصل. ومفيش أي شركة بتشوف حاجة قبل ما فارماندي توافق على السيرة.',
   vfy_h:'أكد إيميلك الأول',
   vfy_p:'بعتنا لك لينك وقت التسجيل. افتحه وارجع ابعت تاني.',
   vfy_btn:'ابعت اللينك تاني',
@@ -2920,7 +2920,7 @@ Object.assign(I18N.en,{
   plock_h:'Buying needs a subscription',
   plock_p:'A free account can browse the site. To buy machines, parts and supplies in the Marketplace and Supplies, take the Basic subscription or higher.',
   plock_cv_h:'Adding a CV needs a subscription',
-  plock_cv_p:'A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened by Premium and Premium Plus companies, and by another plan only when Pharmandi opens it for that company.',
+  plock_cv_p:'A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened by companies Pharmandi has verified.',
   plock_cta:'See subscriptions',
   add_item:'Add your item',
   pub_lock_h:'Publishing needs Premium or Premium Plus',
@@ -2939,7 +2939,7 @@ Object.assign(I18N.ar,{
   plock_h:'الشراء محتاج اشتراك',
   plock_p:'الحساب المجاني بيتصفح الموقع بس. عشان تشتري ماكينات أو قطع أو مستلزمات من السوق والمستلزمات، خد اشتراك أساسي أو أعلى.',
   plock_cv_h:'رفع السيرة محتاج اشتراك',
-  plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها شركات بريميوم وبريميوم بلس، وأي شركة على خطة تانية مش بتفتحها إلا لو فارماندي فتحتها لها.',
+  plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها الشركات اللي فارماندي وثّقتها.',
   plock_cta:'شوف الاشتراكات',
   add_item:'أضف صنفك',
   pub_lock_h:'النشر محتاج بريميوم أو بريميوم بلس',
@@ -2953,15 +2953,15 @@ Object.assign(I18N.ar,{
   api_lock_cta:'شوف الاشتراكات'
 });
 Object.assign(I18N.en,{pj_logo_failed:'The logo did not upload, so the post was saved without it.',
-  cvs_p:'Add your CV once. Pharmandi reviews every CV before any company can see it. Premium and Premium Plus companies can open an approved CV. A company on any other plan can open one only if Pharmandi opens it for that company. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.',
-  cvs_priv:'CVs are not public. Premium and Premium Plus companies can open an approved CV and its contact details. A company on any other plan can open one only if Pharmandi opens it for that company. Nothing is shown until Pharmandi approves it.',
-  cvs_lock_h:'CVs open to Premium and Premium Plus companies. A company on any other plan can open one only when Pharmandi opens it for that company.',
+  cvs_p:'Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company Pharmandi has verified can open an approved CV. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.',
+  cvs_priv:'CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.',
+  cvs_lock_h:'CVs open only to companies Pharmandi has verified.',
   cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and they are not shown to other plans.',
   cvs_stats_h:'Candidates on Pharmandi',cvs_stats_p:'How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.',cvs_stats_fix:'Recompute the counters'});
 Object.assign(I18N.ar,{pj_logo_failed:'الشعار ما اترفعش، فالإعلان اتحفظ من غيره.',
-  cvs_p:'ضيف سيرتك مرة واحدة. فارماندي بتراجع كل سيرة قبل ما أي شركة تشوفها. شركات بريميوم وبريميوم بلس تقدر تفتح السيرة المعتمدة. أي شركة على خطة تانية مش هتقدر تفتحها إلا لو فارماندي فتحتها لها. مفتوح لخريجي صيدلة وطب وعلوم وهندسة وفنيين وتجارة وأي تخصص تاني.',
-  cvs_priv:'السير مش عامة. شركات بريميوم وبريميوم بلس تقدر تفتح السيرة المعتمدة وبيانات التواصل. أي شركة على خطة تانية مش هتقدر تفتحها إلا لو فارماندي فتحتها لها. مفيش حاجة بتظهر قبل ما فارماندي توافق عليها.',
-  cvs_lock_h:'السير مفتوحة لشركات بريميوم وبريميوم بلس. أي شركة على خطة تانية مش هتقدر تفتحها إلا لو فارماندي فتحتها لها.',
+  cvs_p:'ضيف سيرتك مرة واحدة. فارماندي بتراجع كل سيرة قبل ما أي شركة تشوفها. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتح السيرة المعتمدة. مفتوح لخريجي صيدلة وطب وعلوم وهندسة وفنيين وتجارة وأي تخصص تاني.',
+  cvs_priv:'السير مش عامة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتح السيرة المعتمدة وبيانات التواصل. ومفيش حاجة بتظهر قبل ما فارماندي توافق على السيرة.',
+  cvs_lock_h:'السير مفتوحة للشركات اللي فارماندي وثّقتها بس.',
   cvs_lock_p:'المرشحين بيبعتوا سيرهم لفارماندي، مش للإنترنت المفتوح. القايمة وبيانات التواصل وملفات السير مش عامة، ومش بتظهر لباقي الاشتراكات.',
   cvs_stats_h:'المرشحون على فارماندي',cvs_stats_p:'عدد السير الذاتية المسجلة حسب التخصص. تظهر الأعداد فقط: بدون أسماء أو بيانات تواصل أو ملفات.',cvs_stats_fix:'إعادة حساب الأعداد'});
 Object.assign(I18N.en,{ad_expired:'Expired',ad_expiring:'{n} days left',ad_expiry_tip:'A listing stays on the board for 90 days. After that it is marked expired and its owner can renew it in one tap.',ad_renew:'Renew 90 days',ad_renewed:'Renewed',ad_renew_failed:'The renewal did not go through. Nothing changed.'});
@@ -5310,7 +5310,6 @@ function myAcct(){
 function hasPaidPlan(){ var p=myAcct().plan; return p==='basic'||p==='premium'||p==='plus'; }
 function canSeeApis(){ if(SUBS_PAUSED) return true; return myAcct().plan==='plus'; }
 function cvViewer(){
-  // Subscriptions are paused: a verified company reads approved CVs without a plan.
   var a=myAcct();
   // The admin sees the same list a verified company sees, plus the pending and rejected rows.
   // ownerMode is the site's own admin flag and it is set in exactly two places: BE.isAdmin(uid),
@@ -5328,7 +5327,11 @@ function cvViewer(){
   // test as cvAccess() in firestore.rules and cvAccess() in the upload Worker, so what the page
   // draws and what the rules allow cannot drift apart again. The plan badge stays a display only.
   var open=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
-  return {ok:open||admin, plan:a.plan, company:a.company, admin:admin, badged:open};
+  // 12 Dec 2026, the owner's rule: the badge is the verification. A plan or a grant only counts for a
+  // company he verified; the rules and the upload Worker make the same test, so the page never draws
+  // a list the rules would refuse.
+  var verified=a.verified===true;
+  return {ok:admin||(verified&&open), plan:a.plan, company:a.company, admin:admin, badged:verified&&open, verified:verified};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';
@@ -5350,8 +5353,11 @@ function renderApiGate(){
 }
 var CV_LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg>';
 function cvLockCard(){
+  var v=cvViewer();
   var h='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('cvs_lock_h'))+'</h3><p>'+esc(t('cvs_lock_p'))+'</p>';
   if(!ACCT) h+='<div class="cv-act"><button class="btn" type="button" data-cv-signin="1">'+esc(t('cvs_lock_signin'))+'</button></div>';
+  // A company that is signed in but not badged is told exactly that, instead of being sold a plan.
+  if(ACCT && !v.verified) h+='<p class="mini" style="font-weight:700">'+esc(t('cvs_lock_unv'))+'</p>';
   h+='<p class="mini">'+esc(t('cvs_lock_note'))+'</p></div>';
   return h;
 }
