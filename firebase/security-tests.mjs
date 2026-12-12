@@ -61,6 +61,11 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts/COMP'), { plan: 'premium', verified: true });
   await setDoc(doc(db, 'accounts/COMP2'), { plan: 'premium', verified: false });
   await setDoc(doc(db, 'accounts/BASIC'), { plan: 'basic', verified: true });
+  /* PH-39 review (12 Dec 2026): the entitled cases need an account for each way a company can be
+     entitled - Plus, and Basic with the per-company grant - so the open direction is proved for all
+     three and not only for Premium. */
+  await setDoc(doc(db, 'accounts/PLUS'), { plan: 'plus', verified: true });
+  await setDoc(doc(db, 'accounts/GRANT'), { plan: 'basic', verified: true, cvGrant: true });
   await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
   await setDoc(doc(db, 'users/ALICE'), { name: 'Alice', company: 'Acme' });
   await setDoc(doc(db, 'users/CAROL'), { name: 'Carol', company: 'Acme' });
@@ -103,6 +108,9 @@ const bob = env.authenticatedContext('BOB', { email_verified: true }).firestore(
 const comp = env.authenticatedContext('COMP', { email_verified: true }).firestore();
 const compUnverified = env.authenticatedContext('COMP2', { email_verified: true }).firestore();
 const free = env.authenticatedContext('FREE', { email_verified: true }).firestore();
+const plus = env.authenticatedContext('PLUS', { email_verified: true }).firestore();
+const grant = env.authenticatedContext('GRANT', { email_verified: true }).firestore();
+const basicPlain = env.authenticatedContext('BASIC', { email_verified: true }).firestore();
 const admin = env.authenticatedContext('ADMIN', { email_verified: true }).firestore();
 const adminNoMail = env.authenticatedContext('ADMIN', { email_verified: false }).firestore();
 
@@ -286,6 +294,15 @@ await expectAllow('PHM-025', 'verified premium company can read an approved CV p
 await expectDeny('PHM-025', 'verified premium company cannot read a pending CV', () => getDoc(doc(comp, 'cvs/cv2')));
 await expectDeny('PHM-025', 'verified premium company cannot read contact details of a pending CV', () => getDoc(doc(comp, 'cvs_private/cv2')));
 await expectDeny('PHM-025', 'free account cannot read any CV', () => getDoc(doc(free, 'cvs/cv1')));
+/* The direction that keeps the product working. A gate that only ever closes is not a working gate:
+   a company that pays for CVs, or holds the grant, must actually get the CV and its contact details. */
+await expectAllow('PHM-025', 'verified Plus company can read an approved CV profile', () => getDoc(doc(plus, 'cvs/cv1')));
+await expectAllow('PHM-025', 'verified Basic company holding the grant can read an approved CV profile', () => getDoc(doc(grant, 'cvs/cv1')));
+await expectDeny('PHM-025', 'verified Basic company without the grant cannot read an approved CV', () => getDoc(doc(basicPlain, 'cvs/cv1')));
+await expectAllow('PHM-025', 'verified premium company can read the contact details of an approved CV', () => getDoc(doc(comp, 'cvs_private/cv1')));
+await expectAllow('PHM-025', 'verified Plus company can read the contact details of an approved CV', () => getDoc(doc(plus, 'cvs_private/cv1')));
+await expectAllow('PHM-025', 'verified Basic company holding the grant can read the contact details of an approved CV', () => getDoc(doc(grant, 'cvs_private/cv1')));
+await expectDeny('PHM-025', 'verified Basic company without the grant cannot read contact details', () => getDoc(doc(basicPlain, 'cvs_private/cv1')));
 
 // ---------------- privilege escalation and admin controls ----------------
 await expectDeny('PHM-003', 'user cannot make themselves an admin', () => setDoc(doc(alice, 'admins/ALICE'), { ok: true }));
