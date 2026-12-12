@@ -6473,7 +6473,21 @@ function vfySend(){
   if(!b || b.disabled) return;
   if(!BE || !BE.resendVerification){ if(x){ x.textContent=t('vfy_err'); x.style.display='block'; } return; }
   b.disabled=true;
+  if(x){ x.textContent=''; x.style.display='none'; }
+  /* PH-29 (12 Dec 2026): the button used to say "Link sent" the moment Firebase accepted the
+     request, without looking at the account again. It reads the account back first now: someone
+     who has already confirmed is told that and the button goes away, and only an account that is
+     still unconfirmed is told a link is on its way. A refused send names itself, keeps its code,
+     and leaves the button usable instead of starting a cooldown over a failure. */
   BE.resendVerification().then(function(){
+    return (BE.reloadUser?BE.reloadUser():Promise.resolve(null)).then(function(u){ return u||null; },function(){ return null; });
+  }).then(function(u){
+    if(u && u.emailVerified){
+      if(ACCT) ACCT.verified=true;
+      if(x){ x.textContent=t('vfy_ok'); x.style.display='block'; }
+      var rs=document.getElementById('vfy-resend'); if(rs) rs.style.display='none';
+      return;
+    }
     if(x){ x.textContent=t('vfy_sent'); x.style.display='block'; }
     vfyCooldown(60);
   }).catch(function(e){
