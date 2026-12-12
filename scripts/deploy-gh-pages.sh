@@ -21,6 +21,12 @@ fi
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 node "$REPO_ROOT/scripts/predeploy-check.mjs" "$PAGE"
+# PH-17 (12 Dec 2026): a page built from a tree older than main was pushed on 12 Dec and the parity
+# guard could not see it, because it compared the build to a snapshot of the same build. The page
+# about to be pushed must be the build of the tree we are standing in.
+if [ "$(basename "$PAGE")" = "index.html" ]; then
+  node "$REPO_ROOT/scripts/check-page-from-head.mjs" "$PAGE"
+fi
 
 cd "$WT"
 cp "$PAGE" index.html
