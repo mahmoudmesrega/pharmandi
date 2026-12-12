@@ -125,3 +125,37 @@ production again.
    repository can impersonate `pharmandi-restore-writer`. That account can write to
    `pharmandi-staging` and nothing else, which is what keeps the blast radius small. Do not add a
    production grant to it to "make a drill easier".
+
+## The healing path fired in production, 11 December 2026
+
+The backup cron Worker had never dispatched a backup before this. Every dump in the bucket until today
+was either a manual dispatch or one of GitHub's late scheduled runs, so the Worker's token, its dispatch
+call and the workflow's `mode` input were all untested in production.
+
+At 15:17:12.997Z the deployed Worker (version 7, the 23-hour rule) recorded `action: "dispatch"`,
+`note: "dispatched run 48811792518"`, against a newest dump 23.8 h old. The tick before it, 14:17Z, was
+`skip-fresh` at 22.8 h, so the boundary is exact rather than approximate.
+
+Run [48811792518](https://github.com/mahmoudmesrega/pharmandi/actions/runs/48811792518), event
+`workflow_dispatch`, completed success:
+
+- dump `firestore-2026-12-11T15-17-29-056Z.json.gz`, 5,309 bytes
+- 8 collections, 87 documents, taken 2026-12-11T15:17:29.056Z
+- sha256 `8a75e2ec1b2a2bd47fdd27363d6fa865c559a5e4ddf9106ab6fbcf096f3a3eeb`
+- the verify step then downloaded that object back from the bucket and reported `backup check: OK`, so
+  the dump is present and readable, not only written.
+
+What this proves: the Worker's `GITHUB_TOKEN` can dispatch (no 403, no 422), the workflow accepts
+`inputs: { mode: "backup" }`, a dispatch produces a dump, and the verifier reads that dump back.
+
+What it does not prove:
+
+- that the backup lands at a fixed hour every night. Version 7 dispatches at 23.0 hours of age, which
+  walks an hour earlier every day (16:17Z, then 15:17Z, and so on). Version 8 keys off the UTC date and
+  dispatches once a day at the 02:17Z tick; it is written and tested and NOT deployed.
+- that anyone is told when it fails. No alert transport is configured, so a failed dispatch is recorded
+  as `alert: "no transport"` in `cron/last-check.json` and reaches nobody.
+
+The same run also showed H6-1 in the live path: the verifier logged `the receiver recorded no hash for
+firestore-2026-12-11T15-17-29-056Z.json.gz, so its bytes were not compared against a recorded value`.
+The deployed receiver does not store a hash; the branch that adds one is waiting on the owner.
