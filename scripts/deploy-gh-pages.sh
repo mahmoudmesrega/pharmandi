@@ -27,6 +27,21 @@ node "$REPO_ROOT/scripts/predeploy-check.mjs" "$PAGE"
 if [ "$(basename "$PAGE")" = "index.html" ]; then
   node "$REPO_ROOT/scripts/check-page-from-head.mjs" "$PAGE"
 fi
+# PH-07 (12 Dec 2026): CI was red on every run for three days while deploys proceeded around it.
+# This script pushes to gh-pages directly, around any merge gate, so it carries its own gate:
+# no green CI run for the exact commit this tree stands on, no push. The check runs before the
+# worktree is touched, so a refusal leaves the served branch exactly as it was.
+# DEPLOY_SKIP_CI_CHECK=1 is the emergency override (for example GitHub Actions itself is down and
+# a broken page must come down now); it is loud in the output so the deploy record shows it.
+if [ "$DEPLOY_SKIP_CI_CHECK" = "1" ]; then
+  echo "WARNING: DEPLOY_SKIP_CI_CHECK=1; deploying without a green CI run for HEAD" >&2
+else
+  HEAD_SHA="$(git -C "$REPO_ROOT" rev-parse HEAD)"
+  if ! node "$REPO_ROOT/scripts/check-ci-green.mjs" "$HEAD_SHA"; then
+    echo "refusing to deploy: CI is not green for $HEAD_SHA" >&2
+    exit 4
+  fi
+fi
 
 cd "$WT"
 cp "$PAGE" index.html
