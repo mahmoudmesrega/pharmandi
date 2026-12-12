@@ -7,7 +7,7 @@
  *   node scripts/test-flow-quote-request.mjs
  */
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
 const PORT = Number(process.env.PM_FLOW_PORT || 8101);
@@ -105,6 +105,35 @@ try {
   r = await commit(reqBatch('NOBODY', 'RQ7'), null);
   check('a signed-out caller is refused', r.status, 403, r.body);
 } finally { emu.kill('SIGKILL'); }
+
+/* ---------- the page and the rules this test stands on ---------- */
+{
+  const pageHtml = readFileSync('site/index.html', 'utf8');
+  const rulesSrc = readFileSync(RULES, 'utf8');
+  const block = (src, header) => {
+    const start = src.indexOf(header);
+    if (start < 0) throw new Error('not found: ' + header);
+    let depth = 0;
+    // start at the header's own opening brace, not an earlier one inside it (match /requests/{reqId} {)
+    for (let j = src.indexOf('{', start + header.length - 1); j < src.length; j++) {
+      if (src[j] === '{') depth++;
+      else if (src[j] === '}') { depth--; if (depth === 0) return src.slice(start, j + 1); }
+    }
+    throw new Error('unbalanced braces after: ' + header);
+  };
+  const addRequestSrc = block(pageHtml, 'addRequest:function(uid,r){');
+  check('the page still writes the request and its day counter this test sends',
+    ['requests', 'reqDay_', 'increment(1)', 'requesterUid'].every(x => addRequestSrc.includes(x)), true);
+  check('the page still sends the item list and the requester name and email',
+    ['items', 'requesterName', 'requesterEmail'].every(x => pageHtml.includes(x)), true);
+  const reqRule = block(rulesSrc, 'match /requests/{reqId} {');
+  const allowed = new Set((reqRule.match(/hasOnly\(\[([^\]]*)\]\)/) || [, ''])[1].split(',').map(x => x.trim().replace(/'/g, '')).filter(Boolean));
+  const sent = new Set(Object.keys(reqBatch('SHAPE', 'SHAPE1').writes[0].update.fields).concat(['ts']));
+  const extras = [...sent].filter(k => !allowed.has(k));
+  check('every field this test sends is one the rules accept', extras.length, 0, 'not allowed: ' + extras.join(','));
+  check('the rules still accept the whole set this test relies on',
+    ['requesterUid', 'requesterName', 'requesterEmail', 'items', 'day', 'dayStart', 'ts'].every(k => allowed.has(k)), true);
+}
 
 let pass = 0;
 for (const t of results) { if (t.ok) pass++; console.log(`${t.ok ? 'PASS' : 'FAIL'}  ${t.name}  expected ${t.want}, got ${t.got}${t.ok ? '' : '  ' + t.extra}`); }
