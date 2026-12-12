@@ -6,6 +6,7 @@
 //   - the tiles the browser picks are the 560w files, not the 720w originals
 //   - the header wordmark is the small file and is still drawn at 33x30
 //   - the flag images inside closed dropdowns are not fetched until a menu opens
+import { REPO_ROOT, SITE_DIR, OUT_DIR, CHROME, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
@@ -17,13 +18,13 @@ import { tmpdir } from 'node:os';
 const before = process.argv.includes('--before');
 const revArg = process.argv.indexOf('--rev');
 const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
-const PORT = 8197, DBG = 9517;
-const OUT = '/downloads/ux'; mkdirSync(OUT, { recursive: true });
+const PORT = await freePort(), DBG = await freePort();
+const OUT = OUT_DIR; mkdirSync(OUT, { recursive: true });
 
-let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+let DIR = process.env.PM_SITE_DIR || SITE_DIR;
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php2-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: REPO_ROOT }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = createServer(async (q, r) => {
@@ -33,7 +34,7 @@ const srv = createServer(async (q, r) => {
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
 const sl = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=390,844', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=390,844', 'about:blank'], { stdio: 'ignore' });
 await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);

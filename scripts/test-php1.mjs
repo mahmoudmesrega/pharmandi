@@ -7,6 +7,7 @@
 // Before the change the page carried 8 dictionaries of 468 keys each in every visitor's download:
 // ~1.1 MB of HTML, all of it parsed on a phone before anything could be used, and no way to switch
 // to one of those languages without the whole file already being there.
+import { REPO_ROOT, SITE_DIR, CHROME, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -18,12 +19,12 @@ import { tmpdir } from 'node:os';
 const before = process.argv.includes('--before');
 const revArg = process.argv.indexOf('--rev');
 const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
-const PORT = 8195, DBG = 9515;
+const PORT = await freePort(), DBG = await freePort();
 
-let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+let DIR = process.env.PM_SITE_DIR || SITE_DIR;
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php1-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: REPO_ROOT }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = createServer(async (q, r) => {
@@ -33,7 +34,7 @@ const srv = createServer(async (q, r) => {
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
 const sl = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=1400,900', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=1400,900', 'about:blank'], { stdio: 'ignore' });
 await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
@@ -105,7 +106,7 @@ for (const c of ['zh', 'hi', 'fr', 'es', 'tr', 'ko', 'ja', 'ru']) {
 
 // ---------- 5. the dictionary file itself ----------
 if (!before) {
-  const src = readFileSync('/tmp/rep/site/lang/pack.js', 'utf8');
+  const src = readFileSync(join(SITE_DIR, 'lang/pack.js'), 'utf8');
   const stub = {}; (new Function('window', src))(stub);
   for (const c of ['zh', 'hi', 'fr', 'es', 'tr', 'ko', 'ja', 'ru']) {
     const keys = Object.keys((stub.PM_LANG_PACK || {})[c] || {}).length;

@@ -12,6 +12,7 @@
  *   node scripts/test-cls-header.mjs                 # against artifacts/gh-pages
  *   PM_SITE_DIR=/tmp/dist-before node scripts/test-cls-header.mjs
  */
+import { CHROME, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -21,8 +22,8 @@ import { extname, join, resolve } from 'node:path';
 // The page the site actually serves. dist/ is not in the repository, so defaulting to it made a
 // fresh clone serve nothing.
 const DIR = resolve(process.env.PM_SITE_DIR || 'artifacts/gh-pages');
-const PORT = Number(process.env.PM_CLS_PORT || 8231);
-const DEBUG_PORT = Number(process.env.PM_CLS_DEBUG_PORT || 9561);
+const PORT = Number(process.env.PM_CLS_PORT || await freePort());
+const DEBUG_PORT = Number(process.env.PM_CLS_DEBUG_PORT || await freePort());
 const CLS_LIMIT = 0.1;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg',
@@ -53,7 +54,7 @@ const srv = createServer(async (q, r) => {
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
 
-const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
+const chrome = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
   '--remote-debugging-port=' + DEBUG_PORT, '--window-size=390,844', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 

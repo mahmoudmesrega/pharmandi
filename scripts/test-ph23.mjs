@@ -1,13 +1,14 @@
 // PH-23 / PH-25: the CV access matrix, including a grant being revoked and coming back.
 //   node /tmp/ph23.mjs <rules file> <port> <label>
+import { RULES_FILE, JAVA, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
-const RULES = process.argv[2] || '/tmp/rep/firebase/firestore.rules';
-const PORT = process.argv[3] || '8091';
+const RULES = process.argv[2] || RULES_FILE;
+const PORT = process.argv[3] || await freePort();
 const LABEL = process.argv[4] || 'rules';
 const PROJ = 'pharmandi', FS = 'http://127.0.0.1:' + PORT;
 const BASE = `${FS}/v1/projects/${PROJ}/databases/(default)/documents`;
 const doc = `projects/${PROJ}/databases/(default)/documents`;
-const emu = spawn('/usr/bin/java', ['-jar', process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar', '--rules=' + RULES, '--port=' + PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const emu = spawn(JAVA, ['-jar', process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar', '--rules=' + RULES, '--port=' + PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function ready() { for (let i = 0; i < 90; i++) { try { const r = await fetch(`${BASE}/zz`); if (r.status < 500) return true; } catch (e) { } await sleep(500); } return false; }
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');

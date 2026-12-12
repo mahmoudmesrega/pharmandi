@@ -10,6 +10,7 @@
 // one, and reads the DOM for the banner. It runs twice: once against site/, once against a copy of
 // the page with the grace window taken out, which is the behaviour the finding describes - so the
 // case is proved to fail without the fix, not only to pass with it.
+import { SITE_DIR, CHROME, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
@@ -17,8 +18,8 @@ import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
-const PORT = 8237, OLD_PORT = 8238, DBG = 9537;
+const DIR = process.env.PM_SITE_DIR || SITE_DIR;
+const PORT = await freePort(), OLD_PORT = await freePort(), DBG = await freePort();
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 
 // the page as the finding describes it: a cached read is taken as proof, with no grace window
@@ -42,7 +43,7 @@ const serve = (dir, port) => new Promise((res) => {
 const s1 = await serve(DIR, PORT), s2 = await serve(join(TMP, 'site'), OLD_PORT);
 
 const sl = ms => new Promise(r => setTimeout(r, ms));
-const ch = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
+const ch = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--remote-debugging-port=${DBG}`, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
 await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);

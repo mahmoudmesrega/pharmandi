@@ -1,16 +1,17 @@
 // PH-08 end to end: verify-backup against a real dump, then against the same dump with one byte
 // changed. The source counts come from the Firestore emulator, so the whole CLI path runs.
 //   node /tmp/ph08.mjs
+import { REPO_ROOT, RULES_FILE, JAR, JAVA, freePort } from './lib/repo.mjs';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { createHash, generateKeyPairSync } from 'node:crypto';
 
-const FS_PORT = 8085, RECV_PORT = 8180;
+const FS_PORT = await freePort(), RECV_PORT = await freePort();
 const PROJ = 'pharmandi';
 const FS_BASE = `http://127.0.0.1:${FS_PORT}/v1/projects/${PROJ}/databases/(default)/documents`;
 
-const emu = spawn('/usr/bin/java', ['-jar', process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar', '--rules=/tmp/rep/firebase/firestore.rules', '--port=' + FS_PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const emu = spawn(JAVA, ['-jar', JAR, '--rules=' + RULES_FILE, '--port=' + FS_PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 for (let i = 0; i < 90; i++) { try { const r = await fetch(`${FS_BASE}/zz`); if (r.status < 500) break; } catch (e) { } await sleep(500); }
 const OWNER = { authorization: 'Bearer owner', 'content-type': 'application/json' };
@@ -50,7 +51,7 @@ const SA = JSON.stringify({ client_email: 'backup@test.example', private_key: pr
 function run() {
   return new Promise(resolve => {
     const p = spawn('node', ['scripts/verify-backup.mjs'], {
-      cwd: '/tmp/rep',
+      cwd: REPO_ROOT,
       env: { ...process.env, BACKUP_URL: `http://127.0.0.1:${RECV_PORT}`, FIREBASE_SA_KEY: SA, FIRESTORE_EMULATOR_HOST: `127.0.0.1:${FS_PORT}`, FIREBASE_PROJECT: PROJ },
     });
     let out = '';
@@ -74,4 +75,4 @@ emu.kill('SIGKILL'); recv.close();
 let pass = 0;
 for (const r of rows) { if (r.ok) pass++; console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.n}\n      ${r.detail}`); }
 console.log(`${pass}/${rows.length} passed`);
-process.exit(0);
+process.exit(pass === rows.length ? 0 : 1);

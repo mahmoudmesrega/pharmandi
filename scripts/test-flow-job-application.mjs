@@ -7,16 +7,15 @@
  *
  *   node scripts/test-flow-job-application.mjs
  */
+import { JAR, JAVA, freePort } from './lib/repo.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
-const PORT = Number(process.env.PM_FLOW_PORT || 8103);
+const PORT = Number(process.env.PM_FLOW_PORT || await freePort());
 const PROJ = 'pharmandi';
 const BASE = `http://127.0.0.1:${PORT}/v1/projects/${PROJ}/databases/(default)/documents`;
 const DOCS = `projects/${PROJ}/databases/(default)/documents`;
-const JAVA = process.env.PM_JAVA || (existsSync('/usr/bin/java') ? '/usr/bin/java' : 'java');
-const JAR = process.env.PM_FS_JAR || homedir() + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar';
 const RULES = process.argv.includes('--rules') ? process.argv[process.argv.indexOf('--rules') + 1] : 'firebase/firestore.rules';
 
 const DAY_MS = Date.UTC(2026, 11, 12);

@@ -1,15 +1,16 @@
 // PH-08, second leg: restore the dump into an empty emulator and compare what landed with what the
 // dump said, then prove a corrupted dump cannot be restored through the same path.
-//   node /tmp/ph08b.mjs
+//   node scripts/test-ph08-restore.mjs
+import { REPO_ROOT, RULES_FILE, JAR, JAVA, freePort } from './lib/repo.mjs';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { createHash, generateKeyPairSync } from 'node:crypto';
 
 const PROJ = 'restoretest';            // deliberately not the production project name
-const FS_PORT = 8084, RECV_PORT = 8181;
+const FS_PORT = await freePort(), RECV_PORT = await freePort();
 const FS_BASE = `http://127.0.0.1:${FS_PORT}/v1/projects/${PROJ}/databases/(default)/documents`;
-const emu = spawn('/usr/bin/java', ['-jar', process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar', '--rules=/tmp/rep/firebase/firestore.rules', '--port=' + FS_PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const emu = spawn(JAVA, ['-jar', JAR, '--rules=' + RULES_FILE, '--port=' + FS_PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 for (let i = 0; i < 90; i++) { try { const r = await fetch(`${FS_BASE}/zz`); if (r.status < 500) break; } catch (e) { } await sleep(500); }
 
@@ -42,7 +43,7 @@ const SA = JSON.stringify({ client_email: 'backup@test.example', private_key: pr
 function runRestore() {
   return new Promise(resolve => {
     const p = spawn('node', ['scripts/restore-firestore.mjs'], {
-      cwd: '/tmp/rep',
+      cwd: REPO_ROOT,
       env: {
         ...process.env,
         BACKUP_URL: `http://127.0.0.1:${RECV_PORT}`,
@@ -91,4 +92,4 @@ emu.kill('SIGKILL'); recv.close();
 let pass = 0;
 for (const r of rows) { if (r.ok) pass++; console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.n}\n      ${r.detail}`); }
 console.log(`${pass}/${rows.length} passed`);
-process.exit(0);
+process.exit(pass === rows.length ? 0 : 1);

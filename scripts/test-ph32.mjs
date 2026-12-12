@@ -1,8 +1,9 @@
 // PH-32: a refused profile write during sign-up, and whether the account recovers.
 //   node /tmp/ph32.mjs <page file> <label>
+import { SITE_DIR } from './lib/repo.mjs';
 import { readFileSync } from 'node:fs';
 
-const FILE = process.argv[2] || '/tmp/rep/site/index.html';
+const FILE = process.argv[2] || SITE_DIR + '/index.html';
 const LABEL = process.argv[3] || 'page';
 const src = readFileSync(FILE, 'utf8');
 
