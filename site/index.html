@@ -149,9 +149,13 @@
   .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
   .sec-head h2{font-size:clamp(1.45rem,2.6vw,2rem);margin:0;font-weight:800;letter-spacing:-.01em}
   .sec-head p{margin:4px 0 0;color:var(--ink-2);max-width:44rem}
-  .tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}
-  .tiles .tile{grid-column:span 2}
-  .tiles .tile:nth-child(5){grid-column:2 / span 2}
+  /* 12 Dec 2026: seven tiles in a four-column grid left the last row with three tiles and a hole, and
+     the old fix nudged the fifth tile one column in so the row sat off-centre. Twelve columns let the
+     first four tiles take three each and the last three take four each, so both rows are full and
+     every tile is the same width as its neighbours in its own row. */
+  .tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .tiles .tile{grid-column:span 3}
+  .tiles .tile:nth-child(n+5){grid-column:span 4}
   .tile{position:relative;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;
     min-height:190px;aspect-ratio:3/2;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
@@ -1032,7 +1036,7 @@
   @media (max-width:1080px){
     .tiles,.grid4,.brand-grid,.model-grid{grid-template-columns:repeat(2,1fr)}
     .tiles{grid-template-columns:repeat(2,1fr)}
-    .tiles .tile,.tiles .tile:nth-child(5){grid-column:auto}
+    .tiles .tile,.tiles .tile:nth-child(5),.tiles .tile:nth-child(n+5){grid-column:auto}
     .tiles .tile:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 8px)}
     .grid3,.cat-grid{grid-template-columns:repeat(2,1fr)}
     .tile.wide{grid-column:span 2}
