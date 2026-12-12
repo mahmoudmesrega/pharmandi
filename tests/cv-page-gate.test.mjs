@@ -42,7 +42,9 @@ const menuHighExpr = menuSrc.match(/var high=([^;]+);/)[1];
 const menuCvsExpr = menuSrc.match(/var cvs=([^;]+);/)[1];
 const menuHigh = new Function('plan', `return ${menuHighExpr};`);
 const menuCvs = new Function('plan', 'a', `var high=${menuHighExpr}; return ${menuCvsExpr};`);
-const menu = new Function('ROWS', 'esc2', `${menuSrc}\nreturn menuHtml;`);
+// the menu labels itself through pick() now, so the test supplies it: English here.
+const pickEn = (o, en) => en;
+const menu = new Function('ROWS', 'esc2', 'pick', `${menuSrc}\nreturn menuHtml;`);
 
 const CASES = [
   // plan, grant, viewer opens, directory menu says open
@@ -64,7 +66,7 @@ for (const [plan, grant, opens, menuSays] of CASES) {
 
   test(`company directory menu: ${label}`, () => {
     const ROWS = { CO: { cvGrant: grant } };
-    const out = menu(ROWS, String)({ id: 'CO', plan });
+    const out = menu(ROWS, String, pickEn)({ id: 'CO', plan });
     assert.strictEqual(menuCvs(plan, { cvGrant: grant }), menuSays, `menu CV access for ${label}`);
     // The directory menu carries an Open/Close toggle on every plan that does not open by itself,
     // granted or not, so the owner can both grant and revoke there. That is the one place a grant
