@@ -65,9 +65,12 @@ for (const [plan, grant, opens, menuSays] of CASES) {
   });
 
   test(`company directory menu: ${label}`, () => {
-    const ROWS = { CO: { cvGrant: grant } };
+    // The row the menu reads is the company's account document, which always carries verified and
+    // suspended. The fixtures say so explicitly: since 12 Dec 2026 the menu's Open/Closed answer is
+    // the rules' full test, so a fixture without those two fields is not a real account.
+    const ROWS = { CO: { cvGrant: grant, verified: true, suspended: false } };
     const out = menu(ROWS, String, pickEn)({ id: 'CO', plan });
-    assert.strictEqual(menuCvs(plan, { cvGrant: grant }), menuSays, `menu CV access for ${label}`);
+    assert.strictEqual(menuCvs(plan, { cvGrant: grant, verified: true, suspended: false }), menuSays, `menu CV access for ${label}`);
     // The directory menu carries an Open/Close toggle on every plan that does not open by itself,
     // granted or not, so the owner can both grant and revoke there. That is the one place a grant
     // can be taken away today.
@@ -82,4 +85,23 @@ for (const [plan, grant, opens, menuSays] of CASES) {
 
 test('an admin sees the list regardless of plan', () => {
   assert.strictEqual(viewer('free', false, true), true);
+});
+
+// 12 Dec 2026 (PH-37): verification and suspension are part of the rules' test, and the two page
+// copies were answering without them. scripts/test-ph37-cv-gate-parity.mjs checks all four gates
+// against the real ruleset; these two cases keep the page copies honest on their own.
+test('a plan alone opens nothing for a company the owner has not verified', () => {
+  const row = { plan: 'premium', verified: false, company: 'Test Co', cvGrant: false };
+  assert.strictEqual(cvViewer(() => row, false)().ok, false, 'cvViewer().ok for unverified Premium');
+  assert.strictEqual(menuCvs('premium', { cvGrant: false, verified: false, suspended: false }), false,
+    'menu CV access for unverified Premium');
+  assert.strictEqual(menuCvs('basic', { cvGrant: true, verified: false, suspended: false }), false,
+    'menu CV access for unverified Basic with a grant');
+});
+
+test('a suspended company opens nothing, whatever its plan or grant', () => {
+  const row = { plan: 'premium', verified: true, company: 'Test Co', cvGrant: true, suspended: true };
+  assert.strictEqual(cvViewer(() => row, false)().ok, false, 'cvViewer().ok for suspended Premium');
+  assert.strictEqual(menuCvs('premium', { cvGrant: true, verified: true, suspended: true }), false,
+    'menu CV access for suspended Premium');
 });

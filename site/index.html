@@ -5441,8 +5441,10 @@ var MYCO=null; /* the signed-in account row: {plan:'free'|'basic'|'premium'|'plu
 function myAcct(){
   var a = BE ? MYCO : lsGet('pm_acct',null);
   // cvGrant has to survive this projection: cvViewer() reads it off this object, so dropping it
-  // here made the admin's per-company grant invisible to the page (found 10 Dec 2026).
-  return {plan:(a&&a.plan)||'free', verified:!!(a&&a.verified===true), company:(a&&a.company)||'', cvGrant:!!(a&&a.cvGrant===true)};
+  // here made the admin's per-company grant invisible to the page (found 10 Dec 2026). suspended
+  // survives for the same reason (12 Dec 2026): a suspended company reads no CV, and cvViewer()
+  // could not see the flag, so it drew the CV list for a company the rules refuse.
+  return {plan:(a&&a.plan)||'free', verified:!!(a&&a.verified===true), company:(a&&a.company)||'', cvGrant:!!(a&&a.cvGrant===true), suspended:!!(a&&a.suspended===true)};
 }
 function hasPaidPlan(){ var p=myAcct().plan; return p==='basic'||p==='premium'||p==='plus'; }
 function canSeeApis(){ if(SUBS_PAUSED) return true; return myAcct().plan==='plus'; }
@@ -5468,7 +5470,12 @@ function cvViewer(){
   // company he verified; the rules and the upload Worker make the same test, so the page never draws
   // a list the rules would refuse.
   var verified=a.verified===true;
-  return {ok:admin||(verified&&open), plan:a.plan, company:a.company, admin:admin, badged:verified&&open, verified:verified};
+  // 12 Dec 2026, PH-37: suspend is the fourth part of the rules' test and it was missing here. A
+  // suspended company keeps its plan and its grant but reads no CV, so the page must not draw the
+  // list for it either; scripts/test-ph37-cv-gate-parity.mjs holds the four gates to one answer.
+  var suspended=a.suspended===true;
+  var mayRead=verified&&open&&!suspended;
+  return {ok:admin||mayRead, plan:a.plan, company:a.company, admin:admin, badged:mayRead, verified:verified, suspended:suspended};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';
@@ -7591,7 +7598,11 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   function menuHtml(c){
     var a=ROWS[c.id]||{}, plan=String(c.plan||'basic');
     var high=(plan==='premium')||(plan==='plus');
-    var cvs=high||a.cvGrant===true;
+    // 12 Dec 2026, PH-37: this line answers "may this company open a CV" on the owner's own card, so
+    // it has to give the rules' answer. It said Open for a company he had not verified, and for a
+    // suspended one, while the rules refused both. The grant button below still writes cvGrant on
+    // any plan; only the Open/Closed answer is the full test.
+    var cvs=a.verified===true && a.suspended!==true && (high||a.cvGrant===true);
     var listed=c.listed===true;
     var susp=a.suspended===true;
     /* 12 Dec 2026: the card menu speaks the page's language. The admin panel around it already did;
