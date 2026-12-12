@@ -3580,13 +3580,19 @@ function renderMarket(){
       '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p><p class="mini">'+esc(a.company)+' · '+esc(a.location)+'</p>' +
       '<div class="meta"><span class="price">'+price2+'</span>'+
       (gone&&mine ? '<button class="btn small" type="button" data-renew="'+esc(a.id)+'">'+t('ad_renew')+'</button>'
-                  : '<button class="link-btn" data-mktbuy="'+esc(a.title)+'">'+t('mkt_view')+'</button>')+'</div></div></article>';
+                  : '<button class="link-btn" data-mktseller="'+esc(a.id)+'">'+t('mkt_view')+'</button>')+'</div></div></article>';
   });
   if(!html) html=(mktCat==='all' && mktFilter==='all') ? '<p class="empty-wide">'+t('mkt_empty')+'</p>' : '<p class="empty-note">'+t('no_results')+'</p>';
   box.innerHTML=html;
   var btns=box.querySelectorAll('[data-mktbuy]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
     openBuy(t('nav_market'), this.getAttribute('data-mktbuy'), '');
+  });
+  var sbtns=box.querySelectorAll('[data-mktseller]');
+  for(var j=0;j<sbtns.length;j++) sbtns[j].addEventListener('click', function(){
+    var aid=this.getAttribute('data-mktseller'), ad=null;
+    userAds.forEach(function(x){ if(sid(x,aid)) ad=x; });
+    if(ad) openSellerContact(ad);
   });
 }
 var mktCats=document.querySelectorAll('#mkt-cat [data-cat]');
@@ -3803,13 +3809,19 @@ function renderJobs(){
     html += '<article class="card job"><div class="bd" style="padding:18px">' +
       '<div class="co">'+(a.logo&&safeImg(a.logo)!=='none'?'<span class="mono has-img"><img src="'+safeImg(a.logo)+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+unverifiedLabel(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
       '<h3>'+esc(a.title)+'</h3><p style="white-space:pre-line">'+esc(a.desc)+'</p>' +
-      '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<span class="mini">'+esc(a.contact)+'</span></div></div></article>';
+      '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<button class="btn" data-apply-user="'+esc(a.id)+'" style="padding:7px 16px">'+t('apply')+'</button></div></div></article>';
   });
   if(!html) html='<p class="empty-wide">'+t('jobs_empty')+'</p>';
   var box=document.getElementById('job-grid'); box.innerHTML=html;
   var btns=box.querySelectorAll('[data-apply]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
     openApply(JOBS[parseInt(this.getAttribute('data-apply'),10)]);
+  });
+  var ubtns=box.querySelectorAll('[data-apply-user]');
+  for(var k=0;k<ubtns.length;k++) ubtns[k].addEventListener('click', function(){
+    var aid=this.getAttribute('data-apply-user'), ad=null;
+    userAds.forEach(function(x){ if(sid(x,aid)) ad=x; });
+    if(ad) openApplyUser(ad);
   });
 }
 /* ================= APIs DRAFT (sample manufacturer data) ================= */
@@ -4825,8 +4837,11 @@ function renderApprovals(){
 function saveAds(){ if(!window.PM_FB_CONFIG) lsSet('pm_userads',userAds); }
 function sid(a,id){ return String(a.id)===String(id); }
 function approveAd(id){
-  for(var i=0;i<userAds.length;i++) if(sid(userAds[i],id)){ userAds[i].status='published'; verifiedCompanies[normCo(userAds[i].company)]=userAds[i].company;
-    if(BE){ BE.setAdStatus(String(id),'published').then(function(){ return BE.verify(normCo(userAds[i].company),userAds[i].company); }).catch(function(e){ pmWarn('approving an ad',e); }); } }
+  // PHM-043: approving an ad publishes the ad only. It must not verify the typed company name:
+  // verification is a separate admin action on evidence, otherwise anyone can type a real
+  // company's name, get one ad approved, and inherit its verified seal.
+  for(var i=0;i<userAds.length;i++) if(sid(userAds[i],id)){ userAds[i].status='published';
+    if(BE){ BE.setAdStatus(String(id),'published').catch(function(e){ pmWarn('approving an ad',e); }); } }
   renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); saveAds();
 }
 async function rejectAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); } catch(e){ pmWarn('removing an ad',e); pmSay(t('pm_action_failed')); } }
@@ -5266,6 +5281,30 @@ function buySrc(brand, model){
   var a=BUY_SRC[brand+'|'+model]||BUY_SRC[brand];
   return (a && a.by==='agent' && a.name) ? a : null;
 }
+function openSellerContact(ad){
+  // A marketplace ad's seller is the poster, not a manufacturer: the dialog names the company
+  // and shows the contact the poster put on the ad. An email-shaped contact becomes a mailto
+  // link, a phone-shaped one a tel link; anything else is shown as text, never guessed at.
+  document.getElementById('buy-title').textContent = String(ad.title||'') + ' — ' + String(ad.company||'');
+  var contact=String(ad.contact||'').trim();
+  var srcEl=document.getElementById('buy-src'), srcV=document.getElementById('buy-src-v');
+  if(srcEl){ srcEl.style.display=''; if(srcV) srcV.textContent=contact?(': '+contact):''; }
+  var pEl=document.getElementById('buy-p'), s1=document.getElementById('buy-1');
+  var ar=LANG==='ar';
+  if(pEl){ pEl.removeAttribute('data-i18n'); pEl.textContent=contact
+    ? (ar?'تواصل مع البائع مباشرة بالبيانات اللي حطها في الإعلان:':'Contact the seller directly with the details on the ad:')
+    : (ar?'البائع ما حطش بيانات تواصل في الإعلان ده.':'The seller left no contact details on this ad.'); }
+  if(s1){ s1.removeAttribute('data-i18n'); s1.textContent=contact
+    ? (ar?'ابعت للبائع واذكر اسم الإعلان.':'Message the seller and mention the ad title.')
+    : (ar?'جرّب إعلان تاني أو ارجع بعدين.':'Try another listing, or check back later.'); }
+  var link=document.getElementById('buy-link');
+  var href='';
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) href='mailto:'+contact;
+  else if(/^[+0-9][0-9\s-]{6,}$/.test(contact)) href='tel:'+contact.replace(/[\s-]/g,'');
+  if(href){ link.href=href; link.removeAttribute('data-i18n'); link.textContent=ar?'تواصل مع البائع':'Contact seller'; link.style.display='inline-flex'; }
+  else link.style.display='none';
+  buyDlg.showModal();
+}
 function openBuy(brand, model, url){
   document.getElementById('buy-title').textContent = LANG==='ar' ? arModel(model)+' — '+(BRAND_AR[brand]||brand) : model+' — '+brand;
   var ag=buySrc(brand, model), srcEl=document.getElementById('buy-src');
@@ -5298,6 +5337,15 @@ document.getElementById('ap-cv').addEventListener('change', function(){
   document.getElementById('ap-cv-file').textContent=f.name+' ('+fmtSize(f.size)+')'; document.getElementById('ap-cv-clear').style.display='inline-flex';
 });
 document.getElementById('ap-cv-clear').addEventListener('click', clearApCv);
+function openApplyUser(ad){
+  // A user-posted job ad goes through the same application flow as a seed job. The ad reference
+  // rides inside the job text because the deployed rules' field whitelist for applications has
+  // no adId field yet; adding one is a rules change that ships only with owner approval, and
+  // sending it before then would refuse every application.
+  var ref=String(ad.id||'').slice(0,40);
+  openApply({title:{en:String(ad.title||''),ar:String(ad.title||'')},co:String(ad.company||''),
+    jobRef:(String(ad.title||'').slice(0,110)+(ref?' [ad:'+ref+']':''))});
+}
 function openApply(job){
   if(!ACCT){ openSignin('signin'); return; }
   currentJob=job;
@@ -5318,7 +5366,7 @@ document.getElementById('apply-form').addEventListener('submit', function(e){
   var m=document.getElementById('apply-done');
   var intro=document.getElementById('apply-intro');
   m.style.display='none'; m.innerHTML='';
-  var rec={job:currentJob?(currentJob.title[LANG]||currentJob.title.en):'',co:currentJob?currentJob.co:'',cv:apCv.name,cvUrl:'',ts:Date.now()};
+  var rec={job:currentJob?(currentJob.jobRef||currentJob.title[LANG]||currentJob.title.en||'').slice(0,160):'',co:currentJob?String(currentJob.co||'').slice(0,160):'',cv:apCv.name,cvUrl:'',ts:Date.now()};
   // The local "My applications" list is written only once the record is accepted, so a refused
   // write never leaves an application in that list which the server does not have.
   var showOk=function(){
