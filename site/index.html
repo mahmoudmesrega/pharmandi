@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>Pharmandi — Pharmaceutical Industry, All in One Place</title>
-<meta name="description" content="Pharmandi brings the pharmaceutical industry into one place: used production machines and equipment, supplies, companies, jobs and CVs, with the country named beside every brand." />
+<meta name="description" content="Pharmandi brings the pharmaceutical industry into one place: used production machines, supplies, companies, jobs and CVs, with the country beside every brand." />
 <link rel="canonical" href="https://pharmandi.com/" />
 <!-- PH-S3 (12 Dec 2026): each of the twelve languages has a real URL, ?lang=xx, so a shared link
      keeps its language and a search engine can tell the versions apart. These are the alternates. -->
@@ -69,7 +69,7 @@
   [dir="rtl"] body, body.ar{font-family:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif}
   img{max-width:100%;display:block}
   a{color:var(--teal-deep)}
-  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.5rem}
   button{font:inherit;cursor:pointer}
   .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
 
@@ -182,6 +182,29 @@
     header.top .btn,header.top .signin-btn,header.top .avatar-chip{min-height:44px;min-width:44px}
     footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
     header.top nav.main a{display:inline-flex;align-items:center;min-height:44px}
+  }
+  /* 12 Dec 2026 (repair W3): accessibility/responsive fixes only; no nav, brand or homepage
+     component is restyled. Rendered verification NOT EXECUTED (static analysis). */
+  html,body{overflow-x:clip}
+  .skip-link{position:absolute;inset-inline-start:16px;top:-64px;z-index:200;background:#212263;color:#fff;
+    font-weight:800;padding:12px 18px;border-radius:0 0 12px 12px;text-decoration:none;transition:top .15s ease}
+  .skip-link:focus{top:0;color:#fff}
+  /* The search input itself has outline:none (the pill is the control a person sees), so the
+     pill carries the focus ring instead of the keyboard user getting none at all. */
+  .searchbox:focus-within{outline:3px solid #fff;box-shadow:0 0 0 5px #212263}
+  .searchbox input:focus-visible{outline:none}
+  .field-err{display:none;color:#b42318;font-size:.85rem;font-weight:700;line-height:1.45;margin-top:4px}
+  .field-err:not(:empty){display:block}
+  input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#b42318 !important}
+  /* Small icon buttons keep their drawn size; only the hit area grows to 40-44px. */
+  .cl-i{position:relative}
+  .cl-i::after{content:"";position:absolute;inset:-8px}
+  .reg-arrow::after{content:"";position:absolute;inset:-7px}
+  @media (max-width:720px){
+    .cdA{grid-template-columns:1fr}
+    .cdA-tiles{grid-template-columns:1fr}
+    .cdA-main{padding:20px 18px}
+    .cdA-side{padding:20px 18px}
   }
   /* ---------- tiles ---------- */
   section{padding:clamp(26px,4vw,52px) 0}
@@ -393,7 +416,7 @@
   .avatar-chip{background:transparent;border:0;padding:0;cursor:pointer;min-height:0;color:inherit}
   .avatar-chip .dot{border:2px solid rgba(255,255,255,.7)}
   .acct{position:relative;display:flex;align-items:center}
-  .acct-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:240px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(33,34,99,.25);padding:8px;z-index:120}
+  .acct-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:min(240px,calc(100vw - 32px));max-width:calc(100vw - 16px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(33,34,99,.25);padding:8px;z-index:120}
   .acct-menu.open{display:block}
   .acct-who{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
   .acct-who span{color:var(--ink-2);font-size:.85rem;font-weight:600}
@@ -480,7 +503,7 @@
   .api-draft{background:#fff4e0;border:1px solid #e8a13a;color:#7a4a00;font-weight:800;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;white-space:nowrap}
   .rfq-dest{grid-column:1/-1;margin:4px 0 0;font-size:.82rem;color:var(--ink-2)}
   .rfq-dest b{color:var(--ink);font-weight:800;direction:ltr;display:inline-block}
-  .rfq-disc{grid-column:1/-1;margin:2px 0 0;font-size:.78rem;color:#6b7d95}
+  .rfq-disc{grid-column:1/-1;margin:2px 0 0;font-size:.78rem;color:#5a6c84}
   .api-disc{margin:0 0 16px;font-size:.84rem;color:var(--ink-2);background:var(--teal-soft);border:1px solid var(--line);border-radius:10px;padding:9px 13px}
   .api-sample-note{display:flex;gap:10px;align-items:baseline;background:#fdf6ea;border:1px solid #eddcb8;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:.85rem;color:#6b5320}
   .api-sample-note b{font-weight:800;white-space:nowrap}
@@ -512,7 +535,7 @@
   .api-dd-it img{width:22px;height:15px;object-fit:cover;border-radius:3px;border:1px solid var(--line);flex:none}
   .api-layout{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
   .api-index{border:1px solid var(--line);border-radius:16px;padding:14px 6px 14px 14px;background:var(--surface);position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto}
-  .api-index h4{display:none}
+  .api-index h3{display:none}
   .api-index .ix-l{display:flex;align-items:center;justify-content:center;width:22px;height:18px;border-radius:4px;background:#e8f0fb;color:#1d5fa8;font-weight:700;font-size:.72rem;margin:9px 8px 3px;letter-spacing:0;line-height:1}
   .api-index button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:.86rem;padding:4px 6px;border-radius:8px;color:var(--ink)}
   .api-index button:hover{background:var(--teal-soft)}
@@ -530,7 +553,7 @@
   .api-layout.ix-min .api-index button.ix-collapse{margin:0}
   .api-layout.ix-min{grid-template-columns:44px 1fr}
   .api-layout.ix-min .api-index{padding:8px 6px;overflow:hidden}
-  .api-layout.ix-min .api-index h4,.api-layout.ix-min .api-index #api-index-list{display:none}
+  .api-layout.ix-min .api-index h3,.api-layout.ix-min .api-index #api-index-list{display:none}
   .api-layout.ix-min .ix-collapse{margin:0}
   @media(max-width:1100px){.ix-collapse{display:none!important}}
   .api-bar .api-back{background:#3c41a9;border-color:#3c41a9;color:#fff;font-size:1rem;padding:11px 22px;box-shadow:0 4px 12px rgba(29,111,224,.28)}
@@ -539,7 +562,7 @@
   .ix-toggle{display:none}
   @media(max-width:640px){
     .api-index{padding:0;border-radius:14px}
-    .api-index h4{display:none}
+    .api-index h3{display:none}
     .api-index .ix-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;font-weight:800;font-size:.92rem;color:var(--ink);background:none;border:0;padding:13px 16px;border-radius:14px}
     .api-index .ix-toggle .ix-chev{width:9px;height:9px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .18s;margin-top:-3px}
     .api-index.ix-closed #api-index-list{display:none}
@@ -622,18 +645,18 @@
   .cdL-dot{color:#b3c1d2;font-weight:800;font-size:.9rem;line-height:1}
   /* card meta: one quiet row, rating empty state + deal mark */
   .cdL-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #eff0fa}
-  .cdL-rate{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:#f5f8fc;border:1px solid #e7eef6;padding:6px 12px;font-size:.78rem;font-weight:700;color:#8494a8}
+  .cdL-rate{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:#f5f8fc;border:1px solid #e7eef6;padding:6px 12px;font-size:.78rem;font-weight:700;color:#5a6c84}
   .cdL-rate b{color:var(--ink);font-weight:800;font-size:.86rem}
   .cdL-rate .rt-st{color:#e0a92b;line-height:1;font-size:.92rem}
-  .cdL-deal{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid #e2e9f2;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.76rem;font-weight:700;color:#8494a8;cursor:pointer}
-  .cdL-deal .dl-ico{width:15px;height:15px;border-radius:50%;border:1px solid #c6d0dc;color:#8494a8;display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;line-height:1;flex:none}
+  .cdL-deal{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid #e2e9f2;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.76rem;font-weight:700;color:#5a6c84;cursor:pointer}
+  .cdL-deal .dl-ico{width:15px;height:15px;border-radius:50%;border:1px solid #c6d0dc;color:#5a6c84;display:inline-flex;align-items:center;justify-content:center;font-size:.55rem;line-height:1;flex:none}
   .cdL-deal.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-deep)}
   .cdL-deal.on .dl-ico{border-color:var(--teal);background:var(--teal);color:#fff}
   .dl-note{font-size:.72rem;font-weight:700;color:var(--teal-deep);background:var(--teal-soft);border-radius:8px;padding:5px 9px;display:none}
   .dl-note.on{display:inline-block}
   .cdL-mono{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:1.28rem;flex:none;letter-spacing:.02em}
   .cdL-api{margin-top:18px;font-size:.8rem;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .cdL-api .k{font-size:.72rem;font-weight:800;color:#93a3b6}
+  .cdL-api .k{font-size:.72rem;font-weight:800;color:#5a6c84}
   .cdL-api b{color:var(--ink);font-size:1rem;font-weight:800}
   .cdL-3{display:grid;grid-template-columns:repeat(3,1fr);border-radius:12px;padding:12px 6px;margin-top:16px}
   .cdL-3 .st{text-align:center;padding:2px 8px}
@@ -645,25 +668,25 @@
   .cert .ck{font-size:.68rem;opacity:.95}
   .cert .q{font-size:.78rem;line-height:1;opacity:.85;margin-inline-start:1px}
   .cert-ok{background:#1f8a5b;color:#fff;border:1.5px solid #1f8a5b}
-  .cert-no{background:#f4f8fc;color:#8b9aab;border:1.5px dashed #c2cede;font-weight:700}
-  .cert-legend{font-size:.76rem;font-weight:600;color:#7d8ea1;line-height:1.65;margin:0 0 12px}
+  .cert-no{background:#f4f8fc;color:#5a6c84;border:1.5px dashed #c2cede;font-weight:700}
+  .cert-legend{font-size:.76rem;font-weight:600;color:#5a6c84;line-height:1.65;margin:0 0 12px}
   .chLs{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:7px 14px;font-size:.86rem;font-weight:800}
   .chLd{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:7px 14px;font-size:.86rem;font-weight:700;background:#fff;color:var(--ink-2);border:1.5px dashed #b9c6d8}
   .cdL-ev{margin-top:16px;padding-top:15px;border-top:1px solid #eff0fa;display:flex;flex-direction:column;gap:8px}
   .cdL-ev .ev{display:flex;align-items:flex-start;gap:9px;font-size:.85rem;font-weight:700;color:var(--ink);line-height:1.45}
   .cdL-ev .ev .sh{width:17px;height:17px;border-radius:50%;flex:none;display:inline-grid;place-items:center;font-size:.62rem;background:rgba(31,138,91,.12);color:#14663f;margin-top:1px}
-  .cdL-ev .ev.miss .sh{background:rgba(148,163,184,.16);color:#8494a8}
-  .cdL-ev .ev-src{margin-top:3px;font-size:.72rem;color:#93a3b6;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .cdL-ev .ev.miss .sh{background:rgba(148,163,184,.16);color:#5a6c84}
+  .cdL-ev .ev-src{margin-top:3px;font-size:.72rem;color:#5a6c84;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .cdL-ev .ev-src a{color:var(--teal-deep);font-weight:700;text-decoration:none}
   .cdL-sum{margin-top:14px;font-size:.84rem;font-weight:700;color:var(--ink-2);line-height:1.6}
   .cdL-sum .sh{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:.7rem;vertical-align:-3px;margin-inline-end:7px}
-  .cdL-foot{margin-top:11px;font-size:.72rem;color:#7a8aa1;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cdL-foot{margin-top:11px;font-size:.72rem;color:#5a6c84;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .cdL-foot a{color:var(--teal-deep);font-weight:700}
   .cdL-btn{margin-top:18px;width:100%;border-radius:12px;padding:13px;font-weight:900;font-size:1rem;border:1.5px solid var(--teal);background:var(--teal);color:#fff}
   /* option 1: site default - white + navy */
   .st-a .cdL-mono{background:var(--teal);color:#fff}
   .st-a .cdL-3{background:var(--teal-soft);border:1px solid var(--line)}
-  .st-a .cdL-3 .k{color:#6b7d95}
+  .st-a .cdL-3 .k{color:#5a6c84}
   .st-a .cdL-3 .v{color:var(--ink)}
   .st-a .chLs{background:var(--teal);color:#fff;border:1.5px solid var(--teal)}
   .st-a .cdL-sum .sh{background:rgba(44,49,144,.10);color:var(--teal-deep)}
@@ -671,7 +694,7 @@
   .st-b{border-top:3px solid var(--teal)}
   .st-b .cdL-mono{background:#e9f6ee;color:#14663f;border:1px solid #b9dcc7}
   .st-b .cdL-3{background:#fff;border:1px solid var(--line)}
-  .st-b .cdL-3 .k{color:#6b7d95}
+  .st-b .cdL-3 .k{color:#5a6c84}
   .st-b .cdL-3 .v{color:var(--ink)}
   .st-b .chLs{background:#1f8a5b;color:#fff;border:1.5px solid #1f8a5b}
   .st-b .cdL-sum .sh{background:rgba(31,138,91,.12);color:#14663f}
@@ -681,7 +704,7 @@
   .st-c .cdL-3{background:transparent;border:0;padding:0;gap:9px;grid-template-columns:repeat(3,1fr)}
   .st-c .cdL-3 .st{background:#fff;border:1px solid #dbe3ee;border-radius:11px;padding:11px 8px}
   .st-c .cdL-3 .st+.st{border-inline-start:1px solid #dbe3ee}
-  .st-c .cdL-3 .k{color:#6b7d95}
+  .st-c .cdL-3 .k{color:#5a6c84}
   .st-c .cdL-3 .v{color:var(--ink)}
   .st-c .chLs{background:var(--teal);color:#fff;border:1.5px solid var(--teal)}
   .st-c .chLd{background:#fff;border-color:#c3d0e0}
@@ -704,7 +727,7 @@
   .st-likes{background:#fdeff2;color:#c2436a;border-color:#f7dbe3}
   .st-shares{background:#fdf2ea;color:#b56a3c;border-color:#f6e2d3}
   .st-rate{background:#fdf7e8;color:#9a7a26;border-color:#f2e6c6;font-weight:700}
-  .st-pill.empty{color:#8b9aab;background:#f6f9fc;border-color:#e7eef6}
+  .st-pill.empty{color:#5a6c84;background:#f6f9fc;border-color:#e7eef6}
   .sr-act{flex:none;display:flex;flex-direction:column;gap:8px;align-items:stretch}
   .sr-more{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid #1f8a5b;background:#eef8f2;color:#14663f;border-radius:999px;padding:8px 15px;font:inherit;font-weight:800;font-size:.82rem;cursor:pointer;white-space:nowrap}
   .sr-more:hover,.sr-more.on{background:#1f8a5b;color:#fff}
@@ -718,11 +741,11 @@
   .fl-g{margin-top:12px}
   .fl-i.fl-off{opacity:.45;cursor:default}
   .fl-i.fl-off input{cursor:not-allowed}
-  .fl-g h5{margin:0 0 6px;font-size:.72rem;font-weight:800;color:#93a3b6;letter-spacing:.03em}
+  .fl-g h5{margin:0 0 6px;font-size:.72rem;font-weight:800;color:#5a6c84;letter-spacing:.03em}
   .fl-i{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:.82rem;font-weight:700;color:var(--ink);cursor:pointer}
   .fl-i input{width:15px;height:15px;accent-color:var(--teal);flex:none}
   .fl-i img{width:19px;height:13px;border-radius:3px;border:1px solid var(--line)}
-  .fl-i .n{margin-inline-start:auto;color:#93a3b6;font-size:.76rem}
+  .fl-i .n{margin-inline-start:auto;color:#5a6c84;font-size:.76rem}
   .mf-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
   .mf-head h4{margin:0;font-size:.95rem}
   .fl-toggle{display:none;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.76rem;font-weight:800;color:var(--teal-deep);cursor:pointer;margin-inline-start:auto}
@@ -740,11 +763,11 @@
   .api-index .ix-all{font-weight:800;color:var(--teal-deep);border-bottom:1px solid var(--line);border-radius:0;margin-bottom:6px;padding:6px 6px 9px}
   .sup-lay{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
   .cl-info{position:relative;margin-inline-start:4px;display:inline-flex}
-  .cl-i{width:24px;height:24px;min-height:24px;min-width:24px;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid #b7c4d4;background:#fff;color:#7d8ea1;font:italic 800 .78rem/1 serif;cursor:pointer;padding:0}
+  .cl-i{width:24px;height:24px;min-height:24px;min-width:24px;flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid #b7c4d4;background:#fff;color:#5a6c84;font:italic 800 .78rem/1 serif;cursor:pointer;padding:0}
   .cl-pop{display:none;position:absolute;z-index:30;top:28px;inset-inline-start:0;width:min(380px,80vw);background:#0b2a4f;color:#fff;font-size:.78rem;font-weight:600;line-height:1.55;border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(33,34,99,.25)}
   .cl-info:hover .cl-pop,.cl-info:focus-within .cl-pop,.cl-info.open .cl-pop{display:block}
-  .sup-lay .sl-lab{font-size:.74rem;font-weight:800;color:#93a3b6;margin-inline-end:2px}
-  .lay-btn{margin-inline-start:auto;width:34px;height:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:#fff;border-radius:9px;color:var(--teal-deep);cursor:pointer;padding:0}
+  .sup-lay .sl-lab{font-size:.74rem;font-weight:800;color:#5a6c84;margin-inline-end:2px}
+  .lay-btn{margin-inline-start:auto;width:40px;height:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:#fff;border-radius:9px;color:var(--teal-deep);cursor:pointer;padding:0}
   .lay-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
   .sl-b{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.76rem;font-weight:800;color:var(--ink-2);cursor:pointer}
   .sl-b.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-deep)}
@@ -784,7 +807,7 @@
   .sr-lg.sr-lg-dk{background:#2c3190;border-color:#2c3190}
   .sr-lg{height:34px;width:74px;object-fit:contain;flex:none;border:1px solid #e6e8f6;border-radius:8px;background:#fff;padding:3px 5px}
   .ss-top .sr-name{flex:1;min-width:0;font-size:1.02rem}
-  .ss-det{border:0;background:none;font:inherit;font-size:.74rem;font-weight:800;color:#8b9aab;cursor:pointer;padding:2px 4px;white-space:nowrap}
+  .ss-det{border:0;background:none;font:inherit;font-size:.74rem;font-weight:800;color:#5a6c84;cursor:pointer;padding:2px 4px;white-space:nowrap}
   .ss-det:hover,.ss-det.on{color:var(--teal-deep)}
   .ss-act{width:100%;margin-top:10px;border:1.5px solid var(--teal);background:var(--teal);color:#fff;border-radius:10px;padding:10px;font:inherit;font-weight:900;font-size:.92rem;cursor:pointer}
   .ss-act:hover{filter:brightness(1.06)}
@@ -883,7 +906,7 @@
   .cdA-tile h6{margin:0;font-size:.95rem;font-weight:800;color:#0f5c3c}
   .cdA-tile p{margin:3px 0 0;font-size:.8rem;font-weight:700;color:#3f6b55;line-height:1.45}
   .cdA-claims{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:#f6f7f9;border:1px dashed #d3dae3;border-radius:12px;padding:10px 13px}
-  .cdA-claims .lbl{font-size:.7rem;font-weight:800;letter-spacing:.04em;color:#6b7d95;text-transform:uppercase}
+  .cdA-claims .lbl{font-size:.7rem;font-weight:800;letter-spacing:.04em;color:#5a6c84;text-transform:uppercase}
   .cdA-claims .val{font-size:.85rem;font-weight:700;color:#44597a}
   .cdA-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:.78rem;color:var(--ink-2)}
   .cdA-foot a{font-weight:700}
@@ -901,11 +924,11 @@
   .cdB-apibar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--teal-soft);border-radius:10px;padding:11px 14px;font-size:.86rem;color:var(--ink-2)}
   .cdB-apibar b{color:var(--ink);font-weight:800;font-size:1.05rem}
   .cdB-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
-  .cdB-tbl th{text-align:start;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#7a8aa1;font-weight:800;padding:0 10px 8px;border-bottom:1.5px solid var(--line)}
+  .cdB-tbl th{text-align:start;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#5a6c84;font-weight:800;padding:0 10px 8px;border-bottom:1.5px solid var(--line)}
   .cdB-tbl td{padding:12px 10px;border-bottom:1px solid #eff0fa;vertical-align:middle;font-weight:800;color:var(--ink);font-size:.9rem}
   .cdB-tbl td.det{font-weight:600;color:var(--ink-2);font-size:.84rem}
-  .cdB-tbl tr.cl td{color:#6b7d95;font-weight:700}
-  .cdB-tbl tr.cl td:first-child{color:#7a8aa1;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+  .cdB-tbl tr.cl td{color:#5a6c84;font-weight:700}
+  .cdB-tbl tr.cl td:first-child{color:#5a6c84;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
   .cdB-st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:800}
   .cdB-st.ok{background:#e9f6ee;color:#14663f}
   .cdB-st.cl{background:#f1f4f8;color:#5b6f8c}
@@ -997,13 +1020,13 @@
   .pl-tbl thead th{background:var(--teal-soft);font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
   .pl-tbl tbody tr:last-child td{border-bottom:0}
   .pl-tbl td.y{color:var(--teal);font-weight:800}
-  .pl-tbl td.n{color:#9aa8bd}
+  .pl-tbl td.n{color:#5a6c84}
   .pl-choose{margin-top:auto;width:100%;justify-content:center}
   .pl-cta{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   @media(max-width:860px){.pl-grid{grid-template-columns:1fr}}
   .lay-list{grid-template-columns:1fr !important;max-width:820px}
   @media (max-width:520px){ .lay-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px} .lay-grid .card .bd{padding:10px} }
-  .lay-grid.admin-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .lay-grid.admin-list{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
   .owner-page .od-head h2{margin:0 0 8px}
   #nav-owner{font-weight:800}
   .od-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -1030,7 +1053,7 @@
   .acct-menu .mi,.acct-menu .big-dot,.acct-grp{display:none}
   .acct-menu button span{flex:1}
   /* style B: grouped list with icons */
-  .acct[data-v="b"] .acct-menu{min-width:290px;padding:10px}
+  .acct[data-v="b"] .acct-menu{min-width:min(290px,calc(100vw - 32px));max-width:calc(100vw - 16px);padding:10px}
   .acct[data-v="b"] .acct-grp{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:10px 12px 4px}
   .acct[data-v="b"] .acct-menu .mi{display:block;flex:none;color:var(--teal-deep)}
   .acct[data-v="b"] .acct-menu button.out{border:1.5px solid #f1b7b0;border-radius:10px;margin-top:10px;justify-content:center;color:#b42318}
@@ -1064,9 +1087,9 @@
   .foot small{color:var(--ink-2)}
   #about .foot-logo{white-space:nowrap}
   .about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 28px}
-  .about-grid h4{margin:0 0 6px;font-size:.95rem;font-weight:800;color:#2c3190}
+  .about-grid h3,.about-grid h4{margin:0 0 6px;font-size:.95rem;font-weight:800;color:#2c3190}
   .about-grid p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.6}
-  [dir=rtl] .about-grid h4{color:#2c3190}
+  [dir=rtl] .about-grid h3,[dir=rtl] .about-grid h4{color:#2c3190}
   .foot-mail{color:#2c3190;font-weight:700;text-decoration:none}
   .foot-mail:hover{text-decoration:underline}
   .foot-bar{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;padding-bottom:14px}
@@ -1275,9 +1298,9 @@
   .cv-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start;margin-top:4px}
   .cv-side{position:sticky;top:16px}
   .cv-f{display:block;margin-top:14px}
-  .cv-f>span{display:block;font-size:.72rem;font-weight:800;color:#93a3b6;letter-spacing:.03em;margin-bottom:5px}
+  .cv-f>span{display:block;font-size:.72rem;font-weight:800;color:#5a6c84;letter-spacing:.03em;margin-bottom:5px}
   .cv-f select{width:100%;font:inherit;font-size:.88rem;font-weight:700;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--surface);color:var(--ink);cursor:pointer}
-  .cv-count{font-size:.82rem;font-weight:800;color:#93a3b6;margin:0 0 10px}
+  .cv-count{font-size:.82rem;font-weight:800;color:#5a6c84;margin:0 0 10px}
   .cv-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
   .cv-bar .cv-count{margin:0}
   .cv-vbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--teal-deep);font:inherit;font-size:.8rem;font-weight:800;padding:7px 12px;cursor:pointer}
@@ -1436,6 +1459,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
@@ -1443,7 +1467,7 @@
       <button class="burger" id="burger" aria-label="Menu">☰</button>
       <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="searchbox">
-        <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
+        <input id="search" type="search" aria-label="Search equipment, brands, machines" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
         <button class="btn" id="search-btn" data-i18n="search">Search</button>
         <div class="search-results" id="search-results"></div>
       </div>
@@ -1473,7 +1497,7 @@
         <button class="btn" id="signin-btn"><span class="signin-txt" data-i18n="signin">Sign in</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;vertical-align:-2px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
       </div>
     </div>
-    <nav class="main" id="mainnav">
+    <nav class="main" id="mainnav" aria-label="Main">
       <a href="#home" data-i18n="nav_home">Home</a>
       <a href="#marketplace" data-i18n="nav_market">Marketplace</a>
       <a href="#production" data-i18n="nav_production">Production</a>
@@ -1608,7 +1632,7 @@
 
         <div class="step-label" data-i18n="step_country">Country</div>
         <div class="comp-tools">
-          <div class="comp-search"><input id="prod-q" type="search" data-i18n-ph="prod_search" placeholder="Search a brand or machine" autocomplete="off" /></div>
+          <div class="comp-search"><input id="prod-q" type="search" aria-label="Search a brand or machine" data-i18n-ph="prod_search" placeholder="Search a brand or machine" autocomplete="off" /></div>
           <div class="comp-dd" id="prod-dd"></div>
         </div>
 
@@ -1650,7 +1674,7 @@
 
         <div class="step-label" data-i18n="step_country">Country</div>
         <div class="comp-tools">
-          <div class="comp-search"><input id="qc-q" type="search" data-i18n-ph="qc_search" placeholder="Search a brand or instrument" autocomplete="off" /></div>
+          <div class="comp-search"><input id="qc-q" type="search" aria-label="Search a brand or instrument" data-i18n-ph="qc_search" placeholder="Search a brand or instrument" autocomplete="off" /></div>
           <div class="comp-dd" id="qc-dd"></div>
         </div>
         <div class="qc-chip-row" id="qc-chip-row" style="display:none">
@@ -1722,7 +1746,7 @@
       <div class="api-searchrow">
         <div class="api-search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-          <input id="api-q" type="search" data-i18n-ph="api_search_ph" placeholder="Search by API name, Arabic or English" autocomplete="off" />
+          <input id="api-q" type="search" aria-label="Search by API name, Arabic or English" data-i18n-ph="api_search_ph" placeholder="Search by API name, Arabic or English" autocomplete="off" />
           <div class="api-sugg" id="api-sugg" style="display:none"></div>
         </div>
         <select class="api-cat" id="api-cat" onchange="apiSetCat(this.value)" aria-label="sections"></select>
@@ -1734,7 +1758,7 @@
       </div>
 
       <div class="api-layout">
-        <aside class="api-index ix-closed"><button type="button" class="ix-toggle" aria-expanded="false" onclick="apiIxToggle()"><span data-i18n="api_index">All APIs</span><i class="ix-chev" aria-hidden="true"></i></button><button type="button" class="ix-collapse" onclick="apiIxMin()" aria-label="Hide or show the index" title="إخفاء / إظهار القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h4 data-i18n="api_index">All APIs</h4><div id="api-index-list"></div></aside>
+        <aside class="api-index ix-closed"><button type="button" class="ix-toggle" aria-expanded="false" onclick="apiIxToggle()"><span data-i18n="api_index">All APIs</span><i class="ix-chev" aria-hidden="true"></i></button><button type="button" class="ix-collapse" onclick="apiIxMin()" aria-label="Hide or show the index" title="إخفاء / إظهار القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3 data-i18n="api_index">All APIs</h3><div id="api-index-list"></div></aside>
         <div class="api-main"><div class="api-grid" id="api-grid"></div><div class="api-more" id="api-more"></div></div>
       </div>
 
@@ -1771,7 +1795,7 @@
       <div class="sec-head">
         <div>
           <h2 data-i18n="cvs_h">CVs</h2>
-          <p data-i18n="cvs_p">Add your CV once, and verified companies on Pharmandi's Premium plans can find you. Open to pharmacy, science and commerce graduates and any other qualification.</p>
+          <p data-i18n="cvs_p">Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open an approved CV. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.</p>
         </div>
       </div>
 
@@ -1795,7 +1819,7 @@
       </div>
       <div class="note-box" style="margin-bottom:16px" data-i18n="comp_note">Real medicine manufacturers (not distributors) across 17 countries. Emails and links are taken from each company's official website; where a company publishes no verified email, its official application or contact page is linked instead.</div>
       <div class="comp-tools">
-        <div class="comp-search"><input id="comp-q" type="search" data-i18n-ph="comp_search" placeholder="Search a company or city" autocomplete="off" /></div>
+        <div class="comp-search"><input id="comp-q" type="search" aria-label="Search a company or city" data-i18n-ph="comp_search" placeholder="Search a company or city" autocomplete="off" /></div>
         <div class="comp-dd" id="comp-dd"></div>
       </div>
       <div class="comp-count" id="comp-count"></div>
@@ -1817,7 +1841,7 @@
           <div class="cv-list" id="cv-list"></div>
         </div>
       </div>
-      <p class="mini cv-priv"><span data-i18n="cvs_priv">CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.</span> <a href="#privacy" data-i18n="cvs_priv_link">How we handle CVs</a></p>
+      <p class="mini cv-priv"><span data-i18n="cvs_priv">CVs are not public. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.</span> <a href="#privacy" data-i18n="cvs_priv_link">How we handle CVs</a></p>
       <div class="cv-stats-wrap" id="cv-stats-wrap" style="display:none">
         <h3 class="cv-stats-h" data-i18n="cvs_stats_h">Candidates on Pharmandi</h3>
         <p class="mini" data-i18n="cvs_stats_p">How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.</p>
@@ -1831,9 +1855,9 @@
       <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="sec-head" style="margin-top:14px"><div><h2 data-i18n="about_h">About us</h2></div></div>
       <div class="about-grid">
-        <div><h4 data-i18n="about_v_t">Vision</h4><p data-i18n="about_v_p">To be the first place the pharmaceutical industry turns to for equipment, companies and jobs.</p></div>
-        <div><h4 data-i18n="about_m_t">Mission</h4><p data-i18n="about_m_p">We bring used production machines, spare parts, suppliers, real manufacturers and job posts together on one simple site, so factories and professionals reach each other directly.</p></div>
-        <div><h4 data-i18n="about_w_t">Who are we</h4><p data-i18n="about_w_p">Pharmandi is an online platform for the pharmaceutical industry: a marketplace for used machines, a directory of real manufacturers, and a job board.</p></div>
+        <div><h3 data-i18n="about_v_t">Vision</h3><p data-i18n="about_v_p">To be the first place the pharmaceutical industry turns to for equipment, companies and jobs.</p></div>
+        <div><h3 data-i18n="about_m_t">Mission</h3><p data-i18n="about_m_p">We bring used production machines, spare parts, suppliers, real manufacturers and job posts together on one simple site, so factories and professionals reach each other directly.</p></div>
+        <div><h3 data-i18n="about_w_t">Who are we</h3><p data-i18n="about_w_p">Pharmandi is an online platform for the pharmaceutical industry: a marketplace for used machines, a directory of real manufacturers, and a job board.</p></div>
       </div>
     </div>
   </section>
@@ -1849,22 +1873,22 @@
       <div class="sec-head"><div><h2 data-i18n="priv_h">Privacy</h2><p data-i18n="priv_p">What we hold, who can see it, and how to have it removed. Plain words, no legal code.</p></div></div>
       <div class="about-grid">
         <div>
-          <h4 data-i18n="priv_cv_h">CVs</h4>
+          <h3 data-i18n="priv_cv_h">CVs</h3>
           <p data-i18n="priv_cv_p1">When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.</p>
-          <p data-i18n="priv_cv_p2">CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV. Pharmandi's admin can also open them to run the site and to remove anything wrong.</p>
+          <p data-i18n="priv_cv_p2">CVs are not public. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV. Pharmandi's admin can also open them to run the site and to remove anything wrong.</p>
           <p data-i18n="priv_cv_p3">We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.</p>
         </div>
         <div>
-          <h4 data-i18n="priv_acct_h">Your account</h4>
+          <h3 data-i18n="priv_acct_h">Your account</h3>
           <p data-i18n="priv_acct_p">We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.</p>
-          <h4 data-i18n="priv_files_h">Files</h4>
+          <h3 data-i18n="priv_files_h">Files</h3>
           <p data-i18n="priv_files_p">CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV.</p>
         </div>
         <div>
-          <h4 data-i18n="priv_stats_h">Visit counts</h4>
-          <p data-i18n="priv_stats_p">We count page views per day, without cookies and without personal data. If your browser asks sites not to track you, we do not count the visit.</p>
-          <p data-i18n="priv_fonts_p">The page loads its fonts from Google Fonts, so Google receives your IP address when the page opens.</p>
-          <h4 data-i18n="priv_contact_h">Anything else</h4>
+          <h3 data-i18n="priv_stats_h">Visits</h3>
+          <p data-i18n="priv_stats_p">We do not count page views or visits on this site.</p>
+          <p data-i18n="priv_fonts_p">The fonts on this page are served from pharmandi.com itself, not from Google Fonts. One other page, Medicine data, still loads its fonts from Google Fonts, so Google receives your IP address when that page opens.</p>
+          <h3 data-i18n="priv_contact_h">Anything else</h3>
           <p data-i18n="priv_contact_p">Write to pharmandi9@gmail.com, including to have a CV deleted.</p>
         </div>
       </div>
@@ -1891,7 +1915,7 @@
     <!-- 11 Dec 2026: only pages that exist are linked. Privacy is a real section on this page; the
          terms, cookie, supplier-verification, disclaimer and company-information pages do not exist
          yet, and a footer link to a page that is not there is worse than no link. -->
-    <nav>
+    <nav aria-label="Footer">
       <a href="#about" data-i18n="about_h">About us</a>
       <a href="#contact" data-i18n="contact_h">Contact us</a>
       <a href="#privacy" data-i18n="priv_h">Privacy</a>
@@ -1910,22 +1934,22 @@
 <section id="owner" class="owner-page" aria-labelledby="owner-title"><div class="wrap owner-wrap">
   <div class="od-head"><h2 id="owner-title" data-i18n="own_h">Admin notifications</h2></div>
   <p class="mini" data-i18n="own_p">Only you see this. Someone wants to post. Approve to publish and verify the company, or reject.</p>
-  <h4 class="od-sub"><span data-i18n="pending_h">Pending approval</span> <span class="status-badge status-pending" id="pending-count">0</span></h4>
+  <h3 class="od-sub"><span data-i18n="pending_h">Pending approval</span> <span class="status-badge status-pending" id="pending-count">0</span></h3>
   <div class="admin-list" id="pending-list"></div>
-  <h4 class="od-sub" data-i18n="published_h">Published ads, admin can remove anytime</h4>
+  <h3 class="od-sub" data-i18n="published_h">Published ads, admin can remove anytime</h3>
   <div class="admin-list" id="published-list"></div>
-  <h4 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h4>
+  <h3 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h3>
   <div class="admin-list" id="apps-list"></div>
-  <h4 class="od-sub cv-open-row"><span data-i18n="own_cvs">CVs from candidates</span> <span class="status-badge status-pending" id="cvs-count">0</span> <a class="btn ghost small" href="#cvs" data-i18n="cvs_open_admin">Open the CVs page</a></h4>
+  <h3 class="od-sub cv-open-row"><span data-i18n="own_cvs">CVs from candidates</span> <span class="status-badge status-pending" id="cvs-count">0</span> <a class="btn ghost small" href="#cvs" data-i18n="cvs_open_admin">Open the CVs page</a></h3>
   <div class="admin-list" id="cvs-admin"></div>
-  <h4 class="od-sub"><span data-i18n="own_reqs">Quote requests</span> <span class="status-badge status-pending" id="reqs-count">0</span></h4>
+  <h3 class="od-sub"><span data-i18n="own_reqs">Quote requests</span> <span class="status-badge status-pending" id="reqs-count">0</span></h3>
   <div class="admin-list" id="reqs-list"></div>
-  <h4 class="od-sub"><span data-i18n="own_planreqs">Subscription requests</span> <span class="status-badge status-pending" id="planreqs-count">0</span></h4>
+  <h3 class="od-sub"><span data-i18n="own_planreqs">Subscription requests</span> <span class="status-badge status-pending" id="planreqs-count">0</span></h3>
   <div class="admin-list" id="planreqs-list"></div>
   <!-- 12 Dec 2026: the trail every admin action leaves, readable. Until now the rows existed in the
        database and nowhere a person could see them. Read only: no control on this list writes, edits
        or deletes anything, and the rules already refuse an audit read to anyone but the admin. -->
-  <h4 class="od-sub"><span data-i18n="own_audit">Audit trail</span> <span class="status-badge status-pending" id="audit-count">0</span></h4>
+  <h3 class="od-sub"><span data-i18n="own_audit">Audit trail</span> <span class="status-badge status-pending" id="audit-count">0</span></h3>
   <div class="admin-list" id="audit-list"></div>
   <div class="row" style="margin-top:10px"><button type="button" class="btn small" id="audit-more" style="display:none" data-i18n="audit_more">Show older entries</button></div>
 </div></section>
@@ -1995,20 +2019,6 @@
   </div>
 </dialog>
 
-<dialog id="owner-dlg" aria-labelledby="owner-dlg-title">
-  <div class="dlg-in" style="position:relative">
-    <button class="x" data-close aria-label="Close">×</button>
-    <h3 id="owner-dlg-title" data-i18n="own_login_h">Site admin sign in</h3>
-    <p class="mini" data-i18n="own_login_p">For the site admin only.</p>
-    <form id="owner-form" method="dialog">
-      <label for="own-pass" data-i18n="own_pass">Admin passcode (demo)</label>
-      <input id="own-pass" type="password" autocomplete="off" />
-      <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="own_btn">Admin sign in</button></div>
-    </form>
-    <div class="done-msg" id="owner-done" style="margin-top:12px"></div>
-  </div>
-</dialog>
-
 <!-- BUY -->
 <dialog id="sell-dlg" class="dlg-wide" aria-labelledby="sell-title">
   <div class="dlg-in" style="position:relative">
@@ -2020,34 +2030,34 @@
       <input type="hidden" id="sl-section" value="" />
       <div class="form-grid">
         <div class="full"><label for="sl-title" data-i18n="sell_name">Title</label>
-          <input id="sl-title" required maxlength="100" data-i18n-ph="sell_name_ph" placeholder="e.g. Fette 2090i rotary tablet press" /></div>
+          <input id="sl-title" required maxlength="100" data-i18n-ph="sell_name_ph" placeholder="e.g. Fette 2090i rotary tablet press" aria-describedby="sl-title-err" /><span class="field-err" id="sl-title-err"></span></div>
         <div><label for="sl-cat" data-i18n="sell_cat">Category</label>
-          <select id="sl-cat"><option value="machine" data-i18n="mkt_cat_mach">Machines</option><option value="part" data-i18n="mkt_cat_part">Spare parts</option></select></div>
+          <select id="sl-cat" aria-describedby="sl-cat-err"><option value="machine" data-i18n="mkt_cat_mach">Machines</option><option value="part" data-i18n="mkt_cat_part">Spare parts</option></select><span class="field-err" id="sl-cat-err"></span></div>
         <div><label for="sl-cond" data-i18n="sell_cond">Condition</label>
-          <select id="sl-cond"><option value="used" data-i18n="mkt_used">Used</option><option value="new" data-i18n="mkt_new">New</option></select></div>
+          <select id="sl-cond" aria-describedby="sl-cond-err"><option value="used" data-i18n="mkt_used">Used</option><option value="new" data-i18n="mkt_new">New</option></select><span class="field-err" id="sl-cond-err"></span></div>
         <div><label for="sl-company" data-i18n="company_name">Company name</label>
-          <input id="sl-company" required maxlength="100" autocomplete="organization" />
+          <input id="sl-company" required maxlength="100" autocomplete="organization" aria-describedby="sl-company-err" /><span class="field-err" id="sl-company-err"></span>
           <div class="mini" id="sl-company-note"></div></div>
         <div><label for="sl-location" data-i18n="sell_loc">Location</label>
-          <input id="sl-location" required maxlength="100" data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" /></div>
+          <input id="sl-location" required maxlength="100" data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" aria-describedby="sl-location-err" /><span class="field-err" id="sl-location-err"></span></div>
         <div><label for="sl-price" data-i18n="sell_price">Price (optional)</label>
-          <input id="sl-price" type="number" min="0" step="any" inputmode="decimal" /></div>
+          <input id="sl-price" type="number" min="0" step="any" inputmode="decimal" aria-describedby="sl-price-err" /><span class="field-err" id="sl-price-err"></span></div>
         <div><label for="sl-cur" data-i18n="sell_cur">Currency</label>
-          <select id="sl-cur"><option value="USD">USD</option><option value="EGP">EGP</option></select></div>
+          <select id="sl-cur" aria-describedby="sl-cur-err"><option value="USD">USD</option><option value="EGP">EGP</option></select><span class="field-err" id="sl-cur-err"></span></div>
         <div class="full"><label for="sl-desc" data-i18n="sell_desc">Description</label>
-          <textarea id="sl-desc" rows="6" required maxlength="1000" style="min-height:130px;resize:vertical" data-i18n-ph="sell_desc_ph" placeholder="Brand, model, year, running condition"></textarea></div>
+          <textarea id="sl-desc" rows="6" required maxlength="1000" style="min-height:130px;resize:vertical" data-i18n-ph="sell_desc_ph" placeholder="Brand, model, year, running condition" aria-describedby="sl-desc-err"></textarea><span class="field-err" id="sl-desc-err"></span></div>
         <div class="full"><label for="sl-contact" data-i18n="sell_contact">How buyers reach you (email or phone)</label>
-          <input id="sl-contact" required maxlength="150" autocomplete="email" />
+          <input id="sl-contact" required maxlength="150" autocomplete="email" aria-describedby="sl-contact-err" /><span class="field-err" id="sl-contact-err"></span>
           <div class="mini" data-i18n="sell_contact_note">This appears on your public listing, so anyone can see it. Use an address or number you are happy to publish.</div></div>
         <div class="full">
           <label data-i18n="sell_photos">Photos</label>
           <div class="up-box">
             <label class="btn ghost up-btn" for="sl-files"><span data-i18n="sell_choose">Add pictures</span></label>
-            <input id="sl-files" type="file" accept="image/png,image/jpeg,image/webp" multiple style="display:none" />
+            <input id="sl-files" aria-describedby="sl-photo-err" type="file" accept="image/png,image/jpeg,image/webp" multiple style="display:none" />
             <span class="mini" data-i18n="sell_photos_hint">Up to 5 pictures. They are shrunk to fit.</span>
           </div>
           <div id="sl-prev" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
-          <div class="mini" id="sl-photo-err" style="color:#b3261e;margin-top:6px"></div>
+          <div class="mini" id="sl-photo-err" role="alert" style="color:#b3261e;margin-top:6px"></div>
         </div>
       </div>
       <div class="row">
@@ -2091,39 +2101,39 @@
       <div class="form-grid">
         <div class="full">
           <label for="pa-title" data-i18n="pj_jobtitle">Job title</label>
-          <input id="pa-title" required maxlength="100" data-i18n-ph="pj_jobtitle_ph" placeholder="e.g. Production Pharmacist, Maintenance Technician" />
+          <input id="pa-title" required maxlength="100" data-i18n-ph="pj_jobtitle_ph" placeholder="e.g. Production Pharmacist, Maintenance Technician" aria-describedby="pa-title-err" /><span class="field-err" id="pa-title-err"></span>
         </div>
         <div>
           <label for="pa-cat" data-i18n="pj_cat">Job category</label>
-          <select id="pa-cat" required></select>
+          <select id="pa-cat" required aria-describedby="pa-cat-err"></select><span class="field-err" id="pa-cat-err"></span>
         </div>
         <div>
           <label for="pa-emp" data-i18n="pj_emp">Employment type</label>
-          <select id="pa-emp"></select>
+          <select id="pa-emp" aria-describedby="pa-emp-err"></select><span class="field-err" id="pa-emp-err"></span>
         </div>
         <div>
           <label for="pa-company" data-i18n="company_name">Company name</label>
-          <input id="pa-company" required maxlength="100" placeholder="e.g. Eva Pharma / Delta Packaging" autocomplete="organization" />
+          <input id="pa-company" required maxlength="100" placeholder="e.g. Eva Pharma / Delta Packaging" autocomplete="organization" aria-describedby="pa-company-err" /><span class="field-err" id="pa-company-err"></span>
           <div class="mini" id="pa-company-note"></div>
         </div>
         <div>
           <label for="pa-location" data-i18n="ad_location">Location</label>
-          <input id="pa-location" required maxlength="100" data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" />
+          <input id="pa-location" required maxlength="100" data-i18n-ph="pj_loc_ph" placeholder="City, country (e.g. Cairo, Egypt)" aria-describedby="pa-location-err" /><span class="field-err" id="pa-location-err"></span>
         </div>
         <div class="full">
           <label for="pa-desc" data-i18n="pj_desc">Full job description</label>
-          <textarea id="pa-desc" rows="10" required maxlength="1000" style="min-height:220px;resize:vertical" data-i18n-ph="pj_desc_ph" placeholder="Write everything here:&#10;• What the person will do&#10;• Requirements, degree and years of experience&#10;• Salary and benefits (if you want to share)&#10;• Working hours and anything else candidates should know"></textarea>
+          <textarea id="pa-desc" rows="10" required maxlength="1000" style="min-height:220px;resize:vertical" data-i18n-ph="pj_desc_ph" placeholder="Write everything here:&#10;• What the person will do&#10;• Requirements, degree and years of experience&#10;• Salary and benefits (if you want to share)&#10;• Working hours and anything else candidates should know" aria-describedby="pa-desc-err"></textarea><span class="field-err" id="pa-desc-err"></span>
         </div>
         <div class="full">
           <label for="pa-contact" data-i18n="pj_contact">How to apply (email or phone)</label>
-          <input id="pa-contact" required maxlength="150" placeholder="hr@company.com · +20…" autocomplete="email" />
+          <input id="pa-contact" required maxlength="150" placeholder="hr@company.com · +20…" autocomplete="email" aria-describedby="pa-contact-err" /><span class="field-err" id="pa-contact-err"></span>
           <div class="mini" data-i18n="pj_contact_note">This appears on your public job listing, so anyone can see it. Use an address or number you are happy to publish.</div>
         </div>
         <div class="full">
           <label data-i18n="pj_logo">Company logo or picture (optional)</label>
           <div class="up-box">
             <label class="btn ghost up-btn" for="pa-logo"><span data-i18n="pj_choose">Choose a picture</span></label>
-            <input id="pa-logo" type="file" accept="image/png,image/jpeg,image/webp" style="display:none" />
+            <input id="pa-logo" type="file" accept="image/png,image/jpeg,image/webp" style="display:none" aria-describedby="pa-logo-err" /><span class="field-err" id="pa-logo-err"></span>
             <img id="pa-logo-prev" alt="" style="display:none" />
             <button class="btn ghost small" type="button" id="pa-logo-clear" style="display:none" data-i18n="pj_remove">Remove</button>
             <span class="mini" id="pa-logo-note" data-i18n="pj_logo_hint">PNG, JPG or WebP, up to 2 MB.</span>
@@ -2199,35 +2209,35 @@
     <p data-i18n="cvs_form_p">Companies search this list by governorate, qualification and experience. Fill in the details, then attach your CV file.</p>
     <form id="cv-form">
       <label for="cv-name" data-i18n="cvs_name">Full name</label>
-      <input id="cv-name" required autocomplete="name" maxlength="80" />
+      <input id="cv-name" required autocomplete="name" maxlength="80" aria-describedby="cv-name-err" /><span class="field-err" id="cv-name-err"></span>
       <label for="cv-email" data-i18n="cvs_email">Email</label>
-      <input id="cv-email" type="email" required autocomplete="email" dir="ltr" maxlength="120" />
+      <input id="cv-email" type="email" required autocomplete="email" dir="ltr" maxlength="120" aria-describedby="cv-email-err" /><span class="field-err" id="cv-email-err"></span>
       <label for="cv-phone" data-i18n="cvs_phone">Phone (optional)</label>
-      <input id="cv-phone" type="tel" autocomplete="tel" dir="ltr" maxlength="40" />
+      <input id="cv-phone" type="tel" autocomplete="tel" dir="ltr" maxlength="40" aria-describedby="cv-phone-err" /><span class="field-err" id="cv-phone-err"></span>
       <div class="cv-2col">
-        <div><label for="cv-gov" data-i18n="cvs_gov">Governorate</label><select id="cv-gov" required></select></div>
-        <div><label for="cv-city" data-i18n="cvs_city">City or town</label><input id="cv-city" required data-i18n-ph="cvs_city_ph" placeholder="For example: Shebin El-Kom" maxlength="60" /></div>
+        <div><label for="cv-gov" data-i18n="cvs_gov">Governorate</label><select id="cv-gov" required aria-describedby="cv-gov-err"></select><span class="field-err" id="cv-gov-err"></span></div>
+        <div><label for="cv-city" data-i18n="cvs_city">City or town</label><input id="cv-city" required data-i18n-ph="cvs_city_ph" placeholder="For example: Shebin El-Kom" maxlength="60" aria-describedby="cv-city-err" /><span class="field-err" id="cv-city-err"></span></div>
       </div>
       <div class="cv-2col">
-        <div><label for="cv-qual" data-i18n="cvs_qual">Qualification</label><select id="cv-qual" required></select></div>
-        <div><label for="cv-qual-other" id="cv-qual-other-lab" style="display:none" data-i18n="cvs_qual_other">Which qualification?</label><input id="cv-qual-other" style="display:none" maxlength="40" /></div>
+        <div><label for="cv-qual" data-i18n="cvs_qual">Qualification</label><select id="cv-qual" required aria-describedby="cv-qual-err"></select><span class="field-err" id="cv-qual-err"></span></div>
+        <div><label for="cv-qual-other" id="cv-qual-other-lab" style="display:none" data-i18n="cvs_qual_other">Which qualification?</label><input id="cv-qual-other" style="display:none" maxlength="40" aria-describedby="cv-qual-other-err" /><span class="field-err" id="cv-qual-other-err"></span></div>
       </div>
       <label for="cv-years" data-i18n="cvs_years">Years of experience</label>
-      <select id="cv-years" required></select>
+      <select id="cv-years" required aria-describedby="cv-years-err"></select><span class="field-err" id="cv-years-err"></span>
       <label for="cv-role" data-i18n="cvs_role">Current or last job title</label>
-      <input id="cv-role" required data-i18n-ph="cvs_role_ph" placeholder="For example: QC analyst" maxlength="100" />
+      <input id="cv-role" required data-i18n-ph="cvs_role_ph" placeholder="For example: QC analyst" maxlength="100" aria-describedby="cv-role-err" /><span class="field-err" id="cv-role-err"></span>
       <label for="cv-exp"><span data-i18n="cvs_exp">Your experience</span> <span class="cv-req">*</span></label>
-      <textarea id="cv-exp" rows="4" required maxlength="2000"></textarea>
+      <textarea id="cv-exp" rows="4" required maxlength="2000" aria-describedby="cv-exp-err"></textarea><span class="field-err" id="cv-exp-err"></span>
       <p class="mini" data-i18n="cvs_exp_hint">Companies read this first: where you worked, what you did, and the machines or tests you handled.</p>
       <label data-i18n="cvs_file">Your CV file</label>
       <div class="up-box">
         <label class="btn ghost up-btn" for="cv-file"><span data-i18n="cvs_file_choose">Choose your CV</span></label>
-        <input id="cv-file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" />
+        <input id="cv-file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" aria-describedby="cv-file-err" /><span class="field-err" id="cv-file-err"></span>
         <span class="mini" id="cv-file-name" style="font-weight:700"></span>
         <button class="btn ghost small" type="button" id="cv-file-clear" style="display:none" data-i18n="pj_remove">Remove</button>
         <span class="mini" id="cv-file-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
       </div>
-      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.</p>
+      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.</p>
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
     </form>
     <div class="done-msg" id="cv-done" style="margin-top:16px;display:none"></div>
@@ -2877,7 +2887,7 @@ Object.assign(I18N.ja,{rfq_need:"サプライヤーが返信できるよう、�
 Object.assign(I18N.ru,{rfq_need:"Укажите имя, компанию и действующий адрес эл. почты, чтобы поставщик мог ответить."});
 Object.assign(I18N.en,{
   nav_cvs:'CVs',own_cvs:'CVs from candidates',
-  cvs_h:'CVs',cvs_p:'Add your CV once and companies on Pharmandi can find you by governorate, qualification and experience. Open to pharmacy, science and commerce graduates and any other qualification.',cvs_add:'Add your CV',
+  cvs_h:'CVs',cvs_p:'Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open an approved CV. Open to pharmacy, science and commerce graduates and any other qualification.',cvs_add:'Add your CV',
   cvs_filter_h:'Filter CVs',cvs_clear:'Clear',cvs_f_gov:'Where they are from',cvs_f_qual:'Qualification',cvs_f_exp:'Experience',
   cvs_all_gov:'All governorates',cvs_all_qual:'Any qualification',cvs_all_exp:'Any experience',
   cvs_empty:'No CVs match these filters yet.',cvs_empty_all:'No CVs yet. Yours can be the first.',cvs_load_err:'The CV list could not load right now. Please try again later.',
@@ -2886,14 +2896,14 @@ Object.assign(I18N.en,{
   cvs_qual:'Qualification',cvs_qual_other:'Which qualification?',cvs_years:'Years of experience',cvs_role:'Current or last job title',cvs_role_ph:'For example: QC analyst',
   cvs_exp:'Your experience',cvs_exp_hint:'Companies read this first: where you worked, what you did, and the machines or tests you handled.',
   cvs_file:'Your CV file',cvs_file_choose:'Choose your CV',cvs_file_need:'Attach your CV file.',cvs_submit:'Add my CV',
-  cvs_form_priv:'Your phone and email are not shown in the public list. Only a company Pharmandi has verified can open them to contact you and can download the CV you attach.',
+  cvs_form_priv:'Your phone and email are not shown in the public list. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open them to contact you and can download the CV you attach.',
   cvs_thanks_h:'Your CV is saved',cvs_err_h:'Not saved',cvs_saved_be:'Saved. Companies Pharmandi has verified can now find your CV.',
   cvs_demo_saved:'Demo only: saved in this browser. Companies cannot see it until the CV list is connected.',cvs_err:'Could not save right now. Please try again.',
   cvs_contact:'Show contact',cvs_signin:'Sign in to see contact details and the CV',cvs_no_contact:'No contact details added.'
 });
 Object.assign(I18N.ar,{
   nav_cvs:'السير الذاتية',own_cvs:'سير ذاتية من المتقدمين',
-  cvs_h:'السير الذاتية',cvs_p:'ارفع سيرتك الذاتية مرة واحدة والشركات على فارماندي تلاقيك بالمحافظة والمؤهل والخبرة. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',cvs_add:'أضف سيرتك الذاتية',
+  cvs_h:'السير الذاتية',cvs_p:'ارفع سيرتك الذاتية مرة واحدة. فارماندي بتراجع كل سيرة قبل ما أي شركة تشوفها. الشركات اللي فارماندي وثّقتها، وعلى بريميوم أو بريميوم بلس أو فارماندي فتحت لها السير، بس هي اللي تقدر تفتح السيرة المعتمدة. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',cvs_add:'أضف سيرتك الذاتية',
   cvs_filter_h:'فلترة السير',cvs_clear:'مسح',cvs_f_gov:'منين',cvs_f_qual:'المؤهل',cvs_f_exp:'الخبرة',
   cvs_all_gov:'كل المحافظات',cvs_all_qual:'أي مؤهل',cvs_all_exp:'أي خبرة',
   cvs_empty:'مفيش سير مطابقة للفلتر ده.',cvs_empty_all:'لسه مفيش سير. سيرتك تبقى الأولى.',cvs_load_err:'قايمة السير مش راضية تفتح دلوقتي. جرب تاني بعد شوية.',
@@ -2902,15 +2912,15 @@ Object.assign(I18N.ar,{
   cvs_qual:'المؤهل',cvs_qual_other:'إيه المؤهل؟',cvs_years:'سنين الخبرة',cvs_role:'الوظيفة الحالية أو الأخيرة',cvs_role_ph:'مثلاً: محلل مراقبة جودة',
   cvs_exp:'خبرتك',cvs_exp_hint:'الشركات بتقرأ ده الأول: اشتغلت فين، عملت إيه، وإيه الماكينات أو الاختبارات اللي اشتغلت عليها.',
   cvs_file:'ملف السيرة الذاتية',cvs_file_choose:'اختار ملف السيرة',cvs_file_need:'ارفع ملف السيرة الذاتية.',cvs_submit:'أضف سيرتي',
-  cvs_form_priv:'رقمك وإيميلك مش بيظهروا في القايمة العامة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحهم عشان تكلمك وتنزل ملف السيرة.',
+  cvs_form_priv:'رقمك وإيميلك مش بيظهروا في القايمة العامة. الشركات اللي فارماندي وثّقتها، وعلى بريميوم أو بريميوم بلس أو فارماندي فتحت لها السير، بس هي اللي تقدر تفتحهم عشان تكلمك وتنزل ملف السيرة.',
   cvs_thanks_h:'سيرتك اتحفظت',cvs_err_h:'متحفظتش',cvs_saved_be:'اتحفظت. الشركات المسجلة دخول تقدر تلاقي سيرتك دلوقتي.',
   cvs_demo_saved:'ديمو بس: اتحفظت في المتصفح ده. الشركات مش شايفاها لحد ما قايمة السير تتوصل.',cvs_err:'مش قادر أحفظ دلوقتي. جرب تاني.',
   cvs_contact:'اعرض بيانات التواصل',cvs_signin:'سجّل دخول عشان تشوف بيانات التواصل والسيرة',cvs_no_contact:'مفيش بيانات تواصل.'
 });
 Object.assign(I18N.en,{
-  cvs_p:'Add your CV once, and companies Pharmandi has verified can find you. Open to pharmacy, science and commerce graduates and any other qualification.',
+  cvs_p:'Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open an approved CV. Open to pharmacy, science and commerce graduates and any other qualification.',
   cvs_priv_link:'How we handle CVs',
-  cvs_form_priv:'Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.',
+  cvs_form_priv:'Who can see this: only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.',
   cvs_saved_be:'Saved. Pharmandi reviews it before companies can see it.',
   cv_approve:'Approve',cv_reject:'Reject',cv_badge_pending:'Pending',cv_badge_approved:'Approved',cv_badge_rejected:'Rejected',
   cv_remove:'Remove',cv_anon:'this applicant',
@@ -2921,9 +2931,9 @@ Object.assign(I18N.en,{
   cv_remove_done_apps:'The CV of {name} was deleted, along with its application records ({n}).',
   cv_remove_apps_failed:'The CV of {name} was deleted, but {bad} application record(s) could not be deleted and still point at the file. {done} were deleted.',
   cv_st_pending:'Waiting for Pharmandi to approve it. Companies cannot see it yet.',
-  cv_st_approved:'Approved. Only a company Pharmandi has verified can open it.',
+  cv_st_approved:'Approved. Only a verified company on Premium or Premium Plus, or one Pharmandi has given CV access, can open it.',
   cv_st_rejected:'Not approved. Write to pharmandi9@gmail.com if you think this is a mistake.',
-  cvs_lock_h:'CVs open only to companies Pharmandi has verified.',
+  cvs_lock_h:'CVs open only to verified companies on Premium or Premium Plus, or companies Pharmandi has given CV access.',
   cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and an unverified company never sees them.',
   cvs_lock_signin:'Sign in as a company',cvs_lock_unv:'This account is not verified. Write to pharmandi9@gmail.com and ask Pharmandi to verify your company.',
   cvs_lock_plans:'See subscriptions',
@@ -2935,7 +2945,7 @@ Object.assign(I18N.en,{
   priv_h:'Privacy',priv_p:'What we hold, who can see it, and how to have it removed. Plain words, no legal code.',
   priv_cv_h:'CVs',
   priv_cv_p1:'When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.',
-  priv_cv_p2:'CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV.',
+  priv_cv_p2:'CVs are not public. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV.',
   vfy_h:'Verify your email first',
   vfy_p:'We sent you a link when you signed up. Open it, then come back and send this again.',
   vfy_btn:'Send the link again',
@@ -2946,16 +2956,16 @@ Object.assign(I18N.en,{
   priv_acct_p:'We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.',
   priv_files_h:'Files',
   priv_files_p:'CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV.',
-  priv_stats_h:'Visit counts',
-  priv_stats_p:'We count page views per day, without cookies and without personal data. If your browser asks sites not to track you, we do not count the visit.',
-  priv_fonts_p:'The page loads its fonts from Google Fonts, so Google receives your IP address when the page opens.',
+  priv_stats_h:'Visits',
+  priv_stats_p:'We do not count page views or visits on this site.',
+  priv_fonts_p:'The fonts on this page are served from pharmandi.com itself, not from Google Fonts. One other page, Medicine data, still loads its fonts from Google Fonts, so Google receives your IP address when that page opens.',
   priv_contact_h:'Anything else',
   priv_contact_p:'Write to pharmandi9@gmail.com, including to have a CV deleted.'
 });
 Object.assign(I18N.ar,{
-  cvs_p:'ارفع سيرتك الذاتية مرة واحدة، والشركات اللي فارماندي وثّقتها هي اللي تلاقيك. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',
+  cvs_p:'ارفع سيرتك الذاتية مرة واحدة. فارماندي بتراجع كل سيرة قبل ما أي شركة تشوفها. الشركات اللي فارماندي وثّقتها، وعلى بريميوم أو بريميوم بلس أو فارماندي فتحت لها السير، بس هي اللي تقدر تفتح السيرة المعتمدة. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',
   cvs_priv_link:'بنعالج السير إزاي',
-  cvs_form_priv:'مين يشوف ده: الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحها. غير كده مفيش حد يقدر يفتحها، لا الجمهور ولا أي شركة مش موثقة. فريق فارماندي يقدر يفتحها للمراجعة أو لو في مشكلة. عشان تشيلها: سجل دخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو ابعت لـ pharmandi9@gmail.com وإحنا نشيلها من الموقع ونمسح الملف.',
+  cvs_form_priv:'مين يشوف ده: الشركات اللي فارماندي وثّقتها، وعلى بريميوم أو بريميوم بلس أو فارماندي فتحت لها السير، بس هي اللي تقدر تفتحها. غير كده مفيش حد يقدر يفتحها، لا الجمهور ولا أي شركة مش موثقة. فريق فارماندي يقدر يفتحها للمراجعة أو لو في مشكلة. عشان تشيلها: سجل دخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو ابعت لـ pharmandi9@gmail.com وإحنا نشيلها من الموقع ونمسح الملف.',
   cvs_saved_be:'اتحفظت. فارماندي بتراجعها قبل ما الشركات تشوفها.',
   cv_approve:'موافقة',cv_reject:'رفض',cv_remove:'حذف',cv_anon:'هذا المتقدم',
   cv_remove_confirm:'حذف السيرة الذاتية الخاصة بـ {name} نهائيًا؟ سيُحذف الملف من التخزين ويُحذف السجل معه. لا يمكن التراجع عن هذا.',
@@ -2965,9 +2975,9 @@ Object.assign(I18N.ar,{
   cv_remove_done_apps:'تم حذف السيرة الذاتية الخاصة بـ {name}، ومعها سجلات التقديم المرتبطة بها ({n}).',
   cv_remove_apps_failed:'تم حذف السيرة الذاتية الخاصة بـ {name}، لكن {bad} من سجلات التقديم لم تُحذف وما زالت تشير إلى الملف. تم حذف {done}.',
   cv_st_pending:'مستنية موافقة فارماندي. الشركات مش شايفاها لسه.',
-  cv_st_approved:'مقبولة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحها.',
+  cv_st_approved:'مقبولة. الشركات الموثقة على بريميوم أو بريميوم بلس، أو اللي فارماندي فتحت لها السير، بس هي اللي تقدر تفتحها.',
   cv_st_rejected:'مش مقبولة. ابعت لـ pharmandi9@gmail.com لو حاسس إن ده غلط.',
-  cvs_lock_h:'السير بتفتحها بس الشركات اللي فارماندي وثّقتها.',
+  cvs_lock_h:'السير بتفتحها بس الشركات الموثقة على بريميوم أو بريميوم بلس، أو اللي فارماندي فتحت لها السير.',
   cvs_lock_p:'المتقدمين بيبعتوا سيرهم لفارماندي، مش للويب المفتوح. القايمة وبيانات التواصل وملفات السير مش عامة، وأي شركة مش موثقة عمرها ما تشوفها.',
   cvs_lock_signin:'سجّل دخول كشركة',cvs_lock_unv:'الحساب ده لسه مش موثق. ابعت لـ pharmandi9@gmail.com واطلب من فارماندي توثّق شركتك.',
   cvs_lock_plans:'شوف الاشتراكات',
@@ -2979,7 +2989,7 @@ Object.assign(I18N.ar,{
   priv_h:'الخصوصية',priv_p:'بنحفظ إيه، ومين يقدر يشوفه، وإزاي تطلب حذفه. بكلام بسيط من غير لغة قانونية.',
   priv_cv_h:'السير الذاتية',
   priv_cv_p1:'لما تضيف سيرتك، بنحفظ الاسم، المدينة أو المحافظة، المؤهل، سنين الخبرة، الوظيفة، نص الخبرة، الإيميل اللي على حسابك، رقم الموبايل لو كتبته، والملف اللي رفعته.',
-  priv_cv_p2:'السير مش عامة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتح السيرة المعتمدة وبيانات التواصل. ومفيش أي شركة بتشوف حاجة قبل ما فارماندي توافق على السيرة.',
+  priv_cv_p2:'السير مش عامة. الشركات اللي فارماندي وثّقتها، وعلى بريميوم أو بريميوم بلس أو فارماندي فتحت لها السير، بس هي اللي تقدر تفتح السيرة المعتمدة وبيانات التواصل. ومفيش أي شركة بتشوف حاجة قبل ما فارماندي توافق على السيرة.',
   vfy_h:'أكد إيميلك الأول',
   vfy_p:'بعتنا لك لينك وقت التسجيل. افتحه وارجع ابعت تاني.',
   vfy_btn:'ابعت اللينك تاني',
@@ -2990,9 +3000,9 @@ Object.assign(I18N.ar,{
   priv_acct_p:'بنحفظ اسمك وإيميلك، والباسورد بيتعامل معاه Firebase Authentication وإحنا مش بنشوفه. تسجيل الدخول هو اللي بيخلي الموقع يعرف أي سيرة سيرتك.',
   priv_files_h:'الملفات',
   priv_files_p:'ملفات السير محفوظة على Cloudflare R2، مش على الموقع نفسه. تنزيل أي سيرة محتاج حساب مسجل دخول ومسموح له يفتح السيرة دي.',
-  priv_stats_h:'عدّ الزيارات',
-  priv_stats_p:'بنعدّ مشاهدات الصفحات يوم بيوم، من غير كوكيز ومن غير بيانات شخصية. ولو المتصفح بيطلب من المواقع عدم التتبع، مش بنعدّ الزيارة.',
-  priv_fonts_p:'الصفحة بتحمّل الخطوط من Google Fonts، فجوجل بيشوف عنوان الـ IP بتاعك وقت فتح الصفحة.',
+  priv_stats_h:'الزيارات',
+  priv_stats_p:'إحنا مش بنعدّ مشاهدات الصفحات ولا الزيارات على الموقع ده.',
+  priv_fonts_p:'خطوط الصفحة دي بتتحمّل من pharmandi.com نفسه، مش من Google Fonts. صفحة تانية واحدة، بيانات الأدوية، لسه بتحمّل خطوطها من Google Fonts، فجوجل بيشوف عنوان الـ IP بتاعك وقت فتح الصفحة دي.',
   priv_contact_h:'أي حاجة تانية',
   priv_contact_p:'اكتب على pharmandi9@gmail.com، وكمان لو عايز تحذف سيرة.'
 });
@@ -3002,7 +3012,7 @@ Object.assign(I18N.en,{
   plock_h:'Buying needs a subscription',
   plock_p:'A free account can browse the site. To buy machines, parts and supplies in the Marketplace and Supplies, take the Basic subscription or higher.',
   plock_cv_h:'Adding a CV needs a subscription',
-  plock_cv_p:'A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened by companies Pharmandi has verified.',
+  plock_cv_p:'A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened by verified companies on Premium or Premium Plus, or companies Pharmandi has given CV access.',
   plock_cta:'See subscriptions',
   add_item:'Add your item',
   pub_lock_h:'Publishing needs Premium or Premium Plus',
@@ -3021,7 +3031,7 @@ Object.assign(I18N.ar,{
   plock_h:'الشراء محتاج اشتراك',
   plock_p:'الحساب المجاني بيتصفح الموقع بس. عشان تشتري ماكينات أو قطع أو مستلزمات من السوق والمستلزمات، خد اشتراك أساسي أو أعلى.',
   plock_cv_h:'رفع السيرة محتاج اشتراك',
-  plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها الشركات اللي فارماندي وثّقتها.',
+  plock_cv_p:'الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها الشركات الموثقة على بريميوم أو بريميوم بلس، أو اللي فارماندي فتحت لها السير.',
   plock_cta:'شوف الاشتراكات',
   add_item:'أضف صنفك',
   pub_lock_h:'النشر محتاج بريميوم أو بريميوم بلس',
@@ -3035,15 +3045,15 @@ Object.assign(I18N.ar,{
   api_lock_cta:'شوف الاشتراكات'
 });
 Object.assign(I18N.en,{pj_logo_failed:'The logo did not upload, so the post was saved without it.',
-  cvs_p:'Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company Pharmandi has verified can open an approved CV. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.',
-  cvs_priv:'CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.',
-  cvs_lock_h:'CVs open only to companies Pharmandi has verified.',
+  cvs_p:'Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open an approved CV. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.',
+  cvs_priv:'CVs are not public. Only a company Pharmandi has verified, and that is on Premium or Premium Plus or has been given CV access by Pharmandi, can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.',
+  cvs_lock_h:'CVs open only to verified companies on Premium or Premium Plus, or companies Pharmandi has given CV access.',
   cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and an unverified company never sees them.',
   cvs_stats_h:'Candidates on Pharmandi',cvs_stats_p:'How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.',cvs_stats_fix:'Recompute the counters'});
 Object.assign(I18N.ar,{pj_logo_failed:'الشعار ما اترفعش، فالإعلان اتحفظ من غيره.',
-  cvs_p:'ضيف سيرتك مرة واحدة. فارماندي بتراجع كل سيرة قبل ما أي شركة تشوفها. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتح السيرة المعتمدة. مفتوح لخريجي صيدلة وطب وعلوم وهندسة وفنيين وتجارة وأي تخصص تاني.',
-  cvs_priv:'السير مش عامة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتح السيرة المعتمدة وبيانات التواصل. ومفيش حاجة بتظهر قبل ما فارماندي توافق على السيرة.',
-  cvs_lock_h:'السير مفتوحة للشركات اللي فارماندي وثّقتها بس.',
+  cvs_p:'ضيف سيرتك مرة واحدة. فارماندي بتراجع كل سيرة قبل ما أي شركة تشوفها. الشركات اللي فارماندي وثّقتها، وعلى بريميوم أو بريميوم بلس أو فارماندي فتحت لها السير، بس هي اللي تقدر تفتح السيرة المعتمدة. مفتوح لخريجي صيدلة وطب وعلوم وهندسة وفنيين وتجارة وأي تخصص تاني.',
+  cvs_priv:'السير مش عامة. الشركات اللي فارماندي وثّقتها، وعلى بريميوم أو بريميوم بلس أو فارماندي فتحت لها السير، بس هي اللي تقدر تفتح السيرة المعتمدة وبيانات التواصل. ومفيش حاجة بتظهر قبل ما فارماندي توافق على السيرة.',
+  cvs_lock_h:'السير مفتوحة بس للشركات الموثقة على بريميوم أو بريميوم بلس، أو اللي فارماندي فتحت لها السير.',
   cvs_lock_p:'المرشحين بيبعتوا سيرهم لفارماندي، مش للإنترنت المفتوح. القايمة وبيانات التواصل وملفات السير مش عامة، وأي شركة مش موثقة عمرها ما تشوفها.',
   cvs_stats_h:'المرشحون على فارماندي',cvs_stats_p:'عدد السير الذاتية المسجلة حسب التخصص. تظهر الأعداد فقط: بدون أسماء أو بيانات تواصل أو ملفات.',cvs_stats_fix:'إعادة حساب الأعداد'});
 Object.assign(I18N.en,{ad_expired:'Expired',ad_expiring:'{n} days left',ad_expiry_tip:'A listing stays on the board for 90 days. After that it is marked expired and its owner can renew it in one tap.',ad_renew:'Renew 90 days',ad_renewed:'Renewed',ad_renew_failed:'The renewal did not go through. Nothing changed.'});
@@ -3074,7 +3084,7 @@ function applyLang(){
      and its buttons in the previous language. Redraw it with the rest of the page. */
   if(typeof renderAdminInbox==='function') renderAdminInbox();
   if(typeof paintAudit==='function') paintAudit();
-  if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
+  if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ refreshAcct(); }
 }
 var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
@@ -3491,7 +3501,7 @@ function verifiedBadge(name){
 function monoFrom(name){ var p=(name||'?').trim().split(/\s+/); var m=''; for(var i=0;i<p.length&&i<2;i++) m+=p[i].charAt(0).toUpperCase(); return m||'?'; }
 // 10 Dec 2026: esc is called on whatever a record holds, and a quote request holds its items as a
 // list, so (s||'').replace threw a TypeError and the whole My requests panel died. Coerce first.
-function esc(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function esc(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
 /* ================= MARKETPLACE / QUALITY / SUPPLIES ================= */
 var mktFilter='all';
@@ -3560,6 +3570,12 @@ function renderFeatured(){
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
     openBuy(t('nav_market'), this.getAttribute('data-mktbuy'), '');
   });
+  var sbtns=box.querySelectorAll('[data-mktseller]');
+  for(var j=0;j<sbtns.length;j++) sbtns[j].addEventListener('click', function(){
+    var aid=this.getAttribute('data-mktseller'), ad=null;
+    userAds.forEach(function(x){ if(sid(x,aid)) ad=x; });
+    if(ad) openSellerContact(ad);
+  });
 }
 var mktCat='all';
 function fmtMoney(n,cur){ var x=String(Math.round(+n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return cur==='EGP' ? 'EGP '+x : '$'+x; }
@@ -3594,13 +3610,19 @@ function renderMarket(){
       '<h3>'+esc(a.title)+'</h3><p>'+esc(a.desc)+'</p><p class="mini">'+esc(a.company)+' · '+esc(a.location)+'</p>' +
       '<div class="meta"><span class="price">'+price2+'</span>'+
       (gone&&mine ? '<button class="btn small" type="button" data-renew="'+esc(a.id)+'">'+t('ad_renew')+'</button>'
-                  : '<button class="link-btn" data-mktbuy="'+esc(a.title)+'">'+t('mkt_view')+'</button>')+'</div></div></article>';
+                  : '<button class="link-btn" data-mktseller="'+esc(a.id)+'">'+t('mkt_view')+'</button>')+'</div></div></article>';
   });
   if(!html) html=(mktCat==='all' && mktFilter==='all') ? '<p class="empty-wide">'+t('mkt_empty')+'</p>' : '<p class="empty-note">'+t('no_results')+'</p>';
   box.innerHTML=html;
   var btns=box.querySelectorAll('[data-mktbuy]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
     openBuy(t('nav_market'), this.getAttribute('data-mktbuy'), '');
+  });
+  var sbtns=box.querySelectorAll('[data-mktseller]');
+  for(var j=0;j<sbtns.length;j++) sbtns[j].addEventListener('click', function(){
+    var aid=this.getAttribute('data-mktseller'), ad=null;
+    userAds.forEach(function(x){ if(sid(x,aid)) ad=x; });
+    if(ad) openSellerContact(ad);
   });
 }
 var mktCats=document.querySelectorAll('#mkt-cat [data-cat]');
@@ -3817,13 +3839,19 @@ function renderJobs(){
     html += '<article class="card job"><div class="bd" style="padding:18px">' +
       '<div class="co">'+(a.logo&&safeImg(a.logo)!=='none'?'<span class="mono has-img"><img src="'+safeImg(a.logo)+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+unverifiedLabel(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
       '<h3>'+esc(a.title)+'</h3><p style="white-space:pre-line">'+esc(a.desc)+'</p>' +
-      '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<span class="mini">'+esc(a.contact)+'</span></div></div></article>';
+      '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<button class="btn" data-apply-user="'+esc(a.id)+'" style="padding:7px 16px">'+t('apply')+'</button></div></div></article>';
   });
   if(!html) html='<p class="empty-wide">'+t('jobs_empty')+'</p>';
   var box=document.getElementById('job-grid'); box.innerHTML=html;
   var btns=box.querySelectorAll('[data-apply]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
     openApply(JOBS[parseInt(this.getAttribute('data-apply'),10)]);
+  });
+  var ubtns=box.querySelectorAll('[data-apply-user]');
+  for(var k=0;k<ubtns.length;k++) ubtns[k].addEventListener('click', function(){
+    var aid=this.getAttribute('data-apply-user'), ad=null;
+    userAds.forEach(function(x){ if(sid(x,aid)) ad=x; });
+    if(ad) openApplyUser(ad);
   });
 }
 /* ================= APIs DRAFT (sample manufacturer data) ================= */
@@ -4415,9 +4443,9 @@ function apiRfqOpen(id,supName){
   card.innerHTML='<div class="api-rfq-h"><h3>'+esc(t('api_rfq'))+' — '+esc(apiName(a))+'</h3><button type="button" onclick="apiRfqClose()" aria-label="'+esc(t('api_close'))+'">×</button></div>'+
    '<div class="api-rfq-b">'+
    '<label class="full">'+esc(t('rfq_to'))+'<select id="rfq-to" onchange="rfqToUpdate()">'+toOpts+'</select></label>'+
-   '<label>'+esc(t('full_name'))+' *<input id="rfq-name" type="text" autocomplete="name" value="'+esc(ACCT&&ACCT.name&&ACCT.email!=='owner (demo)'?ACCT.name:'')+'" /></label>'+
+   '<label>'+esc(t('full_name'))+' *<input id="rfq-name" type="text" autocomplete="name" value="'+esc(ACCT&&ACCT.name?ACCT.name:'')+'" /></label>'+
    '<label>'+esc(t('company'))+' *<input id="rfq-co" type="text" autocomplete="organization" /></label>'+
-   '<label>'+esc(t('email'))+' *<input id="rfq-email" type="email" autocomplete="email" dir="ltr" value="'+esc(ACCT&&ACCT.email&&ACCT.email!=='owner (demo)'?ACCT.email:'')+'" /></label>'+
+   '<label>'+esc(t('email'))+' *<input id="rfq-email" type="email" autocomplete="email" dir="ltr" value="'+esc(ACCT&&ACCT.email?ACCT.email:'')+'" /></label>'+
    '<label>'+esc(t('phone'))+'<input id="rfq-phone" type="tel" autocomplete="tel" dir="ltr" /></label>'+
    '<label>'+esc(t('api_qty'))+'<input id="rfq-qty" type="text" inputmode="numeric" value="1000" /></label>'+
    '<label>'+esc(t('api_unit'))+'<select id="rfq-unit"><option>'+esc(t('api_kg'))+'</option><option>'+esc(t('api_ton'))+'</option></select></label>'+
@@ -4839,8 +4867,11 @@ function renderApprovals(){
 function saveAds(){ if(!window.PM_FB_CONFIG) lsSet('pm_userads',userAds); }
 function sid(a,id){ return String(a.id)===String(id); }
 function approveAd(id){
-  for(var i=0;i<userAds.length;i++) if(sid(userAds[i],id)){ userAds[i].status='published'; verifiedCompanies[normCo(userAds[i].company)]=userAds[i].company;
-    if(BE){ BE.setAdStatus(String(id),'published').then(function(){ return BE.verify(normCo(userAds[i].company),userAds[i].company); }).catch(function(e){ pmWarn('approving an ad',e); }); } }
+  // PHM-043: approving an ad publishes the ad only. It must not verify the typed company name:
+  // verification is a separate admin action on evidence, otherwise anyone can type a real
+  // company's name, get one ad approved, and inherit its verified seal.
+  for(var i=0;i<userAds.length;i++) if(sid(userAds[i],id)){ userAds[i].status='published';
+    if(BE){ BE.setAdStatus(String(id),'published').catch(function(e){ pmWarn('approving an ad',e); }); } }
   renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); saveAds();
 }
 async function rejectAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); } catch(e){ pmWarn('removing an ad',e); pmSay(t('pm_action_failed')); } }
@@ -5008,7 +5039,7 @@ function wireDialog(id){
   d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
   return d;
 }
-var adViewDlg=wireDialog('ad-view-dlg'), cvDlg=wireDialog('cv-dlg'), planLockDlg=wireDialog('plan-lock-dlg'), signinDlg=wireDialog('signin-dlg'), ownerDlg=wireDialog('owner-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), sellDlg=wireDialog('sell-dlg');
+var adViewDlg=wireDialog('ad-view-dlg'), cvDlg=wireDialog('cv-dlg'), planLockDlg=wireDialog('plan-lock-dlg'), signinDlg=wireDialog('signin-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), sellDlg=wireDialog('sell-dlg');
 var JOBCATS=[
   {v:'doctor',en:'Doctor / Pharmacist',ar:'طبيب / صيدلي',de:'Arzt / Apotheker'},
   {v:'technician',en:'Technician',ar:'فني',de:'Techniker'},
@@ -5043,12 +5074,13 @@ function fillJobSelects(){
    the page boots (a staging worker, or a move to a custom domain), with the current host as the
    default so nothing changes for the live site. The trust check on a CV address below still pins the
    worker's own /file/cv/ path, so an override cannot widen what the admin token is sent to. */
-var PM_UPLOAD_HOST=(window.PM_CONFIG&&window.PM_CONFIG.uploadHost)||'https://pharmandi-upload.pharmandi9.workers.dev';
+var PM_TRUSTED_CV_HOST='https://pharmandi-upload.pharmandi9.workers.dev';
+var PM_UPLOAD_HOST=(window.PM_CONFIG&&window.PM_CONFIG.uploadHost)||PM_TRUSTED_CV_HOST;
 var UPLOAD_URL=PM_UPLOAD_HOST;
 // A CV file URL is only trusted when it points at our own worker, under the uploader's own
 // folder. The admin screens fetch it with an admin token, so any other URL would hand that
 // token to whoever wrote it.
-function cvFileUrl(u){ u=String(u||''); return u.indexOf(UPLOAD_URL+'/file/cv/')===0 ? u : ''; }
+function cvFileUrl(u){ u=String(u||''); return u.indexOf(PM_TRUSTED_CV_HOST+'/file/cv/')===0 ? u : ''; }
 // NEW-6 (9 Dec 2026): the worker answers 503 "busy, try again" when too many uploads reserve space
 // at the same moment. That is the worker asking for a moment, not a failure, so the page waits and
 // tries again instead of telling the user the upload failed. Any other refusal carries the worker's
@@ -5298,6 +5330,30 @@ function openBuy(brand, model, url){
   if(hrefOk){ link.href=href; link.style.display='inline-flex'; } else { link.style.display='none'; }
   buyDlg.showModal();
 }
+function openSellerContact(ad){
+  // A marketplace ad's seller is the poster, not a manufacturer: the dialog names the company
+  // and shows the contact the poster put on the ad. An email-shaped contact becomes a mailto
+  // link, a phone-shaped one a tel link; anything else is shown as text, never guessed at.
+  document.getElementById('buy-title').textContent = String(ad.title||'') + ' — ' + String(ad.company||'');
+  var contact=String(ad.contact||'').trim();
+  var srcEl=document.getElementById('buy-src'), srcV=document.getElementById('buy-src-v');
+  if(srcEl){ srcEl.style.display=''; if(srcV) srcV.textContent=contact?(': '+contact):''; }
+  var pEl=document.getElementById('buy-p'), s1=document.getElementById('buy-1');
+  var ar=LANG==='ar';
+  if(pEl){ pEl.removeAttribute('data-i18n'); pEl.textContent=contact
+    ? (ar?'تواصل مع البائع مباشرة بالبيانات اللي حطها في الإعلان:':'Contact the seller directly with the details on the ad:')
+    : (ar?'البائع ما حطش بيانات تواصل في الإعلان ده.':'The seller left no contact details on this ad.'); }
+  if(s1){ s1.removeAttribute('data-i18n'); s1.textContent=contact
+    ? (ar?'ابعت للبائع واذكر اسم الإعلان.':'Message the seller and mention the ad title.')
+    : (ar?'جرّب إعلان تاني أو ارجع بعدين.':'Try another listing, or check back later.'); }
+  var link=document.getElementById('buy-link');
+  var href='';
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) href='mailto:'+contact;
+  else if(/^[+0-9][0-9\s-]{6,}$/.test(contact)) href='tel:'+contact.replace(/[\s-]/g,'');
+  if(href){ link.href=href; link.removeAttribute('data-i18n'); link.textContent=ar?'تواصل مع البائع':'Contact seller'; link.style.display='inline-flex'; }
+  else link.style.display='none';
+  buyDlg.showModal();
+}
 var currentJob=null;
 var apCv=null;
 function fmtSize(n){ return n>=1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(n/1024))+' KB'; }
@@ -5312,10 +5368,19 @@ document.getElementById('ap-cv').addEventListener('change', function(){
   document.getElementById('ap-cv-file').textContent=f.name+' ('+fmtSize(f.size)+')'; document.getElementById('ap-cv-clear').style.display='inline-flex';
 });
 document.getElementById('ap-cv-clear').addEventListener('click', clearApCv);
+function openApplyUser(ad){
+  // A user-posted job ad goes through the same application flow as a seed job. The ad reference
+  // rides inside the job text because the deployed rules' field whitelist for applications has
+  // no adId field yet; adding one is a rules change that ships only with owner approval, and
+  // sending it before then would refuse every application (PHM-056 lesson).
+  var ref=String(ad.id||'').slice(0,40);
+  openApply({title:{en:String(ad.title||''),ar:String(ad.title||'')},co:String(ad.company||''),
+    jobRef:(String(ad.title||'').slice(0,110)+(ref?' [ad:'+ref+']':''))});
+}
 function openApply(job){
   if(!ACCT){ openSignin('signin'); return; }
   currentJob=job;
-  document.getElementById('apply-title').textContent = job.title[LANG] + ' — ' + job.co;
+  document.getElementById('apply-title').textContent = (job.title[LANG]||job.title.en||'') + ' — ' + job.co;
   document.getElementById('apply-done').style.display='none';
   var ai=document.getElementById('apply-intro'); if(ai) ai.style.display='';
   document.getElementById('apply-body').style.display='block';
@@ -5332,7 +5397,7 @@ document.getElementById('apply-form').addEventListener('submit', function(e){
   var m=document.getElementById('apply-done');
   var intro=document.getElementById('apply-intro');
   m.style.display='none'; m.innerHTML='';
-  var rec={job:currentJob?(currentJob.title[LANG]||currentJob.title.en):'',co:currentJob?currentJob.co:'',cv:apCv.name,cvUrl:'',ts:Date.now()};
+  var rec={job:currentJob?(currentJob.jobRef||currentJob.title[LANG]||currentJob.title.en||'').slice(0,160):'',co:currentJob?String(currentJob.co||'').slice(0,160):'',cv:apCv.name,cvUrl:'',ts:Date.now()};
   // The local "My applications" list is written only once the record is accepted, so a refused
   // write never leaves an application in that list which the server does not have.
   var showOk=function(){
@@ -5451,9 +5516,10 @@ function canSeeApis(){ if(SUBS_PAUSED) return true; return myAcct().plan==='plus
 function cvViewer(){
   var a=myAcct();
   // The admin sees the same list a verified company sees, plus the pending and rejected rows.
-  // ownerMode is the site's own admin flag and it is set in exactly two places: BE.isAdmin(uid),
+  // ownerMode is the site's own admin flag and it is set in exactly one place: BE.isAdmin(uid),
   // which is admins/<uid> exists AND the email is verified, the same test the rules' isAdmin()
-  // makes, and the admin passcode sign-in. It never reads the account row's verified field, so an
+  // makes. There is no admin passcode any more (removed 12 Dec 2026). It never reads the account
+  // row's verified field, so an
   // admin does not need to be a verified company. The rules still decide every read, so a
   // non-admin who flipped this flag in the console would get a refused query and no records.
   var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
@@ -5703,7 +5769,7 @@ function cvStatsSync(){
     return BE.setCvStats(counts).then(function(){
       window.CVSTATS_CACHE=Object.keys(counts).map(function(k){ return {id:k,n:counts[k]}; });
       cvStatsRender(); });
-  }).catch(function(){});
+  }).catch(function(e){ pmWarn('saving CV counters',e); });
 }
 function cvStatsRecalc(btn){
   if(btn) btn.disabled=true;
@@ -5763,7 +5829,7 @@ function cvDownload(id){
     BE.token().then(function(tok){ return fetch(url,{headers:tok?{Authorization:'Bearer '+tok}:{}}); })
       .then(function(r){ if(!r.ok) throw 0; return r.blob(); })
       .then(function(bl){ var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=c.cvName||'cv'; a.click(); })
-      .catch(function(){});
+      .catch(function(e){ pmWarn('downloading a CV',e); });
   } else openUrl(url);
 }
 function fillCvSelects(){
@@ -6297,7 +6363,7 @@ document.getElementById('forgot-form').addEventListener('submit',function(e){
   var salt=newSalt();
   sha256(salt+pw).then(function(h){ U[em].salt=salt; U[em].hash=h; lsSet('pm_users',U); document.getElementById('fg-pw').value=''; authMsg('reset_ok',true); setTimeout(function(){ setAuthMode('signin'); authMsg('reset_ok',true); document.getElementById('em').value=em; },300); });
 });
-var _ol=document.getElementById('owner-link'); if(_ol) _ol.addEventListener('click',function(e){ e.preventDefault(); if(BE){ openSignin('signin'); return; } document.getElementById('owner-done').style.display='none'; ownerDlg.showModal(); });
+var _ol=document.getElementById('owner-link'); if(_ol) _ol.addEventListener('click',function(e){ e.preventDefault(); openSignin('signin'); });
 ['profile','reqs','ads','apps'].forEach(function(m){ document.getElementById('acct-'+m).addEventListener('click',function(){ openUserDrawer(m); }); });
 function fmtDate(ts){
   // PH-14 (10 Dec 2026): the CV record carries a Firestore Timestamp, and new Date(timestamp)
@@ -6431,8 +6497,9 @@ function beLoadAds(){
     if(seq!==beLoadSeq) return;
     if(!uidAtStart && ACCT && ACCT.uid) return;
     userAds=r[0]; verifiedCompanies={}; r[1].forEach(function(c){ verifiedCompanies[c.id]=c.name; });
+    if(BE.listCards) BE.listCards().then(function(cards){ (cards||[]).forEach(function(c){ if(c&&c.name&&c.plan) setCompanyPlan(c.name,c.plan); }); renderMarket(); renderJobs(); renderCompanies(); }).catch(function(){});
     renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); refreshAcct();
-  }).catch(function(){});
+  }).catch(function(e){ pmWarn('loading ads',e); });
 }
 // Posting needs a confirmed email (rules: verifiedUser). Say so plainly instead of letting the
 // write fail with a generic error, and offer to send the link again.
@@ -6573,8 +6640,11 @@ function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','
 window.addEventListener('pm-be-ready',beOn);
 if(window.BE) beOn();
 
-/* ================= OWNER (demo) ================= */
-var OWNER_PASS='pharmandi-owner', ownerMode=false;
+/* ================= OWNER ================= */
+/* PHM-013/PHM-026 (12 Dec 2026): the hardcoded demo admin passcode is gone. ownerMode is set
+   only from BE.isAdmin(uid) after a real sign-in (admins/<uid> exists and the email is
+   verified); there is no password for admin mode anywhere in this page. */
+var ownerMode=false;
 var ownerNew={apps:0,reqs:0}, ownerLast={apps:[],reqs:[]};
 function ownerSeenTs(){ return lsGet('pm_owner_seen',0)||0; }
 function ownerCount(){
@@ -6585,7 +6655,7 @@ function ownerCount(){
     ownerNew.apps=r[0].filter(function(x){ return (x.ts||0)>seen; }).length;
     ownerNew.reqs=r[1].filter(function(x){ return (x.ts||0)>seen; }).length;
     updateBell(); var bm=document.getElementById('bell-menu'); if(bm&&bm.classList.contains('open')) renderBellMenu();
-  }).catch(function(){});
+  }).catch(function(e){ pmWarn('loading owner notifications',e); });
 }
 function ownerMarkSeen(){
   var mx=ownerSeenTs(); ownerLast.apps.concat(ownerLast.reqs).forEach(function(x){ if((x.ts||0)>mx) mx=x.ts; });
@@ -6608,13 +6678,13 @@ function renderAdminInbox(){
       return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(a.job||'')+'</h4><p><b>'+esc(a.co||'')+'</b> · '+esc(a.cv||'')+' · '+fmtDate(a.ts)+'</p></div><div class="admin-actions">'+(a.cvUrl?'<button class="btn small" data-cv="'+esc(a.cvUrl)+'">'+t('cv_dl')+'</button>':'')+rmBtn('applications',a.id)+'</div></div>';
     }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
     [].forEach.call(al.querySelectorAll('[data-cv]'),function(btn){ btn.addEventListener('click',function(){ var u=cvFileUrl(this.getAttribute('data-cv')); if(!u) return; BE.token().then(function(tok){ return fetch(u,{headers:tok?{Authorization:'Bearer '+tok}:{}}); }).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(bl){ var a2=document.createElement('a'); a2.href=URL.createObjectURL(bl); a2.download='cv'; a2.click(); }).catch(function(){}); }); });
-  }).catch(function(){});
+  }).catch(function(e){ pmWarn('loading applications',e); });
   BE.listAll('requests').then(function(l){
     document.getElementById('reqs-count').textContent=l.length;
     rl.innerHTML = l.length? l.map(function(r){
       return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+fmtDate(r.ts)+'</h4><p>'+esc((r.items||[]).join(', '))+'</p></div><div class="admin-actions">'+rmBtn('requests',r.id)+'</div></div>';
     }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
-  }).catch(function(){});
+  }).catch(function(e){ pmWarn('loading quote requests',e); });
   var pl=document.getElementById('planreqs-list');
   if(pl){
     BE.listAll('plan_requests').then(function(l){
@@ -6622,7 +6692,7 @@ function renderAdminInbox(){
       pl.innerHTML = l.length? l.map(function(r){
         return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(r.planName||r.plan||'')+'</h4><p><b>'+esc(r.company||'')+'</b> · '+esc(r.name||'')+' · '+fmtDate(r.ts)+'</p><p class="mini">'+esc(r.email||'')+' · '+esc(r.phone||'')+(r.note?' · '+esc(r.note):'')+'</p></div><div class="admin-actions">'+apBtn(r)+rmBtn('plan_requests',r.id)+'</div></div>';
       }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
-    }).catch(function(){});
+    }).catch(function(e){ pmWarn('loading plan requests',e); });
   }
 }
 // Owner decision (10 Dec 2026): a subscription request is approved from this list. The button
@@ -6693,18 +6763,6 @@ var bellW=window.innerWidth; window.addEventListener('resize',function(){ if(win
 function setHeaderOffset(){ var h=document.querySelector('header.top'); if(!h) return; document.documentElement.style.setProperty('--hdr-h',Math.round(h.getBoundingClientRect().height+12)+'px'); }
 setHeaderOffset(); window.addEventListener('resize',setHeaderOffset); window.addEventListener('load',setHeaderOffset);
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setHeaderOffset);
-
-document.getElementById('owner-form').addEventListener('submit', function(e){
-  e.preventDefault();
-  var m=document.getElementById('owner-done'), v=document.getElementById('own-pass').value;
-  m.style.display='block';
-  if(BE) return;
-  if(v!==OWNER_PASS){ m.textContent=t('own_bad'); m.style.color='#b42318'; return; }
-  m.style.color=''; ownerMode=true; document.getElementById('own-pass').value='';
-  ownerDlg.close();
-  showAccount({name:t('own_name'),email:'owner (demo)',initial:'\u2605'}, false);
-  document.getElementById('owner-bell').style.display='inline-flex'; updateBell(); showView();
-});
 
 (function(){ var v=(location.search.match(/menu=([abc])/)||[])[1]; if(v) document.getElementById('acct').setAttribute('data-v',v); })();
 /* ================= INIT ================= */
@@ -6946,13 +7004,13 @@ Object.assign(I18N.ru,{nav_home:"Главная"});
 // ships, with the plan names left untranslated. English and Arabic are set where the rest of
 // their strings live; these ten are added here, after every locale object has been built.
 (function(){
-  var C={"zh": {"p": "添加一次简历。Pharmandi 会在任何公司看到之前审核每一份简历。只有 Premium Plus 公司，以及 Pharmandi 已为其开放的 Premium 公司，才能打开已批准的简历。面向药学、医学、科学、工程、技术、商科毕业生以及任何其他专业。", "lh": "简历仅对 Premium Plus 开放；Premium 公司需由 Pharmandi 为其开放。", "lp": "候选人将简历发送给 Pharmandi，而不是公开的网络。简历列表、联系方式与简历文件均不公开，也不会向其他订阅方案展示。", "st": "已批准。Premium Plus 公司可以打开，Pharmandi 为其开放的 Premium 公司也可以打开。"}, "hi": {"p": "अपना CV एक बार जोड़ें। किसी भी कंपनी के देखने से पहले Pharmandi हर CV की समीक्षा करता है। सिर्फ़ Premium Plus कंपनियाँ, और वे Premium कंपनियाँ जिनके लिए Pharmandi ने इसे खोला है, मंज़ूर किया गया CV खोल सकती हैं। फ़ार्मेसी, मेडिसिन, साइंस, इंजीनियरिंग, टेक्निकल और कॉमर्स ग्रेजुएट्स तथा किसी भी अन्य योग्यता के लिए खुला।", "lh": "CV सिर्फ़ Premium Plus के लिए खुले हैं, और जिन Premium कंपनियों के लिए Pharmandi उन्हें खोलता है उनके लिए।", "lp": "उम्मीदवार अपने CV Pharmandi को भेजते हैं, खुले इंटरनेट पर नहीं। सूची, संपर्क विवरण और CV फ़ाइलें सार्वजनिक नहीं हैं, और दूसरे प्लान को नहीं दिखाई जाती हैं।", "st": "मंज़ूर। Premium Plus कंपनियाँ इसे खोल सकती हैं, और जिन Premium कंपनियों के लिए Pharmandi इसे खोलता है वे भी।"}, "fr": {"p": "Ajoutez votre CV une seule fois. Pharmandi examine chaque CV avant qu'une entreprise puisse le voir. Seules les entreprises Premium Plus, et les entreprises Premium pour lesquelles Pharmandi l'a ouvert, peuvent ouvrir un CV approuvé. Ouvert aux diplômés en pharmacie, médecine, sciences, ingénierie, technique et commerce, et à toute autre qualification.", "lh": "Les CV sont ouverts uniquement pour Premium Plus, et pour les entreprises Premium pour lesquelles Pharmandi les ouvre.", "lp": "Les candidats envoient leur CV à Pharmandi, pas au web ouvert. La liste, les coordonnées et les fichiers de CV ne sont pas publics et ne sont pas montrés aux autres formules.", "st": "Approuvé. Les entreprises Premium Plus peuvent l'ouvrir, et les entreprises Premium pour lesquelles Pharmandi l'ouvre aussi."}, "es": {"p": "Añade tu CV una sola vez. Pharmandi revisa cada CV antes de que cualquier empresa pueda verlo. Solo las empresas Premium Plus, y las empresas Premium para las que Pharmandi lo ha abierto, pueden abrir un CV aprobado. Abierto a titulados en farmacia, medicina, ciencias, ingeniería, técnicos y comercio, y a cualquier otra titulación.", "lh": "Los CV están abiertos solo para Premium Plus, y para las empresas Premium para las que Pharmandi los abre.", "lp": "Los candidatos envían sus CV a Pharmandi, no a la web abierta. La lista, los datos de contacto y los archivos de CV no son públicos y no se muestran a otros planes.", "st": "Aprobado. Las empresas Premium Plus pueden abrirlo, y las empresas Premium para las que Pharmandi lo abre también."}, "tr": {"p": "CV'nizi bir kez ekleyin. Pharmandi her CV'yi herhangi bir şirket görmeden önce inceler. Onaylanmış bir CV'yi yalnızca Premium Plus şirketleri ve Pharmandi'nin kendileri için açtığı Premium şirketleri açabilir. Eczacılık, tıp, fen, mühendislik, teknik ve ticaret mezunları ile diğer tüm niteliklere açıktır.", "lh": "CV'ler yalnızca Premium Plus için ve Pharmandi'nin kendileri için açtığı Premium şirketleri için açıktır.", "lp": "Adaylar CV'lerini açık web'e değil Pharmandi'ye gönderir. Liste, iletişim bilgileri ve CV dosyaları herkese açık değildir ve diğer planlara gösterilmez.", "st": "Onaylandı. Premium Plus şirketleri açabilir; Pharmandi'nin kendileri için açtığı Premium şirketleri de açabilir."}, "ko": {"p": "이력서는 한 번만 등록하세요. Pharmandi는 어떤 회사도 보기 전에 모든 이력서를 검토합니다. 승인된 이력서는 Premium Plus 기업과 Pharmandi가 열어 준 Premium 기업만 열람할 수 있습니다. 약학, 의학, 과학, 공학, 기술, 상경계 졸업생 및 그 밖의 모든 전공에 열려 있습니다.", "lh": "이력서는 Premium Plus 전용이며, Pharmandi가 열어 준 Premium 기업도 열람할 수 있습니다.", "lp": "지원자는 이력서를 공개 웹이 아닌 Pharmandi에 보냅니다. 목록, 연락처, 이력서 파일은 공개되지 않으며 다른 요금제에는 표시되지 않습니다.", "st": "승인되었습니다. Premium Plus 기업과 Pharmandi가 열어 준 Premium 기업이 열람할 수 있습니다."}, "ja": {"p": "履歴書は一度だけ登録してください。Pharmandi はどの企業が見る前にもすべての履歴書を確認します。承認された履歴書を開けるのは、Premium Plus の企業と、Pharmandi が開いた Premium の企業だけです。薬学、医学、理学、工学、技術、商学の卒業生、その他の資格にも開かれています。", "lh": "履歴書は Premium Plus のみ、および Pharmandi が開いた Premium の企業が開けます。", "lp": "候補者は履歴書を公開ウェブではなく Pharmandi に送ります。一覧、連絡先、履歴書ファイルは公開されず、他のプランには表示されません。", "st": "承認済み。Premium Plus の企業と、Pharmandi が開いた Premium の企業が開けます。"}, "ru": {"p": "Добавьте резюме один раз. Pharmandi проверяет каждое резюме, прежде чем его увидит любая компания. Открыть одобренное резюме могут только компании Premium Plus и компании Premium, для которых Pharmandi его открыла. Доступно выпускникам по фармации, медицине, естественным наукам, инженерии, техническим и коммерческим специальностям и любой другой квалификации.", "lh": "Резюме открыты только для Premium Plus и для компаний Premium, которым Pharmandi их открывает.", "lp": "Кандидаты отправляют резюме в Pharmandi, а не в открытый интернет. Список, контактные данные и файлы резюме не публичны и не показываются другим тарифам.", "st": "Одобрено. Компании Premium Plus могут его открыть, а также компании Premium, которым Pharmandi его открывает."}, "de": {"p": "Fügen Sie Ihren Lebenslauf einmal hinzu. Pharmandi prüft jeden Lebenslauf, bevor ihn ein Unternehmen sehen kann. Nur Premium-Plus-Unternehmen und Premium-Unternehmen, für die Pharmandi ihn freigegeben hat, können einen freigegebenen Lebenslauf öffnen. Offen für Absolventen der Pharmazie, Medizin, Naturwissenschaften, Technik, Ingenieurwissenschaften und Wirtschaft sowie jede andere Qualifikation.", "lh": "Lebensläufe sind nur für Premium Plus offen und für Premium-Unternehmen, für die Pharmandi sie freigibt.", "lp": "Bewerber senden ihre Lebensläufe an Pharmandi, nicht an das offene Web. Die Liste, die Kontaktdaten und die Lebenslaufdateien sind nicht öffentlich und werden anderen Tarifen nicht angezeigt.", "st": "Freigegeben. Premium-Plus-Unternehmen können ihn öffnen, und Premium-Unternehmen, für die Pharmandi ihn freigibt."}, "it": {"p": "Aggiungi il tuo CV una sola volta. Pharmandi esamina ogni CV prima che qualsiasi azienda possa vederlo. Solo le aziende Premium Plus, e le aziende Premium per cui Pharmandi lo ha aperto, possono aprire un CV approvato. Aperto a laureati in farmacia, medicina, scienze, ingegneria, tecnico e commercio e a qualsiasi altra qualifica.", "lh": "I CV sono aperti solo per Premium Plus, e per le aziende Premium per cui Pharmandi li apre.", "lp": "I candidati inviano i loro CV a Pharmandi, non al web aperto. L'elenco, i dati di contatto e i file dei CV non sono pubblici e non vengono mostrati agli altri piani.", "st": "Approvato. Le aziende Premium Plus possono aprirlo, e le aziende Premium per cui Pharmandi lo apre."}};
+  var C={"zh": {"p": "添加一次简历。Pharmandi 会在任何公司看到之前审核每一份简历。只有已通过 Pharmandi 验证、且使用 Premium 或 Premium Plus，或已获 Pharmandi 开放简历权限的公司，才能打开已批准的简历。面向药学、医学、科学、工程、技术、商科毕业生以及任何其他专业。", "lh": "简历仅对已验证的 Premium / Premium Plus 公司开放，以及 Pharmandi 已为其开放简历权限的已验证公司。", "lp": "候选人将简历发送给 Pharmandi，而不是公开的网络。简历列表、联系方式与简历文件均不公开，也不会向其他订阅方案展示。", "st": "已批准。已验证的 Premium / Premium Plus 公司可以打开，Pharmandi 已为其开放简历权限的已验证公司也可以打开。"}, "hi": {"p": "अपना CV एक बार जोड़ें। किसी भी कंपनी के देखने से पहले Pharmandi हर CV की समीक्षा करता है। सिर्फ़ वे सत्यापित कंपनियाँ जो Premium या Premium Plus पर हैं, या जिन्हें Pharmandi ने CV एक्सेस दिया है, मंज़ूर किया गया CV खोल सकती हैं। फ़ार्मेसी, मेडिसिन, साइंस, इंजीनियरिंग, टेक्निकल और कॉमर्स ग्रेजुएट्स तथा किसी भी अन्य योग्यता के लिए खुला।", "lh": "CV सिर्फ़ सत्यापित Premium / Premium Plus कंपनियों के लिए खुले हैं, और उन सत्यापित कंपनियों के लिए जिन्हें Pharmandi ने CV एक्सेस दिया है।", "lp": "उम्मीदवार अपने CV Pharmandi को भेजते हैं, खुले इंटरनेट पर नहीं। सूची, संपर्क विवरण और CV फ़ाइलें सार्वजनिक नहीं हैं, और दूसरे प्लान को नहीं दिखाई जाती हैं।", "st": "मंज़ूर। सत्यापित Premium / Premium Plus कंपनियाँ इसे खोल सकती हैं, और वे सत्यापित कंपनियाँ भी जिन्हें Pharmandi ने CV एक्सेस दिया है।"}, "fr": {"p": "Ajoutez votre CV une seule fois. Pharmandi examine chaque CV avant qu'une entreprise puisse le voir. Seules les entreprises vérifiées en Premium ou Premium Plus, ou les entreprises vérifiées auxquelles Pharmandi a donné l'accès aux CV, peuvent ouvrir un CV approuvé. Ouvert aux diplômés en pharmacie, médecine, sciences, ingénierie, technique et commerce, et à toute autre qualification.", "lh": "Les CV sont ouverts uniquement aux entreprises vérifiées Premium / Premium Plus, et aux entreprises vérifiées auxquelles Pharmandi a donné l'accès aux CV.", "lp": "Les candidats envoient leur CV à Pharmandi, pas au web ouvert. La liste, les coordonnées et les fichiers de CV ne sont pas publics et ne sont pas montrés aux autres formules.", "st": "Approuvé. Les entreprises vérifiées Premium / Premium Plus peuvent l'ouvrir, et les entreprises vérifiées auxquelles Pharmandi a donné l'accès aux CV aussi."}, "es": {"p": "Añade tu CV una sola vez. Pharmandi revisa cada CV antes de que cualquier empresa pueda verlo. Solo las empresas verificadas en Premium o Premium Plus, o las empresas verificadas a las que Pharmandi ha dado acceso a los CV, pueden abrir un CV aprobado. Abierto a titulados en farmacia, medicina, ciencias, ingeniería, técnicos y comercio, y a cualquier otra titulación.", "lh": "Los CV están abiertos solo para empresas verificadas Premium / Premium Plus, y para las empresas verificadas a las que Pharmandi ha dado acceso a los CV.", "lp": "Los candidatos envían sus CV a Pharmandi, no a la web abierta. La lista, los datos de contacto y los archivos de CV no son públicos y no se muestran a otros planes.", "st": "Aprobado. Las empresas verificadas Premium / Premium Plus pueden abrirlo, y también las empresas verificadas a las que Pharmandi ha dado acceso a los CV."}, "tr": {"p": "CV'nizi bir kez ekleyin. Pharmandi her CV'yi herhangi bir şirket görmeden önce inceler. Onaylanmış bir CV'yi yalnızca Premium veya Premium Plus'taki doğrulanmış şirketler, ya da Pharmandi'nin CV erişimi verdiği doğrulanmış şirketler açabilir. Eczacılık, tıp, fen, mühendislik, teknik ve ticaret mezunları ile diğer tüm niteliklere açıktır.", "lh": "CV'ler yalnızca doğrulanmış Premium / Premium Plus şirketleri için ve Pharmandi'nin CV erişimi verdiği doğrulanmış şirketler için açıktır.", "lp": "Adaylar CV'lerini açık web'e değil Pharmandi'ye gönderir. Liste, iletişim bilgileri ve CV dosyaları herkese açık değildir ve diğer planlara gösterilmez.", "st": "Onaylandı. Doğrulanmış Premium / Premium Plus şirketleri açabilir; Pharmandi'nin CV erişimi verdiği doğrulanmış şirketler de açabilir."}, "ko": {"p": "이력서는 한 번만 등록하세요. Pharmandi는 어떤 회사도 보기 전에 모든 이력서를 검토합니다. 승인된 이력서는 Premium 또는 Premium Plus를 이용하는 인증 기업과 Pharmandi가 이력서 접근 권한을 부여한 인증 기업만 열람할 수 있습니다. 약학, 의학, 과학, 공학, 기술, 상경계 졸업생 및 그 밖의 모든 전공에 열려 있습니다.", "lh": "이력서는 인증된 Premium / Premium Plus 기업과 Pharmandi가 이력서 접근 권한을 부여한 인증 기업만 열람할 수 있습니다.", "lp": "지원자는 이력서를 공개 웹이 아닌 Pharmandi에 보냅니다. 목록, 연락처, 이력서 파일은 공개되지 않으며 다른 요금제에는 표시되지 않습니다.", "st": "승인되었습니다. 인증된 Premium / Premium Plus 기업과 Pharmandi가 이력서 접근 권한을 부여한 인증 기업이 열람할 수 있습니다."}, "ja": {"p": "履歴書は一度だけ登録してください。Pharmandi はどの企業が見る前にもすべての履歴書を確認します。承認された履歴書を開けるのは、Premium または Premium Plus の認証済み企業と、Pharmandi が履歴書へのアクセスを許可した認証済み企業だけです。薬学、医学、理学、工学、技術、商学の卒業生、その他の資格にも開かれています。", "lh": "履歴書は、認証済みの Premium / Premium Plus 企業と、Pharmandi が履歴書へのアクセスを許可した認証済み企業だけが開けます。", "lp": "候補者は履歴書を公開ウェブではなく Pharmandi に送ります。一覧、連絡先、履歴書ファイルは公開されず、他のプランには表示されません。", "st": "承認済み。認証済みの Premium / Premium Plus 企業と、Pharmandi が履歴書へのアクセスを許可した認証済み企業が開けます。"}, "ru": {"p": "Добавьте резюме один раз. Pharmandi проверяет каждое резюме, прежде чем его увидит любая компания. Открыть одобренное резюме могут только проверенные компании на Premium или Premium Plus, а также проверенные компании, которым Pharmandi дала доступ к резюме. Доступно выпускникам по фармации, медицине, естественным наукам, инженерии, техническим и коммерческим специальностям и любой другой квалификации.", "lh": "Резюме открыты только для проверенных компаний Premium / Premium Plus и для проверенных компаний, которым Pharmandi дала доступ к резюме.", "lp": "Кандидаты отправляют резюме в Pharmandi, а не в открытый интернет. Список, контактные данные и файлы резюме не публичны и не показываются другим тарифам.", "st": "Одобрено. Проверенные компании Premium / Premium Plus могут его открыть, а также проверенные компании, которым Pharmandi дала доступ к резюме."}, "de": {"p": "Fügen Sie Ihren Lebenslauf einmal hinzu. Pharmandi prüft jeden Lebenslauf, bevor ihn ein Unternehmen sehen kann. Nur verifizierte Premium- oder Premium-Plus-Unternehmen und verifizierte Unternehmen, denen Pharmandi den Zugriff auf Lebensläufe freigegeben hat, können einen freigegebenen Lebenslauf öffnen. Offen für Absolventen der Pharmazie, Medizin, Naturwissenschaften, Technik, Ingenieurwissenschaften und Wirtschaft sowie jede andere Qualifikation.", "lh": "Lebensläufe sind nur für verifizierte Premium-/Premium-Plus-Unternehmen offen und für verifizierte Unternehmen, denen Pharmandi den Zugriff freigegeben hat.", "lp": "Bewerber senden ihre Lebensläufe an Pharmandi, nicht an das offene Web. Die Liste, die Kontaktdaten und die Lebenslaufdateien sind nicht öffentlich und werden anderen Tarifen nicht angezeigt.", "st": "Freigegeben. Verifizierte Premium-/Premium-Plus-Unternehmen können ihn öffnen, und verifizierte Unternehmen, denen Pharmandi den Zugriff freigegeben hat."}, "it": {"p": "Aggiungi il tuo CV una sola volta. Pharmandi esamina ogni CV prima che qualsiasi azienda possa vederlo. Solo le aziende verificate in Premium o Premium Plus, e le aziende verificate a cui Pharmandi ha dato accesso ai CV, possono aprire un CV approvato. Aperto a laureati in farmacia, medicina, scienze, ingegneria, tecnico e commercio e a qualsiasi altra qualifica.", "lh": "I CV sono aperti solo per le aziende verificate Premium / Premium Plus, e per le aziende verificate a cui Pharmandi ha dato accesso ai CV.", "lp": "I candidati inviano i loro CV a Pharmandi, non al web aperto. L'elenco, i dati di contatto e i file dei CV non sono pubblici e non vengono mostrati agli altri piani.", "st": "Approvato. Le aziende verificate Premium / Premium Plus possono aprirlo, e anche le aziende verificate a cui Pharmandi ha dato accesso ai CV."}};
   for(var k in C){ if(!I18N[k]) I18N[k]={}; var o=C[k];
     I18N[k].cvs_p=o.p; I18N[k].cvs_lock_h=o.lh; I18N[k].cvs_lock_p=o.lp; I18N[k].cv_st_approved=o.st; }
 })();
 
 (function(){
-  var N={"zh": {"n": "简历不公开。只有 Premium Plus 公司，以及 Pharmandi 为其开放的 Premium 公司，才能打开已批准的简历及其联系方式。在 Pharmandi 批准之前不显示任何内容。", "p": "简历不公开。只有 Premium Plus 公司，以及 Pharmandi 为其开放的 Premium 公司，才能打开已批准的简历及其联系方式。在 Pharmandi 批准之前不显示任何内容。Pharmandi 管理员也可以打开简历以管理网站并删除任何错误内容。"}, "hi": {"n": "CV सार्वजनिक नहीं हैं। सिर्फ़ Premium Plus कंपनियाँ, और वे Premium कंपनियाँ जिनके लिए Pharmandi इन्हें खोलता है, मंज़ूर किया गया CV और उसके संपर्क विवरण खोल सकती हैं। Pharmandi मंज़ूरी देने तक कुछ नहीं दिखाया जाता।", "p": "CV सार्वजनिक नहीं हैं। सिर्फ़ Premium Plus कंपनियाँ, और वे Premium कंपनियाँ जिनके लिए Pharmandi इन्हें खोलता है, मंज़ूर किया गया CV और उसके संपर्क विवरण खोल सकती हैं। Pharmandi मंज़ूरी देने तक कुछ नहीं दिखाया जाता। Pharmandi एडमिन साइट चलाने और गलत सामग्री हटाने के लिए इन्हें खोल सकता है।"}, "fr": {"n": "Les CV ne sont pas publics. Seules les entreprises Premium Plus, et les entreprises Premium pour lesquelles Pharmandi les ouvre, peuvent ouvrir un CV approuvé et ses coordonnées. Rien n'est affiché avant l'approbation de Pharmandi.", "p": "Les CV ne sont pas publics. Seules les entreprises Premium Plus, et les entreprises Premium pour lesquelles Pharmandi les ouvre, peuvent ouvrir un CV approuvé et ses coordonnées. Rien n'est affiché avant l'approbation de Pharmandi. L'administrateur Pharmandi peut aussi les ouvrir pour gérer le site et retirer tout contenu erroné."}, "es": {"n": "Los CV no son públicos. Solo las empresas Premium Plus, y las empresas Premium para las que Pharmandi los abre, pueden abrir un CV aprobado y sus datos de contacto. No se muestra nada hasta que Pharmandi lo apruebe.", "p": "Los CV no son públicos. Solo las empresas Premium Plus, y las empresas Premium para las que Pharmandi los abre, pueden abrir un CV aprobado y sus datos de contacto. No se muestra nada hasta que Pharmandi lo apruebe. El administrador de Pharmandi también puede abrirlos para gestionar el sitio y retirar lo que esté mal."}, "tr": {"n": "CV'ler herkese açık değildir. Onaylanmış bir CV'yi ve iletişim bilgilerini yalnızca Premium Plus şirketleri ve Pharmandi'nin kendileri için açtığı Premium şirketleri açabilir. Pharmandi onaylayana kadar hiçbir şey gösterilmez.", "p": "CV'ler herkese açık değildir. Onaylanmış bir CV'yi ve iletişim bilgilerini yalnızca Premium Plus şirketleri ve Pharmandi'nin kendileri için açtığı Premium şirketleri açabilir. Pharmandi onaylayana kadar hiçbir şey gösterilmez. Pharmandi yöneticisi siteyi yönetmek ve yanlış içeriği kaldırmak için bunları açabilir."}, "ko": {"n": "이력서는 공개되지 않습니다. 승인된 이력서와 연락처는 Premium Plus 기업과 Pharmandi가 열어 준 Premium 기업만 열람할 수 있습니다. Pharmandi가 승인하기 전에는 아무것도 표시되지 않습니다.", "p": "이력서는 공개되지 않습니다. 승인된 이력서와 연락처는 Premium Plus 기업과 Pharmandi가 열어 준 Premium 기업만 열람할 수 있습니다. Pharmandi가 승인하기 전에는 아무것도 표시되지 않습니다. Pharmandi 관리자는 사이트 운영과 잘못된 내용 삭제를 위해 열람할 수 있습니다."}, "ja": {"n": "履歴書は公開されません。承認された履歴書と連絡先を開けるのは、Premium Plus の企業と、Pharmandi が開いた Premium の企業だけです。Pharmandi が承認するまで何も表示されません。", "p": "履歴書は公開されません。承認された履歴書と連絡先を開けるのは、Premium Plus の企業と、Pharmandi が開いた Premium の企業だけです。Pharmandi が承認するまで何も表示されません。Pharmandi の管理者はサイト運営と誤った内容の削除のために開くことができます。"}, "ru": {"n": "Резюме не публичны. Открыть одобренное резюме и контактные данные могут только компании Premium Plus и компании Premium, которым Pharmandi их открывает. Ничего не показывается до одобрения Pharmandi.", "p": "Резюме не публичны. Открыть одобренное резюме и контактные данные могут только компании Premium Plus и компании Premium, которым Pharmandi их открывает. Ничего не показывается до одобрения Pharmandi. Администратор Pharmandi также может открывать их для работы с сайтом и удаления неверных материалов."}, "de": {"n": "Lebensläufe sind nicht öffentlich. Nur Premium-Plus-Unternehmen und Premium-Unternehmen, für die Pharmandi sie freigibt, können einen freigegebenen Lebenslauf und seine Kontaktdaten öffnen. Vor der Freigabe durch Pharmandi wird nichts angezeigt.", "p": "Lebensläufe sind nicht öffentlich. Nur Premium-Plus-Unternehmen und Premium-Unternehmen, für die Pharmandi sie freigibt, können einen freigegebenen Lebenslauf und seine Kontaktdaten öffnen. Vor der Freigabe durch Pharmandi wird nichts angezeigt. Der Pharmandi-Administrator kann sie ebenfalls öffnen, um die Seite zu betreiben und falsche Inhalte zu entfernen."}, "it": {"n": "I CV non sono pubblici. Solo le aziende Premium Plus, e le aziende Premium per cui Pharmandi li apre, possono aprire un CV approvato e i suoi dati di contatto. Nulla viene mostrato prima dell'approvazione di Pharmandi.", "p": "I CV non sono pubblici. Solo le aziende Premium Plus, e le aziende Premium per cui Pharmandi li apre, possono aprire un CV approvato e i suoi dati di contatto. Nulla viene mostrato prima dell'approvazione di Pharmandi. L'amministratore di Pharmandi può aprirli anche per gestire il sito e rimuovere contenuti errati."}};
+  var N={"zh": {"n": "简历不公开。只有已通过 Pharmandi 验证、且使用 Premium 或 Premium Plus，或已获 Pharmandi 开放简历权限的公司，才能打开已批准的简历及其联系方式。在 Pharmandi 批准之前不显示任何内容。", "p": "简历不公开。只有已通过 Pharmandi 验证、且使用 Premium 或 Premium Plus，或已获 Pharmandi 开放简历权限的公司，才能打开已批准的简历及其联系方式。在 Pharmandi 批准之前不显示任何内容。 Pharmandi 管理员也可以打开简历以管理网站并删除任何错误内容。"}, "hi": {"n": "CV सार्वजनिक नहीं हैं। सिर्फ़ वे सत्यापित कंपनियाँ जो Premium या Premium Plus पर हैं, या जिन्हें Pharmandi ने CV एक्सेस दिया है, मंज़ूर किया गया CV और उसके संपर्क विवरण खोल सकती हैं। Pharmandi मंज़ूरी देने तक कुछ नहीं दिखाया जाता।", "p": "CV सार्वजनिक नहीं हैं। सिर्फ़ वे सत्यापित कंपनियाँ जो Premium या Premium Plus पर हैं, या जिन्हें Pharmandi ने CV एक्सेस दिया है, मंज़ूर किया गया CV और उसके संपर्क विवरण खोल सकती हैं। Pharmandi मंज़ूरी देने तक कुछ नहीं दिखाया जाता। Pharmandi एडमिन साइट चलाने और गलत सामग्री हटाने के लिए इन्हें खोल सकता है।"}, "fr": {"n": "Les CV ne sont pas publics. Seules les entreprises vérifiées en Premium ou Premium Plus, ou les entreprises vérifiées auxquelles Pharmandi a donné l'accès aux CV, peuvent ouvrir un CV approuvé et ses coordonnées. Rien n'est affiché avant l'approbation de Pharmandi.", "p": "Les CV ne sont pas publics. Seules les entreprises vérifiées en Premium ou Premium Plus, ou les entreprises vérifiées auxquelles Pharmandi a donné l'accès aux CV, peuvent ouvrir un CV approuvé et ses coordonnées. Rien n'est affiché avant l'approbation de Pharmandi. L'administrateur Pharmandi peut aussi les ouvrir pour gérer le site et retirer tout contenu erroné."}, "es": {"n": "Los CV no son públicos. Solo las empresas verificadas en Premium o Premium Plus, o las empresas verificadas a las que Pharmandi ha dado acceso a los CV, pueden abrir un CV aprobado y sus datos de contacto. No se muestra nada hasta que Pharmandi lo apruebe.", "p": "Los CV no son públicos. Solo las empresas verificadas en Premium o Premium Plus, o las empresas verificadas a las que Pharmandi ha dado acceso a los CV, pueden abrir un CV aprobado y sus datos de contacto. No se muestra nada hasta que Pharmandi lo apruebe. El administrador de Pharmandi también puede abrirlos para gestionar el sitio y retirar lo que esté mal."}, "tr": {"n": "CV'ler herkese açık değildir. Onaylanmış bir CV'yi ve iletişim bilgilerini yalnızca Premium veya Premium Plus'taki doğrulanmış şirketler, ya da Pharmandi'nin CV erişimi verdiği doğrulanmış şirketler açabilir. Pharmandi onaylayana kadar hiçbir şey gösterilmez.", "p": "CV'ler herkese açık değildir. Onaylanmış bir CV'yi ve iletişim bilgilerini yalnızca Premium veya Premium Plus'taki doğrulanmış şirketler, ya da Pharmandi'nin CV erişimi verdiği doğrulanmış şirketler açabilir. Pharmandi onaylayana kadar hiçbir şey gösterilmez. Pharmandi yöneticisi siteyi yönetmek ve yanlış içeriği kaldırmak için bunları açabilir."}, "ko": {"n": "이력서는 공개되지 않습니다. 승인된 이력서와 연락처는 Premium 또는 Premium Plus를 이용하는 인증 기업과 Pharmandi가 이력서 접근 권한을 부여한 인증 기업만 열람할 수 있습니다. Pharmandi가 승인하기 전에는 아무것도 표시되지 않습니다.", "p": "이력서는 공개되지 않습니다. 승인된 이력서와 연락처는 Premium 또는 Premium Plus를 이용하는 인증 기업과 Pharmandi가 이력서 접근 권한을 부여한 인증 기업만 열람할 수 있습니다. Pharmandi가 승인하기 전에는 아무것도 표시되지 않습니다. Pharmandi 관리자는 사이트 운영과 잘못된 내용 삭제를 위해 열람할 수 있습니다."}, "ja": {"n": "履歴書は公開されません。承認された履歴書と連絡先を開けるのは、Premium または Premium Plus の認証済み企業と、Pharmandi が履歴書へのアクセスを許可した認証済み企業だけです。Pharmandi が承認するまで何も表示されません。", "p": "履歴書は公開されません。承認された履歴書と連絡先を開けるのは、Premium または Premium Plus の認証済み企業と、Pharmandi が履歴書へのアクセスを許可した認証済み企業だけです。Pharmandi が承認するまで何も表示されません。 Pharmandi の管理者はサイト運営と誤った内容の削除のために開くことができます。"}, "ru": {"n": "Резюме не публичны. Открыть одобренное резюме и контактные данные могут только проверенные компании на Premium или Premium Plus, а также проверенные компании, которым Pharmandi дала доступ к резюме. Ничего не показывается до одобрения Pharmandi.", "p": "Резюме не публичны. Открыть одобренное резюме и контактные данные могут только проверенные компании на Premium или Premium Plus, а также проверенные компании, которым Pharmandi дала доступ к резюме. Ничего не показывается до одобрения Pharmandi. Администратор Pharmandi также может открывать их для работы с сайтом и удаления неверных материалов."}, "de": {"n": "Lebensläufe sind nicht öffentlich. Nur verifizierte Premium- oder Premium-Plus-Unternehmen und verifizierte Unternehmen, denen Pharmandi den Zugriff auf Lebensläufe freigegeben hat, können einen freigegebenen Lebenslauf und seine Kontaktdaten öffnen. Vor der Freigabe durch Pharmandi wird nichts angezeigt.", "p": "Lebensläufe sind nicht öffentlich. Nur verifizierte Premium- oder Premium-Plus-Unternehmen und verifizierte Unternehmen, denen Pharmandi den Zugriff auf Lebensläufe freigegeben hat, können einen freigegebenen Lebenslauf und seine Kontaktdaten öffnen. Vor der Freigabe durch Pharmandi wird nichts angezeigt. Der Pharmandi-Administrator kann sie ebenfalls öffnen, um die Seite zu betreiben und falsche Inhalte zu entfernen."}, "it": {"n": "I CV non sono pubblici. Solo le aziende verificate in Premium o Premium Plus, e le aziende verificate a cui Pharmandi ha dato accesso ai CV, possono aprire un CV approvato e i suoi dati di contatto. Nulla viene mostrato prima dell'approvazione di Pharmandi.", "p": "I CV non sono pubblici. Solo le aziende verificate in Premium o Premium Plus, e le aziende verificate a cui Pharmandi ha dato accesso ai CV, possono aprire un CV approvato e i suoi dati di contatto. Nulla viene mostrato prima dell'approvazione di Pharmandi. L'amministratore di Pharmandi può aprirli anche per gestire il sito e rimuovere contenuti errati."}};
   for(var k in N){ if(!I18N[k]) I18N[k]={}; I18N[k].cvs_priv=N[k].n; I18N[k].priv_cv_p2=N[k].p; }
 })();
 var lastView=null;
@@ -7176,7 +7234,10 @@ showView();
       // The request and its per-account day counter go in one atomic write, so two requests fired at
       // the same moment cannot both pass the cap the rules enforce.
       var day=pmDayUTC(), ds=pmDayStart(), b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'plan_requests'));
-      b.set(ref, Object.assign({},r,{requesterUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
+      var cap=function(v,n){ return String(v==null?'':v).slice(0,n); };
+      var rr={plan:cap(r.plan,20),planName:cap(r.planName,80),name:cap(r.name,80),company:cap(r.company,160),
+        email:cap(r.email,120),phone:cap(r.phone,40),note:cap(r.note,1000),status:'new'};
+      b.set(ref, Object.assign({},rr,{requesterUid:uid,day:day,dayStart:ds.ts,ts:fs.serverTimestamp()}));
       b.set(fs.doc(db,'counters','planDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       return b.commit().then(function(){ return ref; }); },
     // NEW-9 (9 Dec 2026): a submission that is retried - a flaky connection, a double tap - must not
@@ -7608,7 +7669,6 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   /* Owner 10 Dec 2026: the control is the admin panel's own list/grid toggle, two states only.
      List is one column, grid is the three-column default. An old 2 or 4 in storage reads as grid. */
   var COLS=parseInt(localStorage.getItem('pm_reg_cols')||'3',10); COLS=(COLS===1)?1:3;
-  function esc2(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 
   /* View switcher icons (owner 10 Dec 2026: not the numbers, icons like the list and grid icons the
      admin panel already uses). One rows icon and three column icons, same stroke as the CVs page's
@@ -7630,11 +7690,11 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     var wrap=document.querySelector('#companies .wrap'); if(!wrap) return null;
     var reg=document.getElementById('reg-pane'); if(reg) return reg;
     reg=document.createElement('div'); reg.id='reg-pane';
-    reg.innerHTML='<div class="sec-head"><div><h2 data-i18n="reg_h">'+esc2(t('reg_h'))+'</h2><p data-i18n="reg_p">'+esc2(t('reg_p'))+'</p></div>'+
+    reg.innerHTML='<div class="sec-head"><div><h2 data-i18n="reg_h">'+esc(t('reg_h'))+'</h2><p data-i18n="reg_p">'+esc(t('reg_p'))+'</p></div>'+
       '<div class="reg-views" role="group" aria-label="Layout">'+
-      [1,3].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" title="'+esc2(vlab(n))+'" aria-label="'+esc2(vlab(n))+'">'+vicon(n)+'</button>';}).join('')+
+      [1,3].map(function(n){return '<button type="button" class="reg-v'+(n===COLS?' cur':'')+'" data-cols="'+n+'" title="'+esc(vlab(n))+'" aria-label="'+esc(vlab(n))+'">'+vicon(n)+'</button>';}).join('')+
       '</div></div><div id="reg-grid" class="reg-grid" data-cols="'+COLS+'"></div>'+
-      '<p class="mini" id="reg-empty" style="display:none">'+esc2(t('reg_empty_none'))+'</p>';
+      '<p class="mini" id="reg-empty" style="display:none">'+esc(t('reg_empty_none'))+'</p>';
     wrap.appendChild(reg);
     regTxt();
     reg.querySelectorAll('.reg-v').forEach(function(b){
@@ -7670,15 +7730,15 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
        these labels were hard-coded English. */
     var cvRow=high
       ? '<span class="mlab">'+(plan==='plus'?pick(0,'Premium Plus opens CVs by itself','\u0628\u0631\u064a\u0645\u064a\u0648\u0645 \u0628\u0644\u0633 \u0628\u062a\u0641\u062a\u062d \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0644\u0648\u062d\u062f\u0647\u0627'):pick(0,'Premium opens CVs by itself','\u0628\u0631\u064a\u0645\u064a\u0648\u0645 \u0628\u062a\u0641\u062a\u062d \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0644\u0648\u062d\u062f\u0647\u0627'))+'</span>'
-      : '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?pick(0,'Close CVs','\u0627\u0642\u0641\u0644 \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629'):pick(0,'Open CVs','\u0627\u0641\u062a\u062d \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629'))+'</button>';
+      : '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?pick(0,'Close CVs','\u0627\u0642\u0641\u0644 \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629'):pick(0,'Open CVs','\u0627\u0641\u062a\u062d \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629'))+'</button>';
     return '<div class="reg-menu">'+
       '<div class="mrow"><span class="mlab">'+pick(0,'CV access','\u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629')+'</span><span class="'+(cvs?'ok':'no')+'">'+(cvs?pick(0,'Open','\u0645\u0641\u062a\u0648\u062d'):pick(0,'Closed','\u0645\u0642\u0641\u0648\u0644'))+'</span></div>'+
       '<div class="mrow"><span class="mlab">'+pick(0,'Verification','\u0627\u0644\u062a\u0648\u062b\u064a\u0642')+'</span><span class="'+(a.verified===true?'ok':'no')+'">'+(a.verified===true?pick(0,'Verified','\u0645\u0648\u062b\u0651\u0642\u0629'):pick(0,'Not verified','\u0645\u0634 \u0645\u0648\u062b\u0651\u0642\u0629'))+'</span></div>'+
       '<div class="mrow"><span class="mlab">'+pick(0,'Directory','\u0627\u0644\u062f\u0644\u064a\u0644')+'</span><span class="'+(listed?'ok':'no')+'">'+(listed?pick(0,'Listed','\u0638\u0627\u0647\u0631\u0629 \u0641\u064a \u0627\u0644\u062f\u0644\u064a\u0644'):pick(0,'Not listed','\u0645\u0634 \u0641\u064a \u0627\u0644\u062f\u0644\u064a\u0644'))+'</span></div>'+
-      (susp?'<div class="mrow"><span class="mlab">'+pick(0,'Account','\u0627\u0644\u062d\u0633\u0627\u0628')+'</span><span class="no">'+pick(0,'Suspended','\u0645\u0648\u0642\u0648\u0641\u0629')+(a.suspendReason?' \u00b7 '+esc2(a.suspendReason):'')+'</span></div>':'')+
+      (susp?'<div class="mrow"><span class="mlab">'+pick(0,'Account','\u0627\u0644\u062d\u0633\u0627\u0628')+'</span><span class="no">'+pick(0,'Suspended','\u0645\u0648\u0642\u0648\u0641\u0629')+(a.suspendReason?' \u00b7 '+esc(a.suspendReason):'')+'</span></div>':'')+
       '<div class="mrow" style="margin-top:4px">'+cvRow+'</div>'+
-      '<div class="mrow"><button type="button" class="mbtn" data-list="'+esc2(c.id)+'" data-on="'+(listed?'0':'1')+'">'+(listed?pick(0,'Hide from the directory','\u0634\u064a\u0644\u0647\u0627 \u0645\u0646 \u0627\u0644\u062f\u0644\u064a\u0644'):pick(0,'Show in the directory','\u0627\u0639\u0631\u0636\u0647\u0627 \u0641\u064a \u0627\u0644\u062f\u0644\u064a\u0644'))+'</button></div>'+
-      '<div class="mrow"><button type="button" class="mbtn'+(susp?' off':'')+'" data-susp="'+esc2(c.id)+'" data-v="'+(susp?'1':'0')+'">'+(susp?pick(0,'Restore this company','\u0631\u062c\u0651\u0639 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a'):pick(0,'Suspend this company','\u0623\u0648\u0642\u0641 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a'))+'</button></div>'+
+      '<div class="mrow"><button type="button" class="mbtn" data-list="'+esc(c.id)+'" data-on="'+(listed?'0':'1')+'">'+(listed?pick(0,'Hide from the directory','\u0634\u064a\u0644\u0647\u0627 \u0645\u0646 \u0627\u0644\u062f\u0644\u064a\u0644'):pick(0,'Show in the directory','\u0627\u0639\u0631\u0636\u0647\u0627 \u0641\u064a \u0627\u0644\u062f\u0644\u064a\u0644'))+'</button></div>'+
+      '<div class="mrow"><button type="button" class="mbtn'+(susp?' off':'')+'" data-susp="'+esc(c.id)+'" data-v="'+(susp?'1':'0')+'">'+(susp?pick(0,'Restore this company','\u0631\u062c\u0651\u0639 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a'):pick(0,'Suspend this company','\u0623\u0648\u0642\u0641 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a'))+'</button></div>'+
       '</div>';
   }
   var regUnsub=null, regAdmin=null, regList=null, regFromCache=true, regPainted=false;
@@ -7724,14 +7784,14 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
         // this field yet, so an empty card renders exactly as before, name at the top, no shrink.
         var logo=(c.logoUrl&&!LOGOBAD[c.id])?String(c.logoUrl):'';
         var site=safeSite(c.siteUrl);
-        return '<div class="reg-cell"><article class="reg-card'+(admin?' adm':'')+(logo?' has-logo':'')+'" data-uid="'+esc2(c.id)+'">'+
-          (site?'<a class="reg-hit" href="'+esc2(site)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc2((c.name||'Company'))+' website"></a>':'')+
-          (admin?'<button type="button" class="reg-arrow" data-menu="'+esc2(c.id)+'" aria-label="Company controls">&#9662;</button>':'')+
+        return '<div class="reg-cell"><article class="reg-card'+(admin?' adm':'')+(logo?' has-logo':'')+'" data-uid="'+esc(c.id)+'">'+
+          (site?'<a class="reg-hit" href="'+esc(site)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc((c.name||'Company'))+' website"></a>':'')+
+          (admin?'<button type="button" class="reg-arrow" data-menu="'+esc(c.id)+'" aria-label="Company controls">&#9662;</button>':'')+
           // Owner 10 Dec 2026: the logo row is reserved on every card, empty or not, so every name
           // in a row starts on the same line. An empty slot is blank space, not a frame.
-          '<div class="reg-logoslot">'+(logo?'<img class="reg-logo" src="'+esc2(logo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div>'+
-          '<h3><span class="reg-nm">'+esc2(c.name||'Company')+'</span>'+badge(c.plan)+'</h3>'+
-          (sub?'<span class="reg-sub">'+esc2(sub)+'</span>':'')+(admin&&MENU===c.id?menuHtml(c):'')+'</article></div>';
+          '<div class="reg-logoslot">'+(logo?'<img class="reg-logo" src="'+esc(logo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div>'+
+          '<h3><span class="reg-nm">'+esc(c.name||'Company')+'</span>'+badge(c.plan)+'</h3>'+
+          (sub?'<span class="reg-sub">'+esc(sub)+'</span>':'')+(admin&&MENU===c.id?menuHtml(c):'')+'</article></div>';
       }).join('');
       g.querySelectorAll('.reg-logo').forEach(function(im){
         im.addEventListener('error', function(){ var c=im.closest&&im.closest('.reg-card'); var id=c&&c.getAttribute('data-uid'); if(id){ LOGOBAD[id]=1; render(); } });
@@ -7851,6 +7911,25 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   window.showView=function(){ _sv.apply(null,arguments); if(currentView()==='companies') show(); };
   window.addEventListener('hashchange',function(){ if(currentView()==='companies') show(); });
   setTimeout(function(){ if(currentView()==='companies') show(); },500);
+})();
+</script>
+<script>
+/* 12 Dec 2026 (repair W3): per-field error text for the main forms. Each control points at its own
+   .field-err container with aria-describedby; the browser's own validation message is written
+   there on 'invalid' and cleared once the field is valid again. The native bubble still shows. */
+(function(){
+  function errFor(el){ return el && el.id ? document.getElementById(el.id+'-err') : null; }
+  document.addEventListener('invalid',function(e){
+    var el=e.target, err=errFor(el); if(!err) return;
+    err.textContent=el.validationMessage||'';
+    el.setAttribute('aria-invalid','true');
+  },true);
+  function clear(e){
+    var el=e.target, err=errFor(el); if(!err || !el.checkValidity) return;
+    if(el.checkValidity()){ err.textContent=''; el.removeAttribute('aria-invalid'); }
+  }
+  document.addEventListener('input',clear,true);
+  document.addEventListener('change',clear,true);
 })();
 </script>
 </body>

@@ -44,7 +44,7 @@ const menuHigh = new Function('plan', `return ${menuHighExpr};`);
 const menuCvs = new Function('plan', 'a', `var high=${menuHighExpr}; return ${menuCvsExpr};`);
 // the menu labels itself through pick() now, so the test supplies it: English here.
 const pickEn = (o, en) => en;
-const menu = new Function('ROWS', 'esc2', 'pick', `${menuSrc}\nreturn menuHtml;`);
+const menu = new Function('ROWS', 'esc', 'pick', `${menuSrc}\nreturn menuHtml;`);
 
 const CASES = [
   // plan, grant, viewer opens, directory menu says open

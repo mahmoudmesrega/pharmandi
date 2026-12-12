@@ -1,4 +1,9 @@
 node_modules
 dist
+dist-vite
 firebase/firestore-debug.log
 firebase/*-debug.log
+# PHM-031 (12 Dec 2026): local environment files hold secrets and must never be committed.
+# .env.example, if one is ever added, is the documented template and stays tracked.
+.env*
+!.env.example

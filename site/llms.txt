@@ -1,0 +1,13 @@
+# Pharmandi
+
+> Pharmandi brings the pharmaceutical industry into one place: used production machines and equipment, lab equipment and IPC, supplies and spare parts, APIs and raw materials, companies, jobs and CVs. Prices, where shown, are in USD.
+
+## Pages
+
+- [Home](https://pharmandi.com/): marketplace, production, quality, supplies, companies, jobs, APIs and CVs, in twelve languages.
+- [Medicine data](https://pharmandi.com/medicine-data.html): official medicine lists from EMA, WHO and FDA, each with its source and the day it was taken. English and Arabic.
+
+## Notes
+
+- CVs are not public. Only a verified company on Premium or Premium Plus, or a verified company Pharmandi has given CV access, can open an approved CV.
+- There is no online payment on the site yet; subscriptions are arranged by contacting Pharmandi.
