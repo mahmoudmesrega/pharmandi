@@ -2244,7 +2244,7 @@
   var v=localStorage.getItem('pm_lang'); if(!v) return;
   var c=String(JSON.parse(v)||'');
   if(['zh','hi','fr','es','tr','ko','ja','ru'].indexOf(c)<0) return;
-  document.write('<script src="lang/pack.js"><\/script>');
+  document.write('<script src="lang/pack.js?v=20261212"><\/script>');
 }catch(e){}})();
 </script>
 <script>
@@ -3053,7 +3053,7 @@ function pmLoadPack(){
   if(window.PM_LANG_PACK) return Promise.resolve();
   if(pmPackLoading) return pmPackLoading;
   pmPackLoading=new Promise(function(res,rej){
-    var el=document.createElement('script'); el.src='lang/pack.js'; el.async=true;
+    var el=document.createElement('script'); el.src='lang/pack.js?v=20261212'; el.async=true;
     el.onload=function(){ pmMergePack(); res(); };
     el.onerror=function(){ pmPackLoading=null; rej(new Error('lang-pack')); };
     document.head.appendChild(el);
