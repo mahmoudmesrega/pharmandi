@@ -3031,7 +3031,7 @@ function applyLang(){
 }
 var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
-function langFlag(l){ return '<img class="lflag" src="flags/'+l[2]+'.svg" alt="" width="22" height="16" loading="lazy" decoding="async" />'; }
+function langFlag(l){ return '<img class="lflag" data-src="flags/'+l[2]+'.svg" alt="" width="22" height="16" decoding="async" />'; }
 /* PH-P1: a language whose dictionary is not in the page yet is fetched, then applied. The page stays
    in the language it is already showing while that happens, so a switch never blanks the page. */
 var pmPackLoading=null;
@@ -3058,7 +3058,7 @@ function renderLangDD(){
   var menu=LANGS.map(function(l){ return '<button type="button" data-lang="'+l[0]+'" class="'+(l[0]===LANG?'sel':'')+'">'+langFlag(l)+'<span>'+l[1]+'</span></button>'; }).join('');
   var wasOpen=box.classList.contains('open');
   box.innerHTML='<button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-label="Language: '+cur[1]+'" aria-expanded="'+wasOpen+'"><span class="lbl">'+GLOBE+'<span>'+cur[1]+'</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
-  box.querySelector('.comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); });
+  box.querySelector('.comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); pmFillImgs(box); });
   var bs=box.querySelectorAll('[data-lang]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ pmChooseLang(this.getAttribute('data-lang')); });
 }
@@ -3145,10 +3145,10 @@ function renderCountries(){
   var label = prodCountry==='all' ? t('comp_all') : countryName(cur);
   var lead = prodCountry==='all' ? '' : flagTag(cur.code);
   var menu='<button type="button" data-pc="all" class="'+(prodCountry==='all'?'sel':'')+'">'+t('comp_all')+'</button>';
-  items.forEach(function(c){ menu+='<button type="button" data-pc="'+c.code+'" class="'+(prodCountry===c.code?'sel':'')+'">'+flagTag(c.code)+esc(countryName(c))+'</button>'; });
+  items.forEach(function(c){ menu+='<button type="button" data-pc="'+c.code+'" class="'+(prodCountry===c.code?'sel':'')+'">'+lazyFlag(c.code)+esc(countryName(c))+'</button>'; });
   var wasOpen=box.classList.contains('open');
   box.innerHTML='<button type="button" class="comp-dd-btn" id="prod-dd-btn" aria-haspopup="listbox" aria-expanded="'+wasOpen+'"><span class="lbl">'+lead+esc(label)+'</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
-  document.getElementById('prod-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); });
+  document.getElementById('prod-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); pmFillImgs(box); });
   var bs=box.querySelectorAll('[data-pc]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){
     prodCountry=this.getAttribute('data-pc'); selBrand=0; selBN=''; selProc='all'; box.classList.remove('open'); renderCountries(); renderBrands(); renderModels();
@@ -3331,10 +3331,10 @@ function renderQCCountries(){
   var items=qcCountries(), cur=null; items.forEach(function(c){ if(c.code===qcC) cur=c; });
   var label=qcC==='all'?t('comp_all'):countryName(cur), lead=qcC==='all'?'':flagTag(cur.code);
   var menu='<button type="button" data-qc="all" class="'+(qcC==='all'?'sel':'')+'">'+t('comp_all')+'</button>';
-  items.forEach(function(c){ menu+='<button type="button" data-qc="'+c.code+'" class="'+(qcC===c.code?'sel':'')+'">'+flagTag(c.code)+esc(countryName(c))+'</button>'; });
+  items.forEach(function(c){ menu+='<button type="button" data-qc="'+c.code+'" class="'+(qcC===c.code?'sel':'')+'">'+lazyFlag(c.code)+esc(countryName(c))+'</button>'; });
   var wasOpen=box.classList.contains('open');
   box.innerHTML='<button type="button" class="comp-dd-btn" id="qc-dd-btn" aria-haspopup="listbox" aria-expanded="'+wasOpen+'"><span class="lbl">'+lead+esc(label)+'</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="comp-dd-menu">'+menu+'</div>';
-  document.getElementById('qc-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); });
+  document.getElementById('qc-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); pmFillImgs(box); });
   var bs=box.querySelectorAll('[data-qc]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ qcC=this.getAttribute('data-qc'); qcBN=''; qcProc='all'; box.classList.remove('open'); renderQCCountries(); renderQC(); });
 }
@@ -3665,6 +3665,11 @@ var DIR_COMPANIES = [{"name": "إيبيكو", "en": "EIPICO", "country": "مصر
 var compCountry='all', compQ='';
 function compNorm(x){ return (x||'').toLowerCase(); }
 function flagTag(code){ return '<img src="flags/'+code+'.svg" alt="" loading="lazy" decoding="async" />'; }
+/* PH-P2b (12 Dec 2026): Chrome fetches an image inside a closed dropdown even when it is marked
+   loading="lazy", so every flag in a menu is written with its address in data-src and put into src
+   the moment the menu opens. Nothing inside a closed menu is requested. */
+function lazyFlag(code){ return '<img data-src="flags/'+code+'.svg" alt="" width="22" height="16" decoding="async" />'; }
+function pmFillImgs(root){ var imgs=(root||document).querySelectorAll('img[data-src]'); for(var i=0;i<imgs.length;i++){ if(!imgs[i].getAttribute('src')) imgs[i].setAttribute('src', imgs[i].getAttribute('data-src')); } }
 function renderCompDD(){
   var box=document.getElementById('comp-dd'); if(!box) return;
   var seen=[], items=[], cur=null;
@@ -3672,10 +3677,10 @@ function renderCompDD(){
   var label = compCountry==='all' ? t('comp_all') : ctry(cur);
   var lead = compCountry==='all' ? '' : flagTag(cur.code);
   var menu='<button type="button" data-cc="all" class="'+(compCountry==='all'?'sel':'')+'">'+t('comp_all')+'</button>';
-  items.forEach(function(c){ menu+='<button type="button" data-cc="'+esc(c.countryEn)+'" class="'+(compCountry===c.countryEn?'sel':'')+'">'+flagTag(c.code)+esc(ctry(c))+'</button>'; });
+  items.forEach(function(c){ menu+='<button type="button" data-cc="'+esc(c.countryEn)+'" class="'+(compCountry===c.countryEn?'sel':'')+'">'+lazyFlag(c.code)+esc(ctry(c))+'</button>'; });
   var wasOpen=box.classList.contains('open');
   box.innerHTML='<button type="button" class="comp-dd-btn" id="comp-dd-btn" aria-haspopup="listbox" aria-expanded="'+wasOpen+'"><span class="lbl">'+lead+esc(label)+'</span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
-  document.getElementById('comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); });
+  document.getElementById('comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); pmFillImgs(box); });
   var bs=box.querySelectorAll('[data-cc]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ compCountry=this.getAttribute('data-cc'); box.classList.remove('open'); renderCompanies(); });
 }
