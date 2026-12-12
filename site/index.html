@@ -89,7 +89,7 @@
   /* The ticker stays one thin scrolling line even when the phone asks for reduced motion (the owner asked for a slow scrolling ticker). */
 
   /* ---------- hero ---------- */
-  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);
+  .hero{display:grid;grid-template-columns:1fr;gap:0;
     padding:clamp(28px,5vw,64px) 0 clamp(24px,4vw,48px);align-items:center;position:relative;isolation:isolate}
   .hero::before{content:"";position:absolute;z-index:-1;inset-inline-end:-5%;top:4%;width:47%;height:92%;
     background:#ffffff;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;opacity:.7}
@@ -144,23 +144,44 @@
   .cat-card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--teal-deep)}
   .cat-card p{margin:3px 0 0;color:var(--ink-2);font-size:.9rem;font-weight:600}
 
+  /* 12 Dec 2026: WCAG 2.4.7. The page had focus rings on two elements and none anywhere else, so a
+     keyboard user could not see where they were. One ring everywhere, white inside the navy header so
+     it stays visible on the dark bar. */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #3c41a9;outline-offset:2px}
+  header.top a:focus-visible,header.top button:focus-visible,header.top input:focus-visible,header.top select:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #212263}
+  /* 12 Dec 2026: WCAG 2.5.5 on the small screen. The search, sign-in and footer links sat between 36
+     and 38 px tall, under the 44 px the brief asks for. Nothing about their look changes at desktop
+     widths. */
+  @media (max-width:760px){
+    header.top .btn,header.top .signin-btn,header.top .avatar-chip{min-height:44px;min-width:44px}
+    footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+    header.top nav.main a{display:inline-flex;align-items:center;min-height:44px}
+  }
   /* ---------- tiles ---------- */
   section{padding:clamp(26px,4vw,52px) 0}
   .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
   .sec-head h2{font-size:clamp(1.45rem,2.6vw,2rem);margin:0;font-weight:800;letter-spacing:-.01em}
   .sec-head p{margin:4px 0 0;color:var(--ink-2);max-width:44rem}
-  .tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}
-  .tiles .tile{grid-column:span 2}
-  .tiles .tile:nth-child(5){grid-column:2 / span 2}
+  /* 12 Dec 2026: seven tiles in a four-column grid left the last row with three tiles and a hole, and
+     the old fix nudged the fifth tile one column in so the row sat off-centre. Twelve columns let the
+     first four tiles take three each and the last three take four each, so both rows are full and
+     every tile is the same width as its neighbours in its own row. */
+  .tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .tiles .tile{grid-column:span 3}
+  .tiles .tile:nth-child(n+5){grid-column:span 4}
   .tile{position:relative;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;
     min-height:190px;aspect-ratio:3/2;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
+  /* 11 Dec 2026: the words sit on a photograph. The old wash reached .84 only in the last few pixels
+     and .12 by 60% of the way up, so on a pale picture (a white cleanroom, a white machine) the
+     heading sat on something close to white. The floor is darker and reaches higher, and the words
+     carry a shadow of their own, so contrast holds whatever the picture behind them is. */
   .tile::after{content:"";position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(to top,rgba(4,20,44,.84),rgba(4,20,44,.12) 60%)}
+    background:linear-gradient(to top,rgba(4,20,44,.92) 0%,rgba(4,20,44,.72) 32%,rgba(4,20,44,.28) 62%,rgba(4,20,44,.10) 100%)}
   .tile:hover img{transform:scale(1.05)}
   .tile .t-in{padding:20px 22px}
-  .tile h3,.tile h2{margin:0;font-size:1.5rem;font-weight:800}
-  .tile p{margin:2px 0 0;font-size:.88rem;opacity:.92}
+  .tile h3,.tile h2{margin:0;font-size:1.5rem;font-weight:800;text-shadow:0 1px 3px rgba(2,10,24,.7)}
+  .tile p{margin:2px 0 0;font-size:.92rem;opacity:1;color:#eef2f8;text-shadow:0 1px 2px rgba(2,10,24,.8)}
   .tile.wide{grid-column:span 2}
 
   /* ---------- explorer ---------- */
@@ -1028,7 +1049,7 @@
   @media (max-width:1080px){
     .tiles,.grid4,.brand-grid,.model-grid{grid-template-columns:repeat(2,1fr)}
     .tiles{grid-template-columns:repeat(2,1fr)}
-    .tiles .tile,.tiles .tile:nth-child(5){grid-column:auto}
+    .tiles .tile,.tiles .tile:nth-child(5),.tiles .tile:nth-child(n+5){grid-column:auto}
     .tiles .tile:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 8px)}
     .grid3,.cat-grid{grid-template-columns:repeat(2,1fr)}
     .tile.wide{grid-column:span 2}
@@ -1439,15 +1460,14 @@
 <main id="top">
   <!-- HERO -->
   <div class="wrap">
+    <!-- 11 Dec 2026: the Advertising card stood in the hero with an empty list and a "Coming soon"
+         pill, on every visit. There is no advertising product yet, so the card is gone rather than
+         labelled. The hero is the heading and the line that says what the site actually holds. -->
     <div class="hero">
       <div>
         <h1 data-i18n="hero_h">Everything the pharma industry needs, <em>in one place</em></h1>
+        <p class="lead" data-i18n="hero_p">A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.</p>
       </div>
-      <aside class="closing-panel">
-        <span class="closing-badge"><span data-i18n="ad_pill">Advertising</span></span>
-        <div id="closing-list"></div>
-        <span class="closing-all closing-soon" data-i18n="ad_soon">Coming soon</span>
-      </aside>
     </div>
   </div>
 
@@ -1470,31 +1490,31 @@
     <div class="wrap">
       <div class="tiles">
         <a class="tile" href="#marketplace">
-          <img src="machines/tile-marketplace.webp" width="720" height="480" decoding="async" fetchpriority="high" alt="Used pharmaceutical machines in a factory hall" />
+          <img src="machines/tile-marketplace.webp" srcset="machines/tile-marketplace-400.webp 400w, machines/tile-marketplace.webp 720w" sizes="(max-width:520px) calc(100vw - 32px), (max-width:1100px) calc(50vw - 24px), calc(25vw - 24px)" width="720" height="480" decoding="async" fetchpriority="high" alt="Used pharmaceutical machines in a factory hall" />
           <div class="t-in"><h2 data-i18n="nav_market">Marketplace</h2><p data-i18n="tile_market">Used machines only, priced in USD</p></div>
         </a>
         <a class="tile" href="#production">
-          <img src="machines/tile-production.webp" width="720" height="480" decoding="async" alt="Vial filling line in a pharmaceutical cleanroom" />
+          <img src="machines/tile-production.webp" srcset="machines/tile-production-400.webp 400w, machines/tile-production.webp 720w" sizes="(max-width:520px) calc(100vw - 32px), (max-width:1100px) calc(50vw - 24px), calc(25vw - 24px)" width="720" height="480" decoding="async" alt="Vial filling line in a pharmaceutical cleanroom" />
           <div class="t-in"><h2 data-i18n="nav_production">Production</h2><p data-i18n="tile_production">Lines &amp; machines by country → brand → model</p></div>
         </a>
         <a class="tile" href="#quality">
-          <img src="machines/tile-quality.webp" width="720" height="480" decoding="async" alt="Pharmaceutical laboratory equipment: dissolution tester, balance, tablet press and hardness tester" />
+          <img src="machines/tile-quality.webp" srcset="machines/tile-quality-400.webp 400w, machines/tile-quality.webp 720w" sizes="(max-width:520px) calc(100vw - 32px), (max-width:1100px) calc(50vw - 24px), calc(25vw - 24px)" width="720" height="480" decoding="async" alt="Pharmaceutical laboratory equipment: dissolution tester, balance, tablet press and hardness tester" />
           <div class="t-in"><h2 data-i18n="nav_quality">Quality</h2><p data-i18n="tile_quality">Lab equipment &amp; IPC, in one place</p></div>
         </a>
         <a class="tile" href="#supplies">
-          <img src="machines/tile-supplies.webp" width="720" height="480" decoding="async" alt="Cleanroom wipes handled by an operator in a gown and gloves" />
+          <img src="machines/tile-supplies.webp" srcset="machines/tile-supplies-400.webp 400w, machines/tile-supplies.webp 720w" sizes="(max-width:520px) calc(100vw - 32px), (max-width:1100px) calc(50vw - 24px), calc(25vw - 24px)" width="720" height="480" decoding="async" alt="Cleanroom wipes handled by an operator in a gown and gloves" />
           <div class="t-in"><h2 data-i18n="nav_supplies">Supplies &amp; Parts</h2><p data-i18n="tile_supplies">Wipes, bags, filters, punches &amp; dies</p></div>
         </a>
         <a class="tile" href="#apis">
-          <img src="apis/tile-apis.webp" width="720" height="480" loading="lazy" decoding="async" alt="White powder and granules in glass petri dishes with an amber bottle" />
+          <img src="apis/tile-apis.webp" srcset="apis/tile-apis-400.webp 400w, apis/tile-apis.webp 720w" sizes="(max-width:520px) calc(100vw - 32px), (max-width:1100px) calc(50vw - 24px), calc(25vw - 24px)" width="720" height="480" loading="lazy" decoding="async" alt="White powder and granules in glass petri dishes with an amber bottle" />
           <div class="t-in"><h2 data-i18n="nav_apis">APIs</h2><p data-i18n="tile_apis">Supplier directory — request a quote</p></div>
         </a>
         <a class="tile" href="#companies">
-          <img src="sections/tile-companies.webp" width="720" height="480" loading="lazy" decoding="async" alt="Modern pharmaceutical company building exterior" />
+          <img src="sections/tile-companies.webp" srcset="sections/tile-companies-400.webp 400w, sections/tile-companies.webp 720w" sizes="(max-width:520px) calc(100vw - 32px), (max-width:1100px) calc(50vw - 24px), calc(25vw - 24px)" width="720" height="480" loading="lazy" decoding="async" alt="Modern pharmaceutical company building exterior" />
           <div class="t-in"><h2 data-i18n="nav_companies">Companies</h2><p data-i18n="tile_companies">Browse &amp; learn everything about each company</p></div>
         </a>
         <a class="tile" href="#jobs">
-          <img src="sections/tile-jobs.webp" width="720" height="480" loading="lazy" decoding="async" alt="Team of laboratory scientists at work" />
+          <img src="sections/tile-jobs.webp" srcset="sections/tile-jobs-400.webp 400w, sections/tile-jobs.webp 720w" sizes="(max-width:520px) calc(100vw - 32px), (max-width:1100px) calc(50vw - 24px), calc(25vw - 24px)" width="720" height="480" loading="lazy" decoding="async" alt="Team of laboratory scientists at work" />
           <div class="t-in"><h2 data-i18n="nav_jobs">Jobs</h2><p data-i18n="tile_jobs">Pharmandi's own job board</p></div>
         </a>
       </div>
@@ -1828,9 +1848,13 @@
       <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <br /><small data-i18n="foot_note">Equipment, people and jobs for the pharmaceutical industry.</small>
     </div>
+    <!-- 11 Dec 2026: only pages that exist are linked. Privacy is a real section on this page; the
+         terms, cookie, supplier-verification, disclaimer and company-information pages do not exist
+         yet, and a footer link to a page that is not there is worse than no link. -->
     <nav>
       <a href="#about" data-i18n="about_h">About us</a>
       <a href="#contact" data-i18n="contact_h">Contact us</a>
+      <a href="#privacy" data-i18n="priv_h">Privacy</a>
     </nav>
   </div>
   <div class="wrap foot-bar"><small>&copy; 2026 Pharmandi</small></div>
@@ -2951,7 +2975,10 @@ function applyLang(){
   var els = document.querySelectorAll('[data-i18n]');
   for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-i18n'); if(BE && I18N.en[k+'_be']!==undefined) k=k+'_be'; var v1=I18N[LANG][k]||I18N.en[k]; if(v1) els[i].innerHTML = v1; }
   var ph = document.querySelectorAll('[data-i18n-ph]');
-  for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2) ph[j].setAttribute('placeholder', v2); }
+  for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2){ ph[j].setAttribute('placeholder', v2);
+    /* 12 Dec 2026: a placeholder is not a label. Every search box now carries an aria-label with the
+       same words in the visitor's language, so a screen reader announces what the field is for. */
+    if(!ph[j].getAttribute('aria-label')) ph[j].setAttribute('aria-label', v2); } }
   renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
   renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); cvStatsRender(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderApprovals();
@@ -2977,9 +3004,18 @@ document.addEventListener('click', function(e){ var d=document.getElementById('l
 
 /* ================= TICKER ================= */
 function renderTicker(){
+  /* 11 Dec 2026: this band carried six identical "Coming soon" labels and nothing else, on every
+     page load, directly under the header. A placeholder repeated six times reads as an unfinished
+     site, so the band is taken out of the page until there is a real headline to run in it. Nothing
+     here invents one: TICKER_ITEMS is the only thing that puts the band back, and it is empty. */
+  var items=(window.TICKER_ITEMS||[]);
+  var band=document.querySelector('header.top .ticker');
+  var tt=document.getElementById('ticker-track'); if(!tt) return;
+  if(!items.length){ tt.innerHTML=''; if(band){ band.style.display='none'; band.setAttribute('aria-hidden','true'); } return; }
   var html='';
-  for(var r=0;r<6;r++) html += '<span class="soon">'+t('tick_soon')+'</span>';
-  var tt=document.getElementById('ticker-track'); tt.innerHTML = html;
+  for(var r=0;r<2;r++){ for(var i=0;i<items.length;i++) html += '<span>'+esc(items[i])+'</span>'; }
+  if(band){ band.style.display=''; band.removeAttribute('aria-hidden'); }
+  tt.innerHTML = html;
   /* slow, readable speed: about 45 pixels per second whatever the number of headlines */
   var fit=function(){var h=tt.scrollWidth/2; if(h>0) tt.style.animationDuration=Math.round(h/45)+'s';}; fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); window.addEventListener('load',fit);
 }
