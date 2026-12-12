@@ -144,6 +144,19 @@
   .cat-card h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--teal-deep)}
   .cat-card p{margin:3px 0 0;color:var(--ink-2);font-size:.9rem;font-weight:600}
 
+  /* 12 Dec 2026: WCAG 2.4.7. The page had focus rings on two elements and none anywhere else, so a
+     keyboard user could not see where they were. One ring everywhere, white inside the navy header so
+     it stays visible on the dark bar. */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #3c41a9;outline-offset:2px}
+  header.top a:focus-visible,header.top button:focus-visible,header.top input:focus-visible,header.top select:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #212263}
+  /* 12 Dec 2026: WCAG 2.5.5 on the small screen. The search, sign-in and footer links sat between 36
+     and 38 px tall, under the 44 px the brief asks for. Nothing about their look changes at desktop
+     widths. */
+  @media (max-width:760px){
+    header.top .btn,header.top .signin-btn,header.top .avatar-chip{min-height:44px;min-width:44px}
+    footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+    header.top nav.main a{display:inline-flex;align-items:center;min-height:44px}
+  }
   /* ---------- tiles ---------- */
   section{padding:clamp(26px,4vw,52px) 0}
   .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
@@ -2964,7 +2977,10 @@ function applyLang(){
   var els = document.querySelectorAll('[data-i18n]');
   for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-i18n'); if(BE && I18N.en[k+'_be']!==undefined) k=k+'_be'; var v1=I18N[LANG][k]||I18N.en[k]; if(v1) els[i].innerHTML = v1; }
   var ph = document.querySelectorAll('[data-i18n-ph]');
-  for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2) ph[j].setAttribute('placeholder', v2); }
+  for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2){ ph[j].setAttribute('placeholder', v2);
+    /* 12 Dec 2026: a placeholder is not a label. Every search box now carries an aria-label with the
+       same words in the visitor's language, so a screen reader announces what the field is for. */
+    if(!ph[j].getAttribute('aria-label')) ph[j].setAttribute('aria-label', v2); } }
   renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
   renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
   renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); cvStatsRender(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderApprovals();
