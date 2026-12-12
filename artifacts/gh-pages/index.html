@@ -7243,17 +7243,19 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     var cvs=high||a.cvGrant===true;
     var listed=c.listed===true;
     var susp=a.suspended===true;
+    /* 12 Dec 2026: the card menu speaks the page's language. The admin panel around it already did;
+       these labels were hard-coded English. */
     var cvRow=high
-      ? '<span class="mlab">'+(plan==='plus'?'Premium Plus opens CVs by itself':'Premium opens CVs by itself')+'</span>'
-      : '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?'Close CVs':'Open CVs')+'</button>';
+      ? '<span class="mlab">'+(plan==='plus'?pick(0,'Premium Plus opens CVs by itself','\u0628\u0631\u064a\u0645\u064a\u0648\u0645 \u0628\u0644\u0633 \u0628\u062a\u0641\u062a\u062d \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0644\u0648\u062d\u062f\u0647\u0627'):pick(0,'Premium opens CVs by itself','\u0628\u0631\u064a\u0645\u064a\u0648\u0645 \u0628\u062a\u0641\u062a\u062d \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0644\u0648\u062d\u062f\u0647\u0627'))+'</span>'
+      : '<button type="button" class="mbtn'+(a.cvGrant===true?' off':'')+'" data-cv="'+esc2(c.id)+'" data-v="'+(a.cvGrant===true?'0':'1')+'">'+(a.cvGrant===true?pick(0,'Close CVs','\u0627\u0642\u0641\u0644 \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629'):pick(0,'Open CVs','\u0627\u0641\u062a\u062d \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629'))+'</button>';
     return '<div class="reg-menu">'+
-      '<div class="mrow"><span class="mlab">CV access</span><span class="'+(cvs?'ok':'no')+'">'+(cvs?'Open':'Closed')+'</span></div>'+
-      '<div class="mrow"><span class="mlab">Verification</span><span class="'+(a.verified===true?'ok':'no')+'">'+(a.verified===true?'Verified':'Not verified')+'</span></div>'+
-      '<div class="mrow"><span class="mlab">Directory</span><span class="'+(listed?'ok':'no')+'">'+(listed?'Listed':'Not listed')+'</span></div>'+
-      (susp?'<div class="mrow"><span class="mlab">Account</span><span class="no">Suspended'+(a.suspendReason?' \u00b7 '+esc2(a.suspendReason):'')+'</span></div>':'')+
+      '<div class="mrow"><span class="mlab">'+pick(0,'CV access','\u0627\u0644\u0648\u0635\u0648\u0644 \u0644\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629')+'</span><span class="'+(cvs?'ok':'no')+'">'+(cvs?pick(0,'Open','\u0645\u0641\u062a\u0648\u062d'):pick(0,'Closed','\u0645\u0642\u0641\u0648\u0644'))+'</span></div>'+
+      '<div class="mrow"><span class="mlab">'+pick(0,'Verification','\u0627\u0644\u062a\u0648\u062b\u064a\u0642')+'</span><span class="'+(a.verified===true?'ok':'no')+'">'+(a.verified===true?pick(0,'Verified','\u0645\u0648\u062b\u0651\u0642\u0629'):pick(0,'Not verified','\u0645\u0634 \u0645\u0648\u062b\u0651\u0642\u0629'))+'</span></div>'+
+      '<div class="mrow"><span class="mlab">'+pick(0,'Directory','\u0627\u0644\u062f\u0644\u064a\u0644')+'</span><span class="'+(listed?'ok':'no')+'">'+(listed?pick(0,'Listed','\u0638\u0627\u0647\u0631\u0629 \u0641\u064a \u0627\u0644\u062f\u0644\u064a\u0644'):pick(0,'Not listed','\u0645\u0634 \u0641\u064a \u0627\u0644\u062f\u0644\u064a\u0644'))+'</span></div>'+
+      (susp?'<div class="mrow"><span class="mlab">'+pick(0,'Account','\u0627\u0644\u062d\u0633\u0627\u0628')+'</span><span class="no">'+pick(0,'Suspended','\u0645\u0648\u0642\u0648\u0641\u0629')+(a.suspendReason?' \u00b7 '+esc2(a.suspendReason):'')+'</span></div>':'')+
       '<div class="mrow" style="margin-top:4px">'+cvRow+'</div>'+
-      '<div class="mrow"><button type="button" class="mbtn" data-list="'+esc2(c.id)+'" data-on="'+(listed?'0':'1')+'">'+(listed?'Hide from the directory':'Show in the directory')+'</button></div>'+
-      '<div class="mrow"><button type="button" class="mbtn'+(susp?' off':'')+'" data-susp="'+esc2(c.id)+'" data-v="'+(susp?'0':'1')+'">'+(susp?'Restore this company':'Suspend this company')+'</button></div>'+
+      '<div class="mrow"><button type="button" class="mbtn" data-list="'+esc2(c.id)+'" data-on="'+(listed?'0':'1')+'">'+(listed?pick(0,'Hide from the directory','\u0634\u064a\u0644\u0647\u0627 \u0645\u0646 \u0627\u0644\u062f\u0644\u064a\u0644'):pick(0,'Show in the directory','\u0627\u0639\u0631\u0636\u0647\u0627 \u0641\u064a \u0627\u0644\u062f\u0644\u064a\u0644'))+'</button></div>'+
+      '<div class="mrow"><button type="button" class="mbtn'+(susp?' off':'')+'" data-susp="'+esc2(c.id)+'" data-v="'+(susp?'1':'0')+'">'+(susp?pick(0,'Restore this company','\u0631\u062c\u0651\u0639 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a'):pick(0,'Suspend this company','\u0623\u0648\u0642\u0641 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a'))+'</button></div>'+
       '</div>';
   }
   var regUnsub=null, regAdmin=null, regList=null, regFromCache=true, regPainted=false;
@@ -7337,7 +7339,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       g.querySelectorAll('[data-cv]').forEach(function(b){
         b.addEventListener('click',function(){
           var id=this.getAttribute('data-cv'), v=this.getAttribute('data-v')==='1';
-          if(!armed(this, v?'Open CVs for this company?':'Close CVs for this company?')) return;
+          if(!armed(this, v?pick(0,'Open CVs for this company?','\u0623\u0641\u062a\u062d \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0644\u0644\u0634\u0631\u0643\u0629 \u062f\u064a\u061f'):pick(0,'Close CVs for this company?','\u0623\u0642\u0641\u0644 \u0627\u0644\u0633\u064a\u0631 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0644\u0644\u0634\u0631\u0643\u0629 \u062f\u064a\u061f'))) return;
           b.disabled=true;
           /* Owner decision (10 Dec 2026): the card's plan is the plan the owner approved, so the CV
              button must not copy the account's plan over it. The grant is the only field this writes,
@@ -7360,7 +7362,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
         b.addEventListener('click',function(){
           var id=this.getAttribute('data-susp'), back=this.getAttribute('data-v')==='1';
           if(back){
-            if(!armed(this,'Restore this company?')) return;
+            if(!armed(this,pick(0,'Restore this company?','\u0623\u0631\u062c\u0651\u0639 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a\u061f'))) return;
             b.disabled=true;
             BE.suspend(id,false,'').then(afterWrite(id))
               .then(function(a){ ROWS[id]=a||{}; })
@@ -7368,8 +7370,8 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
               .catch(function(e){ b.disabled=false; alert('Could not restore this company: '+((e&&(e.code||e.message))||e)); });
             return;
           }
-          if(!armed(this,'Suspend this company?')) return;
-          var why=window.prompt('Why is this company being suspended? Up to 200 characters. Only you see this.','');
+          if(!armed(this,pick(0,'Suspend this company?','\u0623\u0648\u0642\u0641 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a\u061f'))) return;
+          var why=window.prompt(pick(0,'Why is this company being suspended? Up to 200 characters. Only you see this.','\u0628\u062a\u0648\u0642\u0641\u0647\u0627 \u0644\u064a\u0647\u061f 200 \u062d\u0631\u0641 \u0628\u0627\u0644\u0643\u062a\u064a\u0631. \u0645\u062d\u062f\u0634 \u0628\u064a\u0634\u0648\u0641 \u0627\u0644\u0633\u0628\u0628 \u063a\u064a\u0631\u0643.'),'');
           if(why===null){ b.removeAttribute('data-armed'); render(); return; }
           b.disabled=true;
           BE.suspend(id,true,String(why||'')).then(afterWrite(id))
@@ -7382,6 +7384,13 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
          column. Pull it back inside the window after it is drawn; it never leaves the screen. */
       var mm=g.querySelector('.reg-menu');
       if(mm){
+        /* 12 Dec 2026: the menu hangs off the card, and on a short card it ran past the bottom edge and
+           over the footer. The card grows to hold it, so the panel always sits on its own card. */
+        var hostCard=mm.closest('.reg-card');
+        if(hostCard){
+          var over=mm.getBoundingClientRect().bottom-hostCard.getBoundingClientRect().bottom;
+          if(over>0) hostCard.style.paddingBottom=(over+14)+'px';
+        }
         var r=mm.getBoundingClientRect();
         if(r.left<8){ mm.style.right='auto'; mm.style.left='0'; r=mm.getBoundingClientRect(); }
         if(r.right>window.innerWidth-8){ mm.style.left='auto'; mm.style.right='0'; }
