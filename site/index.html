@@ -2718,8 +2718,11 @@ var I18N = {
     no_results:'لا توجد نتائج — جرّب اسم ماكينة أو مادة فعالة أو شركة.'}
 };
 
-Object.assign(I18N.en,{closing_h:'Featured used machines',closing_all:'View all machines',shop_h:'Shop by pharma category',tile_fbd:'Fluid Bed Dryers',tile_reactors:'Reactors',tile_lab:'Lab Equipment',machines_word:'machines',items_word:'items',mfr_h:'Top manufacturers on Pharmandi'});
-Object.assign(I18N.ar,{closing_h:'ماكينات مستعملة مميزة',closing_all:'عرض كل الماكينات',shop_h:'تسوّق حسب فئة الأدوية',tile_fbd:'مجففات الطبقة المميعة',tile_reactors:'المفاعلات',tile_lab:'أجهزة المعامل',machines_word:'ماكينة',items_word:'جهاز',mfr_h:'أهم المصنّعين على فارماندي'});
+/* PH-29b (12 Dec 2026): a successful sign-up used to say nothing at all, so a person who did not
+   get the mail was left guessing. These two keys give the confirmation and name the unverified
+   refusal instead of blaming a daily limit. */
+Object.assign(I18N.en,{vfy_signup_sent:'Your account is ready. We sent a confirmation link to this address. If it has not arrived in a few minutes, look in your spam folder, and use the button here to send it again.',vfy_need:'Confirm your email address first. Every posting on Pharmandi needs a confirmed address, and the confirmation email can be sent again from here.',closing_h:'Featured used machines',closing_all:'View all machines',shop_h:'Shop by pharma category',tile_fbd:'Fluid Bed Dryers',tile_reactors:'Reactors',tile_lab:'Lab Equipment',machines_word:'machines',items_word:'items',mfr_h:'Top manufacturers on Pharmandi'});
+Object.assign(I18N.ar,{vfy_signup_sent:'حسابك جاهز. بعتنا لينك تأكيد على العنوان ده. لو مجاش خلال كام دقيقة، بص في السبام واستخدم الزر اللي هنا ليبعتلك واحد تاني.',vfy_need:'أكد بريدك الأول. أي نشر على فارماندي محتاج عنوان متأكد، وتقدر تبعت إيميل التأكيد تاني من هنا.',closing_h:'ماكينات مستعملة مميزة',closing_all:'عرض كل الماكينات',shop_h:'تسوّق حسب فئة الأدوية',tile_fbd:'مجففات الطبقة المميعة',tile_reactors:'المفاعلات',tile_lab:'أجهزة المعامل',machines_word:'ماكينة',items_word:'جهاز',mfr_h:'أهم المصنّعين على فارماندي'});
 Object.assign(I18N.de,{closing_h:'Ausgewählte Gebrauchtmaschinen',closing_all:'Alle Maschinen ansehen',shop_h:'Nach Pharma-Kategorie einkaufen',tile_fbd:'Wirbelschichttrockner',tile_reactors:'Reaktoren',tile_lab:'Laborgeräte',machines_word:'Maschinen',items_word:'Geräte',mfr_h:'Top-Hersteller auf Pharmandi'});
 Object.assign(I18N.en,{tick_soon:'Coming soon'});
 Object.assign(I18N.ar,{tick_soon:'قريبًا'});
@@ -4936,6 +4939,10 @@ function postFailHtml(err){
   if(/need-company/.test(code)) msg=pick(0,'Type the company name on the ad, then send it again. Nothing was saved.','اكتب اسم الشركة على الإعلان وابعته تاني. ماحصلش أي حفظ.','Bitte den Firmennamen in die Anzeige eintragen und erneut senden. Es wurde nichts gespeichert.','Scrivi il nome dell\'azienda nell\'annuncio e invia di nuovo. Non \u00e8 stato salvato nulla.');
   else if(/day-cap/.test(code)) msg=pick(0,'This account has reached the daily limit for ads. Nothing was saved. Try again tomorrow.','الحساب ده وصل للحد اليومي للإعلانات. ماحصلش أي حفظ. جرّب بكرة.','Dieses Konto hat das Tageslimit f\u00fcr Anzeigen erreicht. Es wurde nichts gespeichert.','Questo account ha raggiunto il limite giornaliero di annunci. Non \u00e8 stato salvato nulla.');
   else if(/permission-denied|insufficient/i.test(code)) msg=(function(){
+      /* PH-29b: if this account has not confirmed its address, that is the refusal, not a limit.
+         Saying "daily limit" sends the person to wait for something that will never clear. */
+      if(ACCT && ACCT.verified===false){ try{ vfyState('vfy_need'); }catch(e){}
+        return pick(0,'Confirm your email address first. Every posting on Pharmandi needs a confirmed address, and the confirmation email can be sent again from here.','أكد بريدك الأول. أي نشر على فارماندي محتاج عنوان متأكد، وتقدر تبعت إيميل التأكيد تاني من هنا.','Bestaetige zuerst deine E-Mail-Adresse. Jede Veroeffentlichung braucht eine bestaetigte Adresse.','Conferma prima il tuo indirizzo email. Ogni pubblicazione richiede un indirizzo confermato.'); }
     // PH-16 (10 Dec 2026): rules line 222-227 allow one ad per account per minute, keyed on
     // counters/lastAd_<uid>, and a post inside that minute is refused as permission-denied. The
     // old text said "the site refused the post", which told the poster nothing they could act on.
@@ -6192,6 +6199,7 @@ document.getElementById('email-form').addEventListener('submit',function(e){
       BE.signUp(nm0,em,pw).then(function(r){
         if(r && r.profileErr){ authMsg('acct_profile_fail',false); }
         if(r && r.sendErr){ if(typeof console!=='undefined'&&console.warn) console.warn('verification send failed',r.sendErr&&r.sendErr.code); vfyState('vfy_fail'); }
+        else if(!(r && r.profileErr)){ vfyState('vfy_signup_sent'); }
       }).catch(beErr); }
     else BE.signIn(em,pw).catch(beErr);
     return; }
