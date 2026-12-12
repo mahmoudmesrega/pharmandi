@@ -156,3 +156,43 @@ recorded value` and the check has nothing to compare against. The comparison is 
 starts protecting real dumps the moment the hardened receiver is deployed. Until then a good dump and a
 corrupted one still look the same to the verifier, and the honest status of this item in production is
 "implemented, waiting on his deploy".
+
+## Deployed, 12 December 2026: the receiver is hardened and BACKUP_TOKEN is gone
+
+The owner approved both halves in one message ("deploy the hardened version first and then delete it
+yourself, and make sure everything is fine"), so they were done in that order, each verified before the
+next.
+
+**1. The hardened receiver deployed.** `workers/pharmandi-backup/worker.js` from `main` was deployed to
+`pharmandi-backup-receiver` through the Cloudflare dashboard's quick edit, 2026-12-12T17:25:54Z, version
+`dcf99c05`, active at 100%. The editor held 271 lines with 0 problems reported, and the `/ops` route from
+the new file was visible in it.
+
+**2. Bindings and secrets read back after that deploy**, unchanged: `RETENTION_DAYS` = `30` (plain
+variable), R2 bucket binding `BUCKET` → `pharmandi-backups`, and `BACKUP_TOKEN` still present as a secret
+(expected at this point). Nothing was dropped.
+
+**3. `BACKUP_TOKEN` deleted**, 2026-12-12T17:26:45Z, version `9bdd831a` ("Deleted Secret binding
+BACKUP_TOKEN"), active at 100%. Read back afterwards: `RETENTION_DAYS` and the `BUCKET` binding remain,
+and the only secret is gone. With the branch removed from the code and the value deleted, the static
+token can no longer open the bucket either way.
+
+**4. The pipeline proved with no gap.** `firestore-backup.yml` dispatched with `mode=backup`, run
+[49003837918](https://github.com/mahmoudmesrega/pharmandi/actions/runs/49003837918), success:
+
+- authenticated with the job's GitHub OIDC token only; no static secret exists to use
+- upload accepted with `x-content-sha256`, dump `firestore-2026-12-12T17-27-28-071Z.json.gz`, 5,521 bytes,
+  8 collections, 89 documents, sha256 `102cc400f6ca07336c751bcbfbefb94496875d6268850308f6307c845ab2b3f6`
+- the verifier then logged `backup check: OK` with **no** "the receiver recorded no hash" warning, which is
+  the difference from every run before today: the receiver now stores the hash and the verifier compares
+  it. The check that H6-1 asked for is live.
+
+Rollback if needed: the previous versions `c44a86d2` (the 7 December receiver) and `dcf99c05` (the code
+deploy, with the secret) are both still in the deployments list.
+
+**One honest gap in the evidence.** For the cron Worker, the deployed payload could be read back from the
+API and hashed against the committed file. For this Worker that read is not available through the
+dashboard session (the API content endpoint returns 405 to the dashboard's proxy), so the proof that the
+live code equals the committed file is the editor buffer (271 lines, 0 problems, `/ops` present) plus the
+new behaviour that only the new code has: a stored hash compared on the next run. It is strong, and it is
+not a byte-for-byte readback.
