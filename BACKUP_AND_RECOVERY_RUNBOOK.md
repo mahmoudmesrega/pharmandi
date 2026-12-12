@@ -159,3 +159,35 @@ What it does not prove:
 The same run also showed H6-1 in the live path: the verifier logged `the receiver recorded no hash for
 firestore-2026-12-11T15-17-29-056Z.json.gz, so its bytes were not compared against a recorded value`.
 The deployed receiver does not store a hash; the branch that adds one is waiting on the owner.
+
+## The two days after the dispatch proof: covered, but still not nightly
+
+11 December, after the dispatch:
+
+- 16:29:38Z, event `schedule`, success. This is GitHub's 01:23Z slot delivered 15.1 h late. Dump
+  `firestore-2026-12-11T16-29-49-825Z.json.gz`, 5,367 bytes, 8 collections, 87 documents, sha256
+  `7df465fa0d747f54c0ecff5e21dd32895e12afec4e9952a00c95ceead539ef1c`.
+- 21:21:31Z, event `schedule`, success. This is the 04:41Z watchdog slot delivered 16.7 h late. Its
+  check passed with no failures, which is the growth tolerance merged the same morning doing its job:
+  the same check failed on 10 December for collections that had merely grown.
+
+12 December:
+
+- At the 15:17:12Z tick the Worker saw that 16:29Z dump at 22.8 h, below its 23-hour threshold, so it
+  did not dispatch. Correct by its own rule, and it means the Worker cannot be the thing that makes the
+  backup nightly while GitHub's late runs keep resetting the clock.
+- 15:39:33Z, event `schedule`, success. GitHub's 01:23Z slot delivered 14.3 h late. Dump
+  `firestore-2026-12-12T15-39-46-460Z.json.gz`, 5,451 bytes, 8 collections, 88 documents, sha256
+  `c93ca3135d2ab98c841d8577de0429d02fb9a41dbde115e521c213bf1538adf2`. The verifier read it back and
+  reported `backup check: OK`.
+
+So both days are covered, and the honest reading of the four dumps in four days is that their times are
+15:17Z, 16:29Z, 15:39Z: the backup now lands somewhere in the mid-afternoon UTC, driven by whichever
+trigger happens to fire first, and GitHub's contribution is 14 to 17 hours late every time. That is a
+daily backup, not a nightly one, and no amount of watching will change it while version 7's 23-hour rule
+is the Worker's only clock. Version 8, one dispatch per UTC day at the 02:17Z slot, is written, tested
+(46 checks) and undeployed.
+
+Both days also repeated the H6-1 symptom in the run log: `the receiver recorded no hash for <dump>, so
+its bytes were not compared against a recorded value`. Until the receiver stores a hash, a good dump and
+a corrupted one look the same to the verifier.
