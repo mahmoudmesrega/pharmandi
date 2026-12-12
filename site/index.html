@@ -1352,6 +1352,12 @@
 .cvx-state{font-size:.8rem;font-weight:800}
 .cvx-open{color:#0a7d4f}
 .cvx-closed{color:#a3321f}
+  /* PH-D2 (12 Dec 2026): the one message surface that replaced alert(). Fixed, so it cannot move the
+     layout, and wide enough to read on a phone. */
+  #pm-notice{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:90;max-width:min(560px,92vw);
+    background:#1b2437;color:#fff;border-radius:14px;padding:13px 18px;font-weight:700;font-size:15px;
+    box-shadow:0 12px 30px rgba(0,0,0,.22);text-align:center}
+  #pm-notice[hidden]{display:none}
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -2100,6 +2106,10 @@
 </dialog>
 
 <!-- APPLY -->
+<!-- PH-D2 (12 Dec 2026): the page reported outcomes with alert(), a modal box that blocks the
+     page, cannot be styled, and is announced late or not at all by a screen reader. One polite live
+     region now carries those messages instead. -->
+<div id="pm-notice" role="status" aria-live="polite" hidden></div>
 <dialog id="apply-dlg" aria-labelledby="apply-title">
   <div class="dlg-in" style="position:relative">
     <button class="x" data-close aria-label="Close">×</button>
@@ -4736,8 +4746,8 @@ function approveAd(id){
     if(BE){ BE.setAdStatus(String(id),'published').then(function(){ return BE.verify(normCo(userAds[i].company),userAds[i].company); }).catch(function(e){ pmWarn('approving an ad',e); }); } }
   renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); saveAds();
 }
-async function rejectAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); } catch(e){ alert('Could not remove this ad: '+((e&&(e.code||e.message))||e)); } }
-async function removeUserAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); } catch(e){ alert('Could not remove this ad: '+((e&&(e.code||e.message))||e)); } }
+async function rejectAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); } catch(e){ pmWarn('removing an ad',e); pmSay(t('pm_action_failed')); } }
+async function removeUserAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); } catch(e){ pmWarn('removing an ad',e); pmSay(t('pm_action_failed')); } }
 
 /* ================= DIALOGS ================= */
 function fillAdCompany(id){
@@ -5280,8 +5290,8 @@ var CVSTATS=[
   {v:'commerce',en:'Commerce graduates',ar:'خريجي تجارة'},
   {v:'other',en:'Other qualifications',ar:'تخصصات أخرى'}
 ];
-Object.assign(I18N.en,{cv_remove_file_failed:'Your CV was not removed: its file could not be deleted just now. Try again in a moment.',acct_profile_fail:'Your account was created, but your profile could not be saved. Sign in again and it finishes on its own.',cvs_more:'Show more',cvs_less:'Show less',hr_emails_h:'HR Emails'});
-Object.assign(I18N.ar,{cv_remove_file_failed:'سيرتك ماتشالتش: الملف نفسه ماتمسحش دلوقتي. جرب تاني بعد شوية.',acct_profile_fail:'حسابك اتعمل، بس بروفايلك ماتحفظش. سجل دخول تاني وهو هيكمل لوحده.',cvs_more:'اعرض المزيد',cvs_less:'اعرض أقل',hr_emails_h:'إيميلات الموارد البشرية'});
+Object.assign(I18N.en,{pm_action_failed:'That did not go through. Nothing was changed. Try again, and if it keeps failing tell Pharmandi.',cv_remove_file_failed:'Your CV was not removed: its file could not be deleted just now. Try again in a moment.',acct_profile_fail:'Your account was created, but your profile could not be saved. Sign in again and it finishes on its own.',cvs_more:'Show more',cvs_less:'Show less',hr_emails_h:'HR Emails'});
+Object.assign(I18N.ar,{pm_action_failed:'الحاجة دي ماتمّتش. مفيش حاجة اتغيرت. جرب تاني، ولو فضلت تفشل كلم فارماندي.',cv_remove_file_failed:'سيرتك ماتشالتش: الملف نفسه ماتمسحش دلوقتي. جرب تاني بعد شوية.',acct_profile_fail:'حسابك اتعمل، بس بروفايلك ماتحفظش. سجل دخول تاني وهو هيكمل لوحده.',cvs_more:'اعرض المزيد',cvs_less:'اعرض أقل',hr_emails_h:'إيميلات الموارد البشرية'});
 var CVEXP=[
   {v:'0',en:'Less than 1 year',ar:'أقل من سنة'},
   {v:'1',en:'1-3 years',ar:'من سنة لـ 3 سنين'},
@@ -5413,7 +5423,7 @@ function cvRemove(btn){
     /* PH-09: the record goes only once the file is gone, and a file that will not go is said out loud
        instead of leaving a record behind with nothing behind it, or a file behind with no record. */
     deleteCvFile(cvFileUrl(c.cvUrl||'')).then(function(ok){
-      if(!ok){ renderCvs(); window.alert(t('cv_remove_file_failed')); return null; }
+      if(!ok){ renderCvs(); pmSay(t('cv_remove_file_failed')); return null; }
       return BE.deleteCv(c.id).then(function(){ cvLoad(); });
     }).catch(function(){ renderCvs(); });
     return;
@@ -5449,18 +5459,18 @@ function cvRemoveById(id, btn){
     }).then(function(){
       CVS=CVS.filter(function(x){ return x.id!==id; });
       renderCvAdmin();
-      if(!apps.length){ window.alert(t('cv_remove_done').replace('{name}',who)); return; }
+      if(!apps.length){ pmSay(t('cv_remove_done').replace('{name}',who)); return; }
       var done=0, bad=0;
       return apps.reduce(function(p,a){ return p.then(function(){
         return Promise.resolve(BE.deleteRecord('applications',a.id)).then(function(){ done++; }, function(){ bad++; });
       }); }, Promise.resolve()).then(function(){
-        if(bad) window.alert(t('cv_remove_apps_failed').replace('{name}',who).replace('{bad}',bad).replace('{done}',done));
-        else window.alert(t('cv_remove_done_apps').replace('{name}',who).replace('{n}',done));
+        if(bad) pmSay(t('cv_remove_apps_failed').replace('{name}',who).replace('{bad}',bad).replace('{done}',done));
+        else pmSay(t('cv_remove_done_apps').replace('{name}',who).replace('{n}',done));
       });
     });
   }).catch(function(){
     if(btn) btn.disabled=false;
-    window.alert(t('cv_remove_failed').replace('{name}',who));
+    pmSay(t('cv_remove_failed').replace('{name}',who));
   });
 }
 function renderCvs(){
@@ -5969,6 +5979,15 @@ function tx(k){ return (BE && I18N.en[k+'_be']!==undefined) ? t(k+'_be') : t(k);
    pmWarn names what failed and keeps the detail in the console; nothing internal reaches the screen.
    It is deliberately not used in the catches that are meant to swallow: a browser that refuses
    localStorage in private mode, a feature test, or tearing down a listener that may already be gone. */
+/* Says one thing to the person on screen, in the same words the alert() used. It is not modal, it
+   is announced politely, and it goes away on its own so it cannot pile up. */
+var pmNoticeTimer=null;
+function pmSay(msg){
+  var n=document.getElementById('pm-notice'); if(!n){ if(typeof console!=='undefined'&&console.warn) console.warn('pharmandi: '+msg); return; }
+  n.textContent=String(msg||''); n.hidden=false;
+  if(pmNoticeTimer) clearTimeout(pmNoticeTimer);
+  pmNoticeTimer=setTimeout(function(){ n.hidden=true; n.textContent=''; },9000);
+}
 function pmWarn(where,err){ try{ if(typeof console!=='undefined'&&console.warn) console.warn('pharmandi: '+where+' failed', (err&&(err.code||err.message))||err); }catch(e){} }
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
@@ -6009,7 +6028,7 @@ document.addEventListener('click', function(e){
   if(!BE||!ACCT){ return; }
   rb.disabled=true; rb.textContent=t('ad_renewed');
   BE.renewAd(rb.getAttribute('data-renew')).then(function(){ refreshAcct(); renderMarket(); })
-    .catch(function(){ rb.disabled=false; rb.textContent=t('ad_renew'); window.alert(t('ad_renew_failed')); });
+    .catch(function(){ rb.disabled=false; rb.textContent=t('ad_renew'); pmSay(t('ad_renew_failed')); });
 });
 document.addEventListener('click', function(e){
   var f=e.target.closest&&e.target.closest('[data-fav]'), c=e.target.closest&&e.target.closest('[data-cart]');
@@ -6456,7 +6475,7 @@ document.addEventListener('click',function(e){
     box.innerHTML=box.__rmKeep||'';
   } else if(b.hasAttribute('data-ap-yes')){
     b.disabled=true;
-    Promise.resolve(BE.approvePlanRequest(b.getAttribute('data-ap-yes'),b.getAttribute('data-uid'),b.getAttribute('data-plan'))).then(function(){ renderAdminInbox(); }).catch(function(e2){ box.innerHTML=box.__rmKeep||''; alert(t((e2&&e2.message==='no-card')?'own_ap_nocard':'own_ap_err')); });
+    Promise.resolve(BE.approvePlanRequest(b.getAttribute('data-ap-yes'),b.getAttribute('data-uid'),b.getAttribute('data-plan'))).then(function(){ renderAdminInbox(); }).catch(function(e2){ box.innerHTML=box.__rmKeep||''; pmWarn('approving a subscription request',e2); pmSay(t((e2&&e2.message==='no-card')?'own_ap_nocard':'own_ap_err')); });
   } else {
     b.disabled=true;
     Promise.resolve(BE.deleteRecord(b.getAttribute('data-rm-yes'),b.getAttribute('data-id'))).then(function(){ renderAdminInbox(); }).catch(function(){ box.innerHTML=box.__rmKeep||''; });
@@ -7506,7 +7525,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
           BE.grantCv(id,v).then(afterWrite(id))
             .then(function(a){ ROWS[id]=a||{}; })
             .then(function(){ render(); })
-            .catch(function(e){ b.disabled=false; alert('Could not change CV access: '+((e&&(e.code||e.message))||e)); });
+            .catch(function(e){ b.disabled=false; pmWarn('changing CV access',e); pmSay(t('pm_action_failed')); });
         });
       });
       g.querySelectorAll('[data-list]').forEach(function(b){
@@ -7514,7 +7533,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
           var id=this.getAttribute('data-list'), on=this.getAttribute('data-on')==='1';
           b.disabled=true;
           BE.setListed(id,on).then(function(){ render(); })
-            .catch(function(e){ b.disabled=false; alert('Could not change the directory entry: '+((e&&(e.code||e.message))||e)); });
+            .catch(function(e){ b.disabled=false; pmWarn('changing the directory entry',e); pmSay(t('pm_action_failed')); });
         });
       });
       g.querySelectorAll('[data-susp]').forEach(function(b){
@@ -7526,7 +7545,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
             BE.suspend(id,false,'').then(afterWrite(id))
               .then(function(a){ ROWS[id]=a||{}; })
               .then(function(){ render(); })
-              .catch(function(e){ b.disabled=false; alert('Could not restore this company: '+((e&&(e.code||e.message))||e)); });
+              .catch(function(e){ b.disabled=false; pmWarn('restoring a company',e); pmSay(t('pm_action_failed')); });
             return;
           }
           if(!armed(this,pick(0,'Suspend this company?','\u0623\u0648\u0642\u0641 \u0627\u0644\u0634\u0631\u0643\u0629 \u062f\u064a\u061f'))) return;
@@ -7536,7 +7555,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
           BE.suspend(id,true,String(why||'')).then(afterWrite(id))
             .then(function(a){ ROWS[id]=a||{}; })
             .then(function(){ render(); })
-            .catch(function(e){ b.disabled=false; alert('Could not suspend this company: '+((e&&(e.code||e.message))||e)); });
+            .catch(function(e){ b.disabled=false; pmWarn('suspending a company',e); pmSay(t('pm_action_failed')); });
         });
       });
       /* The card is a box now, so a 240 px menu can hang off the edge of a card in the first or last
