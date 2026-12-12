@@ -38,7 +38,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.mode != 'verify')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: google-github-actions/auth@v2
         id: gcp
@@ -101,7 +101,7 @@ jobs:
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'verify')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: google-github-actions/auth@v2
         id: gcp
