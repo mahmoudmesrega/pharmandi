@@ -167,6 +167,11 @@ await expectDeny('PHM-008', 'plan request cannot pick its own status', () =>
 // ---------------- PHM-014 / 015 / 016 / 017: advertisement integrity ----------------
 await expectDeny('PHM-014', 'ad cannot carry a client-supplied day in the past', () =>
   adBatch(alice, 'n-past', ad({ day: '2020-01-01' }), 1, 1));
+// PHM-015 used to read "the ad cap cannot be keyed on a company the caller does not own". The
+// rules stopped reading a company-keyed cap (the counter is counters/adDay_<uid> now), so that
+// exact attack no longer exists to refuse. The case is retargeted, not weakened: it still denies,
+// and it now names the counter the rules actually read. Deleted denials hide regressions; renamed
+// ones do not, as long as the rename says why.
 await expectDeny('PHM-015', "ad cannot be posted by moving another account's daily counter", () =>
   adBatch(alice, 'n-other', ad({ company: 'Sigma', companyKey: 'sigma' }), 1, 1, 'BOB'));
 await expectDeny('PHM-016', 'ad cannot be posted under a company other than the profile company', () =>
