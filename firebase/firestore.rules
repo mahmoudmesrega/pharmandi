@@ -444,15 +444,20 @@ service cloud.firestore {
         || acctDoc(request.auth.uid).get('suspended', false) != true;
     }
     function cvAccess() {
-      // Owner rule (10 Dec 2026, changed twice that day; this is the current one): Premium and
-      // Premium Plus both open the CVs by themselves. Basic does not, and he opens it per company
-      // with the control in the admin panel, which writes accounts/<uid>.cvGrant. The grant counts
-      // on any row because the admin may set it anywhere; it is harmless on the higher plans. The
-      // badge is a display of the plan, never the access test.
+      // Owner rule (12 Dec 2026, in his words: the yellow or blue badge is the verification):
+      // a company Pharmandi has verified reads the CVs when it is on Premium or Premium Plus, or
+      // when he opens them for it by hand with the control in the admin panel, which writes
+      // accounts/<uid>.cvGrant; the grant counts on any plan, Basic included. A plan alone never
+      // opens a CV, so an unverified company is refused whatever it pays. This is the same test
+      // cvReader() in the upload Worker makes on the CV file.
       return signedIn()
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
         // suspend: a suspended company reads no CVs, whatever its plan or grant says.
         && acctDoc(request.auth.uid).get('suspended', false) != true
+        // 12 Dec 2026, the owner's rule: the badge is the verification. A CV record and the private
+        // contact record behind it open only to a company he has verified, never to a plan alone.
+        // This is the same test cvReader() in the upload Worker already makes on the CV file.
+        && acctDoc(request.auth.uid).get('verified', false) == true
         && (
              acctDoc(request.auth.uid).get('plan', '') == 'premium'
           || acctDoc(request.auth.uid).get('plan', '') == 'plus'
