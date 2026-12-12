@@ -1,13 +1,22 @@
 // PH-33: what a company card may carry, and who may read one.
 //   node /tmp/ph33.mjs <rules file> <port> <label>
+//
+// PH-07 (12 Dec 2026): run with no arguments this test passed --rules=undefined to the emulator, so
+// nothing started, every request failed to connect, and the test still exited 0. It now defaults to
+// the repository's ruleset, takes the jar from PM_FS_JAR, and fails when a row is wrong.
 import { spawn } from 'node:child_process';
-const RULES = process.argv[2];
+import { existsSync } from 'node:fs';
+const RULES = process.argv[2] || new URL('../firebase/firestore.rules', import.meta.url).pathname;
 const PORT = process.argv[3] || '8086';
 const LABEL = process.argv[4] || 'rules';
 const PROJ = 'pharmandi', FS = 'http://127.0.0.1:' + PORT;
 const BASE = `${FS}/v1/projects/${PROJ}/databases/(default)/documents`;
 const doc = `projects/${PROJ}/databases/(default)/documents`;
-const emu = spawn('/usr/bin/java', ['-jar', process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar', '--rules=' + RULES, '--port=' + PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+const JAR = process.env.PM_FS_JAR || process.env.HOME + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar';
+if (!existsSync(RULES)) { console.error('no rules file at ' + RULES); process.exit(2); }
+if (!existsSync(JAR)) { console.error('no Firestore emulator jar at ' + JAR + ' (set PM_FS_JAR)'); process.exit(2); }
+const emu = spawn('/usr/bin/java', ['-jar', JAR, '--rules=' + RULES, '--port=' + PORT, '--host=127.0.0.1'], { stdio: ['ignore', 'pipe', 'pipe'] });
+process.on('exit', () => { try { emu.kill('SIGKILL'); } catch (e) { } });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function ready() { for (let i = 0; i < 90; i++) { try { const r = await fetch(`${BASE}/zz`); if (r.status < 500) return true; } catch (e) { } await sleep(500); } return false; }
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
@@ -25,7 +34,7 @@ async function query(uid, filterField, filterValue) {
   return r.status;
 }
 
-await ready();
+if (!(await ready())) { console.error('the emulator did not come up on ' + FS); emu.kill('SIGKILL'); process.exit(2); }
 await seed('admins/ADM', {});
 await seed('accounts/CO', { plan: 'basic', verified: true, suspended: false, company: 'Listed Co' });
 await seed('accounts/CO2', { plan: 'basic', verified: false, suspended: false, company: 'Unlisted Co' });
@@ -58,4 +67,4 @@ let pass = 0;
 console.log('== ' + LABEL);
 for (const r of rows) { const ok = r.g === r.e; if (ok) pass++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${r.n}  expected ${r.e}  actual ${r.g} (${r.s})`); }
 console.log(`${pass}/${rows.length} passed`);
-process.exit(0);
+process.exit(pass === rows.length ? 0 : 1);
