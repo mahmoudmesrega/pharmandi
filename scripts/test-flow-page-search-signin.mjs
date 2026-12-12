@@ -2,8 +2,8 @@
 /* Section 7 flows that live in the page and need no account: the header search, and the
  * sign-in dialog's signed-out behaviour.
  *
- *   node scripts/test-flow-page-search-signin.mjs              against ./dist
- *   PM_SITE_DIR=/tmp/rep/dist node scripts/test-flow-page-search-signin.mjs
+ *   node scripts/test-flow-page-search-signin.mjs                  against artifacts/gh-pages, the page the site serves
+ *   PM_SITE_DIR=/path/to/built/site node scripts/test-flow-page-search-signin.mjs   against a build
  *
  * What this cannot do, and does not pretend to: a real sign-in, sign-out and email verification
  * need the live Firebase project and a real account. Those are named at the end of the output as
@@ -14,7 +14,9 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 
-const DIR = resolve(process.env.PM_SITE_DIR || 'dist');
+// The page the site actually serves. Defaulting to dist/ was wrong: dist/ is not in the repo, so a
+// fresh clone served nothing and every check failed for the wrong reason.
+const DIR = resolve(process.env.PM_SITE_DIR || 'artifacts/gh-pages');
 const PORT = Number(process.env.PM_PAGE_PORT || 8271);
 const DBG = Number(process.env.PM_PAGE_DEBUG || 9601);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
