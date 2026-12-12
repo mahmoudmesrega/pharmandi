@@ -4733,7 +4733,7 @@ function saveAds(){ if(!window.PM_FB_CONFIG) lsSet('pm_userads',userAds); }
 function sid(a,id){ return String(a.id)===String(id); }
 function approveAd(id){
   for(var i=0;i<userAds.length;i++) if(sid(userAds[i],id)){ userAds[i].status='published'; verifiedCompanies[normCo(userAds[i].company)]=userAds[i].company;
-    if(BE){ BE.setAdStatus(String(id),'published').then(function(){ return BE.verify(normCo(userAds[i].company),userAds[i].company); }).catch(function(){}); } }
+    if(BE){ BE.setAdStatus(String(id),'published').then(function(){ return BE.verify(normCo(userAds[i].company),userAds[i].company); }).catch(function(e){ pmWarn('approving an ad',e); }); } }
   renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); saveAds();
 }
 async function rejectAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); } catch(e){ alert('Could not remove this ad: '+((e&&(e.code||e.message))||e)); } }
@@ -5964,6 +5964,12 @@ function pmDayUTC(){ return new Date().toISOString().slice(0,10); }
 function pmDayStart(){ var d=pmDayUTC(); var ms=Date.UTC(parseInt(d.slice(0,4),10),parseInt(d.slice(5,7),10)-1,parseInt(d.slice(8,10),10)); return {ms:ms,ts:new Date(ms)}; }
 var ACCT=null; var BE=null;
 function tx(k){ return (BE && I18N.en[k+'_be']!==undefined) ? t(k+'_be') : t(k); }
+/* PH-D1 (12 Dec 2026): a failed write or a failed admin action used to disappear into an empty
+   catch block, which is how a refused verification mail and a stranded profile both went unnoticed.
+   pmWarn names what failed and keeps the detail in the console; nothing internal reaches the screen.
+   It is deliberately not used in the catches that are meant to swallow: a browser that refuses
+   localStorage in private mode, a feature test, or tearing down a listener that may already be gone. */
+function pmWarn(where,err){ try{ if(typeof console!=='undefined'&&console.warn) console.warn('pharmandi: '+where+' failed', (err&&(err.code||err.message))||err); }catch(e){} }
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 function acctKey(n){ return (window.PM_FB_CONFIG?'pmfb_':'pm_')+n+'_'+(ACCT?ACCT.email:''); }
@@ -6853,7 +6859,7 @@ showView();
     // the logo go to the card, which is where they belong and where the deployed rules accept them.
     setProfile:function(uid,o){ var prof={name:o.name,phone:o.phone,company:o.company};
       var p=fs.setDoc(fs.doc(db,'users',uid),prof,{merge:true});
-      if(o&&o.company) p.then(function(){ return BE.ensureAccount(uid,o.company); }).then(function(){ return BE.cardFromProfile(uid,o); }).catch(function(){});
+      if(o&&o.company) p.then(function(){ return BE.ensureAccount(uid,o.company); }).then(function(){ return BE.cardFromProfile(uid,o); }).catch(function(e){ pmWarn('setting up the company card',e); });
       return p; },
     cardFromProfile:async function(uid,o){ try{ var ce=document.getElementById('pf-country'), ci=document.getElementById('pf-city');
       var name=(o&&o.company)||'', country=ce?String(ce.value||'').trim():'', city=ci?String(ci.value||'').trim():'';
@@ -6863,7 +6869,7 @@ showView();
       if(logo && logo.indexOf(UPLOAD_URL+'/file/logo/')===0) data.logoUrl=logo;
       var ref=fs.doc(db,'companyCards',String(uid)); var cur=await fs.getDoc(ref);
       if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
-      else { await fs.setDoc(ref,data,{merge:true}); } }catch(e){} },
+      else { await fs.setDoc(ref,data,{merge:true}); } }catch(e){ pmWarn('saving the company card',e); throw e; } },
     // PH-33 (10 Dec 2026): the public directory asks for the cards the admin has listed, so an
     // unlisted card is never sent to a visitor. Sorted here rather than in the query, because a
     // where plus an orderBy on another field would need a composite index.
@@ -6896,7 +6902,7 @@ showView();
       return {rows:rows(snap), last:snap.docs.length?snap.docs[snap.docs.length-1]:null, more:snap.docs.length===(n||AUDIT_PAGE)};
     },
     syncCard:async function(uid){ try{ var a=await fs.getDoc(fs.doc(db,'accounts',String(uid))); if(!a.exists()) return;
-      var ad=a.data(); await fs.setDoc(fs.doc(db,'companyCards',String(uid)),{plan:String(ad.plan||'free'),ts:Date.now()},{merge:true}); }catch(e){} },
+      var ad=a.data(); await fs.setDoc(fs.doc(db,'companyCards',String(uid)),{plan:String(ad.plan||'free'),ts:Date.now()},{merge:true}); }catch(e){ pmWarn('syncing the company card',e); } },
     ensureAccount:async function(uid,company){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); if(!d.exists()) await fs.setDoc(fs.doc(db,'accounts',uid),{plan:'free',verified:false,company:company||'',created:Date.now()}); }catch(e){} },
     getLists:async function(uid){ var d=await fs.getDoc(fs.doc(db,'users',uid,'data','lists')); return d.exists()?d.data():{fav:[],cart:[]}; },
     setLists:function(uid,o){ return fs.setDoc(fs.doc(db,'users',uid,'data','lists'),o); },
@@ -7024,7 +7030,7 @@ showView();
       var uid=auth.currentUser&&auth.currentUser.uid; if(!uid) return;
       var data={actor:uid,action:action,target:String(target||''),before:String(before==null?'':before).slice(0,480),after:String(after==null?'':after).slice(0,480),at:fs.serverTimestamp()};
       var ref=fs.doc(fs.collection(db,'audit'));
-      if(batch) batch.set(ref,data); else fs.setDoc(ref,data).catch(function(){});
+      if(batch) batch.set(ref,data); else fs.setDoc(ref,data).catch(function(e){ pmWarn('writing an audit row',e); });
     },
     setAdStatus:async function(id,st){
       // PHM-029: read the ad first. The pending counter moves only when the ad actually leaves
