@@ -120,3 +120,39 @@ What is still needed to close RES-8:
 2. Confirm one nightly run end to end after the deploy: the upload must be accepted with only the OIDC
    token, and the watchdog must report `backup check: OK`.
 3. Anything that used the static token for manual maintenance now needs a GitHub Actions run instead.
+
+## PH-08, 12 December 2026: the hash is now compared, and the comparison is proved by corruption
+
+Split of the item, because one half is ours and one half is the owner's:
+
+- **Ours, done:** the verifier compares the bytes it downloads against the hash the receiver recorded, and
+  fails the run when they differ. Code in `scripts/lib/backup-checks.mjs` (`compareStoredHash`), called by
+  `scripts/verify-backup.mjs` before the dump is parsed, so a corrupted object never reaches the
+  completeness checks.
+- **His, untouched:** the static `BACKUP_TOKEN` in the deployed receiver. It is removed by deploying the
+  hardened receiver, which is his Cloudflare secret and his word.
+
+**The proof.** `tests/verify-backup-corruption.test.mjs` runs the real `scripts/verify-backup.mjs` as a
+child process against a fake receiver and a fake Firestore on one local HTTP server, with a throwaway RSA
+key and no network. The same dump is served twice and nothing else differs:
+
+- bytes exactly as written, receiver's recorded hash = those bytes -> exit 0, `backup check: OK`.
+- the same dump with one document removed, receiver's recorded hash unchanged -> exit 1:
+
+```
+backup check: FAILED
+  FAIL: the bytes of firestore-2026-12-12T15-39-46-460Z.json.gz hash to 9b4ab941..., but the receiver
+  recorded 7f2ce09c...: the object changed after it was written, or the download was corrupted
+::error::no alert transport is configured ...
+```
+
+- and a third case flips a single byte inside the gzip stream, which also exits 1 with both hashes named.
+
+Three tests, and the suite is 105 with them (102 before). No deploy.
+
+**What this does not yet do in production.** The receiver running today stores no hash at all, so every
+live run logs `the receiver recorded no hash for <dump>, so its bytes were not compared against a
+recorded value` and the check has nothing to compare against. The comparison is armed and tested; it
+starts protecting real dumps the moment the hardened receiver is deployed. Until then a good dump and a
+corrupted one still look the same to the verifier, and the honest status of this item in production is
+"implemented, waiting on his deploy".
