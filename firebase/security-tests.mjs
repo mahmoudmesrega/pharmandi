@@ -94,7 +94,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'counters/pendingGlobal'), { count: 1 });
   await setDoc(doc(db, 'counters/adDay_ALICE'), { count: 0, dayStart: DAY_START });
   await setDoc(doc(db, 'counters/lastAd_acme'), { ts: Timestamp.fromMillis(Date.now() - 3600e3) });
-  await setDoc(doc(db, 'stats/' + DAY), { day: DAY, views: 5, visits: 2, pages: {}, src: {} });
+  await setDoc(doc(db, 'stats/' + DAY), { day: DAY, dayStart: DAY_START, views: 5, visits: 2, pages: {}, src: {} });
   await setDoc(doc(db, 'companies/acme'), { name: 'Acme' });
   await setDoc(doc(db, 'cv_stats/other'), { n: 3 });
 });
@@ -381,6 +381,43 @@ await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is al
   b.set(doc(dave, 'adCounters/n-page'), { uid: 'DAVE', day: DAY });
   b.set(doc(dave, 'audit/a-n-page'), { actor: 'DAVE', action: 'ad.create', target: 'n-page', before: '', after: 'pending', at: serverTimestamp() });
   await b.commit();
+});
+
+/* ---------- the okPlan caps: each case fails if its cap is deleted ---------- */
+const planData = (over = {}) => Object.assign({
+  plan: 'basic', planName: 'Basic', name: 'A Person', company: 'Acme Pharma',
+  email: 'a@example.invalid', phone: '+201000000000', note: '',
+  status: 'new', ts: serverTimestamp(), requesterUid: 'ALICE', day: DAY, dayStart: DAY_START,
+}, over);
+const planBatch = (id, data) => {
+  const b = writeBatch(alice);
+  b.set(doc(alice, 'plan_requests/' + id), data);
+  b.set(doc(alice, 'counters/planDay_ALICE_' + DAY_START.toMillis()), { count: 1 });
+  return b.commit();
+};
+await expectDeny('PH-10', 'a plan request whose plan name runs past 80 characters', () => planBatch('pl-name', planData({ planName: 'x'.repeat(81) })));
+await expectDeny('PH-10', 'a plan request whose email runs past 120 characters', () => planBatch('pl-email', planData({ email: 'a'.repeat(110) + '@example.invalid' })));
+await expectDeny('PH-10', 'a plan request whose phone runs past 40 characters', () => planBatch('pl-phone', planData({ phone: '+2' + '0'.repeat(40) })));
+await expectDeny('PH-10', 'a plan request whose note runs past 1000 characters', () => planBatch('pl-note', planData({ note: 'x'.repeat(1001) })));
+await expectAllow('PH-10', 'a plan request at every limit is accepted', () => planBatch('pl-ok', planData({
+  planName: 'x'.repeat(80), name: 'y'.repeat(80), company: 'z'.repeat(160),
+  email: 'a'.repeat(104) + '@example.invalid', phone: '+2' + '0'.repeat(38), note: 'n'.repeat(1000),
+})));
+
+/* ---------- PH-10: the admin's own visit-counter writes stay inside today ---------- */
+// today's document already exists (seeded with views: 5), so the admin's own write is an update
+await expectAllow('PH-10', "the admin can add one view to today", async () => {
+  await updateDoc(doc(admin, 'stats/' + DAY), { views: 6, dayStart: DAY_START });
+});
+await expectAllow('PH-10', "the admin can add a second view to today", async () => {
+  await updateDoc(doc(admin, 'stats/' + DAY), { views: 7, dayStart: DAY_START });
+});
+const YDAY2 = new Date(Date.parse(DAY + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
+await expectDeny('PH-10', 'even the admin cannot write a visit counter for another day', async () => {
+  await setDoc(doc(admin, 'stats/' + YDAY2), { day: YDAY2, dayStart: dayStartFor(YDAY2), views: 1, visits: 1, pages: {}, src: {} });
+});
+await expectDeny('PH-10', 'the admin cannot move the day window of the counter', async () => {
+  await updateDoc(doc(admin, 'stats/' + DAY), { dayStart: Timestamp.fromMillis(DAY_START.toMillis() - 86400000), views: 8 });
 });
 
 await env.cleanup();

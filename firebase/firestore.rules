@@ -362,6 +362,12 @@ service cloud.firestore {
       function okPlan(d) {
         return d.keys().hasOnly(['plan','planName','name','company','email','phone','note','status','ts','requesterUid','day','dayStart'])
           && d.plan in ['basic','premium','plus']
+          && d.planName is string && d.planName.size() <= 80
+          && d.name is string && d.name.size() <= 80
+          && d.company is string && d.company.size() <= 160
+          && d.email is string && d.email.size() <= 120
+          && d.phone is string && d.phone.size() <= 40
+          && d.note is string && d.note.size() <= 1000
           && d.status == 'new'
           && d.requesterUid == request.auth.uid
           && d.ts == request.time;
@@ -377,9 +383,11 @@ service cloud.firestore {
     // personal data is stored.
     match /stats/{day} {
       function okShape(d) {
-        return d.keys().hasOnly(['day','views','visits','pages','src'])
+        return d.keys().hasOnly(['day','dayStart','views','visits','pages','src'])
           && d.day == day
           && day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && d.dayStart is timestamp
+          && d.dayStart.toMillis() % 86400000 == 0
           && d.pages.keys().size() <= 40
           && d.get('src', {}).keys().size() <= 60;
       }
@@ -389,12 +397,18 @@ service cloud.firestore {
          which let one account invent a history for any day id it liked. Writing is the admin's alone
          now, and the shape and counter checks below are unchanged for it. Re-opening the public
          counter means restoring the signedIn() writer here and the day it may write. */
+      function inItsDay(d) {
+        return request.time >= d.dayStart && request.time < d.dayStart + duration.value(24, 'h');
+      }
       allow create: if isAdmin()
         && okShape(request.resource.data)
+        && inItsDay(request.resource.data)
         && request.resource.data.views == 1
         && request.resource.data.visits in [0, 1];
       allow update: if isAdmin()
         && okShape(request.resource.data)
+        && inItsDay(request.resource.data)
+        && request.resource.data.dayStart == resource.data.dayStart
         && request.resource.data.views == resource.data.views + 1
         && request.resource.data.visits in [resource.data.visits, resource.data.visits + 1];
       allow delete: if false;
