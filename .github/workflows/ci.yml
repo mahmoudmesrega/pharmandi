@@ -97,3 +97,20 @@ jobs:
       # decided before a token is minted, so this is a fast and complete test of the safety rails.
       - name: Run the backup and restore tests
         run: node --test tests/*.test.mjs
+
+  behaviour-suite:
+    name: Behaviour suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Warm the Firestore emulator jar
+        run: npx --yes firebase-tools@13.35.1 emulators:exec --only firestore --project demo-pharmandi --config firebase/firebase.json 'echo warm'
+      - name: Run the behaviour suite
+        run: node scripts/run-behaviour-suite.mjs --timeout=240
