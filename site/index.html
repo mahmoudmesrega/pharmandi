@@ -6499,7 +6499,12 @@ function vfyRoute(){
   var h=(location.hash||'').replace(/^#/,'');
   if(h==='verify'){ vfyState(''); return; }
   if(h!=='verified') return;
-  if(!BE || !BE.uid || !BE.uid()){ vfyState(''); return; }
+  /* PH-39 (12 Dec 2026): this used to open the verify dialog the moment the address said #verified,
+     before the account was known - and the account Firebase hands over on that landing still carries
+     the state it had before the person clicked the link. Someone who had just confirmed was told they
+     had not, and was offered another link. Nothing opens now until the account is read back from the
+     server, which onBeAuth does and then calls this again. */
+  if(!BE || !BE.uid || !BE.uid()) return;
   vfyState('');
   BE.reloadUser().then(function(r){
     if(r && r.emailVerified){ if(ACCT) ACCT.verified=true; return BE.freshToken().then(function(){ return 'ok'; }); }
@@ -6510,6 +6515,10 @@ function vfyRoute(){
       vfyState('');
       var x=document.getElementById('vfy-done'); if(x){ x.textContent=t('vfy_ok'); x.style.display='block'; }
       var rs=document.getElementById('vfy-resend'); if(rs) rs.style.display='none';
+      /* PH-39: a dialog opened before the account was read back is closed here. Its heading is
+         "Verify your email first", so leaving it up after a confirmed address is the same wrong
+         message in a different place. */
+      var vd=document.getElementById('vfy-dlg'); if(vd && vd.open){ try{ vd.close(); }catch(e){} }
     } else { vfyState('vfy_exp'); }
   }).catch(function(){ vfyState('vfy_exp'); });
 }
@@ -6527,7 +6536,20 @@ function onBeAuth(u){
   if(!u){ ownerMode=false; if(ACCT) uiSignOut(); beLoadAds(); return; }
   var nm=u.displayName||nameFromEmail(u.email);
   signinDlg.close(); ACCT={name:nm,email:(u.email||'').toLowerCase(),uid:u.uid,verified:(u.emailVerified===true)}; showAccount(ACCT,false);
-  Promise.all([BE.getProfile(u.uid),BE.getLists(u.uid),BE.listMine('requests','requesterUid',u.uid),BE.listMine('applications','applicantUid',u.uid),BE.isAdmin(u.uid),BE.myCompany(u.uid)]).then(function(r){
+  /* PH-39 (12 Dec 2026): the user object handed over here is the one Firebase cached before the person
+     clicked the confirmation link, so it still says unverified after they have confirmed. The account is
+     read back from the server and the token refreshed before the page decides anything on it - the CV
+     gate, the posting gate and the verify dialog all read ACCT.verified, so one stale value sent a
+     person who had just confirmed straight back to "confirm your email first". */
+  var verifyRefresh = (ACCT.verified || !BE.reloadUser) ? Promise.resolve(ACCT.verified === true) : BE.reloadUser().then(function(r){
+    if(r && r.emailVerified){
+      ACCT.verified=true; showAccount(ACCT,false);
+      try{ var vd2=document.getElementById('vfy-dlg'); if(vd2 && vd2.open) vd2.close(); }catch(e){}
+      return BE.freshToken().then(function(){ return true; },function(){ return true; });
+    }
+    return false;
+  },function(){ return false; });
+  verifyRefresh.then(function(){ return Promise.all([BE.getProfile(u.uid),BE.getLists(u.uid),BE.listMine('requests','requesterUid',u.uid),BE.listMine('applications','applicantUid',u.uid),BE.isAdmin(u.uid),BE.myCompany(u.uid)]); }).then(function(r){
     /* PH-32 (12 Dec 2026): an account whose profile write failed at sign-up, or a Google account that
        arrived without one, gets it here, on the next sign-in, and the page reads it back as if it had
        been there all along. A profile that exists is left alone. */
@@ -6543,7 +6565,7 @@ function onBeAuth(u){
     if(ownerMode){ document.getElementById('owner-bell').style.display='inline-flex'; }
     showView(); ownerCount();
     return beLoadAds();
-  }).then(function(){ refreshAcct(); refreshCards(); if(window.updateBell) updateBell(); if(window.cvLoad) cvLoad(); }).catch(function(){});
+  }).then(function(){ refreshAcct(); refreshCards(); if(window.updateBell) updateBell(); if(window.cvLoad) cvLoad(); try{ vfyRoute(); }catch(e){} }).catch(function(){});
 }
 
 /* ===== Visit counting removed on his instruction (2026-12-07): the site does not count or show visits. ===== */
@@ -6971,6 +6993,11 @@ function showView(){
   var v=currentView();
   vfyRoute();
   var no=document.getElementById('nav-owner'); if(no) no.style.display=ownerMode?'':'none';
+  /* PH-31 (12 Dec 2026): the Admin link was hidden from a non-admin but the route was not, so anyone
+     who typed #owner had the panel rendered for them - empty, but on screen, and it ran the admin
+     inbox, the approvals and the audit log against their own account. The view is gated here too and
+     the address is put back to the home page. */
+  if(v==='owner' && !ownerMode){ try{ location.hash='#home'; }catch(e){} v='home'; }
   if(v==='owner'){ renderApprovals(); renderAdminInbox(); renderAudit(true); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
   var kids=document.querySelectorAll('#top > [data-view]');
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
