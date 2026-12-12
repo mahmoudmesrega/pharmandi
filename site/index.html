@@ -2731,8 +2731,8 @@ var I18N = {
 /* PH-29b (12 Dec 2026): a successful sign-up used to say nothing at all, so a person who did not
    get the mail was left guessing. These two keys give the confirmation and name the unverified
    refusal instead of blaming a daily limit. */
-Object.assign(I18N.en,{vfy_signup_sent:'Your account is ready. We sent a confirmation link to this address. If it has not arrived in a few minutes, look in your spam folder, and use the button here to send it again.',vfy_need:'Confirm your email address first. Every posting on Pharmandi needs a confirmed address, and the confirmation email can be sent again from here.',closing_h:'Featured used machines',closing_all:'View all machines',shop_h:'Shop by pharma category',tile_fbd:'Fluid Bed Dryers',tile_reactors:'Reactors',tile_lab:'Lab Equipment',machines_word:'machines',items_word:'items',mfr_h:'Top manufacturers on Pharmandi'});
-Object.assign(I18N.ar,{vfy_signup_sent:'حسابك جاهز. بعتنا لينك تأكيد على العنوان ده. لو مجاش خلال كام دقيقة، بص في السبام واستخدم الزر اللي هنا ليبعتلك واحد تاني.',vfy_need:'أكد بريدك الأول. أي نشر على فارماندي محتاج عنوان متأكد، وتقدر تبعت إيميل التأكيد تاني من هنا.',closing_h:'ماكينات مستعملة مميزة',closing_all:'عرض كل الماكينات',shop_h:'تسوّق حسب فئة الأدوية',tile_fbd:'مجففات الطبقة المميعة',tile_reactors:'المفاعلات',tile_lab:'أجهزة المعامل',machines_word:'ماكينة',items_word:'جهاز',mfr_h:'أهم المصنّعين على فارماندي'});
+Object.assign(I18N.en,{lang_sel:'Language:',vfy_signup_sent:'Your account is ready. We sent a confirmation link to this address. If it has not arrived in a few minutes, look in your spam folder, and use the button here to send it again.',vfy_need:'Confirm your email address first. Every posting on Pharmandi needs a confirmed address, and the confirmation email can be sent again from here.',closing_h:'Featured used machines',closing_all:'View all machines',shop_h:'Shop by pharma category',tile_fbd:'Fluid Bed Dryers',tile_reactors:'Reactors',tile_lab:'Lab Equipment',machines_word:'machines',items_word:'items',mfr_h:'Top manufacturers on Pharmandi'});
+Object.assign(I18N.ar,{lang_sel:'اللغة:',vfy_signup_sent:'حسابك جاهز. بعتنا لينك تأكيد على العنوان ده. لو مجاش خلال كام دقيقة، بص في السبام واستخدم الزر اللي هنا ليبعتلك واحد تاني.',vfy_need:'أكد بريدك الأول. أي نشر على فارماندي محتاج عنوان متأكد، وتقدر تبعت إيميل التأكيد تاني من هنا.',closing_h:'ماكينات مستعملة مميزة',closing_all:'عرض كل الماكينات',shop_h:'تسوّق حسب فئة الأدوية',tile_fbd:'مجففات الطبقة المميعة',tile_reactors:'المفاعلات',tile_lab:'أجهزة المعامل',machines_word:'ماكينة',items_word:'جهاز',mfr_h:'أهم المصنّعين على فارماندي'});
 Object.assign(I18N.de,{closing_h:'Ausgewählte Gebrauchtmaschinen',closing_all:'Alle Maschinen ansehen',shop_h:'Nach Pharma-Kategorie einkaufen',tile_fbd:'Wirbelschichttrockner',tile_reactors:'Reaktoren',tile_lab:'Laborgeräte',machines_word:'Maschinen',items_word:'Geräte',mfr_h:'Top-Hersteller auf Pharmandi'});
 Object.assign(I18N.en,{tick_soon:'Coming soon'});
 Object.assign(I18N.ar,{tick_soon:'قريبًا'});
@@ -3071,7 +3071,7 @@ function renderLangDD(){
   var cur=LANGS.filter(function(l){return l[0]===LANG;})[0];
   var menu=LANGS.map(function(l){ return '<button type="button" data-lang="'+l[0]+'" class="'+(l[0]===LANG?'sel':'')+'">'+langFlag(l)+'<span>'+l[1]+'</span></button>'; }).join('');
   var wasOpen=box.classList.contains('open');
-  box.innerHTML='<button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-label="Language: '+cur[1]+'" aria-expanded="'+wasOpen+'"><span class="lbl">'+GLOBE+'<span>'+cur[1]+'</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
+  box.innerHTML='<button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-label="'+t('lang_sel')+' '+cur[1]+'" aria-expanded="'+wasOpen+'"><span class="lbl">'+GLOBE+'<span>'+cur[1]+'</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button><div class="comp-dd-menu" role="listbox">'+menu+'</div>';
   box.querySelector('.comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); pmFillImgs(box); });
   var bs=box.querySelectorAll('[data-lang]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ pmChooseLang(this.getAttribute('data-lang')); });
@@ -6194,8 +6194,26 @@ function setAuthMode(m){
   document.getElementById('auth-forgot').style.display=su?'none':'';
   var d=document.getElementById('signin-done'); d.style.display='none'; d.style.color='';
 }
-function openSignin(m){ setAuthMode(m||'signin'); signinDlg.showModal(); }
-function authMsg(k,ok){ var d=document.getElementById('signin-done'); d.style.display='block'; d.textContent=t(k); d.style.color=ok?'':'#b42318'; }
+/* PH-A1 (12 Dec 2026): a dialog that opens without taking focus leaves a keyboard user on the page
+   behind it, and closing one drops focus at the top of the document. This moves focus to the first
+   field (or button) when a dialog opens and gives it back to whatever opened it when it closes.
+   It is deliberately not a focus trap: reachable and predictable, not a half-built trap. */
+function pmOpenDlg(d, sel){
+  if(!d) return;
+  if(!d.open) d.showModal();
+  var f=(sel&&d.querySelector(sel))||d.querySelector('input:not([type=hidden]),select,textarea,button');
+  if(f&&f.focus){ try{ f.focus(); }catch(e){} }
+  /* Returning focus is left to the browser: a native dialog already gives it back to whatever was
+     focused before it opened, and a second restore on top of that fought it. */
+}
+function openSignin(m){ setAuthMode(m||'signin'); pmOpenDlg(signinDlg,'input'); }
+function authMsg(k,ok){ var d=document.getElementById('signin-done'); d.style.display='block'; d.textContent=t(k); d.style.color=ok?'':'#b42318';
+  /* PH-A1: the message is announced, and a failure is tied to the fields it is about, so a screen
+     reader says "invalid entry" on the field rather than leaving the reason elsewhere on the page. */
+  d.setAttribute('role','status'); d.setAttribute('aria-live',ok?'polite':'assertive');
+  var form=document.querySelector('#signin-dlg form');
+  if(form){ var ins=form.querySelectorAll('input'); for(var i=0;i<ins.length;i++){ if(ok){ ins[i].removeAttribute('aria-invalid'); ins[i].removeAttribute('aria-describedby'); } else { ins[i].setAttribute('aria-invalid','true'); ins[i].setAttribute('aria-describedby','signin-done'); } } }
+}
 document.getElementById('auth-toggle').addEventListener('click',function(e){ e.preventDefault(); setAuthMode(authMode==='signup'?'signin':'signup'); });
 document.getElementById('auth-forgot').addEventListener('click',function(e){ e.preventDefault(); setAuthMode('forgot'); });
 document.getElementById('fg-back').addEventListener('click',function(e){ e.preventDefault(); setAuthMode('signin'); });
@@ -6395,7 +6413,7 @@ function vfyState(noteKey){
   var nt=document.getElementById('vfy-note');
   if(nt){ if(noteKey){ nt.textContent=t(noteKey); nt.style.display='block'; } else { nt.textContent=''; nt.style.display='none'; } }
   var x=document.getElementById('vfy-done'); if(x && noteKey!=='vfy_ok'){ x.style.display='none'; x.textContent=''; }
-  if(!d.open) d.showModal();
+  if(!d.open) pmOpenDlg(d);
 }
 function vfyCooldown(sec){
   var b=document.getElementById('vfy-resend'); if(!b) return;
