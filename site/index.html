@@ -7433,6 +7433,30 @@ function pmSyncLangUrl(){
   var c=document.querySelector('link[rel="canonical"]'); if(c) c.setAttribute('href',want);
   var og=document.querySelector('meta[property="og:url"]'); if(og) og.setAttribute('content',want);
 }
+function capHomeBlocks(){
+  var STACK=['marketplace','production','quality','supplies','companies','jobs','apis','cvs'];
+  for(var k=0;k<STACK.length;k++){
+    var sec=document.getElementById(STACK[k]); if(!sec) continue;
+    var grids=sec.querySelectorAll('[class*="grid"]');
+    for(var i=0;i<grids.length;i++){
+      var g=grids[i];
+      if(g.childElementCount<=4) continue;
+      for(var j=4;j<g.children.length;j++){ g.children[j].style.display='none'; }
+    }
+    /* Production and Quality are three-step pickers, country then brand then model, and they run to
+       thousands of pixels inline. On the home page the block keeps its first step, the category tiles,
+       and the picker itself stays on the block's own view. */
+    if(STACK[k]==='production'||STACK[k]==='quality'){
+      var panels=sec.querySelectorAll('.panel');
+      for(var q=0;q<panels.length;q++){
+        var pn=panels[q];
+        for(var c=0;c<pn.children.length;c++){
+          if(String(pn.children[c].className||'').indexOf('steps')<0) pn.children[c].style.display='none';
+        }
+      }
+    }
+  }
+}
 function showView(){
   var v=currentView();
   vfyRoute();
@@ -7456,10 +7480,18 @@ function showView(){
   for(var j=0;j<links.length;j++) links[j].classList.toggle('cur', links[j].getAttribute('href')==='#'+v);
   if(lastView!==v) window.scrollTo(0,0); lastView=v;
   try{ pmSetTitle(); }catch(e){}
+  /* 13 Dec 2026, the approved home page: a stacked block shows its first four records; the block's own
+     view carries the full list. Re-applied after every render, because the grids are redrawn. */
+  try{ capHomeBlocks(); }catch(e){}
   if(v==='apis') loadSuppliers();
+  /* the APIs block is stacked on the home page too, so its suppliers load there as well */
+  if(v==='home' && typeof loadSuppliers==='function') loadSuppliers();
 }
 window.addEventListener('hashchange', showView);
 showView();
+/* 13 Dec 2026: the blocks are drawn after the page is up, so the four-record cap is applied again as
+   each render lands rather than once at boot. */
+(function(){ var n=0; var t=setInterval(function(){ n++; try{ capHomeBlocks(); }catch(e){} if(n>8) clearInterval(t); }, 900); })();
 
 </script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
