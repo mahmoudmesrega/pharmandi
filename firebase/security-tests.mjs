@@ -422,6 +422,14 @@ await env.withSecurityRulesDisabled(async (ctx) => {
 });
 await expectAllow('OWN', 'the owner can edit the words on an ad that is still pending', () =>
   updateDoc(doc(alice, 'ads/ownpend'), { title: 'Press, still pending', desc: 'edited by the owner' }));
+// PH-50: the reopen is the only way through. A published ad of the owner's own, edited in place with
+// the status left where it is, is refused. Without this case the PH-48 status condition can be deleted
+// from the owner edit clause and the whole suite still passes, with the hole fully back.
+await env.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), 'ads/ownpub'), { ownerUid: 'ALICE', status: 'published', title: 'Press', company: 'Acme Works', companyKey: 'acme works', location: 'Cairo', contact: 'a@b.c', desc: 'a press' });
+});
+await expectDeny('OWN', 'a published ad cannot be edited without going back to pending', () =>
+  updateDoc(doc(alice, 'ads/ownpub'), { title: 'Press, quietly changed' }));
 await expectAllow('OWN', 'an edit of a published ad sends it back to pending with the counter', async () => {
   const b = writeBatch(alice);
   b.update(doc(alice, 'ads/pub1'), { title: 'Press, serviced', desc: 'edited by the owner', price: 5000, status: 'pending' });
