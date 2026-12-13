@@ -376,6 +376,9 @@
   .admin-card h4{margin:0;font-size:1rem}
   .admin-card p{margin:4px 0;color:var(--ink-2);font-size:.9rem}
   .admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+  /* 13 Dec 2026: the company row and the panel its arrow opens stay together, full width, whichever
+     layout the admin page is in. */
+  .co-item{grid-column:1/-1;display:grid;gap:8px}
   .btn.small{padding:7px 14px;font-size:.88rem}
   .btn.danger{background:#b42318;border-color:#b42318;color:#fff}
   .btn.success{background:#2c3190;border-color:#2c3190;color:#fff}
@@ -1281,6 +1284,14 @@
   .cv-bar .cv-count{margin:0}
   .cv-vbtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--teal-deep);font:inherit;font-size:.8rem;font-weight:800;padding:7px 12px;cursor:pointer}
   .cv-vbtn:hover{background:var(--teal-soft)}
+  /* 13 Dec 2026: the sign-up type choice. Two buttons, the chosen one outlined in the site teal. */
+  .su-type-q{display:block;font-size:.82rem;font-weight:700;color:var(--ink-2);margin:2px 0 6px}
+  .su-type{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+  .su-opt{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+  .su-opt.cur{border-color:var(--teal-deep);box-shadow:0 0 0 2px var(--teal-soft);color:var(--teal-deep)}
+  .su-opt:focus-visible{outline:2px solid var(--teal-deep);outline-offset:2px}
+  html[lang="ar"] .su-opt .en-t{display:none}
+  html:not([lang="ar"]) .su-opt .ar-t{display:none}
   .cv-vbtn svg{width:15px;height:15px}
   .cv-vbtn[data-cvview="list"] .cv-vic-grid{display:none}
   .cv-vbtn:not([data-cvview="list"]) .cv-vic-list{display:none}
@@ -1916,6 +1927,11 @@
   <!-- 12 Dec 2026: the companies that are on board, with the one control that gives or takes the
        badge. Granting writes companies/{normCo(name)} through BE.verify, so the badge is real for
        every visitor; removing deletes that document, so a wrong badge can be corrected. -->
+  <!-- 13 Dec 2026: the queue the owner asked for. Every company card that is not in the directory
+       yet lands here, with the one action that lets it in, so a new registration is in front of him
+       instead of waiting to be found on the Companies page. -->
+  <h4 class="od-sub"><span data-i18n="own_reg_cos">Registered companies</span> <span class="status-badge status-pending" id="co-new-count">0</span></h4>
+  <div class="admin-list" id="co-new-list"></div>
   <h4 class="od-sub"><span id="co-badge-h">Companies and their badge</span> <span class="status-badge status-pending" id="co-count">0</span></h4>
   <div class="admin-list" id="co-badge-list"></div>
   <h4 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h4>
@@ -1943,6 +1959,35 @@
       <button type="button" class="btn" id="co-badge-off">—</button>
       <button type="button" class="btn ghost" id="co-badge-on">—</button>
     </div>
+  </div>
+</dialog>
+<!-- 13 Dec 2026, the owner's shape: straight after any sign-in, one small dialog with two choices
+     and nothing else. Dismissing it (Esc) writes nothing, so the person is treated as an individual
+     for that session and the dialog comes back at their next sign-in. -->
+<dialog id="kind-dlg" aria-labelledby="kind-h">
+  <div class="dlg-in" style="position:relative">
+    <div id="kind-step1">
+      <h3 id="kind-h">Which one are you?</h3>
+      <p class="mini">This decides what your account can do here.</p>
+      <div class="su-type" role="group" aria-labelledby="kind-h">
+        <button type="button" class="su-opt" id="kind-co"><span class="en-t">Company</span><span class="ar-t">شركة</span></button>
+        <button type="button" class="su-opt" id="kind-ind"><span class="en-t">Job seeker</span><span class="ar-t">باحث عن عمل</span></button>
+      </div>
+    </div>
+    <div id="kind-step2" hidden>
+      <h3>Your company</h3>
+      <label for="kd-co">Company name *</label>
+      <input id="kd-co" maxlength="120" autocomplete="organization" />
+      <label for="kd-site">Company website (optional)</label>
+      <input id="kd-site" type="url" inputmode="url" dir="ltr" placeholder="https://" maxlength="200" />
+      <label for="kd-logo">Company logo (optional)</label>
+      <img id="kd-logo-img" alt="" style="width:48px;height:48px;border-radius:10px;object-fit:contain;background:#f5f7fb;margin-bottom:6px;display:none" />
+      <input id="kd-logo" type="file" accept="image/png,image/jpeg,image/webp" />
+      <span class="mini" id="kd-note">PNG, JPG or WebP, up to 3 MB.</span>
+      <p class="mini">Your company card goes to Pharmandi for review before it appears in Companies.</p>
+      <div class="row"><button class="btn" type="button" id="kd-save" style="width:100%;justify-content:center">Create my company card</button></div>
+    </div>
+    <div class="done-msg" id="kind-done" style="margin-top:12px"></div>
   </div>
 </dialog>
 <dialog id="plan-dlg" aria-labelledby="plan-dlg-title">
@@ -3481,6 +3526,14 @@ function unverifiedLabel(name){
   var tip=t('co_unverified_tip');
   return ' <span class="vtag unverified" title="'+esc(tip)+'" aria-label="'+esc(tip)+'">'+esc(t('co_unverified'))+'</span>';
 }
+/* 13 Dec 2026, his ownership rule: the gold badge on an ad is earned by the account that owns the
+   company card, never by the company name someone typed. The rules already force companyUid to be the
+   poster's own uid and the card to carry the same name, so this reads the tie that was proved. */
+function adSeal(a){
+  if(!a || !a.companyUid || !a.ownerUid) return '';
+  if(String(a.companyUid)!==String(a.ownerUid)) return '';
+  return verifiedBadge(a.company);
+}
 function verifiedBadge(name){
   // 12 Dec 2026: one badge, gold, for a company that is on board and verified. It used to draw only
   // when planOf() said premium or plus, reading a map nothing fills, so no company ever carried a
@@ -3822,7 +3875,7 @@ function renderJobs(){
   userAds.forEach(function(a){
     if(a.status!=='published'||a.kind!=='job') return;
     html += '<article class="card job"><div class="bd" style="padding:18px">' +
-      '<div class="co">'+(a.logo&&safeImg(a.logo)!=='none'?'<span class="mono has-img"><img src="'+safeImg(a.logo)+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+verifiedBadge(a.company)+unverifiedLabel(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
+      '<div class="co">'+(a.logo&&safeImg(a.logo)!=='none'?'<span class="mono has-img"><img src="'+safeImg(a.logo)+'" alt="" /></span>':'<span class="mono">'+monoFrom(a.company)+'</span>')+'<div><h3 style="font-size:.98rem">'+esc(a.company)+adSeal(a)+unverifiedLabel(a.company)+'</h3><span class="mini">'+esc(a.location)+'</span></div></div>' +
       '<h3>'+esc(a.title)+'</h3><p style="white-space:pre-line">'+esc(a.desc)+'</p>' +
       '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<button class="btn" data-apply-user="'+esc(a.id)+'" style="padding:7px 16px">'+t('apply')+'</button></div></div></article>';
   });
@@ -4871,6 +4924,10 @@ async function grantBadge(name){
   // refuse anyone else). It is what every visitor's page reads, so this is not a local flag.
   try{
     if(BE) await BE.verify(normCo(name), name);
+    // the badge is the verification (his rule, 12 Dec): the account row says the same thing, because
+    // the CV rules read accounts/<uid>.verified and nothing else.
+    var _u=CO_UID[normCo(name)];
+    if(_u && BE.setAcctVerified){ try{ await BE.setAcctVerified(_u,true); if(CO_ACCT[_u]) CO_ACCT[_u].verified=true; }catch(e){ pmWarn('marking the account verified',e); } }
     verifiedCompanies[normCo(name)]=name;
     renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
     pmSay(coBadgeWords().given+' '+name);
@@ -4879,6 +4936,8 @@ async function grantBadge(name){
 async function removeBadge(name){
   try{
     if(BE) await BE.unverify(normCo(name), name);
+    var _u2=CO_UID[normCo(name)];
+    if(_u2 && BE.setAcctVerified){ try{ await BE.setAcctVerified(_u2,false); if(CO_ACCT[_u2]) CO_ACCT[_u2].verified=false; }catch(e){ pmWarn('marking the account unverified',e); } }
     delete verifiedCompanies[normCo(name)];
     renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
     pmSay(coBadgeWords().taken+' '+name);
@@ -4906,7 +4965,7 @@ function renderApprovals(){
     pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+t('job_label')+'</span><h4 style="margin-top:8px">'+jb.title[LANG]+'</h4><p>'+jb.co+verifiedBadge(jb.co)+' · '+jb.city[LANG]+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-seed="job-'+idx+'">'+t('remove_ad')+'</button></div></div>'; });
   userAds.forEach(function(a){ if(a.status!=='published') return;
     var kl=a.kind==='job'?t('job_label'):t('machine_label');
-    pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+kl+'</span>'+verifiedBadge(a.company)+'<h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+((typeof a.price==='number'&&isFinite(a.price)&&a.price>0)?' · '+fmtUSD(a.price):'')+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-user="'+a.id+'">'+t('remove_ad')+'</button></div></div>'; });
+    pubHtml+='<div class="admin-card"><div style="flex:1;min-width:220px"><span class="status-badge status-published">'+t('published_badge')+' · '+kl+'</span>'+adSeal(a)+'<h4 style="margin-top:8px">'+esc(a.title)+'</h4><p><b>'+esc(a.company)+'</b> · '+esc(a.location)+((typeof a.price==='number'&&isFinite(a.price)&&a.price>0)?' · '+fmtUSD(a.price):'')+'</p><p>'+esc(a.desc)+'</p></div><div class="admin-actions"><button class="btn small danger" data-remove-user="'+a.id+'">'+t('remove_ad')+'</button></div></div>'; });
   if(!pubHtml) pubHtml='<p class="empty-note">'+t('no_published')+'</p>';
   if(pub) pub.innerHTML=pubHtml;
   // wire buttons
@@ -4925,6 +4984,34 @@ function approveAd(id){
   renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); saveAds();
 }
 async function rejectAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderApprovals(); saveAds(); } catch(e){ pmWarn('removing an ad',e); pmSay(t('pm_action_failed')); } }
+/* 13 Dec 2026: the company edits its own listing here. Only the words move; the owner, the company tie
+   and the status are not on this form and the rules refuse them. */
+function openAdEdit(id){
+  var a=null; myAds().forEach(function(x){ if(String(x.id)===String(id)) a=x; });
+  if(!a) return;
+  var body=document.getElementById('ud-body'); if(!body) return;
+  var h='<form id="ad-edit-form" method="dialog">'+
+    '<div class="acct-field"><label for="ae-title">'+t('ad_title')+'</label><input id="ae-title" maxlength="100" value="'+esc(a.title||'')+'" required /></div>'+
+    '<div class="acct-field"><label for="ae-loc">'+t('location')+'</label><input id="ae-loc" maxlength="100" value="'+esc(a.location||'')+'" /></div>'+
+    '<div class="acct-field"><label for="ae-contact">'+t('contact')+'</label><input id="ae-contact" maxlength="150" value="'+esc(a.contact||'')+'" /></div>'+
+    '<div class="acct-field"><label for="ae-price">'+t('price')+'</label><input id="ae-price" type="number" min="0" step="1" value="'+((typeof a.price==='number'&&isFinite(a.price))?a.price:'')+'" /></div>'+
+    '<div class="acct-field"><label for="ae-desc">'+t('desc')+'</label><textarea id="ae-desc" maxlength="1000" rows="4">'+esc(a.desc||'')+'</textarea></div>'+
+    '<button class="btn" type="submit" style="width:100%;justify-content:center">'+t('save')+'</button></form><div class="done-msg" id="ae-done" style="margin-top:10px"></div>';
+  body.innerHTML=h;
+  var f=document.getElementById('ad-edit-form'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var pv=document.getElementById('ae-price').value, d=document.getElementById('ae-done');
+    var patch={ title:document.getElementById('ae-title').value.trim(),
+                location:document.getElementById('ae-loc').value.trim(),
+                contact:document.getElementById('ae-contact').value.trim(),
+                desc:document.getElementById('ae-desc').value.trim(),
+                price:(pv===''?null:Number(pv)) };
+    if(!BE||!BE.updateAd){ if(d){ d.style.display='block'; d.textContent=t('prof_demo'); } return; }
+    BE.updateAd(id,patch).then(function(){ if(d){ d.style.display='block'; d.textContent=t('ad_saved'); } refreshAcct(); })
+      .catch(function(err){ if(d){ d.style.display='block'; d.textContent=t('pm_action_failed'); } pmWarn('saving the ad',err); });
+  });
+}
 async function removeUserAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); } catch(e){ pmWarn('removing an ad',e); pmSay(t('pm_action_failed')); } }
 
 /* ================= DIALOGS ================= */
@@ -4938,6 +5025,10 @@ function fillAdCompany(id){
   if(!e.value) e.value=(p.company||'');
   e.readOnly=false; e.removeAttribute('aria-readonly'); e.removeAttribute('title');
   e.classList.remove('needs-co');
+  /* 13 Dec 2026, his ownership rule: a company account posts under its own card name, so the box shows
+     that name and cannot be typed over. The write in createAd enforces the same thing on the server. */
+  var mine=(typeof MYCO!=='undefined'&&MYCO&&MYCO.company)?String(MYCO.company):'';
+  if(BE && mine){ e.value=mine; e.readOnly=true; e.setAttribute('aria-readonly','true'); }
 }
 /* Every submit ends with a stated outcome, in the poster's language: published, or waiting for the
    admin, with what that means and where the ad can be seen. Never a silent return. */
@@ -5247,7 +5338,15 @@ document.getElementById('postad-form').addEventListener('submit', function(e){
       var stopWatch=pmWatchSend(m); pmSendBusy(sendBtn,true);
       BE.createAd(ad).then(function(nid){ stopWatch(); pmSendBusy(sendBtn,false); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ stopWatch(); pmSendBusy(sendBtn,false); m.style.display='block'; m.innerHTML=postFailHtml(e); });
     };
-    if(pjLogoWait && wantLogo && !pjLogo){ pjLogoWait.then(function(){ ad.logo=pjLogo; go(); }).catch(go); } else go();
+    var start=function(){ if(pjLogoWait && wantLogo && !pjLogo){ pjLogoWait.then(function(){ ad.logo=pjLogo; go(); }).catch(go); } else go(); };
+    /* 13 Dec 2026, his rule: only a verified company posts a job. The rules refuse the write; this is so
+       the person sees why instead of a generic failure. */
+    BE.myCard().then(function(card){
+      var nm=String((MYCO&&MYCO.company)||'');
+      var ok=!!(nm && card && card.listed===true && MYCO && MYCO.verified===true && isVerified(nm));
+      if(!ok){ m.style.display='block'; m.innerHTML='<b>'+t('job_seal_need')+'</b>'; pmSendBusy(sendBtn,false); return; }
+      start();
+    });
     return; }
   userAds.push(ad); saveAds();
   if(ad.status==='published'){ m.innerHTML='✓ <b>'+t('published_badge')+'</b> — '+t('published_msg'); renderMarket(); renderJobs(); }
@@ -6372,6 +6471,95 @@ document.getElementById('auth-toggle').addEventListener('click',function(e){ e.p
 document.getElementById('auth-forgot').addEventListener('click',function(e){ e.preventDefault(); setAuthMode('forgot'); });
 document.getElementById('fg-back').addEventListener('click',function(e){ e.preventDefault(); setAuthMode('signin'); });
 document.getElementById('google-btn').addEventListener('click',function(){ if(BE){ BE.google().catch(function(e){ authMsg('auth_err',false); }); return; } authMsg('google_demo',false); });
+/* 13 Dec 2026, the owner's request: sign-up asks company or individual first. The individual path
+   is unchanged. The company path collects the company name, its website and its logo there and
+   then, writes the company card unlisted so it waits for him, and puts the new company in front of
+   him in the bell and in the panel's "New companies waiting" list. */
+Object.assign(I18N.en,{su_co_need:'Enter the company name.',su_co_site_bad:'The website must start with https://',su_co_card_fail:'The account is made, but the company card was not saved. Open your profile and save it again.',su_co_created:'Company account created. Pharmandi has been told and will review your card.',own_new_cos:'New companies waiting',own_reg_cos:'Registered companies',co_cv_on:'CVs: open',co_cv_off:'CVs: closed',co_cv_need:'Give the badge first',co_dir:'Show in the directory',co_waiting:'Waiting',co_listed:'In the directory',co_plan_cv:'The plan opens CVs',co_more:'More',co_cv_open:'Open CV',co_cv_close:'Close CV',co_badge_give:'Give badge',co_badge_take:'Remove badge',ad_edit:'Edit',ad_title:'Title',location:'Location',contact:'Contact',price:'Price (USD)',desc:'Description',ad_saved:'Saved. Your listing is updated.',job_seal_need:'Only a verified company can post a job. The company needs the yellow seal first.'});
+Object.assign(I18N.ar,{su_co_need:'اكتب اسم الشركة.',su_co_site_bad:'لينك الموقع لازم يبدأ بـ https://',su_co_card_fail:'الحساب اتعمل، بس كارت الشركة ما اتحفظش. افتح البروفايل واحفظه تاني.',su_co_created:'حساب الشركة اتعمل. فارماندي عرف، وهيراجع الكارت.',own_new_cos:'شركات جديدة مستنية',own_reg_cos:'الشركات المسجلة',co_cv_on:'السير: مفتوحة',co_cv_off:'السير: مقفولة',co_cv_need:'اللوجو الأول',co_dir:'اعرضها في الدليل',co_waiting:'مستنية',co_listed:'في الدليل',co_plan_cv:'الباقة بتفتح السير',co_more:'المزيد',co_cv_open:'افتح السير',co_cv_close:'اقفل السير',co_badge_give:'ادّي الشارة',co_badge_take:'شيل الشارة',ad_edit:'عدّل',ad_title:'العنوان',location:'المكان',contact:'التواصل',price:'السعر (دولار)',desc:'الوصف',ad_saved:'اتحفظ. إعلانك اتعدّل.',job_seal_need:'الوظايف للشركات الموثقة بس. الشركة لازم تاخد الشارة الصفراء الأول.'});
+/* 13 Dec 2026, the owner's shape: the choice comes straight after sign-in, not inside the sign-up
+   form. Two buttons and nothing else; Esc dismisses it and writes nothing, so the person is an
+   individual for that session and is asked again at the next sign-in. The marker for "already
+   asked" is the accounts row: an individual gets one with company '', a company gets one with its
+   name plus its card. No new field and no rules change. */
+var KIND_BUSY=false;
+function kindMsg(k,ok){ var d=document.getElementById('kind-done'); if(!d) return; d.style.display='block'; d.textContent=t(k); d.style.color=ok?'':'#b42318'; }
+function openKindDlg(){
+  var d=document.getElementById('kind-dlg'); if(!d) return;
+  var s1=document.getElementById('kind-step1'), s2=document.getElementById('kind-step2');
+  if(s1) s1.hidden=false; if(s2) s2.hidden=true;
+  var m=document.getElementById('kind-done'); if(m){ m.style.display='none'; m.textContent=''; }
+  if(!d.open) d.showModal();
+}
+async function kindPick(v){
+  var uid=(window.BE&&BE.uid)?BE.uid():'';
+  if(!uid) return;
+  var d=document.getElementById('kind-dlg');
+  if(v==='individual'){
+    try{ await BE.ensureAccount(uid,''); }catch(e){}
+    if(d&&d.open) d.close();
+    return;
+  }
+  var s1=document.getElementById('kind-step1'), s2=document.getElementById('kind-step2');
+  if(s1) s1.hidden=true; if(s2) s2.hidden=false;
+  var n=document.getElementById('kd-co');
+  if(n){ n.value=(ACCT&&ACCT.name)||''; try{ n.focus(); }catch(e){} }
+}
+async function kindSaveCompany(){
+  var uid=(window.BE&&BE.uid)?BE.uid():'';
+  if(!uid) return;
+  var name=String((document.getElementById('kd-co')||{}).value||'').trim();
+  var site=String((document.getElementById('kd-site')||{}).value||'').trim();
+  if(name.length<2){ kindMsg('su_co_need',false); return; }
+  if(site && !/^https:\/\/[^\s]+$/i.test(site)){ kindMsg('su_co_site_bad',false); return; }
+  var b=document.getElementById('kd-save'); if(b) b.disabled=true;
+  var logoUrl='';
+  var lf=document.getElementById('kd-logo');
+  var f=lf&&lf.files&&lf.files[0];
+  if(f){ try{ logoUrl=await uploadToR2(f,'logo',f.name||'logo'); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('logo upload failed',e&&e.message); } }
+  try{ await BE.ensureAccount(uid,name); }catch(e){}
+  try{ await BE.cardFromSignup(uid,{name:name,siteUrl:site,logoUrl:logoUrl}); }
+  catch(e){ if(b) b.disabled=false; kindMsg('su_co_card_fail',false); return; }
+  var d=document.getElementById('kind-dlg'); if(d&&d.open) d.close();
+  if(typeof pmSay==='function') pmSay(t('su_co_created'));
+}
+async function maybeAskKind(){
+  if(KIND_BUSY) return;
+  /* Owner 13 Dec 2026: the owner never sees this question on his own site. ownerMode is already
+     resolved from admins/{uid} plus a verified email before this runs, so no extra read here. */
+  if(typeof ownerMode!=='undefined' && ownerMode) return;
+  var uid=(window.BE&&BE.uid)?BE.uid():'';
+  if(!uid) return;
+  KIND_BUSY=true;
+  try{
+    var has=true;
+    try{ has=await BE.acctExists(uid); }catch(e){ has=true; }
+    if(has) return;
+    // one dialog at a time: after a sign-up the "verify your email" dialog is already open, so wait
+    // for it to close and ask then, rather than stacking two dialogs on top of each other.
+    var open=Array.prototype.slice.call(document.querySelectorAll('dialog[open]')).filter(function(d){ return d.id!=='kind-dlg'; });
+    if(open.length){
+      open[0].addEventListener('close',function(){ setTimeout(function(){ if(typeof maybeAskKind==='function') maybeAskKind(); },300); },{once:true});
+      return;
+    }
+    openKindDlg();
+  } finally { KIND_BUSY=false; }
+}
+document.getElementById('kind-co').addEventListener('click',function(){ kindPick('company'); });
+document.getElementById('kind-ind').addEventListener('click',function(){ kindPick('individual'); });
+document.getElementById('kd-save').addEventListener('click',kindSaveCompany);
+(function(){
+  var lf=document.getElementById('kd-logo'); if(!lf) return;
+  var note=document.getElementById('kd-note');
+  lf.addEventListener('change',function(){
+    var f=lf.files&&lf.files[0]; if(!f) return;
+    if(['image/png','image/jpeg','image/webp'].indexOf(f.type)<0){ if(note) note.textContent='Only PNG, JPG or WebP.'; lf.value=''; return; }
+    if(f.size>3*1024*1024){ if(note) note.textContent='That picture is over 3 MB. Please choose a smaller one.'; lf.value=''; return; }
+    if(note) note.textContent='Logo ready.';
+    var im=document.getElementById('kd-logo-img');
+    try{ var r=new FileReader(); r.onload=function(){ if(im){ im.src=r.result; im.style.display='block'; } }; r.readAsDataURL(f); }catch(e){}
+  });
+})();
 document.getElementById('email-form').addEventListener('submit',function(e){
   e.preventDefault();
   var em=document.getElementById('em').value.trim().toLowerCase(), pw=document.getElementById('pw').value, U=usersGet();
@@ -6511,10 +6699,11 @@ function renderAcctPanel(){
   var rows=[];
   if(m==='reqs') lsGet(acctKey('reqs'),[]).forEach(function(r){ rows.push('<div class="ud-item" style="display:block"><b>'+fmtDate(r.ts)+'</b> <span class="status-badge status-pending">'+tx('req_badge')+'</span><div class="mini" style="margin-top:6px">'+(r.items||[]).map(function(it){ var nm=(it&&(it.name||it.title))||it; var q=(it&&it.qty)?(' x'+it.qty):''; return esc(nm)+esc(q); }).join('<br>')+'</div></div>'); });
   if(m==='apps') lsGet(acctKey('apps'),[]).forEach(function(r){ rows.push('<div class="ud-item" style="display:block"><b>'+esc(r.job)+'</b> <span class="status-badge status-pending">'+tx('req_badge')+'</span><div class="mini" style="margin-top:6px">'+esc(r.co)+' · '+esc(r.cv)+' · '+fmtDate(r.ts)+'</div></div>'); });
-  if(m==='ads') myAds().forEach(function(a){ rows.push('<div class="ud-item" style="display:block"><b>'+esc(a.title||a.name||'')+'</b> <span class="status-badge '+(a.status==='published'?'status-ok':'status-pending')+'">'+(a.status==='published'?t('published_badge'):t('pending_badge'))+'</span><div class="mini" style="margin-top:6px">'+esc(a.company||'')+'</div><button class="btn ghost small" type="button" data-myad="'+a.id+'" style="margin-top:8px">'+t('rm_item')+'</button></div>'); });
+  if(m==='ads') myAds().forEach(function(a){ rows.push('<div class="ud-item" style="display:block"><b>'+esc(a.title||a.name||'')+'</b> <span class="status-badge '+(a.status==='published'?'status-ok':'status-pending')+'">'+(a.status==='published'?t('published_badge'):t('pending_badge'))+'</span><div class="mini" style="margin-top:6px">'+esc(a.company||'')+'</div><button class="btn ghost small" type="button" data-editad="'+a.id+'" style="margin-top:8px">'+t('ad_edit')+'</button> <button class="btn ghost small" type="button" data-myad="'+a.id+'" style="margin-top:8px">'+t('rm_item')+'</button></div>'); });
   if(!rows.length){ body.innerHTML='<p class="mini">'+t(m+'_empty')+'</p>'; return; }
   body.innerHTML=((m==='ads'||BE)?'':'<p class="mini">'+tx('prof_demo')+'</p>')+rows.join('');
   [].forEach.call(body.querySelectorAll('[data-myad]'),function(b){ b.addEventListener('click',function(){ removeUserAd(this.getAttribute('data-myad')); refreshAcct(); }); });
+  [].forEach.call(body.querySelectorAll('[data-editad]'),function(b){ b.addEventListener('click',function(){ openAdEdit(this.getAttribute('data-editad')); }); });
 }
 
 /* ================= FIREBASE BACKEND GLUE (off unless window.PM_FB_CONFIG is set) ================= */
@@ -6676,10 +6865,10 @@ function onBeAuth(u){
     lsSet(acctKey('fav'),r[1].fav||[]); lsSet(acctKey('cart'),r[1].cart||[]);
     lsSet(acctKey('reqs'),r[2].sort(function(a,b){ return b.ts-a.ts; })); lsSet(acctKey('apps'),r[3].sort(function(a,b){ return b.ts-a.ts; }));
     ownerMode=!!r[4]; MYCO=r[5]||null;
-    if(ownerMode){ document.getElementById('owner-bell').style.display='inline-flex'; }
+    if(ownerMode){ document.getElementById('owner-bell').style.display='inline-flex'; if(typeof refreshNewCompanies==='function') refreshNewCompanies(); }
     showView(); ownerCount();
     return beLoadAds();
-  }).then(function(){ refreshAcct(); refreshCards(); if(window.updateBell) updateBell(); if(window.cvLoad) cvLoad(); try{ vfyRoute(); }catch(e){} }).catch(function(){});
+  }).then(function(){ refreshAcct(); refreshCards(); if(window.updateBell) updateBell(); if(window.cvLoad) cvLoad(); try{ vfyRoute(); }catch(e){} if(typeof maybeAskKind==='function') maybeAskKind(); if(typeof updateJobGate==='function') updateJobGate(); }).catch(function(){});
 }
 
 /* ===== Visit counting removed on his instruction (2026-12-07): the site does not count or show visits. ===== */
@@ -6687,11 +6876,28 @@ function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','
 window.addEventListener('pm-be-ready',beOn);
 if(window.BE) beOn();
 
+/* 13 Dec 2026, his rule: a company without the yellow seal cannot post a job. The button says so
+   before the form opens, so nobody writes a job and loses it at the last press. */
+function canPostJob(){
+  if(!BE) return true;
+  var nm=String((MYCO&&MYCO.company)||'');
+  /* the seal is the test the rules use for the same press; the directory flag is checked by the write */
+  return !!(nm && isVerified(nm));
+}
+function updateJobGate(){
+  var btns=document.querySelectorAll('[data-adtype="job"]');
+  var ok=canPostJob();
+  for(var i=0;i<btns.length;i++){
+    btns[i].disabled=!ok;
+    if(ok){ btns[i].removeAttribute('title'); btns[i].classList.remove('gated'); }
+    else { btns[i].setAttribute('title',t('job_seal_need')); btns[i].classList.add('gated'); }
+  }
+}
 /* ================= OWNER (demo) ================= */
 /* PH-40 (12 Dec 2026): the demo passcode is gone. Owner mode now comes only from BE.isAdmin(uid),
    which asks Firestore for admins/{uid}, so nothing in the page can grant it to itself. */
 var ownerMode=false;
-var ownerNew={apps:0,reqs:0}, ownerLast={apps:[],reqs:[]};
+var ownerNew={apps:0,reqs:0,cos:0}, ownerLast={apps:[],reqs:[]};
 function ownerSeenTs(){ return lsGet('pm_owner_seen',0)||0; }
 function ownerCount(){
   if(!ownerMode||!BE) return;
@@ -6700,6 +6906,7 @@ function ownerCount(){
     ownerLast.apps=r[0]; ownerLast.reqs=r[1];
     ownerNew.apps=r[0].filter(function(x){ return (x.ts||0)>seen; }).length;
     ownerNew.reqs=r[1].filter(function(x){ return (x.ts||0)>seen; }).length;
+    if(typeof refreshNewCompanies==='function') refreshNewCompanies();
     updateBell(); var bm=document.getElementById('bell-menu'); if(bm&&bm.classList.contains('open')) renderBellMenu();
   }).catch(function(){});
 }
@@ -6709,9 +6916,82 @@ function ownerMarkSeen(){
 }
 setInterval(ownerCount,60000);
 function updateBell(){
-  var n=userAds.filter(function(a){ return a.status==='pending'; }).length + (ownerNew.apps||0) + (ownerNew.reqs||0);
+  var n=userAds.filter(function(a){ return a.status==='pending'; }).length + (ownerNew.apps||0) + (ownerNew.reqs||0) + (ownerNew.cos||0);
   var b=document.getElementById('owner-bell'); if(!b) return;
   document.getElementById('bell-n').textContent=n; b.classList.toggle('zero', n===0);
+}
+/* 13 Dec 2026, the owner's request: the companies that are registered but not in the directory yet.
+   The admin may list every card (rules allow it), so this reads the whole collection and shows the
+   unlisted ones with the one action that lets them in. */
+var coPendingCards=[], coAllCards=[], CO_ACCT={}, CO_UID={}, CO_OPEN=null;
+function refreshNewCompanies(){
+  if(!ownerMode || !BE || !BE.cardsAll) return;
+  BE.cardsAll().then(function(list){
+    coAllCards=list||[];
+    coPendingCards=coAllCards.filter(function(c){ return c && c.listed!==true; });
+    CO_UID={};
+    coAllCards.forEach(function(c){ if(c&&c.name) CO_UID[normCo(c.name)]=c.id; });
+    ownerNew.cos=coPendingCards.length;
+    if(typeof updateBell==='function') updateBell();
+    if(!BE.acctRow){ renderNewCompanies(); return; }
+    return Promise.all(coAllCards.map(function(c){
+      return BE.acctRow(c.id).then(function(a){ CO_ACCT[c.id]=a||{}; },function(){ CO_ACCT[c.id]={}; });
+    })).then(function(){ renderNewCompanies(); });
+  }).catch(function(){});
+}
+/* 13 Dec 2026, the owner's request: every registered company in one list, with the two switches he
+   decides by hand - the badge and the CVs - next to the company, and the directory button for the
+   ones still waiting. */
+function renderNewCompanies(){
+  var box=document.getElementById('co-new-list'); if(!box) return;
+  var cnt=document.getElementById('co-new-count'); if(cnt) cnt.textContent=coPendingCards.length;
+  if(!coAllCards.length){ box.innerHTML='<p class="empty-note">No company is registered yet.</p>'; return; }
+  box.innerHTML=coAllCards.map(function(c){
+    var open=(CO_OPEN===c.id);
+    return '<div class="co-item">'+
+      '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin:0">'+esc(c.name||'Company')+'</h4></div>'+
+      '<div class="admin-actions"><button class="btn small ghost" type="button" data-co-open="'+esc(c.id)+'" aria-expanded="'+(open?'true':'false')+'" aria-label="'+esc(t('co_more'))+'">'+(open?'&#9652;':'&#9662;')+'</button></div></div>'+
+      (open?coPanelHtml(c):'')+'</div>';
+  }).join('');
+  var ob=box.querySelectorAll('[data-co-open]');
+  for(var i2=0;i2<ob.length;i2++) ob[i2].addEventListener('click',function(){
+    var id=this.getAttribute('data-co-open'); CO_OPEN=(CO_OPEN===id)?null:id; renderNewCompanies();
+  });
+  var bs=box.querySelectorAll('[data-newlist]');
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){
+    var self=this; self.disabled=true;
+    BE.setListed(self.getAttribute('data-newlist'),true).then(function(){
+      if(typeof refreshNewCompanies==='function') refreshNewCompanies();
+      if(typeof renderCompanies==='function') renderCompanies();
+    }).catch(function(){ self.disabled=false; });
+  });
+  var bg=box.querySelectorAll('[data-co-badge2]');
+  for(var j2=0;j2<bg.length;j2++) bg[j2].addEventListener('click',function(){ openCoBadge(this.getAttribute('data-co-badge2')); });
+  var cvb=box.querySelectorAll('[data-co-cv]');
+  for(var k=0;k<cvb.length;k++) cvb[k].addEventListener('click',function(){
+    var uid=this.getAttribute('data-co-cv'), self2=this, nm='';
+    coAllCards.forEach(function(c){ if(String(c.id)===String(uid)) nm=c.name||''; });
+    if(!isVerified(nm)){ pmSay(t('co_cv_need')); return; }
+    var a=CO_ACCT[uid]||{}; var on=!(a.cvGrant===true); self2.disabled=true;
+    BE.setCvGrant(uid,on).then(function(){
+      CO_ACCT[uid]=CO_ACCT[uid]||{}; CO_ACCT[uid].cvGrant=on; renderNewCompanies();
+      pmSay(on?t('co_cv_on'):t('co_cv_off'));
+    }).catch(function(){ self2.disabled=false; pmSay(t('pm_action_failed')); });
+  });
+}
+/* 13 Dec 2026, his shape: the row is the company name and one arrow. Pressing the arrow opens the
+   two things he decides by hand - Open CV and Give badge. The directory button rides along only for
+   a company that is still waiting, because that is the approval that puts it in the directory. */
+function coPanelHtml(c){
+  var a=CO_ACCT[c.id]||{};
+  var ver=isVerified(c.name||'');
+  var byPlan=(a.plan==='premium'||a.plan==='plus');
+  var cv=byPlan||(a.cvGrant===true);
+  var h='<div class="admin-card" style="margin-top:-4px"><div class="admin-actions" style="flex-wrap:wrap;gap:8px">';
+  if(c.listed!==true) h+='<button class="btn small" type="button" data-newlist="'+esc(c.id)+'">'+esc(t('co_dir'))+'</button>';
+  h+='<button class="btn small'+(cv?'':' ghost')+'" type="button" data-co-cv="'+esc(c.id)+'"'+(byPlan?(' title="'+esc(t('co_plan_cv'))+'"'):'')+'>'+esc(cv?t('co_cv_close'):t('co_cv_open'))+'</button>';
+  h+='<button class="btn small'+(ver?'':' ghost')+'" type="button" data-co-badge2="'+esc(c.name||'')+'">'+esc(ver?t('co_badge_take'):t('co_badge_give'))+'</button>';
+  return h+'</div></div>';
 }
 function openOwnerDrawer(open){ if(open){ if(location.hash!=='#owner') location.hash='#owner'; else showView(); } else if(location.hash==='#owner'){ location.hash='#'; } }
 function renderAdminInbox(){
@@ -7234,6 +7514,24 @@ showView();
       var ref=fs.doc(db,'companyCards',String(uid)); var cur=await fs.getDoc(ref);
       if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
       else { await fs.setDoc(ref,data,{merge:true}); } }catch(e){ pmWarn('saving the company card',e); throw e; } },
+    /* 13 Dec 2026, the owner's request: the company path at sign-up writes the card there and then,
+       unlisted, so the company appears in his panel and waits for him instead of needing a second
+       visit to the profile. Same fields the rules allow on create (name, country, city, ts, logoUrl,
+       siteUrl); no plan, no listed flag, nothing that could self-grant anything. */
+    cardFromSignup:async function(uid,o){
+      var name=String((o&&o.name)||'').trim().slice(0,120);
+      if(!name) throw new Error('company name is required');
+      var site=safeSite(o&&o.siteUrl);
+      var logo=String((o&&o.logoUrl)||'').trim();
+      var data={name:name};
+      if(site) data.siteUrl=site;
+      if(logo && logo.indexOf(UPLOAD_URL+'/file/logo/')===0) data.logoUrl=logo;
+      var ref=fs.doc(db,'companyCards',String(uid));
+      var cur=await fs.getDoc(ref);
+      if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
+      else { await fs.setDoc(ref,data,{merge:true}); }
+      if(typeof refreshNewCompanies==='function') refreshNewCompanies();
+    },
     // PH-33 (10 Dec 2026): the public directory asks for the cards the admin has listed, so an
     // unlisted card is never sent to a visitor. Sorted here rather than in the query, because a
     // where plus an orderBy on another field would need a composite index.
@@ -7254,6 +7552,16 @@ showView();
       todo.forEach(function(c){ b.update(fs.doc(db,'companyCards',String(c.id)),{listed:true}); });
       BE.auditAppend(b,'company.list','all','unlisted','listed');
       await b.commit(); return todo.length; },
+    /* 13 Dec 2026, the owner decides per company whether it opens the CVs and whether it takes the
+       badge. The rules already allow the admin to move accounts/<uid>.verified and accounts/<uid>.cvGrant
+       and nothing else on that row, so these two writes are the whole control. */
+    setAcctVerified:async function(uid,on){ var b=fs.writeBatch(db);
+      b.update(fs.doc(db,'accounts',String(uid)),{verified:(on===false)?false:true}); return b.commit(); },
+    setCvGrant:async function(uid,on){ var b=fs.writeBatch(db);
+      b.update(fs.doc(db,'accounts',String(uid)),{cvGrant:(on===false)?false:true}); return b.commit(); },
+    acctExists:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',String(uid))); return d.exists(); }catch(e){ return true; } },
+    myCard:async function(){ try{ var uid=BE.uid(); if(!uid) return null;
+      var d=await fs.getDoc(fs.doc(db,'companyCards',String(uid))); return d.exists()?d.data():null; }catch(e){ return null; } },
     acctRow:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',String(uid))); return d.exists()?d.data():{}; }catch(e){ return {}; } },
     /* One page of the audit trail, newest first. `after` is the last document of the previous page, so
        the next page continues exactly where that one stopped. Nothing here writes. */
@@ -7348,6 +7656,14 @@ showView();
       if(audit) BE.auditAppend(b,'cv.delete',id,was,'deleted');
       await b.commit(); },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
+    /* 13 Dec 2026, his rule: a company edits the words on its own ad instead of deleting it and
+       posting again. The rules accept only these fields and only from the ad's owner. */
+    updateAd:async function(id,patch){
+      var o={}; ['title','desc','price','location','contact','images','cond','cur','section','cat'].forEach(function(k){ if(patch&&Object.prototype.hasOwnProperty.call(patch,k)) o[k]=patch[k]; });
+      var b=fs.writeBatch(db);
+      b.update(fs.doc(db,'ads',String(id)),o);
+      BE.auditAppend(b,'ad.edit',String(id),'','edited');
+      await b.commit(); return true; },
     createAd:async function(ad){
       // PHM-016/015/017 (9 Dec 2026): the company comes from the poster's own profile, never from a
       // typed field, and the daily cap plus the last-ad stamp are keyed on the account uid, not on
@@ -7359,6 +7675,12 @@ showView();
       // the profile to decide whether a post is allowed. The ad is written pending, as before.
       var typed=String(ad.company||'').trim().slice(0,100);
       var company=typed;
+      /* 13 Dec 2026, his ownership rule: a company account's ad is tied to its own card. The card id is
+         the account uid, so the tie is the uid itself, and the name on the ad is the card's name, not
+         whatever was typed into the box. An account with no card posts exactly as before. */
+      var cardName='';
+      try{ var cd=await fs.getDoc(fs.doc(db,'companyCards',uid)); if(cd.exists()) cardName=String(cd.data().name||'').trim().slice(0,100); }catch(e){}
+      if(cardName){ ad.companyUid=uid; company=cardName; }
       if(!company){
         var pd=await fs.getDoc(fs.doc(db,'users',uid));
         company=((pd.exists()&&pd.data().company)||'').trim().slice(0,100);
@@ -7810,12 +8132,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   var regUnsub=null, regAdmin=null, regList=null, regFromCache=true, regPainted=false;
   /* Owner model (10 Dec 2026): Companies means the companies subscribed with us, so the grid carries
      paid plans only. Basic keeps no chip, exactly as before; free and rows with no plan stay out. */
-  var PAID_PLANS=['basic','premium','plus'];
-  function paidOnly(list){
-    return (list||[]).filter(function(c){
-      return PAID_PLANS.indexOf(String((c&&c.plan)||'').toLowerCase())>-1;
-    });
-  }
+  /* The paid-plan filter is gone (13 Dec 2026): listed is the only thing that decides. */
   /* Owner 10 Dec 2026: the pane speaks the page's language. Each of its three lines carries its own
      direction, so an Arabic sentence runs right to left and its full stop sits at the end of the
      line, not in front of the words. Nothing else about the pane changes. */
@@ -7832,7 +8149,9 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       var empty=document.getElementById('reg-empty');
       regDir(empty,(typeof LANG!=='undefined') && LANG==='ar');
       var raw=regList||[];
-      var list=paidOnly(raw);
+      /* 13 Dec 2026, the owner: there are no subscriptions, so a plan decides nothing here. A company
+         he has listed appears, with or without a plan. */
+      var list=raw;
       regPainted=true;
       // A cache snapshot that is empty does not prove the directory is empty: the server may hold
       // cards this browser has not seen yet. Only the server's own answer may say "none".
