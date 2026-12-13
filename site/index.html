@@ -139,12 +139,17 @@
      the way the mockup draws it. The full list stays on the block's own view. */
   /* 13 Dec 2026, the approved home page: the blocks below the tiles carry the same language as the
      tiles above them. Card shapes, type and accents are the mockup's, the data stays the site's own. */
-  #top>[data-view] .sec-head{margin:0 0 14px}
+  #top>[data-view] .sec-head{margin:0 0 18px;align-items:flex-start}
+  #top>[data-view] .block-count{color:#0E8F80;font-weight:800;font-size:13px;margin-inline-start:auto;align-self:flex-end;white-space:nowrap}
+  #top>[data-view] .block-foot{display:flex;justify-content:flex-end;margin-top:16px}
+  #top>[data-view] .block-foot a{color:#0E8F80;font-weight:800;font-size:14px;text-decoration:none}
+  #top>[data-view] .block-foot a:hover{text-decoration:underline}
+  #top>[data-view] .card .ph{aspect-ratio:16/9}
   #top>[data-view] .sec-head h2{font-size:clamp(1.35rem,2.2vw,1.75rem);font-weight:800;letter-spacing:-.02em;color:#0c2233}
   #top>[data-view] .sec-head p{color:#5b7178;font-size:15px;max-width:46rem}
   #top>[data-view] .sec-head .btn.ghost,#top>[data-view] .sec-head a{color:#0E8F80;font-weight:800;font-size:14px;border:0;background:transparent;padding:6px 0}
   #top>[data-view] .card,#top>[data-view] .api-card,#top>[data-view] .co-card,#top>[data-view] .cv-card{
-    border:1px solid #E2ECEB;border-radius:12px;background:#fff;box-shadow:none;overflow:hidden}
+    border:1px solid #E2ECEB;border-radius:10px;background:#fff;box-shadow:none;overflow:hidden}
   #top>[data-view] .card:hover,#top>[data-view] .api-card:hover{border-color:#B9DED8;box-shadow:0 8px 24px rgba(9,41,56,.08)}
   #top>[data-view] .card .card-brand,#top>[data-view] .api-card .api-cls{color:#0E8F80;font-size:11px;font-weight:800;
     letter-spacing:.08em;text-transform:uppercase}
@@ -153,9 +158,13 @@
   #top>[data-view] .card .flagline,#top>[data-view] .card .mini{color:#5b7178;font-size:13px}
   #top>[data-view] .panel{border:1px solid #E2ECEB;border-radius:12px;box-shadow:none}
   .home-proc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .home-proc-cards .home-proc-card{display:flex;flex-direction:column;gap:6px;justify-content:flex-end;
-    min-height:150px;padding:16px;border-radius:12px;background:linear-gradient(160deg,#0E8F80,#092938);
-    color:#fff;text-decoration:none;border:1px solid #0b3a49}
+  /* the owner's note, 13 Dec 2026: the category cards carry a real photograph from the site's own
+     library under the same navy treatment as the seven tiles above them, never a flat colour panel. */
+  .home-proc-cards .home-proc-card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:6px;
+    justify-content:flex-end;min-height:172px;padding:16px;border-radius:12px;overflow:hidden;
+    background:#092938 center/cover no-repeat;color:#fff;text-decoration:none;border:0}
+  .home-proc-cards .home-proc-card::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(9,41,56,.18) 0%,rgba(9,41,56,.60) 46%,rgba(9,41,56,.93) 100%)}
   .home-proc-cards .home-proc-card b{font-size:19px;font-weight:800;line-height:1.2}
   .home-proc-cards .home-proc-card span{font-size:13px;color:rgba(255,255,255,.85)}
   @media (max-width:900px){ .home-proc-cards{grid-template-columns:repeat(2,1fr)} }
@@ -1443,6 +1452,15 @@
     background:#1b2437;color:#fff;border-radius:14px;padding:13px 18px;font-weight:700;font-size:15px;
     box-shadow:0 12px 30px rgba(0,0,0,.22);text-align:center}
   #pm-notice[hidden]{display:none}
+  /* the owner's note, 13 Dec 2026: the footer closes the page in the same dark treatment as the hero.
+     The logo keeps its exact colours, blue wordmark included, on a white chip so it stays legible
+     against the navy band. */
+  body>footer{background:#092938;border-top:0;color:rgba(255,255,255,.82);margin-top:0}
+  body>footer .foot-logo{background:#fff;border-radius:12px;padding:8px 14px;display:inline-flex}
+  body>footer nav a{color:rgba(255,255,255,.86)}
+  body>footer nav a:hover{color:#00D0B8}
+  body>footer small{color:rgba(255,255,255,.66)}
+  body>footer .foot-bar{border-top:1px solid rgba(255,255,255,.14)}
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -2787,7 +2805,7 @@ var I18N = {
     mkt_h:'Marketplace: machines & spare parts',mkt_p:'Machines and spare parts, listed directly by factories and companies. Prices are shown only when a seller publishes one; otherwise ask for a quote.',mkt_all:'All machines',mkt_new:'New',mkt_used:'Used',mkt_note:'<b>One home for machines and parts:</b> machines and spare parts live here in the Marketplace, with photos, condition and location, so buyers find price and condition fast. Listings marked Example are placeholders, not real items for sale.',mkt_view:'View & contact seller',mkt_year:'Year',
     prod_h:'Production machines',prod_p:'To buy a used machine, head to the Marketplace.',
     step_country:'Country',step_brand:'Brand',step_model:'Model & part',step_part:'Part type',part_machine:'Full machine',part_punch:'Punches',part_dies:'Dies',part_hopper:'Hopper',
-    price_req:'Price on request · USD',how_buy:'How to buy',models_word:'models',
+    price_req:'Price on request · USD',how_buy:'How to buy',models_word:'models',see_all:'See all',
     qual_h:'Quality — lab equipment & IPC',qual_p:'Everything the quality side of a factory runs on: QC laboratory instruments in one group, and IPC — in-process control instruments used on the production floor — in its own group.',
     lab_h:'Laboratory equipment',lab_p:'Analytical and QC instruments — browse by type, then brand and model, the same way as production machines.',ipc_h:'IPC — in-process control',ipc_p:'Instruments that check the product while it is being made, on the line: weight, hardness, metal detection and visual inspection.',qual_note:'<b>Lab equipment lives here, in Quality:</b> laboratory instruments are browsed in this section only — they are not sold in the machines Marketplace.',browse:'Browse makers',sup_h:'Supplies',sup_p:'The everyday consumables a factory keeps reordering: cleanroom wipes and gauze for cleaning machines, sterile bags and filters. Spare parts are in the Marketplace.',
     q1:'Assay & purity by HPLC / UPLC',q1s:'Identity, assay and related substances for APIs and finished products.',q2:'Dissolution & disintegration testing',q2s:'Tablets and capsules tested to pharmacopoeia methods.',q3:'Microbiology & sterility',q3s:'Bioburden, endotoxin and sterility testing for sterile lines.',q4:'Stability studies',q4s:'Long-term and accelerated chambers, ICH conditions.',
@@ -2847,7 +2865,7 @@ var I18N = {
     mkt_h:'الماركت بليس: ماكينات وقطع غيار',mkt_p:'ماكينات وقطع غيار، معروضة مباشرة من المصانع والشركات. السعر بيظهر بس لما البائع ينشره، غير كده اطلب عرض سعر.',mkt_all:'كل الماكينات',mkt_new:'جديد',mkt_used:'مستعمل',mkt_note:'<b>مكان واحد للماكينات وقطع الغيار:</b> الماكينات وقطع الغيار موجودة هنا في الماركت بليس، بصور وحالة ومكان، عشان اللي بيشتري يلاقي السعر والحالة بسرعة. الإعلانات اللي مكتوب عليها مثال مجرد نماذج مش حاجات للبيع فعلاً.',mkt_view:'عرض وتواصل مع البائع',mkt_year:'سنة الصنع',
     prod_h:'ماكينات الإنتاج',prod_p:'لو عاوز تشتري ماكينة مستعملة، روح الماركت بليس.',
     step_country:'الدولة',step_brand:'الماركة',step_model:'الموديل والقطعة',step_part:'نوع القطعة',part_machine:'الماكينة كاملة',part_punch:'البنش',part_dies:'الدايز',part_hopper:'الهوبر',
-    price_req:'السعر عند الطلب · دولار',how_buy:'طريقة الشراء',models_word:'موديل',
+    price_req:'السعر عند الطلب · دولار',how_buy:'طريقة الشراء',models_word:'موديل',see_all:'شوف الكل',
     qual_h:'الجودة — أجهزة المعامل والـ IPC',qual_p:'كل ما تشتغل به الجودة في المصنع: أجهزة معامل مراقبة الجودة في مجموعة، والـ IPC — أجهزة القياس أثناء الإنتاج على الخط — في مجموعة لوحدها.',
     lab_h:'أجهزة المعامل',lab_p:'أجهزة التحليل ومراقبة الجودة — تصفح حسب النوع، ثم الماركة والموديل، بنفس طريقة ماكينات الإنتاج.',ipc_h:'الـ IPC — القياس أثناء الإنتاج',ipc_p:'أجهزة تفحص المنتج وهو بيتصنّع على الخط: الوزن والصلابة وكشف المعادن والفحص بالكاميرات.',qual_note:'<b>أجهزة المعامل مكانها هنا، في الجودة:</b> أجهزة المعامل تُتصفح في هذا القسم فقط — ولا تُباع في ماركت بليس المكن.',browse:'تصفح الشركات',sup_h:'المستلزمات',sup_p:'المستلزمات اللي المصنع بيطلبها على طول: وايبس وشاش تنظيف الماكينات، وأكياس معقمة، وفلاتر. قطع الغيار موجودة في الماركت بليس.',
     q1:'التحليل والنقاء بـ HPLC / UPLC',q1s:'الهوية والتركيز والشوائب للمواد الفعالة والمنتجات النهائية.',q2:'اختبارات الذوبان والتفكك',q2s:'أقراص وكبسولات تُختبر بطرق دستور الأدوية.',q3:'الميكروبيولوجي والتعقيم',q3s:'اختبارات الحمل الميكروبي والسموم والتعقيم للخطوط المعقمة.',q4:'دراسات الثبات',q4s:'غرف ثبات طويلة الأجل ومسرّعة بشروط ICH.',
@@ -7460,20 +7478,52 @@ function pmSyncLangUrl(){
 /* 13 Dec 2026, the approved home page: Production and Quality show their process categories as four
    cards, the way the mockup draws them, built from the same PROCS / QCPROCS data and the same model
    counts the step picker uses. The picker itself stays on the block's own view. */
-function homeProcCards(secId,rowId,procs,dataFn,labelFn){
-  var row=document.getElementById(rowId); if(!row||!row.parentNode) return;
+var PROC_PHOTO={mix:'machines/mixer-granulator.jpg',fluidbed:'machines/fluid-bed.jpg',blend:'machines/blender.jpg',
+  mill:'machines/mill.jpg',press:'machines/tablet-press.jpg',coat:'machines/press-effervescent.jpg',
+  capsule:'machines/capsule-filling.jpg',blister:'machines/blister.jpg',sachet:'machines/racking.jpg',
+  sterile:'machines/biosafety.jpg',dry:'machines/freeze-dryer.jpg',handling:'machines/forklift.jpg',
+  plant:'machines/ibc.jpg',tooling:'machines/sifter.jpg'};
+var QC_PHOTO={chrom:'machines/hplc.jpg',spec:'machines/uvvis.jpg',diss:'machines/dissolution.jpg',
+  disint:'machines/kneader.jpg',phys:'machines/microscope.jpg',insp:'machines/gc.jpg',
+  weigh:'machines/balance.jpg',stab:'machines/incubator.jpg'};
+function homeProcCards(secId,rowId,procs,dataFn,labelFn,photos){
+  var row=document.getElementById(rowId); if(!row||!row.parentNode) return 0;
   var host=document.getElementById('home-cards-'+rowId);
   if(!host){ host=document.createElement('div'); host.id='home-cards-'+rowId; host.className='home-proc-cards';
     row.parentNode.insertBefore(host,row); }
-  var d=dataFn(true), items=[];
-  procs.forEach(function(pr){ var n=0; (d[pr.k]||[]).forEach(function(e){ n+=e.models.length; }); if(n) items.push({label:labelFn(pr),n:n}); });
+  var d=dataFn(true), items=[], total=0;
+  procs.forEach(function(pr){ var n=0; (d[pr.k]||[]).forEach(function(e){ n+=e.models.length; });
+    total+=n; if(n) items.push({k:pr.k,label:labelFn(pr),n:n}); });
   items.sort(function(a,b){ return b.n-a.n; });
   var h='';
   items.slice(0,4).forEach(function(it){
-    h+='<a class="home-proc-card" href="#'+secId+'"><b>'+esc(it.label)+'</b><span>'+it.n+' '+t('models_word')+'</span></a>';
+    var ph=(photos&&photos[it.k])||'';
+    h+='<a class="home-proc-card" href="#'+secId+'"'+(ph?' style="background-image:url(&quot;'+ph+'&quot;)"':'')+
+       '><b>'+esc(it.label)+'</b><span>'+it.n+' '+t('models_word')+'</span></a>';
   });
   host.innerHTML=h;
   row.style.display='none';
+  return total;
+}
+/* one line at the foot of a stacked block, the way the mockup closes each one */
+function homeBlockFoot(secId){
+  var sec=document.getElementById(secId); if(!sec) return;
+  var grid=sec.querySelector('.grid4,.grid3,.api-grid,.cv-vic-grid');
+  if(!grid) return;
+  var real=0;
+  for(var i=0;i<grid.children.length;i++){ var c=grid.children[i]; if(c.classList.contains('empty-wide')||c.classList.contains('mini')) continue; real++; }
+  if(!real) return;
+  if(sec.querySelector('.block-foot')) return;
+  var wrap=sec.querySelector('.wrap')||sec;
+  var d=document.createElement('div'); d.className='block-foot';
+  d.innerHTML='<a href="#'+secId+'">'+esc(t('see_all'))+' &rarr;</a>';
+  wrap.appendChild(d);
+}
+function homeBlockCount(secId,n,word){
+  var sec=document.getElementById(secId); if(!sec||!n) return;
+  var head=sec.querySelector('.sec-head'); if(!head||head.querySelector('.block-count')) return;
+  var sp=document.createElement('span'); sp.className='block-count'; sp.textContent=n+' '+word;
+  head.appendChild(sp);
 }
 function capHomeBlocks(){
   var STACK=['marketplace','production','quality','supplies','companies','jobs','apis','cvs'];
@@ -7488,8 +7538,8 @@ function capHomeBlocks(){
     /* Production and Quality are three-step pickers, country then brand then model, and they run to
        thousands of pixels inline. On the home page the block keeps its first step, the category tiles,
        and the picker itself stays on the block's own view. */
-    if(STACK[k]==='production'){ try{ homeProcCards('production','proc-row',PROCS,procData,procLabel); }catch(e){} }
-    if(STACK[k]==='quality'){ try{ homeProcCards('quality','qc-proc-row',QCPROCS,qcData,qcProcLabel); }catch(e){} }
+    if(STACK[k]==='production'){ try{ homeBlockCount('production',homeProcCards('production','proc-row',PROCS,procData,procLabel,PROC_PHOTO),t('models_word')); }catch(e){} }
+    if(STACK[k]==='quality'){ try{ homeBlockCount('quality',homeProcCards('quality','qc-proc-row',QCPROCS,qcData,qcProcLabel,QC_PHOTO),t('models_word')); }catch(e){} }
     if(STACK[k]==='production'||STACK[k]==='quality'){
       var panels=sec.querySelectorAll('.panel');
       for(var q=0;q<panels.length;q++){
@@ -7506,6 +7556,7 @@ function capHomeBlocks(){
         }
       }
     }
+    try{ homeBlockFoot(STACK[k]); }catch(e){}
   }
 }
 function showView(){
