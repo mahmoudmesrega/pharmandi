@@ -429,6 +429,10 @@ await expectAllow('OWN', 'an edit of a published ad sends it back to pending wit
   b.set(doc(alice, 'audit/a-pub1-edit'), { actor: 'ALICE', action: 'ad.edit', target: 'pub1', before: '', after: 'edited', at: serverTimestamp() });
   await b.commit();
 });
+// The point of the reopen: a visitor can no longer read the ad, because the read rule only serves
+// published ads. This is the assertion that the ad is not still visible as published.
+await expectDeny('OWN', 'the reopened ad is no longer readable by a visitor', () =>
+  getDoc(doc(anon, 'ads/pub1')));
 // PH-47: without the audit branch the row is refused and takes the edit with it.
 await expectDeny('OWN', 'an edit of a published ad cannot leave it published', () =>
   updateDoc(doc(alice, 'ads/pend2'), { title: 'sneaky', status: 'published' }));
