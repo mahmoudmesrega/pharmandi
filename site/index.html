@@ -1461,6 +1461,16 @@
   body>footer nav a:hover{color:#00D0B8}
   body>footer small{color:rgba(255,255,255,.66)}
   body>footer .foot-bar{border-top:1px solid rgba(255,255,255,.14)}
+  /* 13 Dec 2026: the Companies block. Initials stand in for a logo the site does not hold. */
+  .co-tools{display:flex;gap:12px;align-items:center;margin:0 0 18px;flex-wrap:wrap}
+  .co-tools #comp-q{flex:1;min-width:240px;border:1.5px solid #E2ECEB;border-radius:10px;padding:11px 14px;font:inherit;background:#fff}
+  .co-tools #comp-q:focus{outline:none;border-color:#0E8F80}
+  .co-badge{width:46px;height:46px;border-radius:10px;background:#0c2233;color:#fff;display:inline-flex;
+    align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:.02em;margin-bottom:6px}
+  #company-grid .co-card .bd{gap:6px}
+  #company-grid .co-card h3{font-size:17px;line-height:1.25}
+  #company-grid .co-card .co-loc{font-size:13px}
+  #company-grid .co-card .co-links{margin-top:auto;padding-top:10px}
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -1775,8 +1785,25 @@
   </section>
 
   <!-- COMPANIES -->
+  <!-- 13 Dec 2026, the approved home page: the Companies block lists real manufacturers from the
+       site's own directory. Nothing here is invented: the initials stand in for the logo the site does
+       not hold, the location is the directory's own country and city, and the links are the company's
+       own pages. -->
   <section id="companies">
-    <div class="wrap"></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="comp_h">Companies</h2>
+          <p data-i18n="comp_p">Real medicine manufacturers, not distributors. Every contact comes from the company's own official site.</p>
+        </div>
+        <span id="comp-count" class="block-count"></span>
+      </div>
+      <div class="co-tools">
+        <input id="comp-q" type="search" autocomplete="off" data-i18n-ph="comp_search" placeholder="Search a company or a city" />
+        <div id="comp-dd" class="comp-dd"></div>
+      </div>
+      <div class="grid4" id="company-grid"></div>
+    </div>
   </section>
 
   <!-- JOBS -->
@@ -3869,6 +3896,14 @@ function renderCompDD(){
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ compCountry=this.getAttribute('data-cc'); box.classList.remove('open'); renderCompanies(); });
 }
 document.addEventListener('click', function(e){ var d=document.getElementById('comp-dd'); if(d && !d.contains(e.target)) d.classList.remove('open'); });
+/* 13 Dec 2026: the site holds no company logos, so a card carries the company's initials, the way the
+   supplier rows carry theirs. Three letters at most. */
+function coInitials(name){
+  var words=String(name||'').replace(/[()]/g,' ').split(/\s+/).filter(function(w){ return /[A-Za-z0-9\u0600-\u06FF]/.test(w); });
+  if(!words.length) return '';
+  if(words.length===1) return words[0].slice(0,3).toUpperCase();
+  return words.slice(0,3).map(function(w){ return w.charAt(0); }).join('').toUpperCase();
+}
 function renderCompanies(){
   renderCompDD();
   var q=compNorm(compQ.trim());
@@ -3899,7 +3934,7 @@ function renderCompanies(){
     if(!c.co && !c.contact && !c.careers) links+='<span class="co-none">'+t('comp_noemail')+'</span>';
     if(c.contact) links+='<a href="'+esc(c.contact)+'" target="_blank" rel="noopener">'+IE+t('comp_contact')+'</a>';
     if(c.careers) links+='<a href="'+esc(c.careers)+'" target="_blank" rel="noopener">'+IE+t('comp_apply')+'</a>';
-    html+='<article class="card co-card" data-k="c|'+esc(c.en)+'"><div class="bd"><h3>'+esc(title)+verifiedBadge(c.en)+'</h3><span class="co-sub">'+esc(sub)+'</span>'+
+    html+='<article class="card co-card" data-k="c|'+esc(c.en)+'"><div class="bd"><span class="co-badge">'+esc(coInitials(c.en))+'</span><h3>'+esc(title)+verifiedBadge(c.en)+'</h3><span class="co-sub">'+esc(sub)+'</span>'+
       '<div class="co-loc"><img src="flags/'+c.code+'.svg" alt="" />'+esc(LANG==='ar'?c.country+' · '+c.city:ctry(c)+' · '+c.cityEn)+'</div>'+
       '<div class="co-links">'+links+'</div></div></article>';
   });
@@ -7481,7 +7516,7 @@ function pmSyncLangUrl(){
 var PROC_PHOTO={mix:'machines/mixer-granulator.jpg',fluidbed:'machines/fluid-bed.jpg',blend:'machines/blender.jpg',
   mill:'machines/mill.jpg',press:'machines/tablet-press.jpg',coat:'machines/press-effervescent.jpg',
   capsule:'machines/capsule-filling.jpg',blister:'machines/blister.jpg',sachet:'machines/racking.jpg',
-  sterile:'machines/biosafety.jpg',dry:'machines/freeze-dryer.jpg',handling:'machines/forklift.jpg',
+  sterile:'machines/autoclave.jpg',dry:'machines/freeze-dryer.jpg',handling:'machines/biosafety.jpg',
   plant:'machines/ibc.jpg',tooling:'machines/sifter.jpg'};
 var QC_PHOTO={chrom:'machines/hplc.jpg',spec:'machines/uvvis.jpg',diss:'machines/dissolution.jpg',
   disint:'machines/kneader.jpg',phys:'machines/microscope.jpg',insp:'machines/gc.jpg',
@@ -7509,11 +7544,13 @@ function homeProcCards(secId,rowId,procs,dataFn,labelFn,photos){
 function homeBlockFoot(secId){
   var sec=document.getElementById(secId); if(!sec) return;
   var grid=sec.querySelector('.grid4,.grid3,.api-grid,.cv-vic-grid');
-  if(!grid) return;
   var real=0;
-  for(var i=0;i<grid.children.length;i++){ var c=grid.children[i]; if(c.classList.contains('empty-wide')||c.classList.contains('mini')) continue; real++; }
-  if(!real) return;
-  if(sec.querySelector('.block-foot')) return;
+  if(grid){ for(var i=0;i<grid.children.length;i++){ var c=grid.children[i];
+    if(c.matches&&c.matches('.card,.api-card,.co-card,.cv-card')) real++; } }
+  var had=sec.querySelector('.block-foot');
+  /* a block with nothing real to show keeps its empty-state line and gets no way in */
+  if(!real){ if(had) had.parentNode.removeChild(had); return; }
+  if(had) return;
   var wrap=sec.querySelector('.wrap')||sec;
   var d=document.createElement('div'); d.className='block-foot';
   d.innerHTML='<a href="#'+secId+'">'+esc(t('see_all'))+' &rarr;</a>';
@@ -7557,6 +7594,10 @@ function capHomeBlocks(){
       }
     }
     try{ homeBlockFoot(STACK[k]); }catch(e){}
+    if(STACK[k]==='companies'){
+      var tl=sec.querySelector('.co-tools');
+      if(tl) tl.style.display=(currentView()==='home')?'none':'';
+    }
   }
 }
 function showView(){
