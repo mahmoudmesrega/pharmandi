@@ -1570,6 +1570,19 @@
     font-size:15px;font-weight:700;border:0;margin:0 9px 0 6px}
   .hero .searchbox .btn:hover{filter:none;background:#242878}
   @media (max-width:900px){ .hero{height:auto;padding:40px 0}.hero>div{padding:0 24px}.hero h1{font-size:34px} }
+  /* 14 Dec 2026, his palette: the home below the hero comes into the same blue family as the hero.
+     Structure, wording, images and ordering are untouched; only the colours change. */
+  #top{--teal:#2c3190;--teal-deep:#2c3190}
+  #top .tile::after{background:linear-gradient(to top,rgba(26,31,99,.94) 0%,rgba(26,31,99,.74) 32%,rgba(44,49,144,.30) 62%,rgba(44,49,144,.10) 100%)}
+  #top .home-proc-cards .home-proc-card{background:#1a1f63}
+  #top .home-proc-cards .home-proc-card::after{background:linear-gradient(180deg,rgba(26,31,99,.18) 0%,rgba(26,31,99,.60) 46%,rgba(44,49,144,.93) 100%)}
+  #top .api-hero{background:linear-gradient(135deg,#1a1f63 0%,#2c3190 100%)}
+  #top .block-count,#top .block-foot a,#top>[data-view] .card .card-brand,
+  #top>[data-view] .api-card .api-cls,#top>[data-view] .sec-head .btn.ghost,#top>[data-view] .sec-head a{color:#2c3190}
+  #top .btn{background:#2c3190;border-color:#2c3190;color:#fff}
+  #top>[data-view] .card:hover,#top>[data-view] .api-card:hover{border-color:#b9c0e8}
+  #top .co-tools #comp-q:focus{border-color:#2c3190}
+  body>footer{background:#1a1f63}
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -1665,7 +1678,6 @@
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#cvs" data-i18n="nav_cvs">CVs</a>
-      <a href="medicine-data.html" data-i18n="nav_drugdata">Medicine data</a>
       <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
