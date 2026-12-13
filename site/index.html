@@ -5008,8 +5008,8 @@ function openAdEdit(id){
                 desc:document.getElementById('ae-desc').value.trim(),
                 price:(pv===''?null:Number(pv)) };
     if(!BE||!BE.updateAd){ if(d){ d.style.display='block'; d.textContent=t('prof_demo'); } return; }
-    BE.updateAd(id,patch).then(function(){ if(d){ d.style.display='block'; d.textContent=t('ad_saved'); } refreshAcct(); })
-      .catch(function(err){ if(d){ d.style.display='block'; d.textContent=t('pm_action_failed'); } pmWarn('saving the ad',err); });
+    BE.updateAd(id,patch).then(function(r){ if(d){ d.style.display='block'; d.textContent=(r&&r.republished)?t('ad_edit_pending'):t('ad_saved'); } refreshAcct(); })
+      .catch(function(err){ if(d){ d.style.display='block'; d.textContent=t('ad_edit_failed'); } pmWarn('saving the ad',err); });
   });
 }
 async function removeUserAd(id){ try { if(BE) await BE.deleteAd(String(id)); userAds=userAds.filter(function(a){ return !sid(a,id); }); renderMarket(); renderJobs(); renderApprovals(); saveAds(); } catch(e){ pmWarn('removing an ad',e); pmSay(t('pm_action_failed')); } }
@@ -5147,6 +5147,14 @@ function pmWatchSend(m){
   var t=setTimeout(function(){ m.style.display='block'; m.innerHTML=postWaitingHtml(); }, delay);
   var t2=setTimeout(function(){ m.style.display='block'; m.innerHTML=postSlowHtml(); }, 25000);
   return function(){ clearTimeout(t); clearTimeout(t2); };
+}
+/* PH-49 (13 Dec 2026): a job refused by the seal gate is not a rate limit and must never be told to
+   wait a minute. The account has no card in the directory carrying the seal. */
+function jobGateFailed(err){
+  var code=String((err&&(err.code||err.message))||'');
+  if(!/permission-denied|insufficient/i.test(code)) return false;
+  if(typeof canPostJob!=='function') return false;
+  return !canPostJob();
 }
 function postFailHtml(err){
   var code=String((err&&(err.code||err.message))||'error');
@@ -5336,7 +5344,7 @@ document.getElementById('postad-form').addEventListener('submit', function(e){
     var go=function(){
       if(wantLogo && !ad.logo) ad.logo=null;
       var stopWatch=pmWatchSend(m); pmSendBusy(sendBtn,true);
-      BE.createAd(ad).then(function(nid){ stopWatch(); pmSendBusy(sendBtn,false); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ stopWatch(); pmSendBusy(sendBtn,false); m.style.display='block'; m.innerHTML=postFailHtml(e); });
+      BE.createAd(ad).then(function(nid){ stopWatch(); pmSendBusy(sendBtn,false); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true)+(wantLogo&&!ad.logo?'<span class="mini">'+esc(t('pj_logo_failed'))+'</span>':''); renderApprovals(); refreshAcct(); self.reset(); clearPjLogo(); fillJobSelects(); }).catch(function(e){ stopWatch(); pmSendBusy(sendBtn,false); m.style.display='block'; m.innerHTML=jobGateFailed(e)?('<div class="form-err" role="alert">\u26a0 '+esc(t('job_seal_need'))+'</div>'):postFailHtml(e); });
     };
     var start=function(){ if(pjLogoWait && wantLogo && !pjLogo){ pjLogoWait.then(function(){ ad.logo=pjLogo; go(); }).catch(go); } else go(); };
     /* 13 Dec 2026, his rule: only a verified company posts a job. The rules refuse the write; this is so
@@ -6475,8 +6483,8 @@ document.getElementById('google-btn').addEventListener('click',function(){ if(BE
    is unchanged. The company path collects the company name, its website and its logo there and
    then, writes the company card unlisted so it waits for him, and puts the new company in front of
    him in the bell and in the panel's "New companies waiting" list. */
-Object.assign(I18N.en,{su_co_need:'Enter the company name.',su_co_site_bad:'The website must start with https://',su_co_card_fail:'The account is made, but the company card was not saved. Open your profile and save it again.',su_co_created:'Company account created. Pharmandi has been told and will review your card.',own_new_cos:'New companies waiting',own_reg_cos:'Registered companies',co_cv_on:'CVs: open',co_cv_off:'CVs: closed',co_cv_need:'Give the badge first',co_dir:'Show in the directory',co_waiting:'Waiting',co_listed:'In the directory',co_plan_cv:'The plan opens CVs',co_more:'More',co_cv_open:'Open CV',co_cv_close:'Close CV',co_badge_give:'Give badge',co_badge_take:'Remove badge',ad_edit:'Edit',ad_title:'Title',location:'Location',contact:'Contact',price:'Price (USD)',desc:'Description',ad_saved:'Saved. Your listing is updated.',job_seal_need:'Only a verified company can post a job. The company needs the yellow seal first.'});
-Object.assign(I18N.ar,{su_co_need:'اكتب اسم الشركة.',su_co_site_bad:'لينك الموقع لازم يبدأ بـ https://',su_co_card_fail:'الحساب اتعمل، بس كارت الشركة ما اتحفظش. افتح البروفايل واحفظه تاني.',su_co_created:'حساب الشركة اتعمل. فارماندي عرف، وهيراجع الكارت.',own_new_cos:'شركات جديدة مستنية',own_reg_cos:'الشركات المسجلة',co_cv_on:'السير: مفتوحة',co_cv_off:'السير: مقفولة',co_cv_need:'اللوجو الأول',co_dir:'اعرضها في الدليل',co_waiting:'مستنية',co_listed:'في الدليل',co_plan_cv:'الباقة بتفتح السير',co_more:'المزيد',co_cv_open:'افتح السير',co_cv_close:'اقفل السير',co_badge_give:'ادّي الشارة',co_badge_take:'شيل الشارة',ad_edit:'عدّل',ad_title:'العنوان',location:'المكان',contact:'التواصل',price:'السعر (دولار)',desc:'الوصف',ad_saved:'اتحفظ. إعلانك اتعدّل.',job_seal_need:'الوظايف للشركات الموثقة بس. الشركة لازم تاخد الشارة الصفراء الأول.'});
+Object.assign(I18N.en,{su_co_need:'Enter the company name.',su_co_site_bad:'The website must start with https://',su_co_card_fail:'The account is made, but the company card was not saved. Open your profile and save it again.',su_co_created:'Company account created. Pharmandi has been told and will review your card.',own_new_cos:'New companies waiting',own_reg_cos:'Registered companies',co_cv_on:'CVs: open',co_cv_off:'CVs: closed',co_cv_need:'Give the badge first',co_dir:'Show in the directory',co_waiting:'Waiting',co_listed:'In the directory',co_plan_cv:'The plan opens CVs',co_more:'More',co_cv_open:'Open CV',co_cv_close:'Close CV',co_badge_give:'Give badge',co_badge_take:'Remove badge',ad_edit:'Edit',ad_title:'Title',location:'Location',contact:'Contact',price:'Price (USD)',desc:'Description',ad_saved:'Saved. Your listing is updated.',job_seal_need:'Only a verified company can post a job. The company needs the yellow seal first.',ad_edit_failed:'Your edit was not saved. Nothing changed. Try again.',ad_edit_pending:'Saved. The ad goes back to Pharmandi for approval before it shows again.'});
+Object.assign(I18N.ar,{su_co_need:'اكتب اسم الشركة.',su_co_site_bad:'لينك الموقع لازم يبدأ بـ https://',su_co_card_fail:'الحساب اتعمل، بس كارت الشركة ما اتحفظش. افتح البروفايل واحفظه تاني.',su_co_created:'حساب الشركة اتعمل. فارماندي عرف، وهيراجع الكارت.',own_new_cos:'شركات جديدة مستنية',own_reg_cos:'الشركات المسجلة',co_cv_on:'السير: مفتوحة',co_cv_off:'السير: مقفولة',co_cv_need:'اللوجو الأول',co_dir:'اعرضها في الدليل',co_waiting:'مستنية',co_listed:'في الدليل',co_plan_cv:'الباقة بتفتح السير',co_more:'المزيد',co_cv_open:'افتح السير',co_cv_close:'اقفل السير',co_badge_give:'ادّي الشارة',co_badge_take:'شيل الشارة',ad_edit:'عدّل',ad_title:'العنوان',location:'المكان',contact:'التواصل',price:'السعر (دولار)',desc:'الوصف',ad_saved:'اتحفظ. إعلانك اتعدّل.',job_seal_need:'الوظايف للشركات الموثقة بس. الشركة لازم تاخد الشارة الصفراء الأول.',ad_edit_failed:'التعديل ماتحفظش. مفيش حاجة اتغيرت. جرّب تاني.',ad_edit_pending:'اتحفظ. الإعلان رجع لفارماندي للموافقة قبل ما يظهر تاني.'});
 /* 13 Dec 2026, the owner's shape: the choice comes straight after sign-in, not inside the sign-up
    form. Two buttons and nothing else; Esc dismisses it and writes nothing, so the person is an
    individual for that session and is asked again at the next sign-in. The marker for "already
@@ -7660,10 +7668,19 @@ showView();
        posting again. The rules accept only these fields and only from the ad's owner. */
     updateAd:async function(id,patch){
       var o={}; ['title','desc','price','location','contact','images','cond','cur','section','cat'].forEach(function(k){ if(patch&&Object.prototype.hasOwnProperty.call(patch,k)) o[k]=patch[k]; });
+      /* PH-48 (13 Dec 2026): editing a published ad puts it back in his queue. The new words reach the
+         board only when he approves them, and the pending counter moves in the same batch, exactly as
+         the create path does. An ad that is still pending is edited in place. */
+      var cur=null; try{ var d=await fs.getDoc(fs.doc(db,'ads',String(id))); cur=d.exists()?d.data():null; }catch(e){ cur=null; }
+      var republish=!!(cur && cur.status==='published');
       var b=fs.writeBatch(db);
+      if(republish){
+        o.status='pending';
+        b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(1),ad:String(id)},{merge:true});
+      }
       b.update(fs.doc(db,'ads',String(id)),o);
       BE.auditAppend(b,'ad.edit',String(id),'','edited');
-      await b.commit(); return true; },
+      await b.commit(); return { republished:republish }; },
     createAd:async function(ad){
       // PHM-016/015/017 (9 Dec 2026): the company comes from the poster's own profile, never from a
       // typed field, and the daily cap plus the last-ad stamp are keyed on the account uid, not on

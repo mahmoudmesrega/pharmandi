@@ -124,9 +124,17 @@ service cloud.firestore {
       /* 13 Dec 2026, the owner's rule: a company edits the words on its own ad instead of deleting it
          and posting again. Only these fields move, only from the ad's owner, and the owner, the
          company tie, the status and the dates are not in the list, so they cannot move here. */
+      /* PH-48 (13 Dec 2026): an edit of a published ad must not change what the public reads under an
+         approval he gave to older words. The words change and the ad goes back to pending in the same
+         batch, and the pending counter moves with it, so it reaches the board again only when he
+         approves the new text. An ad that is still pending is edited in place with no counter move. */
       allow update: if isSelf(resource.data.ownerUid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','desc','price','location','contact','images','cond','cur','section','cat'])
-        && okAdEdit(request.resource.data);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','desc','price','location','contact','images','cond','cur','section','cat','status'])
+        && okAdEdit(request.resource.data)
+        && (
+             (resource.data.status == 'pending' && request.resource.data.status == 'pending')
+          || (resource.data.status == 'published' && request.resource.data.status == 'pending' && pendIncOk())
+        );
       allow delete: if (isSelf(resource.data.ownerUid) || isAdmin())
         && (resource.data.status != 'pending' || pendDecOk());
     }
@@ -220,6 +228,18 @@ service cloud.firestore {
       return adId is string && adId.size() > 0 && adId.size() <= 100
         && !exists(a)
         && existsAfter(a)
+        && getAfter(a).data.ownerUid == request.auth.uid
+        && getAfter(a).data.status == 'pending';
+    }
+    /* PH-48 (13 Dec 2026): an edit of a published ad sends it back to pending, and the pending counter
+       has to move with it or his queue count is wrong. pendAdIncOk requires the ad to be new, so a
+       reopen needs its own proof: the same ad, the caller's own, published before and pending after. */
+    function pendAdReopenOk(adId) {
+      let a = /databases/$(database)/documents/ads/$(adId);
+      return adId is string && adId.size() > 0 && adId.size() <= 100
+        && exists(a) && existsAfter(a)
+        && get(a).data.ownerUid == request.auth.uid
+        && get(a).data.status == 'published'
         && getAfter(a).data.ownerUid == request.auth.uid
         && getAfter(a).data.status == 'pending';
     }
@@ -339,7 +359,7 @@ service cloud.firestore {
           && (getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
                 == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) + 1
               && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) <= 20
-              && pendAdIncOk(request.resource.data.ad)
+              && (pendAdIncOk(request.resource.data.ad) || pendAdReopenOk(request.resource.data.ad))
             || getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
                 == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) - 1
               && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) >= 0
@@ -738,6 +758,17 @@ service cloud.firestore {
           // A company removing its own ad writes the same kind of row. Without this branch the
           // poster's own delete is refused, because the batch carries a row the trail only
           // accepted from an admin, and the ad can never be taken down from the site.
+          /* PH-47 (13 Dec 2026): the owner's own edit writes its row in the same batch as the ad it
+             changes. Without this branch the row is refused and takes the ad update with it, so the
+             edit silently never saved. Accepted only in the exact shape the page sends, only when the
+             ad exists and belongs to the caller, and only when it still belongs to them after. */
+          || (request.resource.data.action == 'ad.edit'
+               && request.resource.data.before == ''
+               && request.resource.data.after == 'edited'
+               && exists(/databases/$(database)/documents/ads/$(request.resource.data.target))
+               && get(/databases/$(database)/documents/ads/$(request.resource.data.target)).data.ownerUid == request.auth.uid
+               && existsAfter(/databases/$(database)/documents/ads/$(request.resource.data.target))
+               && getAfter(/databases/$(database)/documents/ads/$(request.resource.data.target)).data.ownerUid == request.auth.uid)
           || (request.resource.data.action == 'ad.delete'
                && request.resource.data.after == 'deleted'
                && exists(/databases/$(database)/documents/ads/$(request.resource.data.target))
