@@ -1527,6 +1527,48 @@
   .api-rail a.on{background:#00D0B8;border-color:#00D0B8;color:#062a28}
   .api-side .fl-g h5{text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:#9aabb3;font-weight:800}
   .sr2-actions{justify-content:flex-end}
+  /* 14 Dec 2026, the owner's own hero, reproduced from his file and darkened one step. His instruction:
+     the header and the hero carry his indigo #2c3190 here, everything below the hero keeps the
+     turquoise it already has. Nothing below this block is touched. */
+  header.top{padding:0;border-bottom:1px solid #e6ebf3;background:#fff}
+  header.top>.wrap{display:flex;align-items:center;gap:18px;height:68px}
+  header.top .topbar{display:contents}
+  header.top .burger{display:none}
+  header.top .wordmark{flex:none}
+  header.top nav.main{min-width:0}
+  header.top nav.main{order:1;display:flex;align-items:center;gap:4px;margin:0;padding:0;flex-wrap:nowrap;background:transparent;border:0}
+  header.top nav.main a{font-size:13.4px;font-weight:600;color:#45507a;padding:7px 7px;border-radius:8px;white-space:nowrap}
+  header.top nav.main a.cur{background:#eef1f8;color:#2c3190}
+  header.top .top-actions{order:2;margin-inline-start:auto;display:flex;align-items:center;gap:12px;flex:none}
+  header.top .lang-dd .comp-dd-btn{height:34px;border:1px solid #dbe2ee;border-radius:999px;font-size:12.6px;font-weight:600;color:#2c3190;background:#fff;padding:0 12px}
+  header.top #signin-btn{font-size:13px;font-weight:700;color:#2c3190;background:transparent;border:0;padding:0 4px;box-shadow:none}
+  header.top #join-btn{height:36px;padding:0 17px;border-radius:999px;background:#2c3190;color:#fff;font-size:13px;font-weight:700;border:0}
+
+  .hero{position:relative;isolation:isolate;box-sizing:border-box;height:642px;padding:62px 0 66px;
+    margin:0 calc(-1*clamp(16px,3vw,40px));background:#1a1f63;border-radius:0;color:#fff;
+    display:flex;align-items:center}
+  .hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-3}
+  /* one step darker than his own render: same geometry, the alphas pushed up */
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;opacity:1;
+    background:linear-gradient(92deg,rgba(10,16,58,.99) 0%,rgba(16,22,74,.94) 20%,rgba(24,28,92,.81) 38%,rgba(33,36,112,.56) 54%,rgba(44,49,144,.26) 68%,rgba(44,49,144,.02) 80%)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:1;
+    background:linear-gradient(to top,rgba(8,14,48,.50) 0%,rgba(8,14,48,0) 42%)}
+  .hero>div{width:100%;padding:0 76px}
+  .hero h1{font-size:64px;font-weight:800;line-height:1.07;letter-spacing:-.025em;max-width:820px;
+    color:#fff;text-shadow:0 2px 26px rgba(8,12,44,.28);margin:0}
+  .hero h1 em{color:#fff;font-style:normal}
+  .hero p.lead{font-size:17.5px;font-weight:500;line-height:1.6;max-width:660px;margin:22px 0 0;
+    color:rgba(255,255,255,.94);text-shadow:0 1px 16px rgba(8,12,44,.32)}
+  .hero .searchbox{height:70px;border-radius:14px;max-width:1080px;margin-top:34px;background:#fff;
+    box-shadow:0 22px 46px rgba(6,10,36,.34);display:flex;align-items:center;padding:0;border:0}
+  .hero .searchbox .search-cat{height:38px;padding:0 20px;border:0;border-right:1px solid #d7e0ec;
+    font-size:15px;font-weight:700;color:#0a1e3c;background:transparent;border-radius:0}
+  .hero .searchbox input{font-size:15px;font-weight:500;color:#0a1e3c;padding:0 16px;height:auto}
+  .hero .searchbox input::placeholder{color:#8a99b3}
+  .hero .searchbox .btn{height:52px;padding:0 34px;border-radius:10px;background:#2c3190;color:#fff;
+    font-size:15px;font-weight:700;border:0;margin:0 9px 0 6px}
+  .hero .searchbox .btn:hover{filter:none;background:#242878}
+  @media (max-width:900px){ .hero{height:auto;padding:40px 0}.hero>div{padding:0 24px}.hero h1{font-size:34px} }
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -1643,8 +1685,9 @@
          pill, on every visit. There is no advertising product yet, so the card is gone rather than
          labelled. The hero is the heading and the line that says what the site actually holds. -->
     <div class="hero">
+      <img class="hero-img" src="sections/hero-factory.jpg" alt="" width="1440" height="642" />
       <div>
-        <h1 data-i18n="hero_h">Everything the pharma industry needs, <em>in one place</em></h1>
+        <h1 data-i18n="hero_h">Everything your<br />pharmaceutical factory<br />needs. One platform.</h1>
         <p class="lead" data-i18n="hero_p">Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with thousands of pharmaceutical companies across Egypt, the Gulf and worldwide.</p>
         <div class="searchbox">
           <select class="search-cat" id="search-cat" aria-label="Section">
@@ -2879,7 +2922,7 @@ var I18N = {
     cvpay_p:'Everything you filled in is still on this form. Subscribe and press Add my CV again, or write to pharmandi9@gmail.com.',
     cvpay_cta:'Subscribe',cvpay_back:'Back to my CV',pending_badge:'Pending approval',published_badge:'Published',
     approvals_h:'Post an ad — with admin approval',approvals_h_ar:'',approvals_p:'Companies post their own job and machine ads. Every ad is reviewed by the site admin before it appears in the public listings, whoever posts it and whatever company name it carries — and the admin can remove any ad at any time.',flow1_t:'Company submits',flow1_p:'A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.',flow2_t:'Admin reviews first ad',flow2_p:'Status: Pending approval. It stays hidden from the public until the admin checks the company is real and approves it.',flow3_t:'Verified = instant',flow3_p:'After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.',demo_note:'Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them.',demo_note2:'Every listing is checked by the admin before it appears in the public listings.',pending_h:'Pending approval',pending_p:'Admin view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.',published_h:'Published ads — admin can remove anytime',published_p:'Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.',approve:'Approve & verify company',reject:'Reject',remove_ad:'Remove ad',no_pending:'No ads waiting for approval right now.',no_published:'No published ads to manage.',postad_p:'For companies only. Jobs go to Pharmandi\u2019s own board. Machines go to the Marketplace (machines only, price in USD).',ad_type:'Ad type',ad_type_job:'Job ad — hiring',ad_type_machine:'Marketplace — machine',ad_cond:'Machine condition',company_name:'Company name',contact_label:'Contact (email or phone)',ad_title:'Ad title',ad_desc:'Description',ad_location:'Location',ad_price:'Price (USD) — machines only',ad_submit:'Submit ad',postad_hint:'Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals — post again with the same company name and it will publish instantly as Verified.',pending_msg:'Pending approval — thank you. Every ad is reviewed by the site admin before it appears. Yours is NOT public yet. Once it is approved, it appears in the public listings, and you can follow it in My ads.',published_msg:'Published instantly — your company is Verified, so this ad is now live in public listings.',job_label:'Job',machine_label:'Machine',
-    hero_h:'Everything the pharma industry needs, <em>in one place</em>',hero_p:'Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with thousands of pharmaceutical companies across Egypt, the Gulf and worldwide.',browse_machines:'Browse Machines',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
+    hero_h:'Everything your<br>pharmaceutical factory<br>needs. One platform.',hero_p:'Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with thousands of pharmaceutical companies across Egypt, the Gulf and worldwide.',browse_machines:'Browse Machines',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
     search_ph:'Search machines, APIs, companies...',search:'Search',stat_machines:'Machines listed',stat_companies:'Companies',stat_countries:'Countries',
     explore_cat:'Explore Categories',join_brand:'Join as Verified Brand',trust_verified:'Verified Manufacturers',trust_gmp:'ISO & GMP Certified',
     cat_h:'Browse Equipment Categories',cat_p:'Explore categories trusted by pharmaceutical manufacturers worldwide.',
