@@ -74,7 +74,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   /* 13 Dec 2026: a real published ad carries the fields the create rule requires (location, contact,
      desc, companyKey), so the owner-edit cases are decided by the edit rule and not by a thin fixture. */
   await setDoc(doc(db, 'ads/pub1'), { ownerUid: 'ALICE', status: 'published', title: 'Press', company: 'Acme', companyKey: 'acme', location: 'Cairo', contact: 'a@b.c', desc: 'a press' });
-  await setDoc(doc(db, 'ads/pend1'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
+  await setDoc(doc(db, 'ads/pend1'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme', companyKey: 'acme', location: 'Cairo', contact: 'a@b.c', desc: 'a press' });
   await setDoc(doc(db, 'ads/bob1'), { ownerUid: 'BOB', status: 'published', title: 'Mill', company: 'Beta' });
   await setDoc(doc(db, 'ads/admindel'), { ownerUid: 'ALICE', status: 'published', title: 'Old ad', company: 'Acme' });
   await setDoc(doc(db, 'ads/anonpend'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
@@ -411,15 +411,41 @@ await expectDeny('OWN', 'a job from a card that is not in the directory is refus
   });
   return adBatch(ownless, 'n-job-hidden', ad({ ownerUid: 'OWNLESS', kind: 'job', company: 'Hidden Pharma', companyKey: 'hidden pharma', companyUid: 'OWNLESS' }), 1, 1);
 });
-// The owner's own edit path: the words move, the owner, the company tie and the status do not.
-await expectAllow('OWN', 'the owner can edit the words on its own ad', () =>
-  updateDoc(doc(alice, 'ads/pub1'), { title: 'Press, serviced', desc: 'edited by the owner', price: 5000 }));
+// The owner's own edit path. PH-48: an edit of a published ad puts it back in the queue, with the
+// pending counter moved in the same batch, so the new words need his approval again.
+// A pending ad of the owner's own, seeded here so the case does not depend on what the counter cases
+// above did to the shared fixtures.
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'ads/ownpend'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme Works', companyKey: 'acme works', location: 'Cairo', contact: 'a@b.c', desc: 'a press' });
+  await setDoc(doc(db, 'counters/pendingGlobal'), { count: 0 }, { merge: true });
+});
+await expectAllow('OWN', 'the owner can edit the words on an ad that is still pending', () =>
+  updateDoc(doc(alice, 'ads/ownpend'), { title: 'Press, still pending', desc: 'edited by the owner' }));
+await expectAllow('OWN', 'an edit of a published ad sends it back to pending with the counter', async () => {
+  const b = writeBatch(alice);
+  b.update(doc(alice, 'ads/pub1'), { title: 'Press, serviced', desc: 'edited by the owner', price: 5000, status: 'pending' });
+  b.set(doc(alice, 'counters/pendingGlobal'), { count: increment(1), ad: 'pub1' }, { merge: true });
+  b.set(doc(alice, 'audit/a-pub1-edit'), { actor: 'ALICE', action: 'ad.edit', target: 'pub1', before: '', after: 'edited', at: serverTimestamp() });
+  await b.commit();
+});
+// The point of the reopen: a visitor can no longer read the ad, because the read rule only serves
+// published ads. This is the assertion that the ad is not still visible as published.
+await expectDeny('OWN', 'the reopened ad is no longer readable by a visitor', () =>
+  getDoc(doc(anon, 'ads/pub1')));
+// PH-47: without the audit branch the row is refused and takes the edit with it.
+await expectDeny('OWN', 'an edit of a published ad cannot leave it published', () =>
+  updateDoc(doc(alice, 'ads/pend2'), { title: 'sneaky', status: 'published' }));
+await expectDeny('OWN', 'an ad.edit row for someone else ad is refused', async () => {
+  const b = writeBatch(bob);
+  b.update(doc(bob, 'ads/bob1'), { title: 'Bob edited' });
+  b.set(doc(bob, 'audit/a-bob1-edit'), { actor: 'BOB', action: 'ad.edit', target: 'pub1', before: '', after: 'edited', at: serverTimestamp() });
+  await b.commit();
+});
 await expectDeny('OWN', 'the owner cannot move the ad to another company', () =>
-  updateDoc(doc(alice, 'ads/pub1'), { company: 'Beta' }));
-await expectDeny('OWN', 'the owner cannot change the ad status', () =>
-  updateDoc(doc(alice, 'ads/pub1'), { status: 'rejected' }));
+  updateDoc(doc(alice, 'ads/ownpend'), { company: 'Beta' }));
 await expectDeny('OWN', 'another account cannot edit the ad', () =>
-  updateDoc(doc(bob, 'ads/pub1'), { title: 'not mine' }));
+  updateDoc(doc(bob, 'ads/ownpend'), { title: 'not mine' }));
 
 /* ---------- the okPlan caps: each case fails if its cap is deleted ---------- */
 const planData = (over = {}) => Object.assign({
