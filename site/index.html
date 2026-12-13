@@ -1967,25 +1967,25 @@
 <dialog id="kind-dlg" aria-labelledby="kind-h">
   <div class="dlg-in" style="position:relative">
     <div id="kind-step1">
-      <h3 id="kind-h">Which one are you?</h3>
-      <p class="mini">This decides what your account can do here.</p>
+      <h3 id="kind-h" data-i18n="kind_h">Which one are you?</h3>
+      <p class="mini" data-i18n="kind_p">This decides what your account can do here.</p>
       <div class="su-type" role="group" aria-labelledby="kind-h">
         <button type="button" class="su-opt" id="kind-co"><span class="en-t">Company</span><span class="ar-t">شركة</span></button>
-        <button type="button" class="su-opt" id="kind-ind"><span class="en-t">Individual</span><span class="ar-t">فرد</span></button>
+        <button type="button" class="su-opt" id="kind-ind"><span class="en-t">Personal</span><span class="ar-t">فرد</span></button>
       </div>
     </div>
     <div id="kind-step2" hidden>
-      <h3>Your company</h3>
-      <label for="kd-co">Company name *</label>
+      <h3 data-i18n="kind_co_h">Your company</h3>
+      <label for="kd-co" data-i18n="kind_co_name">Company name *</label>
       <input id="kd-co" maxlength="120" autocomplete="organization" />
-      <label for="kd-site">Company website (optional)</label>
+      <label for="kd-site" data-i18n="kind_co_site">Company website (optional)</label>
       <input id="kd-site" type="url" inputmode="url" dir="ltr" placeholder="https://" maxlength="200" />
-      <label for="kd-logo">Company logo (optional)</label>
+      <label for="kd-logo" data-i18n="kind_co_logo">Company logo (optional)</label>
       <img id="kd-logo-img" alt="" style="width:48px;height:48px;border-radius:10px;object-fit:contain;background:#f5f7fb;margin-bottom:6px;display:none" />
       <input id="kd-logo" type="file" accept="image/png,image/jpeg,image/webp" />
-      <span class="mini" id="kd-note">PNG, JPG or WebP, up to 3 MB.</span>
-      <p class="mini">Your company card goes to Pharmandi for review before it appears in Companies.</p>
-      <div class="row"><button class="btn" type="button" id="kd-save" style="width:100%;justify-content:center">Create my company card</button></div>
+      <span class="mini" id="kd-note" data-i18n="kind_co_note">PNG, JPG or WebP, up to 3 MB.</span>
+      <p class="mini" data-i18n="kind_co_review">Your company card goes to Pharmandi for review before it appears in Companies.</p>
+      <div class="row"><button class="btn" type="button" id="kd-save" data-i18n="kind_co_save" style="width:100%;justify-content:center">Create my company card</button></div>
     </div>
     <div class="done-msg" id="kind-done" style="margin-top:12px"></div>
   </div>
@@ -6485,6 +6485,8 @@ document.getElementById('google-btn').addEventListener('click',function(){ if(BE
    him in the bell and in the panel's "New companies waiting" list. */
 Object.assign(I18N.en,{su_co_need:'Enter the company name.',su_co_site_bad:'The website must start with https://',su_co_card_fail:'The account is made, but the company card was not saved. Open your profile and save it again.',su_co_created:'Company account created. Pharmandi has been told and will review your card.',own_new_cos:'New companies waiting',own_reg_cos:'Registered companies',co_cv_on:'CVs: open',co_cv_off:'CVs: closed',co_cv_need:'Give the badge first',co_dir:'Show in the directory',co_waiting:'Waiting',co_listed:'In the directory',co_plan_cv:'The plan opens CVs',co_more:'More',co_cv_open:'Open CV',co_cv_close:'Close CV',co_badge_give:'Give badge',co_badge_take:'Remove badge',ad_edit:'Edit',ad_title:'Title',location:'Location',contact:'Contact',price:'Price (USD)',desc:'Description',ad_saved:'Saved. Your listing is updated.',job_seal_need:'Only a verified company can post a job. The company needs the yellow seal first.',ad_edit_failed:'Your edit was not saved. Nothing changed. Try again.',ad_edit_pending:'Saved. The ad goes back to Pharmandi for approval before it shows again.'});
 Object.assign(I18N.ar,{su_co_need:'اكتب اسم الشركة.',su_co_site_bad:'لينك الموقع لازم يبدأ بـ https://',su_co_card_fail:'الحساب اتعمل، بس كارت الشركة ما اتحفظش. افتح البروفايل واحفظه تاني.',su_co_created:'حساب الشركة اتعمل. فارماندي عرف، وهيراجع الكارت.',own_new_cos:'شركات جديدة مستنية',own_reg_cos:'الشركات المسجلة',co_cv_on:'السير: مفتوحة',co_cv_off:'السير: مقفولة',co_cv_need:'اللوجو الأول',co_dir:'اعرضها في الدليل',co_waiting:'مستنية',co_listed:'في الدليل',co_plan_cv:'الباقة بتفتح السير',co_more:'المزيد',co_cv_open:'افتح السير',co_cv_close:'اقفل السير',co_badge_give:'ادّي الشارة',co_badge_take:'شيل الشارة',ad_edit:'عدّل',ad_title:'العنوان',location:'المكان',contact:'التواصل',price:'السعر (دولار)',desc:'الوصف',ad_saved:'اتحفظ. إعلانك اتعدّل.',job_seal_need:'الوظايف للشركات الموثقة بس. الشركة لازم تاخد الشارة الصفراء الأول.',ad_edit_failed:'التعديل ماتحفظش. مفيش حاجة اتغيرت. جرّب تاني.',ad_edit_pending:'اتحفظ. الإعلان رجع لفارماندي للموافقة قبل ما يظهر تاني.'});
+Object.assign(I18N.en,{kind_h:'Which one are you?',kind_p:'This decides what your account can do here.',kind_co_h:'Your company',kind_co_name:'Company name *',kind_co_site:'Company website (optional)',kind_co_logo:'Company logo (optional)',kind_co_note:'PNG, JPG or WebP, up to 3 MB.',kind_co_review:'Your company card goes to Pharmandi for review before it appears in Companies.',kind_co_save:'Create my company card',logo_bad_type:'Only PNG, JPG or WebP.',logo_too_big:'That picture is over 3 MB. Please choose a smaller one.',logo_ready:'Logo ready.'});
+Object.assign(I18N.ar,{kind_h:'إنت مين؟',kind_p:'ده بيحدد حسابك يعمل إيه في الموقع.',kind_co_h:'شركتك',kind_co_name:'اسم الشركة *',kind_co_site:'موقع الشركة (اختياري)',kind_co_logo:'لوجو الشركة (اختياري)',kind_co_note:'PNG أو JPG أو WebP، بحد أقصى 3 ميجا.',kind_co_review:'كارت شركتك بيروح لفارماندي للمراجعة قبل ما يظهر في الشركات.',kind_co_save:'اعمل كارت شركتي',logo_bad_type:'الصورة لازم تكون PNG أو JPG أو WebP.',logo_too_big:'الصورة أكبر من 3 ميجا. اختار صورة أصغر.',logo_ready:'اللوجو جاهز.'});
 /* 13 Dec 2026, the owner's shape: the choice comes straight after sign-in, not inside the sign-up
    form. Two buttons and nothing else; Esc dismisses it and writes nothing, so the person is an
    individual for that session and is asked again at the next sign-in. The marker for "already
@@ -6561,9 +6563,9 @@ document.getElementById('kd-save').addEventListener('click',kindSaveCompany);
   var note=document.getElementById('kd-note');
   lf.addEventListener('change',function(){
     var f=lf.files&&lf.files[0]; if(!f) return;
-    if(['image/png','image/jpeg','image/webp'].indexOf(f.type)<0){ if(note) note.textContent='Only PNG, JPG or WebP.'; lf.value=''; return; }
-    if(f.size>3*1024*1024){ if(note) note.textContent='That picture is over 3 MB. Please choose a smaller one.'; lf.value=''; return; }
-    if(note) note.textContent='Logo ready.';
+    if(['image/png','image/jpeg','image/webp'].indexOf(f.type)<0){ if(note) note.textContent=t('logo_bad_type'); lf.value=''; return; }
+    if(f.size>3*1024*1024){ if(note) note.textContent=t('logo_too_big'); lf.value=''; return; }
+    if(note) note.textContent=t('logo_ready');
     var im=document.getElementById('kd-logo-img');
     try{ var r=new FileReader(); r.onload=function(){ if(im){ im.src=r.result; im.style.display='block'; } }; r.readAsDataURL(f); }catch(e){}
   });
