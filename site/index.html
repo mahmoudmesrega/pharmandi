@@ -7496,7 +7496,8 @@ function capHomeBlocks(){
         var pn=panels[q], kept=0;
         for(var c=0;c<pn.children.length;c++){
           var el=pn.children[c], cls=String(el.className||'');
-          var keep=(cls.indexOf('steps')>-1) || (cls.indexOf('part-row')>-1 && kept===0);
+          /* the four process cards this page adds are part of the block, not a stray child */
+          var keep=(cls.indexOf('steps')>-1) || (cls.indexOf('part-row')>-1 && kept===0) || String(el.id||'').indexOf('home-cards-')===0;
           if(cls.indexOf('part-row')>-1) kept++;
           if(!keep){ el.style.display='none'; }
           else if(cls.indexOf('part-row')>-1){
