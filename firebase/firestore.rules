@@ -121,12 +121,18 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts','day'])
         && request.resource.data.ts == request.time
         && request.resource.data.day is string;
+      /* 13 Dec 2026, the owner's rule: a company edits the words on its own ad instead of deleting it
+         and posting again. Only these fields move, only from the ad's owner, and the owner, the
+         company tie, the status and the dates are not in the list, so they cannot move here. */
+      allow update: if isSelf(resource.data.ownerUid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','desc','price','location','contact','images','cond','cur','section','cat'])
+        && okAdEdit(request.resource.data);
       allow delete: if (isSelf(resource.data.ownerUid) || isAdmin())
         && (resource.data.status != 'pending' || pendDecOk());
     }
 
     function okAd(d) {
-      return d.keys().hasOnly(['kind','section','cat','cond','company','contact','title','desc','location','price','cur','images','logo','emp','status','owner','ownerUid','companyKey','day','dayStart','ts'])
+      return d.keys().hasOnly(['kind','section','cat','cond','company','contact','title','desc','location','price','cur','images','logo','emp','status','owner','ownerUid','companyKey','companyUid','day','dayStart','ts'])
         && d.ownerUid == request.auth.uid
         && d.status == 'pending'
         && d.kind in ['job','machine']
@@ -152,8 +158,42 @@ service cloud.firestore {
         // is created with status 'pending' above, only an admin may move it to 'published', and a
         // new company's first ad therefore waits for approval before any public listing shows it.
         && d.companyKey == d.company.lower()
+        /* 13 Dec 2026, the owner's ownership rule: an ad posted by a company account names the company
+           card it belongs to. That card must be the poster's own and must carry the name on the ad, so
+           another account can neither post under a company's name nor attach itself to its card.
+           An account with no card posts exactly as before, with no companyUid at all. */
+        && (!d.keys().hasAny(['companyUid']) || (
+              d.companyUid == request.auth.uid
+           && exists(/databases/$(database)/documents/companyCards/$(d.companyUid))
+           && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.name == d.company
+        ))
+        /* 13 Dec 2026, the owner's last condition: if the typed name is a company Pharmandi has
+           verified, the ad must carry a companyUid of the poster's own. So an ordinary account cannot
+           put a verified company's name on a listing at all, with or without the seal. */
+        && (!exists(/databases/$(database)/documents/companies/$(d.companyKey))
+            || d.keys().hasAny(['companyUid']))
+        /* 13 Dec 2026, the owner's rule: only a verified company posts a job. The poster's own card must
+           be in the directory (listed) and must carry the seal (the companies document for its name).
+           An ordinary account, or a company he has not sealed, is refused at the write itself. */
+        && (d.kind != 'job' || (
+              d.keys().hasAny(['companyUid'])
+           && exists(/databases/$(database)/documents/companyCards/$(d.companyUid))
+           && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.listed == true
+           && exists(/databases/$(database)/documents/companies/$(d.companyKey))
+        ))
         // PHM-014: the timestamp is the server's, never the client's.
         && d.ts == request.time;
+    }
+    function okAdEdit(d) {
+      return d.title is string && d.title.size() > 0 && d.title.size() <= 100
+        && d.company is string && d.company.size() > 0 && d.company.size() <= 100
+        && d.location is string && d.location.size() <= 100
+        && d.contact is string && d.contact.size() <= 150
+        && d.desc is string && d.desc.size() <= 1000
+        && (!d.keys().hasAny(['price']) || d.price == null || d.price is number)
+        && (!d.keys().hasAny(['cond']) || d.cond == null || d.cond in ['new','used'])
+        && (!d.keys().hasAny(['cur']) || d.cur in ['USD','EGP'])
+        && (!d.keys().hasAny(['images']) || (d.images is list && d.images.size() <= 6));
     }
     function pendIncOk() {
       /* PH-24 (12 Dec 2026): this required counters/pendingGlobal to exist before the batch, but the
@@ -232,6 +272,9 @@ service cloud.firestore {
       let same = exists(p) && get(p).data.get('dayStart', d.dayStart) == d.dayStart;
       return getAfter(p).data.keys().hasOnly(['count','dayStart'])
         && getAfter(p).data.dayStart == d.dayStart
+        /* PH-42 (13 Dec 2026): the same alignment guard dayIncOk already carries. dayStart must be a
+           real UTC midnight, so a window cannot be shifted by minutes to buy a second allowance. */
+        && d.dayStart.toMillis() % 86400000 == 0
         && ((same && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1)
             || (!same && getAfter(p).data.get('count', 0) == 1))
         && getAfter(p).data.get('count', 0) <= 20;

@@ -71,7 +71,9 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'users/CAROL'), { name: 'Carol', company: 'Acme' });
   await setDoc(doc(db, 'users/DAVE'), { name: 'Dave', company: 'Acme' });
   await setDoc(doc(db, 'users/ALICE/favorites/f1'), { id: 'm:0' });
-  await setDoc(doc(db, 'ads/pub1'), { ownerUid: 'ALICE', status: 'published', title: 'Press', company: 'Acme' });
+  /* 13 Dec 2026: a real published ad carries the fields the create rule requires (location, contact,
+     desc, companyKey), so the owner-edit cases are decided by the edit rule and not by a thin fixture. */
+  await setDoc(doc(db, 'ads/pub1'), { ownerUid: 'ALICE', status: 'published', title: 'Press', company: 'Acme', companyKey: 'acme', location: 'Cairo', contact: 'a@b.c', desc: 'a press' });
   await setDoc(doc(db, 'ads/pend1'), { ownerUid: 'ALICE', status: 'pending', title: 'Press', company: 'Acme' });
   await setDoc(doc(db, 'ads/bob1'), { ownerUid: 'BOB', status: 'published', title: 'Mill', company: 'Beta' });
   await setDoc(doc(db, 'ads/admindel'), { ownerUid: 'ALICE', status: 'published', title: 'Old ad', company: 'Acme' });
@@ -111,6 +113,10 @@ const free = env.authenticatedContext('FREE', { email_verified: true }).firestor
 const plus = env.authenticatedContext('PLUS', { email_verified: true }).firestore();
 const grant = env.authenticatedContext('GRANT', { email_verified: true }).firestore();
 const basicPlain = env.authenticatedContext('BASIC', { email_verified: true }).firestore();
+/* 13 Dec 2026: two accounts for the ownership rules - one with no company card, one whose card is in
+   the directory and carries the seal. */
+const ownless = env.authenticatedContext('OWNLESS', { email_verified: true }).firestore();
+const sealed = env.authenticatedContext('SEALED', { email_verified: true }).firestore();
 const admin = env.authenticatedContext('ADMIN', { email_verified: true }).firestore();
 const adminNoMail = env.authenticatedContext('ADMIN', { email_verified: false }).firestore();
 
@@ -263,9 +269,9 @@ const pendingBefore = await (async () => {
   return d.exists() ? Number(d.data().count || 0) : 0;
 })();
 await expectAllow('PHM-041', 'posting an ad with literal counters still works', () =>
-  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL' }), pendingBefore + 1, 6));
+  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL', company: 'Acme Works', companyKey: 'acme works' }), pendingBefore + 1, 6));
 await expectAllow('PHM-041', 'posting an ad with increment counters still works', () =>
-  adBatch(alice, 'n-ok', ad({}), 1, 1));
+  adBatch(alice, 'n-ok', ad({ company: 'Acme Works', companyKey: 'acme works' }), 1, 1));
 await expectAllow('PHM-041', 'approving a pending ad moves the counter with that ad', async () => {
   const b = writeBatch(admin);
   b.update(doc(admin, 'ads/pend1'), { status: 'published' });
@@ -373,7 +379,7 @@ await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is al
   // the page passes the new ad's own id (ref.id) in the ad field
   for (const k of keys) payload[k] = k === 'count' ? increment(1) : 'n-page';
   const b = writeBatch(dave);
-  b.set(doc(dave, 'ads/n-page'), ad({ ownerUid: 'DAVE' }));
+  b.set(doc(dave, 'ads/n-page'), ad({ ownerUid: 'DAVE', company: 'Acme Works', companyKey: 'acme works' }));
   b.set(doc(dave, 'counters/pendingGlobal'), payload, { merge: true });
   // DAVE's first ad in this window: the account's own counter, count 1, with the window's dayStart.
   b.set(doc(dave, 'counters/adDay_DAVE'), { count: 1, dayStart: DAY_START }, { merge: true });
@@ -382,6 +388,38 @@ await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is al
   b.set(doc(dave, 'audit/a-n-page'), { actor: 'DAVE', action: 'ad.create', target: 'n-page', before: '', after: 'pending', at: serverTimestamp() });
   await b.commit();
 });
+
+// ---------------- OWN: the card is the identity (owner's rule, 13 Dec 2026) ----------------
+// A verified company's name cannot be used by an account that has no card of its own. The name in
+// this case is 'Acme', which the fixture verifies at the top of the file.
+await expectDeny('OWN', 'a machine ad cannot carry a verified company name without a card', () =>
+  adBatch(ownless, 'n-verified-name', ad({ ownerUid: 'OWNLESS', company: 'Acme', companyKey: 'acme' }), 1, 1));
+// A job needs the poster's own card, in the directory, carrying the seal.
+await expectDeny('OWN', 'a job cannot be posted by an account with no card', () =>
+  adBatch(ownless, 'n-job-nocard', ad({ ownerUid: 'OWNLESS', kind: 'job', company: 'Acme Works', companyKey: 'acme works' }), 1, 1));
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'companyCards/SEALED'), { name: 'Sealed Pharma', listed: true, ts: 1 });
+  await setDoc(doc(db, 'companies/sealed pharma'), { name: 'Sealed Pharma', verified: true });
+});
+await expectAllow('OWN', 'a sealed company with its card in the directory can post a job', () =>
+  adBatch(sealed, 'n-job-ok', ad({ ownerUid: 'SEALED', kind: 'job', company: 'Sealed Pharma', companyKey: 'sealed pharma', companyUid: 'SEALED' }), 1, 1));
+await expectDeny('OWN', 'a job from a card that is not in the directory is refused', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'companyCards/OWNLESS'), { name: 'Hidden Pharma', listed: false, ts: 1 });
+    await setDoc(doc(ctx.firestore(), 'companies/hidden pharma'), { name: 'Hidden Pharma', verified: true });
+  });
+  return adBatch(ownless, 'n-job-hidden', ad({ ownerUid: 'OWNLESS', kind: 'job', company: 'Hidden Pharma', companyKey: 'hidden pharma', companyUid: 'OWNLESS' }), 1, 1);
+});
+// The owner's own edit path: the words move, the owner, the company tie and the status do not.
+await expectAllow('OWN', 'the owner can edit the words on its own ad', () =>
+  updateDoc(doc(alice, 'ads/pub1'), { title: 'Press, serviced', desc: 'edited by the owner', price: 5000 }));
+await expectDeny('OWN', 'the owner cannot move the ad to another company', () =>
+  updateDoc(doc(alice, 'ads/pub1'), { company: 'Beta' }));
+await expectDeny('OWN', 'the owner cannot change the ad status', () =>
+  updateDoc(doc(alice, 'ads/pub1'), { status: 'rejected' }));
+await expectDeny('OWN', 'another account cannot edit the ad', () =>
+  updateDoc(doc(bob, 'ads/pub1'), { title: 'not mine' }));
 
 /* ---------- the okPlan caps: each case fails if its cap is deleted ---------- */
 const planData = (over = {}) => Object.assign({
