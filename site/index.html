@@ -1583,6 +1583,9 @@
   #top>[data-view] .card:hover,#top>[data-view] .api-card:hover{border-color:#b9c0e8}
   #top .co-tools #comp-q:focus{border-color:#2c3190}
   body>footer{background:#1a1f63}
+  /* 14 Dec 2026: on a section's own view the home's See all arrow points at the page you are already
+     on, so it comes off there. The home keeps it. */
+  body.in-view #top>[data-view] .block-foot,body.in-view #top>.wrap .block-foot{display:none}
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -7756,7 +7759,7 @@ function homeProcCards(secId,rowId,procs,dataFn,labelFn,photos){
   var h='';
   items.slice(0,4).forEach(function(it){
     var ph=(photos&&photos[it.k])||'';
-    h+='<a class="home-proc-card" href="#'+secId+'"'+(ph?' style="background-image:url(&quot;'+ph+'&quot;)"':'')+
+    h+='<a class="home-proc-card" href="#'+secId+'" data-sec="'+secId+'" data-proc="'+esc(it.k)+'"'+(ph?' style="background-image:url(&quot;'+ph+'&quot;)"':'')+
        '><b>'+esc(it.label)+'</b><span>'+it.n+' '+t('models_word')+'</span></a>';
   });
   host.innerHTML=h;
@@ -7789,9 +7792,14 @@ function capHomeBlocks(){
   var STACK=['marketplace','production','quality','supplies','companies','jobs','apis','cvs'];
   for(var k=0;k<STACK.length;k++){
     var sec=document.getElementById(STACK[k]); if(!sec) continue;
+    /* 14 Dec 2026: the four-record cap is a home-page rule. Once a category card opens a process on
+       the block's own view, that list keeps every model, or the card would open four of thirty-four. */
+    var openProc=window.PM_OPEN_PROC||'';
+    var openListId=(openProc==='quality')?'qc-list':(openProc==='production'?'proc-list':'');
     var grids=sec.querySelectorAll('[class*="grid"]');
     for(var i=0;i<grids.length;i++){
       var g=grids[i];
+      if(openListId && g.closest && g.closest('#'+openListId)) continue;
       if(g.childElementCount<=4) continue;
       for(var j=4;j<g.children.length;j++){ g.children[j].style.display='none'; }
     }
@@ -7806,6 +7814,7 @@ function capHomeBlocks(){
         var pn=panels[q], kept=0;
         for(var c=0;c<pn.children.length;c++){
           var el=pn.children[c], cls=String(el.className||'');
+          if(openListId && el.id===openListId) continue;
           /* the four process cards this page adds are part of the block, not a stray child */
           var keep=(cls.indexOf('steps')>-1) || (cls.indexOf('part-row')>-1 && kept===0) || String(el.id||'').indexOf('home-cards-')===0;
           if(cls.indexOf('part-row')>-1) kept++;
@@ -8629,12 +8638,18 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       regPainted=true;
       // A cache snapshot that is empty does not prove the directory is empty: the server may hold
       // cards this browser has not seen yet. Only the server's own answer may say "none".
+      /* 14 Dec 2026, the owner: with no registered company this pane was an empty heading sitting
+         under the directory of eighty real cards, which reads as broken. It now stays out of the page
+         until there is a company to show, and comes back by itself the moment one registers. */
+      var paneEl=document.getElementById('reg-pane');
       if(!list.length){ g.innerHTML='';
         if(empty){ if(regFromCache){ empty.style.display='none'; }
           else { empty.style.display='';
             // New copy (preview): registered companies exist but none of them is on a paid plan.
             empty.textContent = raw.length ? t('reg_empty_paid') : t('reg_empty_none'); } }
+        if(paneEl) paneEl.style.display='none';
         return; }
+      if(paneEl) paneEl.style.display='';
       if(empty) empty.style.display='none';
       var admin=(typeof ownerMode!=='undefined')&&!!ownerMode;
       g.innerHTML=list.map(function(c,i){
@@ -8770,6 +8785,52 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   window.showView=function(){ _sv.apply(null,arguments); if(currentView()==='companies') show(); };
   window.addEventListener('hashchange',function(){ if(currentView()==='companies') show(); });
   setTimeout(function(){ if(currentView()==='companies') show(); },500);
+})();
+</script>
+<script>
+/* 14 Dec 2026, the owner's preview. On a block's own view the four Production and Quality category
+   cards used to be links back to the page they were already on, and the See all arrow pointed at the
+   page you were on too. The arrow comes off in CSS (body.in-view). A card now opens that process's
+   model list, which is what the block's own view was always meant to carry: the same list the step
+   picker drives, filtered to the card's process. The home page is untouched; there the cards still
+   take you to the block. */
+(function(){
+  var STACK=['marketplace','production','quality','supplies','companies','jobs','apis','cvs'];
+  function markView(){
+    var v=(location.hash||'').replace('#','');
+    document.body.classList.toggle('in-view', STACK.indexOf(v)>-1);
+  }
+  window.addEventListener('hashchange',markView);
+  document.addEventListener('DOMContentLoaded',markView);
+  markView();
+
+  function openProc(sec){
+    var listId=(sec==='quality')?'qc-list':'proc-list';
+    var list=document.getElementById(listId); if(!list) return;
+    window.PM_OPEN_PROC=sec;
+    list.style.display='';
+    var grids=list.querySelectorAll('.model-grid,.grid4,.grid3');
+    for(var i=0;i<grids.length;i++){
+      var g=grids[i];
+      for(var j=0;j<g.children.length;j++){ g.children[j].style.display=''; }
+    }
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    var card=(t&&t.closest)?t.closest('.home-proc-card'):null;
+    if(!card) return;
+    var sec=card.getAttribute('data-sec'), key=card.getAttribute('data-proc');
+    if(!sec||!key) return;
+    e.preventDefault();
+    var selId=(sec==='quality')?'qc-proc-sel':'proc-sel';
+    function go(){
+      var sel=document.getElementById(selId);
+      if(sel){ sel.value=key; sel.dispatchEvent(new Event('change',{bubbles:true})); }
+      openProc(sec);
+    }
+    if((location.hash||'')!=='#'+sec){ location.hash='#'+sec; setTimeout(go,150); }
+    else go();
+  },true);
 })();
 </script>
 </body>
