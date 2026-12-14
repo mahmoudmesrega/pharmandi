@@ -1539,6 +1539,43 @@
   header.top nav.main{order:1;display:flex;align-items:center;gap:4px;margin:0;padding:0;flex-wrap:nowrap;background:transparent;border:0}
   header.top nav.main a{font-size:13.4px;font-weight:600;color:#45507a;padding:7px 7px;border-radius:8px;white-space:nowrap}
   header.top nav.main a.cur{background:#eef1f8;color:#2c3190}
+
+  /* 14 Dec 2026, PH-29n: the header block above is the wide header only, but two of its rules carry no
+     breakpoint: they hide the menu button and force the link panel open at every width. Below the width
+     the row actually needs that left the ten links floating over the hero, transparent, with no button
+     to close them. Measured on this build with the type at its 13 px floor: the ten links are 528 px,
+     the wordmark 162 px, the language control, Sign in and Join free 286 px. From 1,024 px up the row
+     is shown in full, with the spacing and the page margin tightened just enough to fit; from 1,440 px
+     up nothing changes at all. Below 1,024 px the menu button and the dropdown the phone and tablet
+     layouts already had take over. */
+  @media (max-width:1023px){
+    header.top .burger{display:grid;place-items:center;flex:none;min-width:44px;min-height:44px}
+    header.top nav.main{display:none;background:#2C3190;border:0}
+    header.top nav.main.open{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+    header.top nav.main a{color:#fff;font-size:.95rem;padding:12px 10px;white-space:normal}
+    header.top nav.main a.cur{background:rgba(255,255,255,.16);color:#fff}
+    header.top nav.main{position:absolute;top:100%;inset-inline:0;padding:50px 16px 16px;
+      border-bottom:1px solid rgba(255,255,255,.18);max-height:calc(100vh - 64px);overflow-y:auto}
+  }
+  @media (min-width:1024px) and (max-width:1199px){
+    header.top>.wrap{gap:5px;padding-inline:6px}
+    header.top nav.main{position:static;inset:auto;flex-direction:row;flex-wrap:nowrap;display:flex;padding:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
+    header.top nav.main{gap:0}
+    header.top nav.main a{font-size:13px;padding:5px 1px}
+    header.top .top-actions{gap:5px}
+    header.top #join-btn{padding:0 10px}
+    header.top #signin-btn{padding:0 2px}
+    header.top .lang-dd .comp-dd-btn{padding:0 7px}
+  }
+  @media (min-width:1200px) and (max-width:1439px){
+    header.top>.wrap{gap:8px;padding-inline:16px}
+    header.top nav.main{position:static;inset:auto;flex-direction:row;flex-wrap:nowrap;display:flex;padding:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
+    header.top nav.main{gap:1px}
+    header.top nav.main a{font-size:13px;padding:5px 3px}
+    header.top .top-actions{gap:6px}
+    header.top #join-btn{padding:0 12px}
+    header.top .lang-dd .comp-dd-btn{padding:0 9px}
+  }
   header.top .top-actions{order:2;margin-inline-start:auto;display:flex;align-items:center;gap:12px;flex:none}
   header.top .lang-dd .comp-dd-btn{height:34px;border:1px solid #dbe2ee;border-radius:999px;font-size:12.6px;font-weight:600;color:#2c3190;background:#fff;padding:0 12px}
   header.top #signin-btn{order:1;font-size:13px;font-weight:700;color:#2c3190;background:transparent;border:0;padding:0 4px;box-shadow:none}
