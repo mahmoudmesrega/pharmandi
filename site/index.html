@@ -1323,7 +1323,11 @@
     header.top nav.main.open{display:flex}
     header.top nav.main a{padding:12px 10px;font-size:.95rem}
   }
-  header.top .wordmark span{color:#b9c0f5}
+  header.top .wordmark span{color:#3d7fc4}
+  /* 14 Dec 2026, PH-32: the owner's call - the bar is English, so the language control keeps the globe
+     and the chevron and drops the word, and the width it frees goes into the nav gaps. */
+  header.top .lang-dd .lbl>span{display:none!important}
+  header.top .top-actions .lang-dd .comp-dd-btn{min-width:0;padding:0 10px}
   header.top nav.main a.cur{background:#fff;color:#1A1F63}
   header.top .searchbox .btn{background:#1A1F63;border-color:#1A1F63}
   header.top .ticker{background:var(--teal-soft);border-top:1px solid var(--line);color:#1A1F63}
@@ -1457,9 +1461,13 @@
      against the navy band. */
   body>footer{background:#1A1F63;border-top:0;color:rgba(255,255,255,.82);margin-top:0}
   body>footer .foot-logo{background:#fff;border-radius:12px;padding:8px 14px;display:inline-flex}
-  body>footer nav a{color:rgba(255,255,255,.86)}
-  body>footer nav a:hover{color:#2C3190}
-  body>footer small{color:rgba(255,255,255,.66)}
+  /* 14 Dec 2026: these were element-only selectors, so the older .foot nav a / .foot small /
+     .foot-bar small rules (--ink-2 grey on the navy band, measured 2.38:1) kept winning on
+     specificity. Scoped to the footer's own classes so the light values actually apply. */
+  body>footer .foot nav a{color:rgba(255,255,255,.86)}
+  body>footer .foot nav a:hover{color:#fff}
+  body>footer .foot small,
+  body>footer .foot-bar small{color:rgba(255,255,255,.66)}
   body>footer .foot-bar{border-top:1px solid rgba(255,255,255,.14)}
   /* 13 Dec 2026: the Companies block. Initials stand in for a logo the site does not hold. */
   .co-tools{display:flex;gap:12px;align-items:center;margin:0 0 18px;flex-wrap:wrap}
@@ -1531,24 +1539,19 @@
      the header and the hero carry his indigo #2c3190 here, everything below the hero keeps the
      turquoise it already has. Nothing below this block is touched. */
   header.top{padding:0;border-bottom:1px solid #e6ebf3;background:#fff}
-  header.top>.wrap{display:flex;align-items:center;gap:18px;height:68px}
+  header.top>.wrap{display:flex;align-items:center;gap:18px;height:83px}
   header.top .topbar{display:contents}
   header.top .burger{display:none}
   header.top .wordmark{flex:none}
   header.top nav.main{min-width:0}
-  header.top nav.main{order:1;display:flex;align-items:center;gap:4px;margin:0;padding:0;flex-wrap:nowrap;background:transparent;border:0}
-  header.top nav.main a{font-size:13.4px;font-weight:600;color:#45507a;padding:7px 7px;border-radius:8px;white-space:nowrap}
+  header.top nav.main{order:1;display:flex;align-items:center;gap:14px;margin:0;padding:0;flex-wrap:nowrap;background:transparent;border:0}
+  header.top nav.main a{font-size:13.4px;font-weight:600;color:#17233f;padding:7px 7px;border-radius:8px;white-space:nowrap}
   header.top nav.main a.cur{background:#eef1f8;color:#2c3190}
 
-  /* 14 Dec 2026, PH-29n: the header block above is the wide header only, but two of its rules carry no
-     breakpoint: they hide the menu button and force the link panel open at every width. Below the width
-     the row actually needs that left the ten links floating over the hero, transparent, with no button
-     to close them. Measured on this build with the type at its 13 px floor: the ten links are 528 px,
-     the wordmark 162 px, the language control, Sign in and Join free 286 px. From 1,024 px up the row
-     is shown in full, with the spacing and the page margin tightened just enough to fit; from 1,440 px
-     up nothing changes at all. Below 1,024 px the menu button and the dropdown the phone and tablet
-     layouts already had take over. */
-  @media (max-width:1023px){
+  /* 14 Dec 2026, PH-29n: with Home out of the bar there are nine links, and they keep the header's own
+     generous spacing - 13.4 px type, 7 px inside each link, 4 px between them. Below the width that row
+     needs, the menu button and the panel take over rather than squeezing the links together. */
+  @media (max-width:1279px){
     header.top .burger{display:grid;place-items:center;flex:none;min-width:44px;min-height:44px}
     header.top nav.main{display:none;background:#2C3190;border:0}
     header.top nav.main.open{display:flex;flex-direction:column;align-items:stretch;gap:2px}
@@ -1557,36 +1560,13 @@
     header.top nav.main{position:absolute;top:100%;inset-inline:0;padding:50px 16px 16px;
       border-bottom:1px solid rgba(255,255,255,.18);max-height:calc(100vh - 64px);overflow-y:auto}
   }
-  @media (min-width:1024px) and (max-width:1199px){
-    header.top>.wrap{gap:5px;padding-inline:6px}
-    header.top nav.main{position:static;inset:auto;flex-direction:row;flex-wrap:nowrap;display:flex;padding:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
-    header.top nav.main{gap:0}
-    header.top nav.main a{font-size:13px;padding:5px 1px}
-    header.top .top-actions{gap:5px}
-    header.top #join-btn{padding:0 10px}
-    header.top #signin-btn{padding:0 2px}
-    header.top .lang-dd .comp-dd-btn{padding:0 7px}
-  }
-  /* 1,024 px is 26 px short of the row's floor even with the band above: the last of the slack comes out
-     of the margins and the button padding, not out of the type, which stays at 13 px. */
-  @media (min-width:1024px) and (max-width:1049px){
-    header.top>.wrap{gap:2px;padding-inline:6px}
-    header.top nav.main{gap:0}
-    header.top nav.main a{font-size:13px;padding:5px 0}
-    header.top .top-actions{gap:3px}
-    header.top #join-btn{padding:0 6px}
-    header.top #signin-btn{padding:0}
-    header.top .lang-dd .comp-dd-btn{padding:0 2px}
-  }
-  @media (min-width:1200px) and (max-width:1439px){
-    header.top>.wrap{gap:8px;padding-inline:16px}
-    header.top nav.main{position:static;inset:auto;flex-direction:row;flex-wrap:nowrap;display:flex;padding:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
-    header.top nav.main{gap:1px}
-    header.top nav.main a{font-size:13px;padding:5px 3px}
-    header.top .top-actions{gap:6px}
-    header.top #join-btn{padding:0 12px}
-    header.top .lang-dd .comp-dd-btn{padding:0 9px}
-  }
+  /* 14 Dec 2026, PH-30/PH-31, the owner's call at 23:37: the new treatment is the first screen only - the
+     bar, the hero and the tiles row. Every section below the tiles row is exactly as live, so the
+     one-screen height applies to the tiles section alone. scroll-margin-top stays on every section so an
+     anchor jump still lands clear of the taller sticky bar; it changes no pixels. */
+  .hero{height:auto;min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;align-items:center}
+  main > section.ph-first{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:flex-start}
+  main > section{scroll-margin-top:84px}
   header.top .top-actions{order:2;margin-inline-start:auto;display:flex;align-items:center;gap:12px;flex:none}
   header.top .lang-dd .comp-dd-btn{height:34px;border:1px solid #dbe2ee;border-radius:999px;font-size:12.6px;font-weight:600;color:#2c3190;background:#fff;padding:0 12px}
   header.top #signin-btn{order:1;font-size:13px;font-weight:700;color:#2c3190;background:transparent;border:0;padding:0 4px;box-shadow:none}
@@ -1688,7 +1668,7 @@
   <div class="wrap">
     <div class="topbar">
       <button class="burger" id="burger" aria-label="Menu">☰</button>
-      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="top-actions">
         <!-- PH-CLS (12 Dec 2026): the language control used to be an empty box until the Firebase module
      loaded and filled it, which made the header grow a row about three seconds in and pushed the
@@ -1717,7 +1697,6 @@
       </div>
     </div>
     <nav class="main" id="mainnav">
-      <a href="#home" data-i18n="nav_home">Home</a>
       <a href="#marketplace" data-i18n="nav_market">Marketplace</a>
       <a href="#production" data-i18n="nav_production">Production</a>
       <a href="#quality" data-i18n="nav_quality">Quality</a>
@@ -1749,7 +1728,7 @@
       <img class="hero-img" src="sections/hero-factory.jpg" alt="" width="1440" height="642" />
       <div>
         <h1 data-i18n="hero_h">Everything your<br />pharmaceutical factory<br />needs. One platform.</h1>
-        <p class="lead" data-i18n="hero_p">Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with thousands of pharmaceutical companies across Egypt, the Gulf and worldwide.</p>
+        <p class="lead" data-i18n="hero_p">Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with pharmaceutical companies across Egypt, the Gulf and worldwide.</p>
         <div class="searchbox">
           <select class="search-cat" id="search-cat" aria-label="Section">
             <option value="#marketplace" data-i18n="nav_market">Marketplace</option>
@@ -1783,7 +1762,7 @@
   </section>
 
   <!-- TILES -->
-  <section style="padding-top:6px">
+  <section class="ph-first">
     <div class="wrap">
       <div class="tiles">
         <a class="tile" href="#marketplace">
@@ -2092,11 +2071,6 @@
         </div>
       </div>
       <p class="mini cv-priv"><span data-i18n="cvs_priv">CVs are not public. Only a company Pharmandi has verified can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.</span> <a href="#privacy" data-i18n="cvs_priv_link">How we handle CVs</a></p>
-      <div class="cv-stats-wrap" id="cv-stats-wrap" style="display:none">
-        <h3 class="cv-stats-h" data-i18n="cvs_stats_h">Candidates on Pharmandi</h3>
-        <p class="mini" data-i18n="cvs_stats_p">How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.</p>
-        <div class="cv-stats" id="cv-stats" aria-live="polite"></div>
-      </div>
     </div>
   </section>
 
@@ -2983,7 +2957,7 @@ var I18N = {
     cvpay_p:'Everything you filled in is still on this form. Subscribe and press Add my CV again, or write to pharmandi9@gmail.com.',
     cvpay_cta:'Subscribe',cvpay_back:'Back to my CV',pending_badge:'Pending approval',published_badge:'Published',
     approvals_h:'Post an ad — with admin approval',approvals_h_ar:'',approvals_p:'Companies post their own job and machine ads. Every ad is reviewed by the site admin before it appears in the public listings, whoever posts it and whatever company name it carries — and the admin can remove any ad at any time.',flow1_t:'Company submits',flow1_p:'A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.',flow2_t:'Admin reviews first ad',flow2_p:'Status: Pending approval. It stays hidden from the public until the admin checks the company is real and approves it.',flow3_t:'Verified = instant',flow3_p:'After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.',demo_note:'Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them.',demo_note2:'Every listing is checked by the admin before it appears in the public listings.',pending_h:'Pending approval',pending_p:'Admin view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.',published_h:'Published ads — admin can remove anytime',published_p:'Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.',approve:'Approve & verify company',reject:'Reject',remove_ad:'Remove ad',no_pending:'No ads waiting for approval right now.',no_published:'No published ads to manage.',postad_p:'For companies only. Jobs go to Pharmandi\u2019s own board. Machines go to the Marketplace (machines only, price in USD).',ad_type:'Ad type',ad_type_job:'Job ad — hiring',ad_type_machine:'Marketplace — machine',ad_cond:'Machine condition',company_name:'Company name',contact_label:'Contact (email or phone)',ad_title:'Ad title',ad_desc:'Description',ad_location:'Location',ad_price:'Price (USD) — machines only',ad_submit:'Submit ad',postad_hint:'Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals — post again with the same company name and it will publish instantly as Verified.',pending_msg:'Pending approval — thank you. Every ad is reviewed by the site admin before it appears. Yours is NOT public yet. Once it is approved, it appears in the public listings, and you can follow it in My ads.',published_msg:'Published instantly — your company is Verified, so this ad is now live in public listings.',job_label:'Job',machine_label:'Machine',
-    hero_h:'Everything your<br>pharmaceutical factory<br>needs. One platform.',hero_p:'Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with thousands of pharmaceutical companies across Egypt, the Gulf and worldwide.',browse_machines:'Browse Machines',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
+    hero_h:'Everything your<br>pharmaceutical factory<br>needs. One platform.',hero_p:'Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with pharmaceutical companies across Egypt, the Gulf and worldwide.',browse_machines:'Browse Machines',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
     search_ph:'Search machines, APIs, companies...',search:'Search',stat_machines:'Machines listed',stat_companies:'Companies',stat_countries:'Countries',
     explore_cat:'Explore Categories',join_brand:'Join as Verified Brand',trust_verified:'Verified Manufacturers',trust_gmp:'ISO & GMP Certified',
     cat_h:'Browse Equipment Categories',cat_p:'Explore categories trusted by pharmaceutical manufacturers worldwide.',
@@ -3043,7 +3017,7 @@ var I18N = {
     cvpay_p:'كل اللي كتبته لسه موجود في الفورم. اشترك واضغط أضف سيرتي تاني، أو اكتب على pharmandi9@gmail.com',
     cvpay_cta:'اشترك',cvpay_back:'ارجع لسيرتي',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
     approvals_h:'انشر إعلان — بموافقة الأدمن',approvals_h_ar:'الموافقات',approvals_p:'الشركات تنشر إعلاناتها بنفسها: وظائف وماكينات. كل إعلان يراجعه الأدمن قبل ما يظهر في القوائم العامة، مهما كان اللي نشره أو اسم الشركة — والأدمن يقدر يشيل أي إعلان في أي وقت.',flow1_t:'الشركة تبعت الإعلان',flow1_p:'وظيفة (مثلاً محتاجة فنيين) أو ماكينة مستعملة للماركت بليس، والسعر بالدولار.',flow2_t:'الأدمن يراجع أول إعلان',flow2_p:'الحالة: بانتظار الموافقة. الإعلان يفضل مخفي عن الجمهور لحد ما الأدمن يتأكد إن الشركة حقيقية ويوافق.',flow3_t:'الموثقة تنشر فوراً',flow3_p:'بعد الموافقة الشركة تاخد شارة موثقة، وإعلاناتها الجاية تنزل على طول من غير انتظار.',demo_note:'نموذج تجريبي فقط: الإعلانات اللي تبعتها هنا محفوظة في جلسة الصفحة دي بس ومش بتتسجل بشكل دائم. تحديث الصفحة يمسحها.',demo_note2:'تجريبي فقط — مش بيتحفظ بشكل دائم. أول إعلان من شركة جديدة يحتاج موافقة الأدمن.',pending_h:'بانتظار الموافقة',pending_p:'عرض الأدمن — الإعلانات دي لسه مش ظاهرة في الوظائف ولا الماركت بليس. وافق عشان تنشر وتوثّق الشركة، أو ارفض عشان تتلغي.',published_h:'الإعلانات المنشورة — الأدمن يقدر يشيل أي إعلان',published_p:'كل إعلان وظيفة أو ماكينة شغال دلوقتي. الشيل من هنا يخفيه من لوحة الوظائف / الماركت بليس على طول في التجربة دي.',approve:'موافقة وتوثيق الشركة',reject:'رفض',remove_ad:'شيل الإعلان',no_pending:'مفيش إعلانات مستنية موافقة دلوقتي.',no_published:'مفيش إعلانات منشورة للإدارة.',postad_p:'للشركات فقط. الوظائف تروح لوحة وظائف فارماندي نفسها. والماكينات تروح الماركت بليس (مكن بس، السعر بالدولار).',ad_type:'نوع الإعلان',ad_type_job:'إعلان وظيفة — تعيين',ad_type_machine:'ماركت بليس — ماكينة',ad_cond:'حالة الماكينة',company_name:'اسم الشركة',contact_label:'التواصل (إيميل أو تليفون)',ad_title:'عنوان الإعلان',ad_desc:'الوصف',ad_location:'المكان',ad_price:'السعر (دولار) — للماكينات فقط',ad_submit:'ابعت الإعلان',postad_hint:'جرّب في التجربة دي: اكتب اسم شركة جديدة عشان تشوف «بانتظار الموافقة»، وبعدين وافق عليها من قسم الموافقات تحت — وانشر تاني بنفس اسم الشركة وهتلاقيه نزل على طول كشركة موثقة.',pending_msg:'بانتظار الموافقة — شكراً لك. أول إعلان من الشركة دي مستني الأدمن يوثّق الشركة. الإعلان لسه مش ظاهر للجمهور. بعد الموافقة بيظهر في القوائم العامة، وتقدر تتابعه من إعلاناتي.',published_msg:'نزل على طول — شركتك موثقة، فالإعلان ده بقى ظاهر دلوقتي في القوائم العامة.',job_label:'وظيفة',machine_label:'ماكينة',
-    hero_h:'كل ما تحتاجه صناعة الأدوية <em>في مكان واحد</em>',hero_p:'بيع واشتري معدات الإنتاج والجودة، واطلب المواد الفعالة من موردين موثوقين، وتواصل مع آلاف شركات الأدوية في مصر والخليج والعالم.',browse_machines:'تصفح الماكينات',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماكينات المستعملة في الماركت بليس، معروضة مباشرة من المصانع. كل كارت فيه الحالة والدولة.',feat_all:'عرض كل الماكينات',
+    hero_h:'كل ما تحتاجه صناعة الأدوية <em>في مكان واحد</em>',hero_p:'بيع واشتري معدات الإنتاج والجودة، واطلب المواد الفعالة من موردين موثوقين، وتواصل مع شركات الأدوية في مصر والخليج والعالم.',browse_machines:'تصفح الماكينات',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماكينات المستعملة في الماركت بليس، معروضة مباشرة من المصانع. كل كارت فيه الحالة والدولة.',feat_all:'عرض كل الماكينات',
     search_ph:'ابحث عن معدات أو ماركات أو ماكينات…',search:'بحث',stat_machines:'ماكينة مدرجة',stat_companies:'شركة',stat_countries:'دولة',
     explore_cat:'استكشف الفئات',join_brand:'انضم كماركة موثّقة',trust_verified:'مصنّعون موثّقون',trust_gmp:'معتمد ISO و GMP',
     cat_h:'تصفح فئات المعدات',cat_p:'استكشف الفئات التي تثق بها مصانع الأدوية حول العالم.',
@@ -3116,8 +3090,8 @@ var IT_D={"China": "Cina", "Italy": "Italia", "Germany": "Germania", "India": "I
 // The Jobs empty note, defined here as well as in the block at the bottom of this script: the
 // first paint (itInit/applyLang) runs before that block, and without this a visitor whose
 // Firebase module is slow sees the raw key "jobs_empty" instead of the sentence.
-Object.assign(I18N.en,{"jobs_empty": "Nothing listed here yet. Jobs appear here once they are posted."});
-Object.assign(I18N.ar,{"jobs_empty": "\u0644\u0627 \u064a\u0648\u062c\u062f \u0634\u064a\u0621 \u0647\u0646\u0627 \u0628\u0639\u062f. \u0627\u0644\u0648\u0638\u0627\u0626\u0641 \u0628\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u062a\u0636\u0627\u0641."});
+Object.assign(I18N.en,{"jobs_empty": "Be the first to post a job here — posting is free during launch."});
+Object.assign(I18N.ar,{"jobs_empty": "خليك أول واحد ينشر وظيفة هنا — النشر مجاني خلال فترة الإطلاق."});
 if(I18N.de) Object.assign(I18N.de,{"jobs_empty": "Noch nichts gelistet. Stellen erscheinen hier, sobald sie eingetragen sind."});
 function itInit(){
   function walk(o){ if(Array.isArray(o)){ o.forEach(walk); } else if(o&&typeof o==='object'){ if(typeof o.en==='string'&&!o.it) o.it=IT_D[o.en]||o.en; Object.keys(o).forEach(function(k){ walk(o[k]); }); } }
@@ -3386,7 +3360,10 @@ function applyLang(){
   if(typeof paintAudit==='function') paintAudit();
   if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
-var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
+/* 14 Dec 2026, PH-33: the owner's call - the selector offers Arabic and English only. The other
+   languages are not deleted: the packs, the locale files and PM_PACK_LANGS/PM_LANG_CODES are all
+   untouched, so widening this list again is one line. */
+var LANGS=[['en','English','gb'],['ar','Arabic','eg']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
 function langFlag(l){ return '<img class="lflag" data-src="flags/'+l[2]+'.svg" alt="" width="22" height="16" decoding="async" />'; }
 /* PH-P1: a language whose dictionary is not in the page yet is fetched, then applied. The page stays
@@ -7685,16 +7662,16 @@ var VIEWS=['marketplace','production','quality','supplies','companies','jobs','a
 })();
 function currentView(){ var h=(location.hash||'').replace('#',''); if(h==='owner' && !ownerMode) return 'home'; return VIEWS.indexOf(h)>-1 ? h : 'home'; }
 
-Object.assign(I18N.en,{"mkt_empty": "Nothing listed here yet. Machines and spare parts appear here once they are posted.",
+Object.assign(I18N.en,{"mkt_empty": "Be the first to list your equipment here — listing is free during launch.",
   "comp_empty": "Nothing listed here yet. Companies appear here once they are added.",
-  "jobs_empty": "Nothing listed here yet. Jobs appear here once they are posted."});
-Object.assign(I18N.ar,{"mkt_empty": "\u0644\u0627 \u064a\u0648\u062c\u062f \u0634\u064a\u0621 \u0647\u0646\u0627 \u0628\u0639\u062f. \u0627\u0644\u0645\u0627\u0643\u064a\u0646\u0627\u062a \u0648\u0642\u0637\u0639 \u0627\u0644\u063a\u064a\u0627\u0631 \u0628\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u062a\u0636\u0627\u0641.",
+  "jobs_empty": "Be the first to post a job here — posting is free during launch."});
+Object.assign(I18N.ar,{"mkt_empty": "خليك أول واحد يعرض معداتك هنا — الإضافة مجانية خلال فترة الإطلاق.",
   "comp_empty": "\u0644\u0627 \u064a\u0648\u062c\u062f \u0634\u064a\u0621 \u0647\u0646\u0627 \u0628\u0639\u062f. \u0627\u0644\u0634\u0631\u0643\u0627\u062a \u0628\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u062a\u0636\u0627\u0641.",
-  "jobs_empty": "\u0644\u0627 \u064a\u0648\u062c\u062f \u0634\u064a\u0621 \u0647\u0646\u0627 \u0628\u0639\u062f. \u0627\u0644\u0648\u0638\u0627\u0626\u0641 \u0628\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u062a\u0636\u0627\u0641."});
+  "jobs_empty": "خليك أول واحد ينشر وظيفة هنا — النشر مجاني خلال فترة الإطلاق."});
 if(I18N.de) Object.assign(I18N.de,{"mkt_empty": "Noch nichts gelistet. Maschinen und Ersatzteile erscheinen hier, sobald sie eingetragen sind.",
   "comp_empty": "Noch nichts gelistet. Firmen erscheinen hier, sobald sie eingetragen sind.",
   "jobs_empty": "Noch nichts gelistet. Stellen erscheinen hier, sobald sie eingetragen sind."});
-Object.assign(I18N.en,{"sup_empty": "Nothing listed here yet. Use \u201cAdd your item\u201d and yours shows up here.",own_audit:"Audit trail",audit_more:"Show older entries"});
+Object.assign(I18N.en,{"sup_empty": "Be the first to list your equipment here — listing is free during launch.",own_audit:"Audit trail",audit_more:"Show older entries"});
 /* 11 Dec 2026: the two forms ask for a contact answer that is published with the listing. They now
    say so, on the line where the answer is typed. */
 Object.assign(I18N.en,{
@@ -7703,7 +7680,7 @@ Object.assign(I18N.en,{
 Object.assign(I18N.ar,{
   sell_contact_note:"\u0627\u0644\u062d\u0627\u062c\u0629 \u062f\u064a \u0628\u062a\u0638\u0647\u0631 \u0641\u064a \u0625\u0639\u0644\u0627\u0646\u0643 \u0627\u0644\u0639\u0627\u0645\u060c \u064a\u0639\u0646\u064a \u0623\u064a \u062d\u062f \u064a\u0642\u062f\u0631 \u064a\u0634\u0648\u0641\u0647\u0627. \u0627\u0643\u062a\u0628 \u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0631\u0642\u0645 \u0645\u0648\u0627\u0641\u0642 \u062a\u0646\u0634\u0631\u0647.",
   pj_contact_note:"\u0627\u0644\u062d\u0627\u062c\u0629 \u062f\u064a \u0628\u062a\u0638\u0647\u0631 \u0641\u064a \u0625\u0639\u0644\u0627\u0646 \u0627\u0644\u0648\u0637\u064a\u0641\u0629 \u0627\u0644\u0639\u0627\u0645\u060c \u064a\u0639\u0646\u064a \u0623\u064a \u062d\u062f \u064a\u0642\u062f\u0631 \u064a\u0634\u0648\u0641\u0647. \u0627\u0643\u062a\u0628 \u0639\u0646\u0648\u0627\u0646 \u0623\u0648 \u0631\u0642\u0645 \u0645\u0648\u0627\u0641\u0642 \u062a\u0646\u0634\u0631\u0647."});
-Object.assign(I18N.ar,{"own_audit":"سجل التغييرات","audit_more":"اعرض الأقدم","sup_empty": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0633\u062a\u0644\u0632\u0645\u0627\u062a \u0645\u0636\u0627\u0641\u0629 \u0628\u0639\u062f. \u0627\u0633\u062a\u062e\u062f\u0645 \u0632\u0631 \u00ab\u0623\u0636\u0641 \u0645\u0646\u062a\u062c\u0643\u00bb \u0644\u0639\u0631\u0636 \u0645\u0646\u062a\u062c\u0643."});
+Object.assign(I18N.ar,{"own_audit":"سجل التغييرات","audit_more":"اعرض الأقدم","sup_empty": "خليك أول واحد يعرض معداتك هنا — الإضافة مجانية خلال فترة الإطلاق."});
 /* PH-29 / PH-31 (10 Dec 2026): the verification dialog's own words. Other locales fall back to English. */
 Object.assign(I18N.en,{
   vfy_out:"Sign in to your account and we will send a fresh verification link.",
