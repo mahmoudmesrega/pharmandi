@@ -1545,7 +1545,11 @@
   header.top #join-btn{order:2}
   header.top #join-btn{height:36px;padding:0 17px;border-radius:999px;background:#2c3190;color:#fff;font-size:13px;font-weight:700;border:0}
 
-  .hero{position:relative;isolation:isolate;box-sizing:border-box;height:642px;padding:62px 0 66px;
+  /* 14 Dec 2026, the owner: the hero takes the whole first screen, so the fold no longer cuts the
+     page in two between the hero and the tiles under it. Same photograph, same overlay, same words,
+     same contrast; only the band grows and its content stays centred in it. */
+  .hero{position:relative;isolation:isolate;box-sizing:border-box;
+    min-height:100vh;min-height:100svh;padding:62px 0;
     margin:0 calc(-1*clamp(16px,3vw,40px));background:#1a1f63;border-radius:0;color:#fff;
     display:flex;align-items:center}
   .hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-3}
@@ -1569,7 +1573,7 @@
   .hero .searchbox .btn{height:52px;padding:0 34px;border-radius:10px;background:#2c3190;color:#fff;
     font-size:15px;font-weight:700;border:0;margin:0 9px 0 6px}
   .hero .searchbox .btn:hover{filter:none;background:#242878}
-  @media (max-width:900px){ .hero{height:auto;padding:40px 0}.hero>div{padding:0 24px}.hero h1{font-size:34px} }
+  @media (max-width:900px){ .hero{padding:40px 0}.hero>div{padding:0 24px}.hero h1{font-size:34px} }
   /* 14 Dec 2026, his palette: the home below the hero comes into the same blue family as the hero.
      Structure, wording, images and ordering are untouched; only the colours change. */
   #top{--teal:#2c3190;--teal-deep:#2c3190}
