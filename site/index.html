@@ -1560,6 +1560,16 @@
     header.top nav.main{position:absolute;top:100%;inset-inline:0;padding:50px 16px 16px;
       border-bottom:1px solid rgba(255,255,255,.18);max-height:calc(100vh - 64px);overflow-y:auto}
   }
+  /* 15 Dec 2026: the phone bar, his call. Below 540 px the bar keeps the menu button, the logo and the
+     language control, and Sign in and Join free move into the menu panel, which is where that width
+     went. The two buttons are moved, not copied, so each keeps its one id and its own handlers. */
+  @media (max-width:539px){
+    header.top nav.main .panel-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+    header.top nav.main .panel-actions #join-btn{order:0;width:100%;height:auto;justify-content:center;padding:13px;border-radius:12px;background:#fff;color:#1A1F63;border:0;font-size:.95rem;margin:0}
+    header.top nav.main .panel-actions #signin-btn{order:0;width:100%;justify-content:center;padding:13px;border-radius:12px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;font-size:.95rem}
+    header.top nav.main .panel-actions #signin-btn .signin-txt{position:static;width:auto;height:auto;margin:0 0 0 8px;overflow:visible;clip:auto;white-space:normal}
+    main#top .api-searchrow .api-cat{min-width:0;max-width:100%;flex:1 1 240px}
+  }
   /* 14 Dec 2026, PH-30/PH-31, the owner's call at 23:37: the new treatment is the first screen only - the
      bar, the hero and the tiles row. Every section below the tiles row is exactly as live, so the
      one-screen height applies to the tiles section alone. scroll-margin-top stays on every section so an
@@ -8795,6 +8805,31 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   window.showView=function(){ _sv.apply(null,arguments); if(currentView()==='companies') show(); };
   window.addEventListener('hashchange',function(){ if(currentView()==='companies') show(); });
   setTimeout(function(){ if(currentView()==='companies') show(); },500);
+})();
+</script>
+<script>
+/* 15 Dec 2026: on a phone the bar carries the menu button, the logo and the language control, and the
+   Sign in and Join free buttons live at the foot of the menu panel. The real buttons are moved, never
+   copied, so there is still exactly one of each with its own handlers. */
+(function(){
+  var mq=window.matchMedia('(max-width:539px)');
+  function place(){
+    var nav=document.getElementById('mainnav');
+    var act=document.querySelector('header.top .top-actions');
+    var join=document.getElementById('join-btn'), sign=document.getElementById('signin-btn');
+    if(!nav||!act||!join||!sign) return;
+    var box=document.getElementById('panel-actions');
+    if(mq.matches){
+      if(!box){ box=document.createElement('div'); box.id='panel-actions'; box.className='panel-actions'; nav.appendChild(box); }
+      if(join.parentNode!==box){ box.appendChild(join); box.appendChild(sign); }
+    } else {
+      if(join.parentNode!==act){ act.appendChild(join); act.appendChild(sign); }
+      if(box&&box.parentNode) box.parentNode.removeChild(box);
+    }
+  }
+  place();
+  window.addEventListener('resize',place);
+  window.addEventListener('orientationchange',place);
 })();
 </script>
 </body>
