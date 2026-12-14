@@ -315,6 +315,8 @@
   .link-btn{border:0;background:none;color:var(--teal-deep);font-weight:800;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
   .empty-note{color:var(--ink-2);font-weight:600;padding:8px 0}
   .empty-wide{grid-column:1/-1;text-align:center;color:var(--ink-2);font-weight:600;padding:26px 12px}
+  /* 14 Dec 2026: an empty section gets one neutral next step under its message. */
+  .empty-next{grid-column:1/-1;text-align:center;padding:0 12px 22px;margin-top:-8px}
 
   /* ---------- generic grids ---------- */
   .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -1591,6 +1593,12 @@
   #top>[data-view] .card:hover,#top>[data-view] .api-card:hover{border-color:#b9c0e8}
   #top .co-tools #comp-q:focus{border-color:#2c3190}
   body>footer{background:#1a1f63}
+  /* 14 Dec 2026: the footer's links and small print were still being painted with the light-page
+     ink - .foot nav a and .foot small outrank the dark-footer rules - which measured 2.38:1 on the
+     navy #1a1f63. Same words, only the ink, so they read on the dark footer. */
+  body>footer .foot nav a,body>footer .foot nav a:visited{color:rgba(255,255,255,.86)}
+  body>footer .foot nav a:hover,body>footer .foot nav a:focus-visible{color:#fff}
+  body>footer .foot small,body>footer .foot-bar small{color:rgba(255,255,255,.78)}
   /* 14 Dec 2026: on a section's own view the home's See all arrow points at the page you are already
      on, so it comes off there. The home keeps it. */
   body.in-view #top>[data-view] .block-foot,body.in-view #top>.wrap .block-foot{display:none}
@@ -3080,6 +3088,9 @@ var IT_D={"China": "Cina", "Italy": "Italia", "Germany": "Germania", "India": "I
 // first paint (itInit/applyLang) runs before that block, and without this a visitor whose
 // Firebase module is slow sees the raw key "jobs_empty" instead of the sentence.
 Object.assign(I18N.en,{"jobs_empty": "Nothing listed here yet. Jobs appear here once they are posted."});
+/* 14 Dec 2026: a dead-end empty state gets one neutral next step. The button reuses the section's own
+   action and its existing label, so no new wording and no new claim. */
+function emptyNext(btn){var s=btn&&btn.getAttribute('data-next');if(!s)return;var t=document.querySelector(s);if(t)t.click();}
 Object.assign(I18N.ar,{"jobs_empty": "\u0644\u0627 \u064a\u0648\u062c\u062f \u0634\u064a\u0621 \u0647\u0646\u0627 \u0628\u0639\u062f. \u0627\u0644\u0648\u0638\u0627\u0626\u0641 \u0628\u062a\u0638\u0647\u0631 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u062a\u062a\u0636\u0627\u0641."});
 if(I18N.de) Object.assign(I18N.de,{"jobs_empty": "Noch nichts gelistet. Stellen erscheinen hier, sobald sie eingetragen sind."});
 function itInit(){
@@ -3877,7 +3888,7 @@ function renderMarket(){
       (gone&&mine ? '<button class="btn small" type="button" data-renew="'+esc(a.id)+'">'+t('ad_renew')+'</button>'
                   : '<button class="link-btn" data-mktseller="'+esc(a.id)+'">'+t('mkt_view')+'</button>')+'</div></div></article>';
   });
-  if(!html) html=(mktCat==='all' && mktFilter==='all') ? '<p class="empty-wide">'+t('mkt_empty')+'</p>' : '<p class="empty-note">'+t('no_results')+'</p>';
+  if(!html) html=(mktCat==='all' && mktFilter==='all') ? '<p class="empty-wide">'+t('mkt_empty')+'</p><div class="empty-next"><button class="btn" type="button" data-next="#marketplace .open-sell" onclick="emptyNext(this)">'+t('sell_btn')+'</button></div>' : '<p class="empty-note">'+t('no_results')+'</p>';
   box.innerHTML=html;
   var btns=box.querySelectorAll('[data-mktbuy]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
@@ -3926,7 +3937,7 @@ function renderSupplies(){
   // An empty live collection used to hide the whole section, which left the nav link opening a blank
   // page. Keep the section and say plainly that nothing is listed yet.
   if(sec2) sec2.style.display='';
-  if(BE && !html) html='<p class="mini sup-empty" style="grid-column:1/-1">'+t('sup_empty')+'</p>';
+  if(BE && !html) html='<p class="mini sup-empty" style="grid-column:1/-1">'+t('sup_empty')+'</p><div class="empty-next"><button class="btn" type="button" data-next="#supplies .open-item" onclick="emptyNext(this)">'+t('add_item')+'</button></div>';
   box.innerHTML=html;
   var qs=box.querySelectorAll('[data-supply]');
   for(var i=0;i<qs.length;i++) qs[i].addEventListener('click', function(){
@@ -4114,7 +4125,7 @@ function renderJobs(){
       '<h3>'+esc(a.title)+'</h3><p style="white-space:pre-line">'+esc(a.desc)+'</p>' +
       '<div class="meta"><span class="pill">'+jobCatLabel(a.cat)+'</span>'+(a.emp?'<span class="pill">'+jobEmpLabel(a.emp)+'</span>':'')+'<button class="btn" data-apply-user="'+esc(a.id)+'" style="padding:7px 16px">'+t('apply')+'</button></div></div></article>';
   });
-  if(!html) html='<p class="empty-wide">'+t('jobs_empty')+'</p>';
+  if(!html) html='<p class="empty-wide">'+t('jobs_empty')+'</p><div class="empty-next"><button class="btn" type="button" data-next="#jobs .open-postad" onclick="emptyNext(this)">'+t('post_job_ad')+'</button></div>';
   var box=document.getElementById('job-grid'); box.innerHTML=html;
   var btns=box.querySelectorAll('[data-apply]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
