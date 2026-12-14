@@ -1233,8 +1233,11 @@
   /* 13 Dec 2026, the owner's approved design: the header is white, the words are dark, the accent is
      the teal set. The logo keeps its own blue: .wordmark span is pinned to #2c3190 below. */
   header.top{background:#fff;border-bottom:1px solid var(--line)}
-  header.top .wordmark{color:#0c2233}
-  header.top .wordmark span{color:#2c3190}
+  /* 14 Dec 2026, the owner: the header carries his original lockup, the same one the footer uses on
+     white: the gear mark with the blue P and the green sweep inside it, Pharma in #2c3190 and ndi in
+     #3d7fc4, exactly the values the old header and footer rules carried. */
+  header.top .wordmark{color:#2c3190}
+  header.top .wordmark span{color:#3d7fc4}
   header.top .wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
   .wm-mark{height:38px;width:auto;max-width:none;flex:none;transform:translateY(1px)}
   .wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
@@ -1323,7 +1326,7 @@
     header.top nav.main.open{display:flex}
     header.top nav.main a{padding:12px 10px;font-size:.95rem}
   }
-  header.top .wordmark span{color:#b9c0f5}
+  header.top .wordmark span{color:#3d7fc4}
   header.top nav.main a.cur{background:#fff;color:#1A1F63}
   header.top .searchbox .btn{background:#1A1F63;border-color:#1A1F63}
   header.top .ticker{background:var(--teal-soft);border-top:1px solid var(--line);color:#1A1F63}
@@ -1647,7 +1650,7 @@
   <div class="wrap">
     <div class="topbar">
       <button class="burger" id="burger" aria-label="Menu">☰</button>
-      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="top-actions">
         <!-- PH-CLS (12 Dec 2026): the language control used to be an empty box until the Firebase module
      loaded and filled it, which made the header grow a row about three seconds in and pushed the
