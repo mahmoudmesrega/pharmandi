@@ -1567,6 +1567,17 @@
     header.top #signin-btn{padding:0 2px}
     header.top .lang-dd .comp-dd-btn{padding:0 7px}
   }
+  /* 1,024 px is 26 px short of the row's floor even with the band above: the last of the slack comes out
+     of the margins and the button padding, not out of the type, which stays at 13 px. */
+  @media (min-width:1024px) and (max-width:1049px){
+    header.top>.wrap{gap:2px;padding-inline:6px}
+    header.top nav.main{gap:0}
+    header.top nav.main a{font-size:13px;padding:5px 0}
+    header.top .top-actions{gap:3px}
+    header.top #join-btn{padding:0 6px}
+    header.top #signin-btn{padding:0}
+    header.top .lang-dd .comp-dd-btn{padding:0 2px}
+  }
   @media (min-width:1200px) and (max-width:1439px){
     header.top>.wrap{gap:8px;padding-inline:16px}
     header.top nav.main{position:static;inset:auto;flex-direction:row;flex-wrap:nowrap;display:flex;padding:0;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
