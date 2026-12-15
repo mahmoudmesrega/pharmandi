@@ -115,26 +115,14 @@
   /* The ticker stays one thin scrolling line even when the phone asks for reduced motion (the owner asked for a slow scrolling ticker). */
 
   /* ---------- hero ---------- */
-  /* 13 Dec 2026, the owner's approved design: the hero is a dark photograph band, #1A1F63 under
-     the picture, white words, the closing phrase in #2C3190, and the search sits inside it. */
-  .hero{position:relative;isolation:isolate;background:#1A1F63;color:#fff;border-radius:0 0 18px 18px;
-    padding:clamp(34px,5vw,72px) clamp(16px,3vw,40px) clamp(30px,4vw,56px);margin:0 calc(-1*clamp(16px,3vw,40px))}
-  /* 13 Dec 2026, the owner's second note on the hero: one notch darker than the blue-tint version,
-     so the headline and the subline hold against the busiest part of the photograph. */
-  .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:#1A1F63;
-    background-image:url(machines/tile-production.jpg);background-size:cover;background-position:center;opacity:.45}
-  .hero::after{content:"";position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(100deg,rgba(26,31,99,.97) 0%,rgba(26,31,99,.93) 45%,rgba(26,31,99,.80) 100%)}
-  .hero>.wrap{padding:0 clamp(16px,3vw,40px)}
-  .hero h1{font-size:clamp(1.9rem,4.2vw,3.2rem);line-height:1.12;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;color:#fff}
-  .hero h1 em{font-style:normal;color:#2C3190}
-  .hero p.lead{color:rgba(255,255,255,.86);font-size:clamp(1rem,1.4vw,1.15rem);margin:0 0 22px;max-width:34rem}
-  .hero .searchbox{max-width:44rem;border-color:transparent;background:#fff}
-  .hero .searchbox .btn{background:#2C3190;border-color:#2C3190;color:#fff;font-weight:700}
-  .hero .searchbox .btn:hover{filter:brightness(1.05)}
-  .hero .searchbox .search-cat{border:0;background:transparent;color:#0c2233;font:inherit;font-weight:700;
-    padding:8px 10px;border-inline-end:1px solid var(--line);border-radius:0;min-height:0;cursor:pointer}
-  .hero .searchbox .search-cat:focus{outline:none}
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1fr;gap:0;
+    padding:clamp(28px,5vw,64px) 0 clamp(24px,4vw,48px);align-items:center;position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;inset-inline-end:-5%;top:4%;width:47%;height:92%;
+    background:#ffffff;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;opacity:.7}
+  .hero h1{font-size:clamp(1.9rem,4.2vw,3.2rem);line-height:1.12;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .hero p.lead{color:var(--ink-2);font-size:clamp(1rem,1.4vw,1.15rem);margin:0 0 22px;max-width:34rem}
   /* 13 Dec 2026, the approved home page: a stacked block shows its first four records and a way in,
      the way the mockup draws it. The full list stays on the block's own view. */
   /* 13 Dec 2026, the approved home page: the blocks below the tiles carry the same language as the
@@ -246,7 +234,7 @@
   .tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
   .tiles .tile{grid-column:span 3}
   .tiles .tile:nth-child(n+5){grid-column:span 4}
-  .tile{position:relative;border-radius:12px;overflow:hidden;text-decoration:none;color:#fff;
+  .tile{position:relative;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;
     min-height:190px;aspect-ratio:3/2;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--line)}
   .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
   /* 11 Dec 2026: the words sit on a photograph. The old wash reached .84 only in the last few pixels
@@ -254,11 +242,11 @@
      heading sat on something close to white. The floor is darker and reaches higher, and the words
      carry a shadow of their own, so contrast holds whatever the picture behind them is. */
   .tile::after{content:"";position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(to top,rgba(26,31,99,.94) 0%,rgba(26,31,99,.74) 32%,rgba(26,31,99,.30) 62%,rgba(26,31,99,.10) 100%)}
+    background:linear-gradient(to top,rgba(4,20,44,.92) 0%,rgba(4,20,44,.72) 32%,rgba(4,20,44,.28) 62%,rgba(4,20,44,.10) 100%)}
   .tile:hover img{transform:scale(1.05)}
   .tile .t-in{padding:20px 22px}
-  .tile h3,.tile h2{margin:0;font-size:28px;line-height:1.15;font-weight:800;text-shadow:0 1px 3px rgba(26,31,99,.7)}
-  .tile p{margin:2px 0 0;font-size:15px;opacity:1;color:#e8eaf8;text-shadow:0 1px 2px rgba(26,31,99,.8)}
+  .tile h3,.tile h2{margin:0;font-size:1.5rem;font-weight:800;text-shadow:0 1px 3px rgba(2,10,24,.7)}
+  .tile p{margin:2px 0 0;font-size:.92rem;opacity:1;color:#eef2f8;text-shadow:0 1px 2px rgba(2,10,24,.8)}
   .tile.wide{grid-column:span 2}
 
   /* ---------- explorer ---------- */
@@ -1229,33 +1217,26 @@
 .co-mail[disabled]{opacity:.6;cursor:default}
   .co-card .co-copy:hover{background:#eef0fb}
   .co-card .co-copy.done{background:var(--teal-deep);color:#fff;border-color:var(--teal-deep)}
-/* ---------- merged homepage: white header with the teal accent / closing soon / shop tiles ---------- */
-  /* 13 Dec 2026, the owner's approved design: the header is white, the words are dark, the accent is
-     the teal set. The logo keeps its own blue: .wordmark span is pinned to #2c3190 below. */
-  header.top{background:#fff;border-bottom:1px solid var(--line)}
-  header.top .wordmark{color:#0c2233}
-  header.top .wordmark span{color:#2c3190}
+/* ---------- merged homepage: navy header / closing soon / shop tiles ---------- */
+  header.top{background:var(--teal);border-bottom:0}
+  header.top .wordmark{color:#fff}
+  header.top .wordmark span{color:#9ec2ec}
   header.top .wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
   .wm-mark{height:38px;width:auto;max-width:none;flex:none;transform:translateY(1px)}
   .wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
   .wm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q50 -3 100 6 Q50 1.6 0 7Z' fill='%234fd1d0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
   @media (max-width:640px){.wm-mark{height:30px}}
-  header.top .burger{border-color:var(--line);background:transparent;color:#0c2233}
+  header.top .burger{border-color:rgba(255,255,255,.45);background:transparent;color:#fff}
   header.top .searchbox{flex:1 1 auto;max-width:640px;background:#fff;border:0;border-radius:999px;
     box-shadow:0 2px 12px rgba(4,20,44,.22);padding:5px}
   header.top .searchbox .btn{border-radius:999px}
-  header.top nav.main{margin:0;padding:0 0 10px;background:#fff}
-  header.top nav.main a{color:#1a1f63}
-  header.top nav.main a:hover{background:var(--teal-soft);color:#1A1F63}
-  header.top nav.main a.active,header.top nav.main a[aria-current]{background:var(--teal-soft);color:#2C3190}
-  header.top .lang-toggle{border-color:var(--line);background:#fff}
-  header.top .comp-dd-btn,header.top .comp-dd-btn *{color:#0c2233}
-  header.top nav.main a.on,header.top nav.main a.active{background:var(--teal-soft);color:#2C3190}
-  header.top .lang-toggle button{color:#1a1f63}
-  header.top .lang-toggle button.on{background:var(--teal-soft);color:#2C3190}
-  header.top #signin-btn{background:transparent;border-color:var(--line);color:#0c2233}
-  /* the approved design pairs a quiet Sign in with a teal Join free */
-  header.top #join-btn{background:#2C3190;border-color:#2C3190;color:#fff;font-weight:800;margin-inline-end:8px}
+  header.top nav.main{margin:0;padding:0 0 10px;background:var(--teal)}
+  header.top nav.main a{color:#e8f0f9}
+  header.top nav.main a:hover{background:rgba(255,255,255,.15);color:#fff}
+  header.top .lang-toggle{border-color:rgba(255,255,255,.5);background:transparent}
+  header.top .lang-toggle button{color:#d3d6f2}
+  header.top .lang-toggle button.on{background:#fff;color:var(--teal-deep)}
+  header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
   .closing-panel{background:#edf2f8;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
   .closing-badge{display:inline-flex;align-items:center;gap:7px;background:#c2261b;color:#fff;
     font-weight:800;font-size:.85rem;border-radius:999px;padding:5px 14px}
@@ -1299,7 +1280,8 @@
   header.top .comp-dd-menu button.sel,header.top .comp-dd-menu button:hover{background:var(--teal-soft)}
   header.top .ticker{border-top:0}
   /* INDIGO PREVIEW: header and ticker band only */
-  header.top{background:#fff} /* 13 Dec 2026: the approved design's header is white, not a band */
+  /* 15 Dec 2026: the bar is the indigo band of the 3e27166 design again, search inside it. */
+  header.top{background:linear-gradient(135deg,#212263 0%,#2c3190 55%,#3c41a9 100%)}
   header.top nav.main{background:transparent}
   @media (max-width:760px){ header.top nav.main{background:#2C3190;padding:50px 16px 16px} }
   /* PH-28 (10 Dec 2026): the row of links needs about 900 px at its smallest type, and between 761 and
@@ -1323,14 +1305,14 @@
     header.top nav.main.open{display:flex}
     header.top nav.main a{padding:12px 10px;font-size:.95rem}
   }
-  header.top .wordmark span{color:#3d7fc4}
+  header.top .wordmark span{color:#9ec2ec}
   /* 14 Dec 2026, PH-32: the owner's call - the bar is English, so the language control keeps the globe
      and the chevron and drops the word, and the width it frees goes into the nav gaps. */
   header.top .lang-dd .lbl>span{display:none!important}
   header.top .top-actions .lang-dd .comp-dd-btn{min-width:0;padding:0 10px}
-  header.top nav.main a.cur{background:#fff;color:#1A1F63}
-  header.top .searchbox .btn{background:#1A1F63;border-color:#1A1F63}
-  header.top .ticker{background:var(--teal-soft);border-top:1px solid var(--line);color:#1A1F63}
+  header.top nav.main a.cur{background:#fff;color:#212263}
+  header.top .searchbox .btn{background:#212263;border-color:#212263}
+  header.top .ticker{background:linear-gradient(90deg,#2a2d85,#3c41a9);border-top:1px solid rgba(255,255,255,.18);color:#fff}
   header.top .ticker-track span{color:#fff}
   .news-card .meta .src{font-weight:700}
   .news-card .meta .dt{color:var(--ink-2);font-size:.8rem;font-weight:600}
@@ -1535,79 +1517,9 @@
   .api-rail a.on{background:#2C3190;border-color:#2C3190;color:#fff}
   .api-side .fl-g h5{text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:#9aabb3;font-weight:800}
   .sr2-actions{justify-content:flex-end}
-  /* 14 Dec 2026, the owner's own hero, reproduced from his file and darkened one step. His instruction:
-     the header and the hero carry his indigo #2c3190 here, everything below the hero keeps the
-     turquoise it already has. Nothing below this block is touched. */
-  header.top{padding:0;border-bottom:1px solid #e6ebf3;background:#fff}
-  header.top>.wrap{display:flex;align-items:center;gap:18px;height:83px}
-  header.top .topbar{display:contents}
-  header.top .burger{display:none}
-  header.top .wordmark{flex:none}
-  header.top nav.main{min-width:0}
-  header.top nav.main{order:1;display:flex;align-items:center;gap:14px;margin:0;padding:0;flex-wrap:nowrap;background:transparent;border:0}
-  header.top nav.main a{font-size:13.4px;font-weight:600;color:#17233f;padding:7px 7px;border-radius:8px;white-space:nowrap}
-  header.top nav.main a.cur{background:#eef1f8;color:#2c3190}
+  /* 15 Dec 2026: the white single-row header block that used to sit here is gone with the bar
+     it drew; the bar is the 3e27166 two-row band again and the theme block above styles it. */
 
-  /* 14 Dec 2026, PH-29n: with Home out of the bar there are nine links, and they keep the header's own
-     generous spacing - 13.4 px type, 7 px inside each link, 4 px between them. Below the width that row
-     needs, the menu button and the panel take over rather than squeezing the links together. */
-  @media (max-width:1279px){
-    header.top .burger{display:grid;place-items:center;flex:none;min-width:44px;min-height:44px}
-    header.top nav.main{display:none;background:#2C3190;border:0}
-    header.top nav.main.open{display:flex;flex-direction:column;align-items:stretch;gap:2px}
-    header.top nav.main a{color:#fff;font-size:.95rem;padding:12px 10px;white-space:normal}
-    header.top nav.main a.cur{background:rgba(255,255,255,.16);color:#fff}
-    header.top nav.main{position:absolute;top:100%;inset-inline:0;padding:50px 16px 16px;
-      border-bottom:1px solid rgba(255,255,255,.18);max-height:calc(100vh - 64px);overflow-y:auto}
-  }
-  /* 15 Dec 2026: the phone bar, his call. Below 540 px the bar keeps the menu button, the logo and the
-     language control, and Sign in and Join free move into the menu panel, which is where that width
-     went. The two buttons are moved, not copied, so each keeps its one id and its own handlers. */
-  @media (max-width:539px){
-    header.top nav.main .panel-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
-    header.top nav.main .panel-actions #join-btn{order:0;width:100%;height:auto;justify-content:center;padding:13px;border-radius:12px;background:#fff;color:#1A1F63;border:0;font-size:.95rem;margin:0}
-    header.top nav.main .panel-actions #signin-btn{order:0;width:100%;justify-content:center;padding:13px;border-radius:12px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;font-size:.95rem}
-    header.top nav.main .panel-actions #signin-btn .signin-txt{position:static;width:auto;height:auto;margin:0 0 0 8px;overflow:visible;clip:auto;white-space:normal}
-    main#top .api-searchrow .api-cat{min-width:0;max-width:100%;flex:1 1 240px}
-  }
-  /* 14 Dec 2026, PH-30/PH-31, the owner's call at 23:37: the new treatment is the first screen only - the
-     bar, the hero and the tiles row. Every section below the tiles row is exactly as live, so the
-     one-screen height applies to the tiles section alone. scroll-margin-top stays on every section so an
-     anchor jump still lands clear of the taller sticky bar; it changes no pixels. */
-  .hero{height:auto;min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;align-items:center}
-  main > section.ph-first{min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;flex-direction:column;justify-content:flex-start}
-  main > section{scroll-margin-top:84px}
-  header.top .top-actions{order:2;margin-inline-start:auto;display:flex;align-items:center;gap:12px;flex:none}
-  header.top .lang-dd .comp-dd-btn{height:34px;border:1px solid #dbe2ee;border-radius:999px;font-size:12.6px;font-weight:600;color:#2c3190;background:#fff;padding:0 12px}
-  header.top #signin-btn{order:1;font-size:13px;font-weight:700;color:#2c3190;background:transparent;border:0;padding:0 4px;box-shadow:none}
-  header.top #join-btn{order:2}
-  header.top #join-btn{height:36px;padding:0 17px;border-radius:999px;background:#2c3190;color:#fff;font-size:13px;font-weight:700;border:0}
-
-  .hero{position:relative;isolation:isolate;box-sizing:border-box;height:642px;padding:62px 0 66px;
-    margin:0 calc(-1*clamp(16px,3vw,40px));background:#1a1f63;border-radius:0;color:#fff;
-    display:flex;align-items:center}
-  .hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-3}
-  /* one step darker than his own render: same geometry, the alphas pushed up */
-  .hero::before{content:"";position:absolute;inset:0;z-index:-2;opacity:1;
-    background:linear-gradient(92deg,rgba(10,16,58,.99) 0%,rgba(16,22,74,.94) 20%,rgba(24,28,92,.81) 38%,rgba(33,36,112,.56) 54%,rgba(44,49,144,.26) 68%,rgba(44,49,144,.02) 80%)}
-  .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:1;
-    background:linear-gradient(to top,rgba(8,14,48,.50) 0%,rgba(8,14,48,0) 42%)}
-  .hero>div{width:100%;padding:0 76px}
-  .hero h1{font-size:64px;font-weight:800;line-height:1.07;letter-spacing:-.025em;max-width:820px;
-    color:#fff;text-shadow:0 2px 26px rgba(8,12,44,.28);margin:0}
-  .hero h1 em{color:#fff;font-style:normal}
-  .hero p.lead{font-size:17.5px;font-weight:500;line-height:1.6;max-width:660px;margin:22px 0 0;
-    color:rgba(255,255,255,.94);text-shadow:0 1px 16px rgba(8,12,44,.32)}
-  .hero .searchbox{height:70px;border-radius:14px;max-width:1080px;margin-top:34px;background:#fff;
-    box-shadow:0 22px 46px rgba(6,10,36,.34);display:flex;align-items:center;padding:0;border:0}
-  .hero .searchbox .search-cat{height:38px;padding:0 20px;border:0;border-right:1px solid #d7e0ec;
-    font-size:15px;font-weight:700;color:#0a1e3c;background:transparent;border-radius:0}
-  .hero .searchbox input{font-size:15px;font-weight:500;color:#0a1e3c;padding:0 16px;height:auto}
-  .hero .searchbox input::placeholder{color:#8a99b3}
-  .hero .searchbox .btn{height:52px;padding:0 34px;border-radius:10px;background:#2c3190;color:#fff;
-    font-size:15px;font-weight:700;border:0;margin:0 9px 0 6px}
-  .hero .searchbox .btn:hover{filter:none;background:#242878}
-  @media (max-width:900px){ .hero{height:auto;padding:40px 0}.hero>div{padding:0 24px}.hero h1{font-size:34px} }
   /* 14 Dec 2026, his palette: the home below the hero comes into the same blue family as the hero.
      Structure, wording, images and ordering are untouched; only the colours change. */
   #top{--teal:#2c3190;--teal-deep:#2c3190}
@@ -1678,7 +1590,12 @@
   <div class="wrap">
     <div class="topbar">
       <button class="burger" id="burger" aria-label="Menu">☰</button>
-      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <div class="searchbox">
+        <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search machines, APIs, companies..." autocomplete="off" />
+        <button class="btn" id="search-btn" data-i18n="search">Search</button>
+        <div class="search-results" id="search-results"></div>
+      </div>
       <div class="top-actions">
         <!-- PH-CLS (12 Dec 2026): the language control used to be an empty box until the Firebase module
      loaded and filled it, which made the header grow a row about three seconds in and pushed the
@@ -1702,11 +1619,11 @@
             <button type="button" role="menuitem" id="acct-out" class="out"><svg class="mi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="signout">Sign out</span></button>
           </div>
         </div>
-        <button class="btn" id="join-btn" type="button" data-i18n="join_free">Join free</button>
         <button class="btn" id="signin-btn"><span class="signin-txt" data-i18n="signin">Sign in</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;vertical-align:-2px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
       </div>
     </div>
     <nav class="main" id="mainnav">
+      <a href="#home" data-i18n="nav_home">Home</a>
       <a href="#marketplace" data-i18n="nav_market">Marketplace</a>
       <a href="#production" data-i18n="nav_production">Production</a>
       <a href="#quality" data-i18n="nav_quality">Quality</a>
@@ -1735,24 +1652,9 @@
          pill, on every visit. There is no advertising product yet, so the card is gone rather than
          labelled. The hero is the heading and the line that says what the site actually holds. -->
     <div class="hero">
-      <img class="hero-img" src="sections/hero-factory.jpg" alt="" width="1440" height="642" />
       <div>
-        <h1 data-i18n="hero_h">Everything your<br />pharmaceutical factory<br />needs. One platform.</h1>
-        <p class="lead" data-i18n="hero_p">Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with pharmaceutical companies across Egypt, the Gulf and worldwide.</p>
-        <div class="searchbox">
-          <select class="search-cat" id="search-cat" aria-label="Section">
-            <option value="#marketplace" data-i18n="nav_market">Marketplace</option>
-            <option value="#production" data-i18n="nav_production">Production</option>
-            <option value="#quality" data-i18n="nav_quality">Quality</option>
-            <option value="#supplies" data-i18n="nav_supplies">Supplies &amp; Parts</option>
-            <option value="#companies" data-i18n="nav_companies">Companies</option>
-            <option value="#jobs" data-i18n="nav_jobs">Jobs</option>
-            <option value="#apis" data-i18n="nav_apis">APIs</option>
-          </select>
-          <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search machines, APIs, companies..." autocomplete="off" />
-          <button class="btn" id="search-btn" data-i18n="search">Search</button>
-          <div class="search-results" id="search-results"></div>
-        </div>
+        <h1 data-i18n="hero_h">Everything the pharma industry needs, <em>in one place</em></h1>
+        <p class="lead" data-i18n="hero_p">A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.</p>
       </div>
     </div>
   </div>
@@ -2967,7 +2869,7 @@ var I18N = {
     cvpay_p:'Everything you filled in is still on this form. Subscribe and press Add my CV again, or write to pharmandi9@gmail.com.',
     cvpay_cta:'Subscribe',cvpay_back:'Back to my CV',pending_badge:'Pending approval',published_badge:'Published',
     approvals_h:'Post an ad — with admin approval',approvals_h_ar:'',approvals_p:'Companies post their own job and machine ads. Every ad is reviewed by the site admin before it appears in the public listings, whoever posts it and whatever company name it carries — and the admin can remove any ad at any time.',flow1_t:'Company submits',flow1_p:'A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.',flow2_t:'Admin reviews first ad',flow2_p:'Status: Pending approval. It stays hidden from the public until the admin checks the company is real and approves it.',flow3_t:'Verified = instant',flow3_p:'After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.',demo_note:'Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them.',demo_note2:'Every listing is checked by the admin before it appears in the public listings.',pending_h:'Pending approval',pending_p:'Admin view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.',published_h:'Published ads — admin can remove anytime',published_p:'Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.',approve:'Approve & verify company',reject:'Reject',remove_ad:'Remove ad',no_pending:'No ads waiting for approval right now.',no_published:'No published ads to manage.',postad_p:'For companies only. Jobs go to Pharmandi\u2019s own board. Machines go to the Marketplace (machines only, price in USD).',ad_type:'Ad type',ad_type_job:'Job ad — hiring',ad_type_machine:'Marketplace — machine',ad_cond:'Machine condition',company_name:'Company name',contact_label:'Contact (email or phone)',ad_title:'Ad title',ad_desc:'Description',ad_location:'Location',ad_price:'Price (USD) — machines only',ad_submit:'Submit ad',postad_hint:'Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals — post again with the same company name and it will publish instantly as Verified.',pending_msg:'Pending approval — thank you. Every ad is reviewed by the site admin before it appears. Yours is NOT public yet. Once it is approved, it appears in the public listings, and you can follow it in My ads.',published_msg:'Published instantly — your company is Verified, so this ad is now live in public listings.',job_label:'Job',machine_label:'Machine',
-    hero_h:'Everything your<br>pharmaceutical factory<br>needs. One platform.',hero_p:'Buy and sell production and quality equipment, source APIs from verified suppliers, and connect with pharmaceutical companies across Egypt, the Gulf and worldwide.',browse_machines:'Browse Machines',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
+    hero_h:'Everything the pharma industry needs, <em>in one place</em>',hero_p:'A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.',browse_machines:'Browse Machines',feat_h:'Featured Machines',feat_p:'Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.',feat_all:'See all machines',
     search_ph:'Search machines, APIs, companies...',search:'Search',stat_machines:'Machines listed',stat_companies:'Companies',stat_countries:'Countries',
     explore_cat:'Explore Categories',join_brand:'Join as Verified Brand',trust_verified:'Verified Manufacturers',trust_gmp:'ISO & GMP Certified',
     cat_h:'Browse Equipment Categories',cat_p:'Explore categories trusted by pharmaceutical manufacturers worldwide.',
@@ -3027,7 +2929,7 @@ var I18N = {
     cvpay_p:'كل اللي كتبته لسه موجود في الفورم. اشترك واضغط أضف سيرتي تاني، أو اكتب على pharmandi9@gmail.com',
     cvpay_cta:'اشترك',cvpay_back:'ارجع لسيرتي',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
     approvals_h:'انشر إعلان — بموافقة الأدمن',approvals_h_ar:'الموافقات',approvals_p:'الشركات تنشر إعلاناتها بنفسها: وظائف وماكينات. كل إعلان يراجعه الأدمن قبل ما يظهر في القوائم العامة، مهما كان اللي نشره أو اسم الشركة — والأدمن يقدر يشيل أي إعلان في أي وقت.',flow1_t:'الشركة تبعت الإعلان',flow1_p:'وظيفة (مثلاً محتاجة فنيين) أو ماكينة مستعملة للماركت بليس، والسعر بالدولار.',flow2_t:'الأدمن يراجع أول إعلان',flow2_p:'الحالة: بانتظار الموافقة. الإعلان يفضل مخفي عن الجمهور لحد ما الأدمن يتأكد إن الشركة حقيقية ويوافق.',flow3_t:'الموثقة تنشر فوراً',flow3_p:'بعد الموافقة الشركة تاخد شارة موثقة، وإعلاناتها الجاية تنزل على طول من غير انتظار.',demo_note:'نموذج تجريبي فقط: الإعلانات اللي تبعتها هنا محفوظة في جلسة الصفحة دي بس ومش بتتسجل بشكل دائم. تحديث الصفحة يمسحها.',demo_note2:'تجريبي فقط — مش بيتحفظ بشكل دائم. أول إعلان من شركة جديدة يحتاج موافقة الأدمن.',pending_h:'بانتظار الموافقة',pending_p:'عرض الأدمن — الإعلانات دي لسه مش ظاهرة في الوظائف ولا الماركت بليس. وافق عشان تنشر وتوثّق الشركة، أو ارفض عشان تتلغي.',published_h:'الإعلانات المنشورة — الأدمن يقدر يشيل أي إعلان',published_p:'كل إعلان وظيفة أو ماكينة شغال دلوقتي. الشيل من هنا يخفيه من لوحة الوظائف / الماركت بليس على طول في التجربة دي.',approve:'موافقة وتوثيق الشركة',reject:'رفض',remove_ad:'شيل الإعلان',no_pending:'مفيش إعلانات مستنية موافقة دلوقتي.',no_published:'مفيش إعلانات منشورة للإدارة.',postad_p:'للشركات فقط. الوظائف تروح لوحة وظائف فارماندي نفسها. والماكينات تروح الماركت بليس (مكن بس، السعر بالدولار).',ad_type:'نوع الإعلان',ad_type_job:'إعلان وظيفة — تعيين',ad_type_machine:'ماركت بليس — ماكينة',ad_cond:'حالة الماكينة',company_name:'اسم الشركة',contact_label:'التواصل (إيميل أو تليفون)',ad_title:'عنوان الإعلان',ad_desc:'الوصف',ad_location:'المكان',ad_price:'السعر (دولار) — للماكينات فقط',ad_submit:'ابعت الإعلان',postad_hint:'جرّب في التجربة دي: اكتب اسم شركة جديدة عشان تشوف «بانتظار الموافقة»، وبعدين وافق عليها من قسم الموافقات تحت — وانشر تاني بنفس اسم الشركة وهتلاقيه نزل على طول كشركة موثقة.',pending_msg:'بانتظار الموافقة — شكراً لك. أول إعلان من الشركة دي مستني الأدمن يوثّق الشركة. الإعلان لسه مش ظاهر للجمهور. بعد الموافقة بيظهر في القوائم العامة، وتقدر تتابعه من إعلاناتي.',published_msg:'نزل على طول — شركتك موثقة، فالإعلان ده بقى ظاهر دلوقتي في القوائم العامة.',job_label:'وظيفة',machine_label:'ماكينة',
-    hero_h:'كل ما تحتاجه صناعة الأدوية <em>في مكان واحد</em>',hero_p:'بيع واشتري معدات الإنتاج والجودة، واطلب المواد الفعالة من موردين موثوقين، وتواصل مع شركات الأدوية في مصر والخليج والعالم.',browse_machines:'تصفح الماكينات',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماكينات المستعملة في الماركت بليس، معروضة مباشرة من المصانع. كل كارت فيه الحالة والدولة.',feat_all:'عرض كل الماكينات',
+    hero_h:'كل ما تحتاجه صناعة الأدوية <em>في مكان واحد</em>',hero_p:'الماركت بليس أولاً: ماكينات الإنتاج المستعملة، والأسعار بالدولار — بالإضافة لأجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.',browse_machines:'تصفح الماكينات',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماكينات المستعملة في الماركت بليس، معروضة مباشرة من المصانع. كل كارت فيه الحالة والدولة.',feat_all:'عرض كل الماكينات',
     search_ph:'ابحث عن معدات أو ماركات أو ماكينات…',search:'بحث',stat_machines:'ماكينة مدرجة',stat_companies:'شركة',stat_countries:'دولة',
     explore_cat:'استكشف الفئات',join_brand:'انضم كماركة موثّقة',trust_verified:'مصنّعون موثّقون',trust_gmp:'معتمد ISO و GMP',
     cat_h:'تصفح فئات المعدات',cat_p:'استكشف الفئات التي تثق بها مصانع الأدوية حول العالم.',
