@@ -22,7 +22,7 @@ CSS = r"""
 :root{
   --bg:#f6f8fc; --surface:#ffffff; --ink:#0a1e3c; --ink-2:#44597a; --ink-3:#6b7d99;
   --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb;
-  --violet:#6b3fa0; --amber:#e8a13a; --radius:16px; --shadow:0 10px 30px rgba(33,34,99,.08);
+  --amber:#e8a13a; --radius:16px; --shadow:0 10px 30px rgba(33,34,99,.08);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -75,6 +75,7 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
+.logo-tile.init{width:96px;height:96px;min-width:96px;padding:0;background:var(--teal-soft);border-color:var(--line);font-size:30px;font-weight:800;color:var(--teal-deep);letter-spacing:.02em}
 h1{font-size:33px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:-.2px}
 .nm-en{color:var(--ink-3);font-size:15px;font-family:'Manrope','PlexAr',sans-serif;margin:0 0 14px}
 .lead{font-size:16.5px;color:var(--ink-2);margin:0 0 18px;max-width:60ch}
@@ -85,7 +86,7 @@ h1{font-size:33px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing
 .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff}
 .btn:hover{text-decoration:none;filter:brightness(1.05)}
-.btn.claim{background:linear-gradient(120deg,var(--teal) 0%,var(--violet) 100%)}
+.btn.claim{background:var(--teal);border-radius:999px;font-weight:800}
 .btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--line);font-weight:500}
 .hero-photo{position:relative;min-height:320px;background:#e9edf6}
 .hero-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
@@ -235,23 +236,26 @@ dialog::backdrop{background:rgba(10,22,45,.5)}
 """
 
 NAV = [
-    ("الرئيسية", "Home", "#"),
-    ("السوق", "Marketplace", "#"),
-    ("الإنتاج", "Production", "#"),
-    ("الجودة", "Quality", "#"),
-    ("المستلزمات", "Supplies", "#"),
-    ("الشركات", "Companies", "on"),
-    ("وظائف", "Jobs", "#"),
-    ("المواد الفعالة", "APIs", "#"),
-    ("السير الذاتية", "CVs", "#"),
-    ("الاشتراكات", "Subscriptions", "#"),
+    ("الرئيسية", "Home", "/#home"),
+    ("السوق", "Marketplace", "/#marketplace"),
+    ("الإنتاج", "Production", "/#production"),
+    ("الجودة", "Quality", "/#quality"),
+    ("المستلزمات", "Supplies", "/#supplies"),
+    ("الشركات", "Companies", "/#companies"),
+    ("وظائف", "Jobs", "/#jobs"),
+    ("المواد الفعالة", "APIs", "/#apis"),
+    ("السير الذاتية", "CVs", "/#cvs"),
+    ("بيانات الأدوية", "Medicine data", "/medicine-data.html"),
 ]
 
+# 16 Dec 2026: the page nav mirrors the live site nav, item for item, in the same order and with the
+# same destinations. Subscriptions is left out: it is paused and off the site, so it is not offered here.
+# The live site markup still lists it at #plans; that is the site's own nav to change, not this template's.
 def nav_html():
     out = ""
-    for ar, en, cls in NAV:
-        c = ' class="on"' if cls == "on" else ""
-        out += f'<a href="#" c{c}>{T(ar, en)}</a>'.replace(' c c', '') if False else f'<a href="#"{c}>{T(ar, en)}</a>'
+    for ar, en, href in NAV:
+        c = ' class="on"' if href == "/#companies" else ""
+        out += f'<a href="{href}"{c}>{T(ar, en)}</a>'
     return out
 
 CSS = CSS + CHIP_CSS
