@@ -100,7 +100,7 @@ export async function buildCompanyPages(root, outDir) {
     let html = readFileSync(file, 'utf8');
     for (const [re, to] of REWRITES) html = html.replace(re, to);
     // the claim button opens this company's own card dialog on the site, not the top of the grid
-    html = html.replace(/href="\/#companies"/g, 'href="/#claim-' + row.slug + '"');
+    html = html.replace(/class="btn claim" href="\/#companies"/g, 'class="btn claim" href="/#claim-' + row.slug + '"');
     if (/\bassets\//.test(html)) {
       const left = html.match(/assets\/[a-z0-9./_-]*/gi).slice(0, 3);
       throw new Error('company page ' + row.slug + ' still points at preview assets: ' + left.join(', '));

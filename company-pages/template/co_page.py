@@ -43,6 +43,9 @@ EXTRA_CSS = r"""
 .chip.role{background:#f2f3fb;border-color:#dfe0f4;color:#3d3f8f;font-weight:600}
 .hero-photo figcaption:empty{display:none}
 .hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 /* the line that says where the page came from */
 .publicbox{display:flex;gap:14px;align-items:center;margin:14px 0 0;background:#fff7e6;border:1px solid #f0dcb4;border-radius:14px;padding:14px 16px}
 .publicbox .pb-ic{flex:none;width:34px;height:34px;border-radius:10px;background:#f6e2b8;color:#7a5410;display:flex;align-items:center;justify-content:center}
@@ -140,6 +143,12 @@ def hero(rec):
     if rec.get("logo"):
         dark = " dark" if rec.get("logo_dark") else ""
         logo = f'<div class="logo-tile{dark}"><img src="{rec["logo"]}" alt="{esc(rec.get("name_en"))} logo" /></div>'
+    else:
+        # 16 Dec 2026: a company that publishes no logo gets its initials in a tile, never an empty frame
+        nm = (rec.get("name_en") or rec.get("name_ar") or "").strip()
+        words = [w for w in re.split(r"\s+", nm) if w[:1].isalnum()]
+        ini = "".join(w[0] for w in words[:2]).upper() or nm[:2].upper()
+        logo = f'<div class="logo-tile init" aria-hidden="true">{esc(ini)}</div>'
 
     site_btn = ""
     if rec.get("contact", {}).get("site"):
