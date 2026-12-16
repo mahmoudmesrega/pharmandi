@@ -110,6 +110,7 @@ def state_block(rec):
 <div class="wrap"><div class="statebar">
   <span class="vd"><i>✓</i>{T("صفحة موثّقة — الشركة استلمتها", "Verified page — claimed by the company")}</span>
   <span class="meta">{esc(meta)}</span>
+  <a class="btn ghost editbtn" href="/#edit-{esc(rec.get("slug") or "")}">{T("عدّل الصفحة", "Edit this page")} ↗</a>
 </div></div>"""
     return f"""
 <div class="wrap"><div class="publicbox">
