@@ -276,7 +276,7 @@ def header(d):
     return f"""{banner}
 <header class="top"><div class="wrap">
   <div class="hrow">
-    <a class="brand" href="#"><img src="assets/mark-gear-p-66.png" alt="" width="44" height="40" /><b>Pharma<span>ndi</span></b></a>
+    <a class="brand" href="#"><img src="assets/mark-gear-p-navy.png" alt="" width="44" height="40" /><b>Pharma<span>ndi</span></b></a>
     <nav class="main">{nav_html()}</nav>
     <div class="langsw"><button type="button" data-lang="ar" class="on">ع</button><button type="button" data-lang="en">EN</button></div>
     <details class="mnav"><summary aria-label="Menu">☰</summary><div class="mm">{mnav}</div></details>

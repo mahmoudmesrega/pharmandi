@@ -61,6 +61,8 @@ const REWRITES = [
   [/assets\/fonts\//g, '/fonts/'],
   [/assets\/flags\//g, '/flags/'],
   [/assets\/mark-gear-p-66\.png/g, '/mark-gear-p-66.png'],
+  // the company page's header is white, so it takes the navy wheel: the white one is for the navy header
+  [/assets\/mark-gear-p-navy\.png/g, '/mark-gear-p-navy.png'],
   // the site's flag files are lowercase and Linux is case-sensitive
   [/\/flags\/([A-Za-z]{2})\.svg/g, (m, c) => '/flags/' + c.toLowerCase() + '.svg'],
   // the preview's nav and breadcrumb are placeholders; on the site they go home rather than nowhere
