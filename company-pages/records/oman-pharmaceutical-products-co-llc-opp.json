@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceutical manufacturing",
  "sector_ar": "",
  "about_en": "Oman Pharmaceutical Products Co. LLC (OPP) was born out of Late Mr Ajit Hamlai's vision to develop and promote local expertise in pharmaceutical industry in Oman. With the mission of Quality medicines, Health & well-being of people & environment, OPP was established in 2001 and today we are a fully integrated, global healthcare provider with strengths all along the pharmaceutical value chain.\n\nOur manufacturing facility is approved by Key Regulatory Authorities like US-FDA, MHRA-UK, TGA-Australia, GCC-DR, ANVISA-Brazil and many more. We have strong research and development capabilities which enhances our product portfolio.\n\nWe are amongst the fastest growing company in GCC. We manufacture and market high-quality branded generics in more than 40 countries across the globe consisting of Regulated markets like USA, EU; Semi-Regulated markets like KSA, UAE, Jordan and Non-Regulated markets like Ivory Coast, Nigeria, Yemen.",
- "about_ar": [],
+ "about_ar": [
+  "انطلقت شركة المنتجات الدوائية العمانية (OPP) من رؤية المرحوم السيد أجيت هاملاي لتطوير وتعزيز الخبرة المحلية في الصناعة الدوائية في عمان. وبرسالة هي أدوية عالية الجودة وصحة وعافية للناس والبيئة، تأسست OPP عام 2001، ونحن اليوم مزوّد رعاية صحية عالمي متكامل بقوة على امتداد سلسلة قيمة الدواء.\n\nمنشأتنا التصنيعية معتمدة من جهات تنظيمية رئيسية مثل FDA الأمريكية وMHRA البريطانية وTGA الأسترالية وGCC-DR وANVISA البرازيلية وغيرها. ولدينا قدرات قوية في البحث والتطوير تعزّز محفظة منتجاتنا.\n\nنحن من أسرع الشركات نموًا في دول مجلس التعاون الخليجي. ونصنّع ونسوّق أدوية جنيسة عالية الجودة بعلامات تجارية في أكثر من 40 دولة حول العالم، منها أسواق منظّمة."
+ ],
  "facts": [],
  "capability": {},
  "products": [],

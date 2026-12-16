@@ -58,5 +58,6 @@
  "public_data": true,
  "batch_notes": "Founded 1999 per the site's milestones ('NPI project started in 1999 ... National Pharmaceutical Industries was established'). name_ar empty: site prints no Arabic.",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "منتجات دوائية فموية."
 }

@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceutical and biopharmaceutical manufacturing",
  "sector_ar": "",
  "about_en": "Minapharm has made it its mission to provide patients in developing countries with easy access to innovative and high-quality medicines. Minapharm's expertise encompasses a wide range of medicines, from small molecules with advanced galenic formulation to more complex bioengineered proteins.\n\nMinapharm develops, manufactures and commercializes over 150 life-saving and life-enhancing products, ranging from small molecules to complex genetically engineered proteins. The company also offers an impressive portfolio of proprietary technologies used by the global biotech industry at large.\n\nMinapharm is the only gene-to-market company in Africa and the Middle East providing advanced proprietary technologies to the global biotech industry coupled with end-to-end manufacturing and commercialization expertise for many decades. Together with its global subsidiary MiGenTra GmbH, Minapharm has a core mission to satisfy the unmet medical needs of patients in Africa and the Middle East.",
- "about_ar": [],
+ "about_ar": [
+  "جعلت مينافارم رسالتها توفير وصول سهل للمرضى في الدول النامية إلى أدوية مبتكرة وعالية الجودة. وتشمل خبرة مينافارم مجموعة واسعة من الأدوية، من الجزيئات الصغيرة ذات الصياغات الجالينية المتقدمة إلى البروتينات المهندسة حيويًا الأكثر تعقيدًا.\n\nتطوّر مينافارم وتصنّع وتتاجر بأكثر من 150 منتجًا منقذًا للحياة ومحسّنًا لها، من الجزيئات الصغيرة إلى البروتينات المعقّدة المهندسة وراثيًا. وتقدّم الشركة أيضًا محفظة لافتة من التقنيات المملوكة تستخدمها صناعة التكنولوجيا الحيوية العالمية على نطاق واسع.\n\nمينافارم هي الشركة الوحيدة في أفريقيا والشرق الأوسط التي تعمل من الجين إلى السوق، وتقدّم تقنيات مملوكة متقدمة لصناعة التكنولوجيا الحيوية العالمية إلى جانب خبرة في التصنيع والتسويق من البداية إلى النهاية على مدى عقود."
+ ],
  "facts": [],
  "capability": {},
  "products": [],

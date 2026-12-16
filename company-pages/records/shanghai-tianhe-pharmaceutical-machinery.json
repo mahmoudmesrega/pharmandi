@@ -71,5 +71,6 @@
  "public_data": true,
  "batch_notes": "Site says it is the former Shanghai First Pharmaceutical Machinery Factory East China Sea Branch, restructured in 2000, and that it has a history of more than thirty years; no clean founding year is stated, so founded is empty. The /contact page returns HTTP 403 to crawlers; contact details come from the homepage footer. | country read from the address printed on the company's own page",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "مكابس أقراص، ومنها مكابس الأقراص ثلاثية الطبقات."
 }

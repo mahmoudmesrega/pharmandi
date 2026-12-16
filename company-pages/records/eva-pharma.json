@@ -21,26 +21,30 @@
   "Therapeutic areas of focus include oncology, neuroscience, respiratory, cardiometabolic medicine, anti-infectives, ophthalmology, bone health and pain management, hepatology, slimming and wellbeing, and sexual and reproductive health.",
   "Its three globally certified manufacturing facilities are supported by two research centres, and the facilities produce around 1,000,000 packs daily. The company reports 500+ products in its pipeline."
  ],
- "about_ar": [],
+ "about_ar": [
+  "تأسست إيفا فارما في القاهرة عام 1997 على يد الدكتور منير أرمانيوس. وتمتد جذور المجموعة إلى عام 1917، حين أسّس الدكتور رياض أرمانيوس شركة للاستيراد والتصدير للمنتجات الدوائية.",
+  "تشمل المجالات العلاجية التي تركّز عليها: الأورام، وعلوم الأعصاب، والجهاز التنفسي، وطب القلب والأيض، ومضادات العدوى، وطب العيون، وصحة العظام، وإدارة الألم، وأمراض الكبد، والتخسيس والعافية، والصحة الجنسية والإنجابية.",
+  "تدعم منشآتها التصنيعية الثلاث المعتمدة عالميًا مركزان للأبحاث، وتنتج المنشآت نحو 1,000,000 عبوة يوميًا. وتعلن الشركة عن أكثر من 500 منتج في خط تطويرها."
+ ],
  "facts": [
   {
    "label_en": "Founded",
-   "label_ar": "",
+   "label_ar": "تأسست",
    "value": "1997"
   },
   {
    "label_en": "Team",
-   "label_ar": "",
+   "label_ar": "الفريق",
    "value": "5,000+"
   },
   {
    "label_en": "Products in portfolio",
-   "label_ar": "",
+   "label_ar": "منتجات في المحفظة",
    "value": "300+"
   },
   {
    "label_en": "Products in pipeline",
-   "label_ar": "",
+   "label_ar": "منتجات في خط التطوير",
    "value": "500+"
   }
  ],

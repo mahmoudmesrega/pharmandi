@@ -20,7 +20,10 @@
   "Umang Pharmatech's own website announces that its founder and CEO, Rajkumar Budhraja, died on 12 February 2023 and that the company is closing down.",
   "The site states that only the London-based subsidiary Caleva continues the business."
  ],
- "about_ar": [],
+ "about_ar": [
+  "يعلن موقع شركة أومانغ فارماتك أن مؤسسها ورئيسها التنفيذي، راجكومار بودهراجا، تُوفي في 12 فبراير 2023، وأن الشركة في طريقها إلى الإغلاق.",
+  "يذكر الموقع أن الشركة التابعة Caleva ومقرها لندن هي الوحيدة التي تواصل النشاط."
+ ],
  "facts": [],
  "capability": {},
  "products": [],
@@ -59,5 +62,6 @@
  "public_data": true,
  "batch_notes": "The company's own website announces that founder and CEO Rajkumar Budhraja died on Feb 12, 2023 and that Umang Pharmatech Pvt. Ltd. is closing down, with only the London-based subsidiary Caleva continuing business. Record left thin: no contact details filled, no current address or city stated on the site. | source check: the company's own site announces the founder's death and the closure of Umang Pharmatech, with only the London subsidiary Caleva continuing; kept thin with the closure noted, no contact details | the closure is stated on the page itself",
  "_tier": "page-worth",
- "_has_contact": false
+ "_has_contact": false,
+ "products_text_ar": "بثق وكرويّة متكاملة؛ ومعالج بالطبقة المميعة؛ ومعدات تشكيل الحبيبات والأفلام الفموية الرقيقة."
 }

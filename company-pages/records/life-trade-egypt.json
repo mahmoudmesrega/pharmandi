@@ -45,5 +45,8 @@
  "public_data": true,
  "batch_notes": "No official website found for Life Trade - Egypt. Search returned only third-party directories (Kompass, Egypt Yellow Pages, Medical Devices Directory, LinkedIn); none of these is the company's own site, so the record was left thin rather than filled from them. | source check: no official site exists; only directory listings, so nothing was taken | country from the record name; the company has no official site, only directory listings",
  "_tier": "name-and-country-only",
- "_has_contact": false
+ "_has_contact": false,
+ "page": false,
+ "page_note_ar": "مفيش صفحة للشركة دي، ومفيش بيانات منشورة عنها.",
+ "page_note_en": "No page for this company: there is no published data to build one from."
 }

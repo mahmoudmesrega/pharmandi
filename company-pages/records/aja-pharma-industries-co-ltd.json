@@ -17,7 +17,9 @@
  "sector_en": "Integrated pharmaceutical manufacturing",
  "sector_ar": "",
  "about_en": "AJA Pharmaceutical Industries is a subsidiary of the Saudi Chemical Company Holding (SCCH), a leading joint-stock company established in 1972, with a long-standing presence and deep roots in the Kingdom.\n\nThe AJA factory is equipped to produce a wide range of pharmaceutical preparations based on the latest approved research and development results, in collaboration with globally renowned partners through diverse business models.\n\nOur goal is to provide high-level pharmaceutical products to the healthcare community in Saudi Arabia and the region, in line with the Kingdom’s Vision 2030 for localizing pharmaceutical industries.",
- "about_ar": [],
+ "about_ar": [
+  "مصانع أدوية AJA شركة تابعة للشركة السعودية للصناعات الكيماوية القابضة، وهي شركة مساهمة رائدة تأسست في 1972 ولها حضور طويل وجذور عميقة في المملكة.\n\nمصنع AJA مجهّز لإنتاج مجموعة واسعة من المستحضرات الدوائية بناءً على أحدث نتائج البحث والتطوير المعتمدة، وبالتعاون مع شركاء عالميين معروفين من خلال نماذج أعمال متنوعة.\n\nهدفنا تقديم منتجات دوائية عالية المستوى لمجتمع الرعاية الصحية في السعودية والمنطقة، بما يتوافق مع رؤية المملكة 2030 لتوطين الصناعات الدوائية."
+ ],
  "facts": [],
  "capability": {},
  "products": [],

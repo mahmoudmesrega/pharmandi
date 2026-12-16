@@ -82,5 +82,6 @@
  "public_data": true,
  "batch_notes": "No founding year is stated on the pages read (the fact sheet says 'Advancing biotechnology for 45+ years' and the CIN number carries 1978), so founded was left empty. | country read from the address printed on the company's own page",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "مستحضرات حيوية مبتكرة، وأنسولين، ومواد فعالة (APIs) للأسواق العالمية."
 }

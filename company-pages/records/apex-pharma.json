@@ -21,21 +21,25 @@
   "The plant is designed to cGMP requirements, with three areas for the manufacturing of solid, liquid and semisolid dosage forms, in addition to warehousing, administration and plant utilities.",
   "The site lists ISO 9001:2015, ISO/IEC 17025:2017, OHSMS 45001:2018 and ISO 14001:2015 certification."
  ],
- "about_ar": [],
+ "about_ar": [
+  "تصف APEX Pharma نفسها بأنها مؤسسة مدفوعة بالتسويق تنتج منتجات دوائية جنيسة، وتغطي الطب النفسي والعصبي، وأمراض القلب والأيض، والجلدية، والعظام، والمسالك البولية، والنساء والتوليد، ومجالات علاجية أخرى.",
+  "المصنع مصمّم وفق متطلبات التصنيع الجيد cGMP، بثلاث مناطق لإنتاج الأشكال الصلبة والسائلة ونصف الصلبة، إضافة إلى التخزين والإدارة ومرافق المصنع.",
+  "يذكر الموقع شهادات ISO 9001:2015 وISO/IEC 17025:2017 وOHSMS 45001:2018 وISO 14001:2015."
+ ],
  "facts": [
   {
    "label_en": "Established",
-   "label_ar": "",
+   "label_ar": "تأسست",
    "value": "1997"
   },
   {
    "label_en": "Products",
-   "label_ar": "",
+   "label_ar": "منتجات",
    "value": "65"
   },
   {
    "label_en": "Employees",
-   "label_ar": "",
+   "label_ar": "عدد العاملين",
    "value": "1,200"
   }
  ],
@@ -106,5 +110,6 @@
    "fmt": "webp"
   },
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
- }
+ },
+ "products_text_ar": "أدوية جنيسة في الطب النفسي والعصبي، وأمراض القلب والأيض، والجلدية، والعظام، والمسالك البولية، والنساء والتوليد."
 }

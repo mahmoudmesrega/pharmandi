@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceutical and chemical manufacturing",
  "sector_ar": "",
  "about_en": "Since its establishment in 1940, our company has been one of the oldest and most important pharmaceutical and chemical companies in the Middle East. It is a subsidiary of the Egyptian Holding Company for Pharmaceuticals and has maintained its commitment to excellence in producing high-quality pharmaceutical products.\n\nOur company owns a wide network of scientific centers and sales offices across Egypt, ensuring comprehensive coverage of our services and the distribution of our products. The company's network extends beyond Egypt through a group of international agents in many countries. This network includes the wide distribution of the company's products across the Middle East and Africa.\n\nOur company has distinguished itself by focusing on the development of a wide range of specialized pharmaceutical products that meet the needs of both local and international markets.",
- "about_ar": [],
+ "about_ar": [
+  "منذ تأسيسها عام 1940، كانت شركتنا من أقدم وأهم الشركات الدوائية والكيميائية في الشرق الأوسط. وهي شركة تابعة للشركة القابضة المصرية للأدوية، وحافظت على التزامها بالتميّز في إنتاج منتجات دوائية عالية الجودة.\n\nتمتلك شركتنا شبكة واسعة من المراكز العلمية ومكاتب البيع في أنحاء مصر، بما يضمن تغطية شاملة لخدماتنا وتوزيع منتجاتنا. وتمتد شبكة الشركة خارج مصر عبر مجموعة من الوكلاء الدوليين في دول كثيرة. وتشمل هذه الشبكة توزيع منتجات الشركة على نطاق واسع في الشرق الأوسط وأفريقيا.\n\nوميّزت شركتنا نفسها بالتركيز على تطوير مجموعة واسعة من المنتجات الدوائية المتخصصة التي تلبّي احتياجات الأسواق المحلية والدولية."
+ ],
  "facts": [],
  "capability": {},
  "products": [],

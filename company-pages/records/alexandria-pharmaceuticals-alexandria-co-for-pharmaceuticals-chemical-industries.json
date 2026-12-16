@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceuticals, veterinary products and medical appliances",
  "sector_ar": "",
  "about_en": "Alexandria Co has a huge diversified portfolio of over 185 products which include Pharmaceutical Products, Veterinary Products, and Medical appliances. To make this happen, we have state-of- the-art facilities and highly -skilled and dedicated employees.\n\nThe company specializes in the production of pharmaceutical, veterinary products as well as medical appliances. Alexandria Pharmaceuticals portfolio includes more than 185 products, covering most of the therapeutic classes, including: anaesthetics, Dental anaesthetics, local analgesics, Respiratory, Gastrointestinal, ophthalmic, and cardiovascular drugs.",
- "about_ar": [],
+ "about_ar": [
+  "تمتلك شركة الإسكندرية محفظة متنوعة وكبيرة تضم أكثر من 185 منتجًا تشمل منتجات دوائية ومنتجات بيطرية وأجهزة طبية. ولتحقيق ذلك لدينا منشآت حديثة وعاملون على درجة عالية من المهارة والتفاني.\n\nتتخصص الشركة في إنتاج المنتجات الدوائية والبيطرية وكذلك الأجهزة الطبية. وتضم محفظة الإسكندرية للأدوية أكثر من 185 منتجًا تغطي معظم الفئات العلاجية، منها: التخدير، وتخدير الأسنان، والمسكنات الموضعية، والجهاز التنفسي، والجهاز الهضمي، وأدوية العيون، وأدوية القلب والأوعية."
+ ],
  "facts": [],
  "capability": {},
  "products": [],
@@ -51,5 +53,6 @@
  "batch_notes": "No founding year on the pages fetched; the site has no reachable about page. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
  "_tier": "page-worth",
  "_has_contact": false,
- "fill_notes": "Thin record: the site prints no founding year, no street address, no phone and no email. Its contact and about pages (/contact, /contact-us, /about) returned HTTP 403 or 404 to the crawler and no contact page could be reached; nothing was taken from other sources. City left empty because the site never prints the city (Alexandria appears only inside the company name)."
+ "fill_notes": "Thin record: the site prints no founding year, no street address, no phone and no email. Its contact and about pages (/contact, /contact-us, /about) returned HTTP 403 or 404 to the crawler and no contact page could be reached; nothing was taken from other sources. City left empty because the site never prints the city (Alexandria appears only inside the company name).",
+ "products_text_ar": "منتجات دوائية ومنتجات بيطرية وأجهزة طبية؛ التخدير، وتخدير الأسنان، والمسكنات الموضعية، وأدوية الجهاز التنفسي، والجهاز الهضمي، والعيون، والقلب والأوعية."
 }

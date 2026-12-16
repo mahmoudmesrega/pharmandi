@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceutical manufacturing (IV infusion, dialysis solutions, topicals)",
  "sector_ar": "",
  "about_en": "Qatar Pharma is the first intravenous infusion facility in Doha, Qatar and is the leading Pharmaceutical Company in the Arabian Gulf which started operating in the year 2009. It has a promising provision of high quality medicinal products in the health care sector.\n\nQatar Pharma provides services of pharmaceutical manufacturing of intravenous (I.V.) solutions in Bags, Bottles in large volume parenteral, Eye drops and Ampoules in small volume parenteral, Haemodialysis solutions for kidney dialysis, Topical drug manufacturing for creams, lotions, and solutions. Qatar Pharma involved in the new products development with high quality standard affordable products for our community and international market.\n\nQatar Pharma manufacturing facilities have been designed and built to meet all major international standards and regulations: current Good Manufacturing Practices (cGMP), U.S. Food and Drug Administration (FDA). The factory is established on 20,000 square meters and started production on 11th of June 2009.",
- "about_ar": [],
+ "about_ar": [
+  "قطر فارما هي أول منشأة للمحاليل الوريدية في الدوحة بقطر، وهي الشركة الدوائية الرائدة في الخليج العربي، وقد بدأت العمل عام 2009. ولديها إسهام واعد في تقديم منتجات طبية عالية الجودة في قطاع الرعاية الصحية.\n\nتقدّم قطر فارما خدمات التصنيع الدوائي للمحاليل الوريدية في أكياس وقوارير ضمن المحاليل الوريدية كبيرة الحجم، وقطرات العيون والأمبولات ضمن المحاليل الوريدية صغيرة الحجم، ومحاليل الاستسقاء الدموي لغسيل الكلى، وتصنيع الأدوية الموضعية من كريمات ومستحضرات ومحاليل. وتشارك قطر فارما في تطوير منتجات جديدة بجودة عالية وبأسعار معقولة لمجتمعنا والسوق الدولية.\n\nصُممت منشآت قطر فارما التصنيعية وبُنيت لتلبّي كل المعايير الدولية الرئيسية."
+ ],
  "facts": [],
  "capability": {},
  "products": [],

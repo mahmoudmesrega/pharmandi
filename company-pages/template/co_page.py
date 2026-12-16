@@ -25,6 +25,16 @@ ICON = B.ICON
 # 16 Dec 2026: set by --site. A preview page says so and carries noindex; a page on the site does not.
 SITE = False
 
+# the five role words a record can carry, in Arabic. An unknown role keeps its English rather than
+# disappearing from the page.
+ROLE_AR = {
+    "manufacturer": "مُصنّع",
+    "equipment brand": "علامة معدات",
+    "API supplier": "مورّد مواد فعالة",
+    "API manufacturer": "مُصنّع مواد فعالة",
+    "distributor / service provider": "موزّع / مقدّم خدمات",
+}
+
 EXTRA_CSS = r"""
 .logo-tile.dark{background:#1d2145;border-color:#1d2145}
 .logo-tile.dark img{filter:none}
@@ -120,9 +130,11 @@ def hero(rec):
         chips += f'<span class="chip">{TT("تأسست " + str(rec["founded"]), "Founded " + str(rec["founded"]))}</span>'
     if rec.get("sector_en") or rec.get("sector_ar"):
         chips += f'<span class="chip">{TT(rec.get("sector_ar"), rec.get("sector_en"))}</span>'
-    # one record can hold several roles; the page says all of them rather than existing three times
+    # one record can hold several roles; the page says all of them rather than existing three times.
+    # 16 Dec 2026: the role words are a closed vocabulary of five, so they are translated here rather
+    # than stored on every record.
     for role in rec.get("roles") or []:
-        chips += f'<span class="chip role">{esc(role)}</span>'
+        chips += f'<span class="chip role">{T(esc(ROLE_AR.get(role, role)), esc(role))}</span>'
 
     logo = ""
     if rec.get("logo"):

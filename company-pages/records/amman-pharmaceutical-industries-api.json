@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceutical manufacturing",
  "sector_ar": "",
  "about_en": "After many years of success, API is still focused on its differentiator and proud to be a leader in the MENA region having expanded into 8 production lines producing +200 registered products, exporting to +30 markets globally, and employing +300 employees in Jordan and the region.\n\nManufacturing high quality products under superior production conditions is of the utmost importance to Amman Pharma and our manufacturing facilities have an exceptional compliance history with national, regional, and international regulatory authorities.\n\nOur products are provided in more than 30 markets globally through an established network of distributors, agents, and regional offices.",
- "about_ar": [],
+ "about_ar": [
+  "بعد سنوات طويلة من النجاح، ما زالت API تركّز على ما يميّزها، وتفخر بكونها رائدة في منطقة الشرق الأوسط وشمال أفريقيا، إذ توسعت إلى 8 خطوط إنتاج تنتج أكثر من 200 منتج مسجّل، وتصدّر إلى أكثر من 30 سوقًا حول العالم، وتوظّف أكثر من 300 موظف في الأردن والمنطقة.\n\nتصنيع منتجات عالية الجودة في ظروف إنتاج فائقة الأهمية لدى عمّان فارما، ومنشآتنا التصنيعية لها سجل استثنائي في الالتزام بالجهات التنظيمية الوطنية والإقليمية والدولية.\n\nتُقدَّم منتجاتنا في أكثر من 30 سوقًا حول العالم عبر شبكة قائمة من الموزعين والوكلاء والمكاتب الإقليمية."
+ ],
  "facts": [],
  "capability": {},
  "products": [],

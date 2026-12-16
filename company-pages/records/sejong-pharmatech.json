@@ -79,5 +79,6 @@
  "public_data": true,
  "batch_notes": "products_text is a light paraphrase: the site's own line is 'Forming tablets and filling capsules', and the product pages list tablet-press and coater model series (P130S-P720D) with no English category text. | source check: \"about 35 years / over 36 years\" is not a printed founding year, so 1989 was arithmetic; product wording replaced with the site's own | country read from the address printed on the company's own page",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "معدات تصنيع الأغذية والأدوية، وماكينات دوائية."
 }

@@ -58,5 +58,6 @@
  "public_data": true,
  "batch_notes": "The site prints the general enquiry address only in masked form (in**@*g2.it), so no email was filled.",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "ماكينات آلية لصناعات الأدوية والمكمّلات ومستحضرات التجميل والأغذية؛ وماكينات تعبئة الكبسولات وتقنيات التغليف."
 }

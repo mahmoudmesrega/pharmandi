@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceuticals",
  "sector_ar": "",
  "about_en": "We focus on innovative products either under license from international companies or differentiated generics in these therapeutic lines: Antithrombotic Therapy, Central Nervous System, Diabetes, Dyslipidemia, Hypertension, Obesity & Primary Care.\n\nWe are proud to have built our culture and reputation around core values that guide us and shape our future; Trust and Respect, Ethics and Integrity, Responsibility and Accountability, Quality and Excellence.\n\nPresent In +9 Countries in the MENA Region.",
- "about_ar": [],
+ "about_ar": [
+  "نركّز على منتجات مبتكرة، إما بترخيص من شركات دولية أو أدوية جنيسة متمايزة، في هذه الخطوط العلاجية: العلاج المضاد للتخثر، والجهاز العصبي المركزي، والسكري، واضطراب دهون الدم، وارتفاع ضغط الدم، والسمنة والرعاية الأولية.\n\nنحن فخورون بأننا بنينا ثقافتنا وسمعتنا على قيم أساسية توجّهنا وتشكّل مستقبلنا؛ الثقة والاحترام، والأخلاق والنزاهة، والمسؤولية والمحاسبة، والجودة والتميّز.\n\nحاضرون في أكثر من 9 دول في منطقة الشرق الأوسط وشمال أفريقيا."
+ ],
  "facts": [],
  "capability": {},
  "products": [],
@@ -61,5 +63,6 @@
    "fmt": "webp"
   },
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
- }
+ },
+ "products_text_ar": "العلاج المضاد للتخثر، والجهاز العصبي المركزي، والسكري، واضطراب دهون الدم، وارتفاع ضغط الدم، والسمنة والرعاية الأولية."
 }

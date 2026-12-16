@@ -20,26 +20,29 @@
   "Sigma Group delivers integrated expertise spanning product development, advanced manufacturing, quality assurance, regulatory affairs and commercialization, through three companies: Sigma Pharmaceutical Industries (SPI), Sigmatec Pharmaceutical Industries, and Osmopharm S.A. in Switzerland.",
   "Sigmatec, the group's advanced manufacturing arm, was established in 2005 and specializes in sterile and high-technology pharmaceutical formulations. Osmopharm contributes Swiss expertise in modified-release drug delivery systems."
  ],
- "about_ar": [],
+ "about_ar": [
+  "تقدّم مجموعة سيجما خبرة متكاملة تمتد من تطوير المنتجات والتصنيع المتقدم وضمان الجودة والشؤون التنظيمية والتسويق، عبر ثلاث شركات: سيجما للصناعات الدوائية (SPI)، وسيجما تك للصناعات الدوائية، وأوزموفارم في سويسرا.",
+  "تأسست سيجما تك، ذراع التصنيع المتقدم للمجموعة، عام 2005 وتتخصص في المستحضرات الدوائية المعقّمة والتقنية العالية. وتُسهم أوزموفارم بخبرة سويسرية في أنظمة إطلاق الدواء ممتدة المفعول."
+ ],
  "facts": [
   {
    "label_en": "Founded",
-   "label_ar": "",
+   "label_ar": "تأسست",
    "value": "1996"
   },
   {
    "label_en": "Employees",
-   "label_ar": "",
+   "label_ar": "عدد العاملين",
    "value": "1,500+"
   },
   {
    "label_en": "Pharmaceutical products",
-   "label_ar": "",
+   "label_ar": "منتجات دوائية",
    "value": "49+"
   },
   {
    "label_en": "Export destinations",
-   "label_ar": "",
+   "label_ar": "أسواق التصدير",
    "value": "6+"
   }
  ],
@@ -110,5 +113,6 @@
    "fmt": "webp"
   },
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
- }
+ },
+ "products_text_ar": "أدوية جنيسة بعلامات تجارية في مجالات علاجية واسعة، ومستحضرات معقّمة وعالية التقنية، وأنظمة إطلاق دواء ممتدة المفعول."
 }

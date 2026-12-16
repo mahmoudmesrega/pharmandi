@@ -21,16 +21,20 @@
   "The Egyptian portfolio spans vaccines, rare diseases, rare blood disorders, diabetes, oncology, immunology, neurology, cardiovascular diseases, dyslipidemia, asthma, allergy, and solid organ and bone marrow transplantation.",
   "The manufacturing site is certified to ISO 14001, ISO 45001 and ISO 50001."
  ],
- "about_ar": [],
+ "about_ar": [
+  "تأسست سانوفي مصر عام 1961، وتؤكد أنها تواصل تعزيز التزامها الطويل المدى تجاه البلد باستثمارات مستمرة تدعم الرعاية الصحية والابتكار والنمو الاقتصادي.",
+  "تشمل محفظة سانوفي في مصر اللقاحات، والأمراض النادرة، واضطرابات الدم النادرة، والسكري، والأورام، والمناعة، والأعصاب، وأمراض القلب والأوعية، واضطراب دهون الدم، والربو، والحساسية، وزراعة الأعضاء الصلبة ونخاع العظم.",
+  "موقع التصنيع معتمد وفق ISO 14001 وISO 45001 وISO 50001."
+ ],
  "facts": [
   {
    "label_en": "Established",
-   "label_ar": "",
+   "label_ar": "تأسست",
    "value": "1961"
   },
   {
    "label_en": "Hotline",
-   "label_ar": "",
+   "label_ar": "الخط الساخن",
    "value": "16605"
   }
  ],
@@ -95,5 +99,6 @@
    "fmt": "webp"
   },
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
- }
+ },
+ "products_text_ar": "أدوية ولقاحات في اللقاحات، والأمراض النادرة، واضطرابات الدم النادرة، والسكري، والأورام، والمناعة، والأعصاب، وأمراض القلب والأوعية، واضطراب دهون الدم، والربو، والحساسية، وزراعة الأعضاء."
 }

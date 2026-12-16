@@ -20,7 +20,10 @@
   "The Novartis Egypt site states that Novartis was created in 1996 through a merger of Ciba-Geigy and Sandoz, and that its predecessor companies trace roots back more than 250 years.",
   "The site describes the company's work as discovering and developing breakthrough treatments and finding new ways to deliver them as widely as possible."
  ],
- "about_ar": [],
+ "about_ar": [
+  "يذكر موقع نوفارتس مصر أن نوفارتس تأسست عام 1996 باندماج Ciba-Geigy وSandoz، وأن الشركات التي سبقتها تمتد جذورها إلى أكثر من 250 عامًا.",
+  "يصف الموقع عمل الشركة بأنه اكتشاف وتطوير علاجات رائدة وإيجاد طرق جديدة لإيصالها على أوسع نطاق ممكن."
+ ],
  "facts": [],
  "capability": {
   "title_en": "",

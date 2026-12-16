@@ -68,5 +68,6 @@
  "public_data": true,
  "batch_notes": "contact.site changed from careers.kedrion.com to kedrion.com. city_en changed from Lucca to Barga because the site states Barga (LU). Only privacy/DPO e-mails are published, so contact.email is empty. name_ar empty. | source check: the site says \"20th anniversary\"; 2001 was arithmetic",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "علاجات مشتقة من البلازما لعلاج أو الوقاية من حالات تتراوح من مرض انحلال الدم عند الجنين والوليد إلى نقص المناعة إلى الهيموفيليا، ومنها الغلوبولينات المناعية القياسية والألبومين البشري."
 }

@@ -71,5 +71,6 @@
  "public_data": true,
  "batch_notes": "No founding year stated on site (homepage says '62 years of making it better' without a year). Phone and email are the ones printed in the site footer. Address is the 'ACG Head Office' entry on the contact page. | source check: replaced with the sentence printed on acg-world.com | country read from the address printed on the company's own page",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "كبسولات صلبة الغلاف، وحلول تغليف حاجزة، وأنظمة التتبع والتتبّع، ومعدات المعالجة والتعبئة وفحص الرؤية."
 }

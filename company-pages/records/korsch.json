@@ -64,5 +64,6 @@
  "public_data": true,
  "batch_notes": "No founding year stated on the pages checked. The email address on the imprint is obfuscated, so email is left empty. | country read from the address printed on the company's own page",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "مكابس أقراص دوائية للبحث والتطوير والتوسيع والسرعات العالية وتقنية الطبقات المتعددة وقرص داخل قرص والاحتجاز؛ ومكابس أقراص للأغذية والحلويات."
 }

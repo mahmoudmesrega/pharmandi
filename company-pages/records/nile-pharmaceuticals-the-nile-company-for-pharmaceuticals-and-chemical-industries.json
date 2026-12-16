@@ -21,21 +21,25 @@
   "Its Biotechnology Division was established in 2000, and the company describes itself as one of the leading biopharmaceutical industries in Egypt.",
   "The site lists third-party manufacturing agreements with international companies including Chiesi Farmaceutici, Schering-Plough Organon, Mundipharma, Merck, ICN, Delandale, Aventis-Sanofi and American Home Products."
  ],
- "about_ar": [],
+ "about_ar": [
+  "تعمل الشركة في تصنيع الأدوية منذ أكثر من 60 عامًا، ولديها أكثر من 50 عامًا من الخبرة في التصدير إلى معظم دول الشرق الأوسط.",
+  "أُسس قسم التكنولوجيا الحيوية بها عام 2000، وتصف الشركة نفسها بأنها من الشركات الرائدة في الصناعات الصيدلانية الحيوية في مصر.",
+  "يذكر الموقع اتفاقيات تصنيع لحساب الغير مع شركات دولية منها Chiesi Farmaceutici وSchering-Plough Organon وMundipharma وMerck وICN وDelandale وAventis-Sanofi وAmerican Home Products."
+ ],
  "facts": [
   {
    "label_en": "Established",
-   "label_ar": "",
+   "label_ar": "تأسست",
    "value": "1962"
   },
   {
    "label_en": "Employees",
-   "label_ar": "",
+   "label_ar": "عدد العاملين",
    "value": "1,000+"
   },
   {
    "label_en": "Quality certificates",
-   "label_ar": "",
+   "label_ar": "شهادات الجودة",
    "value": "ISO 9001, ISO 14001, BS OHSAS 18001"
   }
  ],

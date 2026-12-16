@@ -17,7 +17,9 @@
  "sector_en": "Generic pharmaceuticals",
  "sector_ar": "",
  "about_en": "Jerusalem Pharmaceutical Company (JPC), with registered office located in Ramallah, Palestinian Territory, is primarily engaged in the manufacture and distribution of generic drugs.\n\nThe company’s products include 200 kinds of pharmaceutical extracts in different forms of liquids, suspensions, ointments, creams, ampoules, suppositories, tablets, capsules and eye drops. Through its subsidiary, Balsam Pharmaceutical Company, the company also produces perfumes and cosmetics, detergents, antiseptic materials and veterinary products.\n\nJerusalem Pharmaceutical Company was established in 1969 as a private company. It became a private shareholding in 1975. It was transformed to a public shareholding in 1978. The company is listed on the Palestine Stock Exchange.",
- "about_ar": [],
+ "about_ar": [
+  "تعمل شركة القدس للأدوية (JPC)، ومقرها المسجّل في رام الله في الأراضي الفلسطينية، بشكل أساسي في تصنيع وتوزيع الأدوية الجنيسة.\n\nوتشمل منتجات الشركة 200 نوع من المستخلصات الدوائية بأشكال مختلفة: سوائل ومعلّقات ومراهم وكريمات وأمبولات وتحاميل وأقراص وكبسولات وقطرات للعيون. وعبر شركتها التابعة، شركة بلسم للأدوية، تنتج الشركة أيضًا العطور ومستحضرات التجميل والمنظفات والمواد المطهّرة والمنتجات البيطرية.\n\nتأسست شركة القدس للأدوية عام 1969 كشركة خاصة، وأصبحت مساهمة خاصة عام 1975، ثم تحولت إلى مساهمة عامة عام 1978. والشركة مدرجة في بورصة فلسطين."
+ ],
  "facts": [],
  "capability": {},
  "products": [],
@@ -71,5 +73,6 @@
    "fmt": "webp"
   },
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
- }
+ },
+ "products_text_ar": "200 نوع من المستخلصات الدوائية بأشكال مختلفة: سوائل ومعلّقات ومراهم وكريمات وأمبولات وتحاميل وأقراص وكبسولات وقطرات للعيون."
 }
