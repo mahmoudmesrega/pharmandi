@@ -104,6 +104,7 @@ section.blk{padding:26px 0}
 .sec-h .sub{font-size:13px;color:var(--ink-3)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.two>*{min-width:0}
 .prose p{margin:0 0 12px;color:var(--ink-2);font-size:15.5px;line-height:1.85}
 .prose p:last-child{margin-bottom:0}
 .prose strong{color:var(--ink);font-weight:600}
