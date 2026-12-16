@@ -5227,7 +5227,9 @@ function renderCompaniesAdmin(){
   for(var k=0;k<as.length;k++) as[k].addEventListener('click', function(){
     var nm=this.getAttribute('data-co-approve'); var btn=this; btn.disabled=true;
     if(!(window.BE&&window.BE.approveClaim)){ btn.disabled=false; return; }
-    BE.approveClaim(coKey(nm),nm,(window.CO_UID&&CO_UID[normCo(nm)])||'').then(function(){ pmSay('الطلب اتعمد لـ '+nm+'. الشارة لوحدها من الزرار اللي جنبه.'); renderCompaniesAdmin(); })
+    var uid=(window.CO_UID&&CO_UID[normCo(nm)])||'';
+    if(!uid){ btn.disabled=false; pmSay('مش قادرين نحدد صاحب الطلب لـ '+nm+'. لازم الطلب يكون من حساب مسجل قبل الاعتماد.'); return; }
+    BE.approveClaim(coKey(nm),nm,uid).then(function(){ pmSay('الطلب اتعمد لـ '+nm+'. الشارة لوحدها من الزرار اللي جنبه.'); renderCompaniesAdmin(); })
       .catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
   });
   var gs=box.querySelectorAll('[data-co-gold]');
@@ -7364,7 +7366,7 @@ function renderAdminInbox(){
   var cl=document.getElementById('co-claim-list');
   if(cl){
     BE.cardsAll().then(function(l){
-      var claims=(l||[]).filter(function(c){ return String(c.claimState||'')==='verified'; });
+      var claims=(l||[]).filter(function(c){ return String(c.claimState||'')==='pending'; });
       var cc=document.getElementById('co-claim-count'); if(cc) cc.textContent=claims.length;
       cl.innerHTML = claims.length ? claims.map(function(c){
         var slug=String(c.claimCompany||'');
@@ -8278,7 +8280,9 @@ showView();
     setBadge:function(key,name,tier){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,badge:tier}); BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit(); },
     /* 16 Dec 2026: approving a claim is its own admin action, with no badge attached. The owner's
        rule: approve first, then grant the badge separately from the companies page. */
-    approveClaim:function(key,name,claimantUid){ var b=fs.writeBatch(db);
+    approveClaim:function(key,name,claimantUid){
+      if(!claimantUid) return Promise.reject(new Error('no-claimant-uid'));
+      var b=fs.writeBatch(db);
       /* 16 Dec 2026: approval binds to a person. approvedUid is the claimant the admin approved, and
          it is the only thing ownsCompanyPage compares against - not the slug on a card. */
       b.set(fs.doc(db,'companies',key),{name:name,approvedAt:Date.now(),approvedBy:(auth.currentUser&&auth.currentUser.uid)||'',
