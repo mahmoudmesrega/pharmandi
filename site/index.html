@@ -9747,6 +9747,11 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       [].slice.call(document.querySelectorAll('#co-static a.claim')).forEach(function(a){
         var sl=a.getAttribute('data-claim'); if(sl) a.setAttribute('href','/?lang='+L+'#claim-'+sl);
       });
+      /* 16 Dec 2026: the card itself dropped the language too, so a company page opened from the English
+         directory came back in Arabic. Every card link now carries the language the page is in. */
+      [].slice.call(document.querySelectorAll('#co-static .cocard a[href^="/co/"]')).forEach(function(a){
+        var h=a.getAttribute('href').split('?')[0]; a.setAttribute('href',h+'?lang='+L);
+      });
     }
     /* 16 Dec 2026: a logo that loads but is blank white reads as an empty box. Sample it once on a
        small canvas and drop it when there is nothing visible, so the card's initials show instead. */
