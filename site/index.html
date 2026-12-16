@@ -1817,6 +1817,9 @@ html[lang="en"] #co-static .t-ar{display:none}
   <input id="ce-email" type="email" dir="ltr" />
   <label><span class="t-ar">مسؤول التواصل</span><span class="t-en">Contact person</span></label>
   <input id="ce-contactPerson" type="text" />
+  <label><span class="t-ar">صورة جديدة</span><span class="t-en">Add a photo</span></label>
+  <input id="ce-photo" type="file" accept="image/*" />
+  <div id="ce-photos"></div>
   <div class="btns">
     <button type="button" class="btn" id="ce-save"><span class="t-ar">حفظ</span><span class="t-en">Save</span></button>
     <button type="button" class="btn ghost" id="ce-reload"><span class="t-ar">إعادة القراءة من السجل</span><span class="t-en">Read back from the record</span></button>
@@ -2041,6 +2044,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     function lines(list){ return (list||[]).map(function(o){ return typeof o==='string'?o:((o.ar||'')+' | '+(o.en||'')).replace(/\s*\|\s*$/,''); }).join('\n'); }
     document.getElementById('ce-products').value=lines(p.products);
     document.getElementById('ce-equipment').value=lines(p.equipment);
+    photoUrls=(p.photos||[]).filter(function(x){return typeof x==='string';}); paintPhotos();
   }
   function collect(){
     var o={}; F.forEach(function(k){ var el=document.getElementById('ce-'+k); if(el) o[k]=el.value.trim(); });
@@ -2076,6 +2080,23 @@ html[lang="en"] #co-static .t-ar{display:none}
         var c=(e&&e.code)||'';
         setMsg(c==='permission-denied'?'مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.':'الحفظ ما تمش. جرّب تاني.','bad');
         if(window.console&&console.warn) console.warn('save failed',e); });
+  });
+  var photoUrls=[];
+  function paintPhotos(){
+    var box=document.getElementById('ce-photos'); if(!box) return;
+    box.innerHTML=photoUrls.map(function(u){ return '<img src="'+u+'" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:8px;margin:4px;border:1px solid #d7e0ec" />'; }).join('');
+  }
+  document.getElementById('ce-photo').addEventListener('change', function(){
+    var f=this.files&&this.files[0]; if(!f) return;
+    if(!/^image\//.test(f.type)){ setMsg('الملف لازم يكون صورة.','bad'); return; }
+    if(f.size>5*1024*1024){ setMsg('الصورة أكبر من 5 ميجا.','bad'); return; }
+    if(!(window.BE&&window.BE.uploadCompanyPhoto)){ setMsg('الرفع مش متاح دلوقتي.','bad'); return; }
+    setMsg('بنرفع الصورة...','hint');
+    window.BE.uploadCompanyPhoto(slug,f)
+      .then(function(url){ photoUrls.push(url); paintPhotos(); return window.BE.saveCompanyProfile(slug,{photos:photoUrls}); })
+      .then(function(){ return load(); })
+      .then(function(){ setMsg('الصورة اتحفظت وظهرت من السجل.','ok'); })
+      .catch(function(e){ setMsg('الرفع ما تمش.','bad'); if(window.console&&console.warn) console.warn('upload failed',e); });
   });
   document.getElementById('ce-reload').addEventListener('click', function(){ load(); });
   document.getElementById('ce-close').addEventListener('click', function(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
@@ -7911,8 +7932,8 @@ showView();
   // and every caller treats window.BE as optional, so nothing waits on it.
   await new Promise(function(res){ if(document.readyState==='complete'){ res(); } else { window.addEventListener('load', function(){ res(); }, {once:true}); } });
   var B='https://www.gstatic.com/firebasejs/12.19.0/';
-  var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
-  var app=m[0], au=m[1], fs=m[2];
+  var m=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js'),import(B+'firebase-storage.js')]);
+  var app=m[0], au=m[1], fs=m[2], sg=m[3];
   var a=app.initializeApp(cfg.config), auth=au.getAuth(a);
   /* PH-29c (12 Dec 2026): the mail Firebase sends follows auth.languageCode, and the page never set
      it, so a visitor reading the site in Arabic could still get an English email (the SDK falls back
@@ -8401,6 +8422,14 @@ showView();
       if(d.equipment!==undefined) body.equipment=d.equipment;
       await fs.setDoc(fs.doc(db,'companyProfiles',slug),body,{merge:true});
       return body;
+    },
+    uploadCompanyPhoto:async function(slug,file){
+      var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
+      var box=sg.getStorage(a);
+      var name=Date.now()+'-'+String(file.name||'photo').replace(/[^A-Za-z0-9._-]/g,'_');
+      var ref=sg.ref(box,'company-photos/'+slug+'/'+name);
+      await sg.uploadBytes(ref,file,{contentType:file.type});
+      return await sg.getDownloadURL(ref);
     },
     saveCompanyContacts:async function(slug,d){
       var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
