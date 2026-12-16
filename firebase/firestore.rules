@@ -543,6 +543,25 @@ service cloud.firestore {
         && (!('updatedAt' in d) || d.updatedAt is int)
         && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
     }
+    // 16 Dec 2026: Production and Quality are their own collections, keyed to the same approved uid and
+    // kept out of Companies on purpose - the owner was explicit that the two must not be mixed up.
+    function okSection(d) {
+      return d.keys().hasOnly(['items','updatedAt','updatedBy'])
+        && (!('items' in d) || d.items is list)
+        && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
+        && (!('updatedAt' in d) || d.updatedAt is int)
+        && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
+    }
+    match /companyProduction/{slug} {
+      allow read: if true;
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okSection(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /companyQuality/{slug} {
+      allow read: if true;
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okSection(request.resource.data);
+      allow delete: if isAdmin();
+    }
     match /companyProfiles/{slug} {
       allow read: if true;
       allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okProfile(request.resource.data);
