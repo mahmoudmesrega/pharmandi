@@ -2767,6 +2767,10 @@ html[lang="en"] #co-static .t-ar{display:none}
       /* 16 Dec 2026: a slug that resolves to no company must say so in Arabic, never sit there blank. */
       var sendBtn=$('cp-send');
       if(!card){ if(sendBtn) sendBtn.disabled=true;
+        /* 16 Dec 2026, his note: a slug that resolves to nothing must not print itself in the heading. */
+        var h=$('cp-co-name'); if(h) h.textContent='استلام الصفحة';
+        var ro2=$('cp-ro-line'); if(ro2) ro2.textContent='';
+        var dom2=$('cp-dom-inline'); if(dom2) dom2.textContent='—';
         setMsg('cp-s1-msg','الشركة دي مش موجودة على فارماندي. ارجع لدليل الشركات واختار الشركة من هناك.','bad'); }
       else if(sendBtn){ sendBtn.disabled=false; }
       if(window.BE&&BE.companyDomains){
