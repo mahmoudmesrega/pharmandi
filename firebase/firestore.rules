@@ -495,7 +495,8 @@ service cloud.firestore {
         && (!('verified' in d) || d.verified is bool)
         && (!('badge' in d) || d.badge in ['blue', 'yellow'])
         && (!('approvedAt' in d) || d.approvedAt is int)
-        && (!('approvedBy' in d) || d.approvedBy is string);
+        && (!('approvedBy' in d) || d.approvedBy is string)
+        && (!('approvedUid' in d) || d.approvedUid is string);
     }
     // 16 Dec 2026, layer 1 of real editing. One document per company page, written only by the
     // company that has been approved for that page and by nobody else.
@@ -507,15 +508,16 @@ service cloud.firestore {
     // Approval is its own field, never the badge: the owner's rule of 15 Dec 21:58 is that he can
     // approve a request with no badge and grant the badge afterwards, as two separate actions. So
     // editing is gated on approvedAt, and the badge gates nothing here.
+    // 16 Dec 2026, after the emulator run: the claim on companyCards is self-asserted, so it can never
+    // be the binding. Approval binds to a person: the admin writes approvedUid (plus approvedAt and
+    // approvedBy) onto companies/{slug}, and only that uid may write the company's documents. A second
+    // account that has put the same slug on its own card gets nothing.
     function ownsCompanyPage(slug) {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && get(/databases/$(database)/documents/companies/$(slug)).data.approvedAt is int
-        && get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.claimCompany == slug;
+        && exists(/databases/$(database)/documents/companies/$(slug))
+        && get(/databases/$(database)/documents/companies/$(slug)).data.approvedUid == request.auth.uid;
     }
-    // 16 Dec 2026: the profile document is public, so it carries display fields only. Phone, email
-    // and any contact person live in companyContacts, which is owner-and-admin only: contact details
-    // are revealed one company at a time, never published in bulk to whoever calls the API.
     function okProfile(d) {
       return d.keys().hasOnly(['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn',
                                'site','founded','size','products','equipment','photos',
@@ -554,10 +556,10 @@ service cloud.firestore {
     match /companies/{key} {
       allow read: if true;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy'])
+        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy', 'approvedUid'])
         && okCompanyDoc(request.resource.data);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy', 'approvedUid'])
         && okCompanyDoc(request.resource.data);
       allow delete: if isAdmin();
     }
@@ -645,8 +647,7 @@ service cloud.firestore {
       return (!('claimCompany' in d) || (d.claimCompany is string && d.claimCompany.size() <= 120))
         && (!('contactEmail' in d) || (d.contactEmail is string && d.contactEmail.size() <= 120
               && d.contactEmail == request.auth.token.email))
-        && (!('claimState' in d) || (d.claimState in ['pending', 'verified']
-              && (d.claimState != 'verified' || request.auth.token.email_verified == true)));
+        && (!('claimState' in d) || d.claimState == 'pending');
     }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the

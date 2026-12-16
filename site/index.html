@@ -5227,7 +5227,7 @@ function renderCompaniesAdmin(){
   for(var k=0;k<as.length;k++) as[k].addEventListener('click', function(){
     var nm=this.getAttribute('data-co-approve'); var btn=this; btn.disabled=true;
     if(!(window.BE&&window.BE.approveClaim)){ btn.disabled=false; return; }
-    BE.approveClaim(coKey(nm),nm).then(function(){ pmSay('الطلب اتعمد لـ '+nm+'. الشارة لوحدها من الزرار اللي جنبه.'); renderCompaniesAdmin(); })
+    BE.approveClaim(coKey(nm),nm,(window.CO_UID&&CO_UID[normCo(nm)])||'').then(function(){ pmSay('الطلب اتعمد لـ '+nm+'. الشارة لوحدها من الزرار اللي جنبه.'); renderCompaniesAdmin(); })
       .catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
   });
   var gs=box.querySelectorAll('[data-co-gold]');
@@ -7924,10 +7924,10 @@ showView();
       var ref=fs.doc(db,'companyCards',String(u.uid));
       var cur=await fs.getDoc(ref); if(!cur.exists()) return null;
       var d=cur.data()||{};
-      if(d.claimState!=='pending') return {verified:true, state:d.claimState||''};
+      /* 16 Dec 2026: the client never moves the claim to verified - the rules refuse it now. It only
+         reports that the address is confirmed; approval is the admin's, on companies/{slug}. */
       await u.getIdToken(true);
-      await fs.setDoc(ref,{claimState:'verified'},{merge:true});
-      return {verified:true, state:'verified'};
+      return {verified:true, state:d.claimState||'pending'};
     },
     reloadUser:function(){ var u=auth.currentUser; if(!u) return Promise.resolve(null); return u.reload().then(function(){ return {uid:u.uid,emailVerified:u.emailVerified===true}; }); },
     freshToken:function(){ var u=auth.currentUser; return u?u.getIdToken(true):Promise.resolve(null); },
@@ -8278,9 +8278,12 @@ showView();
     setBadge:function(key,name,tier){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,badge:tier}); BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit(); },
     /* 16 Dec 2026: approving a claim is its own admin action, with no badge attached. The owner's
        rule: approve first, then grant the badge separately from the companies page. */
-    approveClaim:function(key,name){ var b=fs.writeBatch(db);
-      b.set(fs.doc(db,'companies',key),{name:name,approvedAt:Date.now(),approvedBy:(auth.currentUser&&auth.currentUser.uid)||''},{merge:true});
-      BE.auditAppend(b,'company.approve',key,'',name); return b.commit(); },
+    approveClaim:function(key,name,claimantUid){ var b=fs.writeBatch(db);
+      /* 16 Dec 2026: approval binds to a person. approvedUid is the claimant the admin approved, and
+         it is the only thing ownsCompanyPage compares against - not the slug on a card. */
+      b.set(fs.doc(db,'companies',key),{name:name,approvedAt:Date.now(),approvedBy:(auth.currentUser&&auth.currentUser.uid)||'',
+        approvedUid:String(claimantUid||'')},{merge:true});
+      BE.auditAppend(b,'company.approve',key,'',name+' '+(claimantUid||'')); return b.commit(); },
     verify:function(key,name){ return BE.setBadge(key,name,'blue'); },
     unverify:function(key,name){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'companies',key)); BE.auditAppend(b,'company.unverify',key,name,''); return b.commit(); }
   };
