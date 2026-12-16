@@ -1895,16 +1895,26 @@ html[lang="en"] #co-static .t-ar{display:none}
   </div>
 
   <div id="cs2" hidden>
-    <p><span class="t-ar">سجّل أو ادخل ببريدك إنت. مش لازم يكون بريد الشركة.</span><span class="t-en">Register or sign in with your own email. It does not have to be a company address.</span></p>
+    <p><span class="t-ar">سجّل أو ادخل ببريدك. الطلب بيروح للإدارة للمراجعة، وبريد الشركة الرسمي بيسرّع الموافقة.</span><span class="t-en">Register or sign in with your email. Requests go to the admin for review; an address on the company's own domain is approved faster.</span></p>
     <input id="co-claim-co" type="hidden" />
-    <label><span class="t-ar">بريدك</span><span class="t-en">Your email</span></label>
-    <input id="co-claim-email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" />
-    <label><span class="t-ar">كلمة السر</span><span class="t-en">Password</span></label>
-    <input id="co-claim-pw" type="password" dir="ltr" autocomplete="new-password" />
-    <p class="msg" id="co-claim-msg"></p>
-    <div class="btns">
-      <button type="button" class="btn" id="cs2-send"><span class="t-ar">أرسل رسالة التأكيد</span><span class="t-en">Send the confirmation</span></button>
-      <button type="button" class="btn ghost" id="cs2-back"><span class="t-ar">رجوع</span><span class="t-en">Back</span></button>
+    <div id="cs2-in" hidden>
+      <p class="cs-acct"><span class="t-ar">داخل بحساب </span><span class="t-en">Signed in as </span><b id="cs2-acct-mail" dir="ltr" class="ltr-iso"></b></p>
+      <p class="msg" id="cs2-in-msg"></p>
+      <div class="btns">
+        <button type="button" class="btn" id="cs2-send-acct"><span class="t-ar">أرسل طلب الاستلام بالحساب ده</span><span class="t-en">Send the claim request with this account</span></button>
+        <button type="button" class="btn ghost" id="cs2-back2"><span class="t-ar">رجوع</span><span class="t-en">Back</span></button>
+      </div>
+    </div>
+    <div id="cs2-auth">
+      <label><span class="t-ar">بريدك</span><span class="t-en">Your email</span></label>
+      <input id="co-claim-email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" />
+      <label><span class="t-ar">كلمة السر</span><span class="t-en">Password</span></label>
+      <input id="co-claim-pw" type="password" dir="ltr" autocomplete="new-password" />
+      <p class="msg" id="co-claim-msg"></p>
+      <div class="btns">
+        <button type="button" class="btn" id="cs2-send"><span class="t-ar">أرسل رسالة التأكيد</span><span class="t-en">Send the confirmation</span></button>
+        <button type="button" class="btn ghost" id="cs2-back"><span class="t-ar">رجوع</span><span class="t-en">Back</span></button>
+      </div>
     </div>
   </div>
 
@@ -1943,6 +1953,30 @@ html[lang="en"] #co-static .t-ar{display:none}
   function bi(ar,en){ return '<span class="t-ar">'+ar+'</span><span class="t-en">'+en+'</span>'; }
   function setMsg(el,html,cls){ el.className='msg '+(cls||''); el.innerHTML=html; }
   function step(n){ for(var k in cs){ if(cs[k]) cs[k].hidden = (String(k)!==String(n)); } }
+  /* 16 Dec 2026: step 2 has two branches. Signed in: the account's address and one button, no email
+     or password to retype. Signed out: the register/sign-in form, as before. */
+  function acct(){ try{ return (window.BE&&window.BE.account)?window.BE.account():null; }catch(e){ return null; } }
+  function paintCs2(){
+    var a=acct(), inn=document.getElementById('cs2-in'), auth=document.getElementById('cs2-auth');
+    if(inn) inn.hidden=!a;
+    if(auth) auth.hidden=!!a;
+    if(a){ var m=document.getElementById('cs2-acct-mail'); if(m) m.textContent=a.email||''; }
+    var mi=document.getElementById('cs2-in-msg'); if(mi) setMsg(mi,'');
+    return a;
+  }
+  function finish(addr){
+    var a=String(addr||'').toLowerCase();
+    var matched=!!(domain && a && (a.split('@')[1]===domain || (a.split('@')[1]||'').slice(-(domain.length+1))==='.'+domain));
+    var iso='<span class="ltr-iso" dir="ltr">'+co.value+'</span>';
+    cs4line.innerHTML = matched
+      ? '<p dir="rtl">'+bi('تم. بريدك على دومين الشركة.','Done. Your address is on the company domain.')+'</p>'
+        +'<p dir="rtl">'+bi('الطلب متسجل باسم '+iso+'.','The request is recorded for '+iso+'.')+'</p>'
+      : '<p dir="rtl">'+bi('تم. الطلب اتسجل.','Done. The request is recorded.')+'</p>'
+        +'<p dir="rtl">'+bi('راح للإدارة تراجعه قبل ما الصفحة تتفتح للتعديل.','It went to the admin for review before the page opens for editing.')+'</p>';
+    cs4fine.innerHTML = bi('الشارة الزرقاء بتتحط بعد مراجعة فارماندي، وبعدها الصفحة تتفتح للتعديل.',
+                           'The blue badge is set after Pharmandi\'s review, and the page then opens for editing.');
+    step(4);
+  }
   function open(){ step(1); setMsg(cs1msg,''); if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); } }
   function close(){ if(dlg.close){ dlg.close(); } else { dlg.removeAttribute('open'); } }
   st.addEventListener('click', function(e){
@@ -1959,7 +1993,31 @@ html[lang="en"] #co-static .t-ar{display:none}
     setMsg(cs1msg, bi('الصفحة دي بتتسلّم للشركة بس. مفيش طلب اتسجل ومفيش كود اتبعت.',
                       'This page is handed to the company only. No request was recorded and no code was sent.'),'bad');
   });
-  document.getElementById('cs1-yes').addEventListener('click', function(){ setMsg(cs1msg,''); step(2); em.focus(); });
+  document.getElementById('cs1-yes').addEventListener('click', function(){
+    setMsg(cs1msg,'');
+    var a=paintCs2();
+    step(2);
+    if(!a) em.focus();
+  });
+  document.getElementById('cs2-back2').addEventListener('click', function(){ step(1); });
+  document.getElementById('cs2-send-acct').addEventListener('click', function(){
+    var a=acct();
+    var mi=document.getElementById('cs2-in-msg');
+    if(!a){ paintCs2(); return; }
+    if(!(window.BE&&window.BE.claimCurrent)){ setMsg(mi, bi('الصفحة لسه بتحمّل. جرّب تاني بعد لحظة.','The page is still loading. Try again in a moment.'),'bad'); return; }
+    var btn=this; btn.disabled=true;
+    setMsg(mi, bi('بنسجل الطلب...','Recording the request...'),'hint');
+    window.BE.claimCurrent({slug:slug, company:co.value, domain:domain, site:site})
+      .then(function(r){ btn.disabled=false; mail=(r&&r.email)||a.email||''; finish(mail); })
+      .catch(function(err){
+        btn.disabled=false;
+        var c=(err&&(err.code||err.message))||'';
+        if(c==='unverified'){ setMsg(mi, bi('البريد على الحساب ده لسه مش متأكد. أكد بريدك الأول وبعدين ابعت الطلب.','The address on this account is not confirmed yet. Confirm it first, then send the request.'),'bad'); }
+        else if(c==='permission-denied'){ setMsg(mi, bi('الطلب اترفض. اتأكد إنك داخل بحسابك.','The request was refused. Check that you are signed in.'),'bad'); }
+        else { setMsg(mi, bi('الطلب ما تمش. جرّب تاني.','The request did not go through. Try again.'),'bad'); }
+        if(window.console&&console.warn) console.warn('claim (signed in) failed',err);
+      });
+  });
   document.getElementById('cs2-back').addEventListener('click', function(){ step(1); });
   document.getElementById('cs3-cancel').addEventListener('click', close);
   document.getElementById('cs4-close').addEventListener('click', function(){ close(); });
@@ -1986,19 +2044,7 @@ html[lang="en"] #co-static .t-ar{display:none}
   document.getElementById('cs3-check').addEventListener('click', function(){
     var btn=this; btn.disabled=true;
     setMsg(cs3msg, bi('بنتأكد...','Checking...'),'hint');
-    var done=function(state){
-      btn.disabled=false;
-      var matched=!!(domain && mail && (mail.split('@')[1]===domain || (mail.split('@')[1]||'').slice(-(domain.length+1))==='.'+domain));
-      var iso='<span class="ltr-iso" dir="ltr">'+co.value+'</span>';
-      cs4line.innerHTML = matched
-        ? '<p dir="rtl">'+bi('تم. بريدك على دومين الشركة.','Done. Your address is on the company domain.')+'</p>'
-          +'<p dir="rtl">'+bi('الطلب متسجل باسم '+iso+'.','The request is recorded for '+iso+'.')+'</p>'
-        : '<p dir="rtl">'+bi('تم. الطلب اتسجل.','Done. The request is recorded.')+'</p>'
-          +'<p dir="rtl">'+bi('راح لبريد الشركة الرسمي اللي على الصفحة للموافقة.','It went to the company\'s official address on this page for approval.')+'</p>';
-      cs4fine.innerHTML = bi('الشارة الزرقاء بتتحط بعد مراجعة فارماندي، وبعدها الصفحة تتفتح للتعديل.',
-                             'The blue badge is set after Pharmandi\'s review, and the page then opens for editing.');
-      step(4);
-    };
+    var done=function(state){ btn.disabled=false; finish(mail); };
     if(!(window.BE&&window.BE.claimSync)){ done(''); return; }
     window.BE.claimSync().then(function(r){
       if(r && r.verified===false){ setMsg(cs3msg, bi('البريد لسه مش متأكد. افتح الرسالة وأكد بريدك الأول.','The address is not confirmed yet. Open the message and confirm it first.'),'bad'); btn.disabled=false; return; }
@@ -8550,6 +8596,23 @@ showView();
     /* Step 4: a returning claimant whose address Firebase has now confirmed moves her own claim from
        pending to verified. The token is refreshed first, because the rules read email_verified from
        the token and a token minted before she clicked the link still says false. */
+    /* 16 Dec 2026: a visitor who is already signed in must not be asked for an email and a password
+       again. The claim is written for the account that is signed in, and the address comes from it. */
+    account:function(){ var u=auth.currentUser; return u?{uid:u.uid,email:String(u.email||''),verified:u.emailVerified===true}:null; },
+    claimCurrent: async function(o){
+      var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
+      await u.reload();
+      if(!u.emailVerified){ var e=new Error('unverified'); e.code='unverified'; throw e; }
+      var data={name:String((o&&o.company)||'').slice(0,120),
+                claimCompany:String((o&&o.slug)||'').slice(0,120),
+                contactEmail:String(u.email||'').toLowerCase(),
+                claimState:'pending'};
+      var ref=fs.doc(db,'companyCards',String(u.uid));
+      var cur=await fs.getDoc(ref);
+      if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
+      else { await fs.setDoc(ref,data,{merge:true}); }
+      return {uid:u.uid,email:String(u.email||'').toLowerCase()};
+    },
     claimSync: async function(){
       var u=auth.currentUser; if(!u) return null;
       await u.reload();
