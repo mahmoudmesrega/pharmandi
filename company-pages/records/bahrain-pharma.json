@@ -1,0 +1,73 @@
+{
+ "slug": "bahrain-pharma",
+ "name_en": "Bahrain Pharma",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "At Bahrain Pharma, we are proud to be the leading pharmaceutical company in the Kingdom of Bahrain, dedicated to improving the health and well-being of individuals through innovative pharmaceutical solutions.",
+ "one_line_ar": "في Bahrain Pharma، نفخر بأننا الشركة الدوائية الرائدة في مملكة البحرين، ونكرّس جهودنا لتحسين صحة الأفراد ورفاههم من خلال حلول دوائية مبتكرة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Bahrain",
+ "country_ar": "البحرين",
+ "country_code": "BH",
+ "city_en": "Hidd",
+ "city_ar": "الحد",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing (softgel, syrups, capsules, gummies)",
+ "sector_ar": "تصنيع الأدوية (كبسولات لينة، وشراب، وكبسولات، وحلوى جيلاتينية)",
+ "about_en": "Partner with Bahrain Pharma for reliable and efficient contract manufacturing of softgel products. Our commitment to strict quality standards, cutting-edge technology, and seamless project management ensures a seamless and successful collaboration.\n\nInnovation is at the core of our research and development efforts at Bahrain Pharma. Through continuous exploration and scientific advancements, we strive to enhance the efficacy, safety, and quality of our pharmaceutical products.",
+ "about_ar": [
+  "تعاون مع Bahrain Pharma لتصنيع منتجات السوفت جيل بالعقد بشكل موثوق وفعّال. التزامنا بمعايير الجودة الصارمة وأحدث التقنيات وإدارة المشروعات بسلاسة يضمن تعاونًا ناجحًا وسلسًا.\n\nالابتكار هو جوهر جهود البحث والتطوير لدينا في Bahrain Pharma. ومن خلال الاستكشاف المستمر والتقدم العلمي نسعى إلى تحسين فعالية وسلامة وجودة منتجاتنا الدوائية."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "HD0G15, Buidling 497, Road 1508, Block 115, BIIP Hidd, Kingdom of Bahrain.",
+  "phone": [
+   "+973 36624194"
+  ],
+  "email": [
+   "bd@bahrain-pharma.com"
+  ],
+  "site": "https://www.bahrain-pharma.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description and product forms",
+   "url": "https://www.bahrain-pharma.com"
+  },
+  {
+   "label_en": "Contract manufacturing and R&D text",
+   "url": "https://www.bahrain-pharma.com"
+  },
+  {
+   "label_en": "Address, phone and email",
+   "url": "https://www.bahrain-pharma.com/contact"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: one-liner and product line from the overview and home pages | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "No founding year is printed. Address reproduced as printed, including the site's spelling of 'Buidling'. Email is the business-development address.",
+ "assets": {
+  "logo": {
+   "file": "companies/bahrain-pharma-logo.webp",
+   "src": "https://www.bahrain-pharma.com/wp-content/themes/bahraini-international-medicine-manufacturing-company/assets/images/logo.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

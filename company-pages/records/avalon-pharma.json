@@ -1,0 +1,91 @@
+{
+ "slug": "avalon-pharma",
+ "name_en": "Avalon Pharma",
+ "name_ar": "أفالون فارما",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Avalon Pharma's mission is to effectively develop, manufacture and successfully market a diverse range of high-quality health and beauty brands, as well as generic prescription medicines.",
+ "one_line_ar": "رسالة Avalon Pharma هي تطوير وتصنيع وتسويق مجموعة متنوعة من علامات الصحة والجمال عالية الجودة، وكذلك الأدوية الجنيسة التي تُصرف بوصفة طبية، على نحو فعّال وناجح.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Saudi Arabia",
+ "country_ar": "السعودية",
+ "country_code": "SA",
+ "city_en": "Riyadh",
+ "city_ar": "الرياض",
+ "founded": "1998",
+ "sector_en": "Development, manufacturing and marketing of health and beauty brands and generic prescription medicines across the Kingdom of Saudi Arabia, the MENA region, Eastern Europe, Asia and Africa.",
+ "sector_ar": "تطوير وتصنيع وتسويق علامات الصحة والجمال والأدوية الجنيسة بوصفة طبية في السعودية ومنطقة الشرق الأوسط وشمال أفريقيا وأوروبا الشرقية وآسيا وأفريقيا.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Over 70 brands across health, beauty and wellness, plus generic prescription medicines, registered across Saudi Arabia and export markets.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.avalonpharmaceutical.com",
+  "domain_hint": "",
+  "phone": [
+   "+966920010564"
+  ],
+  "email": [
+   "info@avalon.com.sa"
+  ],
+  "address_en": "8146 King Muhammad V, Sulimaniyah, Riyadh 12223-3904, P.O. Box 4180, Riyadh 11491, Kingdom of Saudi Arabia",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.avalonpharmaceutical.com/about/"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://www.avalonpharmaceutical.com/"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.avalonpharmaceutical.com/about/"
+  },
+  {
+   "label_en": "Products / therapeutic categories",
+   "url": "https://www.avalonpharmaceutical.com/products"
+  },
+  {
+   "label_en": "City",
+   "url": "https://www.avalonpharmaceutical.com/contact-us"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.avalonpharmaceutical.com/contact-us"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.avalonpharmaceutical.com/contact-us"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.avalonpharmaceutical.com/contact-us"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://www.avalonpharmaceutical.com/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "source check: the batch product list named categories the products page does not carry in that wording; replaced with the site's own mission sentence",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "products_text_ar": "أكثر من 70 علامة تجارية في الصحة والجمال والعافية، إضافة إلى أدوية جنيسة بوصفة طبية، مسجّلة في السعودية وأسواق التصدير."
+}

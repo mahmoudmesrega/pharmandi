@@ -1,0 +1,78 @@
+{
+ "slug": "jerusalem-pharmaceutical-company-jpc",
+ "name_en": "Jerusalem Pharmaceutical Company (JPC)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Specialised in developing, manufacturing & marketing of quality pharmaceutical products for the MENA Region.",
+ "one_line_ar": "متخصصون في تطوير وتصنيع وتسويق منتجات دوائية عالية الجودة لمنطقة الشرق الأوسط وشمال أفريقيا.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Palestine",
+ "country_ar": "فلسطين",
+ "country_code": "",
+ "city_en": "Ramallah",
+ "city_ar": "رام الله",
+ "founded": "1969",
+ "sector_en": "Generic pharmaceuticals",
+ "sector_ar": "أدوية جنيسة",
+ "about_en": "Jerusalem Pharmaceutical Company (JPC), with registered office located in Ramallah, Palestinian Territory, is primarily engaged in the manufacture and distribution of generic drugs.\n\nThe company’s products include 200 kinds of pharmaceutical extracts in different forms of liquids, suspensions, ointments, creams, ampoules, suppositories, tablets, capsules and eye drops. Through its subsidiary, Balsam Pharmaceutical Company, the company also produces perfumes and cosmetics, detergents, antiseptic materials and veterinary products.\n\nJerusalem Pharmaceutical Company was established in 1969 as a private company. It became a private shareholding in 1975. It was transformed to a public shareholding in 1978. The company is listed on the Palestine Stock Exchange.",
+ "about_ar": [
+  "تعمل شركة القدس للأدوية (JPC)، ومقرها المسجّل في رام الله في الأراضي الفلسطينية، بشكل أساسي في تصنيع وتوزيع الأدوية الجنيسة.\n\nوتشمل منتجات الشركة 200 نوع من المستخلصات الدوائية بأشكال مختلفة: سوائل ومعلّقات ومراهم وكريمات وأمبولات وتحاميل وأقراص وكبسولات وقطرات للعيون. وعبر شركتها التابعة، شركة بلسم للأدوية، تنتج الشركة أيضًا العطور ومستحضرات التجميل والمنظفات والمواد المطهّرة والمنتجات البيطرية.\n\nتأسست شركة القدس للأدوية عام 1969 كشركة خاصة، وأصبحت مساهمة خاصة عام 1975، ثم تحولت إلى مساهمة عامة عام 1978. والشركة مدرجة في بورصة فلسطين."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "200 kinds of pharmaceutical extracts in different forms of liquids, suspensions, ointments, creams, ampoules, suppositories, tablets, capsules and eye drops",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "P.O. Box 3570, Nablus Road, Ramallah, Palestinian Territory",
+  "phone": [
+   "+970 2 2406550"
+  ],
+  "email": [
+   "info@jepharm.ps"
+  ],
+  "site": "https://www.jepharm.ps"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description",
+   "url": "https://www.jepharm.ps"
+  },
+  {
+   "label_en": "About text, founding year and products",
+   "url": "https://www.jepharm.ps/company-overview/"
+  },
+  {
+   "label_en": "Phone and email",
+   "url": "https://www.jepharm.ps/contact-2/"
+  },
+  {
+   "label_en": "Registered office and postal address",
+   "url": "https://www.jepharm.ps/company-overview/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "Caveat on the address: it comes from a company-profile block printed on the site's own Company Overview page (which also states a Nablus Road / Ramallah postal address); the Contact page itself prints only a phone number and email. The postal address there is printed as separate fields (P.O. BOX 3570 / Nablus Road / RAMALLAH / PALESTINIAN TERRITORY) and is assembled here as one line. The site's Arabic homepage exists but carries no company name, so name_ar is empty.",
+ "assets": {
+  "photo": {
+   "file": "companies/jerusalem-pharmaceutical-company-jpc-photo.webp",
+   "src": "http://www.jepharm.ps/wp-content/uploads/2026/03/AR-banner-2026-scaled.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "200 نوع من المستخلصات الدوائية بأشكال مختلفة: سوائل ومعلّقات ومراهم وكريمات وأمبولات وتحاميل وأقراص وكبسولات وقطرات للعيون."
+}

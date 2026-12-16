@@ -1,0 +1,80 @@
+{
+ "slug": "sabaa-pharmaceuticals-international-company-for-pharmaceutical-industries-and-chemicals",
+ "name_en": "Sabaa Pharmaceuticals (International Company for Pharmaceutical Industries and Chemicals)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "International Company for Pharmaceutical Industries and Chemicals (Sabaa) is a growing Egyptian healthcare company with a clear vision and a strong commitment to contributing to the improvement of patient and community health by providing high-quality, value-driven, and affordable medicines.",
+ "one_line_ar": "International Company for Pharmaceutical Industries and Chemicals (Sabaa) شركة رعاية صحية مصرية نامية، لها رؤية واضحة والتزام قوي بالمساهمة في تحسين صحة المرضى والمجتمع من خلال تقديم أدوية عالية الجودة وقيّمة وبأسعار ميسورة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "القاهرة",
+ "founded": "2000",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "International Company for Pharmaceutical Industries and Chemicals (Sabaa) is a growing Egyptian healthcare company with a clear vision and a strong commitment to contributing to the improvement of patient and community health by providing high-quality, value-driven, and affordable medicines.\n\nEstablished in 2000, the company operates a modern, internationally recognized manufacturing facility and is engaged in the development and manufacturing of a diverse range of pharmaceutical products, including generic medicines, over-the-counter (OTC) products, dietary supplements, and veterinary products.\n\nThe company's shares were listed on the Egyptian Exchange (EGX) in October 2013. Its product portfolio and pipeline currently comprise more than 200 projects.",
+ "about_ar": [
+  "الشركة الدولية للصناعات الدوائية والكيماوية (سبعة) شركة رعاية صحية مصرية نامية، لديها رؤية واضحة والتزام قوي بالإسهام في تحسين صحة المرضى والمجتمع بتقديم أدوية عالية الجودة وذات قيمة وبأسعار معقولة.\n\nتأسست الشركة عام 2000، وتشغّل منشأة تصنيع حديثة معترفًا بها دوليًا، وتعمل في تطوير وتصنيع مجموعة متنوعة من المنتجات الدوائية، منها الأدوية الجنيسة ومنتجات ما فوق الطاولة والمكمّلات الغذائية والمنتجات البيطرية.\n\nوأُدرجت أسهم الشركة في البورصة المصرية في أكتوبر 2013. وتضم محفظتها وخط تطويرها حاليًا أكثر من 200 مشروع."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Generic medicines, over-the-counter (OTC) products, dietary supplements and veterinary products. Products listed on the site include Acitretin 10 mg and 25 mg capsules, Saboctic 300 mg and 600 mg, Tolterodine 2 mg, Topiramate 25 mg and 100 mg, and Flamogen E.C.T.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "6 Ahmed Shaker Street, Heliopolis, Cairo, Egypt",
+  "phone": [
+   "+20 2 24148529"
+  ],
+  "email": [
+   "info@sabaapharmagroup.com"
+  ],
+  "site": "https://sabaapharma.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, founded, sector_en",
+   "url": "https://sabaapharma.com/en/about"
+  },
+  {
+   "label_en": "products_text",
+   "url": "https://sabaapharma.com/en/products"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email, city_en, country_en",
+   "url": "https://sabaapharma.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The email address is on the sabaapharmagroup.com domain, exactly as printed on the site.",
+ "assets": {
+  "logo": {
+   "file": "companies/sabaa-pharmaceuticals-international-company-for-pharmaceutical-industries-and-chemicals-logo.svg",
+   "src": "https://sabaapharma.com/brand/logo-horizontal.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/sabaa-pharmaceuticals-international-company-for-pharmaceutical-industries-and-chemicals-photo.webp",
+   "src": "https://bnp.fra1.cdn.digitaloceanspaces.com/sabaa/uploads/1686adce-b5e7-4df0-aa58-7b3c33f785c4-lavender-pharma-lab-still-life.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "أدوية جنيسة، ومنتجات ما فوق الطاولة، ومكمّلات غذائية، ومنتجات بيطرية. ومن المنتجات المذكورة على الموقع كبسولات أسيتريتين 10 مجم و25 مجم، وSaboctic 300 مجم و600 مجم."
+}

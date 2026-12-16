@@ -4,11 +4,6 @@
    "file": "companies/aja-pharma-industries-co-ltd-logo.webp",
    "src": "https://ajapharma.com/wp-content/themes/aja/images/logo.png",
    "fmt": "webp"
-  },
-  "photo": {
-   "file": "companies/aja-pharma-industries-co-ltd-photo.webp",
-   "src": "https://ajapharma.com/wp-content/uploads/slider3/AJAVideo-Website-ezgifcom-video-to-gif-converter.gif",
-   "fmt": "webp"
   }
  },
  "abdi-i-brahim": {
@@ -28,6 +23,13 @@
    "file": "companies/alfasigma-photo.webp",
    "src": "https://www.alfasigma.com/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2026/05/ALANNO_1218_FOTO_NICCOLO_BIDDAU-740x640.jpg.webp",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/alfasigma-logo.webp",
+   "src": "https://www.alfasigma.com/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2026/04/Logo-Enterolactis-classico-264x189.png.webp",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "algorithm-sal": {
@@ -87,6 +89,13 @@
    "file": "companies/arab-drug-company-for-pharmaceuticals-and-chemical-industries-adco-photo.webp",
    "src": "https://www.adcopharma-eg.com/Images/Banners/e0b031bb-a138-4075-b7e9-5f5da1ffa7e5.png",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/arab-drug-company-for-pharmaceuticals-and-chemical-industries-adco-logo.webp",
+   "src": "https://www.adcopharma-eg.com/Design/assets/img/banner/logo_ADCO.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "arabio-arab-company-for-pharmaceutical-products": {
@@ -282,6 +291,13 @@
    "file": "companies/eip-egyptian-international-pharmaceuticals-photo.webp",
    "src": "https://eipgp.com/wp-content/uploads/2024/02/science-experiment-with-plant-new-scaled.jpg",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/eip-egyptian-international-pharmaceuticals-logo.webp",
+   "src": "https://eipgp.com/wp-content/uploads/2022/05/Asset-2-8.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "eipico-egyptian-international-pharmaceutical-industries-company": {
@@ -296,11 +312,6 @@
    "file": "companies/elizabeth-scheu-kniss-logo.svg",
    "src": "https://media.scheukniss.com/scheukniss/logo/default/logo.svg",
    "fmt": "svg"
-  },
-  "photo": {
-   "file": "companies/elizabeth-scheu-kniss-photo.webp",
-   "src": "https://www.scheukniss.com/og-default.png",
-   "fmt": "webp"
   }
  },
  "esteve": {
@@ -396,6 +407,13 @@
    "file": "companies/globalpharma-photo.webp",
    "src": "https://www.globalpharma.ae/wp-content/uploads/2023/02/global-pharma-website-banner.jpg",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/globalpharma-logo.webp",
+   "src": "https://www.globalpharma.ae/wp-content/uploads/2019/11/logo-global-pharma.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "granules-india": {
@@ -491,6 +509,13 @@
    "file": "companies/iol-chemicals-photo.webp",
    "src": "https://www.iolcp.com/images/banner_cphi_milan.jpg",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/iol-chemicals-logo.webp",
+   "src": "https://www.iolcp.com/uploads/Logoiolcp.webp",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "italfarmaco": {
@@ -505,6 +530,13 @@
    "file": "companies/jerusalem-pharmaceutical-company-jpc-photo.webp",
    "src": "http://www.jepharm.ps/wp-content/uploads/2026/03/AR-banner-2026-scaled.jpg",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/jerusalem-pharmaceutical-company-jpc-logo.webp",
+   "src": "https://www.jepharm.ps/wp-content/uploads/2019/11/QP-logo.jpg",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "jiangsu-hengrui-pharmaceuticals": {
@@ -519,6 +551,13 @@
    "file": "companies/julphar-gulf-pharmaceutical-industries-photo.webp",
    "src": "https://www.julphar.net/uploads/banners/image/1700x800/Julphar_Health_and_Safety1.jpg",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/julphar-gulf-pharmaceutical-industries-logo.webp",
+   "src": "https://www.julphar.net/front/images/logo.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": false
   }
  },
  "kahira-pharmaceuticals-chemical-industries-company": {
@@ -557,6 +596,13 @@
    "file": "companies/mymsa-photo.webp",
    "src": "https://mymsa-eg.com/dashboard/pic/slider/Left-Side-Final-CFR.png",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/mymsa-logo.webp",
+   "src": "https://mymsa-eg.com/assets/images/logo-6.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "marchesini-group": {
@@ -640,6 +686,13 @@
    "file": "companies/natoli-engineering-photo.webp",
    "src": "https://natoli.com/wp-content/uploads/2025/03/About_Image_1.png",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/natoli-engineering-logo.webp",
+   "src": "https://natoli.com/wp-content/uploads/2025/03/Natoli_White-Logo_Icon_1.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "neopharma": {
@@ -671,6 +724,13 @@
    "file": "companies/oman-pharmaceutical-products-co-llc-opp-photo.webp",
    "src": "http://www.omanpharma.com/wp-content/themes/omanpharma/images/slide_01.jpg",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/oman-pharmaceutical-products-co-llc-opp-logo.webp",
+   "src": "http://www.omanpharma.com/wp-content/themes/omanpharma/images/logo.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "orchidia-pharmaceutical-industries": {
@@ -827,6 +887,13 @@
    "file": "companies/shouguang-fukang-photo.webp",
    "src": "http://www.shouguangpharm.com/Html/images/resource/about-11.jpg",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/shouguang-fukang-logo.webp",
+   "src": "http://www.shouguangpharm.com/Html/images/logo.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "sigma-pharmaceutical-group": {
@@ -898,6 +965,13 @@
    "file": "companies/tianfeng-pharmaceutical-machinery-photo.webp",
    "src": "https://www.tianfengmachinery.com/wp-content/uploads/2026/10/tianfeng-home-cleanroom-banner-20261025.png",
    "fmt": "webp"
+  },
+  "logo": {
+   "file": "companies/tianfeng-pharmaceutical-machinery-logo.webp",
+   "src": "https://www.tianfengmachinery.com/wp-content/uploads/2026/10/logo-white.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  },
  "tofflon": {
@@ -1021,6 +1095,132 @@
    "file": "companies/state-company-for-drug-industries-and-medical-appliances-sdi-photo.webp",
    "src": "https://sdi.industry.gov.iq/assets/images/intro/slide_2.jpeg",
    "fmt": "webp"
+  }
+ },
+ "adwia-pharmaceuticals": {
+  "logo": {
+   "file": "companies/adwia-pharmaceuticals-logo.webp",
+   "src": "https://adwia.com/assets/img/logo.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
+  }
+ },
+ "al-andalous-pharmaceutical-industries": {
+  "logo": {
+   "file": "companies/al-andalous-pharmaceutical-industries-logo.webp",
+   "src": "https://www.alandalous.org/favicon.png",
+   "fmt": "webp",
+   "why": "icon",
+   "dark": false
+  }
+ },
+ "avalon-pharma": {
+  "logo": {
+   "file": "companies/avalon-pharma-logo.webp",
+   "src": "https://www.avalonpharmaceutical.com/avalon_logo_lg.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
+  }
+ },
+ "dar-al-dawa": {
+  "logo": {
+   "file": "companies/dar-al-dawa-logo.webp",
+   "src": "https://www.dadgroup.com/wp-content/uploads/2023/11/DAD-Group-Website-investors-page-02-e1710764065931.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
+  }
+ },
+ "gerteis": {
+  "logo": {
+   "file": "companies/gerteis-logo.webp",
+   "src": "https://www.gerteis.com/static/ico/apple-touch-icon.556ae6970988.png",
+   "fmt": "webp",
+   "why": "icon",
+   "dark": false
+  }
+ },
+ "glatt": {
+  "logo": {
+   "file": "companies/glatt-logo.webp",
+   "src": "https://www.glatt.com/wp-content/uploads/2021/07/glatt-logo-web-160.png.webp",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": false
+  }
+ },
+ "groupe-laprophan": {
+  "logo": {
+   "file": "companies/groupe-laprophan-logo.webp",
+   "src": "https://cdn.sanity.io/images/vlrqzjx8/production/71b388e1229edd4eeaf7deb0cbbd0e8fd6158294-47x35.png?w=80&amp;q=80&amp;fit=max&amp;auto=format",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
+  }
+ },
+ "jamjoom-pharma": {
+  "logo": {
+   "file": "companies/jamjoom-pharma-logo.webp",
+   "src": "https://www.jamjoompharma.com/wp-content/uploads/2024/12/jamfavicon.png",
+   "fmt": "webp",
+   "why": "icon",
+   "dark": false
+  }
+ },
+ "marcyrl-pharmaceutical-industries": {
+  "logo": {
+   "file": "companies/marcyrl-pharmaceutical-industries-logo.webp",
+   "src": "https://marcyrl.com/assets/marcyrl-logo-light.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
+  }
+ },
+ "national-pharmaceutical-industries-npi": {
+  "logo": {
+   "file": "companies/national-pharmaceutical-industries-npi-logo.webp",
+   "src": "https://npioman.om/wp-content/uploads/2020/03/elixir.jpg",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": false
+  }
+ },
+ "nerhadou-pharmaceuticals": {
+  "logo": {
+   "file": "companies/nerhadou-pharmaceuticals-logo.webp",
+   "src": "http://www.nerhadou.com/wp-content/uploads/2014/02/logo.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
+  }
+ },
+ "sejong-pharmatech": {
+  "logo": {
+   "file": "companies/sejong-pharmatech-logo.webp",
+   "src": "https://www.sjpmt.com/assets/images/logo_w.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
+  }
+ },
+ "teriak": {
+  "logo": {
+   "file": "companies/teriak-logo.webp",
+   "src": "https://www.teriak.com/static/fr/image/logo.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
+  }
+ },
+ "zhejiang-huahai": {
+  "logo": {
+   "file": "companies/zhejiang-huahai-logo.webp",
+   "src": "https://en.huahaipharm.com/assets/web/images/logo.png",
+   "fmt": "webp",
+   "why": "img-logo",
+   "dark": true
   }
  }
 }

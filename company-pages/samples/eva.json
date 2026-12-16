@@ -1,0 +1,178 @@
+{
+  "slug": "eva",
+  "name_en": "Eva Pharma",
+  "name_ar": "إيفا فارما",
+  "legal_en": "Eva Pharma",
+  "legal_ar": "شركة إيفا فارما للأدوية والمستلزمات الطبية",
+  "one_line_en": "A research-based pharmaceutical company working across Africa and the Middle East.",
+  "one_line_ar": "شركة أدوية قائمة على البحث العلمي، تعمل في أفريقيا والشرق الأوسط.",
+  "country_en": "Egypt",
+  "country_ar": "مصر",
+  "country_code": "eg",
+  "city_en": "",
+  "city_ar": "",
+  "founded": "",
+  "sector_en": "Pharmaceutical manufacturing and research",
+  "sector_ar": "تصنيع وبحث دوائي",
+  "lead_en": "Eva Pharma's stated aim is \"Empowering the Fight for Health and Well-being as a Human Right\": medicine developed around unmet patient needs, from oncology and neuroscience to diabetes, anti-infectives and ophthalmology.",
+  "lead_ar": "تعلن إيفا فارما هدفها: «تمكين الكفاح من أجل الصحة والرفاهية كحق إنساني»، بأدوية تُطوَّر حول الاحتياجات غير الملبّاة للمرضى، من الأورام والأعصاب إلى السكري ومضادات العدوى وطب العيون.",
+  "about_en": [
+    "At Eva Pharma the stated mission is to continuously innovate, striving to discover solutions that enhance the quality of life for everyone, both today and tomorrow.",
+    "The company tailors its healthcare solutions to the most demanding unmet medical needs. Its therapeutic areas of focus include oncology, neuroscience, respiratory, cardiometabolic medicine, anti-infectives, ophthalmology, bone health and pain management, hepatology, slimming and wellbeing, and sexual and reproductive health.",
+    "Eva Pharma describes a legacy of more than 100 years in healthcare, three internationally accredited manufacturing facilities, a team of more than 5,000 people including 200+ researchers, and 6 worldwide legal entities."
+  ],
+  "about_ar": [
+    "تقول إيفا فارما إن مهمتها هي الابتكار المستمر بحثًا عن حلول تحسّن جودة حياة الجميع، اليوم وغدًا.",
+    "تُصمّم الشركة حلولها الصحية حول الاحتياجات الطبية الأكثر إلحاحًا وغير الملبّاة. مجالاتها العلاجية تشمل الأورام، والأعصاب، والجهاز التنفسي، وأمراض القلب والأيض، ومضادات العدوى، وطب العيون، وصحة العظام وإدارة الألم، والكبد، والنحافة والرفاهية، والصحة الجنسية والإنجابية.",
+    "تصف إيفا فارما إرثًا يمتد لأكثر من 100 عام في الرعاية الصحية، وثلاثة مصانع معتمدة دوليًا، وفريقًا يتجاوز 5,000 شخص بينهم أكثر من 200 باحث، وست كيانات قانونية حول العالم."
+  ],
+  "facts": [
+    {
+      "label_en": "People on the team",
+      "label_ar": "الفريق",
+      "value_en": "5,000+",
+      "value_ar": "أكثر من 5,000"
+    },
+    {
+      "label_en": "Products in portfolio",
+      "label_ar": "منتجات في المحفظة",
+      "value_en": "300+",
+      "value_ar": "أكثر من 300"
+    },
+    {
+      "label_en": "Products in pipeline",
+      "label_ar": "منتجات في خط التطوير",
+      "value_en": "500+",
+      "value_ar": "أكثر من 500"
+    },
+    {
+      "label_en": "Accredited facilities",
+      "label_ar": "مصانع معتمدة",
+      "value_en": "3, internationally accredited",
+      "value_ar": "3 معتمدة دوليًا"
+    }
+  ],
+  "capability": {
+    "title_en": "What the company does",
+    "title_ar": "ما تقوم به الشركة",
+    "items": [
+      {
+        "title_en": "Manufacturing at scale",
+        "title_ar": "تصنيع بحجم كبير",
+        "text_en": "Three internationally accredited manufacturing facilities, producing more than 1,000,000 packs a day.",
+        "text_ar": "ثلاثة مصانع معتمدة دوليًا، تنتج أكثر من مليون علبة يوميًا."
+      },
+      {
+        "title_en": "Research and pipeline",
+        "title_ar": "البحث وخط التطوير",
+        "text_en": "200+ researchers, 500+ products in the pipeline alongside 300+ in the portfolio.",
+        "text_ar": "أكثر من 200 باحث، وأكثر من 500 منتج في خط التطوير إلى جانب أكثر من 300 في المحفظة."
+      },
+      {
+        "title_en": "International footprint",
+        "title_ar": "الانتشار الدولي",
+        "text_en": "Six worldwide legal entities, working across Africa and the Middle East.",
+        "text_ar": "ست كيانات قانونية حول العالم، تعمل في أفريقيا والشرق الأوسط."
+      }
+    ],
+    "tags_en": [
+      "Oncology",
+      "Neuroscience",
+      "Respiratory",
+      "Cardiometabolic",
+      "Anti-infectives",
+      "Ophthalmology",
+      "Bone health and pain",
+      "Hepatology",
+      "Diabetes",
+      "Sexual and reproductive health"
+    ],
+    "tags_ar": [
+      "الأورام",
+      "الأعصاب",
+      "الجهاز التنفسي",
+      "القلب والأيض",
+      "مضادات العدوى",
+      "طب العيون",
+      "صحة العظام والألم",
+      "الكبد",
+      "السكري",
+      "الصحة الجنسية والإنجابية"
+    ]
+  },
+  "products": [],
+  "photos": [
+    {
+      "src": "img/eva-a.jpg",
+      "caption_en": "Photo from evapharma.com.",
+      "caption_ar": "صورة من موقع إيفا فارما."
+    },
+    {
+      "src": "img/eva-b.png",
+      "caption_en": "Photo from evapharma.com.",
+      "caption_ar": "صورة من موقع إيفا فارما."
+    },
+    {
+      "src": "img/eva-photo.png",
+      "caption_en": "Photo from evapharma.com.",
+      "caption_ar": "صورة من موقع إيفا فارما."
+    }
+  ],
+  "logo": "img/eva-logo.svg",
+  "logo_dark": true,
+  "hero": {
+    "src": "img/eva-a.jpg",
+    "caption_en": "Photo from the company's website.",
+    "caption_ar": "صورة من موقع الشركة."
+  },
+  "contact": {
+    "site": "https://evapharma.com",
+    "domain_hint": "name@evapharma.com",
+    "phone": [
+      {
+        "label_en": "Hotline",
+        "label_ar": "الخط الساخن",
+        "value": "19790"
+      }
+    ],
+    "email": [
+      {
+        "label_en": "General",
+        "label_ar": "عام",
+        "value": "info@evapharma.com"
+      },
+      {
+        "label_en": "Pharmacovigilance",
+        "label_ar": "اليقظة الدوائية",
+        "value": "PV.Report@evapharma.com"
+      }
+    ],
+    "address_en": "",
+    "address_ar": "",
+    "note_en": "Eva Pharma publishes no street address on its site; enquiries go through the contact form, the hotline and the two addresses above.",
+    "note_ar": "إيفا فارما لا تنشر عنوانًا على موقعها؛ التواصل يتم عبر النموذج والخط الساخن والبريدين أعلاه."
+  },
+  "sources": [
+    {
+      "label_en": "Home page",
+      "label_ar": "الصفحة الرئيسية",
+      "url": "https://www.evapharma.com/"
+    },
+    {
+      "label_en": "Our company",
+      "label_ar": "عن الشركة",
+      "url": "https://evapharma.com/our-company"
+    },
+    {
+      "label_en": "Contact",
+      "label_ar": "التواصل",
+      "url": "https://evapharma.com/contactus"
+    },
+    {
+      "label_en": "Therapeutic areas",
+      "label_ar": "المجالات العلاجية",
+      "url": "https://evapharma.com/science-medicine/therapeutic-areas"
+    }
+  ],
+  "badge": null
+}

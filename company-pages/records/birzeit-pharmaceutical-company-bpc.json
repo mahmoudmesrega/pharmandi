@@ -1,0 +1,84 @@
+{
+ "slug": "birzeit-pharmaceutical-company-bpc",
+ "name_en": "Birzeit Pharmaceutical Company (BPC)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "An established Palestinian pharmaceutical manufacturing company, Birzeit Pharmaceutical Company produces around 270 pharmaceutical products, distributed across 16 production lines - in 4 different locations - covering a variety of therapeutical areas.",
+ "one_line_ar": "Birzeit Pharmaceutical Company شركة فلسطينية راسخة لتصنيع الأدوية، تنتج نحو 270 منتجًا دوائيًا موزعة على 16 خط إنتاج في 4 مواقع مختلفة، وتغطي مجموعة متنوعة من المجالات العلاجية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Palestine",
+ "country_ar": "فلسطين",
+ "country_code": "",
+ "city_en": "Ramallah",
+ "city_ar": "رام الله",
+ "founded": "1974",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "Birzeit Pharmaceutical Company market is not confined to the Palestinian territories. BPC also exports to international markets mainly to Eastern Europe and is constantly seeking to open new markets. The company exercises its activities through two main locations; one in Birzeit town, and the other one is located in the industrial area of Ramallah.\n\nBirzeit Pharmaceutical Company was founded in 1974 in Birzeit, a town located 10 km away from Ramallah. Initially, BPC started as a private joint stock company with a total capital investment of $150,000. However, in 1979, it transformed into a public joint stock company with a capital of 0.5 million US Dollars.\n\nThe company's dedication to quality investment paid off in 2008, when it obtained GMP certification according to the standards set by the World Health Organization.",
+ "about_ar": [
+  "سوق شركة بيرزيت للأدوية لا يقتصر على الأراضي الفلسطينية. فـ BPC تصدّر أيضًا إلى أسواق دولية، أهمها أوروبا الشرقية، وتسعى باستمرار لفتح أسواق جديدة. وتمارس الشركة أنشطتها من موقعين رئيسيين؛ أحدهما في بلدة بيرزيت والآخر في المنطقة الصناعية برام الله.\n\nتأسست شركة بيرزيت للأدوية عام 1974 في بيرزيت، وهي بلدة تبعد 10 كم عن رام الله. بدأت BPC كشركة مساهمة خاصة برأس مال إجمالي 150 ألف دولار. وفي 1979 تحولت إلى شركة مساهمة عامة برأس مال نصف مليون دولار أمريكي.\n\nوأثمر تفاني الشركة في الاستثمار في الجودة عام 2008، عندما حصلت على شهادة التصنيع الجيد وفق معايير منظمة الصحة العالمية."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "around 270 pharmaceutical products, distributed across 16 production lines - in 4 different locations - covering a variety of therapeutical areas; approximately 170 brand names; Vitamins & Minirals; Dermatological Prepa; Alimentary System",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Ramallah/ Betunia Industrial Area 20 Shatella Street/ Palestine",
+  "phone": [
+   "+972 (2) 2987572",
+   "+970 (2) 281-03-74"
+  ],
+  "email": [
+   "info@bpc.ps"
+  ],
+  "site": "https://www.bpc.ps"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description, founding year and history",
+   "url": "https://www.bpc.ps/about"
+  },
+  {
+   "label_en": "Headquarters address and phone",
+   "url": "https://www.bpc.ps/contact"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.bpc.ps/contact"
+  },
+  {
+   "label_en": "Therapeutic categories",
+   "url": "https://www.bpc.ps/product/therapeutic"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The contact page prints two alternative email addresses (info@bpc.ps and info@bpc.com); only the domain address is used. No Arabic-language version of the site was reachable.",
+ "assets": {
+  "logo": {
+   "file": "companies/birzeit-pharmaceutical-company-bpc-logo.webp",
+   "src": "https://www.bpc.ps/public/assets/img/logo.webp",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/birzeit-pharmaceutical-company-bpc-photo.webp",
+   "src": "https://www.bpc.ps/public/uploads/Slider/732441704618217.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "نحو 270 منتجًا دوائيًا موزعة على 16 خط إنتاج في 4 مواقع مختلفة، تغطي مجالات علاجية متنوعة؛ ونحو 170 اسمًا تجاريًا؛ فيتامينات ومعادن؛ مستحضرات جلدية؛ أغذية."
+}

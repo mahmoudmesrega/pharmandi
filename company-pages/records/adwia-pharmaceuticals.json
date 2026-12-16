@@ -1,0 +1,86 @@
+{
+ "slug": "adwia-pharmaceuticals",
+ "name_en": "Adwia Pharmaceuticals",
+ "name_ar": "أدويا",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "ADWIA Pharmaceuticals is a pioneering Egyptian company whose story began in 1984 with the objective of paving the way toward better healthcare and bringing global advancements to its local community.",
+ "one_line_ar": "ADWIA Pharmaceuticals شركة مصرية رائدة بدأت قصتها في 1984 بهدف تمهيد الطريق نحو رعاية صحية أفضل وإيصال التطورات العالمية إلى مجتمعها المحلي.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "New Cairo",
+ "city_ar": "القاهرة الجديدة",
+ "founded": "1984",
+ "sector_en": "Production of high-quality generic medications and global exports, with tailored treatments for both humans and animals across a range of therapeutic classes.",
+ "sector_ar": "إنتاج أدوية جنيسة عالية الجودة وتصدير عالمي، بعلاجات مصمّمة للإنسان والحيوان في فئات علاجية متعددة.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Human health therapeutic classes listed by the site: anti-infective, orthopedic, gastroenterology, urology, men's health, antifungal, gynecology, oral hygiene, anti-asthmatic; the manufacturing page also covers cardiovascular (hypertension, anti-platelets, heart failure, lipid-lowering) and veterinary products.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://adwia.com",
+  "domain_hint": "",
+  "phone": [
+   "(202) 0100 1679 071",
+   "(202) 2125 8900"
+  ],
+  "email": [],
+  "address_en": "Bureau 175, 90 South Road, 2nd Sector, 5th Settlement, New Cairo, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://adwia.com/en/about-adwia"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://adwia.com/en/about-adwia"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://adwia.com/en/manufacturing"
+  },
+  {
+   "label_en": "Products / therapeutic classes",
+   "url": "https://adwia.com/en/products"
+  },
+  {
+   "label_en": "City",
+   "url": "https://adwia.com/en/welcome-to-adwia-pharmaceuticals"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://adwia.com/en/welcome-to-adwia-pharmaceuticals"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://adwia.com/en/welcome-to-adwia-pharmaceuticals"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://adwia.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site is English-only; the existing name_ar was left as it was, no Arabic on the site. Email on the welcome page is behind email obfuscation, so it was left empty.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "products_text_ar": "الفئات العلاجية لصحة الإنسان كما يذكرها الموقع: مضادات العدوى، والعظام، والجهاز الهضمي، والمسالك البولية، وصحة الرجل، ومضادات الفطريات، والنساء والتوليد، وصحة الفم، ومضادات الربو؛ وتغطي صفحة التصنيع أيضًا أدوية القلب والأوعية (ارتفاع ضغط الدم، ومضادات الصفائح، وفشل القلب، وأدوية خفض الدهون) والمنتجات البيطرية."
+}

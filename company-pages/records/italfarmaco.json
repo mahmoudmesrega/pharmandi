@@ -1,0 +1,81 @@
+{
+ "slug": "italfarmaco",
+ "name_en": "Italfarmaco",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Italfarmaco is a private Italian multinational based in Milan, operating in Italy and abroad in the pharmaceutical and chemical-pharmaceutical sector through the companies it directly controls or holds.",
+ "one_line_ar": "Italfarmaco شركة إيطالية متعددة الجنسيات مملوكة للقطاع الخاص ومقرها ميلانو، وتعمل في إيطاليا وخارجها في قطاع الأدوية والصناعات الدوائية الكيميائية من خلال الشركات التي تسيطر عليها أو تملكها مباشرة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Italy",
+ "country_ar": "إيطاليا",
+ "country_code": "IT",
+ "city_en": "Milan",
+ "city_ar": "ميلانو",
+ "founded": "1938",
+ "sector_en": "Pharmaceutical and chemical-pharmaceutical, with research, manufacturing and worldwide commercialisation of prescription and non-prescription products.",
+ "sector_ar": "أدوية وكيماويات دوائية، مع بحث وتصنيع وتسويق عالمي لمنتجات بوصفة طبية ومنتجات بدون وصفة.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Innovative brand drugs, generics and biosimilars, food supplements and medical devices, across women's health, cardiometabolic, neurology and psychiatry, thrombosis and critical ischaemia, immuno-oncology and rare diseases.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.italfarmaco.it",
+  "domain_hint": "italfarmaco.it",
+  "phone": [
+   "+39 02 64431"
+  ],
+  "email": "",
+  "address_en": "Sede legale e stabilimento, Viale Fulvio Testi, 330, 20126 Milano, Italy",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description (homepage)",
+   "label_ar": "",
+   "url": "https://www.italfarmaco.it/"
+  },
+  {
+   "label_en": "Founded 1938",
+   "label_ar": "",
+   "url": "https://www.italfarmaco.it/chi-siamo/"
+  },
+  {
+   "label_en": "Portfolio: product types and therapeutic areas",
+   "label_ar": "",
+   "url": "https://www.italfarmaco.it/portfolio/"
+  },
+  {
+   "label_en": "Registered office and phone",
+   "label_ar": "",
+   "url": "https://www.italfarmaco.it/contatti/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "italfarmaco.it is Italian-only; the English fields are a close rendering of its own sentences (not a change of substance). No e-mail is published on the site. name_ar empty.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/italfarmaco-logo.webp",
+   "src": "https://www.italfarmaco.it/wp-content/uploads/sites/12/2024/05/Italfarmaco-SpA-FI-180x180-1.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "أدوية مبتكرة بعلامات تجارية، وأدوية جنيسة ومستحضرات حيوية مماثلة، ومكمّلات غذائية وأجهزة طبية، في صحة المرأة، والقلب والأيض، والأعصاب والطب النفسي، والتخثر ونقص التروية الحاد، والمناعة والأورام، والأمراض النادرة."
+}

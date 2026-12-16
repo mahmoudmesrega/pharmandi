@@ -1,0 +1,88 @@
+{
+ "slug": "cadmach-machinery",
+ "name_en": "Cadmach Machinery",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "CADMACH is a name synonymous with pharmaceutical manufacturing machines.",
+ "one_line_ar": "CADMACH اسم أصبح مرادفًا لآلات تصنيع الأدوية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "Ahmedabad",
+ "city_ar": "أحمد آباد",
+ "founded": "1967",
+ "sector_en": "Pharmaceutical machine manufacturer and tablet press manufacturer",
+ "sector_ar": "مصنّع ماكينات دوائية ومصنّع مكابس أقراص",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://cadmach.com",
+  "domain_hint": "cadmach.com",
+  "phone": [
+   "+91 79 2584 1491"
+  ],
+  "email": [
+   "info@cadmach.com",
+   "marketing@cadmach.com"
+  ],
+  "address_en": "Plot No. 3604 & 3605, GIDC Industrial Estate, Phase IV, Vatva, Ahmedabad 382445, India",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About us: set up Cadmach Machinery in 1967 in Ahmedabad",
+   "label_ar": "",
+   "url": "https://cadmach.com/about-us/"
+  },
+  {
+   "label_en": "Home: 'CADMACH is a name synonymous with pharmaceutical manufacturing machines'",
+   "label_ar": "",
+   "url": "https://cadmach.com/"
+  },
+  {
+   "label_en": "Head office address and phone",
+   "label_ar": "",
+   "url": "https://cadmach.com/contact-us/"
+  },
+  {
+   "label_en": "Product range",
+   "label_ar": "",
+   "url": "https://cadmach.com/about-us/"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "country: address printed on cadmach.com | product list removed: the machine names in the batch were not on the pages read",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/cadmach-machinery-logo.webp",
+   "src": "https://cadmach.com/wp-content/uploads/logo-1.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/cadmach-machinery-photo.webp",
+   "src": "https://cadmach.com/wp-content/uploads/CadmachPlant-homepage1.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

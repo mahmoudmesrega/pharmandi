@@ -1,0 +1,114 @@
+{
+ "slug": "nile-pharmaceuticals-the-nile-company-for-pharmaceuticals-and-chemical-industries",
+ "name_en": "Nile Pharmaceuticals (The Nile Company for Pharmaceuticals and Chemical Industries)",
+ "name_ar": "شركة النيل للأدوية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "The Nile Company for Pharmaceuticals and Chemical Industries was established in 1962 and is a joint stock company affiliated to the public business sector.",
+ "one_line_ar": "شركة النيل للأدوية: أكثر من 60 عامًا في صناعة الدواء للسوق المصري، وأكثر من 50 عامًا من التصدير لمعظم دول الشرق الأوسط.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Cairo (Amiriya)",
+ "city_ar": "القاهرة (الأميرية)",
+ "founded": "1962",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [
+  "The company has been in pharmaceutical manufacturing for more than 60 years, and has more than 50 years of experience exporting to most countries in the Middle East.",
+  "Its Biotechnology Division was established in 2000, and the company describes itself as one of the leading biopharmaceutical industries in Egypt.",
+  "The site lists third-party manufacturing agreements with international companies including Chiesi Farmaceutici, Schering-Plough Organon, Mundipharma, Merck, ICN, Delandale, Aventis-Sanofi and American Home Products."
+ ],
+ "about_ar": [
+  "تعمل الشركة في تصنيع الأدوية منذ أكثر من 60 عامًا، ولديها أكثر من 50 عامًا من الخبرة في التصدير إلى معظم دول الشرق الأوسط.",
+  "أُسس قسم التكنولوجيا الحيوية بها عام 2000، وتصف الشركة نفسها بأنها من الشركات الرائدة في الصناعات الصيدلانية الحيوية في مصر.",
+  "يذكر الموقع اتفاقيات تصنيع لحساب الغير مع شركات دولية منها Chiesi Farmaceutici وSchering-Plough Organon وMundipharma وMerck وICN وDelandale وAventis-Sanofi وAmerican Home Products."
+ ],
+ "facts": [
+  {
+   "label_en": "Established",
+   "label_ar": "تأسست",
+   "value": "1962"
+  },
+  {
+   "label_en": "Employees",
+   "label_ar": "عدد العاملين",
+   "value": "1,000+"
+  },
+  {
+   "label_en": "Quality certificates",
+   "label_ar": "شهادات الجودة",
+   "value": "ISO 9001, ISO 14001, BS OHSAS 18001"
+  }
+ ],
+ "capability": {
+  "title_en": "Departments and services",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [
+   "Syrup and suspension department",
+   "Tablets and capsules",
+   "Ampoule industry",
+   "Biotechnology",
+   "Training",
+   "Research and development"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://nilepharma.com.eg",
+  "domain_hint": "nilepharma.com.eg",
+  "phone": [
+   {
+    "label_en": "Phone",
+    "label_ar": "",
+    "value": "0020222571725"
+   }
+  ],
+  "email": [
+   {
+    "label_en": "General",
+    "label_ar": "",
+    "value": "info@nilepharma.com.eg"
+   }
+  ],
+  "address_en": "5 Elsawah Square, Amiria, Cairo, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About us",
+   "label_ar": "",
+   "url": "https://nilepharma.com.eg/en/about-us/"
+  },
+  {
+   "label_en": "Contact us",
+   "label_ar": "",
+   "url": "https://nilepharma.com.eg/en/contact-us/"
+  },
+  {
+   "label_en": "Home",
+   "label_ar": "",
+   "url": "https://nilepharma.com.eg/en/home-eng/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "merged duplicate record nile-pharmaceuticals-nile-pharma",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

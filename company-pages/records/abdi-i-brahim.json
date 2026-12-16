@@ -1,0 +1,87 @@
+{
+ "slug": "abdi-i-brahim",
+ "name_en": "Abdi İbrahim",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Abdi İbrahim is a 100% Turkish pharmaceutical company with a 114-year history and 24 years of leadership in the Turkish pharmaceutical industry.",
+ "one_line_ar": "Abdi İbrahim شركة أدوية تركية بنسبة 100%، ولها تاريخ يمتد 114 عامًا و24 عامًا من الريادة في صناعة الأدوية التركية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Turkey",
+ "country_ar": "تركيا",
+ "country_code": "TR",
+ "city_en": "Istanbul",
+ "city_ar": "إسطنبول",
+ "founded": "",
+ "sector_en": "Pharmaceutical",
+ "sector_ar": "دوائي",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.abdiibrahim.com.tr",
+  "domain_hint": "abdiibrahim.com.tr",
+  "phone": [
+   "+90 212 366 84 00"
+  ],
+  "email": [
+   "info@abdiibrahim.com.tr"
+  ],
+  "address_en": "Abdi İbrahim Tower, Reşitpaşa Mahallesi, Eski Büyükdere Caddesi No: 4, Maslak - Sarıyer 34467, İstanbul, Türkiye",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website – Abdi Ibrahim at a Glance",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.abdiibrahim.com.tr/en/corporate/abdi-ibrahim-at-a-glance"
+  },
+  {
+   "label_en": "Company website – History",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.abdiibrahim.com.tr/history"
+  },
+  {
+   "label_en": "Company website – Contact (Turkish)",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.abdiibrahim.com.tr/iletisim"
+  },
+  {
+   "label_en": "Company website – English home",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.abdiibrahim.com.tr/en"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Turkish site, English pages used for the one-liner and figures. Site states product counts (530 products / 255 brands in Türkiye) but no product or therapeutic-area names, so products_text is empty. | source check: site prints \"100% Turkish Pharmaceutical Company 114 Year Long History\" and no year; 1912 was arithmetic",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/abdi-i-brahim-logo.svg",
+   "src": "https://www.abdiibrahim.com.tr/content/assets/images/img/abdi-ibrahim-logo.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/abdi-i-brahim-photo.webp",
+   "src": "https://www.abdiibrahim.com.tr/content/assets/images/slides/1.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

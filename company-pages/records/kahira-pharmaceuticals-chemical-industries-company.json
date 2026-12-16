@@ -1,0 +1,68 @@
+{
+ "slug": "kahira-pharmaceuticals-chemical-industries-company",
+ "name_en": "Kahira Pharmaceuticals & Chemical Industries Company",
+ "name_ar": "شركة القاهرة للأدوية والصناعات الكيماوية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "To lead the local pharmaceutical market, setting new standards of excellence in healthcare through innovation, accessibility, and commitment to improving lives.",
+ "one_line_ar": "قيادة سوق الأدوية المحلي، ووضع معايير جديدة للتميّز في الرعاية الصحية من خلال الابتكار وإتاحة الأدوية والالتزام بتحسين الحياة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing and R&D",
+ "sector_ar": "تصنيع الأدوية والبحث والتطوير",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://kahira-pharmaeg.com",
+  "domain_hint": "kahira-pharmaeg.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company name in Arabic and English; R&D and vision",
+   "label_ar": "Company name in Arabic and English; R&D and vision",
+   "url": "https://kahira-pharmaeg.com/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "One-liner is the company's stated vision. No founding year or city on the home page fetched.",
+ "_tier": "page-worth",
+ "_has_contact": false,
+ "assets": {
+  "logo": {
+   "file": "companies/kahira-pharmaceuticals-chemical-industries-company-logo.webp",
+   "src": "https://kahira-pharmaeg.com/Images/KahiraLogo1.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/kahira-pharmaceuticals-chemical-industries-company-photo.webp",
+   "src": "https://kahira-pharmaeg.com/Slider/b96f251c-8d67-4ed1-bc62-2815eeee76c1_[freepicdownloader.com]-3d-vector-light-bulb-target-with-vision-concept-strategic-planning-operational-managem-medium.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

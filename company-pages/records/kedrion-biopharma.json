@@ -1,0 +1,73 @@
+{
+ "slug": "kedrion-biopharma",
+ "name_en": "Kedrion Biopharma",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "We are committed to collecting plasma and producing plasma-derived therapies that treat and prevent rare and debilitating conditions.",
+ "one_line_ar": "نلتزم بجمع البلازما وإنتاج علاجات مشتقة من البلازما تعالج الحالات النادرة والمنهكة وتقي منها.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Italy",
+ "country_ar": "إيطاليا",
+ "country_code": "IT",
+ "city_en": "Barga",
+ "city_ar": "بارغا",
+ "founded": "",
+ "sector_en": "Plasma collection and production of plasma-derived therapies, with 67 plasma collection centres in the United States, 8 in the Czech Republic and 7 production facilities across 5 countries.",
+ "sector_ar": "جمع البلازما وإنتاج علاجات مشتقة منها، بـ67 مركزًا لجمع البلازما في الولايات المتحدة و8 في التشيك و7 منشآت إنتاج في 5 دول.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Plasma-derived therapies to treat or prevent conditions from haemolytic disease of the fetus and newborn to immune deficiencies to haemophilia, including standard immunoglobulins and human albumin.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.kedrion.com",
+  "domain_hint": "careers.kedrion.com",
+  "phone": [
+   "+39 0583 767100"
+  ],
+  "email": "",
+  "address_en": "Registered office: Loc. Ai Conti, Castelvecchio Pascoli, 55051 Barga (LU), Italy",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description and network",
+   "label_ar": "",
+   "url": "https://www.kedrion.com/about-us/"
+  },
+  {
+   "label_en": "Therapies and product range",
+   "label_ar": "",
+   "url": "https://www.kedrion.com/therapies/"
+  },
+  {
+   "label_en": "Registered office and phone",
+   "label_ar": "",
+   "url": "https://www.kedrion.com/kedrion-in-the-world/"
+  },
+  {
+   "label_en": "Founded 2001 (20th anniversary page)",
+   "label_ar": "",
+   "url": "https://www.kedrion.com/kedrion-biopharmas-20th-anniversary/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "contact.site changed from careers.kedrion.com to kedrion.com. city_en changed from Lucca to Barga because the site states Barga (LU). Only privacy/DPO e-mails are published, so contact.email is empty. name_ar empty. | source check: the site says \"20th anniversary\"; 2001 was arithmetic",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "products_text_ar": "علاجات مشتقة من البلازما لعلاج أو الوقاية من حالات تتراوح من مرض انحلال الدم عند الجنين والوليد إلى نقص المناعة إلى الهيموفيليا، ومنها الغلوبولينات المناعية القياسية والألبومين البشري."
+}

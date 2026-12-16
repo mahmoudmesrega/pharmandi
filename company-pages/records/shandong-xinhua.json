@@ -1,0 +1,85 @@
+{
+ "slug": "shandong-xinhua",
+ "name_en": "Shandong Xinhua",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Shandong Xinhua Pharmaceutical is an important global production and export base for antipyretic and analgesic drugs, as well as a major domestic manufacturer of cardiovascular, anti-infective, neurological and steroid hormone drugs.",
+ "one_line_ar": "Shandong Xinhua Pharmaceutical قاعدة إنتاج وتصدير عالمية مهمة لأدوية خافضة للحرارة ومسكّنة للألم، ومصنّع محلي رئيسي لأدوية القلب والأوعية والأدوية المضادة للعدوى وأدوية الجهاز العصبي والهرمونات الستيرويدية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "China",
+ "country_ar": "الصين",
+ "country_code": "CN",
+ "city_en": "Zibo",
+ "city_ar": "تسيبو",
+ "founded": "1943",
+ "sector_en": "Four business segments: chemical raw materials, pharmaceutical preparations, pharmaceutical intermediates and e-commerce.",
+ "sector_ar": "أربع شُعب أعمال: مواد خام كيميائية، ومستحضرات دوائية، ومركبات وسيطة دوائية، وتجارة إلكترونية.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Antipyretic and analgesic drugs, cardiovascular, anti-infective, neurological and steroid hormone drugs; chemical raw materials, preparations and pharmaceutical intermediates.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://en.xhzy.com",
+  "domain_hint": "",
+  "phone": [],
+  "email": [
+   "xhzy@xhzy.com"
+  ],
+  "address_en": "Xinhua Pharmaceutical Headquarters Building, No.1 Lutai Avenue, High-tech Zone, Zibo City, Shandong Province, China",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://en.xhzy.com/HOME/index.html"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://en.xhzy.com/HOME/index.html"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://en.xhzy.com/HOME/index.html"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://en.xhzy.com/HOME/index.html"
+  },
+  {
+   "label_en": "City",
+   "url": "https://en.xhzy.com/LXWM2/index.html"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://en.xhzy.com/LXWM2/index.html"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://en.xhzy.com/LXWM2/index.html"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://en.xhzy.com/"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Founded is stated as 'Jiaodong Base-Established Pharmaceutical Pioneer (1943)'. The contact page prints only hotlines (ADR, first-aid, product investment), so phone was left empty rather than using an adverse-event line. | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "products_text_ar": "أدوية خافضة للحرارة ومسكنة، وأدوية القلب والأوعية، ومضادات العدوى، وأدوية الجهاز العصبي والهرمونات الستيرويدية؛ ومواد خام كيميائية، ومستحضرات، ومركبات وسيطة دوائية."
+}

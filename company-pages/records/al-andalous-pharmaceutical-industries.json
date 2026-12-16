@@ -1,0 +1,74 @@
+{
+ "slug": "al-andalous-pharmaceutical-industries",
+ "name_en": "Al-Andalous Pharmaceutical Industries",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Al-Andalous is an Egyptian leading pharmaceutical company, established in 2001 and now it has been positioned as one of the top 20 pharmaceutical companies in Egypt with total 300 products of high-quality medications in different therapeutical areas.",
+ "one_line_ar": "Al-Andalous شركة أدوية مصرية رائدة، تأسست في 2001 وأصبحت الآن في مكانة واحدة من أكبر 20 شركة أدوية في مصر بإجمالي 300 منتج من الأدوية عالية الجودة في مجالات علاجية مختلفة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "القاهرة",
+ "founded": "2001",
+ "sector_en": "Pharmaceuticals",
+ "sector_ar": "أدوية",
+ "about_en": "One of the market leader pharmaceutical companies in Egypt with the highest growth level which serves many therapeutic areas. The company was established with 4 regional offices that serves all over Egypt.\n\nOur aim at Al-Andalous is to select the best molecules to offer the best added value for our customers and ensure proper pricing for our products and the highest quality in the market.\n\nAl-Andalous is seeking to gain a profound effective and leading role within our served physicians’ segments in different countries by offering total quality medication that would serve patients’ vital needs.",
+ "about_ar": [
+  "من الشركات الدوائية الرائدة في السوق المصري وبأعلى معدل نمو، وتخدم عددًا كبيرًا من المجالات العلاجية. تأسست الشركة بأربعة مكاتب إقليمية تخدم مصر كلها.\n\nهدفنا في الأندلس اختيار أفضل الجزيئات لتقديم أفضل قيمة مضافة لعملائنا، مع تسعير مناسب لمنتجاتنا وأعلى جودة في السوق.\n\nتسعى الأندلس إلى دور فعّال وقيادي في شرائح الأطباء التي تخدمها في مختلف الدول، بتقديم دواء عالي الجودة يخدم الاحتياجات الحيوية للمرضى."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Villa 52, 104 St. from Al Etihad Square Hadayek El-Maadi, Cairo, Egypt",
+  "phone": [
+   "(+202) 25275508 / 9",
+   "(012) 29999355"
+  ],
+  "email": [
+   "info@alandalous.org"
+  ],
+  "site": "https://www.alandalous.org"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description and founding year",
+   "url": "https://www.alandalous.org/about"
+  },
+  {
+   "label_en": "About, vision and mission",
+   "url": "https://www.alandalous.org/about"
+  },
+  {
+   "label_en": "Therapeutic areas and product count",
+   "url": "https://www.alandalous.org"
+  },
+  {
+   "label_en": "Address, phone and email",
+   "url": "https://www.alandalous.org/contact"
+  },
+  {
+   "label_en": "Factory office number (same number on the older contact page)",
+   "url": "https://www.alandalous.org/contact-us"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "City not stated in the pages fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The site prints both 300 products (About page) and +280 total products (home milestone counters); the About wording is used. No Arabic-language version of the site was found, so name_ar is empty."
+}

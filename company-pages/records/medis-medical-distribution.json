@@ -1,0 +1,74 @@
+{
+ "slug": "medis-medical-distribution",
+ "name_en": "MEDIS (Medical Distribution)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "MEDIS puts medical equipment and consumables at your disposal.",
+ "one_line_ar": "تضع MEDIS الأجهزة والمستلزمات الطبية تحت تصرفك.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Tunisia",
+ "country_ar": "تونس",
+ "country_code": "TN",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Medical equipment and consumables distribution",
+ "sector_ar": "توزيع المعدات والمستلزمات الطبية",
+ "about_en": "MEDIS puts medical equipment and consumables at your disposal. We make sure to supply you with quality equipment and to offer you a service that meets your expectations. Our aim is to let care teams work in the best conditions, help you find solutions and give you technical support to increase patient wellbeing.\n\nMEDIS has been committed for years to making available a sophisticated range of equipment dedicated to hospitals, clinics and medical centres, characterised by its high quality and affordable prices. MEDIS also distributes a set of care and hygiene products, and its range includes orthopaedic articles for the treatment of conditions of the locomotor system.",
+ "about_ar": [
+  "تضع MEDIS المعدات والمستلزمات الطبية تحت تصرفك. ونحرص على تزويدك بمعدات عالية الجودة وتقديم خدمة تلبّي توقعاتك. هدفنا أن تعمل فرق الرعاية في أفضل الظروف، وأن نساعدك على إيجاد الحلول وتقديم الدعم الفني لزيادة عافية المرضى.\n\nتلتزم MEDIS منذ سنوات بإتاحة مجموعة متطورة من المعدات المخصصة للمستشفيات والعيادات والمراكز الطبية، تتميز بجودتها العالية وأسعارها المعقولة. وتوزّع MEDIS أيضًا مجموعة من منتجات العناية والنظافة، وتشمل مجموعتها مستلزمات العظام لعلاج حالات الجهاز الحركي."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Appareillages (equipment for hospitals, clinics and medical centres), radiologie, équipements médicaux, équipements d'ambulance, accessoires pharmaceutiques, les instruments, accessoires laboratoires, articles orthopédiques.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Siége Sociale: Rte Manzel Chaker Km1 Impasse El Firma",
+  "phone": [
+   "+216 74 456 403",
+   "+216 50 506 271"
+  ],
+  "email": [
+   "contact@medis.tn"
+  ],
+  "site": "https://www.medis.tn"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, sector_en, products_text, contact.address_en, contact.phone, contact.email",
+   "url": "https://www.medis.tn"
+  },
+  {
+   "label_en": "country_en ('marché tunisien')",
+   "url": "https://www.medis.tn"
+  }
+ ],
+ "roles": [
+  "distributor / service provider"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "A distributor, not a manufacturer, so its role is recorded as distributor. No founding year on the page fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: a medical equipment and consumables distributor, not a manufacturer: kept in the store, left out of Companies",
+ "_tier": "thin-needs-fill",
+ "_has_contact": true,
+ "source_language": "fr",
+ "one_line_original": "MEDIS met à votre disposition des équipements et consommables médicaux.",
+ "notes": "Site is in French; one_line_en and about_en are translations of the site's own sentences, and the original one_line is kept. The site never prints a city, so city_en is empty. MEDIS is a medical equipment and consumables distributor, not a pharmaceutical manufacturer, so it may not belong in the Companies section.",
+ "_needs_fill": true,
+ "assets": {
+  "logo": {
+   "file": "companies/medis-medical-distribution-logo.webp",
+   "src": "https://www.medis.tn/assets/img/logo2.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "أجهزة (معدات للمستشفيات والعيادات والمراكز الطبية)، وأشعة، ومعدات طبية، ومعدات إسعاف، ومستلزمات دوائية، وأدوات، ومستلزمات مختبرات، ومستلزمات العظام."
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "alexandria-pharmaceuticals-alexandria-co-for-pharmaceuticals-chemical-industries",
+ "name_en": "Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals & Chemical Industries)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Alexandria Company for Pharmaceuticals & Chemical industries is one of the most recognized pharmaceutical companies in Egypt that manufactures, markets and distributes branded generics of human and animal health products in addition to medical appliances.",
+ "one_line_ar": "Alexandria Company for Pharmaceuticals & Chemical Industries واحدة من أكثر شركات الأدوية المعروفة في مصر؛ تصنّع وتسوّق وتوزّع أدوية جنيسة بعلامات تجارية لمنتجات صحة الإنسان والحيوان، إضافة إلى أجهزة طبية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Alexandria",
+ "city_ar": "الإسكندرية",
+ "founded": "",
+ "sector_en": "Pharmaceuticals, veterinary products and medical appliances",
+ "sector_ar": "أدوية ومنتجات بيطرية وأجهزة طبية",
+ "about_en": "Alexandria Co has a huge diversified portfolio of over 185 products which include Pharmaceutical Products, Veterinary Products, and Medical appliances. To make this happen, we have state-of- the-art facilities and highly -skilled and dedicated employees.\n\nThe company specializes in the production of pharmaceutical, veterinary products as well as medical appliances. Alexandria Pharmaceuticals portfolio includes more than 185 products, covering most of the therapeutic classes, including: anaesthetics, Dental anaesthetics, local analgesics, Respiratory, Gastrointestinal, ophthalmic, and cardiovascular drugs.",
+ "about_ar": [
+  "تمتلك شركة الإسكندرية محفظة متنوعة وكبيرة تضم أكثر من 185 منتجًا تشمل منتجات دوائية ومنتجات بيطرية وأجهزة طبية. ولتحقيق ذلك لدينا منشآت حديثة وعاملون على درجة عالية من المهارة والتفاني.\n\nتتخصص الشركة في إنتاج المنتجات الدوائية والبيطرية وكذلك الأجهزة الطبية. وتضم محفظة الإسكندرية للأدوية أكثر من 185 منتجًا تغطي معظم الفئات العلاجية، منها: التخدير، وتخدير الأسنان، والمسكنات الموضعية، والجهاز التنفسي، والجهاز الهضمي، وأدوية العيون، وأدوية القلب والأوعية."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Pharmaceutical Products, Veterinary Products, and Medical appliances; anaesthetics, Dental anaesthetics, local analgesics, Respiratory, Gastrointestinal, ophthalmic, and cardiovascular drugs",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "",
+  "phone": [],
+  "email": [],
+  "site": "https://www.alexcopharma.net"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description, products and country",
+   "url": "https://www.alexcopharma.net/"
+  },
+  {
+   "label_en": "About text and therapeutic classes",
+   "url": "https://www.alexcopharma.net/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No founding year on the pages fetched; the site has no reachable about page. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": false,
+ "fill_notes": "Thin record: the site prints no founding year, no street address, no phone and no email. Its contact and about pages (/contact, /contact-us, /about) returned HTTP 403 or 404 to the crawler and no contact page could be reached; nothing was taken from other sources. City left empty because the site never prints the city (Alexandria appears only inside the company name).",
+ "products_text_ar": "منتجات دوائية ومنتجات بيطرية وأجهزة طبية؛ التخدير، وتخدير الأسنان، والمسكنات الموضعية، وأدوية الجهاز التنفسي، والجهاز الهضمي، والعيون، والقلب والأوعية."
+}

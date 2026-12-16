@@ -1,0 +1,70 @@
+{
+ "slug": "spimaco-saudi-pharmaceutical-industries-and-medical-appliances-corporation",
+ "name_en": "SPIMACO (Saudi Pharmaceutical Industries and Medical Appliances Corporation)",
+ "name_ar": "سبيماكو",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "SPIMACO is a Saudi Joint–Stock company with a fully paid-up capital of SR 1,200,000,000. It was established in 1986.",
+ "one_line_ar": "SPIMACO شركة مساهمة سعودية برأس مال مدفوع بالكامل قدره 1,200,000,000 ريال سعودي، تأسست في 1986.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Saudi Arabia",
+ "country_ar": "السعودية",
+ "country_code": "SA",
+ "city_en": "Riyadh",
+ "city_ar": "الرياض",
+ "founded": "1986",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "At SPIMACO, we don't just manufacture medicines, we create solutions that empower healthcare professionals and improve patient lives. With decades of expertise in pharmaceutical innovation, we are dedicated to quality, safety, and global healthcare impact.\n\nWe operate 7 state-of-the-art manufacturing facilities across 4 countries, with a production capacity exceeding 2.3 billion units annually. We hold the #1 position in the private pharmaceutical market in Saudi Arabia and operate in 21 strategic markets across the Middle East and North Africa.\n\nWe offer a diverse portfolio of over 400 products across multiple therapeutic categories, investing in pharmaceutical innovation to develop effective, safe, and affordable treatments.",
+ "about_ar": [
+  "في سبماكو لا نصنّع الأدوية فقط، بل نصنع حلولًا تمكّن مقدّمي الرعاية الصحية وتحسّن حياة المرضى. وبعقود من الخبرة في الابتكار الدوائي، نكرّس جهودنا للجودة والسلامة والأثر الصحي العالمي.\n\nنشغّل 7 منشآت تصنيع حديثة في 4 دول، بطاقة إنتاج تتجاوز 2.3 مليار وحدة سنويًا. ونحتل المرتبة الأولى في سوق الأدوية الخاص في السعودية، ونعمل في 21 سوقًا استراتيجيًا في الشرق الأوسط وشمال أفريقيا.\n\nنقدّم محفظة متنوعة تضم أكثر من 400 منتج في فئات علاجية متعددة، ونستثمر في الابتكار الدوائي لتطوير علاجات فعّالة وآمنة وبأسعار معقولة."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "P.O.BOX 20001 Riyadh 11455, K.S.A",
+  "phone": [
+   "00966-11-2523333"
+  ],
+  "email": [
+   "Info@spimaco.sa"
+  ],
+  "site": "https://www.spimaco.com.sa"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, founded",
+   "url": "https://www.spimaco.com.sa"
+  },
+  {
+   "label_en": "products_text",
+   "url": "https://www.spimaco.com.sa/products/"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email, city_en, country_en",
+   "url": "https://www.spimaco.com.sa/contact-us/"
+  },
+  {
+   "label_en": "name_ar (Arabic footer)",
+   "url": "https://www.spimaco.com.sa/ar/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The site prints departmental addresses (scientific office, pharmacovigilance, HR, BD, R&D, investor relations); Info@spimaco.sa is the general one in the footer. The Arabic site prints the company name as 'سبيماكو'."
+}

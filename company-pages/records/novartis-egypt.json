@@ -1,0 +1,91 @@
+{
+ "slug": "novartis-egypt",
+ "name_en": "Novartis Egypt",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "We discover and develop breakthrough treatments and find new ways to deliver them to as many people as possible.",
+ "one_line_ar": "نكتشف ونطوّر علاجات رائدة، ونجد طرقًا جديدة لإيصالها إلى أكبر عدد ممكن من الناس.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Innovative medicines",
+ "sector_ar": "أدوية مبتكرة",
+ "about_en": [
+  "The Novartis Egypt site states that Novartis was created in 1996 through a merger of Ciba-Geigy and Sandoz, and that its predecessor companies trace roots back more than 250 years.",
+  "The site describes the company's work as discovering and developing breakthrough treatments and finding new ways to deliver them as widely as possible."
+ ],
+ "about_ar": [
+  "يذكر موقع نوفارتس مصر أن نوفارتس تأسست عام 1996 باندماج Ciba-Geigy وSandoz، وأن الشركات التي سبقتها تمتد جذورها إلى أكثر من 250 عامًا.",
+  "يصف الموقع عمل الشركة بأنه اكتشاف وتطوير علاجات رائدة وإيجاد طرق جديدة لإيصالها على أوسع نطاق ممكن."
+ ],
+ "facts": [],
+ "capability": {
+  "title_en": "",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.novartis.com.eg",
+  "domain_hint": "novartis.com.eg",
+  "phone": [],
+  "email": [
+   {
+    "label_en": "Corporate communications",
+    "label_ar": "",
+    "value": "eg-corporate.communications@novartis.com"
+   }
+  ],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "The Egypt pages are served at novartis.com/eg-en as well as novartis.com.eg.",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About Novartis in Egypt",
+   "label_ar": "",
+   "url": "https://www.novartis.com/eg-en/about"
+  },
+  {
+   "label_en": "Contacts",
+   "label_ar": "",
+   "url": "https://www.novartis.com/eg-en/contacts"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The Egypt site states Novartis was created in 1996 (the global company); it gives no Egypt-entity founding year and no office address, so city and address stay empty. Email is the corporate communications address the site lists. | source check: 1996 is the global merger year printed on the Egypt site, not the Egypt entity's founding",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/novartis-egypt-logo.svg",
+   "src": "https://www.novartis.com/eg-en/themes/custom/cosmos/logo.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/novartis-egypt-photo.webp",
+   "src": "https://www.novartis.com/eg-en/sites/novartis_eg/files/styles/banner_gradient_half_image_1920/public/2026-03/homepage-header-image-egypt-v2-cosmos.jpg?h=69146a2b&amp;amp;itok=g6l3ALce",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

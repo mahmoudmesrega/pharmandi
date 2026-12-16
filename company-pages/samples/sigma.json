@@ -1,0 +1,249 @@
+{
+  "slug": "sigma",
+  "name_en": "Sigma Pharmaceutical Group",
+  "name_ar": "سيجما للصناعات الدوائية",
+  "legal_en": "Sigma Pharmaceutical Industries (SPI) — the group's founding company",
+  "legal_ar": "",
+  "one_line_en": "An integrated Egyptian pharmaceutical group founded in 1996: three specialised companies, 49+ products, 1,500+ employees.",
+  "one_line_ar": "مجموعة دوائية مصرية متكاملة تأسست 1996: ثلاث شركات متخصصة، وأكثر من 49 منتجًا، وأكثر من 1500 موظف.",
+  "country_en": "Egypt",
+  "country_ar": "مصر",
+  "country_code": "eg",
+  "city_en": "6th of October City",
+  "city_ar": "مدينة السادس من أكتوبر",
+  "founded": "1996",
+  "sector_en": "Pharmaceutical manufacturing",
+  "sector_ar": "تصنيع أدوية",
+  "lead_en": "Sigma Pharmaceutical Group develops and manufactures high-quality, affordable medicines for patients and professionals across Egypt, the Middle East, Africa and international markets.",
+  "lead_ar": "تطوّر مجموعة سيجما وتصنّع أدوية عالية الجودة وفي المتناول للمرضى والمتخصصين في مصر والشرق الأوسط وأفريقيا والأسواق الدولية.",
+  "about_en": [
+    "Sigma Pharmaceutical Group, established in 1996, is a leading integrated pharmaceutical organisation in Egypt, dedicated to improving lives by developing and manufacturing high-quality, affordable medicines.",
+    "Through its three specialised companies — Sigma Pharmaceutical Industries (SPI), Sigmatec Pharmaceutical Industries, and Osmopharm S.A. in Switzerland — the group delivers integrated expertise spanning product development, advanced manufacturing, quality assurance, regulatory affairs and commercialisation.",
+    "The group reports 49+ pharmaceutical products, more than 1,500 employees, 30+ years of pharmaceutical experience and 6+ export destinations. Sigma Pharmaceutical Industries, the founding company, is a leading provider of branded generic medicines; Sigmatec, established in 2005, specialises in sterile and high-technology formulations."
+  ],
+  "about_ar": [
+    "تأسست مجموعة سيجما للصناعات الدوائية سنة 1996، وهي مؤسسة دوائية متكاملة في مصر تعمل على تحسين حياة المرضى عبر تطوير وتصنيع أدوية عالية الجودة وفي المتناول.",
+    "من خلال ثلاث شركات متخصصة — سيجما للصناعات الدوائية (SPI)، وسيجما تك للصناعات الدوائية، وأوسموفارم إس.إيه في سويسرا — تقدّم المجموعة خبرة متكاملة تغطي تطوير المنتج والتصنيع المتقدم وتأكيد الجودة والشؤون الرقابية والتسويق.",
+    "تعلن المجموعة أكثر من 49 منتجًا دوائيًا، وأكثر من 1500 موظف، وأكثر من 30 عامًا من الخبرة الدوائية، وأكثر من 6 أسواق تصدير. سيجما للصناعات الدوائية هي الشركة المؤسِّسة ومزوّد رئيسي للأدوية الجنيسة المسجّلة باسم تجاري، وسيجما تك (2005) متخصصة في المستحضرات المعقّمة والتقنيات العالية."
+  ],
+  "facts": [
+    {
+      "label_en": "Founded",
+      "label_ar": "التأسيس",
+      "value_en": "1996",
+      "value_ar": "1996"
+    },
+    {
+      "label_en": "Companies in the group",
+      "label_ar": "شركات المجموعة",
+      "value_en": "3 specialised companies",
+      "value_ar": "3 شركات متخصصة"
+    },
+    {
+      "label_en": "Products",
+      "label_ar": "المنتجات",
+      "value_en": "49+",
+      "value_ar": "أكثر من 49"
+    },
+    {
+      "label_en": "Employees",
+      "label_ar": "الموظفون",
+      "value_en": "1,500+",
+      "value_ar": "أكثر من 1500"
+    }
+  ],
+  "capability": {
+    "title_en": "The companies in the group",
+    "title_ar": "شركات المجموعة",
+    "items": [
+      {
+        "title_en": "Sigma Pharmaceutical Industries (SPI)",
+        "title_ar": "سيجما للصناعات الدوائية",
+        "text_en": "The group's founding company and a leading provider of branded generic medicines across a wide range of therapeutic areas. Plant in the Mubarak Industrial Zone, Quesna, Monufia.",
+        "text_ar": "الشركة المؤسِّسة للمجموعة ومزوّد رئيسي للأدوية الجنيسة المسجّلة في طائفة واسعة من المجالات العلاجية. المصنع في منطقة مبارك الصناعية، قويسنا، المنوفية."
+      },
+      {
+        "title_en": "Sigmatec Pharmaceutical Industries",
+        "title_ar": "سيجما تك للصناعات الدوائية",
+        "text_en": "The group's advanced manufacturing arm, established in 2005, specialising in sterile and high-technology pharmaceutical formulations for local and international markets.",
+        "text_ar": "الذراع التصنيعي المتقدم للمجموعة، تأسس 2005، ومتخصص في المستحضرات الدوائية المعقّمة وعالية التقنية للسوق المحلي والدولي."
+      },
+      {
+        "title_en": "Osmopharm S.A. (Switzerland)",
+        "title_ar": "أوسموفارم (سويسرا)",
+        "text_en": "The group's Swiss company, part of its international structure alongside the Egyptian plants.",
+        "text_ar": "شركة المجموعة في سويسرا، جزء من هيكلها الدولي إلى جانب المصانع المصرية."
+      }
+    ],
+    "tags_en": [
+      "Anti-infective",
+      "Antidiabetic",
+      "Dermatology",
+      "Respiratory",
+      "Gastroenterology",
+      "Neurological",
+      "Antiparasitic",
+      "Urology",
+      "Oral care"
+    ],
+    "tags_ar": [
+      "مضادات العدوى",
+      "السكري",
+      "الجلدية",
+      "الجهاز التنفسي",
+      "الجهاز الهضمي",
+      "الأعصاب",
+      "مضادات الطفيليات",
+      "المسالك",
+      "العناية بالفم"
+    ]
+  },
+  "products": [
+    {
+      "name_en": "Anti-infective / antibacterial",
+      "name_ar": "مضادات العدوى والبكتيريا",
+      "note_en": "9 products",
+      "note_ar": "9 منتجات"
+    },
+    {
+      "name_en": "Dermatology",
+      "name_ar": "الجلدية",
+      "note_en": "5 products",
+      "note_ar": "5 منتجات"
+    },
+    {
+      "name_en": "Gastroenterology / acid suppression",
+      "name_ar": "الجهاز الهضمي ومضادات الحموضة",
+      "note_en": "4 products",
+      "note_ar": "4 منتجات"
+    },
+    {
+      "name_en": "Respiratory",
+      "name_ar": "الجهاز التنفسي",
+      "note_en": "4 products",
+      "note_ar": "4 منتجات"
+    },
+    {
+      "name_en": "Antidiabetic",
+      "name_ar": "السكري",
+      "note_en": "3 products",
+      "note_ar": "3 منتجات"
+    },
+    {
+      "name_en": "Antiparasitic",
+      "name_ar": "مضادات الطفيليات",
+      "note_en": "2 products",
+      "note_ar": "منتجان"
+    },
+    {
+      "name_en": "Neurological",
+      "name_ar": "الأعصاب",
+      "note_en": "2 products",
+      "note_ar": "منتجان"
+    },
+    {
+      "name_en": "Antidepressant",
+      "name_ar": "مضادات الاكتئاب",
+      "note_en": "1 product",
+      "note_ar": "منتج واحد"
+    },
+    {
+      "name_en": "Corticosteroid / anti-inflammatory",
+      "name_ar": "الكورتيزون ومضادات الالتهاب",
+      "note_en": "1 product",
+      "note_ar": "منتج واحد"
+    },
+    {
+      "name_en": "Hematinic",
+      "name_ar": "مقويات الدم",
+      "note_en": "1 product",
+      "note_ar": "منتج واحد"
+    },
+    {
+      "name_en": "Hepatobiliary / gastroenterology",
+      "name_ar": "الكبد والمرارة والجهاز الهضمي",
+      "note_en": "1 product",
+      "note_ar": "منتج واحد"
+    },
+    {
+      "name_en": "Oral care / antiseptic",
+      "name_ar": "العناية بالفم والمطهرات",
+      "note_en": "1 product",
+      "note_ar": "منتج واحد"
+    },
+    {
+      "name_en": "Urology / benign prostatic hyperplasia",
+      "name_ar": "المسالك وتضخم البروستاتا الحميد",
+      "note_en": "1 product",
+      "note_ar": "منتج واحد"
+    }
+  ],
+  "photos": [
+    {
+      "src": "img/sigma-h1.webp",
+      "caption_en": "Manufacturing facility. Photo from sigma-pharm.com.",
+      "caption_ar": "منشأة تصنيع. صورة من موقع سيجما."
+    },
+    {
+      "src": "img/sigma-h2.webp",
+      "caption_en": "Quality control at Sigma Group. Photo from sigma-pharm.com.",
+      "caption_ar": "مراقبة الجودة في مجموعة سيجما. صورة من موقع سيجما."
+    },
+    {
+      "src": "img/sigma-h3.webp",
+      "caption_en": "Photo from sigma-pharm.com.",
+      "caption_ar": "صورة من موقع سيجما."
+    }
+  ],
+  "logo": "img/sigma-logo.svg",
+  "logo_dark": true,
+  "hero": {
+    "src": "img/sigma-h1.webp",
+    "caption_en": "Sigma Group's manufacturing facility. Photo from the company's website.",
+    "caption_ar": "منشأة تصنيع مجموعة سيجما. الصورة من موقع الشركة."
+  },
+  "contact": {
+    "site": "https://sigma-pharm.com",
+    "domain_hint": "name@sigma-pharm.com",
+    "phone": [],
+    "email": [
+      {
+        "label_en": "Marketing",
+        "label_ar": "التسويق",
+        "value": "marketing@sigma-pharm.com"
+      },
+      {
+        "label_en": "HR and careers",
+        "label_ar": "الموارد البشرية والوظائف",
+        "value": "careers@sigma-pharm.com"
+      },
+      {
+        "label_en": "Pharmacovigilance",
+        "label_ar": "اليقظة الدوائية",
+        "value": "sigmagrouppv@sigma-corp.net"
+      }
+    ],
+    "address_en": "Headquarters: First Industrial Zone, 6th of October City, Giza, Egypt. Sigma Pharmaceutical Industries: Mubarak Industrial Zone, Quesna, Monufia. Sigmatec: First Industrial Zone, 6th of October City. Scientific office: 1 El-Riyada Street, Nasr City, Cairo.",
+    "address_ar": "المقر: المنطقة الصناعية الأولى، مدينة السادس من أكتوبر، الجيزة، مصر. سيجما للصناعات الدوائية: منطقة مبارك الصناعية، قويسنا، المنوفية. سيجما تك: المنطقة الصناعية الأولى، السادس من أكتوبر. المكتب العلمي: 1 شارع الرياضة، مدينة نصر، القاهرة.",
+    "note_en": "Sigma publishes no telephone number on its site; contact is by the three addresses above.",
+    "note_ar": "سيجما لا تنشر رقم هاتف على موقعها؛ التواصل عبر البريد الإلكتروني والعناوين أعلاه."
+  },
+  "sources": [
+    {
+      "label_en": "About us",
+      "label_ar": "عن المجموعة",
+      "url": "https://sigma-pharm.com/about-us/"
+    },
+    {
+      "label_en": "Contact us",
+      "label_ar": "التواصل",
+      "url": "https://sigma-pharm.com/contact-us/"
+    },
+    {
+      "label_en": "Portfolio",
+      "label_ar": "المحفظة",
+      "url": "https://sigma-pharm.com/"
+    }
+  ],
+  "badge": null
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "globalpharma",
+ "name_en": "Globalpharma",
+ "name_ar": "شركة جلوبال فارما",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Globalpharma was established in 1998 and is based in Dubai Investment Park.",
+ "one_line_ar": "تأسست Globalpharma في 1998 ويقع مقرها في مجمع دبي للاستثمار.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "United Arab Emirates",
+ "country_ar": "الإمارات",
+ "country_code": "AE",
+ "city_en": "Dubai",
+ "city_ar": "دبي",
+ "founded": "1998",
+ "sector_en": "Generic pharmaceuticals",
+ "sector_ar": "أدوية جنيسة",
+ "about_en": "Established in 1998, Globalpharma is currently a market leader in key generic pharma segments with a strong regional footprint. Globalpharma started its operations in the UAE in 2003 and expanded its growth in 2008 with product line extensions and New product launches across 14 countries in the GCC and select African markets.\n\nCurrently Globalpharma has two Manufacturing plants, A state of the art Beta-Lactam Penicillin Manufacturing plant providing the Amoxicillin & AmoxiClav brands in the larger MENA region. Additionally, catering to the Lifestyle disease segments, is a General Medicine Manufacturing Plant with a variety of Liquid & Oral Solid Dose capabilities.\n\nGlobalpharma manufactures and distributes Generic pharmaceutical products in almost all Lifestyle disease segments, including Cardiovasculars, Anti-ulcerants, Anti-Diabetics, Anti-Arthritis, Analgesics including NSAIDs (Nonsteroidal anti-inflammatory drugs), Respiratory, Anti-histamine formulations, Anti-infectives and Mulitvitamin supplements.",
+ "about_ar": [
+  "تأسست Globalpharma عام 1998، وهي حاليًا رائدة في قطاعات جنيسة رئيسية بحضور إقليمي قوي. بدأت Globalpharma عملها في الإمارات عام 2003 ووسّعت نموها في 2008 بتوسيع خطوط المنتجات وإطلاق منتجات جديدة في 14 دولة بمجلس التعاون الخليجي وأسواق أفريقية مختارة.\n\nولدى Globalpharma حاليًا مصنعان: مصنع حديث للبنسلينات بيتا لاكتام يوفّر علامتي Amoxicillin وAmoxiClav في منطقة الشرق الأوسط وشمال أفريقيا الأوسع. وإضافة إلى ذلك، ولخدمة قطاعات أمراض نمط الحياة، يوجد مصنع للأدوية العامة بقدرات متنوعة في الأشكال السائلة والصلبة الفموية.\n\nتصنّع Globalpharma وتوزّع منتجات دوائية جنيسة في معظم قطاعات أمراض نمط الحياة، منها أدوية القلب والأوعية، ومضادات القرحة، وأدوية السكري، وأدوية التهاب المفاصل، والمسكنات ومنها مضادات الالتهاب غير الستيرويدية، والجهاز التنفسي، ومستحضرات مضادات الهيستامين، ومضادات العدوى، ومكمّلات الفيتامينات المتعددة."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Gloclav® (Amoxiclav) tablets and Oral Suspensions, Glomox® (Amoxicilin) Capsule, Tablets & Oral Suspensions, Emifenac® DT (Diclofenac dispersible Tab), Emidol® tablets and Glovit® Softgels; Cardiovasculars; Anti-ulcerants; Anti-Diabetics; Anti-Arthritis; Analgesics including NSAIDs (Nonsteroidal anti-inflammatory drugs); Respiratory; Anti-histamine formulations; Anti-infectives and Mulitvitamin supplements",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "P.O. BOX 72168, Dubai, U.A.E.",
+  "phone": [
+   "+97148090900"
+  ],
+  "email": [
+   "info@globalpharma.ae"
+  ],
+  "site": "https://www.globalpharma.ae"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description (established 1998, Dubai Investment Park)",
+   "url": "https://www.globalpharma.ae"
+  },
+  {
+   "label_en": "About text and product range",
+   "url": "https://www.globalpharma.ae/about-us/"
+  },
+  {
+   "label_en": "Address, phone and email",
+   "url": "https://www.globalpharma.ae/contact-us/"
+  },
+  {
+   "label_en": "Arabic company name",
+   "url": "https://www.globalpharma.ae/ar/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The site prints the country as 'U.A.E.'; recorded here as United Arab Emirates. City Dubai comes from the P.O. box address and the site's own statement of being based in Dubai Investment Park.",
+ "assets": {
+  "photo": {
+   "file": "companies/globalpharma-photo.webp",
+   "src": "https://www.globalpharma.ae/wp-content/uploads/2023/02/global-pharma-website-banner.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "أقراص ومعلّقات فموية Gloclav® (أموكسيكلاف)، وكبسولات وأقراص ومعلّقات فموية Glomox® (أموكسيسيلين)، وأقراص Emifenac® DT (ديكلوفيناك قابلة للتشتيت)، وأقراص Emidol®، وكبسولات Glovit® اللينة؛ أدوية القلب والأوعية؛ مضادات القرحة."
+}

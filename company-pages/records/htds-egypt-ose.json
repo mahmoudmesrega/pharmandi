@@ -1,0 +1,95 @@
+{
+ "slug": "htds-egypt-ose",
+ "name_en": "HTDS Egypt - OSE",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "HTDS is specialized in the distribution and maintenance of high technology detection systems, with Egypt one of its seven subsidiaries.",
+ "one_line_ar": "تتخصص HTDS في توزيع وصيانة أنظمة الكشف عالية التقنية، ومصر إحدى شركاتها التابعة السبع.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "القاهرة",
+ "founded": "",
+ "sector_en": "Distribution, installation, training and maintenance of high technology detection systems, covering scientific laboratory equipment and safety and security systems.",
+ "sector_ar": "توزيع وتركيب وتدريب وصيانة أنظمة كشف عالية التقنية، تشمل معدات المختبرات العلمية وأنظمة السلامة والأمن.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "High-tech equipment for analytical laboratories, the pharmaceutical industry and health organizations, plus X-ray inspection systems for security screening.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.htds.fr",
+  "domain_hint": "",
+  "phone": [
+   "+202 22 90 53 06"
+  ],
+  "email": [
+   "info@htds.fr"
+  ],
+  "address_en": "91 El Meghani St, App 11, Heliopolis, Cairo, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.htds.fr/en/our-subsidiaries/"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.htds.fr/en/our-subsidiaries/"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.htds.fr/en/our-subsidiaries/"
+  },
+  {
+   "label_en": "City",
+   "url": "https://www.htds.fr/en/contact-us/"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.htds.fr/en/contact-us/"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.htds.fr/en/contact-us/"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.htds.fr/en/contact-us/"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://www.htds.fr/en/"
+  }
+ ],
+ "roles": [
+  "distributor / service provider"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No separate Egyptian domain was found; the Egypt address and phone come from the Egypt entry on the group's own site (htds.fr). The email printed there is the group address info@htds.fr. | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/htds-egypt-ose-logo.webp",
+   "src": "https://www.htds.fr/wp-content/uploads/2026/09/HTDS-LOGO-2026-1.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "معدات عالية التقنية لمختبرات التحليل والصناعة الدوائية والمؤسسات الصحية، إضافة إلى أنظمة فحص بالأشعة السينية لأغراض الأمن."
+}

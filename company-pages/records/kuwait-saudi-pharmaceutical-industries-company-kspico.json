@@ -1,0 +1,70 @@
+{
+ "slug": "kuwait-saudi-pharmaceutical-industries-company-kspico",
+ "name_en": "Kuwait Saudi Pharmaceutical Industries Company (KSPICO)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "We are a fully-integrated pharmaceutical company, with development, manufacturing and sales capabilities, serving a regional population of 100 million patients and are expanding to reach even more patients globally.",
+ "one_line_ar": "نحن شركة أدوية متكاملة، بقدرات في التطوير والتصنيع والمبيعات، نخدم سكانًا إقليميًا يبلغ 100 مليون مريض، ونتوسع للوصول إلى مزيد من المرضى عالميًا.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Kuwait",
+ "country_ar": "الكويت",
+ "country_code": "KW",
+ "city_en": "Kuwait",
+ "city_ar": "الكويت",
+ "founded": "1980",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "We are Kuwait's only pharmaceutical manufacturing company. The products we manufacture are sold in Kuwait, distributed to most of the Middle East, and reach customers world-wide. Operating to GMP and approved by regional regulatory authorities, our products meet the high demand for medicines in many countries.\n\nKSPICO is a Pharmaceutical Manufacturing Company with Diversified Manufacturing Facilities: an oral solid section manufacturing a large selection of orally administered medicines, an oral liquid section, an LVP & SVP line producing I.V. solutions for hospitals, and a semi-solid and topical line running from topical ointments to suppositories.\n\nWith over 15 years track record of successful manufacturing and distribution of pharmaceutical products for local and regional customers, KSP now has the financial backing and investor support to continue its growth. KSP is a Mezzan Holding company (acquired by Mezzan Holding Co. in 2019).",
+ "about_ar": [
+  "نحن شركة تصنيع الأدوية الوحيدة في الكويت. والمنتجات التي نصنعها تُباع في الكويت، وتُوزَّع إلى معظم دول الشرق الأوسط، وتصل إلى عملاء حول العالم. ونعمل وفق التصنيع الجيد وباعتماد الجهات التنظيمية الإقليمية، ومنتجاتنا تلبّي الطلب الكبير على الأدوية في دول كثيرة.\n\nKSPICO شركة لتصنيع الأدوية بمنشآت تصنيع متنوعة: قسم للأشكال الصلبة الفموية ينتج تشكيلة واسعة من الأدوية الفموية، وقسم للسوائل الفموية، وخط لإنتاج المحاليل الوريدية الكبيرة والصغيرة للمستشفيات، وخط للأشكال نصف الصلبة والموضعية من المراهم الموضعية إلى التحاميل.\n\nوبسجل يزيد على 15 عامًا من التصنيع والتوزيع الناجح للمنتجات الدوائية لعملاء محليين وإقليميين، أصبح لدى KSP الدعم المالي ودعم المستثمرين لمواصلة نموها."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "P.O. Box: 5512 Safat - Postal Code: 13056 Subhan Industrial Area, State of Kuwait",
+  "phone": [
+   "+965 2474 5012/ 3/ 4"
+  ],
+  "email": [
+   "info@kspico.com"
+  ],
+  "site": "https://www.kspico.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, contact.address_en, contact.phone, contact.email",
+   "url": "https://www.kspico.com/about-company-overview.html"
+  },
+  {
+   "label_en": "founded (timeline: 16/6/1980 KSP Establishment)",
+   "url": "https://www.kspico.com/about-company-overview.html"
+  },
+  {
+   "label_en": "sector_en, products_text",
+   "url": "https://www.kspico.com/products-prescriptions.html"
+  },
+  {
+   "label_en": "country_en ('Headquartered in Kuwait')",
+   "url": "https://www.kspico.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The site's own contact page (contact-us.html) fails to load over HTTPS, so address, phone and email were read from the footer of the company-overview page. The site prints no city name, only 'Subhan Industrial Area', so city_en is empty."
+}
