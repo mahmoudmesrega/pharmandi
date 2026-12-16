@@ -569,6 +569,19 @@ service cloud.firestore {
         && (!('siteUrl' in d) || (d.siteUrl is string && d.siteUrl.size() <= 200
               && d.siteUrl.matches('https://[^ ]+')));
     }
+    // 16 Dec 2026, the owner's claim rule. A company claims its own page with a work address on the
+    // company's own domain, and the claim lives on its own card. Three fields only, and each is
+    // pinned: contactEmail must be the address this account is signed in with, so a claim can never
+    // carry somebody else's mail; claimState may only reach 'verified' once Firebase Auth has
+    // verified that address. listed, plan and the /companies seal are untouched by this function -
+    // the seal is still set by an admin and only by an admin.
+    function okClaim(d) {
+      return (!('claimCompany' in d) || (d.claimCompany is string && d.claimCompany.size() <= 120))
+        && (!('contactEmail' in d) || (d.contactEmail is string && d.contactEmail.size() <= 120
+              && d.contactEmail == request.auth.token.email))
+        && (!('claimState' in d) || (d.claimState in ['pending', 'verified']
+              && (d.claimState != 'verified' || request.auth.token.email_verified == true)));
+    }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the
       // moment a company creates one, before anybody has looked at it, so a world read let anyone
@@ -579,12 +592,17 @@ service cloud.firestore {
       // the auth check alone.
       allow get: if isSelf(uid) || isAdmin() || resource.data.get('listed', false) == true;
       allow list: if isAdmin() || resource.data.get('listed', false) == true;
+      // 16 Dec 2026: the three claim fields join the self key lists, and okClaim pins them. Nothing
+      // that was admin-only before is admitted here: listed, plan, verified and the /companies seal
+      // are still refused for the card's own owner.
       allow create: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl'])
-        && okCard(request.resource.data);
+        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState'])
+        && okCard(request.resource.data)
+        && okClaim(request.resource.data);
       allow update: if isSelf(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl'])
-        && okCard(request.resource.data);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState'])
+        && okCard(request.resource.data)
+        && okClaim(request.resource.data);
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plan'])
         && request.resource.data.plan in ['free','basic','premium','plus'];
