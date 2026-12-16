@@ -1817,6 +1817,10 @@ html[lang="en"] #co-static .t-ar{display:none}
   <input id="ce-email" type="email" dir="ltr" />
   <label><span class="t-ar">مسؤول التواصل</span><span class="t-en">Contact person</span></label>
   <input id="ce-contactPerson" type="text" />
+  <label><span class="t-ar">الإنتاج (كل بند في سطر)</span><span class="t-en">Production (one entry per line)</span></label>
+  <textarea id="ce-production" dir="rtl" rows="3"></textarea>
+  <label><span class="t-ar">الجودة (كل بند في سطر)</span><span class="t-en">Quality (one entry per line)</span></label>
+  <textarea id="ce-quality" dir="rtl" rows="3"></textarea>
   <label><span class="t-ar">صورة جديدة</span><span class="t-en">Add a photo</span></label>
   <input id="ce-photo" type="file" accept="image/*" />
   <div id="ce-photos"></div>
@@ -2043,6 +2047,11 @@ html[lang="en"] #co-static .t-ar{display:none}
     var ph=document.getElementById('ce-phone'); ph.value=Array.isArray(c.phone)?c.phone.join('\n'):'';
     function lines(list){ return (list||[]).map(function(o){ return typeof o==='string'?o:((o.ar||'')+' | '+(o.en||'')).replace(/\s*\|\s*$/,''); }).join('\n'); }
     document.getElementById('ce-products').value=lines(p.products);
+    if(window.BE&&BE.loadCompanySections){ BE.loadCompanySections(slug).then(function(x){
+      var L=function(a){ return (a||[]).map(function(o){ return typeof o==='string'?o:((o.ar||'')+' | '+(o.en||'')).replace(/\s*\|\s*$/,''); }).join('\n'); };
+      var pe=document.getElementById('ce-production'), qe=document.getElementById('ce-quality');
+      if(pe) pe.value=L(x.production); if(qe) qe.value=L(x.quality);
+    }).catch(function(){}); }
     document.getElementById('ce-equipment').value=lines(p.equipment);
     photoUrls=(p.photos||[]).filter(function(x){return typeof x==='string';}); paintPhotos();
   }
@@ -2074,6 +2083,13 @@ html[lang="en"] #co-static .t-ar{display:none}
     if(!(window.BE&&window.BE.saveCompanyProfile)){ btn.disabled=false; setMsg('الصفحة لسه بتحمّل.','bad'); return; }
     window.BE.saveCompanyProfile(slug,d)
       .then(function(){ return window.BE.saveCompanyContacts(slug,d); })
+      .then(function(){
+        function parse(id){ return document.getElementById(id).value.split('\n').map(function(x){return x.trim();}).filter(Boolean)
+          .map(function(x){ var i=x.indexOf('|'); return i<0?{ar:'',en:x}:{ar:x.slice(0,i).trim(),en:x.slice(i+1).trim()}; }); }
+        if(!(window.BE&&BE.saveCompanySection)) return null;
+        return window.BE.saveCompanySection(slug,'production',parse('ce-production'))
+          .then(function(){ return window.BE.saveCompanySection(slug,'quality',parse('ce-quality')); });
+      })
       .then(function(){ return load(); })
       .then(function(){ btn.disabled=false; setMsg('اتحفظ. اللي فوق ده اللي رجع من السجل.','ok'); })
       .catch(function(e){ btn.disabled=false;
@@ -8430,6 +8446,18 @@ showView();
       var ref=sg.ref(box,'company-photos/'+slug+'/'+name);
       await sg.uploadBytes(ref,file,{contentType:file.type});
       return await sg.getDownloadURL(ref);
+    },
+    loadCompanySections:async function(slug){
+      var out={production:[],quality:[]};
+      try{ var p=await fs.getDoc(fs.doc(db,'companyProduction',slug)); if(p.exists()) out.production=p.data().items||[]; }catch(e){}
+      try{ var q=await fs.getDoc(fs.doc(db,'companyQuality',slug)); if(q.exists()) out.quality=q.data().items||[]; }catch(e){}
+      return out;
+    },
+    saveCompanySection:async function(slug,which,items){
+      var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
+      var col=which==='quality'?'companyQuality':'companyProduction';
+      await fs.setDoc(fs.doc(db,col,slug),{items:items,updatedAt:Date.now(),updatedBy:u.uid},{merge:true});
+      return items;
     },
     saveCompanyContacts:async function(slug,d){
       var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
