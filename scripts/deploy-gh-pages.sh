@@ -86,8 +86,11 @@ if [ -n "$NOPAGE" ]; then
   echo "refusing to deploy: index.html links company pages the build does not produce:$NOPAGE" >&2
   exit 5
 fi
+# 16 Dec 2026 (deploy review): the case pattern below needs the shipped list on one line. SHIPPED_CO
+# is newline-separated, so matching it directly deleted every page instead of only the dropped ones.
+SHIPPED_SPACED=" $(echo "$SHIPPED_CO" | tr '\n' ' ') "
 for f in $(cd "$WT" && ls co/*.html 2>/dev/null || true); do
-  case " $SHIPPED_CO " in
+  case "$SHIPPED_SPACED" in
     *" ./$f "*) ;;
     *) rm -f "$WT/$f"; git -C "$WT" rm --cached -q -- "$f" 2>/dev/null || true ;;
   esac
