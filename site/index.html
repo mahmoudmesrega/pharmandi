@@ -1785,6 +1785,42 @@ html[lang="en"] #co-static .t-ar{display:none}
 <div class="co-note"><span class="t-ar">بيانات كل شركة من موقعها الرسمي. الصفحات دي معاينة اتعملت من بيانات منشورة، ولسه محتاجة تأكيد الشركة. الشعار والصور بترفعها الشركة نفسها لما تستلم صفحتها.</span><span class="t-en">Each company’s data comes from its own website. These pages are built from published data and have not been confirmed by the company yet.</span></div>
  <div class="co-note co-remove"><span class="t-ar">أي شركة تحب إننا نشيل شعارها أو صورتها من الصفحة، تقول لنا وتتشال في نفس اليوم.</span><span class="t-en">Any company that wants its logo or photo taken off the page can tell us, and it comes off the same day.</span></div>
 
+<dialog id="co-edit-dlg">
+ <form method="dialog" class="co-dlg">
+  <h3><span class="t-ar">بيانات الصفحة</span><span class="t-en">Page details</span></h3>
+  <p class="msg" id="ce-msg"></p>
+  <label><span class="t-ar">الاسم بالعربي</span><span class="t-en">Arabic name</span></label>
+  <input id="ce-nameAr" type="text" dir="rtl" />
+  <label><span class="t-ar">الاسم بالإنجليزي</span><span class="t-en">English name</span></label>
+  <input id="ce-nameEn" type="text" dir="ltr" />
+  <label><span class="t-ar">سطر واحد بالعربي</span><span class="t-en">One line, Arabic</span></label>
+  <input id="ce-oneLineAr" type="text" dir="rtl" />
+  <label><span class="t-ar">سطر واحد بالإنجليزي</span><span class="t-en">One line, English</span></label>
+  <input id="ce-oneLineEn" type="text" dir="ltr" />
+  <label><span class="t-ar">العنوان بالعربي</span><span class="t-en">Address, Arabic</span></label>
+  <input id="ce-addressAr" type="text" dir="rtl" />
+  <label><span class="t-ar">العنوان بالإنجليزي</span><span class="t-en">Address, English</span></label>
+  <input id="ce-addressEn" type="text" dir="ltr" />
+  <label><span class="t-ar">الموقع الرسمي</span><span class="t-en">Website</span></label>
+  <input id="ce-site" type="text" dir="ltr" />
+  <label><span class="t-ar">سنة التأسيس</span><span class="t-en">Founded</span></label>
+  <input id="ce-founded" type="text" dir="ltr" />
+  <label><span class="t-ar">الحجم</span><span class="t-en">Size</span></label>
+  <input id="ce-size" type="text" dir="ltr" />
+  <label><span class="t-ar">تليفون (كل رقم في سطر)</span><span class="t-en">Phone (one per line)</span></label>
+  <textarea id="ce-phone" dir="ltr" rows="2"></textarea>
+  <label><span class="t-ar">بريد التواصل</span><span class="t-en">Contact email</span></label>
+  <input id="ce-email" type="email" dir="ltr" />
+  <label><span class="t-ar">مسؤول التواصل</span><span class="t-en">Contact person</span></label>
+  <input id="ce-contactPerson" type="text" />
+  <div class="btns">
+    <button type="button" class="btn" id="ce-save"><span class="t-ar">حفظ</span><span class="t-en">Save</span></button>
+    <button type="button" class="btn ghost" id="ce-reload"><span class="t-ar">إعادة القراءة من السجل</span><span class="t-en">Read back from the record</span></button>
+    <button type="button" class="btn ghost" id="ce-close"><span class="t-ar">إغلاق</span><span class="t-en">Close</span></button>
+  </div>
+  <p class="fine"><span class="t-ar">التليفون والبريد بيشوفهم صاحب الصفحة المعتمد والإدارة بس. الباقي ظاهر للجميع.</span><span class="t-en">Phone and email are visible only to the approved owner and the admin. The rest is public.</span></p>
+ </form>
+</dialog>
 <dialog id="co-claim-dlg">
  <form method="dialog" class="co-dlg">
   <h3><span class="t-ar">استلم الصفحة</span><span class="t-en">Claim this page</span></h3>
@@ -1983,6 +2019,57 @@ html[lang="en"] #co-static .t-ar{display:none}
   }
   window.addEventListener('load', function(){ setTimeout(openClaimFromHash, 1100); });
   window.addEventListener('hashchange', openClaimFromHash);
+})();
+</script>
+<script>
+/* 16 Dec 2026, layer 2: the company page editor. Not linked from any public page yet - it opens on
+   #edit-<slug> until the owner approves how it is reached. It loads both documents, writes them on
+   save with the signed-in uid, and reads them back from the record on demand. */
+(function(){
+  var dlg=document.getElementById('co-edit-dlg'); if(!dlg) return;
+  var msg=document.getElementById('ce-msg'), slug='';
+  var F=['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size','email','contactPerson'];
+  function setMsg(t,cls){ msg.className='msg '+(cls||''); msg.textContent=t||''; }
+  function fill(d){
+    var p=(d&&d.profile)||{}, c=(d&&d.contacts)||{};
+    F.forEach(function(k){ var el=document.getElementById('ce-'+k); if(el) el.value=(k in c?c[k]:p[k])||''; });
+    var ph=document.getElementById('ce-phone'); ph.value=Array.isArray(c.phone)?c.phone.join('\n'):'';
+  }
+  function collect(){
+    var o={}; F.forEach(function(k){ var el=document.getElementById('ce-'+k); if(el) o[k]=el.value.trim(); });
+    o.phone=document.getElementById('ce-phone').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    return o;
+  }
+  function load(){
+    if(!(window.BE&&window.BE.loadCompanyPage)){ setMsg('الصفحة لسه بتحمّل.','bad'); return Promise.resolve(); }
+    setMsg('بنقرا من السجل...','hint');
+    return window.BE.loadCompanyPage(slug).then(function(d){
+      fill(d); setMsg(d&&d.profile?'محفوظ في السجل. عدّل واحفظ.':'مفيش سجل للصفحة دي لسه. أول حفظ بينشئه.','hint'); return d;
+    }).catch(function(e){ setMsg('مش قادرين نقرا السجل.','bad'); throw e; });
+  }
+  function open(s){
+    slug=s||''; if(!slug) return;
+    if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); }
+    load();
+  }
+  document.getElementById('ce-save').addEventListener('click', function(){
+    var btn=this, d=collect(); btn.disabled=true; setMsg('بنحفظ...','hint');
+    if(!(window.BE&&window.BE.saveCompanyProfile)){ btn.disabled=false; setMsg('الصفحة لسه بتحمّل.','bad'); return; }
+    window.BE.saveCompanyProfile(slug,d)
+      .then(function(){ return window.BE.saveCompanyContacts(slug,d); })
+      .then(function(){ return load(); })
+      .then(function(){ btn.disabled=false; setMsg('اتحفظ. اللي فوق ده اللي رجع من السجل.','ok'); })
+      .catch(function(e){ btn.disabled=false;
+        var c=(e&&e.code)||'';
+        setMsg(c==='permission-denied'?'مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.':'الحفظ ما تمش. جرّب تاني.','bad');
+        if(window.console&&console.warn) console.warn('save failed',e); });
+  });
+  document.getElementById('ce-reload').addEventListener('click', function(){ load(); });
+  document.getElementById('ce-close').addEventListener('click', function(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+  function fromHash(){ var m=(location.hash||'').match(/^#edit-(.+)$/); if(m) open(m[1]); }
+  window.addEventListener('load', function(){ setTimeout(fromHash,900); });
+  window.addEventListener('hashchange', fromHash);
+  window.pmOpenEditor=open;
 })();
 </script>
 </div>
@@ -8280,6 +8367,35 @@ showView();
     setBadge:function(key,name,tier){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,badge:tier}); BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit(); },
     /* 16 Dec 2026: approving a claim is its own admin action, with no badge attached. The owner's
        rule: approve first, then grant the badge separately from the companies page. */
+    /* 16 Dec 2026, layer 2: the company's own page documents. companyProfiles is the public display
+       record; companyContacts holds phone, email and contact person and is readable only by the
+       approved owner and the admin. Both are written with the signed-in uid as updatedBy, and phone
+       is sent as an array, which is what the rules pin. */
+    loadCompanyPage:async function(slug){
+      var prof=await fs.getDoc(fs.doc(db,'companyProfiles',slug));
+      var out={profile:prof.exists()?prof.data():null,contacts:null};
+      try{ var c=await fs.getDoc(fs.doc(db,'companyContacts',slug)); out.contacts=c.exists()?c.data():null; }
+      catch(e){ out.contacts=null; out.contactsDenied=true; }
+      return out;
+    },
+    saveCompanyProfile:async function(slug,d){
+      var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
+      var body={updatedAt:Date.now(),updatedBy:u.uid};
+      ['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size'].forEach(function(k){
+        if(d[k]!==undefined) body[k]=String(d[k]||'');
+      });
+      await fs.setDoc(fs.doc(db,'companyProfiles',slug),body,{merge:true});
+      return body;
+    },
+    saveCompanyContacts:async function(slug,d){
+      var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
+      var body={updatedAt:Date.now(),updatedBy:u.uid};
+      if(d.phone!==undefined) body.phone=Array.isArray(d.phone)?d.phone:[];
+      if(d.email!==undefined) body.email=String(d.email||'');
+      if(d.contactPerson!==undefined) body.contactPerson=String(d.contactPerson||'');
+      await fs.setDoc(fs.doc(db,'companyContacts',slug),body,{merge:true});
+      return body;
+    },
     approveClaim:function(key,name,claimantUid){
       if(!claimantUid) return Promise.reject(new Error('no-claimant-uid'));
       var b=fs.writeBatch(db);
