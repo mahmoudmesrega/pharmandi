@@ -1733,6 +1733,7 @@ html[lang="en"] #co-static .cocard p.t-en{display:-webkit-box}
 /* 16 Dec 2026, the owner's last word on the claim pill: flat navy, nothing raised, no gradient, no
    bevel, no inner highlight. Heavier text and less air on either side, height unchanged. The Arabic
    label keeps Plex Arabic; the English label keeps the page face. */
+.ltr-iso{unicode-bidi:isolate;display:inline-block}
 #co-static .claim{font:inherit;font-size:12.5px;font-weight:800;line-height:1;padding:8px 9px;border-radius:999px;
   background:var(--claim-grad);color:#fff;border:0;cursor:pointer;white-space:nowrap;flex:none;
   display:inline-flex;align-items:center;gap:5px;box-shadow:0 1px 3px rgba(33,34,99,.12)}
@@ -1806,13 +1807,13 @@ html[lang="en"] #co-static .t-ar{display:none}
     <input id="co-claim-pw" type="password" dir="ltr" autocomplete="new-password" />
     <p class="msg" id="co-claim-msg"></p>
     <div class="btns">
-      <button type="button" class="btn" id="cs2-send"><span class="t-ar">أرسل الكود</span><span class="t-en">Send the code</span></button>
+      <button type="button" class="btn" id="cs2-send"><span class="t-ar">أرسل رسالة التأكيد</span><span class="t-en">Send the confirmation</span></button>
       <button type="button" class="btn ghost" id="cs2-back"><span class="t-ar">رجوع</span><span class="t-en">Back</span></button>
     </div>
   </div>
 
   <div id="cs3" hidden>
-    <p><span class="t-ar">وصل كود على بريدك </span><span class="t-en">A code is on its way to </span><b id="cs3-mail" dir="ltr"></b></p>
+    <p dir="rtl"><span class="t-ar">بعتنا رسالة تأكيد على بريدك </span><span class="t-en">We sent a confirmation message to </span><b id="cs3-mail" dir="ltr" class="ltr-iso"></b></p>
     <p><span class="t-ar">افتح الرسالة، أكد بريدك، وبعدها ارجع هنا واضغط «تحققت».</span><span class="t-en">Open it, confirm your address, then come back and press "I confirmed".</span></p>
     <p class="msg" id="cs3-msg"></p>
     <div class="btns">
@@ -1871,7 +1872,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setMsg(msg, bi('اكتب بريد إلكتروني صحيح.','Enter a valid email address.'),'bad'); return; }
     if(pass.length<8){ setMsg(msg, bi('كلمة السر 8 حروف على الأقل.','The password needs at least 8 characters.'),'bad'); return; }
     if(!(window.BE&&window.BE.claimStart)){ setMsg(msg, bi('الصفحة لسه بتحمّل. جرّب تاني بعد لحظة.','The page is still loading. Try again in a moment.'),'bad'); return; }
-    var btn=this; btn.disabled=true; setMsg(msg, bi('بنبعت الكود...','Sending the code...'),'hint');
+    var btn=this; btn.disabled=true; setMsg(msg, bi('بنبعت رسالة التأكيد...','Sending the confirmation...'),'hint');
     window.BE.claimStart({slug:slug, company:co.value, domain:domain, site:site, name:co.value, email:email, pw:pass})
       .then(function(){
         btn.disabled=false; mail=email; cs3mail.textContent=email;
@@ -1892,9 +1893,12 @@ html[lang="en"] #co-static .t-ar{display:none}
     var done=function(state){
       btn.disabled=false;
       var matched=!!(domain && mail && (mail.split('@')[1]===domain || (mail.split('@')[1]||'').slice(-(domain.length+1))==='.'+domain));
+      var iso='<span class="ltr-iso" dir="ltr">'+co.value+'</span>';
       cs4line.innerHTML = matched
-        ? bi('تم. بريدك على دومين الشركة، والطلب متسجل باسم '+co.value+'.','Done. Your address is on the company domain and the request is recorded for '+co.value+'.')
-        : bi('تم. الطلب راح لبريد الشركة الرسمي اللي على الصفحة ('+(site||domain||'')+') للموافقة.','Done. The request went to the company\'s official address on this page for approval.');
+        ? '<p dir="rtl">'+bi('تم. بريدك على دومين الشركة.','Done. Your address is on the company domain.')+'</p>'
+          +'<p dir="rtl">'+bi('الطلب متسجل باسم '+iso+'.','The request is recorded for '+iso+'.')+'</p>'
+        : '<p dir="rtl">'+bi('تم. الطلب اتسجل.','Done. The request is recorded.')+'</p>'
+          +'<p dir="rtl">'+bi('راح لبريد الشركة الرسمي اللي على الصفحة للموافقة.','It went to the company\'s official address on this page for approval.')+'</p>';
       cs4fine.innerHTML = bi('الشارة الزرقاء بتتحط بعد مراجعة فارماندي، وبعدها الصفحة تتفتح للتعديل.',
                              'The blue badge is set after Pharmandi\'s review, and the page then opens for editing.');
       step(4);
