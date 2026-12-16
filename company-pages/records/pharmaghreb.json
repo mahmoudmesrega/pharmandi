@@ -1,0 +1,82 @@
+{
+ "slug": "pharmaghreb",
+ "name_en": "Pharmaghreb",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "40 ans d'engagement dans le domaine de la santé.",
+ "one_line_ar": "40 عامًا من الالتزام في مجال الصحة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Tunisia",
+ "country_ar": "تونس",
+ "country_code": "DZ",
+ "city_en": "Tunis",
+ "city_ar": "تونس",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "Pharmaghreb has firmly established its presence on the international market. By responding to the specific regulations of each foreign partner, Pharmaghreb has thus succeeded in extending its operations across several countries.\n\nOur passion for health gave birth to Kenko, a brand of parapharmaceutical products, medical devices and food supplements based on natural ingredients.\n\nA Quality / Safety / Environment (QSE) management approach was put in place in 2019 in line with the requirements of ISO 9001 version 2015, OHSAS 18001 version 2007 and ISO 14001 version 2015. Currently, the PHARMAGHREB laboratories are certified ISO 9001 version 2015 and ISO 14001 version 2015.",
+ "about_ar": [
+  "رسّخت فارما مغرب حضورها في السوق الدولية. ومن خلال الاستجابة للوائح الخاصة بكل شريك أجنبي، نجحت فارما مغرب في توسيع عملياتها في عدة دول.\n\nومن شغفنا بالصحة وُلدت Kenko، وهي علامة تجارية لمنتجات شبه صيدلانية وأجهزة طبية ومكمّلات غذائية أساسها مكوّنات طبيعية.\n\nوفي 2019 طُبّق نهج إدارة الجودة والسلامة والبيئة (QSE) بما يتوافق مع متطلبات ISO 9001 إصدار 2015 وOHSAS 18001 إصدار 2007 وISO 14001 إصدار 2015. ومختبرات فارما مغرب حاصلة حاليًا على ISO 9001 إصدار 2015 وISO 14001 إصدار 2015."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "39, rue des Entrepreneurs B.P 7 - 1080 Cedex Tunis",
+  "phone": [
+   "(+216) 71 940 300",
+   "(+216) 71 940 314",
+   "(+216) 71 942 844"
+  ],
+  "email": [
+   "contact@pharmaghreb.com"
+  ],
+  "site": "https://www.pharmaghreb.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, products_text",
+   "url": "https://www.pharmaghreb.com"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email",
+   "url": "https://pharmaghreb.com/nous-contacter/"
+  },
+  {
+   "label_en": "country_en ('réglementation Tunisienne'), city_en",
+   "url": "https://www.pharmaghreb.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: French-only site: the one-liner is its own headline, kept in French, not translated; product examples are the two named on the home page | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "fr",
+ "one_line_original": "40 ANS D'ENGAGEMENT DANS LE DOMAINE DE LA SANTÉ.",
+ "notes": "The old record said Algeria; the site is Tunisian, with an address in Tunis and compliance with Tunisian regulation. No founding year is printed, only '40 years', so founded is empty. The number (+216) 71 942 844 is labelled CIP (Comptoir International du Pharmacien).",
+ "assets": {
+  "logo": {
+   "file": "companies/pharmaghreb-logo.webp",
+   "src": "https://pharmaghreb.com/wp-content/uploads/2025/06/logo-pharmaghreb.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/pharmaghreb-photo.webp",
+   "src": "https://pharmaghreb.com/wp-content/uploads/2025/06/slide.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

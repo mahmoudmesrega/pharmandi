@@ -1,0 +1,67 @@
+{
+ "slug": "gsk-egypt",
+ "name_en": "GSK Egypt",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "At GSK, we prevent and treat disease with specialty medicines, vaccines and general medicines.",
+ "one_line_ar": "في GSK نمنع الأمراض ونعالجها بأدوية تخصصية ولقاحات وأدوية عامة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "New Cairo City",
+ "city_ar": "القاهرة الجديدة",
+ "founded": "",
+ "sector_en": "Biopharma",
+ "sector_ar": "أدوية حيوية",
+ "about_en": "We're a focused biopharma company with strong momentum and big ambitions. We're pursuing research and development across four core therapeutic areas: respiratory, immunology and inflammation; oncology; HIV; and infectious diseases.\n\nIn Egypt we are currently focusing on several key therapeutic areas that include general medicine, specialty, and vaccines. Our history in Egypt traces back over a century and the country has had an important role in building the foundations of our company.\n\nWe manufacture in Egypt hundreds of millions of packs yearly covering a wide range of products that meet the local needs. Moreover, we are currently the only multinational company listed on the Egyptian stock exchange.",
+ "about_ar": [
+  "نحن شركة أدوية حيوية مركّزة، لديها زخم قوي وطموحات كبيرة. نتابع البحث والتطوير في أربعة مجالات علاجية أساسية: الجهاز التنفسي والمناعة والالتهاب؛ والأورام؛ وفيروس نقص المناعة البشري؛ والأمراض المعدية.\n\nفي مصر نركّز حاليًا على عدة مجالات علاجية رئيسية تشمل الطب العام والتخصصات واللقاحات. ويعود تاريخنا في مصر إلى أكثر من قرن، وكان للبلد دور مهم في بناء أسس شركتنا.\n\nنصنّع في مصر مئات الملايين من العبوات سنويًا تغطي مجموعة واسعة من المنتجات التي تلبّي الاحتياجات المحلية. وإضافة إلى ذلك، نحن حاليًا الشركة متعددة الجنسيات الوحيدة المدرجة في البورصة المصرية."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "GSK Egypt Boomerang Building No. 46, Zone (J) 1st District 5thTagammoe Town Centre, second floor New Cairo City 11835, Po. Box 41",
+  "phone": [
+   "+20 (2) 2618-5000"
+  ],
+  "email": [],
+  "site": "https://www.gsk.com/en-gb/locations/egypt"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description, Egypt focus and manufacturing",
+   "url": "https://www.gsk.com/en-gb/locations/egypt"
+  },
+  {
+   "label_en": "Address and phone",
+   "url": "https://www.gsk.com/en-gb/locations/egypt"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The Egypt page states history here traces back over a century but gives no founding year. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "This is GSK's own Egypt location page on gsk.com, not a separate Egyptian site. No founding year: the page says history in Egypt 'traces back over a century', which cannot be turned into a year. No general email is printed - the page lists only adverse-event (ae.egypt@gsk.com) and media (egypt.media@gsk.com) addresses, so email is empty.",
+ "assets": {
+  "logo": {
+   "file": "companies/gsk-egypt-logo.webp",
+   "src": "https://www.gsk.com/nuxtassets/img/favicons/apple-touch-icon-57x57.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

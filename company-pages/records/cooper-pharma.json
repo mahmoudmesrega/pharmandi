@@ -1,0 +1,83 @@
+{
+ "slug": "cooper-pharma",
+ "name_en": "Cooper Pharma",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Since 1933, Cooper Pharma, a Moroccan pharmaceutical laboratory, has supported healthcare professionals in its mission to widen access to medicines for all.",
+ "one_line_ar": "منذ 1933، تدعم Cooper Pharma، وهي مختبر دوائي مغربي، المهنيين الصحيين في مهمتهم لتوسيع وصول الجميع إلى الأدوية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Morocco",
+ "country_ar": "المغرب",
+ "country_code": "MA",
+ "city_en": "Casablanca",
+ "city_ar": "الدار البيضاء",
+ "founded": "1933",
+ "sector_en": "Pharmaceutical laboratory: producer, distributor and exporter of pharmaceutical specialities",
+ "sector_ar": "مختبر دوائي: منتج وموزّع ومصدّر للمستحضرات الدوائية المتخصصة",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Its own Cooper-brand generics range covering the major therapeutic areas (more than 100 specialities), plus around 100 licensed medicines for about fifteen partner laboratories",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.cooperpharma.ma",
+  "domain_hint": "cooperpharma.ma",
+  "phone": [
+   "+212 522 45 32 00"
+  ],
+  "email": [
+   "contact@cooperpharma.ma"
+  ],
+  "address_en": "41, Rue Mohammed Diouri, Casablanca, Morocco",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website – Home (French)",
+   "label_ar": "موقع الشركة",
+   "url": "https://cooperpharma.ma/"
+  },
+  {
+   "label_en": "Company website – Nos produits",
+   "label_ar": "موقع الشركة",
+   "url": "https://cooperpharma.ma/nos-produits/"
+  },
+  {
+   "label_en": "Company website – Contacts",
+   "label_ar": "موقع الشركة",
+   "url": "https://cooperpharma.ma/contacts/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "French-only site; one_line_en is an English rendering of the site's own sentence. The www host timed out, the site loads without www.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/cooper-pharma-logo.webp",
+   "src": "https://cooperpharma.ma/wp-content/uploads/2023/04/LOGO2.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/cooper-pharma-photo.webp",
+   "src": "https://cooperpharma.ma/wp-content/uploads/2023/04/cp-slide-4.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "مجموعة أدوية جنيسة بعلامة Cooper تغطي المجالات العلاجية الرئيسية (أكثر من 100 تخصص)، إضافة إلى نحو 100 دواء مرخّص لنحو خمسة عشر مختبرًا شريكًا."
+}

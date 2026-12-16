@@ -1,0 +1,69 @@
+{
+ "slug": "merck-kgaa",
+ "name_en": "Merck KGaA",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "As a leading global science and technology company, we spark discovery to elevate humanity.",
+ "one_line_ar": "بصفتنا شركة عالمية رائدة في العلوم والتقنية، نشعل شرارة الاكتشاف للنهوض بالإنسانية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Germany",
+ "country_ar": "ألمانيا",
+ "country_code": "DE",
+ "city_en": "Darmstadt",
+ "city_ar": "دارمشتات",
+ "founded": "1668",
+ "sector_en": "Life Science, Healthcare and Electronics",
+ "sector_ar": "علوم الحياة والرعاية الصحية والإلكترونيات",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.merckgroup.com",
+  "domain_hint": "merckgroup.com",
+  "phone": [
+   "+49 6151 72-0"
+  ],
+  "email": [
+   "service@emdgroup.com"
+  ],
+  "address_en": "Frankfurter Strasse 250, 64293 Darmstadt, Germany",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website – Company",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.merckgroup.com/en/company"
+  },
+  {
+   "label_en": "Company website – History",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.merckgroup.com/en/company/history.html"
+  },
+  {
+   "label_en": "Company website – Contact Us",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.merckgroup.com/en/company/contact-us.html"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The email printed on the contact page is service@emdgroup.com, on Merck's emdgroup.com domain. No product or therapeutic-area list on the pages read.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

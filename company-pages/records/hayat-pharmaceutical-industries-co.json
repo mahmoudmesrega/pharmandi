@@ -1,0 +1,68 @@
+{
+ "slug": "hayat-pharmaceutical-industries-co",
+ "name_en": "Hayat Pharmaceutical Industries Co.",
+ "name_ar": "شركة الحياة للصناعات الدوائية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Welcome to the website of Hayat Pharmaceutical Industries Co. PLC., a manufacturer of branded generics based in Amman, Jordan.",
+ "one_line_ar": "مرحبًا بكم في موقع Hayat Pharmaceutical Industries Co. PLC.، وهي مصنّع لأدوية جنيسة بعلامات تجارية مقرها عمّان، الأردن.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Jordan",
+ "country_ar": "الأردن",
+ "country_code": "JO",
+ "city_en": "Amman",
+ "city_ar": "عمّان",
+ "founded": "1994",
+ "sector_en": "Pharmaceutical manufacturing (branded generics)",
+ "sector_ar": "تصنيع الأدوية (أدوية جنيسة بعلامات تجارية)",
+ "about_en": "Founded in 1994, Hayat Pharmaceutical Industries has established itself as a leading provider of high-quality, affordable healthcare solutions. With a dedicated workforce of professionals, Hayat operates a cutting-edge manufacturing facility that meets the highest cGMP standards.\n\nThe company produces an extensive range of pharmaceutical dosage forms across multiple therapeutic classes. Guided by a team of skilled experts, Hayat is committed to delivering safe, effective medicines while upholding core values of social responsibility, sustainability, and community engagement.\n\nIn addition to enhancing our domestic operations, we have made a strategic investment in an overseas manufacturing plant built to US FDA standards.",
+ "about_ar": [
+  "تأسست صناعات الحياة الدوائية عام 1994 وأثبتت نفسها مزوّدًا رائدًا لحلول رعاية صحية عالية الجودة وبأسعار معقولة. وبقوة عاملة متفانية من المتخصصين، تشغّل الحياة منشأة تصنيع حديثة تلبّي أعلى معايير التصنيع الجيد cGMP.\n\nتنتج الشركة مجموعة واسعة من الأشكال الصيدلانية في فئات علاجية متعددة. وبقيادة فريق من الخبراء المهرة، تلتزم الحياة بتقديم أدوية آمنة وفعّالة مع التمسك بقيم أساسية هي المسؤولية الاجتماعية والاستدامة والانخراط في المجتمع.\n\nوإضافة إلى تطوير أعمالنا المحلية، استثمرنا استثمارًا استراتيجيًا في مصنع تصنيع خارج البلاد مبني وفق معايير إدارة الغذاء والدواء الأمريكية."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "an extensive range of pharmaceutical dosage forms across multiple therapeutic classes",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "P.O. Box 1564 Amman 11118 Jordan",
+  "phone": [
+   "+962 6 416-2607"
+  ],
+  "email": [],
+  "site": "https://www.hayatpharma.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description",
+   "url": "https://www.hayatpharma.com"
+  },
+  {
+   "label_en": "About text and founding year",
+   "url": "https://www.hayatpharma.com/about"
+  },
+  {
+   "label_en": "Address and phone",
+   "url": "https://www.hayatpharma.com/contact-us"
+  },
+  {
+   "label_en": "Arabic company name (in the company's own Arabic notice on the homepage)",
+   "url": "https://www.hayatpharma.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The site publishes no email address (contact goes through a form), so email is empty. products_text is the site's own wording; the site does not list named products or therapeutic areas on the pages read.",
+ "products_text_ar": "مجموعة واسعة من الأشكال الصيدلانية في فئات علاجية متعددة."
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "minapharm-pharmaceuticals",
+ "name_en": "Minapharm Pharmaceuticals",
+ "name_ar": "مينافارم",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Minapharm has made its mission to provide patients in developing countries with easy access to innovative and high-quality medicines.",
+ "one_line_ar": "جعلت Minapharm مهمتها إتاحة وصول المرضى في الدول النامية بسهولة إلى أدوية مبتكرة وعالية الجودة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "القاهرة",
+ "founded": "1950s",
+ "sector_en": "Pharmaceutical and biopharmaceutical manufacturing",
+ "sector_ar": "تصنيع دوائي وصيدلاني حيوي",
+ "about_en": "Minapharm has made it its mission to provide patients in developing countries with easy access to innovative and high-quality medicines. Minapharm's expertise encompasses a wide range of medicines, from small molecules with advanced galenic formulation to more complex bioengineered proteins.\n\nMinapharm develops, manufactures and commercializes over 150 life-saving and life-enhancing products, ranging from small molecules to complex genetically engineered proteins. The company also offers an impressive portfolio of proprietary technologies used by the global biotech industry at large.\n\nMinapharm is the only gene-to-market company in Africa and the Middle East providing advanced proprietary technologies to the global biotech industry coupled with end-to-end manufacturing and commercialization expertise for many decades. Together with its global subsidiary MiGenTra GmbH, Minapharm has a core mission to satisfy the unmet medical needs of patients in Africa and the Middle East.",
+ "about_ar": [
+  "جعلت مينافارم رسالتها توفير وصول سهل للمرضى في الدول النامية إلى أدوية مبتكرة وعالية الجودة. وتشمل خبرة مينافارم مجموعة واسعة من الأدوية، من الجزيئات الصغيرة ذات الصياغات الجالينية المتقدمة إلى البروتينات المهندسة حيويًا الأكثر تعقيدًا.\n\nتطوّر مينافارم وتصنّع وتتاجر بأكثر من 150 منتجًا منقذًا للحياة ومحسّنًا لها، من الجزيئات الصغيرة إلى البروتينات المعقّدة المهندسة وراثيًا. وتقدّم الشركة أيضًا محفظة لافتة من التقنيات المملوكة تستخدمها صناعة التكنولوجيا الحيوية العالمية على نطاق واسع.\n\nمينافارم هي الشركة الوحيدة في أفريقيا والشرق الأوسط التي تعمل من الجين إلى السوق، وتقدّم تقنيات مملوكة متقدمة لصناعة التكنولوجيا الحيوية العالمية إلى جانب خبرة في التصنيع والتسويق من البداية إلى النهاية على مدى عقود."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "El-Bardissi St. 2T Takseem Asmaa Fahmy St. Heliopolis, Cairo, Egypt; second site: Mina Street, 3rd Industrial Zone A2, 10th of Ramadan City - Egypt",
+  "phone": [
+   "(+20) 2414-3170",
+   "(+20) 2414-3179",
+   "(+20) 554-412157",
+   "(+20) 554-413109"
+  ],
+  "email": [],
+  "site": "https://www.minapharm.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, products_text",
+   "url": "https://www.minapharm.com"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, city_en, country_en",
+   "url": "https://www.minapharm.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "No email address is printed on the site and no contact page URL could be loaded (contact, contact-us, contact-us/, en/contact-us and about all return not found), so contact.email is empty. No founding year is printed on the homepage, so founded is empty."
+}

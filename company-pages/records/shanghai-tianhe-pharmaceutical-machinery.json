@@ -1,0 +1,76 @@
+{
+ "slug": "shanghai-tianhe-pharmaceutical-machinery",
+ "name_en": "Shanghai Tianhe Pharmaceutical Machinery",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Shanghai Tianhe Pharmaceutical Machinery Co., Ltd. specializes in pharmaceutical machinery production, new product development and import and export trade.",
+ "one_line_ar": "تتخصص Shanghai Tianhe Pharmaceutical Machinery Co., Ltd. في إنتاج آلات الأدوية وتطوير منتجات جديدة وتجارة الاستيراد والتصدير.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "China",
+ "country_ar": "الصين",
+ "country_code": "CN",
+ "city_en": "Shanghai",
+ "city_ar": "شنغهاي",
+ "founded": "",
+ "sector_en": "Pharmaceutical machinery and pharmaceutical packaging equipment.",
+ "sector_ar": "ماكينات دوائية ومعدات تعبئة دوائية.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Tablet presses, including three-layer tablet presses.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "http://en.sthpm.com",
+  "domain_hint": "en.sthpm.com",
+  "phone": [
+   "021-59431285"
+  ],
+  "email": [
+   "info@sthpm.com",
+   "yaoji_tianhe@126.com"
+  ],
+  "address_en": "Chenjia Town, Chongming, Shanghai, China",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "http://en.sthpm.com"
+  },
+  {
+   "label_en": "Sector and products",
+   "url": "http://en.sthpm.com"
+  },
+  {
+   "label_en": "Address",
+   "url": "http://en.sthpm.com"
+  },
+  {
+   "label_en": "Phone",
+   "url": "http://en.sthpm.com"
+  },
+  {
+   "label_en": "Email",
+   "url": "http://en.sthpm.com"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site says it is the former Shanghai First Pharmaceutical Machinery Factory East China Sea Branch, restructured in 2000, and that it has a history of more than thirty years; no clean founding year is stated, so founded is empty. The /contact page returns HTTP 403 to crawlers; contact details come from the homepage footer. | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "products_text_ar": "مكابس أقراص، ومنها مكابس الأقراص ثلاثية الطبقات."
+}

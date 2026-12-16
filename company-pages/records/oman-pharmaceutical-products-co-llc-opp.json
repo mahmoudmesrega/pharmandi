@@ -1,0 +1,79 @@
+{
+ "slug": "oman-pharmaceutical-products-co-llc-opp",
+ "name_en": "Oman Pharmaceutical Products Co. LLC (OPP)",
+ "name_ar": "الشركة العمانية لمستحضرات الصيدلة ش.م. م",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "OPP was established in 2001 and today we are a fully integrated, global healthcare provider with strengths all along the pharmaceutical value chain.",
+ "one_line_ar": "تأسست OPP في 2001، ونحن اليوم مزوّد رعاية صحية عالمي متكامل بقدرات على امتداد سلسلة القيمة الدوائية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Oman",
+ "country_ar": "عُمان",
+ "country_code": "OM",
+ "city_en": "Seeb",
+ "city_ar": "السيب",
+ "founded": "2001",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "Oman Pharmaceutical Products Co. LLC (OPP) was born out of Late Mr Ajit Hamlai's vision to develop and promote local expertise in pharmaceutical industry in Oman. With the mission of Quality medicines, Health & well-being of people & environment, OPP was established in 2001 and today we are a fully integrated, global healthcare provider with strengths all along the pharmaceutical value chain.\n\nOur manufacturing facility is approved by Key Regulatory Authorities like US-FDA, MHRA-UK, TGA-Australia, GCC-DR, ANVISA-Brazil and many more. We have strong research and development capabilities which enhances our product portfolio.\n\nWe are amongst the fastest growing company in GCC. We manufacture and market high-quality branded generics in more than 40 countries across the globe consisting of Regulated markets like USA, EU; Semi-Regulated markets like KSA, UAE, Jordan and Non-Regulated markets like Ivory Coast, Nigeria, Yemen.",
+ "about_ar": [
+  "انطلقت شركة المنتجات الدوائية العمانية (OPP) من رؤية المرحوم السيد أجيت هاملاي لتطوير وتعزيز الخبرة المحلية في الصناعة الدوائية في عمان. وبرسالة هي أدوية عالية الجودة وصحة وعافية للناس والبيئة، تأسست OPP عام 2001، ونحن اليوم مزوّد رعاية صحية عالمي متكامل بقوة على امتداد سلسلة قيمة الدواء.\n\nمنشأتنا التصنيعية معتمدة من جهات تنظيمية رئيسية مثل FDA الأمريكية وMHRA البريطانية وTGA الأسترالية وGCC-DR وANVISA البرازيلية وغيرها. ولدينا قدرات قوية في البحث والتطوير تعزّز محفظة منتجاتنا.\n\nنحن من أسرع الشركات نموًا في دول مجلس التعاون الخليجي. ونصنّع ونسوّق أدوية جنيسة عالية الجودة بعلامات تجارية في أكثر من 40 دولة حول العالم، منها أسواق منظّمة."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "P.O. Box 1885, P.C. 111 Seeb, Sultanate of Oman",
+  "phone": [
+   "+968 22350000",
+   "+968 24502297"
+  ],
+  "email": [
+   "info@omanpharma.com"
+  ],
+  "site": "https://www.omanpharma.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, founded",
+   "url": "http://www.omanpharma.com/about-us/evolution/"
+  },
+  {
+   "label_en": "products_text",
+   "url": "http://www.omanpharma.com/products/prescription-products/"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email, city_en, country_en",
+   "url": "https://www.omanpharma.com"
+  },
+  {
+   "label_en": "name_ar (Arabic footer of the site)",
+   "url": "https://www.omanpharma.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "City not stated on the pages fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The homepage itself is almost empty, so the about and product text comes from the evolution and prescription-products pages. The Arabic name is the one printed in the site's Arabic footer.",
+ "assets": {
+  "photo": {
+   "file": "companies/oman-pharmaceutical-products-co-llc-opp-photo.webp",
+   "src": "http://www.omanpharma.com/wp-content/themes/omanpharma/images/slide_01.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

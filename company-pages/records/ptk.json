@@ -1,0 +1,84 @@
+{
+ "slug": "ptk",
+ "name_en": "PTK",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "PTK provides specialist knowledge and experience of efficient and high-speed tablet production.",
+ "one_line_ar": "تقدّم PTK معرفة وخبرة متخصصة في إنتاج الأقراص بكفاءة وسرعة عالية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "South Korea",
+ "country_ar": "كوريا الجنوبية",
+ "country_code": "KR",
+ "city_en": "Gimpo-si",
+ "city_ar": "غيمبو",
+ "founded": "",
+ "sector_en": "Solid dosage machinery for the pharmaceutical industry.",
+ "sector_ar": "ماكينات الأشكال الصلبة للصناعة الدوائية.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Tablet press, tablet coater and high shear mixer; complete line of solid dosage machinery.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.ptk4u.com/en",
+  "domain_hint": "ptk4u.com/en",
+  "phone": [
+   "+82-31-987-2300"
+  ],
+  "email": [
+   "sales@ptk4u.com",
+   "cs@ptk4u.com"
+  ],
+  "address_en": "50, Hwanggeum-ro 89beon-gil, Yangchon-eup, Gimpo-si, Gyeonggi-do, Korea",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.ptk4u.com/en"
+  },
+  {
+   "label_en": "Sector and products",
+   "url": "https://www.ptk4u.com/en"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.ptk4u.com/en/page/14"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.ptk4u.com/en/page/14"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.ptk4u.com/en/page/14"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No founding year stated on the English pages checked; the site has a company history timeline without a clear founding year in English. | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/ptk-logo.webp",
+   "src": "https://www.ptk4u.com/en/theme/responsive_ptk/include/img/top_logo_c.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "مكبس أقراص، وماكينة تغليف أقراص، وخلّاط عالي القص؛ وخط كامل لماكينات الأشكال الصلبة."
+}

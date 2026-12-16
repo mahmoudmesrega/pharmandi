@@ -1,0 +1,85 @@
+{
+ "slug": "state-company-for-drug-industries-and-medical-appliances-sdi",
+ "name_en": "State Company for Drug Industries and Medical Appliances (SDI)",
+ "name_ar": "الشركة العامة لصناعة الأدوية والمستلزمات الطبية / سامراء",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "The company is the largest local source for providing human medicines to international specifications, and it seeks to continue its growth path to become one of the most prominent pharmaceutical companies in the region.",
+ "one_line_ar": "الشركة أكبر مصدر محلي لتوفير أدوية بشرية بمواصفات دولية، وتسعى إلى مواصلة مسار نموها لتصبح من أبرز شركات الأدوية في المنطقة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Iraq",
+ "country_ar": "العراق",
+ "country_code": "IQ",
+ "city_en": "Samarra",
+ "city_ar": "سامراء",
+ "founded": "1965",
+ "sector_en": "Pharmaceutical manufacturing (state-owned)",
+ "sector_ar": "تصنيع الأدوية (مملوكة للدولة)",
+ "about_en": "The company is considered the best and largest local source for providing human medicines to international specifications, and it seeks to continue its growth path to become one of the most prominent pharmaceutical companies in the region. The company's headquarters is located in Samarra, 50 km south of the centre of Salah al-Din governorate and 120 km north of Baghdad, next to the famous Malwiya minaret, on an area of buildings and sheds of about 70,000 square metres, with the plant area about 520,000 square metres.\n\nThe State Company for Drug Industries (SDI) was established in 1965 under a contract with the former Soviet Union for technical and economic cooperation; work on establishing the company continued from 1965 until 1969, and actual operation of the plant began in 1970. It was merged with the Nineveh Drug Company by Cabinet decision No. 360 of 2015.\n\nThe company relies on the modern pharmacopoeial specifications (USP and BP) and obtained ISO 9001-2008 at the end of 2013, renewed to ISO 9001-2015 in 2019.",
+ "about_ar": [
+  "تُعد الشركة أفضل وأكبر مصدر محلي لتوفير الأدوية البشرية بمواصفات دولية، وتسعى إلى مواصلة مسار نموها لتصبح من أبرز الشركات الدوائية في المنطقة. ويقع مقر الشركة في سامراء، 50 كم جنوب مركز محافظة صلاح الدين و120 كم شمال بغداد، بجوار ملوية سامراء الشهيرة، على مساحة أبنية ومظلات تبلغ نحو 70,000 متر مربع، ومساحة المصنع نحو 520,000 متر مربع.\n\nتأسست الشركة العامة لصناعة الأدوية عام 1965 بعقد مع الاتحاد السوفيتي السابق للتعاون الفني والاقتصادي؛ واستمر العمل على إنشاء الشركة من 1965 حتى 1969، وبدأ التشغيل الفعلي للمصنع عام 1970."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Samarra city, Salah al-Din Governorate, Iraq (50 km south of the governorate centre, 120 km north of Baghdad)",
+  "phone": [
+   "5599"
+  ],
+  "email": [
+   "sdi.comp@industry.gov.iq"
+  ],
+  "site": "https://sdi.industry.gov.iq"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, founded, products_text",
+   "url": "https://sdi.industry.gov.iq/about?lang=ar"
+  },
+  {
+   "label_en": "contact.address_en, city_en, country_en",
+   "url": "https://sdi.industry.gov.iq/about?lang=ar"
+  },
+  {
+   "label_en": "contact.email, contact.phone (5599 guidance service)",
+   "url": "https://sdi.industry.gov.iq/contact?lang=ar"
+  },
+  {
+   "label_en": "name_ar",
+   "url": "https://sdi.industry.gov.iq"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Arabic-first government company site; the English name is the site's own page title rendering. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording | source check: left thin: the one-liner does not match the site's own words (0% verbatim)",
+ "_tier": "thin-needs-fill",
+ "_has_contact": true,
+ "source_language": "ar",
+ "one_line_original": "تعتبر الشركة افضل واكبر مصدر محلي لتوفير الأدوية البشرية وبمواصفات عالمية ، وتسعى الشركة إلى الاستمرار في مسيرة النمو إلى أن تصبح إحدى ابرز الشركات الدوائية في المنطقة.",
+ "notes": "Arabic-only site; one_line_en and about_en are translations and the original one_line is kept. No street address is printed, only the location description, so address_en carries that. 5599 is the printed guidance-service hotline. The contact page lists departmental emails (general manager office, commercial, planning); sdi.comp@industry.gov.iq is the central one.",
+ "_needs_fill": true,
+ "assets": {
+  "logo": {
+   "file": "companies/state-company-for-drug-industries-and-medical-appliances-sdi-logo.webp",
+   "src": "https://sdi.industry.gov.iq/assets/images/logo/logo.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/state-company-for-drug-industries-and-medical-appliances-sdi-photo.webp",
+   "src": "https://sdi.industry.gov.iq/assets/images/intro/slide_2.jpeg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

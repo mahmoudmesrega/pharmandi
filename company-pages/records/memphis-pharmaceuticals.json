@@ -1,0 +1,74 @@
+{
+ "slug": "memphis-pharmaceuticals",
+ "name_en": "Memphis Pharmaceuticals",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Since its establishment in 1940, our company has been one of the oldest and most important pharmaceutical and chemical companies in the Middle East.",
+ "one_line_ar": "منذ تأسيسها في 1940، كانت شركتنا واحدة من أقدم وأهم شركات الأدوية والكيماويات في الشرق الأوسط.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "القاهرة",
+ "founded": "1940",
+ "sector_en": "Pharmaceutical and chemical manufacturing",
+ "sector_ar": "تصنيع دوائي وكيميائي",
+ "about_en": "Since its establishment in 1940, our company has been one of the oldest and most important pharmaceutical and chemical companies in the Middle East. It is a subsidiary of the Egyptian Holding Company for Pharmaceuticals and has maintained its commitment to excellence in producing high-quality pharmaceutical products.\n\nOur company owns a wide network of scientific centers and sales offices across Egypt, ensuring comprehensive coverage of our services and the distribution of our products. The company's network extends beyond Egypt through a group of international agents in many countries. This network includes the wide distribution of the company's products across the Middle East and Africa.\n\nOur company has distinguished itself by focusing on the development of a wide range of specialized pharmaceutical products that meet the needs of both local and international markets.",
+ "about_ar": [
+  "منذ تأسيسها عام 1940، كانت شركتنا من أقدم وأهم الشركات الدوائية والكيميائية في الشرق الأوسط. وهي شركة تابعة للشركة القابضة المصرية للأدوية، وحافظت على التزامها بالتميّز في إنتاج منتجات دوائية عالية الجودة.\n\nتمتلك شركتنا شبكة واسعة من المراكز العلمية ومكاتب البيع في أنحاء مصر، بما يضمن تغطية شاملة لخدماتنا وتوزيع منتجاتنا. وتمتد شبكة الشركة خارج مصر عبر مجموعة من الوكلاء الدوليين في دول كثيرة. وتشمل هذه الشبكة توزيع منتجات الشركة على نطاق واسع في الشرق الأوسط وأفريقيا.\n\nوميّزت شركتنا نفسها بالتركيز على تطوير مجموعة واسعة من المنتجات الدوائية المتخصصة التي تلبّي احتياجات الأسواق المحلية والدولية."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "8 El Sawah Street – El Amiriya, Cairo, Egypt",
+  "phone": [
+   "202-22843523"
+  ],
+  "email": [
+   "memphis@memphis.com.eg"
+  ],
+  "site": "https://www.memphis.com.eg"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, founded, contact.address_en, contact.phone, contact.email, city_en, country_en",
+   "url": "https://www.memphis.com.eg"
+  },
+  {
+   "label_en": "sector_en",
+   "url": "https://www.memphis.com.eg"
+  },
+  {
+   "label_en": "products_text",
+   "url": "https://www.memphis.com.eg/Products/ByTherapeutic?type=1"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: one-liner and founding year rewritten from the home page sentence; the product catalogue is a list of product names, so no product line",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The homepage counter block shows '+145 products', '+15 production lines', '+1200 team', '+84 years in healthcare'. The products page for human products prints the same heading for the veterinary list, so the product names are quoted exactly as the site shows them.",
+ "assets": {
+  "logo": {
+   "file": "companies/memphis-pharmaceuticals-logo.webp",
+   "src": "https://www.memphis.com.eg/assets/Templates/Assets/logoEn.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

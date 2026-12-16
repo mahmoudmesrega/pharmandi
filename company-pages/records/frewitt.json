@@ -1,0 +1,72 @@
+{
+ "slug": "frewitt",
+ "name_en": "Frewitt",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Since 1946, Frewitt Ltd. has been at the forefront in the development of dry and wet milling processes, as well as the manufacturing of premium quality mills for renowned, industry-leading clientele active in the pharmaceutical, fine chemical and food sectors.",
+ "one_line_ar": "منذ 1946، كانت Frewitt Ltd. في الطليعة في تطوير عمليات الطحن الجاف والرطب، وفي تصنيع مطاحن عالية الجودة لعملاء مرموقين من روّاد الصناعة في قطاعات الأدوية والكيماويات الدقيقة والأغذية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Switzerland",
+ "country_ar": "سويسرا",
+ "country_code": "CH",
+ "city_en": "Granges-Paccot",
+ "city_ar": "غرانج-باكو",
+ "founded": "1946",
+ "sector_en": "Milling and powder processing: development of dry and wet milling processes and manufacturing of mills",
+ "sector_ar": "الطحن ومعالجة المساحيق: تطوير عمليات الطحن الجاف والرطب وتصنيع المطاحن",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.frewitt.com",
+  "domain_hint": "frewitt.com",
+  "phone": [
+   "+41 26 460 74 00"
+  ],
+  "email": [
+   "info@frewitt.com"
+  ],
+  "address_en": "Route du Coteau 7, 1763 Granges-Paccot, Switzerland",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About us: 'Since 1946, Frewitt Ltd.' and product range",
+   "label_ar": "",
+   "url": "https://frewitt.com/en/about-us/"
+  },
+  {
+   "label_en": "Impressum: address, phone, email",
+   "label_ar": "",
+   "url": "https://frewitt.com/en/impressum/"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "country: address printed on frewitt.com | product list removed: the machine names in the batch were not on the pages read",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/frewitt-logo.webp",
+   "src": "https://frewitt.com/media/rplbq4pu/frewitt_blanc.png?format=webp&amp;width=500",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

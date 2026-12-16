@@ -1,0 +1,87 @@
+{
+ "slug": "changzhou-shinma-drying-engineering",
+ "name_en": "Changzhou Shinma Drying Engineering",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Shinma Drying Engineering Co., Ltd. integrates research and development (R&D), design, production, sales, engineering installation, and technical services into its operations.",
+ "one_line_ar": "تدمج Shinma Drying Engineering Co., Ltd. البحث والتطوير والتصميم والإنتاج والمبيعات وتركيب المعدات والخدمات الفنية في أعمالها.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "China",
+ "country_ar": "الصين",
+ "country_code": "CN",
+ "city_en": "Changzhou",
+ "city_ar": "تشانغتشو",
+ "founded": "2014",
+ "sector_en": "Drying engineering technology: a fluid bed dryer machine manufacturer delivering drying solutions for the pharmaceutical, food, and chemical industries",
+ "sector_ar": "تقنية هندسة التجفيف: مصنّع ماكينات تجفيف بالطبقة المميعة يقدّم حلول تجفيف لصناعات الأدوية والأغذية والكيماويات",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.shinmadryer.com",
+  "domain_hint": "shinmadryer.com/Fluid-Bed-Dryer.html",
+  "phone": [
+   "0086-519-89896111"
+  ],
+  "email": [
+   "xm01@shinmadrying.com"
+  ],
+  "address_en": "No. 55 Wenjing Road, Jintan District, Changzhou City, Jiangsu Province, China",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About us: company description",
+   "label_ar": "",
+   "url": "https://www.shinmadryer.com/aboutus.html"
+  },
+  {
+   "label_en": "About us: 'Quality, innovation and reliability since 2014'",
+   "label_ar": "",
+   "url": "https://www.shinmadryer.com/aboutus.html"
+  },
+  {
+   "label_en": "Contact us: telephone, email, address",
+   "label_ar": "",
+   "url": "https://www.shinmadryer.com/contactus.html"
+  },
+  {
+   "label_en": "Product range",
+   "label_ar": "",
+   "url": "https://www.shinmadryer.com/Fluid-Bed-Dryer.html"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "country: from the company name and the site; no address on the page read | product list removed: the machine names in the batch were not on the pages read",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/changzhou-shinma-drying-engineering-logo.webp",
+   "src": "https://www.shinmadryer.com/pcuploadfiles/128.1.164.122/webid2436/Mod/202506/683eb1a54c7db.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/changzhou-shinma-drying-engineering-photo.webp",
+   "src": "https://www.shinmadryer.com/uploadfiles/128.1.164.122/webid2436/banner/202506/6861f19eb89f1.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

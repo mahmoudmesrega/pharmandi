@@ -1,0 +1,104 @@
+{
+ "slug": "sanofi-egypt",
+ "name_en": "Sanofi Egypt",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "For more than six decades, Sanofi has been contributing to the health and well-being of people in Egypt.",
+ "one_line_ar": "على مدى أكثر من ستة عقود، تساهم Sanofi في صحة ورفاه الناس في مصر.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "القاهرة",
+ "founded": "1961",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [
+  "Sanofi Egypt was established in 1961 and states that it continues to strengthen its long-term commitment to the country through sustained investments that support healthcare, innovation and economic growth.",
+  "The Egyptian portfolio spans vaccines, rare diseases, rare blood disorders, diabetes, oncology, immunology, neurology, cardiovascular diseases, dyslipidemia, asthma, allergy, and solid organ and bone marrow transplantation.",
+  "The manufacturing site is certified to ISO 14001, ISO 45001 and ISO 50001."
+ ],
+ "about_ar": [
+  "تأسست سانوفي مصر عام 1961، وتؤكد أنها تواصل تعزيز التزامها الطويل المدى تجاه البلد باستثمارات مستمرة تدعم الرعاية الصحية والابتكار والنمو الاقتصادي.",
+  "تشمل محفظة سانوفي في مصر اللقاحات، والأمراض النادرة، واضطرابات الدم النادرة، والسكري، والأورام، والمناعة، والأعصاب، وأمراض القلب والأوعية، واضطراب دهون الدم، والربو، والحساسية، وزراعة الأعضاء الصلبة ونخاع العظم.",
+  "موقع التصنيع معتمد وفق ISO 14001 وISO 45001 وISO 50001."
+ ],
+ "facts": [
+  {
+   "label_en": "Established",
+   "label_ar": "تأسست",
+   "value": "1961"
+  },
+  {
+   "label_en": "Hotline",
+   "label_ar": "الخط الساخن",
+   "value": "16605"
+  }
+ ],
+ "capability": {
+  "title_en": "Certification",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [
+   "ISO 14001",
+   "ISO 45001",
+   "ISO 50001"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "Medicines and vaccines across vaccines, rare diseases, rare blood disorders, diabetes, oncology, immunology, neurology, cardiovascular diseases, dyslipidemia, asthma, allergy, and transplantation.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.sanofi.com.eg",
+  "domain_hint": "sanofi.com.eg",
+  "phone": [
+   {
+    "label_en": "Hotline",
+    "label_ar": "",
+    "value": "16605"
+   }
+  ],
+  "email": [],
+  "address_en": "El Massaneh St., Zeitoun, Cairo, Egypt, P.O. Box 1486",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Sanofi Egypt",
+   "label_ar": "",
+   "url": "https://www.sanofi.com.eg"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/sanofi-egypt-logo.webp",
+   "src": "https://www.sanofi.com/icons/favicon-180x180.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/sanofi-egypt-photo.webp",
+   "src": "https://www.sanofi.com/optim/countries/egypt/images/sanofi-egypt-aboutus-ourlegacyfootprint_20231212072625.jpg?size=large",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "أدوية ولقاحات في اللقاحات، والأمراض النادرة، واضطرابات الدم النادرة، والسكري، والأورام، والمناعة، والأعصاب، وأمراض القلب والأوعية، واضطراب دهون الدم، والربو، والحساسية، وزراعة الأعضاء."
+}

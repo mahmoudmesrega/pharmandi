@@ -1,0 +1,82 @@
+{
+ "slug": "delta-pharma",
+ "name_en": "Delta Pharma",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Established in 1997 and acquired by Al Ritaj Holding in 2008, Delta Pharma has grown into a leading pharmaceutical manufacturer in Egypt and the MENA region.",
+ "one_line_ar": "تأسست في 1997 واستحوذت عليها Al Ritaj Holding في 2008، ونمت Delta Pharma لتصبح مصنّعًا دوائيًا رائدًا في مصر ومنطقة الشرق الأوسط وشمال أفريقيا.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "القاهرة",
+ "founded": "1997",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "Founded in 1997, Delta Pharma is a trusted pharmaceutical company offering high-quality medicines through a diverse portfolio of 50+ brands, expanding its impact locally and regionally through excellence in manufacturing and care.\n\nWith a diverse portfolio of 50+ brands and over 100 SKUs, we produce high-quality medicines at our world-class facility in 10th of Ramadan City. Our commitment to quality, innovation, and patient well-being drives every stage of our operation. With an annual production capacity exceeding 50 million units, we continue to expand our impact across 14+ countries, reinforcing our role as a trusted global healthcare partner.\n\nOUR VISION\nTo be a leading, high-quality branded generic pharmaceutical company distinguished by excellence, meeting the diverse needs of our customers, and creating meaningful value for our stakeholders and community.",
+ "about_ar": [
+  "تأسست دلتا فارما عام 1997، وهي شركة دوائية موثوقة تقدّم أدوية عالية الجودة عبر محفظة متنوعة تضم أكثر من 50 علامة تجارية، وتوسّع أثرها محليًا وإقليميًا من خلال التميّز في التصنيع والرعاية.\n\nبمحفظة متنوعة تضم أكثر من 50 علامة تجارية وأكثر من 100 صنف، ننتج أدوية عالية الجودة في منشأتنا عالمية المستوى بمدينة العاشر من رمضان. والتزامنا بالجودة والابتكار ورفاهية المريض يقود كل مرحلة من عملنا. وبطاقة إنتاج سنوية تتجاوز 50 مليون وحدة، نواصل توسيع أثرنا في أكثر من 14 دولة، بما يعزّز دورنا كشريك موثوق في الرعاية الصحية عالميًا.\n\nرؤيتنا\nأن نكون شركة دوائية رائدة عالية الجودة في الأدوية الجنيسة ذات العلامات التجارية، متميّزة بالتميّز، تلبّي الاحتياجات المتنوعة لعملائنا، وتخلق قيمة معتبرة لأصحاب المصلحة والمجتمع."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "28 Abd El-Salam Farid, Almazah, Heliopolis, Cairo Governorate P.O. Box:2456",
+  "phone": [
+   "(+202) 24179962"
+  ],
+  "email": [
+   "info@dp.eg",
+   "bd@dp.eg"
+  ],
+  "site": "https://deltapharma.eg"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description and founding year",
+   "url": "https://deltapharma.eg"
+  },
+  {
+   "label_en": "About text and vision",
+   "url": "https://deltapharma.eg/who-we-are/"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://deltapharma.eg"
+  },
+  {
+   "label_en": "Office address, phone and email",
+   "url": "https://deltapharma.eg/lets-connect/"
+  },
+  {
+   "label_en": "Factory address",
+   "url": "https://deltapharma.eg/lets-connect/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "City and address are the Cairo head office; the factory is in Industrial Zone B4, 10th of Ramadan City, Cairo, Egypt. Site hygiene flag: deltapharma.eg/sitemap.xml serves a link to an unrelated gambling domain (tr.jojobetresmi.icu) rather than a sitemap, which suggests a compromised or misconfigured sitemap; the pages themselves look genuine. No Arabic company name is printed.",
+ "assets": {
+  "logo": {
+   "file": "companies/delta-pharma-logo.svg",
+   "src": "https://deltapharma.eg/wp-content/uploads/2026/02/logo.svg",
+   "fmt": "svg"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

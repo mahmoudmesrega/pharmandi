@@ -1,0 +1,104 @@
+{
+ "slug": "aurobindo-pharma",
+ "name_en": "Aurobindo Pharma",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Aurobindo Pharma Ltd. is committed to making a difference in the lives of millions of people by making medicines affordable and accessible for them across the globe.",
+ "one_line_ar": "تلتزم Aurobindo Pharma Ltd. بإحداث فرق في حياة الملايين من الناس عبر جعل الأدوية في متناولهم ومتاحة لهم في أنحاء العالم.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "Hyderabad",
+ "city_ar": "حيدر أباد",
+ "founded": "1986",
+ "sector_en": "Develops, manufactures and commercializes a wide range of generic pharmaceuticals, active pharmaceutical ingredients (API) and injectables globally in over 150 countries.",
+ "sector_ar": "تطوّر وتصنّع وتتاجر بمجموعة واسعة من الأدوية الجنيسة والمواد الفعالة والحقن عالميًا في أكثر من 150 دولة.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Generic pharmaceuticals, active pharmaceutical ingredients (APIs), injectables and biosimilars (biosimilar programmes focused on oncology and immunology).",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.aurobindo.com",
+  "domain_hint": "",
+  "phone": [
+   "+91 (40) 6672 1200"
+  ],
+  "email": [
+   "info@aurobindo.com"
+  ],
+  "address_en": "Registered Office: Aurobindo Pharma Limited, Plot no. 2, Maitrivihar, Ameerpet, Hyderabad-500038, Telangana, India",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.aurobindo.com/"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://www.aurobindo.com/about-us/about-aurobindo"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.aurobindo.com/about-us/about-aurobindo"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.aurobindo.com/about-us/about-aurobindo"
+  },
+  {
+   "label_en": "City",
+   "url": "https://www.aurobindo.com/about-us/about-aurobindo"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.aurobindo.com/contact-us"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.aurobindo.com/contact-us"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.aurobindo.com/contact-us"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://www.aurobindo.com/"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/aurobindo-pharma-logo.webp",
+   "src": "https://www.aurobindo.com/images/footprint1/curateq-logo.webp",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/aurobindo-pharma-photo.webp",
+   "src": "https://www.aurobindo.com/images/banner/banner_6.webp",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "أدوية جنيسة، ومواد فعالة (APIs)، وحقن، ومستحضرات حيوية مماثلة (برامج مستحضرات حيوية مماثلة تركّز على الأورام والمناعة)."
+}

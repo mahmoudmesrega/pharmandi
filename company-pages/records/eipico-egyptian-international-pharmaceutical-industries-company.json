@@ -1,0 +1,79 @@
+{
+ "slug": "eipico-egyptian-international-pharmaceutical-industries-company",
+ "name_en": "EIPICO (Egyptian International Pharmaceutical Industries Company)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "EIPICO started production in 1985 as the Leading Company in Egypt and in the Middle East and North Africa (MENA) Region, to produce pharmaceutical products according to Good Manufacturing Practice (G.M.P.) regulations, with the aim of providing local and international markets with high-quality products at affordable prices.",
+ "one_line_ar": "بدأت EIPICO الإنتاج في 1985 كشركة رائدة في مصر وفي منطقة الشرق الأوسط وشمال أفريقيا، لإنتاج مستحضرات دوائية وفقًا لاشتراطات التصنيع الجيد (G.M.P.)، بهدف تزويد الأسواق المحلية والعالمية بمنتجات عالية الجودة بأسعار في المتناول.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Tenth of Ramadan City",
+ "city_ar": "العاشر من رمضان",
+ "founded": "1980",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "EIPICO is unique with its 9 Sterile Products Areas, which are the Largest and the Most Advanced, in Egypt and in the Middle East and North Africa (MENA) Region. EIPICO has the First Biotechnology and Genetic Engineering Research Center in Egypt manufacturing biopharmaceutical products.\n\nEIPICO manufactures More than 400 Pharmaceutical Products covering 25 Therapeutic Groups. EIPICO is currently the Major Provider of Antibiotics, Lyophilized Products and Spansule Capsules, to the Egyptian market. EIPICO is ranked Number 1 in the Egyptian Ophthalmic Market, by Units.\n\nEIPICO is the Leading Company to Export Pharmaceutical Products. EIPICO currently exports its products to More than 74 Countries around the world, including European, African, Asian, Latin American and CIS (Commonwealth of Independent States) Countries, with 26% Market Share of Egypt’s Total Pharmaceutical Products' Exports.",
+ "about_ar": [
+  "تتميّز EIPICO بمناطقها التسع للمنتجات المعقّمة، وهي الأكبر والأكثر تقدمًا في مصر ومنطقة الشرق الأوسط وشمال أفريقيا. ولدى EIPICO أول مركز لأبحاث التكنولوجيا الحيوية والهندسة الوراثية في مصر لإنتاج المستحضرات الصيدلانية الحيوية.\n\nتنتج EIPICO أكثر من 400 منتج دوائي تغطي 25 مجموعة علاجية. وهي حاليًا المورّد الرئيسي للمضادات الحيوية والمنتجات المجفّدة بالتبريد وكبسولات سبانسول للسوق المصري. وتحتل EIPICO المرتبة الأولى في سوق أدوية العيون المصري بعدد الوحدات.\n\nEIPICO هي الشركة الرائدة في تصدير المنتجات الدوائية. وتصدّر حاليًا منتجاتها إلى أكثر من 74 دولة حول العالم، منها دول أوروبية وأفريقية وآسيوية وأمريكا اللاتينية ورابطة الدول المستقلة، بحصة سوقية 26% من إجمالي صادرات مصر من المنتجات الدوائية."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "More than 400 Pharmaceutical Products covering 25 Therapeutic Groups; Antibiotics, Lyophilized Products and Spansule Capsules; ophthalmic products",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "EIPICO, Tenth of Ramadan City - 1st Industrial Zone B1, Egypt.",
+  "phone": [
+   "+20554499199"
+  ],
+  "email": [
+   "eipico@eipico.com.eg"
+  ],
+  "site": "https://eipico.com.eg"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description",
+   "url": "https://eipico.com.eg/HTML.aspx?name=Eipico3_WhoWeAre"
+  },
+  {
+   "label_en": "About text and product range",
+   "url": "https://eipico.com.eg/HTML.aspx?name=Eipico3_WhoWeAre"
+  },
+  {
+   "label_en": "Founded year (established in 1980)",
+   "url": "https://eipico.com.eg/HTML.aspx?name=Eipico3_WhoWeAre"
+  },
+  {
+   "label_en": "Address, phone and email",
+   "url": "https://eipico.com.eg/CNTC2.aspx?name=Eipico3_ContactUs"
+  }
+ ],
+ "roles": [
+  "API supplier",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The site prints both 1980 (established) and 1985 (started production); 1980 is used for founded. No Arabic-language version of the site was reachable, so name_ar is empty.",
+ "assets": {
+  "logo": {
+   "file": "companies/eipico-egyptian-international-pharmaceutical-industries-company-logo.webp",
+   "src": "https://eipico.com.eg/DataImages/Master/HeaderMasterPage_LogoImageEipico3.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "أكثر من 400 منتج دوائي تغطي 25 مجموعة علاجية؛ المضادات الحيوية، والمنتجات المجفّدة بالتبريد، وكبسولات سبانسول؛ ومنتجات العيون."
+}

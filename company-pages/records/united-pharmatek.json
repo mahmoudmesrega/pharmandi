@@ -1,0 +1,77 @@
+{
+ "slug": "united-pharmatek",
+ "name_en": "United Pharmatek",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "United Pharmatek is specialized in supplying and custom manufacturing of high quality affordable processing, packaging, and laboratory equipment.",
+ "one_line_ar": "تتخصص United Pharmatek في توريد وتصنيع معدات معالجة وتغليف ومختبرات عالية الجودة وبأسعار ميسورة حسب الطلب.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "United States",
+ "country_ar": "الولايات المتحدة",
+ "country_code": "US",
+ "city_en": "Spring, TX",
+ "city_ar": "سبرينغ، تكساس",
+ "founded": "",
+ "sector_en": "Supplier and custom manufacturer of processing, packaging and laboratory equipment for the pharmaceutical, nutraceutical, cosmetic, food and chemical industries.",
+ "sector_ar": "مورّد ومصنّع حسب الطلب لمعدات المعالجة والتعبئة والمختبرات لصناعات الأدوية والمكمّلات ومستحضرات التجميل والأغذية والكيماويات.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Processing, packaging and laboratory equipment.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://unitedpharmatek.com",
+  "domain_hint": "unitedpharmatek.com",
+  "phone": [
+   "800.828.8770"
+  ],
+  "email": [],
+  "address_en": "21755 Interstate 45 North, Bldg. 6A, Spring, TX 77388, USA",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://unitedpharmatek.com"
+  },
+  {
+   "label_en": "Sector and products",
+   "url": "https://unitedpharmatek.com"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://unitedpharmatek.com/Contact.html"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://unitedpharmatek.com/Contact.html"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site says 'over two decades' in business but states no founding year. No email published, contact is a form. | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/united-pharmatek-logo.webp",
+   "src": "https://www.americares.org/globalassets/logo-color.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "معدات معالجة وتعبئة ومعدات مختبرات."
+}

@@ -1,0 +1,118 @@
+{
+ "slug": "utopia-pharmaceuticals",
+ "name_en": "Utopia Pharmaceuticals",
+ "name_ar": "يوتوبيا فارما",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Utopia Pharmaceutical is an Egyptian manufacturer based in 10th of Ramadan, Sharkia, with 80 products in its portfolio and 10 million packs produced monthly.",
+ "one_line_ar": "Utopia Pharmaceutical مصنّع مصري مقره العاشر من رمضان، الشرقية، ولديه 80 منتجًا في محفظته و10 ملايين عبوة تُنتج شهريًا.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "10th of Ramadan, Sharkia",
+ "city_ar": "العاشر من رمضان، الشرقية",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [
+  "Utopia's site reports 80 products in its portfolio, 100 in its pipeline, a team of more than 1,000 people, and 10 million packs produced monthly.",
+  "The company's plant is at Plot No. (2), Industrial Zone (A7), on the Cairo-Ismailia Road in 10th of Ramadan, Sharkia."
+ ],
+ "about_ar": [
+  "يذكر موقع يوتوبيا أن محفظتها تضم 80 منتجًا، وخط تطويرها 100 منتج، وفريقها أكثر من 1,000 شخص، وأنها تنتج 10 ملايين عبوة شهريًا.",
+  "مصنع الشركة في قطعة رقم (2)، المنطقة الصناعية (A7)، على طريق القاهرة الإسماعيلية بالعاشر من رمضان بالشرقية."
+ ],
+ "facts": [
+  {
+   "label_en": "Products in portfolio",
+   "label_ar": "منتجات في المحفظة",
+   "value": "80"
+  },
+  {
+   "label_en": "Products in pipeline",
+   "label_ar": "منتجات في خط التطوير",
+   "value": "100"
+  },
+  {
+   "label_en": "Team",
+   "label_ar": "الفريق",
+   "value": "1,000+"
+  },
+  {
+   "label_en": "Packs monthly",
+   "label_ar": "عبوة شهريًا",
+   "value": "10,000,000"
+  }
+ ],
+ "capability": {
+  "title_en": "",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.utopiapharma.com",
+  "domain_hint": "utopiapharma.com",
+  "phone": [
+   {
+    "label_en": "Phone",
+    "label_ar": "",
+    "value": "(+2) 055 4334283"
+   }
+  ],
+  "email": [
+   {
+    "label_en": "General",
+    "label_ar": "",
+    "value": "info@utopiapharma.com"
+   }
+  ],
+  "address_en": "Plot No. (2), Industrial Zone (A7), Cairo-Ismailia Road, 10th of Ramadan, Sharkia, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Home page",
+   "label_ar": "",
+   "url": "https://www.utopiapharma.com"
+  },
+  {
+   "label_en": "Contact us",
+   "label_ar": "",
+   "url": "https://www.utopiapharma.com/contact-us"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/utopia-pharmaceuticals-logo.webp",
+   "src": "https://www.utopiapharma.com/sites/default/files/Utopia%20logo-01.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/utopia-pharmaceuticals-photo.webp",
+   "src": "https://www.utopiapharma.com/sites/default/files/gallery/bf692ae9-e03e-4b45-81cf-cc4795546abc.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

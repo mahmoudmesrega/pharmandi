@@ -1,0 +1,81 @@
+{
+ "slug": "chiesi-farmaceutici",
+ "name_en": "Chiesi Farmaceutici",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Chiesi is driven by a deep passion to make life better for others.",
+ "one_line_ar": "تحرّك Chiesi شغف عميق بجعل حياة الآخرين أفضل.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Italy",
+ "country_ar": "إيطاليا",
+ "country_code": "IT",
+ "city_en": "Parma",
+ "city_ar": "بارما",
+ "founded": "1935",
+ "sector_en": "Family-owned, research focused biopharmaceutical group.",
+ "sector_ar": "مجموعة صيدلانية حيوية مملوكة لعائلة وتركّز على البحث.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Innovative treatments, currently focused on respiratory health, rare diseases, neonatology and specialty care.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.chiesi.com",
+  "domain_hint": "careers.chiesi.com",
+  "phone": [
+   "+39 0521 2791"
+  ],
+  "email": "mediarelations@chiesi.com",
+  "address_en": "Headquarters, Via Paradigna 131/A, 43122 Parma, Italy",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description and therapeutic focus",
+   "label_ar": "",
+   "url": "https://www.chiesi.com/en/about-us.html"
+  },
+  {
+   "label_en": "Founded 1935 and sector wording",
+   "label_ar": "",
+   "url": "https://www.chiesi.com/en/about-us/our-history.html"
+  },
+  {
+   "label_en": "Headquarters address, phone and media e-mail",
+   "label_ar": "",
+   "url": "https://www.chiesi.com/en/contacts.html"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "contact.site changed from careers.chiesi.com to the corporate site chiesi.com. The only published e-mail is media relations; name_ar empty (no Arabic on site).",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/chiesi-farmaceutici-logo.svg",
+   "src": "https://www.chiesi.com/content/dam/chiesi-corporate/shared/brand/logo-chiesi.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/chiesi-farmaceutici-photo.webp",
+   "src": "https://www.chiesi.com/adobe/dynamicmedia/deliver/dm-aid--38d620a9-1f7a-46fe-a628-6de8d4829269/our-purpose-homepage-hero-poster.webp?preferwebp=true&amp;width=1024&amp;quality=85",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ },
+ "products_text_ar": "علاجات مبتكرة، تركّز حاليًا على صحة الجهاز التنفسي، والأمراض النادرة، وحديثي الولادة، والرعاية المتخصصة."
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "anchor-mark",
+ "name_en": "Anchor Mark",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Anchor Mark Private Limited was first established in the name of Anchor Mark in 1980 with the objective of manufacturing and marketing machineries for the pharmaceutical, food, beverage and cosmetic industry.",
+ "one_line_ar": "تأسست Anchor Mark Private Limited أول مرة باسم Anchor Mark في 1980 بهدف تصنيع وتسويق آلات لصناعات الأدوية والأغذية والمشروبات ومستحضرات التجميل.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "Mumbai",
+ "city_ar": "مومباي",
+ "founded": "1980",
+ "sector_en": "Manufacturing and marketing machineries for the pharmaceutical, food, beverage and cosmetic industry",
+ "sector_ar": "تصنيع وتسويق ماكينات لصناعات الأدوية والأغذية والمشروبات ومستحضرات التجميل",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.anchormark.com",
+  "domain_hint": "anchormark.com",
+  "phone": [
+   "+91-22-40972000"
+  ],
+  "email": [
+   "marketing2@anchormark.com",
+   "exports@anchormark.com"
+  ],
+  "address_en": "Plot No. 101 A, Kandivili Co-Op. Ind Estate Ltd, Charkop, Kandivili (West), Mumbai 400067, India",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company profile: established 1980, objective of the company",
+   "label_ar": "",
+   "url": "https://www.anchormark.com/about-us/"
+  },
+  {
+   "label_en": "Contact page: registered office address, phone, email",
+   "label_ar": "",
+   "url": "https://www.anchormark.com/contact-us/"
+  },
+  {
+   "label_en": "Product range",
+   "label_ar": "",
+   "url": "https://www.anchormark.com/about-us/"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "country: phone and operations printed on anchormark.com are Indian | product list removed: the machine names in the batch were not on the pages read",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/anchor-mark-logo.webp",
+   "src": "https://www.anchormark.com/wp-content/uploads/2018/11/AnchorMark-logo-new.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/anchor-mark-photo.webp",
+   "src": "https://www.anchormark.com/wp-content/uploads/2019/11/hp-banner-encap-1.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "nerhadou-pharmaceuticals",
+ "name_en": "Nerhadou Pharmaceuticals",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "NERHADOU is Ranked among the top 50 leading corporates for 6 consecutive years out of 1200 Pharmaceutical Corporates in Egypt in terms of Market Share of Pharmaceutical Products' Domestic Sales (2019).",
+ "one_line_ar": "احتلّت NERHADOU مكانة بين أفضل 50 شركة من أصل 1200 شركة أدوية في مصر من حيث الحصة السوقية لمبيعات المنتجات الدوائية المحلية، وذلك لست سنوات متتالية (2019).",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "6th of October City",
+ "city_ar": "السادس من أكتوبر",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": "NERHADOU is ranked among the top 50 leading corporates for 6 consecutive years out of 1200 pharmaceutical corporates in Egypt in terms of market share of pharmaceutical products' domestic sales (2019). The site presents the company as 'House Of Innovation' with a 'State Of Art Manufacturing Facility'.\n\nIn 2016, NERHADOU established its own state of the art 15,000 m2 manufacturing facility in accordance with GMP designs, conforming with FDA and EMEA standards.",
+ "about_ar": [
+  "صُنّفت NERHADOU ضمن أفضل 50 شركة رائدة لست سنوات متتالية من بين 1200 شركة دوائية في مصر من حيث الحصة السوقية لمبيعات المنتجات الدوائية المحلية (2019). ويعرض الموقع الشركة باسم «بيت الابتكار» وبـ«منشأة تصنيع حديثة».\n\nوفي 2016 أنشأت NERHADOU منشأة تصنيع حديثة خاصة بها بمساحة 15,000 متر مربع، وفق تصاميم التصنيع الجيد ومطابقة لمعايير FDA وEMEA."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Areas no / 23,24,25 6th Industrial Zone Extension, 6th of October City, Giza, Egypt",
+  "phone": [
+   "(+202) 3824 3043",
+   "(+202) 3824 3180"
+  ],
+  "email": [
+   "head_office@nerhadou.com"
+  ],
+  "site": "http://www.nerhadou.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en",
+   "url": "http://www.nerhadou.com"
+  },
+  {
+   "label_en": "products_text",
+   "url": "http://www.nerhadou.com"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email, city_en, country_en",
+   "url": "http://www.nerhadou.com/Contacts.html"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No founding year on the site pages fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The only year printed is 2016, the plant's establishment, so founded is empty. The site also prints info@nerhadou.com and export@nerhadou.com; head_office@nerhadou.com is the one labelled as the head office contact."
+}

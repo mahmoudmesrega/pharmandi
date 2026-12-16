@@ -483,16 +483,26 @@ service cloud.firestore {
     // { name, verified:true } and nothing else; no worker and no script in the tree writes it
     // (enumerated 10 Dec 2026). The key whitelist admits exactly that pair, so a compromised admin
     // session cannot smuggle other fields in. Delete is unchanged.
+    // 16 Dec 2026, the badge tiers. One document per company holds one field, `badge`, with three
+    // states: absent (no badge), 'blue' (the claim queue's confirm granted it) and 'yellow' (the owner
+    // put it on by hand, on top of blue). Every writer here is an admin: the claim confirm, the admin
+    // blue toggle and the admin gold toggle all run in the admin panel, and no company account can
+    // reach this collection at all. Nothing a company does writes either tier - the card's own claim
+    // fields live on companyCards/{uid} and are refused this collection by the rules above.
+    // `verified` stays accepted so a document written before this change keeps working.
+    function okCompanyDoc(d) {
+      return d.name is string
+        && (!('verified' in d) || d.verified is bool)
+        && (!('badge' in d) || d.badge in ['blue', 'yellow']);
+    }
     match /companies/{key} {
       allow read: if true;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['name', 'verified'])
-        && request.resource.data.name is string
-        && request.resource.data.verified is bool;
+        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge'])
+        && okCompanyDoc(request.resource.data);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified'])
-        && request.resource.data.name is string
-        && request.resource.data.verified is bool;
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge'])
+        && okCompanyDoc(request.resource.data);
       allow delete: if isAdmin();
     }
 

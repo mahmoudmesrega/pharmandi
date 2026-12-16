@@ -1,0 +1,90 @@
+{
+ "slug": "hebei-jiheng",
+ "name_en": "Hebei Jiheng",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Hebei Jiheng Pharmaceutical Co., Ltd. has been building its plant since 1996 and has formed an industrial pattern of coordinated development of antipyretic-analgesic medicines, high-end vitamins, specialty API research and high-end formulation exports.",
+ "one_line_ar": "تبني Hebei Jiheng Pharmaceutical Co., Ltd. مصنعها منذ 1996، وشكّلت نمطًا صناعيًا يقوم على التنمية المنسّقة لأدوية خافضة للحرارة ومسكّنة للألم، وفيتامينات عالية الجودة، وبحث متخصص في المواد الفعالة، وتصدير مستحضرات عالية الجودة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "China",
+ "country_ar": "الصين",
+ "country_code": "CN",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "1996",
+ "sector_en": "Research, production and sale of antipyretic-analgesic APIs, high-end vitamins, specialty APIs and formulations, with granule products and chemical raw materials.",
+ "sector_ar": "بحث وإنتاج وبيع مواد فعالة خافضة للحرارة ومسكنة، وفيتامينات متقدمة، ومواد فعالة ومستحضرات متخصصة، مع منتجات حبيبية ومواد خام كيميائية.",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "http://jihengpharm.com",
+  "domain_hint": "",
+  "phone": [
+   "0318-8076200"
+  ],
+  "email": [
+   "sales@jihengpharm.com"
+  ],
+  "address_en": "No. 1 Weiwu Street, Industrial New Area, Hengshui, Hebei Province, China",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "http://jihengpharm.com/"
+  },
+  {
+   "label_en": "Founded",
+   "url": "http://jihengpharm.com/"
+  },
+  {
+   "label_en": "Sector",
+   "url": "http://jihengpharm.com/"
+  },
+  {
+   "label_en": "Products",
+   "url": "http://jihengpharm.com/"
+  },
+  {
+   "label_en": "City",
+   "url": "http://jihengpharm.com/?contact_33/="
+  },
+  {
+   "label_en": "Address",
+   "url": "http://jihengpharm.com/?contact_33/="
+  },
+  {
+   "label_en": "Phone",
+   "url": "http://jihengpharm.com/?contact_33/="
+  },
+  {
+   "label_en": "Email",
+   "url": "http://jihengpharm.com/?contact_33/="
+  },
+  {
+   "label_en": "Website",
+   "url": "http://jihengpharm.com/"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site is Chinese only; the English one_line and sector are a close rendering of the site's own wording. Contact page prints an international trade email sales@jihengpharm.com and switchboard 0318-8076200. | source check: the product list and the city are not printed on jihengpharm.com | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

@@ -1,0 +1,90 @@
+{
+ "slug": "karnavati-engineering-rimek",
+ "name_en": "Karnavati Engineering (Rimek)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "IRM Enterprises Pvt. Ltd., formerly known as Karnavati Engineering, was established in 1981 with the aim of supplying customized and distinct products to the pharmaceuticals industry.",
+ "one_line_ar": "تأسست IRM Enterprises Pvt. Ltd.، المعروفة سابقًا باسم Karnavati Engineering، في 1981 بهدف توريد منتجات مخصصة ومتميزة لصناعة الأدوية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "Kadi",
+ "city_ar": "كادي",
+ "founded": "1981",
+ "sector_en": "Pharmaceutical machinery manufacturer: tablet compression machines, capsule filling machines, granulation machines, coating systems and mills",
+ "sector_ar": "مصنّع ماكينات دوائية: ماكينات كبس الأقراص، وماكينات تعبئة الكبسولات، وماكينات التحبيب، وأنظمة التغليف، والمطاحن",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.karnavatiengineering.com",
+  "domain_hint": "karnavatiengineering.com",
+  "phone": [
+   "+91 6357009932",
+   "+91 6357080936"
+  ],
+  "email": [
+   "info@irmltd.co.in"
+  ],
+  "address_en": "S. No. 342, Nani Kadi, Taluka Kadi, Dist. Mehsana, Gujarat 384440, India",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About: 'IRM Enterprises Pvt. Ltd., formerly known as Karnavati Engineering, was established in 1981'",
+   "label_ar": "",
+   "url": "https://www.karnavatiengineering.com/about.aspx"
+  },
+  {
+   "label_en": "Contact us: address, sales and support phone numbers, email",
+   "label_ar": "",
+   "url": "https://www.karnavatiengineering.com/contact.aspx"
+  },
+  {
+   "label_en": "Product range",
+   "label_ar": "",
+   "url": "https://www.karnavatiengineering.com/about.aspx"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The company now trades as IRM Enterprises Pvt. Ltd.; contact emails use the irmltd.co.in domain. | product list removed: the machine names in the batch were not on the pages read | source check: only one of the two numbers is printed on the pages read",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "contact.phone": [
+  {
+   "label_en": "Phone",
+   "label_ar": "",
+   "value": "+91 6357009932"
+  }
+ ],
+ "assets": {
+  "logo": {
+   "file": "companies/karnavati-engineering-rimek-logo.webp",
+   "src": "https://www.karnavatiengineering.com/img/footer-img1.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/karnavati-engineering-rimek-photo.webp",
+   "src": "https://www.karnavatiengineering.com/img/banner/bg2.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}
