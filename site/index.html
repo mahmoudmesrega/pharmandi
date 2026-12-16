@@ -5216,12 +5216,20 @@ function renderCompaniesAdmin(){
     return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin:0">'+esc(n)+'</h4>'+
       '<p class="mini">'+esc(tierTxt)+'</p></div>'+
       '<div class="admin-actions">'+
+        '<button class="btn small" type="button" data-co-approve="'+esc(n)+'">اعتماد الطلب</button>'+
         '<button class="btn small" type="button" data-co-badge="'+esc(n)+'">'+(tier?'إزالة الشارة الزرقاء':'وضع الشارة الزرقاء')+'</button>'+
         '<button class="btn small" type="button" data-co-gold="'+esc(n)+'"'+(tier?'':' disabled')+'>'+(tier==='yellow'?'إزالة الشارة الذهبية':'منح الشارة الذهبية')+'</button>'+
       '</div></div>';
   }).join('');
   var bs=box.querySelectorAll('[data-co-badge]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ openCoBadge(this.getAttribute('data-co-badge')); });
+  var as=box.querySelectorAll('[data-co-approve]');
+  for(var k=0;k<as.length;k++) as[k].addEventListener('click', function(){
+    var nm=this.getAttribute('data-co-approve'); var btn=this; btn.disabled=true;
+    if(!(window.BE&&window.BE.approveClaim)){ btn.disabled=false; return; }
+    BE.approveClaim(coKey(nm),nm).then(function(){ pmSay('الطلب اتعمد لـ '+nm+'. الشارة لوحدها من الزرار اللي جنبه.'); renderCompaniesAdmin(); })
+      .catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
+  });
   var gs=box.querySelectorAll('[data-co-gold]');
   for(var j=0;j<gs.length;j++) gs[j].addEventListener('click', function(){ if(this.disabled) return; toggleGold(this.getAttribute('data-co-gold')); });
 }

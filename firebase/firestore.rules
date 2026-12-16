@@ -513,24 +513,42 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/companies/$(slug)).data.approvedAt is int
         && get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.claimCompany == slug;
     }
+    // 16 Dec 2026: the profile document is public, so it carries display fields only. Phone, email
+    // and any contact person live in companyContacts, which is owner-and-admin only: contact details
+    // are revealed one company at a time, never published in bulk to whoever calls the API.
     function okProfile(d) {
       return d.keys().hasOnly(['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn',
-                               'phone','email','site','founded','size','products','equipment','photos',
+                               'site','founded','size','products','equipment','photos',
                                'updatedAt','updatedBy'])
+        && (!('phone' in d)) && (!('email' in d)) && (!('contactPerson' in d))
         && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
         && (!('nameAr' in d) || d.nameAr is string) && (!('nameEn' in d) || d.nameEn is string)
         && (!('oneLineAr' in d) || d.oneLineAr is string) && (!('oneLineEn' in d) || d.oneLineEn is string)
         && (!('addressAr' in d) || d.addressAr is string) && (!('addressEn' in d) || d.addressEn is string)
-        && (!('email' in d) || d.email is string) && (!('site' in d) || d.site is string)
+        && (!('site' in d) || d.site is string)
         && (!('founded' in d) || d.founded is string) && (!('size' in d) || d.size is string)
-        && (!('phone' in d) || d.phone is list) && (!('products' in d) || d.products is list)
+        && (!('products' in d) || d.products is list)
         && (!('equipment' in d) || d.equipment is list) && (!('photos' in d) || d.photos is list)
+        && (!('updatedAt' in d) || d.updatedAt is int)
+        && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
+    }
+    function okContacts(d) {
+      return d.keys().hasOnly(['phone','email','contactPerson','updatedAt','updatedBy'])
+        && (!('phone' in d) || d.phone is list)
+        && (!('email' in d) || d.email is string)
+        && (!('contactPerson' in d) || d.contactPerson is string)
+        && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
         && (!('updatedAt' in d) || d.updatedAt is int)
         && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
     }
     match /companyProfiles/{slug} {
       allow read: if true;
-      allow create, update: if ownsCompanyPage(slug) && okProfile(request.resource.data);
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okProfile(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /companyContacts/{slug} {
+      allow read: if isAdmin() || ownsCompanyPage(slug);
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okContacts(request.resource.data);
       allow delete: if isAdmin();
     }
     match /companies/{key} {
