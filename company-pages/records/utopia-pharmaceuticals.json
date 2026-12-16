@@ -20,26 +20,29 @@
   "Utopia's site reports 80 products in its portfolio, 100 in its pipeline, a team of more than 1,000 people, and 10 million packs produced monthly.",
   "The company's plant is at Plot No. (2), Industrial Zone (A7), on the Cairo-Ismailia Road in 10th of Ramadan, Sharkia."
  ],
- "about_ar": [],
+ "about_ar": [
+  "يذكر موقع يوتوبيا أن محفظتها تضم 80 منتجًا، وخط تطويرها 100 منتج، وفريقها أكثر من 1,000 شخص، وأنها تنتج 10 ملايين عبوة شهريًا.",
+  "مصنع الشركة في قطعة رقم (2)، المنطقة الصناعية (A7)، على طريق القاهرة الإسماعيلية بالعاشر من رمضان بالشرقية."
+ ],
  "facts": [
   {
    "label_en": "Products in portfolio",
-   "label_ar": "",
+   "label_ar": "منتجات في المحفظة",
    "value": "80"
   },
   {
    "label_en": "Products in pipeline",
-   "label_ar": "",
+   "label_ar": "منتجات في خط التطوير",
    "value": "100"
   },
   {
    "label_en": "Team",
-   "label_ar": "",
+   "label_ar": "الفريق",
    "value": "1,000+"
   },
   {
    "label_en": "Packs monthly",
-   "label_ar": "",
+   "label_ar": "عبوة شهريًا",
    "value": "10,000,000"
   }
  ],

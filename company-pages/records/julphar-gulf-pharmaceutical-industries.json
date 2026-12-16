@@ -20,31 +20,34 @@
   "Founded in 1980 and headquartered in Ras Al Khaimah, Julphar develops, manufactures and commercializes a diversified portfolio of pharmaceutical and biopharmaceutical products, building on decades of expertise in insulin and biologics manufacturing.",
   "The company reports approximately 3,000 employees, 10 internationally accredited manufacturing facilities, and a commercial presence spanning more than 40 countries across five continents."
  ],
- "about_ar": [],
+ "about_ar": [
+  "تأسست جلفار عام 1980 ومقرها رأس الخيمة، وتطوّر وتصنّع وتتاجر بمحفظة متنوعة من المنتجات الدوائية والصيدلانية الحيوية، بالبناء على عقود من الخبرة في تصنيع الإنسولين والمستحضرات الحيوية.",
+  "تعلن الشركة عن نحو 3,000 موظف، و10 منشآت تصنيع معتمدة دوليًا، وحضور تجاري يمتد إلى أكثر من 40 دولة في خمس قارات."
+ ],
  "facts": [
   {
    "label_en": "Founded",
-   "label_ar": "",
+   "label_ar": "تأسست",
    "value": "1980"
   },
   {
    "label_en": "Headquarters",
-   "label_ar": "",
+   "label_ar": "المقر",
    "value": "Ras Al Khaimah, UAE"
   },
   {
    "label_en": "Employees",
-   "label_ar": "",
+   "label_ar": "عدد العاملين",
    "value": "~3,000"
   },
   {
    "label_en": "Manufacturing facilities",
-   "label_ar": "",
+   "label_ar": "مصانع",
    "value": "10"
   },
   {
    "label_en": "Countries served",
-   "label_ar": "",
+   "label_ar": "دول التوزيع",
    "value": "40+"
   }
  ],
@@ -108,5 +111,6 @@
    "fmt": "webp"
   },
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
- }
+ },
+ "products_text_ar": "مجموعة واسعة من الأدوية والحقن ومنتجات الرعاية الصحية للمستهلك، يستخدمها مرضى من الصداع إلى أمراض القلب، مع تخصص في العناية بالجروح والقلب والأوعية وإدارة الألم."
 }

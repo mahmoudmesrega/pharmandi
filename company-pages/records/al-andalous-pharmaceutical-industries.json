@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceuticals",
  "sector_ar": "",
  "about_en": "One of the market leader pharmaceutical companies in Egypt with the highest growth level which serves many therapeutic areas. The company was established with 4 regional offices that serves all over Egypt.\n\nOur aim at Al-Andalous is to select the best molecules to offer the best added value for our customers and ensure proper pricing for our products and the highest quality in the market.\n\nAl-Andalous is seeking to gain a profound effective and leading role within our served physicians’ segments in different countries by offering total quality medication that would serve patients’ vital needs.",
- "about_ar": [],
+ "about_ar": [
+  "من الشركات الدوائية الرائدة في السوق المصري وبأعلى معدل نمو، وتخدم عددًا كبيرًا من المجالات العلاجية. تأسست الشركة بأربعة مكاتب إقليمية تخدم مصر كلها.\n\nهدفنا في الأندلس اختيار أفضل الجزيئات لتقديم أفضل قيمة مضافة لعملائنا، مع تسعير مناسب لمنتجاتنا وأعلى جودة في السوق.\n\nتسعى الأندلس إلى دور فعّال وقيادي في شرائح الأطباء التي تخدمها في مختلف الدول، بتقديم دواء عالي الجودة يخدم الاحتياجات الحيوية للمرضى."
+ ],
  "facts": [],
  "capability": {},
  "products": [],

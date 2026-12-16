@@ -17,7 +17,9 @@
  "sector_en": "Pharmaceuticals and consumer health",
  "sector_ar": "",
  "about_en": "The Jamjoom family has been deeply involved in the pharmaceutical sector since the 1950s, driven by a mission to serve the nation with high-quality pharmaceuticals and play a responsible role in improving public health.\n\nWe have grown beyond providing essential medicines to champion the localization of pharmaceutical manufacturing in Saudi Arabia. At Jamjoom Pharma, we are proud to contribute to the healthcare sector’s self-reliance by producing world-class products within the region, fostering innovation, and creating lasting value for our society.\n\nA portfolio of over 147 brands across 9 therapeutic categories.",
- "about_ar": [],
+ "about_ar": [
+  "انخرطت عائلة جمجوم بعمق في قطاع الأدوية منذ خمسينيات القرن الماضي، بدافع من رسالة هي خدمة الوطن بأدوية عالية الجودة والقيام بدور مسؤول في تحسين الصحة العامة.\n\nتجاوزنا تقديم الأدوية الأساسية إلى تبني توطين التصنيع الدوائي في السعودية. وفي جمجوم فارما نفخر بإسهامنا في تحقيق الاكتفاء الذاتي لقطاع الرعاية الصحية بإنتاج منتجات عالمية المستوى داخل المنطقة، ودعم الابتكار، وخلق قيمة باقية لمجتمعنا.\n\nمحفظة تضم أكثر من 147 علامة تجارية في 9 فئات علاجية."
+ ],
  "facts": [],
  "capability": {},
  "products": [],

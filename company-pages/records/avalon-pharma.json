@@ -86,5 +86,6 @@
  "public_data": true,
  "batch_notes": "source check: the batch product list named categories the products page does not carry in that wording; replaced with the site's own mission sentence",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "أكثر من 70 علامة تجارية في الصحة والجمال والعافية، إضافة إلى أدوية جنيسة بوصفة طبية، مسجّلة في السعودية وأسواق التصدير."
 }

@@ -81,5 +81,6 @@
  "public_data": true,
  "batch_notes": "Site is English-only; the existing name_ar was left as it was, no Arabic on the site. Email on the welcome page is behind email obfuscation, so it was left empty.",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "الفئات العلاجية لصحة الإنسان كما يذكرها الموقع: مضادات العدوى، والعظام، والجهاز الهضمي، والمسالك البولية، وصحة الرجل، ومضادات الفطريات، والنساء والتوليد، وصحة الفم، ومضادات الربو؛ وتغطي صفحة التصنيع أيضًا أدوية القلب والأوعية (ارتفاع ضغط الدم، ومضادات الصفائح، وفشل القلب، وأدوية خفض الدهون) والمنتجات البيطرية."
 }

@@ -21,26 +21,30 @@
   "The company produces more than 100 products covering more than 20 pharmaceutical groups, and reports a pipeline of more than 50 products.",
   "Its stated aim is to become a leading company in the pulmonary and topical aerosol Egyptian market and a major player in chronic disease products."
  ],
- "about_ar": [],
+ "about_ar": [
+  "تأسست ADCO عام 1963 وتصف نفسها بأنها رائدة في تصنيع الأيروسولات، سواء أيروسولات الاستنشاق أو الأيروسولات الموضعية.",
+  "تنتج الشركة أكثر من 100 منتج تغطي أكثر من 20 مجموعة دوائية، وتعلن عن خط تطوير يضم أكثر من 50 منتجًا.",
+  "هدفها المعلن أن تصبح شركة رائدة في سوق أيروسولات الجهاز التنفسي والأيروسولات الموضعية في مصر، ولاعبًا رئيسيًا في منتجات الأمراض المزمنة."
+ ],
  "facts": [
   {
    "label_en": "Incorporated",
-   "label_ar": "",
+   "label_ar": "تأسست",
    "value": "1963"
   },
   {
    "label_en": "Products",
-   "label_ar": "",
+   "label_ar": "منتجات",
    "value": "100+"
   },
   {
    "label_en": "Pharmaceutical groups",
-   "label_ar": "",
+   "label_ar": "مجموعات دوائية",
    "value": "20+"
   },
   {
    "label_en": "Pipeline",
-   "label_ar": "",
+   "label_ar": "خط التطوير",
    "value": "50+"
   }
  ],
@@ -99,5 +103,6 @@
    "fmt": "webp"
   },
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
- }
+ },
+ "products_text_ar": "أدوية أيروسول للاستنشاق وللاستخدام الموضعي، بأكثر من 100 منتج في أكثر من 20 مجموعة دوائية."
 }

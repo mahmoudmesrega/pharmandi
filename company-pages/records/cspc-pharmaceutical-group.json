@@ -58,5 +58,6 @@
  "public_data": true,
  "batch_notes": "Founded year not stated as such: the site gives incorporation on 16 June 1992 and a Hong Kong Stock Exchange listing since 1994, so 'founded' is left empty. Only department e-mails are published (international business, investor relations), so contact.email is empty. name_ar empty.",
  "_tier": "page-worth",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "مجالات علاجية لأمراض الجهاز العصبي والأورام ومضادات العدوى وأمراض القلب والأوعية؛ ومنتجات المواد الدوائية السائبة فيتامين C والمضادات الحيوية وسلسلة الكافيين."
 }

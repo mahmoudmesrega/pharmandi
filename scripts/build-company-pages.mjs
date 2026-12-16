@@ -79,8 +79,11 @@ export async function buildCompanyPages(root, outDir) {
   mkdirSync(outTmp, { recursive: true });
 
   let n = 0;
+  const skipped = [];
   for (const f of readdirSync(recDir).filter((x) => x.endsWith('.json')).sort()) {
     const rec = JSON.parse(readFileSync(join(recDir, f), 'utf8'));
+    // a record with nothing to say gets no page, and its card says so rather than linking nowhere
+    if (rec.page === false) { skipped.push(rec.slug); continue; }
     writeFileSync(join(recTmp, f), JSON.stringify(pageRecord(rec, bright, manifest)));
     n++;
   }
@@ -96,6 +99,8 @@ export async function buildCompanyPages(root, outDir) {
     if (!existsSync(file)) continue;
     let html = readFileSync(file, 'utf8');
     for (const [re, to] of REWRITES) html = html.replace(re, to);
+    // the claim button opens this company's own card dialog on the site, not the top of the grid
+    html = html.replace(/href="\/#companies"/g, 'href="/#claim-' + row.slug + '"');
     if (/\bassets\//.test(html)) {
       const left = html.match(/assets\/[a-z0-9./_-]*/gi).slice(0, 3);
       throw new Error('company page ' + row.slug + ' still points at preview assets: ' + left.join(', '));
@@ -107,5 +112,6 @@ export async function buildCompanyPages(root, outDir) {
   const thin = report.filter((r) => r.blocks < 3);
   console.log(`company pages: ${report.length} pages from ${n} records -> ${outDir}`);
   console.log(`company pages: ${thin.length} with fewer than three real blocks`);
-  return { pages: report.length, thin: thin.map((r) => r.slug), report };
+  if (skipped.length) console.log('company pages: no page for ' + skipped.join(', '));
+  return { pages: report.length, thin: thin.map((r) => r.slug), skipped, report };
 }

@@ -17,7 +17,9 @@
  "sector_en": "Medical equipment and consumables distribution",
  "sector_ar": "",
  "about_en": "MEDIS puts medical equipment and consumables at your disposal. We make sure to supply you with quality equipment and to offer you a service that meets your expectations. Our aim is to let care teams work in the best conditions, help you find solutions and give you technical support to increase patient wellbeing.\n\nMEDIS has been committed for years to making available a sophisticated range of equipment dedicated to hospitals, clinics and medical centres, characterised by its high quality and affordable prices. MEDIS also distributes a set of care and hygiene products, and its range includes orthopaedic articles for the treatment of conditions of the locomotor system.",
- "about_ar": [],
+ "about_ar": [
+  "تضع MEDIS المعدات والمستلزمات الطبية تحت تصرفك. ونحرص على تزويدك بمعدات عالية الجودة وتقديم خدمة تلبّي توقعاتك. هدفنا أن تعمل فرق الرعاية في أفضل الظروف، وأن نساعدك على إيجاد الحلول وتقديم الدعم الفني لزيادة عافية المرضى.\n\nتلتزم MEDIS منذ سنوات بإتاحة مجموعة متطورة من المعدات المخصصة للمستشفيات والعيادات والمراكز الطبية، تتميز بجودتها العالية وأسعارها المعقولة. وتوزّع MEDIS أيضًا مجموعة من منتجات العناية والنظافة، وتشمل مجموعتها مستلزمات العظام لعلاج حالات الجهاز الحركي."
+ ],
  "facts": [],
  "capability": {},
  "products": [],
@@ -67,5 +69,6 @@
    "fmt": "webp"
   },
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
- }
+ },
+ "products_text_ar": "أجهزة (معدات للمستشفيات والعيادات والمراكز الطبية)، وأشعة، ومعدات طبية، ومعدات إسعاف، ومستلزمات دوائية، وأدوات، ومستلزمات مختبرات، ومستلزمات العظام."
 }

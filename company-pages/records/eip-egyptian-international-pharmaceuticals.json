@@ -20,7 +20,10 @@
   "EIP describes itself as building the first stevia extraction facility in Egypt and the Middle East, developed over 18 months by a team of pharmacists and scientists, starting from March 2022.",
   "The company's stated focus is developing innovative products for the Egyptian market to global quality standards."
  ],
- "about_ar": [],
+ "about_ar": [
+  "تصف EIP نفسها بأنها تبني أول منشأة لاستخلاص الستيفيا في مصر والشرق الأوسط، طُوّرت على مدى 18 شهرًا بواسطة فريق من الصيادلة والعلماء، بدءًا من مارس 2022.",
+  "تركيز الشركة المعلن هو تطوير منتجات مبتكرة للسوق المصري وفق معايير جودة عالمية."
+ ],
  "facts": [],
  "capability": {
   "title_en": "",

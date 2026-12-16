@@ -69,5 +69,6 @@
  "batch_notes": "Inner pages do not load through the plain page fetcher (timeout); read in a browser session. No general email published. | source check: boehringer-ingelheim.com blocks the page fetcher (timeout on every path); every fact is held back until a browser check",
  "_unverified": true,
  "_tier": "held-unverified",
- "_has_contact": true
+ "_has_contact": true,
+ "products_text_ar": "صحة القلب والأوعية والكلى والأيض؛ والسرطان؛ وصحة الرئة؛ والصحة النفسية؛ وصحة العين."
 }
