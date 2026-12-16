@@ -1,0 +1,78 @@
+{
+ "slug": "tofflon",
+ "name_en": "Tofflon",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Headquartered in Shanghai, Tofflon is a total solution service provider supplying process services and consumables, core equipment, and engineering for global pharmaceutical companies.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "China",
+ "country_ar": "",
+ "country_code": "CN",
+ "city_en": "Shanghai",
+ "city_ar": "",
+ "founded": "1993",
+ "sector_en": "Total solution service provider of process services and consumables, core equipment, and engineering for pharmaceutical companies",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Four core divisions: Bio-process Division, Preparation Equipment Division, Engineering Division, and Food & Beverage Division.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://en.tofflon.com",
+  "domain_hint": "en.tofflon.com",
+  "phone": [
+   "+86 21 6490 6201"
+  ],
+  "email": [
+   "sales@tofflon.com",
+   "info@tofflon.com"
+  ],
+  "address_en": "No. 1509 Duhui Road, Shanghai, China 201108",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About Tofflon: company description and establishment in 1993",
+   "label_ar": "",
+   "url": "https://en.tofflon.com/api/about.html"
+  },
+  {
+   "label_en": "Contacts: address, telephone, email",
+   "label_ar": "",
+   "url": "https://en.tofflon.com/api/contact.html?type=1"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Contact page prints the telephone as 'Tex: +86 21 6490 6201' and lists +86 21 5446 9978 as the fax.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/tofflon-logo.webp",
+   "src": "https://en.tofflon.com/storage/uploads/20241108/384abb4fe603c63adea4f8665497bc95.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/tofflon-photo.webp",
+   "src": "https://en.tofflon.com/storage/uploads/20241127/f1c406069eea0632624b5d8dac5e0540.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

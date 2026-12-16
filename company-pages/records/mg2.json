@@ -1,0 +1,62 @@
+{
+ "slug": "mg2",
+ "name_en": "MG2",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "In MG2, since 1966, we have been working hard to guarantee to our customers the maximum technological innovation applied to the production of automatic machines for the pharmaceutical, nutraceutical, cosmetic and food industries.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Italy",
+ "country_ar": "",
+ "country_code": "IT",
+ "city_en": "Pianoro (Bologna)",
+ "city_ar": "",
+ "founded": "1966",
+ "sector_en": "Automatic machines for the pharmaceutical, nutraceutical, cosmetic and food industries (capsule fillers and packaging technology)",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Automatic machines for the pharmaceutical, nutraceutical, cosmetic and food industries; capsule fillers and packaging technology.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.mg2.it",
+  "domain_hint": "mg2.it/contact-us",
+  "phone": [
+   "+39 051 4694111"
+  ],
+  "email": [],
+  "address_en": "Via del Savena, 18, 40065 Pian di Macina di Pianoro (Bologna), Italy",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company: 'In MG2, since 1966' and business description",
+   "label_ar": "",
+   "url": "https://www.mg2.it/company/"
+  },
+  {
+   "label_en": "Contact us: MG2 s.r.l. address and telephone",
+   "label_ar": "",
+   "url": "https://www.mg2.it/contact-us"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The site prints the general enquiry address only in masked form (in**@*g2.it), so no email was filled.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

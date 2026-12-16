@@ -1,0 +1,72 @@
+{
+ "slug": "qatar-pharma",
+ "name_en": "Qatar Pharma",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Qatar Pharma is Intravenous infusions, Dialysis solutions & Topical Drug Manufacturing facility, committed to provide local and international market with modern, highly effective, safe Drugs.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Qatar",
+ "country_ar": "",
+ "country_code": "QA",
+ "city_en": "Doha",
+ "city_ar": "",
+ "founded": "2009",
+ "sector_en": "Pharmaceutical manufacturing (IV infusion, dialysis solutions, topicals)",
+ "sector_ar": "",
+ "about_en": "Qatar Pharma is the first intravenous infusion facility in Doha, Qatar and is the leading Pharmaceutical Company in the Arabian Gulf which started operating in the year 2009. It has a promising provision of high quality medicinal products in the health care sector.\n\nQatar Pharma provides services of pharmaceutical manufacturing of intravenous (I.V.) solutions in Bags, Bottles in large volume parenteral, Eye drops and Ampoules in small volume parenteral, Haemodialysis solutions for kidney dialysis, Topical drug manufacturing for creams, lotions, and solutions. Qatar Pharma involved in the new products development with high quality standard affordable products for our community and international market.\n\nQatar Pharma manufacturing facilities have been designed and built to meet all major international standards and regulations: current Good Manufacturing Practices (cGMP), U.S. Food and Drug Administration (FDA). The factory is established on 20,000 square meters and started production on 11th of June 2009.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Industrial Area, Small & Mid. Industries Zone, Zone 81 Street 29, Bldg. 51, P.O. Box 41119, Doha, Qatar",
+  "phone": [
+   "+974 44114242"
+  ],
+  "email": [
+   "info@qatarpharma.org"
+  ],
+  "site": "https://qatarpharma.org"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, founded",
+   "url": "https://qatarpharma.org/new/about/"
+  },
+  {
+   "label_en": "products_text, sector_en",
+   "url": "https://qatarpharma.org"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email, city_en, country_en",
+   "url": "https://qatarpharma.org/new/contact-us/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The site prints 2009 as the year it started operating, not an explicit founding date. The contact page also prints fax +974 44114448.",
+ "assets": {
+  "logo": {
+   "file": "companies/qatar-pharma-logo.webp",
+   "src": "https://qatarpharma.org/new/wp-content/uploads/2019/07/logo-1.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

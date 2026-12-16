@@ -1,0 +1,80 @@
+{
+ "slug": "chemipharm",
+ "name_en": "Chemipharm",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Two state of the art manufacturing hubs in Egypt & Morocco covering all widely used pharmaceutical forms.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "PHARMA, DIGITAL HEALTH, CONSUMER GOODS",
+ "sector_ar": "",
+ "about_en": "Exponential growth is driven through innovative customer value maximization and customized offerings that meets consumer needs across markets and territories.\n\nLeadership position in Value Added Distribution for the Pharmaceutical and FMCG industries with over 50,00 active retail and Institutional customers as well as Medical Promotion with Over 500 Medical Representatives.\n\nDevelopment of unique value added Products and Healthcare Solutions in addition to a wide range of latest generation generic molecules.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "600+ Customer Centric Products",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "6 Hassan Sabry St. Zamalek Cairo Egypt",
+  "phone": [
+   "+20 23 347 4875"
+  ],
+  "email": [
+   "info@chemipharm.com"
+  ],
+  "site": "https://www.chemipharm.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description and manufacturing",
+   "url": "https://www.chemipharm.com"
+  },
+  {
+   "label_en": "Key activities and product count",
+   "url": "https://www.chemipharm.com"
+  },
+  {
+   "label_en": "Core business areas",
+   "url": "https://www.chemipharm.com"
+  },
+  {
+   "label_en": "Address, phone and email",
+   "url": "https://www.chemipharm.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "No founding year is printed; the footer only carries a 2018 copyright. The site prints no product list or therapeutic areas beyond the 600+ product count and the three core business areas.",
+ "assets": {
+  "logo": {
+   "file": "companies/chemipharm-logo.webp",
+   "src": "https://static.wixstatic.com/media/c7497c_bfbf0cf895a0423b9d3e0a11cb351687~mv2.gif",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/chemipharm-photo.webp",
+   "src": "https://static.wixstatic.com/media/c7497c_3ab5ff78dfa146e8b9bae7a00ffbc4a5~mv2.png/v1/fill/w_1068,h_669,al_c/c7497c_3ab5ff78dfa146e8b9bae7a00ffbc4a5~mv2.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

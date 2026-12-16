@@ -1,0 +1,84 @@
+{
+ "slug": "eip-egyptian-international-pharmaceuticals",
+ "name_en": "EIP (Egyptian International Pharmaceuticals)",
+ "name_ar": "المصرية الدولية للأدوية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Through its team of scientists and advanced technology, EIP takes the responsibility to develop first in class innovative products to fill the growing demand of the Egyptian market with 100% global level quality products.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "10th of Ramadan",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": [
+  "EIP describes itself as building the first stevia extraction facility in Egypt and the Middle East, developed over 18 months by a team of pharmacists and scientists, starting from March 2022.",
+  "The company's stated focus is developing innovative products for the Egyptian market to global quality standards."
+ ],
+ "about_ar": [],
+ "facts": [],
+ "capability": {
+  "title_en": "",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://eipgp.com",
+  "domain_hint": "eipgp.com",
+  "phone": [
+   {
+    "label_en": "Phone",
+    "label_ar": "",
+    "value": "0112 977 7561"
+   }
+  ],
+  "email": [
+   {
+    "label_en": "General",
+    "label_ar": "",
+    "value": "contact-us@eipgp.com"
+   }
+  ],
+  "address_en": "Block 180, 3rd Zone, 10th of Ramadan, Cairo, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Home page",
+   "label_ar": "",
+   "url": "https://eipgp.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "photo": {
+   "file": "companies/eip-egyptian-international-pharmaceuticals-photo.webp",
+   "src": "https://eipgp.com/wp-content/uploads/2024/02/science-experiment-with-plant-new-scaled.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

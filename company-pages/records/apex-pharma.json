@@ -1,0 +1,110 @@
+{
+ "slug": "apex-pharma",
+ "name_en": "Apex Pharma",
+ "name_ar": "أبيكس فارما",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "APEX Pharma, since its 1997 establishment, has pursued the ambition of localizing pharmaceutical manufacturing in Egypt to support national self-sufficiency in medicine.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "New Cairo",
+ "city_ar": "",
+ "founded": "1997",
+ "sector_en": "Generic pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": [
+  "APEX Pharma describes itself as a marketing-driven organization producing generic pharmaceutical products, covering neuropsychiatry, cardiometabolic, dermatology, orthopedic, urology, gynecology and other therapeutic areas.",
+  "The plant is designed to cGMP requirements, with three areas for the manufacturing of solid, liquid and semisolid dosage forms, in addition to warehousing, administration and plant utilities.",
+  "The site lists ISO 9001:2015, ISO/IEC 17025:2017, OHSMS 45001:2018 and ISO 14001:2015 certification."
+ ],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Established",
+   "label_ar": "",
+   "value": "1997"
+  },
+  {
+   "label_en": "Products",
+   "label_ar": "",
+   "value": "65"
+  },
+  {
+   "label_en": "Employees",
+   "label_ar": "",
+   "value": "1,200"
+  }
+ ],
+ "capability": {
+  "title_en": "Certification",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [
+   "ISO 9001:2015",
+   "ISO/IEC 17025:2017",
+   "OHSMS 45001:2018",
+   "ISO 14001:2015"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "Generic pharmaceuticals across neuropsychiatry, cardiometabolic, dermatology, orthopedic, urology and gynecology.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://apexpharmaeg.com",
+  "domain_hint": "apexpharmaeg.com",
+  "phone": [
+   {
+    "label_en": "Head office",
+    "label_ar": "",
+    "value": "+2 02 261 48600"
+   }
+  ],
+  "email": [],
+  "address_en": "Plot No. 226, Second Sector, City Center, 5th Settlement, New Cairo, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Home page",
+   "label_ar": "",
+   "url": "https://apexpharmaeg.com"
+  },
+  {
+   "label_en": "Contact us",
+   "label_ar": "",
+   "url": "https://apexpharmaeg.com/contact/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/apex-pharma-logo.webp",
+   "src": "https://apexpharmaeg.com/wp-content/uploads/2020/12/Group-25050.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/apex-pharma-photo.webp",
+   "src": "https://apexpharmaeg.com/wp-content/uploads/2023/03/18-march-banner.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

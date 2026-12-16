@@ -1,0 +1,90 @@
+{
+ "slug": "syntegon",
+ "name_en": "Syntegon",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Syntegon is a global technology partner for pharma, biotech, and food, focused on efficient, sustainable, high-quality production.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Germany",
+ "country_ar": "",
+ "country_code": "DE",
+ "city_en": "Waiblingen",
+ "city_ar": "",
+ "founded": "2020",
+ "sector_en": "Technology and lifecycle partner to the pharmaceutical, biotech, and food industries",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.syntegon.com",
+  "domain_hint": "syntegon.com/solutions/pharma-solid-osd",
+  "phone": [],
+  "email": [
+   "info@syntegon.com"
+  ],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company profile: description",
+   "label_ar": "",
+   "url": "https://www.syntegon.com/about-us/company-profile/"
+  },
+  {
+   "label_en": "Company profile timeline: '2020 Bosch Packaging Technology becomes Syntegon'",
+   "label_ar": "",
+   "url": "https://www.syntegon.com/about-us/company-profile/"
+  },
+  {
+   "label_en": "Locations: Syntegon Technology GmbH in Waiblingen, Germany",
+   "label_ar": "",
+   "url": "https://www.syntegon.com/about-us/locations/"
+  },
+  {
+   "label_en": "Imprint: contact email",
+   "label_ar": "",
+   "url": "https://www.syntegon.com/imprint/"
+  },
+  {
+   "label_en": "Pharma solid OSD: process scope",
+   "label_ar": "",
+   "url": "https://www.syntegon.com/solutions/pharma-solid-osd/"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No street address or telephone is printed on the imprint, contact or locations pages; the Waiblingen location is stated without a street. Founded year 2020 is the year the site's timeline gives for Bosch Packaging Technology becoming Syntegon. | product list removed: the machine names in the batch were not on the pages read | source check: 2020 is a timeline entry (Bosch Packaging Technology becomes Syntegon), not a founding year",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/syntegon-logo.svg",
+   "src": "https://www.syntegon.com/hubfs/00_assets/Logos/Syntegon-Logo-Black.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/syntegon-photo.webp",
+   "src": "https://www.syntegon.com/hubfs/Corporate_Aisle_02%20(1)_Desktop@2x.jpg",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

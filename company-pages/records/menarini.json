@@ -1,0 +1,80 @@
+{
+ "slug": "menarini",
+ "name_en": "Menarini",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Menarini is a fully integrated privately owned pharma company with a long and successful heritage in strategic partnering across the globe.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Italy",
+ "country_ar": "",
+ "country_code": "IT",
+ "city_en": "Florence",
+ "city_ar": "",
+ "founded": "1886",
+ "sector_en": "Italian pharmaceutical company providing high quality therapeutics and diagnostics solutions for patients.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Anti Infectives; Cardiometabolic; Respiratory & Allergology; Gastrointestinal Disorders; Pain; Men's Health; Dermatology; Oncology; Consumer Healthcare; Aesthetic Medicine; Diagnostics",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.menarini.com",
+  "domain_hint": "menarini.com",
+  "phone": [
+   "+39 055 56801"
+  ],
+  "email": "",
+  "address_en": "A. Menarini Industrie Farmaceutiche Riunite S.r.l., Via Sette Santi, 1, 50131 Firenze, Italy",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description, founded 1886, headquarters",
+   "label_ar": "",
+   "url": "https://www.menarini.com/en-us/about-us.html"
+  },
+  {
+   "label_en": "Therapeutic areas",
+   "label_ar": "",
+   "url": "https://www.menarini.com/en-us/pharmaceuticals.html"
+  },
+  {
+   "label_en": "Address and phone",
+   "label_ar": "",
+   "url": "https://www.menarini.com/en-us/contact-us.html"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Founded in Naples in 1886 as Farmacia Internazionale; headquarters in Florence since 1915. No general e-mail published. name_ar empty.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/menarini-logo.svg",
+   "src": "https://www.menarini.com/content/dam/logo/menarini-com/logo-neg.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/menarini-photo.webp",
+   "src": "https://www.menarini.com/adobe/dynamicmedia/deliver/dm-aid--6004e202-6968-41e6-9388-16e67f0c21b8/about-us.png?preferwebp=true&amp;quality=60",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

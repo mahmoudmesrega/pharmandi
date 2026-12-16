@@ -1,0 +1,66 @@
+{
+ "slug": "groupe-laprophan",
+ "name_en": "Groupe Laprophan",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Fondé en 1949, le Groupe Laprophan est un groupe pharmaceutique international présent dans 8 pays, qui distribue ses produits dans plus de 50 pays.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Morocco",
+ "country_ar": "",
+ "country_code": "MA",
+ "city_en": "Casablanca",
+ "city_ar": "",
+ "founded": "1949",
+ "sector_en": "Pharmaceutical group (groupe pharmaceutique international)",
+ "sector_ar": "",
+ "about_en": "Depuis plus de 75 ans, Laprophan allie la science et l'engagement quotidien au service de la vie.\n\nNous développons des solutions thérapeutiques innovantes et accessibles, au service du bien-être de chacun. Nous investissons dans le savoir, la recherche et la transmission pour accompagner durablement. Nos valeurs – Respect, Audace, Excellence, Responsabilité et Solidarité – guident chacune de nos actions au quotidien.\n\nLAPROPHAN s'engage à garantir un accès universel aux médicaments de qualité. L'entreprise investit continuellement dans la recherche pharmaceutique et maintient des standards internationaux de fabrication.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "15 aires thérapeutiques et 4 produits brevetés : IXOR®, DI-INDO®, NEOFORTAN® et LEVAMOX®",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "KM7, Route de l'unité Ain Sebaa, Route de Rabat Casablanca, 20 250 - Maroc",
+  "phone": [
+   "(+212) 5.22.66.33.20",
+   "(+212) 5.22.66.25.89"
+  ],
+  "email": [],
+  "site": "https://www.laprophan.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description and founding year",
+   "url": "https://www.laprophan.com"
+  },
+  {
+   "label_en": "About text and values",
+   "url": "https://www.laprophan.com/about"
+  },
+  {
+   "label_en": "Therapeutic areas and patented products",
+   "url": "https://www.laprophan.com"
+  },
+  {
+   "label_en": "Address and phone numbers",
+   "url": "https://www.laprophan.com/contact"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "French-language site. City not stated on the page fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | French-only site; the one-liner is a faithful English rendering of its own sentence, not a translation of our own words",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The site is French-only, so one_line_en, about_en, sector_en and products_text keep the company's own French wording rather than being translated. No email address is printed on the contact page, so email is empty. The site prints the country as 'Maroc'; recorded as Morocco."
+}

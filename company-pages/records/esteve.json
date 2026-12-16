@@ -1,0 +1,99 @@
+{
+ "slug": "esteve",
+ "name_en": "Esteve",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "ESTEVE is an international specialty pharmaceutical company with pharma affiliates in Spain, Germany, France, UK, Portugal, Italy, Austria and the USA.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Spain",
+ "country_ar": "",
+ "country_code": "ES",
+ "city_en": "Barcelona",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Specialty pharmaceuticals, with industrial sites in Spain, Mexico and China for developing and manufacturing active pharmaceutical ingredients for third parties.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Specialty pharmaceutical products and active pharmaceutical ingredients (APIs) manufactured for third parties.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.esteve.com",
+  "domain_hint": "",
+  "phone": [
+   "+34 93 446 60 00"
+  ],
+  "email": [
+   "contactcenter@esteve.com"
+  ],
+  "address_en": "Passeig de la Zona Franca, 109, 4a Planta, 08038 Barcelona, Spain",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.esteve.com/global/who-we-are"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.esteve.com/global/who-we-are"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.esteve.com/global/who-we-are"
+  },
+  {
+   "label_en": "City",
+   "url": "https://www.esteve.com/global/contact"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.esteve.com/global/contact"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.esteve.com/global/contact"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.esteve.com/global/contact"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://www.esteve.com/global/who-we-are"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No founding year is printed on the pages read, so founded was left empty. | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/esteve-logo.svg",
+   "src": "https://www.esteve.com/rc/img/logos/esteve-tagline-white.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/esteve-photo.webp",
+   "src": "https://www.esteve.com/rc/img/banner/banner1.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

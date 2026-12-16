@@ -1,0 +1,76 @@
+{
+ "slug": "orchidia-pharmaceutical-industries",
+ "name_en": "Orchidia Pharmaceutical Industries",
+ "name_ar": "أوركيديا للصناعات الدوائية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Orchidia Pharmaceutical Industries (Orchidia) is an outstanding Egyptian company, it is pioneer in the production of pharmaceutical ophthalmic products, ranked number one in the Egyptian ophthalmic market with the highest growth rate in this market.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "Al-Obour City",
+ "city_ar": "",
+ "founded": "2003",
+ "sector_en": "Ophthalmic pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": "Orchidia Pharmaceutical Industries (Orchidia) is an outstanding Egyptian company, it is pioneer in the production of pharmaceutical ophthalmic products, ranked number one in the Egyptian ophthalmic market with the highest growth rate in this market. Orchidia has its own manufacturing facility in Al-Obour city on 6,000 M2 footprint and considered one of the biggest in the Middle East region.\n\nOrchidia certified with WHO-GMP implementation from the Egyptian Drug Authority EDA and other countries of registration in the Middle East and Africa, ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, ISO 17025:2017, ISO 13485:2016, and European CE mark. Our current portfolio includes 60 ophthalmic drugs, and 11 medical devices with 8 obtain the CE marked certificates.\n\nOrchidia Pharma is a leading pharmaceutical company specialized in the manufacturing and development of ophthalmic medications, nutritional supplements, and cosmetic products. It is distinguished by innovation, commitment to global quality standards, and a distribution network that spans over 40 countries.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Al-Obour city – Industrial Zone, Area 14,15, Block no.12011, Cairo, Egypt.",
+  "phone": [
+   "0244891235"
+  ],
+  "email": [
+   "info@orchidiapharmaceutical.com"
+  ],
+  "site": "https://orchidiapharma.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, products_text",
+   "url": "https://orchidiapharma.com/en/who-we-are"
+  },
+  {
+   "label_en": "founded",
+   "url": "https://orchidiapharma.com/ar"
+  },
+  {
+   "label_en": "name_ar",
+   "url": "https://orchidiapharma.com/ar"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email, city_en, country_en",
+   "url": "https://orchidiapharma.com/en/contact-us-1"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No founding year on the site pages fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "founded 2003 is what the Arabic version prints ('تأسست أوركيديا في عام 2003'); the English history page tells the story of Orchidia Promotions from 1993 and the 2005 plant without printing a founding year for Orchidia Pharmaceutical Industries. The root domain also serves a redirect page carrying unrelated spam links; only the /en and /ar pages were used.",
+ "assets": {
+  "logo": {
+   "file": "companies/orchidia-pharmaceutical-industries-logo.webp",
+   "src": "https://orchidiapharma.com/storage/vecteezy-facebook-logo-png-facebook-icon-transparent-png-18930698-1.webp",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

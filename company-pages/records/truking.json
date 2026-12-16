@@ -1,0 +1,91 @@
+{
+ "slug": "truking",
+ "name_en": "Truking",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Truking Technology Limited specializes in pharmaceutical equipment and the corresponding integrated solutions.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "China",
+ "country_ar": "",
+ "country_code": "CN",
+ "city_en": "Changsha",
+ "city_ar": "",
+ "founded": "2000",
+ "sector_en": "Pharmaceutical equipment and integrated solutions, with R&D on smart pharmaceutical factories.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Pharmaceutical equipment and integrated solutions for smart pharmaceutical factories",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.truking.com/en",
+  "domain_hint": "truking.com/en",
+  "phone": [
+   "400-9988-900"
+  ],
+  "email": [
+   "truking@truking.com"
+  ],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.truking.com/en/AboutTRUKING/index.html"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://www.truking.com/en/AboutTRUKING/index.html"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.truking.com/en/AboutTRUKING/index.html"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.truking.com/en"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.truking.com/ContactUs/index.html"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.truking.com/ContactUs/index.html"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The English contact page is missing (404); phone and email come from the Chinese contact page, which prints the registered address in Chinese only, so address_en is left empty rather than translated. City comes from the English About page, which names Changsha as one of the two operation headquarters. | source check: the Lyo/SVP/LVP/BFS line names are not on the pages read; replaced with the site's own wording | country: the company states its operation headquarters in Changsha, China",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/truking-logo.webp",
+   "src": "https://www.truking.com/uploadfiles/2019/12/20191202115209409.png?bG9nby5wbmc=",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/truking-photo.webp",
+   "src": "https://www.truking.com/uploadfiles/2024/02/20240218151445493.png?5rO1NS5wbmc=",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

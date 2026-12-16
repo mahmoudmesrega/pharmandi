@@ -1,0 +1,68 @@
+{
+ "slug": "dr-reddy-s-laboratories",
+ "name_en": "Dr. Reddy's Laboratories",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "We operate across four main segments: Generics (branded, unbranded, and biosimilars), API & Services (development, manufacturing, and research support), Innovative Medicines, and Consumer Health solutions.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "",
+ "country_code": "IN",
+ "city_en": "Hyderabad",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceuticals (generics, API & services, innovative medicines, consumer health)",
+ "sector_ar": "",
+ "about_en": "We are also expanding our portfolio across therapies through in-licensing and partnering with innovative companies across the globe.\n\nOUR FOUNDER\nDr. Kallam Anji Reddy, a scientist and philanthropist, worked to make medicines more affordable globally. He had a strong interest in drug discovery and played a key role in shaping India’s API industry.\n\n\"Empathy and Dynamism are two important principles for us. Empathy helps us understand the patients' deepest unmet needs, and Dynamism helps us solve them with speed, creativity, and agility.\" — G V Prasad, Co-Chairman & Managing Director.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "8-2-337, Road No. 3 Banjara Hills, Hyderabad, Telangana 500034, India",
+  "phone": [
+   "040 4900 2900"
+  ],
+  "email": [
+   "customerservices@drreddys.com"
+  ],
+  "site": "https://www.drreddys.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description and segments",
+   "url": "https://www.drreddys.com"
+  },
+  {
+   "label_en": "Values, founder and leadership",
+   "url": "https://www.drreddys.com/about-us"
+  },
+  {
+   "label_en": "Corporate office address and phone",
+   "url": "https://www.drreddys.com/contact-us"
+  },
+  {
+   "label_en": "Email (product queries)",
+   "url": "https://www.drreddys.com/contact-us"
+  }
+ ],
+ "roles": [
+  "API manufacturer",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "No founding year is printed on the pages read (the CIN contains 1984 but the site does not state it as a founding year), so founded is empty. The only published email is for product queries; general enquiries go through a web form. The address is the corporate office as printed under the company name and CIN."
+}

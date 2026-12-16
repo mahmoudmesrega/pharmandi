@@ -1,0 +1,63 @@
+{
+ "slug": "gulf-inject",
+ "name_en": "Gulf Inject",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "As a leader in fluid management therapy, Gulf Inject serves the United Arab Emirates and other Middle East markets with a portfolio of more than 65 products, including injectables, generic IV infusions, antibiotics, local anaesthetics, and hypertonic solutions to treat critical and chronically ill patients.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "United Arab Emirates",
+ "country_ar": "",
+ "country_code": "AE",
+ "city_en": "Dubai",
+ "city_ar": "",
+ "founded": "1994",
+ "sector_en": "Sterile fluid management therapy and parenteral manufacturing",
+ "sector_ar": "",
+ "about_en": "Since 1994, Gulf Inject has been the trusted manufacturer of sterile healthcare solutions serving leading hospitals and healthcare facilities in the region.\n\nWe are specialised in the manufacturing of sterile fluid management therapy, parenteral therapy and sterile healthcare solutions from its well-established production facility in JAFZA Dubai.\n\nThe Gulf Inject is a subsidiary of GlobalOne Healthcare Holding (GHH), a prominent investment and business development organization that operates within the healthcare industry in the UAE and internationally.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "injectables, generic IV infusions, antibiotics, local anaesthetics, and hypertonic solutions; 70 locally manufactured sterile solutions",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Building number 8, Mina Jebel Ali Street 410, Jafza, Dubai, United Arab Emirates",
+  "phone": [
+   "+971 4 881 7557"
+  ],
+  "email": [
+   "info@gulfinject.com"
+  ],
+  "site": "https://www.gulfinject.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description and founding year",
+   "url": "https://www.gulfinject.com"
+  },
+  {
+   "label_en": "About text and parent group",
+   "url": "https://www.gulfinject.com"
+  },
+  {
+   "label_en": "Address, phone and email",
+   "url": "https://www.gulfinject.com/contact"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No founding year on the page fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The site prints 'Since 1994' for the start of its manufacturing in the region; used as founded. The contact page prints the building number on a line above the street address; the two lines are joined here."
+}

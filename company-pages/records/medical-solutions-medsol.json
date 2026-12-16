@@ -1,0 +1,90 @@
+{
+ "slug": "medical-solutions-medsol",
+ "name_en": "Medical Solutions (Medsol)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Medsol is a medical equipment and chemical reagents distributor which has been operating since 2014 with HQ in Cairo, Egypt.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "Cairo",
+ "city_ar": "",
+ "founded": "2014",
+ "sector_en": "Distribution of medical equipment and chemical reagents for clinical and life-sciences markets, with branches in Riyadh, Dubai and Rabat and operations in eight countries across the MENA region.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.medicalsolutionme.com",
+  "domain_hint": "",
+  "phone": [
+   "+20226710250"
+  ],
+  "email": [
+   "info@medicalsolutionme.com"
+  ],
+  "address_en": "43rd Moez El-Dawla St., Nasr City, Cairo, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.medicalsolutionme.com/about.php"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://www.medicalsolutionme.com/about.php"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.medicalsolutionme.com/about.php"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.medicalsolutionme.com/"
+  },
+  {
+   "label_en": "City",
+   "url": "https://medicalsolutionme.com/contact.php"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://medicalsolutionme.com/contact.php"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://medicalsolutionme.com/contact.php"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://medicalsolutionme.com/contact.php"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://www.medicalsolutionme.com/"
+  }
+ ],
+ "roles": [
+  "distributor / service provider"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "source check: partner brand names are not on the pages read | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

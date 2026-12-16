@@ -1,0 +1,94 @@
+{
+ "slug": "granules-india",
+ "name_en": "Granules India",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "With over four decades of legacy, Granules is committed to delivering safe, effective and affordable medicines that meet the expectations of partners and patients across the globe.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "",
+ "country_code": "IN",
+ "city_en": "Hyderabad",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Manufacturing across Active Pharmaceutical Ingredients (APIs), Pharmaceutical Formulation Intermediates (PFIs), Finished Dosage Forms (FDFs) and Peptide CDMO.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.granulesindia.com",
+  "domain_hint": "",
+  "phone": [
+   "+91 40 69043500"
+  ],
+  "email": [
+   "mail@granulesindia.com"
+  ],
+  "address_en": "15th Floor, Granules Tower, Botanical Garden Road, Kondapur, Hyderabad 500084, Telangana, India",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.granulesindia.com/"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.granulesindia.com/company"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.granulesindia.com/company"
+  },
+  {
+   "label_en": "City",
+   "url": "https://www.granulesindia.com/company"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.granulesindia.com/contact"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.granulesindia.com/contact"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.granulesindia.com/contact"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://www.granulesindia.com/"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The site says 'over four decades' but prints no founding year, so founded was left empty. | source check: the batch one-liner and product list are not on granulesindia.com; replaced with the site's own wording, products left empty | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/granules-india-logo.webp",
+   "src": "https://www.granulesindia.com/assets/logo.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

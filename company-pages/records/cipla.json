@@ -1,0 +1,71 @@
+{
+ "slug": "cipla",
+ "name_en": "Cipla",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "At Cipla, we constantly work towards ensuring access to high quality and affordable medicines to support patients in need.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "",
+ "country_code": "IN",
+ "city_en": "Mumbai",
+ "city_ar": "",
+ "founded": "1935",
+ "sector_en": "Pharmaceuticals",
+ "sector_ar": "",
+ "about_en": "Cipla, as an organisation has been built brick-by-brick on the foundation of care. Caring For Life has always been and continues to remain, our guiding purpose. Driven by the same purpose, we have extended our presence to 74 markets providing over 1,500 products across various therapeutic categories in 50+ dosage forms.\n\nFor over nine decades, making a difference to patients has inspired every aspect of Cipla’s work. Our paradigm-changing offer of a triple anti-retroviral therapy in HIV/AIDS at less than a dollar a day in Africa in 2001 is widely acknowledged as having contributed to bringing inclusiveness, accessibility and affordability to the centre of the HIV movement.\n\nCipla’s humanitarian approach to healthcare in pursuit of its purpose of Caring for Life and deep-rooted community links wherever it is present, make it a partner of choice for global health bodies and stakeholders.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "over 1,500 products across various therapeutic categories in 50+ dosage forms; Respiratory; API; Cipla Generics; Oncology; HIV / AIDS; Cipla Diagnostics; OTC - Cipla Health; Other Therapies",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Cipla House, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai-400013",
+  "phone": [
+   "+91 22 41916000"
+  ],
+  "email": [
+   "contactus@cipla.com"
+  ],
+  "site": "https://www.cipla.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description",
+   "url": "https://www.cipla.com/about-us"
+  },
+  {
+   "label_en": "About text and portfolio scale",
+   "url": "https://www.cipla.com/about-us"
+  },
+  {
+   "label_en": "Founded year (listed as 'Incorporated 1935')",
+   "url": "https://www.cipla.com/about-us"
+  },
+  {
+   "label_en": "Portfolio areas",
+   "url": "https://www.cipla.com"
+  },
+  {
+   "label_en": "Registered office address, phone and email",
+   "url": "https://www.cipla.com/contact-us"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The site prints 'Incorporated 1935' rather than 'founded'; that year is used. Address is the registered office in Mumbai, as printed."
+}

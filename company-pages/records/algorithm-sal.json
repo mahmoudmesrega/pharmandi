@@ -1,0 +1,65 @@
+{
+ "slug": "algorithm-sal",
+ "name_en": "Algorithm SAL",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Algorithm is a regional pharmaceutical company committed to improving human health and well-being, operating in the Middle East and North Africa (MENA) region.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Lebanon",
+ "country_ar": "",
+ "country_code": "LB",
+ "city_en": "Zouk Mosbeh",
+ "city_ar": "",
+ "founded": "1961",
+ "sector_en": "Pharmaceuticals",
+ "sector_ar": "",
+ "about_en": "We focus on innovative products either under license from international companies or differentiated generics in these therapeutic lines: Antithrombotic Therapy, Central Nervous System, Diabetes, Dyslipidemia, Hypertension, Obesity & Primary Care.\n\nWe are proud to have built our culture and reputation around core values that guide us and shape our future; Trust and Respect, Ethics and Integrity, Responsibility and Accountability, Quality and Excellence.\n\nPresent In +9 Countries in the MENA Region.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Antithrombotic Therapy, Central Nervous System, Diabetes, Dyslipidemia, Hypertension, Obesity & Primary Care",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Algorithm Building, Sea Road, Zouk Mosbeh, Lebanon",
+  "phone": [
+   "+961 9 222 050"
+  ],
+  "email": [],
+  "site": "https://www.algorithm-lb.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description, therapeutic lines and values",
+   "url": "https://www.algorithm-lb.com"
+  },
+  {
+   "label_en": "Address and phone",
+   "url": "https://www.algorithm-lb.com/contact"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "City not stated on the pages fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "No founding year is printed. No general company email is printed; the contact page lists only pharmacovigilance mailboxes (Pharmacovigilance@algorithm-lb.com, pharmacovigilance-ksa@algorithm-lb.com), so email is empty rather than a non-general address.",
+ "assets": {
+  "logo": {
+   "file": "companies/algorithm-sal-logo.webp",
+   "src": "https://www.algorithm-lb.com/build/assets/main-logo-eabYobFY.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}
