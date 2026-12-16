@@ -417,9 +417,10 @@ def contact(rec):
         claimbox_body = '<p>' + T(
             "الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.",
             "This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.") + '</p>'
-        claimbox_btn = ('<a class="btn claim" href="claim-ask.html">' + T("استلم الصفحة", "Claim this page") + '</a>'
-                        + '<div class="fine">' + T("الاستلام مجاني، والصفحة تفضل ظاهرة للجميع قبل الاستلام وبعده.",
-                                                   "Claiming is free, and the page stays visible to everyone before and after.") + '</div>')
+        # 16 Dec 2026: one claim control per page, in the header. The contact block keeps the words and
+        # the fine print but not a second button.
+        claimbox_btn = ('<div class="fine">' + T("الاستلام من الزرار اللي فوق. الاستلام مجاني، والصفحة تفضل ظاهرة للجميع قبل الاستلام وبعده.",
+                                                   "Claim from the button at the top. Claiming is free, and the page stays visible to everyone before and after.") + '</div>')
     rows = ""
     if c.get("address_en") or c.get("address_ar"):
         rows += (f'<div class="row"><div class="ic">{ICON["pin"]}</div><div>'
