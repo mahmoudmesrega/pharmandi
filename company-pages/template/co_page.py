@@ -120,7 +120,6 @@ def state_block(rec):
     <p>{T("جمعناها من موقع الشركة الرسمي ومن بيانات منشورة، ومفيش فيها حاجة من عندنا. لو دي شركتك، استلم الصفحة وصحّح أي حاجة، والصفحة تاخد الختم وتفضل تحت إيدك.",
          "It was put together from the company's own website and from published data, with nothing added by us. If this is your company, claim the page to correct anything, and it gets the verified seal and becomes yours to edit.")}</p>
   </div>
-  <a class="btn claim" href="claim-ask.html">{T("استلم الصفحة", "Claim this page")}</a>
 </div></div>"""
 
 
