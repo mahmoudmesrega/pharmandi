@@ -1726,8 +1726,14 @@ html[lang="en"] #co-static .cocard p.t-en{display:-webkit-box}
 #co-static .loc{display:inline-flex;align-items:center;min-width:0}
 #co-static .loc img{width:14px;height:10px;border-radius:2px;margin-inline-end:5px;flex:none}
 #co-static .loc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#co-static .claim{font:inherit;font-size:11.5px;font-weight:600;color:var(--teal);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap;flex:none}
-#co-static .claim:hover{text-decoration:underline}
+/* 16 Dec 2026, the owner's last word on the claim pill: flat navy, nothing raised, no gradient, no
+   bevel, no inner highlight. Heavier text and less air on either side, height unchanged. The Arabic
+   label keeps Plex Arabic; the English label keeps the page face. */
+#co-static .claim{font:inherit;font-size:12.5px;font-weight:800;line-height:1;padding:8px 9px;border-radius:999px;
+  background:var(--teal);color:#fff;border:0;cursor:pointer;white-space:nowrap;flex:none;
+  display:inline-flex;align-items:center;gap:5px;box-shadow:0 1px 3px rgba(33,34,99,.12)}
+#co-static .claim:hover{text-decoration:none}
+#co-static .claim .t-ar{font-family:"IBM Plex Sans Arabic","Manrope",sans-serif}
 #co-static .co-remove{margin-top:8px}
 .admin-card.claim-bad{border-inline-start:3px solid #c0392b}
 .admin-card .claim-pair{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:2px 0 4px}
