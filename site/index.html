@@ -60,7 +60,7 @@
     color-scheme: light;
     --bg:#ffffff; --surface:#ffffff; --surface-2:#ffffff; --ink:#0a1e3c; --ink-2:#44597a;
     --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb;
-    --amber:#e8a13a; --violet:#6b3fa0; --claim-grad:linear-gradient(to right,var(--teal-deep) 0%,var(--violet) 100%); --radius:14px; --shadow:0 10px 30px rgba(33,34,99,.08);
+    --amber:#e8a13a; --violet:#6b3fa0; --claim-grad:linear-gradient(to right,#31328C 0%,#5F3E99 100%); --radius:14px; --shadow:0 10px 30px rgba(33,34,99,.08);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -1787,21 +1787,47 @@ html[lang="en"] #co-static .t-ar{display:none}
 <dialog id="co-claim-dlg">
  <form method="dialog" class="co-dlg">
   <h3><span class="t-ar">استلم الصفحة</span><span class="t-en">Claim this page</span></h3>
-  <p><span class="t-ar">اكتب اسمك وبريدك على دومين الشركة وكلمة سر. هنبعت رسالة تأكيد على البريد، ولما تأكدها الطلب بيوصل لفارماندي.</span><span class="t-en">Your name, a work address on the company's own domain, and a password. We send a confirmation email; once you confirm it the request reaches Pharmandi.</span></p>
-  <label><span class="t-ar">الشركة</span><span class="t-en">Company</span></label>
-  <input id="co-claim-co" type="text" readonly />
-  <label><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label>
-  <input id="co-claim-name" type="text" autocomplete="name" />
-  <label><span class="t-ar">بريدك على دومين الشركة</span><span class="t-en">Your work email on the company's domain</span></label>
-  <input id="co-claim-email" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
-  <label><span class="t-ar">كلمة السر</span><span class="t-en">Password</span></label>
-  <input id="co-claim-pw" type="password" dir="ltr" autocomplete="new-password" />
-  <p class="msg" id="co-claim-msg"></p>
-  <div class="btns">
-    <button type="button" class="btn" id="co-claim-send"><span class="t-ar">إرسال طلب الاستلام</span><span class="t-en">Send claim request</span></button>
-    <button type="button" class="btn ghost" id="co-claim-cancel"><span class="t-ar">إلغاء</span><span class="t-en">Cancel</span></button>
+
+  <div id="cs1">
+    <p class="cs-q"><span class="t-ar">هل أنت من الشركة؟</span><span class="t-en">Are you from the company?</span></p>
+    <p class="msg" id="cs1-msg"></p>
+    <div class="btns">
+      <button type="button" class="btn" id="cs1-yes"><span class="t-ar">نعم</span><span class="t-en">Yes</span></button>
+      <button type="button" class="btn ghost" id="cs1-no"><span class="t-ar">لا</span><span class="t-en">No</span></button>
+    </div>
   </div>
-  <p class="fine"><span class="t-ar">الطلب بيتبعت لفارماندي للمراجعة. الشارة بتتحط بعد ما فارماندي تراجع الطلب.</span><span class="t-en">The request goes to Pharmandi for review. The seal is set once Pharmandi has reviewed it.</span></p>
+
+  <div id="cs2" hidden>
+    <p><span class="t-ar">سجّل أو ادخل ببريدك إنت. مش لازم يكون بريد الشركة.</span><span class="t-en">Register or sign in with your own email. It does not have to be a company address.</span></p>
+    <input id="co-claim-co" type="hidden" />
+    <label><span class="t-ar">بريدك</span><span class="t-en">Your email</span></label>
+    <input id="co-claim-email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com" />
+    <label><span class="t-ar">كلمة السر</span><span class="t-en">Password</span></label>
+    <input id="co-claim-pw" type="password" dir="ltr" autocomplete="new-password" />
+    <p class="msg" id="co-claim-msg"></p>
+    <div class="btns">
+      <button type="button" class="btn" id="cs2-send"><span class="t-ar">أرسل الكود</span><span class="t-en">Send the code</span></button>
+      <button type="button" class="btn ghost" id="cs2-back"><span class="t-ar">رجوع</span><span class="t-en">Back</span></button>
+    </div>
+  </div>
+
+  <div id="cs3" hidden>
+    <p><span class="t-ar">وصل كود على بريدك </span><span class="t-en">A code is on its way to </span><b id="cs3-mail" dir="ltr"></b></p>
+    <p><span class="t-ar">افتح الرسالة، أكد بريدك، وبعدها ارجع هنا واضغط «تحققت».</span><span class="t-en">Open it, confirm your address, then come back and press "I confirmed".</span></p>
+    <p class="msg" id="cs3-msg"></p>
+    <div class="btns">
+      <button type="button" class="btn" id="cs3-check"><span class="t-ar">تحققت</span><span class="t-en">I confirmed</span></button>
+      <button type="button" class="btn ghost" id="cs3-cancel"><span class="t-ar">إلغاء</span><span class="t-en">Cancel</span></button>
+    </div>
+  </div>
+
+  <div id="cs4" hidden>
+    <p class="cs-done" id="cs4-line"></p>
+    <p class="fine" id="cs4-fine"></p>
+    <div class="btns">
+      <button type="button" class="btn" id="cs4-close"><span class="t-ar">تم</span><span class="t-en">Done</span></button>
+    </div>
+  </div>
  </form>
 </dialog>
 <script>
@@ -1812,10 +1838,15 @@ html[lang="en"] #co-static .t-ar{display:none}
       em=document.getElementById('co-claim-email'), pw=document.getElementById('co-claim-pw'),
       msg=document.getElementById('co-claim-msg'), send=document.getElementById('co-claim-send'),
       cancel=document.getElementById('co-claim-cancel');
-  var slug='', domain='', site='';
+  var slug='', domain='', site='', mail='';
+  var cs={1:document.getElementById('cs1'),2:document.getElementById('cs2'),3:document.getElementById('cs3'),4:document.getElementById('cs4')};
+  var cs1msg=document.getElementById('cs1-msg'), cs3mail=document.getElementById('cs3-mail'),
+      cs3msg=document.getElementById('cs3-msg'), cs4line=document.getElementById('cs4-line'),
+      cs4fine=document.getElementById('cs4-fine');
   function bi(ar,en){ return '<span class="t-ar">'+ar+'</span><span class="t-en">'+en+'</span>'; }
-  function setMsg(html,cls){ msg.className='msg '+(cls||''); msg.innerHTML=html; }
-  function open(){ if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); } }
+  function setMsg(el,html,cls){ el.className='msg '+(cls||''); el.innerHTML=html; }
+  function step(n){ for(var k in cs){ if(cs[k]) cs[k].hidden = (String(k)!==String(n)); } }
+  function open(){ step(1); setMsg(cs1msg,''); if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); } }
   function close(){ if(dlg.close){ dlg.close(); } else { dlg.removeAttribute('open'); } }
   st.addEventListener('click', function(e){
     var b=e.target.closest && e.target.closest('.claim'); if(!b) return;
@@ -1823,38 +1854,56 @@ html[lang="en"] #co-static .t-ar{display:none}
     domain=(b.getAttribute('data-domain')||'').toLowerCase();
     site=b.getAttribute('data-site')||'';
     co.value=b.getAttribute('data-co')||'';
-    nm.value=''; em.value=''; pw.value='';
-    setMsg(bi('لازم بريد على دومين الشركة: '+domain,'Use an address on the company\'s domain: '+domain),'hint');
-    open(); nm.focus();
+    em.value=''; pw.value=''; mail='';
+    open();
   });
-  cancel.addEventListener('click', close);
-  send.addEventListener('click', function(){
-    var name=(nm.value||'').trim(), email=(em.value||'').trim().toLowerCase(), pass=(pw.value||'');
-    if(name.length<2){ setMsg(bi('اكتب اسمك.','Enter your name.'),'bad'); return; }
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setMsg(bi('اكتب بريد إلكتروني صحيح.','Enter a valid email address.'),'bad'); return; }
-    var d=email.split('@')[1];
-    if(domain && d!==domain && d.slice(-(domain.length+1))!=='.'+domain){
-      setMsg(bi('الإيميل لازم يكون على دومين الشركة: '+domain,'The address must be on the company\'s domain: '+domain),'bad'); return; }
-    if(pass.length<8){ setMsg(bi('كلمة السر 8 حروف على الأقل.','The password needs at least 8 characters.'),'bad'); return; }
-    if(!(window.BE&&window.BE.claimStart)){ setMsg(bi('الصفحة لسه بتحمّل. جرّب تاني بعد لحظة.','The page is still loading. Try again in a moment.'),'bad'); return; }
-    send.disabled=true;
-    setMsg(bi('بنبعت الطلب...','Sending the request...'),'hint');
-    window.BE.claimStart({slug:slug, company:co.value, domain:domain, site:site, name:name, email:email, pw:pass})
-      .then(function(r){
-        send.disabled=false;
-        setMsg(bi('تم. بعتنا رسالة تأكيد على '+email+'. افتحها وأكد البريد، وبعدها الطلب يظهر لفارماندي للمراجعة.',
-                  'Done. A confirmation email is on its way to '+email+'. Open it and confirm the address, and the request appears to Pharmandi for review.'),'ok');
-        pw.value='';
+  document.getElementById('cs1-no').addEventListener('click', function(){
+    /* The page is handed to the company only. No request is recorded and no code is sent. */
+    setMsg(cs1msg, bi('الصفحة دي بتتسلّم للشركة بس. مفيش طلب اتسجل ومفيش كود اتبعت.',
+                      'This page is handed to the company only. No request was recorded and no code was sent.'),'bad');
+  });
+  document.getElementById('cs1-yes').addEventListener('click', function(){ setMsg(cs1msg,''); step(2); em.focus(); });
+  document.getElementById('cs2-back').addEventListener('click', function(){ step(1); });
+  document.getElementById('cs3-cancel').addEventListener('click', close);
+  document.getElementById('cs4-close').addEventListener('click', function(){ close(); });
+  document.getElementById('cs2-send').addEventListener('click', function(){
+    var email=(em.value||'').trim().toLowerCase(), pass=(pw.value||'');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setMsg(msg, bi('اكتب بريد إلكتروني صحيح.','Enter a valid email address.'),'bad'); return; }
+    if(pass.length<8){ setMsg(msg, bi('كلمة السر 8 حروف على الأقل.','The password needs at least 8 characters.'),'bad'); return; }
+    if(!(window.BE&&window.BE.claimStart)){ setMsg(msg, bi('الصفحة لسه بتحمّل. جرّب تاني بعد لحظة.','The page is still loading. Try again in a moment.'),'bad'); return; }
+    var btn=this; btn.disabled=true; setMsg(msg, bi('بنبعت الكود...','Sending the code...'),'hint');
+    window.BE.claimStart({slug:slug, company:co.value, domain:domain, site:site, name:co.value, email:email, pw:pass})
+      .then(function(){
+        btn.disabled=false; mail=email; cs3mail.textContent=email;
+        setMsg(cs3msg,''); step(3);
       })
       .catch(function(err){
-        send.disabled=false;
-        var code=(err&&(err.code||err.message))||'';
-        if(code==='auth/weak-password'){ setMsg(bi('كلمة السر ضعيفة. جرّب واحدة أقوى.','That password is too weak. Try a stronger one.'),'bad'); }
-        else if(code==='auth/wrong-password'||code==='auth/invalid-credential'){ setMsg(bi('في حساب بالبريد ده بكلمة سر تانية. استخدم كلمة السر الصح.','An account already exists for that address with a different password. Use that password.'),'bad'); }
-        else if(code==='permission-denied'){ setMsg(bi('مفيش صلاحية لتسجيل الطلب دلوقتي. بلّغنا والمشكلة هتتحل.','The request could not be recorded right now. Tell us and it will be fixed.'),'bad'); }
-        else { setMsg(bi('الطلب ما تمش. جرّب تاني.','The request did not go through. Try again.'),'bad'); }
+        btn.disabled=false;
+        var c=(err&&(err.code||err.message))||'';
+        if(c==='auth/weak-password'){ setMsg(msg, bi('كلمة السر ضعيفة. جرّب واحدة أقوى.','That password is too weak. Try a stronger one.'),'bad'); }
+        else if(c==='auth/wrong-password'||c==='auth/invalid-credential'){ setMsg(msg, bi('في حساب بالبريد ده بكلمة سر تانية. استخدم كلمة السر الصح.','An account already exists for that address with a different password. Use that password.'),'bad'); }
+        else { setMsg(msg, bi('الطلب ما تمش. جرّب تاني.','The request did not go through. Try again.'),'bad'); }
         if(window.console&&console.warn) console.warn('claim failed',err);
       });
+  });
+  document.getElementById('cs3-check').addEventListener('click', function(){
+    var btn=this; btn.disabled=true;
+    setMsg(cs3msg, bi('بنتأكد...','Checking...'),'hint');
+    var done=function(state){
+      btn.disabled=false;
+      var matched=!!(domain && mail && (mail.split('@')[1]===domain || (mail.split('@')[1]||'').slice(-(domain.length+1))==='.'+domain));
+      cs4line.innerHTML = matched
+        ? bi('تم. بريدك على دومين الشركة، والطلب متسجل باسم '+co.value+'.','Done. Your address is on the company domain and the request is recorded for '+co.value+'.')
+        : bi('تم. الطلب راح لبريد الشركة الرسمي اللي على الصفحة ('+(site||domain||'')+') للموافقة.','Done. The request went to the company\'s official address on this page for approval.');
+      cs4fine.innerHTML = bi('الشارة الزرقاء بتتحط بعد مراجعة فارماندي، وبعدها الصفحة تتفتح للتعديل.',
+                             'The blue badge is set after Pharmandi\'s review, and the page then opens for editing.');
+      step(4);
+    };
+    if(!(window.BE&&window.BE.claimSync)){ done(''); return; }
+    window.BE.claimSync().then(function(r){
+      if(r && r.verified===false){ setMsg(cs3msg, bi('البريد لسه مش متأكد. افتح الرسالة وأكد بريدك الأول.','The address is not confirmed yet. Open the message and confirm it first.'),'bad'); btn.disabled=false; return; }
+      done((r&&r.state)||'');
+    }).catch(function(){ setMsg(cs3msg, bi('مش عارفين نتأكد دلوقتي. جرّب تاني.','Could not check just now. Try again.'),'bad'); btn.disabled=false; });
   });
 
   /* 16 Dec 2026, the owner's rule: a card that cuts a word in half reads as broken, not as shortened.
