@@ -245,7 +245,6 @@ NAV = [
     ("وظائف", "Jobs", "/#jobs"),
     ("المواد الفعالة", "APIs", "/#apis"),
     ("السير الذاتية", "CVs", "/#cvs"),
-    ("بيانات الأدوية", "Medicine data", "/medicine-data.html"),
 ]
 
 # 16 Dec 2026: the page nav mirrors the live site nav, item for item, in the same order and with the
