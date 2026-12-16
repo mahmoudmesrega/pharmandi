@@ -382,8 +382,17 @@ To be a leading, high-quality branded generic pharmaceutical company distinguish
     btns.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-lang')===l); });
     document.querySelectorAll('[data-ph-'+l+']').forEach(function(x){ x.setAttribute('placeholder', x.getAttribute('data-ph-'+l)); });
   }
-  btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); }); });
-  setLang('ar');
+  btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); try{ localStorage.setItem('pm_lang', JSON.stringify(x.getAttribute('data-lang'))); }catch(e){} }); });
+  /* 16 Dec 2026: a company page reached from the English site opened in Arabic, because this page
+     started in Arabic and only honoured ?lang=en. It now takes the language from ?lang= or from the
+     reader's own saved choice, so the language survives a click. */
+  var startLang='ar';
+  try{
+    var qm=location.search.match(/[?&]lang=(ar|en)/);
+    if(qm) startLang=qm[1];
+    else{ var st=JSON.parse(localStorage.getItem('pm_lang')||'null'); if(st==='ar'||st==='en') startLang=st; }
+  }catch(e){}
+  setLang(startLang);
   var dlg=document.getElementById('claimdlg');
   if(location.hash==='#claim' && dlg.showModal) dlg.showModal();
   if(location.hash==='#en' || /[?&]lang=en/.test(location.search)) setLang('en');
