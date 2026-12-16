@@ -1496,7 +1496,6 @@
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#cvs" data-i18n="nav_cvs">CVs</a>
-      <a href="medicine-data.html" data-i18n="nav_drugdata">Medicine data</a>
       <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
@@ -2338,7 +2337,9 @@ html[lang="en"] #co-static .t-ar{display:none}
       })
       .catch(function(e){
         btn.disabled=false; var c=(e&&e.code)||'';
-        if(c==='permission-denied') msg('d-msg-page', T('مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.','No permission to save. The page must be approved and this account must own it.'),'bad');
+        /* a rules refusal and a refused field both arrive as permission-denied, so this message names
+           both possibilities instead of telling an owner they do not own their own page */
+        if(c==='permission-denied') msg('d-msg-page', T('الحفظ اترفض. اتأكد إن الصفحة معتمدة وإنك داخل بحساب صاحبها، ولو الموقع الرسمي فيه حاجة راجعها، وبعدين حاول تاني.','The save was refused. Check that the page is approved and that you are signed in as its owner, and check the website field, then try again.'),'bad');
         else if(c==='invalid-argument') msg('d-msg-page', T('في خانة مرفوضة. راجع الموقع الرسمي والتليفون وحاول تاني.','A field was refused. Check the website and the phone, then try again.'),'bad');
         else msg('d-msg-page', T('الحفظ ما تمش. جرّب تاني.','The save did not go through. Try again.'),'bad');
       });
@@ -2517,7 +2518,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       else msg('d-msg-photos', T('الرفع تم بس الصورة ما رجعتش من السجل. متعتمدش عليها لحد ما تظهر.','The upload happened, but the photo did not come back from the record. Do not rely on it until it shows.'),'bad');
     }).catch(function(e){
       btn.disabled=false; var c=(e&&e.code)||'';
-      if(c==='permission-denied') msg('d-msg-photos', T('مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.','No permission to save. The page must be approved and this account must own it.'),'bad');
+      if(c==='permission-denied') msg('d-msg-photos', T('الحفظ اترفض. اتأكد إن الصفحة معتمدة وإنك داخل بحساب صاحبها، وبعدين حاول تاني.','The save was refused. Check that the page is approved and that you are signed in as its owner, then try again.'),'bad');
       else msg('d-msg-photos', T('الحفظ ما تمش. جرّب تاني.','The save did not go through. Try again.'),'bad');
     });
   }

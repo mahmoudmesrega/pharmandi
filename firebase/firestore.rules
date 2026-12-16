@@ -529,9 +529,11 @@ service cloud.firestore {
         && (!('nameAr' in d) || d.nameAr is string) && (!('nameEn' in d) || d.nameEn is string)
         && (!('oneLineAr' in d) || d.oneLineAr is string) && (!('oneLineEn' in d) || d.oneLineEn is string)
         && (!('addressAr' in d) || d.addressAr is string) && (!('addressEn' in d) || d.addressEn is string)
-        && (!('site' in d) || (d.site is string && d.site.size() <= 200 && d.site.matches('https://[^ ]+')))
+        /* 16 Dec 2026: an empty string means "no website", so an owner can clear a mistyped one. The
+           https pattern still holds for anything that is not empty. */
+        && (!('site' in d) || d.site == '' || (d.site is string && d.site.size() <= 200 && d.site.matches('https://[^ ]+')))
         && (!('founded' in d) || d.founded is string) && (!('size' in d) || d.size is string)
-        && (!('logo' in d) || (d.logo is string && d.logo.size() <= 300 && d.logo.matches('https://[^ ]+')))
+        && (!('logo' in d) || d.logo == '' || (d.logo is string && d.logo.size() <= 300 && d.logo.matches('https://[^ ]+')))
         && (!('products' in d) || d.products is list)
         && (!('equipment' in d) || d.equipment is list) && (!('photos' in d) || d.photos is list)
         && (!('updatedAt' in d) || d.updatedAt is int)
