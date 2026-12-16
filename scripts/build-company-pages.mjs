@@ -15,6 +15,12 @@ const BRIGHT_RULE = (b) => !!b && (b.mean > 0.90 || b.white > 0.95);
 
 // The card record is the page record. The only thing added here is where the page finds its pictures:
 // the assets the card build already mirrored into site/companies.
+/* 16 Dec 2026: a company's social icon, favicon or share image is not its logo. The crawler took
+   whatever it found first on some sites, so eleven records carried a Facebook icon, a favicon or a
+   share image as the company's mark - Orchidia's was literally a Facebook logo. Those get no logo at
+   all and the page falls back to the company's initials, which is honest. */
+const BAD_LOGO = /facebook|twitter|linkedin|instagram|youtube|whatsapp|tiktok|telegram|pinterest|favicon|apple-touch-icon|apple-icon|shareimage|og-image|sprite/i;
+
 function pageRecord(rec, bright, manifest, shipped) {
   // The mirrored assets are listed in site/companies/manifest.json, which is what the cards draw from.
   // A record may also carry its own assets block; the manifest wins because it is the file the site
@@ -22,7 +28,8 @@ function pageRecord(rec, bright, manifest, shipped) {
   const m = manifest[rec.slug] || {};
   const a = { logo: m.logo || (rec.assets || {}).logo, photo: m.photo || (rec.assets || {}).photo };
   const out = { ...rec };
-  out.logo = a.logo && a.logo.file ? '/' + a.logo.file : '';
+  const logoSrc = (a.logo && (a.logo.src || '')) + ' ' + (a.logo && (a.logo.file || ''));
+  out.logo = (a.logo && a.logo.file && !BAD_LOGO.test(logoSrc)) ? '/' + a.logo.file : '';
   out.logo_dark = !!(a.logo && BRIGHT_RULE(bright[a.logo.src]));
   // 16 Dec 2026 (deploy review): two records still carry the mirrored photo that commit fd469964 dropped
   // from the site as blank, so the page pointed at a file the site does not ship. A photo is only used
