@@ -1,0 +1,110 @@
+{
+ "slug": "eva-pharma",
+ "name_en": "Eva Pharma",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "EVA Pharma is first in the Egyptian pharmaceutical industry, with 5,000 people on its team, 3 internationally accredited manufacturing facilities and 300+ products in its portfolio.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "Giza",
+ "city_ar": "",
+ "founded": "1997",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": [
+  "EVA Pharma was founded in Cairo in 1997 by Dr. Mounir Armanious. The group's roots go back to 1917, when Dr. Riad Armanious established an import and export company for pharmaceutical products.",
+  "Therapeutic areas of focus include oncology, neuroscience, respiratory, cardiometabolic medicine, anti-infectives, ophthalmology, bone health and pain management, hepatology, slimming and wellbeing, and sexual and reproductive health.",
+  "Its three globally certified manufacturing facilities are supported by two research centres, and the facilities produce around 1,000,000 packs daily. The company reports 500+ products in its pipeline."
+ ],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Founded",
+   "label_ar": "",
+   "value": "1997"
+  },
+  {
+   "label_en": "Team",
+   "label_ar": "",
+   "value": "5,000+"
+  },
+  {
+   "label_en": "Products in portfolio",
+   "label_ar": "",
+   "value": "300+"
+  },
+  {
+   "label_en": "Products in pipeline",
+   "label_ar": "",
+   "value": "500+"
+  }
+ ],
+ "capability": {
+  "title_en": "Facilities and accreditation",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [
+   "El-Haram Facility, Giza",
+   "6th of October Manufacturing Complex",
+   "Immunosuppressants Facility, 10th of Ramadan",
+   "EVA Pharma for Industry, Sudair, KSA",
+   "Accredited by EDA, SFDA, EMA and Health Canada"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.evapharma.com",
+  "domain_hint": "evapharma.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Our company",
+   "label_ar": "",
+   "url": "https://evapharma.com/our-company"
+  },
+  {
+   "label_en": "Home page",
+   "label_ar": "",
+   "url": "https://www.evapharma.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": false,
+ "assets": {
+  "logo": {
+   "file": "companies/eva-pharma-logo.svg",
+   "src": "https://www.evapharma.com/images/logo.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/eva-pharma-photo.webp",
+   "src": "https://evawebsite.blob.core.windows.net/media/assets/Microsoft_Teams_image_1_b3be05013a.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

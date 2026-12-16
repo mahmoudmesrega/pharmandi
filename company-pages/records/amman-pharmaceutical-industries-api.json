@@ -1,0 +1,75 @@
+{
+ "slug": "amman-pharmaceutical-industries-api",
+ "name_en": "Amman Pharmaceutical Industries (API)",
+ "name_ar": "شركة عمّان للصناعات الدوائية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Amman Pharmaceutical Industries (API) was founded in 1989 by Dr. Mohammad Al-Atrash as one of the first pharmaceutical companies in the MENA region to pioneer the production of niche branded generics specializing in ophthalmology, ENT (ear, nose and throat), and respiratory care.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Jordan",
+ "country_ar": "",
+ "country_code": "JO",
+ "city_en": "Amman",
+ "city_ar": "",
+ "founded": "1989",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": "After many years of success, API is still focused on its differentiator and proud to be a leader in the MENA region having expanded into 8 production lines producing +200 registered products, exporting to +30 markets globally, and employing +300 employees in Jordan and the region.\n\nManufacturing high quality products under superior production conditions is of the utmost importance to Amman Pharma and our manufacturing facilities have an exceptional compliance history with national, regional, and international regulatory authorities.\n\nOur products are provided in more than 30 markets globally through an established network of distributors, agents, and regional offices.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Building 108, Street A3, King Abdullah II Industrial City, Sahab, Amman, Jordan",
+  "phone": [
+   "+962 6 4023072"
+  ],
+  "email": [
+   "BD@ammanpharma.com"
+  ],
+  "site": "https://www.ammanpharma.com"
+ },
+ "sources": [
+  {
+   "label_en": "One-line description and founding year",
+   "url": "https://www.ammanpharma.com"
+  },
+  {
+   "label_en": "Product lines and product counts",
+   "url": "https://www.ammanpharma.com"
+  },
+  {
+   "label_en": "Address, phone and email",
+   "url": "https://www.ammanpharma.com"
+  },
+  {
+   "label_en": "Arabic company name",
+   "url": "https://www.ammanpharma.com/ar"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "fill_notes": "The email printed on the site is the business-development address (BD@ammanpharma.com); no general info@ address is published. The Arabic version of the site still shows older counters (96+ products, 145+ employees) while the English version shows 133+/195+; the English figures are used.",
+ "assets": {
+  "logo": {
+   "file": "companies/amman-pharmaceutical-industries-api-logo.webp",
+   "src": "https://ammanpharma.com/apple-touch-icon.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

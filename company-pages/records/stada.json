@@ -1,0 +1,90 @@
+{
+ "slug": "stada",
+ "name_en": "STADA",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "At STADA, we follow our purpose of “Caring for People’s Health as a Trusted Partner”.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Germany",
+ "country_ar": "",
+ "country_code": "DE",
+ "city_en": "Bad Vilbel",
+ "city_ar": "",
+ "founded": "1895",
+ "sector_en": "Three-pillar strategy of consumer healthcare products, generics and specialty pharmaceuticals.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Consumer Healthcare brands such as Nizoral®, Zoflora®, Grippostad®, Silomat® and Hirudoid®; specialty pharmaceuticals for chronic, severe or rare diseases.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.stada.com",
+  "domain_hint": "stada.com",
+  "phone": [
+   "06101 603-0"
+  ],
+  "email": "info@stada.de",
+  "address_en": "STADA Arzneimittel AG, Stadastraße 2-18, 61118 Bad Vilbel, Germany",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "label_ar": "",
+   "url": "https://www.stada.com/about-stada"
+  },
+  {
+   "label_en": "Three-pillar strategy",
+   "label_ar": "",
+   "url": "https://www.stada.com/products"
+  },
+  {
+   "label_en": "Consumer Healthcare brands",
+   "label_ar": "",
+   "url": "https://www.stada.com/products/consumer-healthcare-products"
+  },
+  {
+   "label_en": "Address, phone and e-mail",
+   "label_ar": "",
+   "url": "https://www.stada.com/contact"
+  },
+  {
+   "label_en": "Company history: birth of STADA in 1895",
+   "label_ar": "",
+   "url": "https://www.stada.com/about-stada/company-history"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "name_ar empty.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/stada-logo.svg",
+   "src": "https://07.cdn.stada.com/media/l1qpuqs1/stada_logo_white.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/stada-photo.webp",
+   "src": "https://07.cdn.stada.com/media/fqzd2poh/20261125_press-release_stada_betta_ensartinib_1920x350.jpg?format=webp",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

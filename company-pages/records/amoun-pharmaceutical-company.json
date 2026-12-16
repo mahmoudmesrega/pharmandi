@@ -1,0 +1,101 @@
+{
+ "slug": "amoun-pharmaceutical-company",
+ "name_en": "Amoun Pharmaceutical Company",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Amoun Pharmaceutical Company is one of Egypt's leading pharmaceutical manufacturers, delivering high-quality medicines that improve patients' lives across local and international markets.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "El Obour City",
+ "city_ar": "",
+ "founded": "1998",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": [
+  "Since 1998, Amoun has built capabilities across the pharmaceutical value chain, from research and development to manufacturing, marketing, distribution and export.",
+  "Amoun is a key pillar of Arcera, an international life sciences company based in Abu Dhabi. Together with Acino and Birgi Mefar it is part of a global network that combines scientific expertise, manufacturing excellence and international reach.",
+  "Headquartered in El Obour City, Amoun operates one of Africa's and the Middle East's largest and most technologically advanced pharmaceutical manufacturing facilities."
+ ],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Founded",
+   "label_ar": "",
+   "value": "1998"
+  },
+  {
+   "label_en": "Headquarters",
+   "label_ar": "",
+   "value": "El Obour City, Egypt"
+  },
+  {
+   "label_en": "Parent group",
+   "label_ar": "",
+   "value": "Arcera, Abu Dhabi"
+  }
+ ],
+ "capability": {
+  "title_en": "What the company does",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [
+   "Research and development",
+   "Manufacturing",
+   "Marketing",
+   "Distribution",
+   "Export"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://amoun.com",
+  "domain_hint": "amoun.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company profile",
+   "label_ar": "",
+   "url": "https://amoun.com/about"
+  },
+  {
+   "label_en": "Home page",
+   "label_ar": "",
+   "url": "https://amoun.com"
+  }
+ ],
+ "roles": [
+  "API supplier",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": false,
+ "assets": {
+  "logo": {
+   "file": "companies/amoun-pharmaceutical-company-logo.svg",
+   "src": "https://www.amoun.com/wp-content/themes/amoun/assets/images/logo-inverse.svg",
+   "fmt": "svg"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

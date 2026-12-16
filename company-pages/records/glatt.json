@@ -1,0 +1,72 @@
+{
+ "slug": "glatt",
+ "name_en": "Glatt",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "From a small craftsman's business in Southern Baden to an internationally leading supplier of integrated process solutions for customers in the pharmaceutical, food and feed processing, and fine chemicals industries.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Germany",
+ "country_ar": "",
+ "country_code": "DE",
+ "city_en": "Binzen",
+ "city_ar": "",
+ "founded": "1954",
+ "sector_en": "Integrated process solutions for the pharmaceutical, food and feed processing, and fine chemicals industries",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.glatt.com",
+  "domain_hint": "glatt.com/contact",
+  "phone": [
+   "+49 7621 664 0"
+  ],
+  "email": [],
+  "address_en": "Werner-Glatt-Str. 1, 79589 Binzen, Germany",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "The company: headquarters and business description",
+   "label_ar": "",
+   "url": "https://www.glatt.com/the-company/"
+  },
+  {
+   "label_en": "History: 'Our company was founded in 1954'",
+   "label_ar": "",
+   "url": "https://www.glatt.com/the-company/history/"
+  },
+  {
+   "label_en": "Company page footer: Glatt GmbH address and telephone",
+   "label_ar": "",
+   "url": "https://www.glatt.com/the-company/"
+  },
+  {
+   "label_en": "Product areas",
+   "label_ar": "",
+   "url": "https://www.glatt.com/the-company/"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "country: address printed on glatt.com | product list removed: the machine names in the batch were not on the pages read",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

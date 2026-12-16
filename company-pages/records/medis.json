@@ -1,0 +1,90 @@
+{
+ "slug": "medis",
+ "name_en": "Medis",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Since its founding, MédiS has committed to deploying all means to become a major player in the Tunisian and African pharmaceutical industry, also aiming for the international market.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Tunisia",
+ "country_ar": "",
+ "country_code": "TN",
+ "city_en": "Nabeul",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Tunisian limited company mandated to manufacture and market various generic medicines.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "More than 1,200 products across 17 therapeutic areas, including allergology, gastroenterology, radiology, analgesia, anti-inflammatories, infectiology, cardiology, rheumatology, urology-nephrology, immunosuppression and psychiatry.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.medis.com.tn",
+  "domain_hint": "medis.com.tn",
+  "phone": [
+   "+216 72 235 006"
+  ],
+  "email": "contact@labomedis.com",
+  "address_en": "Route de Tunis Km 7 - BP 206, Nabeul 8000, Tunisia",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "label_ar": "",
+   "url": "https://medis.com.tn/en/presentation"
+  },
+  {
+   "label_en": "History and legal form",
+   "label_ar": "",
+   "url": "https://medis.com.tn/fr/presentation-historique"
+  },
+  {
+   "label_en": "Therapeutic areas",
+   "label_ar": "",
+   "url": "https://medis.com.tn/fr/domaines_therapeutiques"
+  },
+  {
+   "label_en": "Product and therapeutic-area counts",
+   "label_ar": "",
+   "url": "https://www.medis.com.tn"
+  },
+  {
+   "label_en": "Address, phone and e-mail",
+   "label_ar": "",
+   "url": "https://medis.com.tn/en/presentation"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Founded year not stated (the site only says '20 years ago'). Product count and therapeutic-area count come from the homepage; the area list is reproduced from the French page. name_ar empty.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/medis-logo.webp",
+   "src": "https://www.medis.com.tn/sites/default/files/medis_logo.png",
+   "fmt": "webp"
+  },
+  "photo": {
+   "file": "companies/medis-photo.webp",
+   "src": "https://www.medis.com.tn/sites/default/files/styles/image_slider/public/2026-05/video-30-ans_0.jpg.webp?itok=LUZcDZj2",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

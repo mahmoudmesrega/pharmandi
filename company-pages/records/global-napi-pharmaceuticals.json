@@ -1,0 +1,55 @@
+{
+ "slug": "global-napi-pharmaceuticals",
+ "name_en": "Global NAPI Pharmaceuticals",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "To serve the needs of our customers, doctors, pharmacists and patients by providing them with world-class pharmaceutical products of superior quality at affordable prices.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "1994",
+ "sector_en": "Pharmaceutical manufacturing; member of the Global Pharmaceutical Group",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.globalnapi.com",
+  "domain_hint": "globalnapi.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Local investment project established in 1994; member of Global Pharmaceutical Group",
+   "label_ar": "Local investment project established in 1994; member of Global Pharmaceutical Group",
+   "url": "https://www.globalnapi.com/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": false
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "qatar-pharmaceutical-industries-qpi",
+ "name_en": "Qatar Pharmaceutical Industries (QPI)",
+ "name_ar": "الشركة القطرية للصناعات الدوائية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "QPI is a pharmaceutical company headquartered in Doha, Qatar.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Qatar",
+ "country_ar": "",
+ "country_code": "QA",
+ "city_en": "Doha",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": "QPI is a pharmaceutical company headquartered in Doha, Qatar. At QPI we help our people to get better health outcomes every day, and this can be achieved by our on-going creation of a high-quality medicines that serve our people in Qatar, Gulf countries and the Arab world.\n\nOur aim is to be the source of over 100+ by end of 2024 of high-quality generics, branded, and speciality pharmaceutical products, in order to be a global business partner with our current four manufacturing plants and R&D centre.\n\nVision: To shape a better and healthier outcome that improve life for our community and region. Purpose: By creating high-quality medicines and making them accessible and available to the people who need them, to improve patient outcome and reduce cost of care.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Qatar Pharmaceutical Industries, 82, zone 81, St No25, New Industrial Area, Doha – Qatar",
+  "phone": [
+   "+974-44444667",
+   "+974-44444668"
+  ],
+  "email": [
+   "info@qpi-qa.com"
+  ],
+  "site": "https://qpi-qa.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, city_en, country_en",
+   "url": "https://qpi-qa.com/about-us/"
+  },
+  {
+   "label_en": "products_text",
+   "url": "https://qpi-qa.com/products/"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email",
+   "url": "https://qpi-qa.com/contact/"
+  },
+  {
+   "label_en": "name_ar (Arabic footer)",
+   "url": "https://qpi-qa.com/contact/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: product line dropped: it read as a summary, not the site's own wording",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "Two different phone numbers are printed: +974-44444667 in the header and footer, +974-44444668 in the contact page body; both are listed. No founding year is printed on the site, so founded is empty.",
+ "assets": {
+  "logo": {
+   "file": "companies/qatar-pharmaceutical-industries-qpi-logo.webp",
+   "src": "https://qpi-qa.com/wp-content/uploads/2023/04/logoblue__qatar_pharmaceutical_industries.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

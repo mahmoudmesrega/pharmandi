@@ -1,0 +1,77 @@
+{
+ "slug": "pharmaline",
+ "name_en": "Pharmaline",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Since its establishment in 1987, Pharmaline has been dedicated to the improvement of the lives of men, women, and children region-wide.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Lebanon",
+ "country_ar": "",
+ "country_code": "LB",
+ "city_en": "Jdeidet-el-Metn",
+ "city_ar": "",
+ "founded": "1987",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": "Since its establishment in 1987, Pharmaline has been dedicated to the improvement of the lives of men, women, and children region-wide. A Lebanese pharmaceutical company, we are ranked among the top 3 in the country by IQVIA. Pharmaline is a member of Malia Group.\n\nWith over 10 license agreements with global giants such as Abbott, Exeltis, Glaxo SmithKline, Merck, Sandoz, Pierre Fabre, Tripharma, Phadisco, NATCO, Sudair and Cureleads alongside our extensive range of generic medications, we proudly maintain the top position in the Lebanese market.\n\nOur cutting-edge manufacturing facility is EU GMP certified, ensuring adherence to stringent quality control measures. We also export to the Middle East, GCC, North Africa, Russia, and Europe.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "We currently produce over 140 generic products under various dosages and packaging. Categories: Analgesics, Anti-Infectives, Anti-Inflammatories, Antiseptic, Cardiovascular, Dermatology, Emollient, Endocrinology, Gastro-Enterology, Muscle Relaxants, Neurology, Respiratory, Stomatological, Urologicals, Vitamins, Minerals & Supplements, Others.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Head Office: Zone Amaret Chalhoub, P.O.Box 90201 Jdeidet-el-Metn, Lebanon. Manufacturing site: Zone Chquaiq, Nahr Ibrahim, Lebanon",
+  "phone": [
+   "+961 1 900 100",
+   "+961 9 444 450"
+  ],
+  "email": [
+   "info@maliagroup.com"
+  ],
+  "site": "https://www.pharmaline.com.lb"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, founded",
+   "url": "https://www.pharmaline.com.lb/pharmaline/english/about-us"
+  },
+  {
+   "label_en": "products_text",
+   "url": "https://www.pharmaline.com.lb"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email",
+   "url": "https://www.pharmaline.com.lb/pharmaline/english/contact-us"
+  },
+  {
+   "label_en": "city_en, country_en",
+   "url": "https://www.pharmaline.com.lb/pharmaline/english/contact-us"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "City not stated on the pages fetched. | not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The only email on Pharmaline's contact page is a Malia Group address, info@maliagroup.com; no Pharmaline-specific email is published. The homepage says 'top 15 in the country by IMS' while the about page says 'top 3 in the country by IQVIA'.",
+ "assets": {
+  "logo": {
+   "file": "companies/pharmaline-logo.webp",
+   "src": "https://www.pharmaline.com.lb/ContentFiles/1593ShareImage.jpg?w=1600&amp;amp;h=628&amp;amp;scale=both",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "saja-pharmaceuticals",
+ "name_en": "Saja Pharmaceuticals",
+ "name_ar": "ساجا الصيدلانية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "SAJA is a joint venture between the premier Saudi healthcare company Tamer Industries and two of the leading Japanese pharmaceutical companies, Daiichi Sankyo Company Ltd and Astellas Pharma Inc.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Saudi Arabia",
+ "country_ar": "",
+ "country_code": "SA",
+ "city_en": "Jeddah",
+ "city_ar": "",
+ "founded": "1996",
+ "sector_en": "Pharmaceutical",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Urology, cardiovascular, diabetes, oncology, specialty, primary care and nutraceuticals",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.sajapharma.com",
+  "domain_hint": "sajapharma.com",
+  "phone": [
+   "+966 12 606 6667"
+  ],
+  "email": [],
+  "address_en": "Jeddah Head Office, Blue Bay Mall, 1st Floor, JEBC7169, 7169 Corniche Branch Rd, 2520, Ash Shati Dist., Jeddah, Saudi Arabia",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website – About us",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.sajapharma.com/about/"
+  },
+  {
+   "label_en": "Company website – Product portfolio",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.sajapharma.com/about/product-portfolio/"
+  },
+  {
+   "label_en": "Company website – General inquiry",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.sajapharma.com/contact-us/general-inquiry/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site gives Jeddah as head office and plant (the record had Riyadh, corrected). No general email published.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/saja-pharmaceuticals-logo.webp",
+   "src": "https://www.sajapharma.com/wp-content/uploads/2020/01/logo-1.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

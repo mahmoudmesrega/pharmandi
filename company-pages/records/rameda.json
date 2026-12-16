@@ -1,0 +1,71 @@
+{
+ "slug": "rameda",
+ "name_en": "Rameda",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Rameda is established by a group of Gulf investors with the intention of creating one of the region's largest pharmaceutical operations.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "Sixth of October",
+ "city_ar": "",
+ "founded": "1994",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": "Rameda is a leading Egyptian pharmaceutical company led by a team of professionals with extensive multinational experience. The company develops and produces a wide range of branded generic pharmaceuticals, nutraceuticals, food supplements and veterinary products.\n\nOur broad portfolio of products covers multiple therapeutic areas positioning Rameda as one of the fastest-growing pharmaceutical players in Egypt. The company produces its wide range of dosage forms from three manufacturing facilities located at the industrial complex in Cairo's Sixth of October Industrial Zone. Together, these facilities house a total of 20 production lines.\n\nRameda is established in 1994 by a group of Gulf investors with the intention of creating one of the region's largest pharmaceutical operations. Rameda completed listing its shares on EGX in 2019.",
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "address_en": "Cairo Scientific Office: 8 Geziret El Arab Street (23rd Floor), Mohandessin, Giza, Egypt. Plant: Second Industrial Zone, plot number 5, Sixth of October, Egypt",
+  "phone": [
+   "16726",
+   "+(202) 376 130 74",
+   "+(202) 376 130 18",
+   "+(202) 38202766"
+  ],
+  "email": [
+   "info@rameda.com"
+  ],
+  "site": "https://ramedapharma.com"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, products_text",
+   "url": "https://ramedapharma.com"
+  },
+  {
+   "label_en": "founded (1994), about_en (EGX 2019)",
+   "url": "https://ramedapharma.com/our-history/"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email",
+   "url": "https://ramedapharma.com/contact/"
+  },
+  {
+   "label_en": "city_en, country_en",
+   "url": "https://ramedapharma.com/contact/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "not source-checked: the one-liner and product summary in this record are paraphrases from the original directory scrape, not the company's own wording, and were not verified in this pass | source check: one-liner taken from the history page; the home page numbers are not a product line",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en",
+ "notes": "The contact page lists a Cairo scientific office, an export team and the plant; the address field carries the scientific office and plant addresses."
+}

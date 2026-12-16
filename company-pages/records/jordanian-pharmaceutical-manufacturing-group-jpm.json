@@ -1,0 +1,55 @@
+{
+ "slug": "jordanian-pharmaceutical-manufacturing-group-jpm",
+ "name_en": "Jordanian Pharmaceutical Manufacturing Group (JPM)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "We enable quality health care for all people, through diversified and innovative contributions to the global health care industry.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Jordan",
+ "country_ar": "",
+ "country_code": "JO",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.jpm.com.jo",
+  "domain_hint": "jpm.com.jo",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company mission and vision",
+   "label_ar": "Company mission and vision",
+   "url": "https://www.jpm.com.jo"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": false
+}

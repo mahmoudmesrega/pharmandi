@@ -1,0 +1,100 @@
+{
+ "slug": "cid-chemical-industries-development",
+ "name_en": "CID (Chemical Industries Development)",
+ "name_ar": "سيد CID",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Chemical Industries Development (CID) is one of the pharmaceutical holding companies affiliated with the Ministry of Public Business Sector, founded in April 1947 in the Haram area of Giza.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "Giza",
+ "city_ar": "",
+ "founded": "1947",
+ "sector_en": "Manufacture of human pharmaceuticals; the site presents the company as the leader in producing hormones, effervescent drugs and antidiabetic medicines.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Hormones, effervescent drugs and antidiabetic medicines.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.cid-pharma.com",
+  "domain_hint": "",
+  "phone": [
+   "20235857788",
+   "20235850297"
+  ],
+  "email": [
+   "ahmed.fayyad@cid-pharma.com"
+  ],
+  "address_en": "El Talbia Street, Haram, Giza, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.cid-pharma.com/%d8%aa%d8%a7%d8%b1%d9%8a%d8%ae%d9%86%d8%a7/"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://www.cid-pharma.com/%d8%aa%d8%a7%d8%b1%d9%8a%d8%ae%d9%86%d8%a7/"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.cid-pharma.com/%d8%aa%d8%a7%d8%b1%d9%8a%d8%ae%d9%86%d8%a7/"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.cid-pharma.com/%d8%aa%d8%a7%d8%b1%d9%8a%d8%ae%d9%86%d8%a7/"
+  },
+  {
+   "label_en": "City",
+   "url": "https://www.cid-pharma.com/%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d9%85%d8%b9%d9%86%d8%a7/"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.cid-pharma.com/%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d9%85%d8%b9%d9%86%d8%a7/"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.cid-pharma.com/%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d9%85%d8%b9%d9%86%d8%a7/"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.cid-pharma.com/%d9%85%d8%b3%d8%aa%d8%ad%d8%b6%d8%b1%d8%a7%d8%aa-%d8%a8%d8%b4%d8%b1%d9%8a%d8%a9/"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://www.cid-pharma.com/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site is Arabic only, so the English one_line and sector are a close rendering of the site's own wording. The site prints the contact email twice, once as ahmed.fayyad@cid-phatma.com (contact page, apparent typo) and once as ahmed.fayyad@cid-pharma.com (products page); the cid-pharma.com spelling was used. | source check: the only printed address, ahmed.fayyad@cid-pharma.com, is a named person, not a company contact; the site is Arabic and the English fields are its own text translated | absorbed the conflated CID/SEDICO record; SEDICO is a separate company on sedicopharma.com",
+ "_tier": "page-worth",
+ "contact.email": [],
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/cid-chemical-industries-development-logo.webp",
+   "src": "https://www.cid-pharma.com/wp-content/uploads/2025/04/cidlogo-removebg-preview-85x87.webp",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

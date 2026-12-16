@@ -1,0 +1,80 @@
+{
+ "slug": "sinopharm-group",
+ "name_en": "Sinopharm Group",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Sinopharm is the world's largest comprehensive medical and health industry group.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "China",
+ "country_ar": "",
+ "country_code": "CN",
+ "city_en": "Beijing",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical and health industry group",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.sinopharm.com",
+  "domain_hint": "sinopharm.com",
+  "phone": [
+   "86-10-82287727"
+  ],
+  "email": [],
+  "address_en": "Sinopharm Plaza, No 20 Zhichun Road, Haidian District, Beijing 100191, China",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website – About us (English)",
+   "label_ar": "موقع الشركة",
+   "url": "https://en.sinopharm.com/aboutus.html"
+  },
+  {
+   "label_en": "Company website – Home (English)",
+   "label_ar": "موقع الشركة",
+   "url": "https://en.sinopharm.com/index.html"
+  },
+  {
+   "label_en": "Company website – About (Chinese)",
+   "label_ar": "موقع الشركة",
+   "url": "https://www.sinopharm.com/aboutus.html"
+  },
+  {
+   "label_en": "Company website – Sinopharm news (English)",
+   "label_ar": "موقع الشركة",
+   "url": "https://en.sinopharm.com/2024-01/04/c_19178.htm"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No founding year and no email published. The one-liner is the site's own English wording from its English news page.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/sinopharm-group-logo.webp",
+   "src": "https://www.sinopharm.com/att/34.files/images/LOGO.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

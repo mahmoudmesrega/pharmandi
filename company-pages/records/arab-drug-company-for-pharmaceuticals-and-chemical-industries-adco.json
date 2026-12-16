@@ -1,0 +1,103 @@
+{
+ "slug": "arab-drug-company-for-pharmaceuticals-and-chemical-industries-adco",
+ "name_en": "Arab Drug Company for Pharmaceuticals and Chemical Industries (ADCO)",
+ "name_ar": "الشركة العربية للأدوية (أدكو)",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Arab Drug Company for Pharmaceuticals and Chemical Industries (ADCO) is one of Egypt's leading companies in the pharmaceutical manufacturing sector.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "1963",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": [
+  "ADCO was incorporated in 1963 and describes itself as a pioneer in aerosol manufacturing, both inhaler and topical aerosols.",
+  "The company produces more than 100 products covering more than 20 pharmaceutical groups, and reports a pipeline of more than 50 products.",
+  "Its stated aim is to become a leading company in the pulmonary and topical aerosol Egyptian market and a major player in chronic disease products."
+ ],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Incorporated",
+   "label_ar": "",
+   "value": "1963"
+  },
+  {
+   "label_en": "Products",
+   "label_ar": "",
+   "value": "100+"
+  },
+  {
+   "label_en": "Pharmaceutical groups",
+   "label_ar": "",
+   "value": "20+"
+  },
+  {
+   "label_en": "Pipeline",
+   "label_ar": "",
+   "value": "50+"
+  }
+ ],
+ "capability": {
+  "title_en": "What the company does",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [
+   "Inhaler aerosols",
+   "Topical aerosols",
+   "Chronic disease products"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "Aerosol medicines for inhalation and for topical use, with more than 100 products across more than 20 pharmaceutical groups.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.adcopharma-eg.com",
+  "domain_hint": "adcopharma-eg.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About us",
+   "label_ar": "",
+   "url": "https://www.adcopharma-eg.com/AboutUs.aspx?Lid=2"
+  },
+  {
+   "label_en": "Home page",
+   "label_ar": "",
+   "url": "https://www.adcopharma-eg.com/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "merged duplicate record adco-arabian-drug-company",
+ "_tier": "page-worth",
+ "_has_contact": false,
+ "assets": {
+  "photo": {
+   "file": "companies/arab-drug-company-for-pharmaceuticals-and-chemical-industries-adco-photo.webp",
+   "src": "https://www.adcopharma-eg.com/Images/Banners/e0b031bb-a138-4075-b7e9-5f5da1ffa7e5.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

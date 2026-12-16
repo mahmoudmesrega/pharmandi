@@ -1,0 +1,84 @@
+{
+ "slug": "zhuhai-united-labs",
+ "name_en": "Zhuhai United Labs",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Founded in 1990, TUL is one of China's leading integrated pharmaceutical companies, principally engaged in the R&D, manufacturing and sales of pharmaceutical products.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "China",
+ "country_ar": "",
+ "country_code": "CN",
+ "city_en": "Zhuhai",
+ "city_ar": "",
+ "founded": "1990",
+ "sector_en": "Pharmaceutical R&D, manufacturing and sales across four segments: finished products, APIs, biotechnology and animal healthcare.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Finished products, APIs, biotechnology and animal healthcare products.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://tul.com.cn",
+  "domain_hint": "",
+  "phone": [
+   "0756-7766777"
+  ],
+  "email": [],
+  "address_en": "Zhuhai United Laboratories Co., Ltd., No. 2428 Anji Road, Sanzhao Town, Jinwan District, Zhuhai City, Guangdong Province, China",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://tul.com.cn/en-us/"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://tul.com.cn/en-us/"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.tul.com.cn/en-us/list/96.html"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.tul.com.cn/en-us/list/96.html"
+  },
+  {
+   "label_en": "City",
+   "url": "https://tul.com.cn/en-us/list/117.html"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://tul.com.cn/en-us/list/117.html"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://tul.com.cn/en-us/list/117.html"
+  },
+  {
+   "label_en": "Website",
+   "url": "https://tul.com.cn/en-us/"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The site is the group site of The United Laboratories (TUL); Zhuhai United Laboratories Co., Ltd. is one of its listed entities, so founded 1990 is the group's founding year, while the address and phone are the Zhuhai company's own entries on the group contact page. The only email printed for Zhuhai is an adverse-event reporting address, so email was left empty. | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "sejong-pharmatech",
+ "name_en": "Sejong Pharmatech",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Sejong Pharmatech has about 35 years of accumulated know-how in making high quality and innovative pharmaceutical machines.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "South Korea",
+ "country_ar": "",
+ "country_code": "KR",
+ "city_en": "Incheon",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical machines and food and drug manufacturing equipment.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Food and drug manufacturing equipment, pharmaceutical machines",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.sjpmt.com/en",
+  "domain_hint": "sjpmt.com/en",
+  "phone": [
+   "+82-32-508-1280"
+  ],
+  "email": [
+   "sales@sjpmt.com",
+   "customer@sjpmt.com"
+  ],
+  "address_en": "54, Seounsandan-ro, Gyeyang-gu, Incheon, Republic of Korea",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.sjpmt.com/en"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://www.sjpmt.com/en"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.sjpmt.com/en"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.sjpmt.com/en"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.sjpmt.com/en/contact/location"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.sjpmt.com/en/contact/location"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.sjpmt.com/en/contact/location"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "products_text is a light paraphrase: the site's own line is 'Forming tablets and filling capsules', and the product pages list tablet-press and coater model series (P130S-P720D) with no English category text. | source check: \"about 35 years / over 36 years\" is not a printed founding year, so 1989 was arithmetic; product wording replaced with the site's own | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

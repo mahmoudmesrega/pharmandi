@@ -1,0 +1,95 @@
+{
+ "slug": "diosna",
+ "name_en": "Diosna",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "For 140 years, DIOSNA has stood for innovation, quality and passion in the development and production of machines for the food and pharmaceutical industries.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Germany",
+ "country_ar": "",
+ "country_code": "DE",
+ "city_en": "Osnabrück",
+ "city_ar": "",
+ "founded": "1885",
+ "sector_en": "Machines and process technology for the food and pharmaceutical industries.",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Dough mixing systems for the bakery industry, mixing and granulation systems for the pharmaceutical industry, and mixing technologies for food, cosmetics, feed and fine chemicals.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.diosna.com",
+  "domain_hint": "diosna.com/contact",
+  "phone": [
+   "+49 541 33104 0"
+  ],
+  "email": [
+   "info@diosna.com"
+  ],
+  "address_en": "Am Tie 23, 49086 Osnabrück, Germany",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company description",
+   "url": "https://www.diosna.com/about-diosna/"
+  },
+  {
+   "label_en": "Founded",
+   "url": "https://www.diosna.com/about-diosna/"
+  },
+  {
+   "label_en": "Sector",
+   "url": "https://www.diosna.com/about-diosna/"
+  },
+  {
+   "label_en": "Products",
+   "url": "https://www.diosna.com"
+  },
+  {
+   "label_en": "Address",
+   "url": "https://www.diosna.com"
+  },
+  {
+   "label_en": "Phone",
+   "url": "https://www.diosna.com"
+  },
+  {
+   "label_en": "Email",
+   "url": "https://www.diosna.com"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The /contact URL in the batch returns a 404; the address, phone and email are printed in the site footer of the homepage, so contact.site was set to the root domain. | country read from the address printed on the company's own page",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/diosna-logo.svg",
+   "src": "https://www.diosna.com/typo3conf/ext/diosna_site_package/Resources/Public/Images/diosna-logo.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/diosna-photo.webp",
+   "src": "https://www.diosna.com/fileadmin/media/neue_Inhalte_sortieren/diosna-vorteig-teaserbild-1000x400px.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

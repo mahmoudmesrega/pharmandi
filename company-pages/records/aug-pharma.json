@@ -1,0 +1,68 @@
+{
+ "slug": "aug-pharma",
+ "name_en": "AUG Pharma",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "Sheikh Zayed, Giza",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Acniact, Albothyl, Aspirin AUG-Pharma, AUG Derma Brucare and other products listed on the site",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://augpharma.com",
+  "domain_hint": "augpharma.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Product list",
+   "label_ar": "Product list",
+   "url": "https://augpharma.com"
+  },
+  {
+   "label_en": "Head office Sheikh Zayed, regulatory office Agouza, manufacturing facility 6 October City",
+   "label_ar": "Head office Sheikh Zayed, regulatory office Agouza, manufacturing facility 6 October City",
+   "url": "https://augpharma.com/contact-us"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "The site lists products but no company history or founding year.",
+ "_tier": "thin-has-website",
+ "_has_contact": false,
+ "assets": {
+  "logo": {
+   "file": "companies/aug-pharma-logo.webp",
+   "src": "https://cdn-ildeidb.nitrocdn.com/JHwaSwJbVgZcVEnKQgoRXRbbbgkPIcfY/assets/images/optimized/rev-12332ad/augpharma.com/wp-content/uploads/2025/03/logo-1.png",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

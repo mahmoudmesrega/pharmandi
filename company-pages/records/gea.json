@@ -1,0 +1,75 @@
+{
+ "slug": "gea",
+ "name_en": "GEA",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "GEA is one of the world's largest systems suppliers for the food, beverage and pharmaceutical sectors.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Germany",
+ "country_ar": "",
+ "country_code": "DE",
+ "city_en": "Düsseldorf",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Machinery and plants as well as advanced process technology, components and comprehensive services",
+ "sector_ar": "",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Machinery and plants, advanced process technology, components and services for the food, beverage and pharmaceutical sectors.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.gea.com",
+  "domain_hint": "gea.com/en/contact",
+  "phone": [
+   "+49 (0)211-9136-0"
+  ],
+  "email": [],
+  "address_en": "Ulmenstrasse 99, 40476 Düsseldorf, Germany",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About us: company description and portfolio",
+   "label_ar": "",
+   "url": "https://www.gea.com/en/about-us/"
+  },
+  {
+   "label_en": "Imprint and website terms of use: provider address and telephone",
+   "label_ar": "",
+   "url": "https://www.gea.com/en/legal/imprint-and-website-terms-of-use/"
+  }
+ ],
+ "roles": [
+  "equipment brand"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "No general contact email is published; the imprint asks visitors to use the contact form and gives imprint@gea.com only for website terms questions, so email was left empty. No founding year is stated on the site.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/gea-logo.svg",
+   "src": "https://cdn.gea.com/-/jssmedia/common/logos/gea-logo.svg?mw=85",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/gea-photo.webp",
+   "src": "https://cdn.gea.com/-/jssmedia/stories/circ-recycling-textiles-stylish-circular/circ-textiles-recycling-clothing-pet-banner.jpg?h=1000&amp;amp;iar=0&amp;amp;w=2400&amp;amp;rev=66b60380dc274e298db0e791aef54776&amp;amp;hash=8BBEA7DDD2AEFCE3AAB308EADDFDCBD4&amp;amp;mw=640",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

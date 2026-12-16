@@ -1,0 +1,114 @@
+{
+ "slug": "sigma-pharmaceutical-group",
+ "name_en": "Sigma Pharmaceutical Group",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Sigma Pharmaceutical Group, established in 1996, is a leading integrated pharmaceutical organization in Egypt.",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "",
+ "country_code": "EG",
+ "city_en": "6th of October City, Giza",
+ "city_ar": "",
+ "founded": "1996",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "",
+ "about_en": [
+  "Sigma Group delivers integrated expertise spanning product development, advanced manufacturing, quality assurance, regulatory affairs and commercialization, through three companies: Sigma Pharmaceutical Industries (SPI), Sigmatec Pharmaceutical Industries, and Osmopharm S.A. in Switzerland.",
+  "Sigmatec, the group's advanced manufacturing arm, was established in 2005 and specializes in sterile and high-technology pharmaceutical formulations. Osmopharm contributes Swiss expertise in modified-release drug delivery systems."
+ ],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Founded",
+   "label_ar": "",
+   "value": "1996"
+  },
+  {
+   "label_en": "Employees",
+   "label_ar": "",
+   "value": "1,500+"
+  },
+  {
+   "label_en": "Pharmaceutical products",
+   "label_ar": "",
+   "value": "49+"
+  },
+  {
+   "label_en": "Export destinations",
+   "label_ar": "",
+   "value": "6+"
+  }
+ ],
+ "capability": {
+  "title_en": "The group companies",
+  "title_ar": "",
+  "items": [],
+  "tags_en": [
+   "Sigma Pharmaceutical Industries (SPI)",
+   "Sigmatec Pharmaceutical Industries",
+   "Osmopharm S.A., Switzerland"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "Branded generic medicines across a wide range of therapeutic areas, sterile and high-technology formulations, and modified-release drug delivery systems.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://sigma-pharm.com",
+  "domain_hint": "sigma-pharm.com",
+  "phone": [],
+  "email": [
+   {
+    "label_en": "Marketing",
+    "label_ar": "",
+    "value": "marketing@sigma-pharm.com"
+   }
+  ],
+  "address_en": "Sigma Group Headquarters, First Industrial Zone, 6th of October City, Giza, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "About us",
+   "label_ar": "",
+   "url": "https://sigma-pharm.com/about-us/"
+  },
+  {
+   "label_en": "Contact us",
+   "label_ar": "",
+   "url": "https://sigma-pharm.com/contact-us/"
+  }
+ ],
+ "roles": [
+  "API supplier",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "assets": {
+  "logo": {
+   "file": "companies/sigma-pharmaceutical-group-logo.svg",
+   "src": "https://sigma-pharm.com/wp-content/themes/sigma-group/assets/img/sigma-logo.svg",
+   "fmt": "svg"
+  },
+  "photo": {
+   "file": "companies/sigma-pharmaceutical-group-photo.webp",
+   "src": "https://sigma-pharm.com/wp-content/uploads/2026/07/hero-slide-1-1024x635.webp",
+   "fmt": "webp"
+  },
+  "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
+ }
+}

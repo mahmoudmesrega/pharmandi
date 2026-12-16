@@ -1,0 +1,193 @@
+{
+  "slug": "amoun",
+  "name_en": "Amoun Pharmaceutical",
+  "name_ar": "أمون",
+  "legal_en": "Amoun Pharmaceutical Co. S.A.E.",
+  "legal_ar": "",
+  "one_line_en": "One of Egypt's leading pharmaceutical manufacturers, and part of the Arcera life sciences group.",
+  "one_line_ar": "من أكبر مصنّعي الأدوية في مصر، وضمن مجموعة أرسيرا لعلوم الحياة.",
+  "country_en": "Egypt",
+  "country_ar": "مصر",
+  "country_code": "eg",
+  "city_en": "El Obour City",
+  "city_ar": "مدينة العبور",
+  "founded": "1998",
+  "sector_en": "Pharmaceutical manufacturing",
+  "sector_ar": "تصنيع أدوية",
+  "lead_en": "Amoun delivers high-quality medicines that improve patients' lives across local and international markets, with capabilities across the pharmaceutical value chain from research and development to manufacturing, marketing, distribution and export.",
+  "lead_ar": "تقدّم أمون أدوية عالية الجودة تحسّن حياة المرضى في السوق المحلي والأسواق الدولية، بقدرات تغطي سلسلة القيمة الدوائية من البحث والتطوير إلى التصنيع والتسويق والتوزيع والتصدير.",
+  "about_en": [
+    "Amoun Pharmaceutical Company is one of Egypt's leading pharmaceutical manufacturers, delivering high-quality medicines that improve patients' lives across local and international markets.",
+    "Since 1998, Amoun has built capabilities across the pharmaceutical value chain, from research and development to manufacturing, marketing, distribution and export, and today operates to international standards as a partner to healthcare professionals, institutions and global innovators.",
+    "Amoun is a key pillar of Arcera, an international life sciences company based in Abu Dhabi. Together with Acino and Birgi Mefar it is part of a global network combining scientific expertise, manufacturing excellence and international reach.",
+    "Headquartered in El Obour City, Amoun operates one of Africa's and the Middle East's largest and most technologically advanced pharmaceutical manufacturing facilities, with modern technologies and quality systems supporting compliance with international regulatory standards."
+  ],
+  "about_ar": [
+    "شركة أمون للصناعات الدوائية من أكبر مصنّعي الأدوية في مصر، وتقدّم أدوية عالية الجودة تحسّن حياة المرضى في السوق المحلي والأسواق الدولية.",
+    "منذ 1998 بنت أمون قدرات على طول سلسلة القيمة الدوائية، من البحث والتطوير إلى التصنيع والتسويق والتوزيع والتصدير، وتعمل اليوم وفق المعايير الدولية كشريك لأطباء ومؤسسات ومبتكرين عالميين.",
+    "أمون ركيزة أساسية في مجموعة أرسيرا، شركة علوم حياة دولية مقرها أبوظبي. ومع أسينو وبيرجي ميفار، هي جزء من شبكة عالمية تجمع الخبرة العلمية والتميّز التصنيعي والانتشار الدولي.",
+    "يقع مقر أمون في مدينة العبور، وتشغّل واحدًا من أكبر وأحدث مصانع الأدوية في أفريقيا والشرق الأوسط، بتقنيات حديثة وأنظمة جودة تدعم التوافق مع المعايير الرقابية الدولية."
+  ],
+  "facts": [
+    {
+      "label_en": "Sector",
+      "label_ar": "القطاع",
+      "value_en": "Pharmaceutical manufacturing",
+      "value_ar": "تصنيع أدوية"
+    },
+    {
+      "label_en": "Founded",
+      "label_ar": "التأسيس",
+      "value_en": "1998",
+      "value_ar": "1998"
+    },
+    {
+      "label_en": "Headquarters",
+      "label_ar": "المقر",
+      "value_en": "El Obour City, Qalyubia",
+      "value_ar": "مدينة العبور، القليوبية"
+    },
+    {
+      "label_en": "Dosage forms",
+      "label_ar": "أشكال دوائية",
+      "value_en": "Five families, including sterile and β-lactam",
+      "value_ar": "خمس عائلات، منها المعقّم والبكتا-لاكتام"
+    }
+  ],
+  "capability": {
+    "title_en": "What the plant makes",
+    "title_ar": "ما يصنعه المصنع",
+    "items": [
+      {
+        "title_en": "Solid dosage forms",
+        "title_ar": "الأشكال الصلبة",
+        "text_en": "Tablets (film coated, enteric coated, chewable, oral dispersible), hard and soft gelatin capsules.",
+        "text_ar": "أقراص (مغلفة بالفيلم، معوية، قابلة للمضغ، سريعة التشتت)، وكبسولات جيلاتينية صلبة وطرية."
+      },
+      {
+        "title_en": "Liquid and semi-solid forms",
+        "title_ar": "الأشكال السائلة ونصف الصلبة",
+        "text_en": "Syrups, suspensions and enemas, oral and ear drops, oral and nasal sprays, creams, gels, ointments and lotions.",
+        "text_ar": "شراب ومعلّقات وحقن شرجية، وقطرة فم وأذن، وبخاخات فم وأنف، وكريمات وجل ومراهم ولوشن."
+      },
+      {
+        "title_en": "Effervescent and powders",
+        "title_ar": "الفوار والمساحيق",
+        "text_en": "Effervescent and non-effervescent powders in sachets, and dry powder for suspension.",
+        "text_ar": "مساحيق فوارة وغير فوارة في أكياس، ومسحوق جاف للمعلّق."
+      },
+      {
+        "title_en": "Sterile forms",
+        "title_ar": "الأشكال المعقّمة",
+        "text_en": "Liquid ampoules and lyophilised powder ampoules, liquid vials and lyophilised powder vials.",
+        "text_ar": "أمبولات سائلة وأمبولات مسحوق مجفف بالتجميد، وفايلات سائلة وفايلات مسحوق مجفف بالتجميد."
+      },
+      {
+        "title_en": "β-lactam forms",
+        "title_ar": "أشكال البكتا-لاكتام",
+        "text_en": "β-lactam tablets, dry powder for suspension, hard gelatin capsules and powder vials.",
+        "text_ar": "أقراص بكتا-لاكتام، ومسحوق جاف للمعلّق، وكبسولات جيلاتينية صلبة، وفايلات مسحوق."
+      }
+    ],
+    "tags_en": [
+      "Tablets",
+      "Capsules",
+      "Syrups",
+      "Drops",
+      "Sprays",
+      "Creams and gels",
+      "Sachets",
+      "Ampoules",
+      "Vials",
+      "Lyophilised",
+      "β-lactam"
+    ],
+    "tags_ar": [
+      "أقراص",
+      "كبسولات",
+      "شراب",
+      "قطرة",
+      "بخاخات",
+      "كريمات وجل",
+      "أكياس",
+      "أمبولات",
+      "فايلات",
+      "مجفف بالتجميد",
+      "بكتا-لاكتام"
+    ]
+  },
+  "products": [],
+  "photos": [
+    {
+      "src": "img/amoun-2.webp",
+      "caption_en": "Photo from amoun.com.",
+      "caption_ar": "صورة من موقع أمون."
+    },
+    {
+      "src": "img/amoun-about.webp",
+      "caption_en": "Photo from amoun.com.",
+      "caption_ar": "صورة من موقع أمون."
+    },
+    {
+      "src": "img/amoun-about3.webp",
+      "caption_en": "Photo from amoun.com.",
+      "caption_ar": "صورة من موقع أمون."
+    }
+  ],
+  "logo": "img/amoun-logo-inv.svg",
+  "logo_dark": true,
+  "hero": {
+    "src": "img/amoun-2.webp",
+    "caption_en": "Amoun's facility in El Obour City. Photo from the company's website.",
+    "caption_ar": "منشأة أمون في مدينة العبور. الصورة من موقع الشركة."
+  },
+  "contact": {
+    "site": "https://www.amoun.com",
+    "domain_hint": "name@amoun.com",
+    "phone": [
+      {
+        "label_en": "Headquarters",
+        "label_ar": "المقر",
+        "value": "+2 (02) 4614 0100"
+      },
+      {
+        "label_en": "Headquarters",
+        "label_ar": "المقر",
+        "value": "+2 (02) 4481 2500"
+      },
+      {
+        "label_en": "Alexandria office",
+        "label_ar": "مكتب الإسكندرية",
+        "value": "+2 (03) 4298 513"
+      },
+      {
+        "label_en": "Mansoura office",
+        "label_ar": "مكتب المنصورة",
+        "value": "+2 (050) 223 0787"
+      }
+    ],
+    "email": [],
+    "address_en": "1st Industrial Zone, Block 13015, El Obour City, Qalyubia, Egypt",
+    "address_ar": "المنطقة الصناعية الأولى، بلوك 13015، مدينة العبور، القليوبية، مصر",
+    "note_en": "Amoun publishes no general email address; the contact page routes enquiries through forms for pharmacovigilance and medical information.",
+    "note_ar": "أمون لا تنشر بريدًا إلكترونيًا عامًا؛ صفحة التواصل تحوّل الاستفسارات إلى نماذج لليقظة الدوائية والمعلومات الطبية."
+  },
+  "sources": [
+    {
+      "label_en": "Company profile",
+      "label_ar": "نبذة الشركة",
+      "url": "https://www.amoun.com/about/"
+    },
+    {
+      "label_en": "Contact details",
+      "label_ar": "بيانات التواصل",
+      "url": "https://www.amoun.com/contact-us/"
+    },
+    {
+      "label_en": "Dosage forms",
+      "label_ar": "الأشكال الدوائية",
+      "url": "https://www.amoun.com/we-manufacture/"
+    }
+  ],
+  "badge": null
+}
