@@ -58,11 +58,13 @@ if [ -d "$SITE_DIR" ]; then
   done
 fi
 # 16 Dec 2026: the generated company pages live in dist/, and this script shipped site/ only, so the
-# 160 pages needed a second commit after the deploy. Ship the build's generated pages too, so a
-# generated file cannot be left behind again.
+# 160 pages needed a second commit after the deploy. Ship them, but stage the exact list that was
+# copied rather than the whole directory, so a stray file sitting in the worktree cannot ride along.
 DIST_DIR="$REPO_ROOT/dist"
+SHIPPED_CO=""
 if [ -d "$DIST_DIR/co" ]; then
-  ( cd "$DIST_DIR" && find co -type f | sed 's|^|./|' ) | while read -r f; do
+  SHIPPED_CO="$(cd "$DIST_DIR" && find co -type f ! -name '.*' | sed 's|^|./|')"
+  for f in $SHIPPED_CO; do
     mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
   done
 fi
@@ -75,9 +77,24 @@ if [ -n "$MISSING" ]; then
   echo "refusing to deploy: the page references assets that are not in the branch:$MISSING" >&2
   exit 3
 fi
+# Parity gate: every company page index.html links must exist in this commit, and any co/*.html the
+# build no longer produces is removed from gh-pages, so a dropped page cannot stay live forever.
+LINKED="$(grep -oE 'href="/co/[A-Za-z0-9._-]+\.html"' index.html | sed -E 's|href="/co/||; s|\.html"||' | sort -u)"
+NOPAGE=""
+for slug in $LINKED; do [ -f "$WT/co/$slug.html" ] || NOPAGE="$NOPAGE $slug"; done
+if [ -n "$NOPAGE" ]; then
+  echo "refusing to deploy: index.html links company pages the build does not produce:$NOPAGE" >&2
+  exit 5
+fi
+for f in $(cd "$WT" && ls co/*.html 2>/dev/null || true); do
+  case " $SHIPPED_CO " in
+    *" ./$f "*) ;;
+    *) rm -f "$WT/$f"; git -C "$WT" rm --cached -q -- "$f" 2>/dev/null || true ;;
+  esac
+done
 git add index.html
 if [ -n "$ASSETS" ]; then git add -- $ASSETS; fi
-if [ -d "$DIST_DIR/co" ]; then git add -- co; fi
+if [ -n "$SHIPPED_CO" ]; then git add -- $SHIPPED_CO; fi
 git -c user.name=pharmandi-bot -c user.email=bot@pharmandi.com commit -q -m "$MSG"
 git log --oneline -1
 git push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" HEAD:gh-pages
