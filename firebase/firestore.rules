@@ -519,8 +519,10 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/companies/$(slug)).data.approvedUid == request.auth.uid;
     }
     function okProfile(d) {
+      /* 16 Dec 2026: logo is the company's own mark, uploaded from the dashboard and stored under
+         company-photos/<slug>/. One more key, held to the same https rule as site. */
       return d.keys().hasOnly(['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn',
-                               'site','founded','size','products','equipment','photos',
+                               'site','founded','size','products','equipment','photos','logo',
                                'updatedAt','updatedBy'])
         && (!('phone' in d)) && (!('email' in d)) && (!('contactPerson' in d))
         && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
@@ -529,6 +531,7 @@ service cloud.firestore {
         && (!('addressAr' in d) || d.addressAr is string) && (!('addressEn' in d) || d.addressEn is string)
         && (!('site' in d) || (d.site is string && d.site.size() <= 200 && d.site.matches('https://[^ ]+')))
         && (!('founded' in d) || d.founded is string) && (!('size' in d) || d.size is string)
+        && (!('logo' in d) || (d.logo is string && d.logo.size() <= 300 && d.logo.matches('https://[^ ]+')))
         && (!('products' in d) || d.products is list)
         && (!('equipment' in d) || d.equipment is list) && (!('photos' in d) || d.photos is list)
         && (!('updatedAt' in d) || d.updatedAt is int)
