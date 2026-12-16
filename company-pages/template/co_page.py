@@ -15,6 +15,7 @@ Missing data is normal. Any block whose fields are empty is left out of the page
 company with no published email or no published photos gets a shorter page, not a page with gaps.
 """
 import os, json, html, re, sys
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B
@@ -50,6 +51,7 @@ EXTRA_CSS = r"""
 .pbadge.vseal.vb{color:#f2b705}
 .pbadge.vseal.vbl{color:#2c3190}
 .hero-card.solo{grid-template-columns:1fr}
+.sources a{unicode-bidi:isolate}
 .hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
 .hero-card.solo .logo-tile{margin-inline:auto}
 .hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
@@ -464,12 +466,47 @@ def contact(rec):
 </div></section>"""
 
 
+def readable_url(url):
+    """The address a person can read. The href keeps the source's own percent-escapes; only the text
+    we print is decoded, so an Arabic slug reads as Arabic instead of a run of %d8%aa%d8%a7..."""
+    try:
+        p = urlsplit(url)
+    except ValueError:
+        return url
+    return urlunsplit((p.scheme, p.netloc, unquote(p.path), unquote(p.query), ""))
+
+
 def sources(rec):
     src = rec.get("sources") or []
     if not src:
         return ""
-    items = "".join(f'<li><b>{T(esc(s.get("label_ar")), esc(s.get("label_en")))}</b> — '
-                    f'<a href="{s["url"]}" target="_blank" rel="noopener">{esc(s["url"])}</a></li>' for s in src)
+    # one row per address: a record often cites the same page for several facts, and the same link
+    # printed four times with four labels reads like a broken list. The labels of the merged rows
+    # are kept together so nothing the record said about a page is lost.
+    order, labels = [], {}
+    for s in src:
+        u = (s.get("url") or "").strip()
+        if not u:
+            continue
+        if u not in labels:
+            order.append(u)
+            labels[u] = []
+        for pair in ((s.get("label_ar"), s.get("label_en")),):
+            if pair[0] or pair[1]:
+                if pair not in labels[u]:
+                    labels[u].append(pair)
+    if not order:
+        return ""
+    rows = []
+    for u in order:
+        ar_text = " · ".join(ar for ar, _ in labels[u] if ar)
+        en_text = " · ".join(en for _, en in labels[u] if en)
+        # the dash lives inside each language's own span, so a row whose record carries no Arabic
+        # label does not print a dash with nothing in front of it on the Arabic page
+        head = (f'<b><span class="t-ar">{esc(ar_text) + " — " if ar_text else ""}</span>'
+                f'<span class="t-en">{esc(en_text) + " — " if en_text else ""}</span></b>') if (ar_text or en_text) else ""
+        rows.append(f'<li>{head}<a href="{esc(u)}" target="_blank" rel="noopener" dir="ltr">{esc(readable_url(u))}</a></li>')
+    items = "".join(rows)
     return f"""
 <section class="blk"><div class="wrap"><div class="sources">
   <h3>{T("مصادر البيانات", "Data sources") if SITE else T("مصادر البيانات — تُحذف من الصفحة قبل نشرها", "Data sources — removed from the page before it is published")}</h3>
