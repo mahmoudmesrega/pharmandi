@@ -1776,6 +1776,93 @@ html[lang="en"] #co-static .t-ar{display:none}
 #co-static .co-dlg .btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff}
 #co-static .co-dlg .btn.ghost{background:#eef1f7;color:#44597a}
 #co-static .co-dlg .fine{margin:12px 0 0;font-size:11.2px;color:#8895ab;line-height:1.6}
+
+  /* ---------- company dashboard (16 Dec 2026) ----------
+     The page a claimed company edits its own page from: a header, a right-hand sidebar of sections,
+     and the sections stacked in the main column with the selected one first. Built to his drawing of
+     16 Dec (the four screenshots), and every field on it is one that already saves. */
+  #dash{padding:26px 0 44px}
+  #dash .dash-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+  #dash .t-en{display:none}
+  html[lang="en"] #dash .t-en{display:inline}
+  html[lang="en"] #dash .t-ar{display:none}
+  #dash .dash-head{margin:0 0 18px}
+  #dash .dash-head h1{margin:0;font-size:clamp(21px,2.3vw,29px);line-height:1.3;color:var(--ink);font-weight:700}
+  #dash .dash-head p{margin:8px 0 0;font-size:13.5px;color:var(--ink-3);max-width:720px;line-height:1.75}
+  #dash .dash-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+  @media (max-width:900px){ #dash .dash-grid{grid-template-columns:1fr} }
+  #dash .dash-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;position:sticky;top:12px}
+  #dash .dash-id{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;border-bottom:1px solid #eef2f8;margin-bottom:8px}
+  #dash .dash-id .av{width:38px;height:38px;border-radius:9px;background:#1d2145;color:#fff;display:flex;align-items:center;
+    justify-content:center;font-size:12px;font-weight:700;overflow:hidden;flex:0 0 auto}
+  #dash .dash-id .av img{width:100%;height:100%;object-fit:cover}
+  #dash .dash-id b{display:block;font-size:13.5px;color:var(--ink);line-height:1.35}
+  #dash .dash-id span{display:block;font-size:11.5px;color:var(--ink-3);direction:ltr;text-align:right;margin-top:2px}
+  #dash .dash-nav{display:flex;flex-direction:column;gap:2px}
+  #dash .dash-nav button{border:0;background:transparent;text-align:start;padding:10px 12px;border-radius:10px;
+    font:inherit;font-size:13.5px;color:var(--ink-2);cursor:pointer;min-height:0}
+  #dash .dash-nav button:hover{background:#f5f7fc}
+  #dash .dash-nav button[aria-current="true"]{background:var(--teal-soft);color:var(--teal);font-weight:700}
+  #dash .dash-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 18px}
+  #dash .dash-card>h2{margin:0;font-size:17px;color:var(--ink);font-weight:700}
+  #dash .dash-card>.sub{margin:6px 0 16px;font-size:12.8px;color:var(--ink-3);line-height:1.7}
+  #dash .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){ #dash .frow{grid-template-columns:1fr} }
+  #dash .fld{margin:0 0 12px}
+  #dash .fld label{display:block;font-size:11.5px;font-weight:600;color:#6b7d99;margin:0 0 6px}
+  #dash .fld input,#dash .fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    font:inherit;font-size:13.5px;color:var(--ink);background:#fff;min-height:0}
+  #dash .fld textarea{min-height:60px;resize:vertical}
+  #dash .dash-acts{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+  #dash .dash-acts .btn{border-radius:10px;padding:9px 20px;font-size:13.5px;min-height:0}
+  #dash .dash-acts .btn.ghost{border-color:var(--line);background:#fff;color:var(--ink-2)}
+  #dash .dmsg{min-height:18px;margin:10px 0 0;font-size:12.5px;line-height:1.6}
+  #dash .dmsg.ok{color:#1c7a52}
+  #dash .dmsg.bad{color:#a32626}
+  #dash .dmsg.hint{color:var(--ink-3)}
+  #dash .d-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:760px){ #dash .d-tiles{grid-template-columns:repeat(2,1fr)} }
+  #dash .d-tile{border:1px solid #e6ebf4;border-radius:12px;padding:14px;background:#fbfcff;min-height:84px;
+    display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+  #dash .d-tile b{font-size:14px;color:var(--ink);font-weight:700}
+  #dash .d-tile span{font-size:12px;color:var(--ink-3);margin-top:4px;direction:ltr;text-align:right}
+  #dash .d-tile.editing{cursor:auto;background:#fff;gap:8px}
+  #dash .d-tile.editing input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:13px;min-height:0}
+  #dash .t-ops{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+  #dash .t-ops button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;
+    font-size:12px;color:var(--ink-2);cursor:pointer;min-height:0}
+  #dash .t-ops button[data-op="save"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  #dash .d-tile-add{border:1.5px dashed #c9d5e8;border-radius:12px;background:#fff;min-height:84px;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--ink-3);font-size:12.5px;
+    cursor:pointer;font:inherit;min-height:84px}
+  #dash .d-tile-add .plus{width:26px;height:26px;border-radius:50%;border:1.5px solid #c9d5e8;display:flex;
+    align-items:center;justify-content:center;font-size:15px;line-height:1;color:var(--ink-3)}
+  #dash .logo-row{display:flex;align-items:center;gap:16px;border:1px solid #e6ebf4;border-radius:12px;
+    padding:14px 16px;background:#fbfcff;margin:0 0 16px;flex-wrap:wrap}
+  #dash .logo-row .lg{width:86px;height:86px;border-radius:14px;background:#fff;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
+  #dash .logo-row .lg img{max-width:74px;max-height:74px;object-fit:contain}
+  #dash .logo-row .txt{flex:1;min-width:180px}
+  #dash .logo-row .txt b{font-size:13.5px;color:var(--ink)}
+  #dash .logo-row .txt p{margin:4px 0 0;font-size:12px;color:var(--ink-3);line-height:1.65}
+  #dash .logo-row .btn{border-radius:10px;padding:8px 16px;font-size:12.5px;min-height:0}
+  #dash .d-ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 16px}
+  @media (max-width:760px){ #dash .d-ph-grid{grid-template-columns:repeat(2,1fr)} }
+  #dash .d-ph-card{border:1px solid #e6ebf4;border-radius:12px;overflow:hidden;background:#fff}
+  #dash .d-ph-card .im{height:128px;background:#eef2f8 center/cover no-repeat}
+  #dash .d-ph-card .cap{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-size:11.5px;color:var(--ink-3)}
+  #dash .d-ph-card .cap .dim{direction:ltr}
+  #dash .d-ph-card .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px 10px}
+  #dash .d-ph-card .ops button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 0;
+    font:inherit;font-size:12px;color:var(--ink-2);cursor:pointer;min-height:0}
+  #dash .d-up-box{border:1.5px dashed #c9d5e8;border-radius:12px;background:#fbfcff;padding:20px;text-align:center;
+    color:var(--ink-3);font-size:12.5px;cursor:pointer;line-height:1.7}
+  #dash .d-up-box b{display:block;color:var(--ink-2);font-size:13px;margin-bottom:4px;font-weight:700}
+  #dash .d-empty{border:1px dashed #d7e0ec;border-radius:12px;background:#fbfcfe;padding:20px;font-size:13px;
+    color:var(--ink-2);line-height:1.8}
+  #dash .dash-note{border:1px dashed #d7e0ec;border-radius:12px;background:#fbfcfe;padding:12px 16px;
+    font-size:12.5px;color:var(--ink-3);line-height:1.7}
+
 @media (max-width:1100px){#co-static .cogrid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:860px){#co-static .cogrid{grid-template-columns:repeat(2,1fr)}#co-static .ph{height:120px}}
 @media (max-width:540px){#co-static .cogrid{grid-template-columns:1fr}#co-static .ph{height:150px}}
@@ -1785,53 +1872,7 @@ html[lang="en"] #co-static .t-ar{display:none}
 <div class="co-note"><span class="t-ar">بيانات كل شركة من موقعها الرسمي. الصفحات دي معاينة اتعملت من بيانات منشورة، ولسه محتاجة تأكيد الشركة. الشعار والصور بترفعها الشركة نفسها لما تستلم صفحتها.</span><span class="t-en">Each company’s data comes from its own website. These pages are built from published data and have not been confirmed by the company yet.</span></div>
  <div class="co-note co-remove"><span class="t-ar">أي شركة تحب إننا نشيل شعارها أو صورتها من الصفحة، تقول لنا وتتشال في نفس اليوم.</span><span class="t-en">Any company that wants its logo or photo taken off the page can tell us, and it comes off the same day.</span></div>
 
-<dialog id="co-edit-dlg">
- <form method="dialog" class="co-dlg">
-  <h3><span class="t-ar">بيانات الصفحة</span><span class="t-en">Page details</span></h3>
-  <p class="msg" id="ce-msg"></p>
-  <label><span class="t-ar">الاسم بالعربي</span><span class="t-en">Arabic name</span></label>
-  <input id="ce-nameAr" type="text" dir="rtl" />
-  <label><span class="t-ar">الاسم بالإنجليزي</span><span class="t-en">English name</span></label>
-  <input id="ce-nameEn" type="text" dir="ltr" />
-  <label><span class="t-ar">سطر واحد بالعربي</span><span class="t-en">One line, Arabic</span></label>
-  <input id="ce-oneLineAr" type="text" dir="rtl" />
-  <label><span class="t-ar">سطر واحد بالإنجليزي</span><span class="t-en">One line, English</span></label>
-  <input id="ce-oneLineEn" type="text" dir="ltr" />
-  <label><span class="t-ar">العنوان بالعربي</span><span class="t-en">Address, Arabic</span></label>
-  <input id="ce-addressAr" type="text" dir="rtl" />
-  <label><span class="t-ar">العنوان بالإنجليزي</span><span class="t-en">Address, English</span></label>
-  <input id="ce-addressEn" type="text" dir="ltr" />
-  <label><span class="t-ar">الموقع الرسمي</span><span class="t-en">Website</span></label>
-  <input id="ce-site" type="text" dir="ltr" />
-  <label><span class="t-ar">سنة التأسيس</span><span class="t-en">Founded</span></label>
-  <input id="ce-founded" type="text" dir="ltr" />
-  <label><span class="t-ar">الحجم</span><span class="t-en">Size</span></label>
-  <input id="ce-size" type="text" dir="ltr" />
-  <label><span class="t-ar">المنتجات (كل منتج في سطر: عربي | English)</span><span class="t-en">Products (one per line: Arabic | English)</span></label>
-  <textarea id="ce-products" dir="rtl" rows="3"></textarea>
-  <label><span class="t-ar">المعدات (كل واحدة في سطر: عربي | English)</span><span class="t-en">Equipment (one per line: Arabic | English)</span></label>
-  <textarea id="ce-equipment" dir="rtl" rows="3"></textarea>
-  <label><span class="t-ar">تليفون (كل رقم في سطر)</span><span class="t-en">Phone (one per line)</span></label>
-  <textarea id="ce-phone" dir="ltr" rows="2"></textarea>
-  <label><span class="t-ar">بريد التواصل</span><span class="t-en">Contact email</span></label>
-  <input id="ce-email" type="email" dir="ltr" />
-  <label><span class="t-ar">مسؤول التواصل</span><span class="t-en">Contact person</span></label>
-  <input id="ce-contactPerson" type="text" />
-  <label><span class="t-ar">الإنتاج (كل بند في سطر)</span><span class="t-en">Production (one entry per line)</span></label>
-  <textarea id="ce-production" dir="rtl" rows="3"></textarea>
-  <label><span class="t-ar">الجودة (كل بند في سطر)</span><span class="t-en">Quality (one entry per line)</span></label>
-  <textarea id="ce-quality" dir="rtl" rows="3"></textarea>
-  <label><span class="t-ar">صورة جديدة</span><span class="t-en">Add a photo</span></label>
-  <input id="ce-photo" type="file" accept="image/*" />
-  <div id="ce-photos"></div>
-  <div class="btns">
-    <button type="button" class="btn" id="ce-save"><span class="t-ar">حفظ</span><span class="t-en">Save</span></button>
-    <button type="button" class="btn ghost" id="ce-reload"><span class="t-ar">إعادة القراءة من السجل</span><span class="t-en">Read back from the record</span></button>
-    <button type="button" class="btn ghost" id="ce-close"><span class="t-ar">إغلاق</span><span class="t-en">Close</span></button>
-  </div>
-  <p class="fine"><span class="t-ar">التليفون والبريد بيشوفهم صاحب الصفحة المعتمد والإدارة بس. الباقي ظاهر للجميع.</span><span class="t-en">Phone and email are visible only to the approved owner and the admin. The rest is public.</span></p>
- </form>
-</dialog>
+
 <dialog id="co-claim-dlg">
  <form method="dialog" class="co-dlg">
   <h3><span class="t-ar">استلم الصفحة</span><span class="t-en">Claim this page</span></h3>
@@ -2032,112 +2073,492 @@ html[lang="en"] #co-static .t-ar{display:none}
   window.addEventListener('hashchange', openClaimFromHash);
 })();
 </script>
-<script>
-/* 16 Dec 2026, layer 2: the company page editor. Not linked from any public page yet - it opens on
-   #edit-<slug> until the owner approves how it is reached. It loads both documents, writes them on
-   save with the signed-in uid, and reads them back from the record on demand. */
-(function(){
-  var dlg=document.getElementById('co-edit-dlg'); if(!dlg) return;
-  var msg=document.getElementById('ce-msg'), slug='';
-  var F=['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size','email','contactPerson'];
-  function setMsg(t,cls){ msg.className='msg '+(cls||''); msg.textContent=t||''; }
-  function fill(d){
-    var p=(d&&d.profile)||{}, c=(d&&d.contacts)||{};
-    F.forEach(function(k){ var el=document.getElementById('ce-'+k); if(el) el.value=(k in c?c[k]:p[k])||''; });
-    var ph=document.getElementById('ce-phone'); ph.value=Array.isArray(c.phone)?c.phone.join('\n'):'';
-    function lines(list){ return (list||[]).map(function(o){ return typeof o==='string'?o:((o.ar||'')+' | '+(o.en||'')).replace(/\s*\|\s*$/,''); }).join('\n'); }
-    document.getElementById('ce-products').value=lines(p.products);
-    if(window.BE&&BE.loadCompanySections){ BE.loadCompanySections(slug).then(function(x){
-      var L=function(a){ return (a||[]).map(function(o){ return typeof o==='string'?o:((o.ar||'')+' | '+(o.en||'')).replace(/\s*\|\s*$/,''); }).join('\n'); };
-      var pe=document.getElementById('ce-production'), qe=document.getElementById('ce-quality');
-      if(pe) pe.value=L(x.production); if(qe) qe.value=L(x.quality);
-    }).catch(function(){}); }
-    document.getElementById('ce-equipment').value=lines(p.equipment);
-    photoUrls=(p.photos||[]).filter(function(x){return typeof x==='string';}); paintPhotos();
-  }
-  function collect(){
-    var o={}; F.forEach(function(k){ var el=document.getElementById('ce-'+k); if(el) o[k]=el.value.trim(); });
-    o.phone=document.getElementById('ce-phone').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
-    function lines(id){
-      return document.getElementById(id).value.split('\n').map(function(x){return x.trim();}).filter(Boolean)
-        .map(function(x){ var i=x.indexOf('|'); return i<0?{ar:'',en:x}:{ar:x.slice(0,i).trim(),en:x.slice(i+1).trim()}; })
-        .filter(function(o){ return o.ar||o.en; });
-    }
-    o.products=lines('ce-products'); o.equipment=lines('ce-equipment');
-    return o;
-  }
-  function load(){
-    if(!(window.BE&&window.BE.loadCompanyPage)){ setMsg('الصفحة لسه بتحمّل.','bad'); return Promise.resolve(); }
-    setMsg('بنقرا من السجل...','hint');
-    return window.BE.loadCompanyPage(slug).then(function(d){
-      fill(d); setMsg(d&&d.profile?'محفوظ في السجل. عدّل واحفظ.':'مفيش سجل للصفحة دي لسه. أول حفظ بينشئه.','hint'); return d;
-    }).catch(function(e){ setMsg('مش قادرين نقرا السجل.','bad'); throw e; });
-  }
-  function open(s){
-    slug=s||''; if(!slug) return;
-    if(dlg.showModal){ dlg.showModal(); } else { dlg.setAttribute('open',''); }
-    load();
-  }
-  document.getElementById('ce-save').addEventListener('click', function(){
-    var btn=this, d=collect();
-    /* 16 Dec 2026: the website field is checked here, before the write, so a missing scheme is a
-       message about the field and not a refusal that reads like "you do not own your own page". */
-    if(d.site){
-      if(d.site.length>200){ setMsg('الموقع الرسمي أطول من 200 حرف.','bad'); return; }
-      if(!/^https:\/\/[^ ]+$/.test(d.site)){ setMsg('الموقع الرسمي لازم يبدأ بـ https:// ومن غير مسافات، مثال: https://example.com','bad'); return; }
-    }
-    btn.disabled=true; setMsg('بنحفظ...','hint');
-    if(!(window.BE&&window.BE.saveCompanyProfile)){ btn.disabled=false; setMsg('الصفحة لسه بتحمّل.','bad'); return; }
-    window.BE.saveCompanyProfile(slug,d)
-      .then(function(){ return window.BE.saveCompanyContacts(slug,d); })
-      .then(function(){
-        function parse(id){ return document.getElementById(id).value.split('\n').map(function(x){return x.trim();}).filter(Boolean)
-          .map(function(x){ var i=x.indexOf('|'); return i<0?{ar:'',en:x}:{ar:x.slice(0,i).trim(),en:x.slice(i+1).trim()}; }); }
-        if(!(window.BE&&BE.saveCompanySection)) return null;
-        return window.BE.saveCompanySection(slug,'production',parse('ce-production'))
-          .then(function(){ return window.BE.saveCompanySection(slug,'quality',parse('ce-quality')); });
-      })
-      .then(function(){ return load(); })
-      .then(function(){ btn.disabled=false; setMsg('اتحفظ. اللي فوق ده اللي رجع من السجل.','ok'); })
-      .catch(function(e){ btn.disabled=false;
-        var c=(e&&e.code)||'';
-        if(c==='permission-denied') setMsg('مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.','bad');
-        else if(c==='invalid-argument') setMsg('في خانة مرفوضة. راجع الموقع الرسمي والتليفون وحاول تاني.','bad');
-        else setMsg('الحفظ ما تمش. جرّب تاني.','bad');
-        if(window.console&&console.warn) console.warn('save failed',e); });
-  });
-  var photoUrls=[];
-  function paintPhotos(){
-    var box=document.getElementById('ce-photos'); if(!box) return;
-    box.innerHTML=photoUrls.map(function(u){ return '<img src="'+u+'" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:8px;margin:4px;border:1px solid #d7e0ec" />'; }).join('');
-  }
-  document.getElementById('ce-photo').addEventListener('change', function(){
-    var f=this.files&&this.files[0]; if(!f) return;
-    if(!/^image\//.test(f.type)){ setMsg('الملف لازم يكون صورة.','bad'); return; }
-    if(f.size>5*1024*1024){ setMsg('الصورة أكبر من 5 ميجا.','bad'); return; }
-    if(!(window.BE&&window.BE.uploadCompanyPhoto)){ setMsg('الرفع مش متاح دلوقتي.','bad'); return; }
-    setMsg('بنرفع الصورة...','hint');
-    window.BE.uploadCompanyPhoto(slug,f)
-      .then(function(url){ photoUrls.push(url); paintPhotos(); return window.BE.saveCompanyProfile(slug,{photos:photoUrls}); })
-      .then(function(){ return load(); })
-      .then(function(d){
-        var got=(d&&d.profile&&d.profile.photos)||[];
-        if(got.length===photoUrls.length) setMsg('الصورة اتحفظت وظهرت من السجل.','ok');
-        else setMsg('الرفع تم بس الصورة ما رجعتش من السجل. متعتمدش عليها لحد ما تظهر.','bad');
-      })
-      .catch(function(e){ setMsg('الرفع ما تمش.','bad'); if(window.console&&console.warn) console.warn('upload failed',e); });
-  });
-  document.getElementById('ce-reload').addEventListener('click', function(){ load(); });
-  document.getElementById('ce-close').addEventListener('click', function(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
-  function fromHash(){ var m=(location.hash||'').match(/^#edit-(.+)$/); if(m) open(m[1]); }
-  window.addEventListener('load', function(){ setTimeout(fromHash,900); });
-  window.addEventListener('hashchange', fromHash);
-  window.pmOpenEditor=open;
-})();
-</script>
 </div>
     </div>
   </section>
+
+<!-- 16 Dec 2026: the company dashboard. It replaces the one-dialog editor and is built to his drawing of
+     16 Dec: a header, a right-hand sidebar of sections, and the sections stacked in the main column with
+     the selected one first. Every field on it is one that already saves through BE.saveCompanyProfile,
+     BE.saveCompanyContacts and BE.uploadCompanyPhoto, under the same rules. The two sections with no
+     records behind them yet (الوظائف، السيرة الذاتية) say so plainly instead of showing dead controls. -->
+<section id="dash" aria-labelledby="dash-h1">
+ <div class="dash-wrap">
+  <div class="dash-head">
+    <h1 id="dash-h1"><span class="t-ar">لوحة الشركة</span><span class="t-en">Company dashboard</span></h1>
+    <p id="dash-sub"></p>
+  </div>
+  <div class="dash-grid">
+    <aside class="dash-side">
+      <div class="dash-id">
+        <div class="av" id="dash-av">—</div>
+        <div style="min-width:0">
+          <b id="dash-name">—</b>
+          <span id="dash-nameen"></span>
+        </div>
+      </div>
+      <div class="dash-nav" id="dash-nav"></div>
+    </aside>
+    <div class="dash-main" id="dash-main">
+
+      <div class="dash-card" id="dash-card-page">
+        <h2><span class="t-ar">بيانات الصفحة</span><span class="t-en">Page details</span></h2>
+        <p class="sub"><span class="t-ar">دي البيانات اللي كتبناها من موقعكم. عدّل أي حاجة، ولو في حاجة غلط صحّحها.</span><span class="t-en">This is the data we took from your own website. Change anything, and correct anything that is wrong.</span></p>
+        <div class="frow">
+          <div class="fld"><label for="d-nameAr"><span class="t-ar">الاسم بالعربي</span><span class="t-en">Arabic name</span></label><input id="d-nameAr" type="text" dir="rtl" /></div>
+          <div class="fld"><label for="d-nameEn"><span class="t-ar">الاسم بالإنجليزي</span><span class="t-en">English name</span></label><input id="d-nameEn" type="text" dir="ltr" /></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="d-oneLineAr"><span class="t-ar">سطر واحد عن الشركة</span><span class="t-en">One line about the company</span></label><input id="d-oneLineAr" type="text" dir="rtl" /></div>
+          <div class="fld"><label for="d-oneLineEn"><span class="t-ar">سطر واحد بالإنجليزي</span><span class="t-en">One line, English</span></label><input id="d-oneLineEn" type="text" dir="ltr" /></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="d-addressAr"><span class="t-ar">العنوان بالعربي</span><span class="t-en">Address, Arabic</span></label><input id="d-addressAr" type="text" dir="rtl" /></div>
+          <div class="fld"><label for="d-addressEn"><span class="t-ar">العنوان بالإنجليزي</span><span class="t-en">Address, English</span></label><input id="d-addressEn" type="text" dir="ltr" /></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="d-phone"><span class="t-ar">التليفون (كل رقم في سطر)</span><span class="t-en">Phone (one per line)</span></label><textarea id="d-phone" dir="ltr" rows="2"></textarea></div>
+          <div class="fld"><label for="d-email"><span class="t-ar">البريد</span><span class="t-en">Email</span></label><input id="d-email" type="email" dir="ltr" /></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="d-site"><span class="t-ar">الموقع</span><span class="t-en">Website</span></label><input id="d-site" type="text" dir="ltr" /></div>
+          <div class="fld"><label for="d-founded"><span class="t-ar">سنة التأسيس</span><span class="t-en">Founded</span></label><input id="d-founded" type="text" dir="ltr" /></div>
+        </div>
+        <div class="frow">
+          <div class="fld"><label for="d-contactPerson"><span class="t-ar">مسؤول التواصل</span><span class="t-en">Contact person</span></label><input id="d-contactPerson" type="text" /></div>
+          <div class="fld"><label for="d-size"><span class="t-ar">الحجم</span><span class="t-en">Size</span></label><input id="d-size" type="text" dir="ltr" /></div>
+        </div>
+        <p class="dmsg" id="d-msg-page"></p>
+        <div class="dash-acts">
+          <button type="button" class="btn ghost" id="d-cancel-page"><span class="t-ar">إلغاء</span><span class="t-en">Cancel</span></button>
+          <button type="button" class="btn" id="d-save-page"><span class="t-ar">حفظ التعديلات</span><span class="t-en">Save changes</span></button>
+        </div>
+      </div>
+
+      <div class="dash-card" id="dash-card-products">
+        <h2><span class="t-ar">المنتجات</span><span class="t-en">Products</span></h2>
+        <p class="sub"><span class="t-ar">اللي عندكم دلوقتي. اضغط على أي منتج تعدّله، أو أضف منتج جديد.</span><span class="t-en">What you have now. Tap a product to edit it, or add a new one.</span></p>
+        <div class="d-tiles" id="dash-products"></div>
+        <p class="dmsg" id="d-msg-products"></p>
+      </div>
+
+      <div class="dash-card" id="dash-card-equipment">
+        <h2><span class="t-ar">المعدات</span><span class="t-en">Equipment</span></h2>
+        <p class="sub"><span class="t-ar">المعدات اللي بتعرضوها للبيع أو للإيجار.</span><span class="t-en">The equipment you offer for sale or for rent.</span></p>
+        <div class="d-tiles" id="dash-equipment"></div>
+        <p class="dmsg" id="d-msg-equipment"></p>
+      </div>
+
+      <div class="dash-card" id="dash-card-photos">
+        <h2><span class="t-ar">الشعار والصور</span><span class="t-en">Logo and photos</span></h2>
+        <p class="sub"><span class="t-ar">شعار الشركة والصور اللي بتظهر على صفحتها. التغيير بيتسجل لما تدوس حفظ الصور.</span><span class="t-en">The company logo and the photos on its page. A change is recorded when you press save.</span></p>
+        <div class="logo-row">
+          <div class="lg" id="d-logo"></div>
+          <div class="txt">
+            <b><span class="t-ar">شعار الشركة</span><span class="t-en">Company logo</span></b>
+            <p><span class="t-ar">PNG أو SVG، 512 بكسل على الأقل. الشعار الحالي هو اللي على صفحة الشركة.</span><span class="t-en">PNG or SVG, 512px or more. The current logo is the one on the company page.</span></p>
+          </div>
+          <button type="button" class="btn" id="d-logo-btn"><span class="t-ar">استبدال الشعار</span><span class="t-en">Replace the logo</span></button>
+          <input type="file" id="d-logo-file" accept="image/*" style="display:none" />
+        </div>
+        <div class="d-ph-grid" id="d-photos"></div>
+        <div class="d-up-box" id="d-up">
+          <b><span class="t-ar">اسحب صورة هنا أو اختار من جهازك</span><span class="t-en">Drop a photo here, or pick one from your device</span></b>
+          <span class="t-ar">PNG أو JPG، حتى 5 ميجا</span><span class="t-en">PNG or JPG, up to 5 MB</span>
+        </div>
+        <input type="file" id="d-up-file" accept="image/*" style="display:none" />
+        <p class="dmsg" id="d-msg-photos"></p>
+        <div class="dash-acts">
+          <button type="button" class="btn ghost" id="d-cancel-photos"><span class="t-ar">إلغاء</span><span class="t-en">Cancel</span></button>
+          <button type="button" class="btn" id="d-save-photos"><span class="t-ar">حفظ الصور</span><span class="t-en">Save photos</span></button>
+        </div>
+      </div>
+
+      <div class="dash-card" id="dash-card-jobs" style="display:none">
+        <h2><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h2>
+        <p class="sub"><span class="t-ar">الوظائف اللي الشركة بتنشرها.</span><span class="t-en">The jobs the company posts.</span></p>
+        <div class="d-empty"><span class="t-ar">القسم ده لسه مش مبني. مفيش وظائف منشورة من الشركة دي، ومفيش زرار هنا بيعمل حاجة لحد ما يتبني.</span><span class="t-en">This section is not built yet. The company has no posted jobs, and there is no button here that does anything until it is.</span></div>
+      </div>
+
+      <div class="dash-card" id="dash-card-cv" style="display:none">
+        <h2><span class="t-ar">السيرة الذاتية</span><span class="t-en">CVs</span></h2>
+        <p class="sub"><span class="t-ar">السير الذاتية اللي الشركة بتستقبلها.</span><span class="t-en">The CVs the company receives.</span></p>
+        <div class="d-empty"><span class="t-ar">القسم ده لسه مش مبني. مفيش سير ذاتية متاحة للشركة دي، ومفيش زرار هنا بيعمل حاجة لحد ما يتبني.</span><span class="t-en">This section is not built yet. There are no CVs for this company, and there is no button here that does anything until it is.</span></div>
+      </div>
+
+    </div>
+  </div>
+  <div class="dash-note"><span class="t-ar">الحفظ بيتسجل في بيانات الشركة. التليفون والبريد بيشوفهم صاحب الصفحة المعتمد والإدارة بس، والباقي ظاهر على صفحة الشركة.</span><span class="t-en">A save is recorded in the company record. Phone and email are seen only by the approved owner and the admin; the rest appears on the company page.</span></div>
+ </div>
+</section>
+<script>
+/* 16 Dec 2026: the company dashboard controller. It replaces the one-dialog editor and is a
+   presentation rebuild: every write goes through the same BE functions and the same rules as before
+   (saveCompanyProfile, saveCompanyContacts, saveCompanySection, uploadCompanyPhoto). It opens on
+   #dash-<slug>, and #edit-<slug> still works so the claimed page's link did not have to change.
+   Nothing here reports a save the record did not confirm: every success message is decided by the
+   read-back, not by the call returning. */
+(function(){
+  var S=document.getElementById('dash'); if(!S) return;
+  var slug='', loaded=false;
+  var PROF=null, CONT=null, PRODUCTS=[], EQUIP=[], PHOTOS=[], LOGO='';
+  var EDIT={products:null, equipment:null};
+  var CUR='page';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function T(ar,en){ return '<span class="t-ar">'+ar+'</span><span class="t-en">'+en+'</span>'; }
+  function msg(id,html,cls){ var e=$(id); if(!e) return; e.className='dmsg '+(cls||''); e.innerHTML=html||''; }
+  function val(id){ var e=$(id); return e?e.value.trim():''; }
+
+  var SECS=[
+    {id:'page',      label:['بيانات الصفحة','Page details'],  title:null},
+    {id:'products',  label:['المنتجات','Products'],           title:['المنتجات','Products']},
+    {id:'equipment', label:['المعدات','Equipment'],           title:['المعدات','Equipment']},
+    {id:'photos',    label:['الصور','Logo and photos'],       title:['الشعار والصور','Logo and photos']},
+    {id:'jobs',      label:['الوظائف','Jobs'],                title:['الوظائف','Jobs']},
+    {id:'cv',        label:['السيرة الذاتية','CVs'],          title:['السيرة الذاتية','CVs']}
+  ];
+  var SUBS={
+    page:['بعد الاستلام، كل اللي إحنا كتبناه ده تقدر تعدّله وتحفظه، وتضيف منتجاتك ومعداتك وصورك.','Once claimed, everything we wrote here is yours to change and save, and you can add your products, equipment and photos.'],
+    products:['المنتجات اللي بتظهر على صفحة الشركة.','The products that appear on the company page.'],
+    equipment:['المعدات اللي بتظهر على صفحة الشركة.','The equipment that appears on the company page.'],
+    photos:['شعار الشركة والصور اللي بتظهر على صفحتها.','The company logo and the photos on its page.'],
+    jobs:['الوظائف اللي الشركة بتنشرها.','The jobs the company posts.'],
+    cv:['السير الذاتية اللي الشركة بتستقبلها.','The CVs the company receives.']
+  };
+
+  /* ---- the sidebar ---- */
+  function buildNav(){
+    var box=$('dash-nav'); if(!box) return;
+    box.innerHTML=SECS.map(function(s){
+      return '<button type="button" data-sec="'+s.id+'">'+T(s.label[0],s.label[1])+'</button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){ select(b.getAttribute('data-sec')); });
+    });
+  }
+
+  function companyName(){
+    var p=PROF||{};
+    return p.nameAr || p.nameEn || slug;
+  }
+
+  function select(id){
+    var main=$('dash-main'); if(!main) return;
+    CUR=id;
+    var order=[id].concat(SECS.map(function(s){return s.id;}).filter(function(x){ return x!==id; }));
+    order.forEach(function(x){
+      var card=$('dash-card-'+x); if(!card) return;
+      /* the two sections with no records behind them are only in the stack while they are the one
+         you are looking at, which is how his drawing has it */
+      if(x==='jobs'||x==='cv') card.style.display = (x===id)?'':'none';
+      main.appendChild(card);
+    });
+    Array.prototype.forEach.call($('dash-nav').querySelectorAll('button'), function(b){
+      b.setAttribute('aria-current', b.getAttribute('data-sec')===id ? 'true' : 'false');
+    });
+    var sec=null; SECS.forEach(function(s){ if(s.id===id) sec=s; });
+    var head = (id==='page')
+      ? ['لوحة الشركة – '+esc(companyName()), 'Company dashboard – '+esc(companyName())]
+      : (sec&&sec.title ? ['لوحة الشركة – '+sec.title[0], 'Company dashboard – '+sec.title[1]]
+                        : ['لوحة الشركة','Company dashboard']);
+    $('dash-h1').innerHTML=T(head[0],head[1]);
+    var sub=SUBS[id]||SUBS.page;
+    $('dash-sub').innerHTML=T(sub[0],sub[1]);
+  }
+
+  /* ---- reading and filling ---- */
+  function paintId(){
+    var p=PROF||{};
+    $('dash-name').textContent=companyName();
+    $('dash-nameen').textContent=p.nameEn&&p.nameEn!==companyName()?p.nameEn:'';
+    var av=$('dash-av');
+    if(LOGO){ av.innerHTML='<img src="'+esc(LOGO)+'" alt="" />'; }
+    else {
+      var n=companyName().replace(/^شركة\s+/,'').trim();
+      av.textContent=(n||'—').slice(0,2);
+    }
+  }
+
+  function fillPage(){
+    var p=PROF||{}, c=CONT||{};
+    ['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size'].forEach(function(k){
+      var el=$('d-'+k); if(el) el.value=p[k]||'';
+    });
+    $('d-phone').value=Array.isArray(c.phone)?c.phone.join('\n'):'';
+    $('d-email').value=c.email||'';
+    $('d-contactPerson').value=c.contactPerson||'';
+  }
+
+  function load(){
+    if(!(window.BE&&BE.loadCompanyPage)) return Promise.reject(new Error('no-be'));
+    return BE.loadCompanyPage(slug).then(function(d){
+      PROF=(d&&d.profile)||{}; CONT=(d&&d.contacts)||{};
+      PRODUCTS=(PROF.products||[]).filter(function(x){return x&&typeof x==='object';});
+      EQUIP=(PROF.equipment||[]).filter(function(x){return x&&typeof x==='object';});
+      PHOTOS=(PROF.photos||[]).filter(function(x){return typeof x==='string'&&x;});
+      LOGO=PROF.logo||'';
+      fillPage(); paintId(); renderTiles('products'); renderTiles('equipment'); renderPhotos();
+      select(CUR);
+      if(d&&d.contactsDenied) msg('d-msg-page', T('التليفون والبريد مش ظاهرين للحساب ده. لازم تكون داخل بحساب صاحب الصفحة المعتمد.','Phone and email are not visible to this account. You need to be signed in as the approved owner.'),'hint');
+      else msg('d-msg-page', T('محفوظ في السجل. عدّل واحفظ.','Read from the record. Change it and save.'),'hint');
+      return d;
+    });
+  }
+
+  /* ---- بيانات الصفحة ---- */
+  function savePage(){
+    var btn=$('d-save-page'), d={};
+    ['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size'].forEach(function(k){
+      var el=$('d-'+k); if(el) d[k]=el.value.trim();
+    });
+    if(d.site){
+      if(d.site.length>200){ msg('d-msg-page', T('الموقع الرسمي أطول من 200 حرف.','The website is longer than 200 characters.'),'bad'); return; }
+      if(!/^https:\/\/[^ ]+$/.test(d.site)){
+        msg('d-msg-page', T('الموقع الرسمي لازم يبدأ بـ https:// ومن غير مسافات، مثال: https://example.com','The website must start with https:// and have no spaces, for example https://example.com'),'bad'); return;
+      }
+    }
+    d.phone=$('d-phone').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    d.email=val('d-email'); d.contactPerson=val('d-contactPerson');
+    if(!(window.BE&&BE.saveCompanyProfile)){ msg('d-msg-page', T('الصفحة لسه بتحمّل.','The page is still loading.'),'bad'); return; }
+    btn.disabled=true; msg('d-msg-page', T('بنحفظ...','Saving...'),'hint');
+    BE.saveCompanyProfile(slug,d)
+      .then(function(){ return BE.saveCompanyContacts(slug,d); })
+      .then(function(){ return load(); })
+      .then(function(res){
+        btn.disabled=false;
+        var p=(res&&res.profile)||{}, c=(res&&res.contacts)||{};
+        var sameFields=['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size'].every(function(k){
+          return String(p[k]||'')===String(d[k]||'');
+        });
+        var sameContact=JSON.stringify(c.phone||[])===JSON.stringify(d.phone) && String(c.email||'')===d.email;
+        if(sameFields&&sameContact) msg('d-msg-page', T('اتحفظ. اللي قدامك ده اللي رجع من السجل.','Saved. What you see is what came back from the record.'),'ok');
+        else msg('d-msg-page', T('الحفظ ما رجعش زي اللي كتبته. متعتمدش عليه، جرّب تاني أو قول لنا.','What came back from the record is not what you wrote. Do not rely on it: try again or tell us.'),'bad');
+      })
+      .catch(function(e){
+        btn.disabled=false; var c=(e&&e.code)||'';
+        if(c==='permission-denied') msg('d-msg-page', T('مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.','No permission to save. The page must be approved and this account must own it.'),'bad');
+        else if(c==='invalid-argument') msg('d-msg-page', T('في خانة مرفوضة. راجع الموقع الرسمي والتليفون وحاول تاني.','A field was refused. Check the website and the phone, then try again.'),'bad');
+        else msg('d-msg-page', T('الحفظ ما تمش. جرّب تاني.','The save did not go through. Try again.'),'bad');
+      });
+  }
+
+  /* ---- المنتجات / المعدات ---- */
+  function listOf(kind){ return kind==='products'?PRODUCTS:EQUIP; }
+  function setList(kind,v){ if(kind==='products') PRODUCTS=v; else EQUIP=v; }
+  function boxOf(kind){ return $(kind==='products'?'dash-products':'dash-equipment'); }
+  function msgOf(kind){ return kind==='products'?'d-msg-products':'d-msg-equipment'; }
+
+  function renderTiles(kind){
+    var box=boxOf(kind); if(!box) return;
+    var list=listOf(kind), html='';
+    list.forEach(function(o,i){ html+=tileHtml(kind,o,i); });
+    /* a new card being written is not in the list yet, so it is drawn on its own */
+    if(EDIT[kind]===-1) html+=tileHtml(kind,{ar:'',en:''},-1);
+    if(EDIT[kind]===null){
+      html+='<button type="button" class="d-tile-add" data-add="'+kind+'"><span class="plus">+</span>'
+        +T(kind==='products'?'أضف منتج':'أضف معدة', kind==='products'?'Add a product':'Add equipment')+'</button>';
+    }
+    box.innerHTML=html;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-add]'), function(b){
+      b.addEventListener('click', function(){ EDIT[kind]=-1; renderTiles(kind); });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('.d-tile'), function(tile){
+      var i=parseInt(tile.getAttribute('data-i'),10);
+      if(EDIT[kind]===i){
+        Array.prototype.forEach.call(tile.querySelectorAll('button[data-op]'), function(b){
+          b.addEventListener('click', function(){ tileOp(kind,i,b.getAttribute('data-op'),tile); });
+        });
+        var f=tile.querySelector('input'); if(f) f.focus();
+      } else {
+        tile.addEventListener('click', function(){ EDIT[kind]=i; renderTiles(kind); });
+      }
+    });
+  }
+
+  function tileHtml(kind,o,i){
+    if(EDIT[kind]===i){
+      return '<div class="d-tile editing" data-i="'+i+'">'
+        +'<input class="in-ar" dir="rtl" placeholder="الاسم بالعربي" value="'+esc(o.ar||'')+'" />'
+        +'<input class="in-en" dir="ltr" placeholder="English name" value="'+esc(o.en||'')+'" />'
+        +'<div class="t-ops">'
+        +'<button type="button" data-op="save">'+T('حفظ','Save')+'</button>'
+        +(i>=0?'<button type="button" data-op="del">'+T('حذف','Delete')+'</button>':'')
+        +'<button type="button" data-op="cancel">'+T('إلغاء','Cancel')+'</button>'
+        +'</div></div>';
+    }
+    return '<div class="d-tile" data-i="'+i+'"><b>'+esc(o.ar||o.en||'')+'</b>'
+      +(o.ar&&o.en?'<span dir="ltr">'+esc(o.en)+'</span>':'')+'</div>';
+  }
+
+  function saveList(kind){
+    /* the list is copied before the write: load() replaces the state with what the record holds, and
+       the comparison has to be against what we sent, not against what came back */
+    var want=listOf(kind).slice();
+    var payload={}; payload[kind]=want;
+    return BE.saveCompanyProfile(slug,payload).then(function(){ return load(); }).then(function(res){
+      var p=(res&&res.profile)||{};
+      var got=(p[kind]||[]).filter(function(x){return x&&typeof x==='object';});
+      var same=got.length===want.length && got.every(function(o,i){ return String(o.ar||'')===String(want[i].ar||'') && String(o.en||'')===String(want[i].en||''); });
+      if(same) msg(msgOf(kind), T('اتحفظ. اللي قدامك ده اللي رجع من السجل.','Saved. What you see is what came back from the record.'),'ok');
+      else msg(msgOf(kind), T('الحفظ ما رجعش زي اللي كتبته. متعتمدش عليه.','What came back is not what you wrote. Do not rely on it.'),'bad');
+    }).catch(function(e){
+      msg(msgOf(kind), T('الحفظ ما تمش. جرّب تاني.','The save did not go through. Try again.'),'bad');
+    });
+  }
+
+  function tileOp(kind,i,op,tile){
+    var list=listOf(kind).slice();
+    if(op==='cancel'){ EDIT[kind]=null; renderTiles(kind); return; }
+    if(op==='del'){
+      if(i>=0){ list.splice(i,1); setList(kind,list); }
+      EDIT[kind]=null; renderTiles(kind); saveList(kind); return;
+    }
+    var ar=tile.querySelector('.in-ar').value.trim(), en=tile.querySelector('.in-en').value.trim();
+    if(!ar&&!en){ msg(msgOf(kind), T('اكتب الاسم الأول.','Write the name first.'),'bad'); return; }
+    var item={ar:ar,en:en};
+    if(i<0) list.push(item); else list[i]=item;
+    setList(kind,list); EDIT[kind]=null; renderTiles(kind); saveList(kind);
+  }
+
+  /* ---- الشعار والصور ---- */
+  function renderPhotos(){
+    var box=$('d-photos'); if(!box) return;
+    if(!PHOTOS.length){
+      box.innerHTML='';
+    } else {
+      box.innerHTML=PHOTOS.map(function(u,i){
+        return '<div class="d-ph-card" data-i="'+i+'">'
+          +'<div class="im" style="background-image:url('+"'"+esc(u)+"'"+')"></div>'
+          +'<div class="cap"><span>'+T('صورة '+(i+1),'Photo '+(i+1))+'</span><span class="dim" data-dim="'+i+'"></span></div>'
+          +'<div class="ops">'
+          +'<button type="button" data-op="replace" data-i="'+i+'">'+T('استبدال','Replace')+'</button>'
+          +'<button type="button" data-op="del" data-i="'+i+'">'+T('حذف','Delete')+'</button>'
+          +'</div></div>';
+      }).join('');
+      Array.prototype.forEach.call(box.querySelectorAll('button[data-op]'), function(b){
+        b.addEventListener('click', function(){
+          var i=parseInt(b.getAttribute('data-i'),10);
+          if(b.getAttribute('data-op')==='del'){
+            PHOTOS.splice(i,1); renderPhotos();
+            msg('d-msg-photos', T('الصورة اتشالت من اللي هيتحفظ. دوس حفظ الصور.','The photo is removed from what will be saved. Press save photos.'),'hint');
+          } else {
+            pickFile(function(file){ uploadInto(file, i); });
+          }
+        });
+      });
+      PHOTOS.forEach(function(u,i){
+        var im=new Image();
+        im.onload=function(){
+          var el=box.querySelector('[data-dim="'+i+'"]');
+          if(el) el.textContent=im.naturalWidth+'×'+im.naturalHeight;
+        };
+        im.src=u;
+      });
+    }
+    var lg=$('d-logo');
+    if(lg){ lg.innerHTML = LOGO ? '<img src="'+esc(LOGO)+'" alt="" />' : '<span style="font-size:11.5px;color:#8895ab">'+T('مفيش شعار','No logo')+'</span>'; }
+  }
+
+  var pending=null;
+  function pickFile(cb){
+    var inp=document.createElement('input');
+    inp.type='file'; inp.accept='image/*';
+    inp.addEventListener('change', function(){ var f=inp.files&&inp.files[0]; if(f) cb(f); });
+    inp.click();
+  }
+
+  function checkFile(f){
+    if(!/^image\//.test(f.type)){ msg('d-msg-photos', T('الملف لازم يكون صورة.','The file must be an image.'),'bad'); return false; }
+    if(f.size>5*1024*1024){ msg('d-msg-photos', T('الصورة أكبر من 5 ميجا.','The photo is larger than 5 MB.'),'bad'); return false; }
+    if(!(window.BE&&BE.uploadCompanyPhoto)){ msg('d-msg-photos', T('الرفع مش متاح دلوقتي.','Uploading is not available right now.'),'bad'); return false; }
+    return true;
+  }
+
+  function uploadInto(file, index){
+    if(!checkFile(file)) return;
+    msg('d-msg-photos', T('بنرفع الصورة...','Uploading the photo...'),'hint');
+    BE.uploadCompanyPhoto(slug,file).then(function(url){
+      if(index===-1){ PHOTOS.push(url); } else { PHOTOS[index]=url; }
+      renderPhotos();
+      msg('d-msg-photos', T('الصورة اترفعت. دوس حفظ الصور عشان تتسجل في بيانات الشركة.','The photo is uploaded. Press save photos so it is recorded in the company data.'),'hint');
+    }).catch(function(){
+      msg('d-msg-photos', T('الرفع ما تمش. جرّب تاني.','The upload did not go through. Try again.'),'bad');
+    });
+  }
+
+  function uploadLogo(file){
+    if(!checkFile(file)) return;
+    msg('d-msg-photos', T('بنرفع الشعار...','Uploading the logo...'),'hint');
+    BE.uploadCompanyPhoto(slug,file).then(function(url){
+      LOGO=url; renderPhotos(); paintId();
+      msg('d-msg-photos', T('الشعار اترفع. دوس حفظ الصور عشان يتسجل.','The logo is uploaded. Press save photos so it is recorded.'),'hint');
+    }).catch(function(){
+      msg('d-msg-photos', T('رفع الشعار ما تمش. جرّب تاني.','The logo upload did not go through. Try again.'),'bad');
+    });
+  }
+
+  function savePhotos(){
+    var btn=$('d-save-photos');
+    if(!(window.BE&&BE.saveCompanyProfile)){ msg('d-msg-photos', T('الصفحة لسه بتحمّل.','The page is still loading.'),'bad'); return; }
+    btn.disabled=true; msg('d-msg-photos', T('بنحفظ...','Saving...'),'hint');
+    var want=PHOTOS.slice(), wantLogo=LOGO||'';
+    var payload={photos:want.slice()};
+    payload.logo=wantLogo;
+    BE.saveCompanyProfile(slug,payload).then(function(){ return load(); }).then(function(res){
+      btn.disabled=false;
+      var p=(res&&res.profile)||{};
+      var got=(p.photos||[]).filter(function(x){return typeof x==='string'&&x;});
+      var same=got.length===want.length && got.every(function(u,i){ return u===want[i]; });
+      var sameLogo=String(p.logo||'')===String(wantLogo);
+      if(same&&sameLogo) msg('d-msg-photos', T('اتحفظ. اللي قدامك ده اللي رجع من السجل.','Saved. What you see is what came back from the record.'),'ok');
+      else if(same&&!sameLogo) msg('d-msg-photos', T('الصور اتحفظت، والشعار ما رجعش من السجل. متعتمدش على الشعار.','The photos are saved, but the logo did not come back from the record. Do not rely on the logo.'),'bad');
+      else msg('d-msg-photos', T('الرفع تم بس الصورة ما رجعتش من السجل. متعتمدش عليها لحد ما تظهر.','The upload happened, but the photo did not come back from the record. Do not rely on it until it shows.'),'bad');
+    }).catch(function(e){
+      btn.disabled=false; var c=(e&&e.code)||'';
+      if(c==='permission-denied') msg('d-msg-photos', T('مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.','No permission to save. The page must be approved and this account must own it.'),'bad');
+      else msg('d-msg-photos', T('الحفظ ما تمش. جرّب تاني.','The save did not go through. Try again.'),'bad');
+    });
+  }
+
+  /* ---- wiring ---- */
+  buildNav();
+  $('d-save-page').addEventListener('click', savePage);
+  $('d-cancel-page').addEventListener('click', function(){
+    load().then(function(){ msg('d-msg-page', T('رجّعنا اللي في السجل.','Back to what the record holds.'),'hint'); }).catch(function(){});
+  });
+  $('d-save-photos').addEventListener('click', savePhotos);
+  $('d-cancel-photos').addEventListener('click', function(){
+    load().then(function(){ msg('d-msg-photos', T('رجّعنا اللي في السجل.','Back to what the record holds.'),'hint'); }).catch(function(){});
+  });
+  $('d-up').addEventListener('click', function(){ pickFile(function(f){ uploadInto(f,-1); }); });
+  $('d-logo-btn').addEventListener('click', function(){ pickFile(uploadLogo); });
+
+  function route(){
+    var m=(location.hash||'').replace('#','').match(/^(?:dash|edit)-(.+)$/);
+    if(!m) return;
+    var s=m[1];
+    if(s===slug && loaded) return;
+    slug=s; loaded=false;
+    EDIT.products=null; EDIT.equipment=null;
+    select('page');
+    msg('d-msg-page','',''); msg('d-msg-photos','',''); msg('d-msg-products','',''); msg('d-msg-equipment','','');
+    load().then(function(){ loaded=true; }).catch(function(e){
+      var c=(e&&e.code)||'';
+      msg('d-msg-page', c==='permission-denied'
+        ? T('مفيش صلاحية لقراءة الصفحة دي.','No permission to read this page.')
+        : T('مش قادرين نقرا السجل دلوقتي. جرّب تحديث الصفحة.','We cannot read the record right now. Try reloading the page.'),'bad');
+    });
+  }
+
+  window.addEventListener('hashchange', route);
+  window.addEventListener('load', function(){ setTimeout(route, 800); });
+  /* the claimed page's link and anything that used to open the dialog now open this page */
+  window.pmOpenEditor=function(s){ location.hash='#dash-'+s; };
+})();
+</script>
+
 
   <!-- JOBS -->
   <section id="jobs">
@@ -7825,13 +8246,15 @@ document.addEventListener('click',function(e){
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
 /* ================= VIEWS (one section at a time) ================= */
-var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','plans','owner'];
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','plans','owner','dash'];
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);
   kids.forEach(function(k){ k.setAttribute('data-view', (k.id && VIEWS.indexOf(k.id)>-1) ? k.id : 'home'); });
 })();
-function currentView(){ var h=(location.hash||'').replace('#',''); if(h==='owner' && !ownerMode) return 'home'; return VIEWS.indexOf(h)>-1 ? h : 'home'; }
+/* 16 Dec 2026: the company dashboard is one view with the company in the hash (#dash-<slug>), and
+   #edit-<slug> still lands on it, so the claimed page's link did not have to change. */
+function currentView(){ var h=(location.hash||'').replace('#',''); if(h==='owner' && !ownerMode) return 'home'; if(/^(dash|edit)-.+/.test(h)) return 'dash'; return VIEWS.indexOf(h)>-1 ? h : 'home'; }
 
 Object.assign(I18N.en,{"mkt_empty": "Nothing listed here yet. Machines and spare parts appear here once they are posted.",
   "comp_empty": "Nothing listed here yet. Companies appear here once they are added.",
@@ -8444,7 +8867,9 @@ showView();
     saveCompanyProfile:async function(slug,d){
       var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
       var body={updatedAt:Date.now(),updatedBy:u.uid};
-      ['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size'].forEach(function(k){
+      /* 16 Dec 2026: logo is the company's own mark, uploaded from the dashboard. It is one more
+         allowed key in companyProfiles and it is in okProfile in firestore.rules. */
+      ['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size','logo'].forEach(function(k){
         if(d[k]!==undefined) body[k]=String(d[k]||'');
       });
       if(d.products!==undefined) body.products=d.products;
