@@ -60,7 +60,7 @@
     color-scheme: light;
     --bg:#ffffff; --surface:#ffffff; --surface-2:#ffffff; --ink:#0a1e3c; --ink-2:#44597a;
     --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb;
-    --amber:#e8a13a; --radius:14px; --shadow:0 10px 30px rgba(33,34,99,.08);
+    --amber:#e8a13a; --violet:#6b3fa0; --claim-grad:linear-gradient(to right,var(--teal-deep) 0%,var(--violet) 100%); --radius:14px; --shadow:0 10px 30px rgba(33,34,99,.08);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -1734,7 +1734,7 @@ html[lang="en"] #co-static .cocard p.t-en{display:-webkit-box}
    bevel, no inner highlight. Heavier text and less air on either side, height unchanged. The Arabic
    label keeps Plex Arabic; the English label keeps the page face. */
 #co-static .claim{font:inherit;font-size:12.5px;font-weight:800;line-height:1;padding:8px 9px;border-radius:999px;
-  background:var(--teal);color:#fff;border:0;cursor:pointer;white-space:nowrap;flex:none;
+  background:var(--claim-grad);color:#fff;border:0;cursor:pointer;white-space:nowrap;flex:none;
   display:inline-flex;align-items:center;gap:5px;box-shadow:0 1px 3px rgba(33,34,99,.12)}
 #co-static .claim:hover{text-decoration:none}
 #co-static .claim .t-ar{font-family:"IBM Plex Sans Arabic","Manrope",sans-serif}

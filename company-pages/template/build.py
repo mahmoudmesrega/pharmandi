@@ -21,7 +21,7 @@ CSS = r"""
 @font-face{font-family:'Manrope';src:url('assets/fonts/manrope-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
 :root{
   --bg:#f6f8fc; --surface:#ffffff; --ink:#0a1e3c; --ink-2:#44597a; --ink-3:#6b7d99;
-  --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb;
+  --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb; --violet:#6b3fa0;
   --amber:#e8a13a; --radius:16px; --shadow:0 10px 30px rgba(33,34,99,.08);
 }
 *{box-sizing:border-box}
@@ -86,7 +86,7 @@ h1{font-size:33px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing
 .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--teal);color:#fff}
 .btn:hover{text-decoration:none;filter:brightness(1.05)}
-.btn.claim{background:var(--teal);border-radius:999px;font-weight:800}
+.btn.claim{background:linear-gradient(to right,var(--teal-deep) 0%,var(--violet) 100%);border-radius:999px;font-weight:800}
 .btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--line);font-weight:500}
 .hero-photo{position:relative;min-height:320px;background:#e9edf6}
 .hero-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
