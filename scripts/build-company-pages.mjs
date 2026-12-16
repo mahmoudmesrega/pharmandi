@@ -1,0 +1,111 @@
+// One static company page per company record, written into dist/co/<slug>.html.
+//
+// 16 Dec 2026: the page template is company-pages/template/co_page.py, the same file the previews were
+// made with, so there is one renderer and it cannot drift from the data. The records in
+// company-pages/records are the single source: the cards and the pages are built from the same files.
+// The renderer is Python, so this step runs it; porting it would mean two renderers to keep in step.
+//
+// A block with no sourced data is left out by the template itself. Nothing here fills a gap.
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+
+const BRIGHT_RULE = (b) => !!b && (b.mean > 0.90 || b.white > 0.95);
+
+// The card record is the page record. The only thing added here is where the page finds its pictures:
+// the assets the card build already mirrored into site/companies.
+function pageRecord(rec, bright, manifest) {
+  // The mirrored assets are listed in site/companies/manifest.json, which is what the cards draw from.
+  // A record may also carry its own assets block; the manifest wins because it is the file the site
+  // actually ships.
+  const m = manifest[rec.slug] || {};
+  const a = { logo: m.logo || (rec.assets || {}).logo, photo: m.photo || (rec.assets || {}).photo };
+  const out = { ...rec };
+  out.logo = a.logo && a.logo.file ? '/' + a.logo.file : '';
+  out.logo_dark = !!(a.logo && BRIGHT_RULE(bright[a.logo.src]));
+  out.hero = a.photo && a.photo.file
+    ? { src: '/' + a.photo.file, caption_en: '', caption_ar: '' }
+    : {};
+  // the records carry one published photograph at most, and it is the hero. No gallery is invented.
+  out.photos = [];
+
+  // The records hold phone numbers and email addresses as plain strings, taken from the company's own
+  // site. The template labels each line, so give them the plain label the data supports rather than
+  // making up a department for each one.
+  const c = { ...(rec.contact || {}) };
+  const asList = (v, label_en, label_ar) => {
+    const arr = Array.isArray(v) ? v : (v ? [v] : []);
+    return arr.map((x) => (typeof x === 'string' ? { label_en, label_ar, value: x } : x));
+  };
+  c.phone = asList(c.phone, 'Phone', 'تليفون');
+  c.email = asList(c.email, 'Email', 'بريد إلكتروني');
+  out.contact = c;
+  return out;
+}
+
+// The preview pages were written for a folder beside their own assets. On the site they sit at
+// /co/<slug>.html, so every asset path becomes absolute and the two preview-only claim links go to the
+// claim flow that actually exists.
+const REWRITES = [
+  [/assets\/fonts\//g, '/fonts/'],
+  [/assets\/flags\//g, '/flags/'],
+  [/assets\/mark-gear-p-66\.png/g, '/mark-gear-p-66.png'],
+  // the site's flag files are lowercase and Linux is case-sensitive
+  [/\/flags\/([A-Za-z]{2})\.svg/g, (m, c) => '/flags/' + c.toLowerCase() + '.svg'],
+  // the preview's nav and breadcrumb are placeholders; on the site they go home rather than nowhere
+  [/href="#"/g, 'href="/"'],
+  [/href="claim-ask\.html"/g, 'href="/#companies"'],
+  [/href="claim-signin\.html"/g, 'href="/#companies"'],
+  // the preview's own claim dialog is inert and unreachable now that the claim button goes to the flow
+  // that exists, so the site build does not ship it
+  [/<dialog id="claimdlg">[\s\S]*?<\/dialog>/g, ''],
+  [/صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي\./g, 'بيانات الشركة مأخوذة من موقعها الرسمي.'],
+  [/Preview page — company data taken from its official website\./g, 'Company data taken from its official website.'],
+];
+
+export async function buildCompanyPages(root, outDir) {
+  const recDir = join(root, 'company-pages', 'records');
+  const template = join(root, 'company-pages', 'template', 'co_page.py');
+  const brightPath = join(root, 'company-pages', 'assets-bright.json');
+  const bright = existsSync(brightPath) ? JSON.parse(readFileSync(brightPath, 'utf8')) : {};
+  const manifestPath = join(root, 'site', 'companies', 'manifest.json');
+  const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
+  const work = join(tmpdir(), 'pharmandi-company-pages-' + process.pid);
+  const recTmp = join(work, 'records');
+  const outTmp = join(work, 'pages');
+  rmSync(work, { recursive: true, force: true });
+  mkdirSync(recTmp, { recursive: true });
+  mkdirSync(outTmp, { recursive: true });
+
+  let n = 0;
+  for (const f of readdirSync(recDir).filter((x) => x.endsWith('.json')).sort()) {
+    const rec = JSON.parse(readFileSync(join(recDir, f), 'utf8'));
+    writeFileSync(join(recTmp, f), JSON.stringify(pageRecord(rec, bright, manifest)));
+    n++;
+  }
+
+  const reportPath = join(work, 'report.json');
+  execFileSync('python3', [template, '--records', recTmp, '--out', outTmp,
+    '--prefix', '', '--site', '--report', reportPath], { stdio: ['ignore', 'pipe', 'inherit'] });
+
+  mkdirSync(outDir, { recursive: true });
+  const report = JSON.parse(readFileSync(reportPath, 'utf8'));
+  for (const row of report) {
+    const file = join(outTmp, row.slug + '.html');
+    if (!existsSync(file)) continue;
+    let html = readFileSync(file, 'utf8');
+    for (const [re, to] of REWRITES) html = html.replace(re, to);
+    if (/\bassets\//.test(html)) {
+      const left = html.match(/assets\/[a-z0-9./_-]*/gi).slice(0, 3);
+      throw new Error('company page ' + row.slug + ' still points at preview assets: ' + left.join(', '));
+    }
+    writeFileSync(join(outDir, row.slug + '.html'), html);
+  }
+  rmSync(work, { recursive: true, force: true });
+
+  const thin = report.filter((r) => r.blocks < 3);
+  console.log(`company pages: ${report.length} pages from ${n} records -> ${outDir}`);
+  console.log(`company pages: ${thin.length} with fewer than three real blocks`);
+  return { pages: report.length, thin: thin.map((r) => r.slug), report };
+}
