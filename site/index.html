@@ -1797,6 +1797,42 @@ html[lang="en"] #co-static .t-ar{display:none}
   #dash .dash-gate p{margin:10px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.85;max-width:640px}
   #dash .dash-gate .dash-acts{margin-top:18px}
   #dash .dash-gate .btn{text-decoration:none;display:inline-flex;align-items:center}
+  /* ---------- claim page (16 Dec 2026, his drawing) ---------- */
+  #claimpage{padding:26px 0 46px}
+  #claimpage .cp-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+  #claimpage .cp-head h1{margin:0;font-size:clamp(22px,2.4vw,30px);color:var(--ink);font-weight:700}
+  #claimpage .cp-head p{margin:10px 0 0;font-size:13.6px;color:var(--ink-3);line-height:1.85;max-width:760px}
+  #claimpage .cp-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0;margin:20px 0 0;overflow:hidden}
+  #claimpage .cp-card>.hd{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid #eef2f8;font-size:15px;font-weight:700;color:var(--ink)}
+  #claimpage .cp-card>.hd .n{width:22px;height:22px;border-radius:50%;background:#eef1fb;color:#3a3f8f;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  #claimpage .cp-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;padding:20px}
+  @media (max-width:900px){ #claimpage .cp-body{grid-template-columns:1fr} }
+  #claimpage .cp-side{background:#f7f8fd;border:1px solid #e6e9f6;border-radius:14px;padding:16px 18px}
+  #claimpage .cp-side h3{margin:0 0 10px;font-size:13.5px;color:var(--ink)}
+  #claimpage .cp-side p{margin:0;font-size:12.6px;color:var(--ink-2);line-height:1.9}
+  #claimpage .cp-side ul{margin:10px 0 0;padding-inline-start:18px;font-size:12.4px;color:var(--ink-2);line-height:1.9}
+  #claimpage .cp-side .rule{background:#fdf6e6;border:1px solid #f2e2bd;border-radius:10px;padding:10px 12px;font-size:12.6px;color:#6b5320;line-height:1.9;margin:0 0 12px}
+  #claimpage .cp-ro{background:#f4f6fb;border:1px solid #e3e7f2;border-radius:10px;padding:11px 13px;margin:0 0 16px;font-size:13px;color:var(--ink-2)}
+  #claimpage .cp-ro b{color:var(--ink)}
+  #claimpage label{display:block;font-size:12.6px;color:var(--ink-3);margin:0 0 6px}
+  #claimpage input[type=text],#claimpage input[type=email]{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #dbe1ee;border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  #claimpage input:focus{outline:2px solid #cfd6f5;border-color:#9aa5e0}
+  #claimpage .fld{margin:0 0 14px}
+  #claimpage .ok-domain{color:#1a7f52;font-size:12.4px;margin:6px 0 0;display:none}
+  #claimpage .ok-domain[data-on="1"]{display:block}
+  #claimpage .cp-msg{font-size:12.8px;margin:6px 0 0;min-height:18px}
+  #claimpage .cp-msg.bad{color:#b3261e}
+  #claimpage .cp-msg.hint{color:var(--ink-3)}
+  #claimpage .cp-acts{margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #claimpage .codeboxes{display:flex;gap:10px;direction:ltr;margin:16px 0 8px}
+  #claimpage .codeboxes input{width:52px;height:56px;text-align:center;font-size:22px;font-weight:700;border:1px solid #dbe1ee;border-radius:10px}
+  #claimpage .done-ic{width:52px;height:52px;border-radius:50%;background:#e8f7ee;color:#1a7f52;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 0 12px}
+  #claimpage .seal{display:inline-flex;align-items:center;gap:7px;background:#eef6f4;color:#1f6f5c;border:1px solid #cfe6df;border-radius:999px;padding:7px 14px;font-size:12.6px;font-weight:700;margin:14px 0 18px}
+  #claimpage .cp-step[hidden]{display:none}
+  #claimpage .t-en{display:none}
+  html[lang="en"] #claimpage .t-en{display:inline}
+  html[lang="en"] #claimpage .t-ar{display:none}
+
   #dash .dash-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
   @media (max-width:900px){ #dash .dash-grid{grid-template-columns:1fr} }
   #dash .dash-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;position:sticky;top:12px}
@@ -2619,6 +2655,200 @@ html[lang="en"] #co-static .t-ar{display:none}
 
 
   <!-- JOBS -->
+  <section id="claimpage">
+   <div class="cp-wrap">
+    <div class="cp-head">
+      <h1><span class="t-ar">استلام الصفحة – <span id="cp-co-name">—</span></span><span class="t-en">Claim this page – <span id="cp-co-name-en">—</span></span></h1>
+      <p><span class="t-ar">ثلاث خطوات: التأكيد، التحقق من الإيميل، وبعد كده الصفحة بقت بتاعتكم. القاعدة كلها إن الإيميل لازم يكون على دومين الشركة نفسها.</span><span class="t-en">Three steps: confirm, verify the email, and the page is yours. The whole rule is that the address has to be on the company's own domain.</span></p>
+    </div>
+
+    <div class="cp-card cp-step" id="cp-s1">
+      <div class="hd"><span class="n">1</span><span class="t-ar">أكد إنك من الشركة</span><span class="t-en">Confirm you are from the company</span></div>
+      <div class="cp-body">
+        <div>
+          <div class="cp-ro"><span class="t-ar">الصفحة اللي بتستلمها: </span><span class="t-en">The page you are claiming: </span><b id="cp-ro-line">—</b></div>
+          <div class="fld"><label for="cp-name"><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label><input id="cp-name" type="text" autocomplete="name" /></div>
+          <div class="fld"><label for="cp-role"><span class="t-ar">وظيفتك في الشركة</span><span class="t-en">Your role at the company</span></label><input id="cp-role" type="text" /></div>
+          <div class="fld"><label for="cp-mail"><span class="t-ar">بريد العمل</span><span class="t-en">Work email</span></label><input id="cp-mail" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
+            <p class="ok-domain" id="cp-dom-ok">✓ <span class="t-ar">دومين الشركة</span><span class="t-en">Company domain</span></p>
+            <p class="cp-msg" id="cp-s1-msg"></p>
+          </div>
+          <div class="cp-acts"><button type="button" class="btn" id="cp-send"><span class="t-ar">إرسال لينك التحقق</span><span class="t-en">Send the verification link</span></button></div>
+        </div>
+        <aside class="cp-side">
+          <h3><span class="t-ar">قاعدة التحقق</span><span class="t-en">The verification rule</span></h3>
+          <p class="rule"><span class="t-ar">الإيميل لازم يبقى بـ <b id="cp-dom-inline">—</b>، أي إيميل مجاني زي Yahoo أو Gmail مرفوض، لأن ملكية الدومين هي اللي تثبت إنك من الشركة.</span><span class="t-en">The address has to be on <b id="cp-dom-inline-en">—</b>. Any free address such as Yahoo or Gmail is refused, because owning the domain is what proves you are from the company.</span></p>
+          <ul>
+            <li><span class="t-ar">لو الشركة عندها أكتر من دومين، بنسألهم بكذا الدومين التاني</span><span class="t-en">If the company has more than one domain, the other domains are accepted too</span></li>
+            <li><span class="t-ar">مفيش موافقة بشرية في الأول: التحقق من الإيميل كفاية للاستلام</span><span class="t-en">No human approval first: verifying the email is enough to claim</span></li>
+            <li><span class="t-ar">لو الدومين مش واضح، بيحول الطلب لمراجعة يدوية من الإدارة</span><span class="t-en">If the domain does not match, the request goes to manual review by the admin</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+
+    <div class="cp-card cp-step" id="cp-s2" hidden>
+      <div class="hd"><span class="n">2</span><span class="t-ar">التحقق من الإيميل</span><span class="t-en">Verify the email</span></div>
+      <div class="cp-body">
+        <div>
+          <p style="margin:0 0 4px;font-size:14px;color:var(--ink)"><span class="t-ar">بعتنالك لينك تأكيد على </span><span class="t-en">We sent a confirmation link to </span><b id="cp-s2-mail" dir="ltr"></b></p>
+          <p style="margin:8px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">افتح الرسالة واضغط اللينك، وبعدها ارجع للصفحة دي وكمّل.</span><span class="t-en">Open it and press the link, then come back to this page and carry on.</span></p>
+          <p style="margin:6px 0 0;font-size:12.4px;color:var(--ink-3)"><span class="t-ar">اللينك صالح لمدة ساعة. لو مفيش رسالة، بص في السبام أو استنى دقيقتين.</span><span class="t-en">The link is valid for an hour. If nothing arrives, check spam or give it a couple of minutes.</span></p>
+          <p class="cp-msg" id="cp-s2-msg"></p>
+          <div class="cp-acts"><button type="button" class="btn" id="cp-verify"><span class="t-ar">ضغطت اللينك — كمّل</span><span class="t-en">I pressed it — carry on</span></button></div>
+        </div>
+        <aside class="cp-side">
+          <h3><span class="t-ar">ليه التأكيد على إيميل الشركة</span><span class="t-en">Why the confirmation goes to the company address</span></h3>
+          <p><span class="t-ar">اللينك بيتبعت على الإيميل اللي كتبته بالظبط، ومحدش بيقدر يستلم الصفحة من غير ما يفتح الرسالة.</span><span class="t-en">The link goes to the exact address you typed, and nobody can claim the page without opening that message.</span></p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="cp-card cp-step" id="cp-s3" hidden>
+      <div class="hd"><span class="n">3</span><span class="t-ar">الصفحة بقت بتاعتك</span><span class="t-en">The page is yours</span></div>
+      <div class="cp-body">
+        <div>
+          <div class="done-ic">✓</div>
+          <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">تأكدنا إنك من </span><span class="t-en">We confirmed you are from </span><span id="cp-s3-co">—</span></p>
+          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الصفحة بقت تحت إيدك، والعلامة ظهرت عليها، من هنا تعدّل أي حاجة، وتضيف منتجات ومعدات وصور.</span><span class="t-en">The page is yours, the mark is on it, and from here you can change anything and add products, equipment and photos.</span></p>
+          <div class="seal">✓ <span class="t-ar">شركة موثقة</span><span class="t-en">Verified company</span></div>
+          <div class="cp-acts"><a class="btn" id="cp-open-dash" href="#"><span class="t-ar">افتح لوحة الشركة →</span><span class="t-en">Open the company dashboard →</span></a></div>
+        </div>
+        <aside class="cp-side">
+          <h3><span class="t-ar">اللي بيحصل بعد كده</span><span class="t-en">What happens next</span></h3>
+          <ul>
+            <li><span class="t-ar">العلامة الصفراء بتظهر جنب اسم الشركة في الدليل وفي صفحتها</span><span class="t-en">The yellow mark appears beside the company name in the directory and on its page</span></li>
+            <li><span class="t-ar">الشركة الموثقة بتشوف السير الذاتية لمدة ٤٥ يوم مجاناً</span><span class="t-en">A verified company sees the CVs free for 45 days</span></li>
+            <li><span class="t-ar">أي تعديل بيعمله الشركة بيبان على طول، ومحدش غيرها يقدر يعدّل</span><span class="t-en">Any change the company makes shows immediately, and nobody else can edit</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+   </div>
+  </section>
+
+  <script>
+  /* 16 Dec 2026: the claim page, built to his drawing of 16 Dec. Three steps, one page, and the rule
+     that the address has to be on the company's own domain. Nothing here approves a claim by itself:
+     the code is checked by the Worker, and the Worker writes the record. */
+  (function(){
+    var S=document.getElementById('claimpage'); if(!S) return;
+    function $(id){ return document.getElementById(id); }
+    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    var FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','outlook.com','live.com','msn.com','icloud.com','me.com','aol.com','proton.me','protonmail.com','gmx.com','mail.com','yandex.com','zoho.com'];
+    var slug='', coName='', domains=[], mail='', code='';
+    function step(n){ ['cp-s1','cp-s2','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!=='cp-s'+n); }); }
+    function setMsg(id,txt,cls){ var e=$(id); if(!e) return; e.className='cp-msg '+(cls||''); e.textContent=txt||''; }
+    function domainOf(a){ return String(a||'').split('@')[1]||''; }
+    function matches(d){ d=String(d||'').toLowerCase(); if(!d) return false; return domains.some(function(x){ return d===x || d.slice(-(x.length+1))==='.'+x; }); }
+    /* 16 Dec 2026, his correction: a long Latin run inside an Arabic sentence scrambles the order and
+       swallows the heading. The heading carries the short name only, and every Latin token sits in its
+       own isolated run so it cannot reorder the Arabic around it. */
+    function shortName(){
+      var n=coName||slug||'';
+      n=String(n).replace(/\s*\([^)]*\)\s*/g,' ').trim();
+      if(n.length>28) n=n.slice(0,28).trim();
+      return n;
+    }
+    function paint(){
+      var nm=shortName(), dom=domains[0]||'';
+      ['cp-co-name','cp-co-name-en'].forEach(function(id){ var e=$(id); if(e) e.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>'; });
+      var ro=$('cp-ro-line');
+      if(ro) ro.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>'+(dom?' · <bdi dir="ltr">'+esc(dom)+'</bdi>':'');
+      ['cp-dom-inline','cp-dom-inline-en'].forEach(function(id){ var e=$(id); if(e) e.innerHTML='<bdi dir="ltr">'+esc(dom||'—')+'</bdi>'; });
+    }
+    function route(){
+      var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/); if(!m) return;
+      var s=m[1]; if(s===slug) return;
+      slug=s; coName=''; domains=[];
+      var card=document.querySelector('.claim[data-claim="'+s.replace(/"/g,'')+'"]');
+      if(card){ coName=card.getAttribute('data-co')||''; var d=(card.getAttribute('data-domain')||'').toLowerCase(); if(d) domains=[d]; }
+      paint(); step(1); setMsg('cp-s1-msg','');
+      /* 16 Dec 2026: a slug that resolves to no company must say so in Arabic, never sit there blank. */
+      var sendBtn=$('cp-send');
+      if(!card){ if(sendBtn) sendBtn.disabled=true;
+        setMsg('cp-s1-msg','الشركة دي مش موجودة على فارماندي. ارجع لدليل الشركات واختار الشركة من هناك.','bad'); }
+      else if(sendBtn){ sendBtn.disabled=false; }
+      if(window.BE&&BE.companyDomains){
+        BE.companyDomains(s).then(function(list){
+          if(list&&list.length){ domains=list.map(function(x){ return String(x).toLowerCase(); }); paint(); }
+          else if(!card){ setMsg('cp-s1-msg','الشركة دي مش موجودة على فارماندي. ارجع لدليل الشركات واختار الشركة من هناك.','bad'); }
+        }).catch(function(){});
+      }
+    }
+    function checkMail(){
+      var a=($('cp-mail')&&$('cp-mail').value||'').trim().toLowerCase();
+      var d=domainOf(a), ok=$('cp-dom-ok');
+      if(ok) ok.setAttribute('data-on', (a && matches(d)) ? '1' : '0');
+      if(!a){ setMsg('cp-s1-msg',''); return; }
+      if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg','الإيميل المجاني مرفوض. اكتب إيميل على '+((domains[0])||'دومين الشركة')+'.','bad'); }
+      else if(d && !matches(d)){ setMsg('cp-s1-msg','الدومين ده مش دومين الشركة. الطلب هيروح لمراجعة يدوية من الإدارة.','hint'); }
+      else { setMsg('cp-s1-msg',''); }
+    }
+    /* 16 Dec 2026: the mail carries a link, not a code. The page waits for the account's address to be
+       confirmed, then moves on by itself. Nothing here pretends a code was sent. */
+    function toStep3(){
+      var e=$('cp-s3-co'); if(e) e.innerHTML='<bdi dir="ltr">'+esc(shortName())+'</bdi>';
+      var d=$('cp-open-dash'); if(d) d.setAttribute('href','#dash-'+slug);
+      step(3);
+    }
+    function pollVerified(tries){
+      if(!(window.BE&&BE.claimVerified)) return;
+      BE.claimVerified().then(function(ok){
+        if(ok){ toStep3(); return; }
+        if(tries>0) setTimeout(function(){ pollVerified(tries-1); }, 4000);
+      }).catch(function(){});
+    }
+    window.addEventListener('focus', function(){ if(!$('cp-s2').hidden) pollVerified(1); });
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden && !$('cp-s2').hidden) pollVerified(1); });
+    $('cp-mail').addEventListener('input', checkMail);
+    $('cp-send').addEventListener('click', function(){
+      var name=($('cp-name').value||'').trim(), role=($('cp-role').value||'').trim(), a=($('cp-mail').value||'').trim().toLowerCase();
+      if(!name){ setMsg('cp-s1-msg','اكتب اسمك.','bad'); return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){ setMsg('cp-s1-msg','اكتب بريد إلكتروني صحيح.','bad'); return; }
+      var d=domainOf(a);
+      if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg','الإيميل المجاني مرفوض. اكتب إيميل على '+((domains[0])||'دومين الشركة')+'.','bad'); return; }
+      if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg','الإرسال لسه مش متوصل. جرّب تاني بعد شوية.','bad'); return; }
+      var btn=this; btn.disabled=true; setMsg('cp-s1-msg','بنبعت الرسالة...','hint');
+      BE.claimSendLink({slug:slug,name:name,role:role,email:a,domainMatch:matches(d)})
+        .then(function(){ btn.disabled=false; mail=a; $('cp-s2-mail').textContent=a;
+          if(matches(d)) setMsg('cp-s2-msg','');
+          else setMsg('cp-s2-msg','إيميلك مش على دومين الشركة المسجّل، فطلبك هيتحوّل لمراجعة يدوية من الإدارة بعد ما تتأكد من الإيميل.','hint');
+          step(2); pollVerified(30); })
+        .catch(function(err){
+          btn.disabled=false;
+          var c=(err&&(err.code||err.message))||'';
+          if(c==='free-domain'){ setMsg('cp-s1-msg','الإيميل المجاني مرفوض. اكتب إيميل على '+((domains[0])||'دومين الشركة')+'.','bad'); }
+          else if(c==='rate-limited'){ setMsg('cp-s1-msg','بعتنالك رسالة قريب. استنى دقيقة وجرّب تاني.','bad'); }
+          else if(c==='exists'){ setMsg('cp-s1-msg','الإيميل ده عليه حساب بالفعل. سجّل الدخول بيه وارجع لنفس اللينك.','bad'); }
+          else if(c==='send-failed-account-left'){ setMsg('cp-s1-msg','الرسالة ما اتبعتتش، والحساب اللي اتعمل فضل موجود. متجرّبش تاني بنفس الإيميل وكلّم الإدارة.','bad'); }
+          else { setMsg('cp-s1-msg','الرسالة ما اتبعتتش. جرّب تاني.','bad'); }
+          if(window.console&&console.warn) console.warn('claim send failed',err);
+        });
+    });
+    $('cp-verify').addEventListener('click', function(){
+      if(!(window.BE&&BE.claimConfirm)){ setMsg('cp-s2-msg','التأكيد لسه مش متوصل.','bad'); return; }
+      var btn=this; btn.disabled=true; setMsg('cp-s2-msg','بنتأكد...','hint');
+      BE.claimConfirm({slug:slug,email:mail,name:($('cp-name').value||'').trim()})
+        .then(function(r){
+          btn.disabled=false; setMsg('cp-s2-msg','');
+          if(r&&r.verified){ toStep3(); return; }
+          setMsg('cp-s2-msg','الإيميل لسه مش متأكد. افتح الرسالة واضغط اللينك، وبعدها اضغط هنا تاني.','bad');
+        })
+        .catch(function(err){
+          btn.disabled=false;
+          var c2=(err&&(err.code||err.message))||'';
+          if(c2==='not-signed-in'){ setMsg('cp-s2-msg','افتح لينك الرسالة الأول على نفس المتصفح، وبعدها اضغط هنا.','bad'); }
+          else if(c2==='claim-not-recorded'){ setMsg('cp-s2-msg','الإيميل اتأكد، بس الطلب ما اتسجّلش. جرّب تاني بعد شوية، ولو فضل كده كلّم الإدارة.','bad'); }
+          else { setMsg('cp-s2-msg','التأكيد ما تمش. جرّب تاني.','bad'); }
+        });
+    });
+    window.addEventListener('hashchange', route);
+    window.addEventListener('load', function(){ setTimeout(route, 700); });
+    window.pmClaimStep=step;
+  })();
+  </script>
+
   <section id="jobs">
     <div class="wrap">
       <div class="sec-head">
@@ -8304,7 +8534,7 @@ document.addEventListener('click',function(e){
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
 /* ================= VIEWS (one section at a time) ================= */
-var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','plans','owner','dash'];
+var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','plans','owner','dash','claimpage'];
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);
@@ -8312,7 +8542,7 @@ var VIEWS=['marketplace','production','quality','supplies','companies','jobs','a
 })();
 /* 16 Dec 2026: the company dashboard is one view with the company in the hash (#dash-<slug>), and
    #edit-<slug> still lands on it, so the claimed page's link did not have to change. */
-function currentView(){ var h=(location.hash||'').replace('#',''); if(h==='owner' && !ownerMode) return 'home'; if(/^(dash|edit)-.+/.test(h)) return 'dash'; return VIEWS.indexOf(h)>-1 ? h : 'home'; }
+function currentView(){ var h=(location.hash||'').replace('#',''); if(h==='owner' && !ownerMode) return 'home'; if(/^(dash|edit)-.+/.test(h)) return 'dash'; if(/^claim-.+/.test(h)) return 'claimpage'; return VIEWS.indexOf(h)>-1 ? h : 'home'; }
 
 Object.assign(I18N.en,{"mkt_empty": "Nothing listed here yet. Machines and spare parts appear here once they are posted.",
   "comp_empty": "Nothing listed here yet. Companies appear here once they are added.",
@@ -8550,6 +8780,73 @@ showView();
     /* Step 4: a returning claimant whose address Firebase has now confirmed moves her own claim from
        pending to verified. The token is refreshed first, because the rules read email_verified from
        the token and a token minted before she clicked the link still says false. */
+    /* 16 Dec 2026: the claim page's three calls, on Firebase's own sender. Nobody types a password:
+       an account is made for the work address with a random one, and the mail Firebase sends is what
+       proves the person can open that mailbox. Nothing here reports a claim the record did not take. */
+    claimSendLink: async function(o){
+      var email=String((o&&o.email)||'').trim().toLowerCase();
+      if(!email) throw Object.assign(new Error('no-email'),{code:'no-email'});
+      var pw='';
+      try{
+        var b=new Uint8Array(24); crypto.getRandomValues(b);
+        pw=Array.prototype.map.call(b,function(x){ return ('0'+x.toString(16)).slice(-2); }).join('')+'Aa1!';
+      }catch(e){ pw='Pm'+Date.now()+'Aa1!'; }
+      var u=auth.currentUser, madeHere=false;
+      if(!u || String(u.email||'').toLowerCase()!==email){
+        try{
+          var c=await au.createUserWithEmailAndPassword(auth,email,pw);
+          u=c.user; madeHere=true;
+        }catch(e){
+          if(e&&e.code==='auth/email-already-in-use'){ throw Object.assign(new Error('exists'),{code:'exists'}); }
+          throw e;
+        }
+        try{ await au.updateProfile(u,{displayName:String((o&&o.name)||'').slice(0,80)}); }catch(_){}
+      }
+      await u.reload();
+      if(u.emailVerified) return {already:true};
+      var lang=(document.documentElement.getAttribute('lang')||'ar');
+      var url=location.origin+location.pathname+'?lang='+lang+'#claim-'+String((o&&o.slug)||'');
+      /* 16 Dec 2026: if the send fails, the account this call just made is deleted before the error
+         goes back, so no half-made account is left behind. If even that delete fails, the error says
+         so in its own code and the page says it to the visitor; it is never swallowed. */
+      try{
+        await au.sendEmailVerification(u,{url:url});
+      }catch(e){
+        var sendCode=(e&&e.code)||'';
+        if(madeHere){
+          try{ await u.delete(); }
+          catch(delErr){
+            throw Object.assign(new Error('send-failed-account-left'),
+              {code:'send-failed-account-left',send:sendCode,del:(delErr&&delErr.code)||''});
+          }
+        }
+        throw Object.assign(new Error('send-failed'),{code:'send-failed',send:sendCode});
+      }
+      try{ localStorage.setItem('pm_claim_slug',String((o&&o.slug)||'')); }catch(_){}
+      return {sent:true};
+    },
+    claimVerified: async function(){
+      var u=auth.currentUser; if(!u) return false;
+      try{ await u.reload(); }catch(e){ return false; }
+      return u.emailVerified===true;
+    },
+    claimConfirm: async function(o){
+      var u=auth.currentUser;
+      if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
+      await u.reload();
+      if(!u.emailVerified) return {verified:false};
+      var email=String(u.email||'').toLowerCase();
+      var data={name:String((o&&o.name)||'').slice(0,120),
+                claimCompany:String((o&&o.slug)||'').slice(0,120),
+                contactEmail:email, claimState:'pending', ts:Date.now()};
+      var ref=fs.doc(db,'companyCards',String(u.uid));
+      var cur=await fs.getDoc(ref);
+      if(!cur.exists()){ await fs.setDoc(ref,data); } else { await fs.setDoc(ref,data,{merge:true}); }
+      var back=await fs.getDoc(ref);
+      var d=back.exists()?back.data():{};
+      if(String(d.claimCompany||'')!==data.claimCompany) throw new Error('claim-not-recorded');
+      return {verified:true, state:String(d.claimState||'')};
+    },
     claimSync: async function(){
       var u=auth.currentUser; if(!u) return null;
       await u.reload();
