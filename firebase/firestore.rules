@@ -495,6 +495,39 @@ service cloud.firestore {
         && (!('verified' in d) || d.verified is bool)
         && (!('badge' in d) || d.badge in ['blue', 'yellow']);
     }
+    // 16 Dec 2026, layer 1 of real editing. One document per company page, written only by the
+    // company that has been approved for that page and by nobody else.
+    // "Approved" is the admin's blue badge on companies/{slug}: that document is admin-only (see the
+    // /companies block above), so an approval cannot be forged by a company. On top of that the writer
+    // must be signed in with a verified address and must hold the claim for that same slug on their own
+    // companyCards/{uid}. badge, verified and claimState are not in the allowed key list, so a company
+    // cannot write its own badge, its own verified flag or its own claim state through this path.
+    function ownsCompanyPage(slug) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/companies/$(slug))
+        && get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.claimCompany == slug;
+    }
+    function okProfile(d) {
+      return d.keys().hasOnly(['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn',
+                               'phone','email','site','founded','size','products','equipment','photos',
+                               'updatedAt','updatedBy'])
+        && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
+        && (!('nameAr' in d) || d.nameAr is string) && (!('nameEn' in d) || d.nameEn is string)
+        && (!('oneLineAr' in d) || d.oneLineAr is string) && (!('oneLineEn' in d) || d.oneLineEn is string)
+        && (!('addressAr' in d) || d.addressAr is string) && (!('addressEn' in d) || d.addressEn is string)
+        && (!('email' in d) || d.email is string) && (!('site' in d) || d.site is string)
+        && (!('founded' in d) || d.founded is string) && (!('size' in d) || d.size is string)
+        && (!('phone' in d) || d.phone is list) && (!('products' in d) || d.products is list)
+        && (!('equipment' in d) || d.equipment is list) && (!('photos' in d) || d.photos is list)
+        && (!('updatedAt' in d) || d.updatedAt is int)
+        && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
+    }
+    match /companyProfiles/{slug} {
+      allow read: if true;
+      allow create, update: if ownsCompanyPage(slug) && okProfile(request.resource.data);
+      allow delete: if isAdmin();
+    }
     match /companies/{key} {
       allow read: if true;
       allow create: if isAdmin()
