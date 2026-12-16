@@ -57,6 +57,15 @@ if [ -d "$SITE_DIR" ]; then
     cp "$SITE_DIR/$f" "$WT/$f"
   done
 fi
+# 16 Dec 2026: the generated company pages live in dist/, and this script shipped site/ only, so the
+# 160 pages needed a second commit after the deploy. Ship the build's generated pages too, so a
+# generated file cannot be left behind again.
+DIST_DIR="$REPO_ROOT/dist"
+if [ -d "$DIST_DIR/co" ]; then
+  ( cd "$DIST_DIR" && find co -type f | sed 's|^|./|' ) | while read -r f; do
+    mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
+  done
+fi
 MISSING=""
 for ref in $(grep -oE '(src|href)="[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png|svg|ico)"' index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
   case "$ref" in http*|//*) continue ;; esac
@@ -68,6 +77,7 @@ if [ -n "$MISSING" ]; then
 fi
 git add index.html
 if [ -n "$ASSETS" ]; then git add -- $ASSETS; fi
+if [ -d "$DIST_DIR/co" ]; then git add -- co; fi
 git -c user.name=pharmandi-bot -c user.email=bot@pharmandi.com commit -q -m "$MSG"
 git log --oneline -1
 git push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" HEAD:gh-pages
