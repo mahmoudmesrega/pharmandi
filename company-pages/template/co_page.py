@@ -42,6 +42,13 @@ EXTRA_CSS = r"""
 .signup-line a{color:var(--teal);font-weight:600}
 .chip.role{background:#f2f3fb;border-color:#dfe0f4;color:#3d3f8f;font-weight:600}
 .hero-photo figcaption:empty{display:none}
+.pbadge{display:none}
+.pbadge.vseal{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:-3px;margin-inline-start:9px}
+.pbadge.vseal svg{width:22px;height:22px;display:block}
+.pbadge.vseal path:first-child{fill:currentColor}
+.pbadge.vseal .ck{fill:none;stroke:#231704;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pbadge.vseal.vb{color:#f2b705}
+.pbadge.vseal.vbl{color:#2c3190}
 .hero-card.solo{grid-template-columns:1fr}
 .hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
 .hero-card.solo .logo-tile{margin-inline:auto}
@@ -80,11 +87,17 @@ def esc(s):
 
 
 def badge_html(rec):
-    """The verified seal. It is the outcome of a claim, so it draws only on a claimed page."""
-    if rec.get("badge") == "verified" and not rec.get("claimed"):
-        raise SystemExit("refusing to render: record %r asks for the badge without a claim; the badge is "
-                         "the outcome of a claim" % rec.get("slug"))
-    return B.vchip_both("y") if rec.get("claimed") else ""
+    """The badge slot. The badge is the outcome of a claim: an admin writes it into the company's own
+    document and this page reads it live - the same single field the card reads - so nothing is drawn at
+    build time and a record can never grant one."""
+    if rec.get("badge"):
+        raise SystemExit("refusing to render: record %r carries a badge; the badge comes from the claim "
+                         "document, never from the record" % rec.get("slug"))
+    slug = rec.get("slug") or ""
+    if not slug:
+        return ""
+    return f'<span class="pbadge" data-key="{esc(slug)}"></span>'
+
 
 
 def state_block(rec):
@@ -214,6 +227,37 @@ def facts(rec):
     return f"""
 <div class="wrap"><div class="facts">{items}</div>
 {claimline}</div>"""
+
+
+BADGE_JS = """<script>
+/* 16 Dec 2026: the badge on this page. It reads the company's own document - the one field the card
+   reads - so the page and the card cannot disagree: yellow if present, otherwise blue, otherwise
+   nothing. Read-only and public; nothing on this page can write it. */
+(function(){
+  var el=document.querySelector('.pbadge[data-key]'); if(!el) return;
+  var key=el.getAttribute('data-key'); if(!key) return;
+  var url='https://firestore.googleapis.com/v1/projects/pharmandi/databases/(default)/documents/companies/'
+        + encodeURIComponent(key) + '?key=AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
+  function paint(t){
+    if(t!=='blue' && t!=='yellow') return;
+    var ar=document.documentElement.lang==='ar';
+    var tip=(ar?'\u0634\u0631\u0643\u0629 \u0645\u0648\u062b\u0642\u0629':'Verified company')+' \u00b7 '
+          + (t==='yellow' ? (ar?'\u0634\u0627\u0631\u0629 \u0630\u0647\u0628\u064a\u0629':'Gold badge') : (ar?'\u0634\u0627\u0631\u0629 \u0632\u0631\u0642\u0627\u0621':'Blue badge'));
+    el.className='pbadge vseal '+(t==='yellow'?'vb':'vbl');
+    el.setAttribute('title',tip); el.setAttribute('aria-label',tip); el.setAttribute('role','img');
+    el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
+  }
+  try{
+    fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d || !d.fields) return;
+      var f=d.fields, b=f.badge && f.badge.stringValue;
+      if(b!=='blue' && b!=='yellow') b=(f.verified && f.verified.booleanValue)?'yellow':'';
+      paint(b);
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+"""
 
 
 def _paras(v):
@@ -467,7 +511,7 @@ def render(rec):
 </main>
 </div>
 {B.footer(footer_rec)}
-</body>
+{BADGE_JS}</body>
 </html>
 """
 

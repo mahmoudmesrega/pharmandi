@@ -3737,6 +3737,13 @@ var companyTiers={};        /* name key -> 'blue' | 'yellow' */
 var userAds=[]; var adSeq=1;
 var removedSeed={}; // keys like 'market-0','job-2'
 function normCo(s){ return (s||'').trim().toLowerCase(); }
+/* 16 Dec 2026: the badge document is keyed by the page slug - the same key the card's own claim
+   button carries in data-claim, and the same key a company page reads. One document, three readers. */
+function coKey(name){
+  var b=document.querySelector('.claim[data-co="'+String(name||'').replace(/"/g,'')+'"]');
+  var sl=b&&b.getAttribute('data-claim');
+  return sl||normCo(name);
+}
 function isVerified(name){ return !!verifiedCompanies[normCo(name)]; }
 /* 16 Dec 2026: which badge a company carries. Empty means none; a company in the list whose tier
    was never written reads as blue, which is what the old boolean was saying. */
@@ -5180,7 +5187,7 @@ async function grantBadge(name){
   // The badge is a document in the companies collection, written by the admin only (the rules
   // refuse anyone else). It is what every visitor's page reads, so this is not a local flag.
   try{
-    if(BE) await BE.setBadge(normCo(name), name, 'blue');
+    if(BE) await BE.setBadge(coKey(name), name, 'blue');
     // the badge is the verification (his rule, 12 Dec): the account row says the same thing, because
     // the CV rules read accounts/<uid>.verified and nothing else.
     var _u=CO_UID[normCo(name)];
@@ -5193,7 +5200,7 @@ async function grantBadge(name){
 }
 async function removeBadge(name){
   try{
-    if(BE) await BE.unverify(normCo(name), name);
+    if(BE) await BE.unverify(coKey(name), name);
     var _u2=CO_UID[normCo(name)];
     if(_u2 && BE.setAcctVerified){ try{ await BE.setAcctVerified(_u2,false); if(CO_ACCT[_u2]) CO_ACCT[_u2].verified=false; }catch(e){ pmWarn('marking the account unverified',e); } }
     delete verifiedCompanies[normCo(name)]; delete companyTiers[normCo(name)];
@@ -5208,8 +5215,8 @@ async function toggleGold(name){
   var k=normCo(name), cur=badgeTier(name);
   if(!cur){ pmSay('الشارة الزرقاء الأول، وبعدها الذهبية.'); return; }
   try{
-    if(cur==='yellow'){ await BE.setBadge(k,name,'blue'); companyTiers[k]='blue'; }
-    else { await BE.setBadge(k,name,'yellow'); companyTiers[k]='yellow'; }
+    if(cur==='yellow'){ await BE.setBadge(coKey(name),name,'blue'); companyTiers[k]='blue'; }
+    else { await BE.setBadge(coKey(name),name,'yellow'); companyTiers[k]='yellow'; }
     renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
     if(window.pmPaintSeals) window.pmPaintSeals();
     pmSay(cur==='yellow' ? ('رجعت الشارة الزرقاء لـ '+name) : ('الشارة الذهبية بقت على '+name));
