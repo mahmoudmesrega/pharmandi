@@ -22,6 +22,9 @@ import build as B
 T = B.T
 ICON = B.ICON
 
+# 16 Dec 2026: set by --site. A preview page says so and carries noindex; a page on the site does not.
+SITE = False
+
 EXTRA_CSS = r"""
 .logo-tile.dark{background:#1d2145;border-color:#1d2145}
 .logo-tile.dark img{filter:none}
@@ -386,7 +389,7 @@ def sources(rec):
                     f'<a href="{s["url"]}" target="_blank" rel="noopener">{esc(s["url"])}</a></li>' for s in src)
     return f"""
 <section class="blk"><div class="wrap"><div class="sources">
-  <h3>{T("مصادر البيانات — تُحذف من الصفحة قبل نشرها", "Data sources — removed from the page before it is published")}</h3>
+  <h3>{T("مصادر البيانات", "Data sources") if SITE else T("مصادر البيانات — تُحذف من الصفحة قبل نشرها", "Data sources — removed from the page before it is published")}</h3>
   <ul>{items}</ul>
 </div></div></section>"""
 
@@ -401,7 +404,7 @@ def render(rec):
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{esc(title)}</title>
-<meta name="robots" content="noindex,nofollow" />
+{"" if SITE else '<meta name="robots" content="noindex,nofollow" />'}
 <style>{B.CSS}{EXTRA_CSS}</style>
 </head>
 <body class="ar">
@@ -461,7 +464,12 @@ if __name__ == "__main__":
     outdir = arg("--out", here)
     prefix = arg("--prefix", "co-")
     suffix = arg("--suffix", "")
+    report = arg("--report", "")
+    if "--site" in args:
+        SITE = True
+        B.SITE = True
     os.makedirs(outdir, exist_ok=True)
+    rows = []
     for fn in sorted(os.listdir(recdir)):
         if not fn.endswith(".json"):
             continue
@@ -469,4 +477,10 @@ if __name__ == "__main__":
         out = os.path.join(outdir, prefix + rec["slug"] + suffix + ".html")
         open(out, "w", encoding="utf-8").write(render(rec))
         have, miss = block_report(rec)
+        rows.append({"slug": rec["slug"], "name": rec.get("name_en") or rec["slug"],
+                     "blocks": len(have), "have": have, "missing": miss})
         print(f'{rec["slug"]:8} -> {os.path.basename(out):18} blocks: {len(have):2}  missing: {", ".join(miss) or "none"}')
+    if report:
+        json.dump(rows, open(report, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        thin = [r for r in rows if r["blocks"] < 3]
+        print(f'\n{len(rows)} pages, {len(thin)} with fewer than three real blocks')

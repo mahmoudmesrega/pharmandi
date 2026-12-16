@@ -255,13 +255,18 @@ def nav_html():
 
 CSS = CSS + CHIP_CSS
 
+# 16 Dec 2026: the site build turns this on. The preview banner says the page is not published, which is
+# true of a preview and false of a page on pharmandi.com, so the same template serves both.
+SITE = False
+
 def header(d):
     mnav = "".join(f'<a href="#">{T(ar, en)}</a>' for ar, en, _ in NAV)
-    return f"""
+    banner = "" if SITE else """
 <div class="pv"><div class="wrap">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
   <span>{T('<b>معاينة</b> — صفحة شركة تجريبية أُنشئت من بيانات الشركة الرسمية. لم تُنشر على الموقع ولم تُرسل لأي شركة.', PV_EN)}</span>
-</div></div>
+</div></div>"""
+    return f"""{banner}
 <header class="top"><div class="wrap">
   <div class="hrow">
     <a class="brand" href="#"><img src="assets/mark-gear-p-66.png" alt="" width="44" height="40" /><b>Pharma<span>ndi</span></b></a>

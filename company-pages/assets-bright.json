@@ -1,0 +1,870 @@
+{
+"http://psiltd.com/wp-content/uploads/2023/08/new-resized-1.jpg": {
+"mean": 0.7784,
+"white": 0.0017,
+"px": 1728
+},
+"http://psiltd.com/wp-content/uploads/2023/09/cropped-logoxxzzz-180x180.png": {
+"mean": 0.9983,
+"white": 1.0,
+"px": 4096
+},
+"http://www.jepharm.ps/wp-content/uploads/2026/03/AR-banner-2026-scaled.jpg": {
+"mean": 0.2971,
+"white": 0.0,
+"px": 1280
+},
+"http://www.nerhadou.com/wp-content/uploads/2014/02/logo.png": {
+"mean": 1.0,
+"white": 1.0,
+"px": 1216
+},
+"http://www.nerhadou.com/wp-content/uploads/2014/07/fullscreen-slide-5-2.png": {
+"mean": 0.9984,
+"white": 0.9873,
+"px": 2432
+},
+"http://www.omanpharma.com/wp-content/themes/omanpharma/images/logo.png": {
+"mean": 0.9036,
+"white": 0.679,
+"px": 1536
+},
+"http://www.omanpharma.com/wp-content/themes/omanpharma/images/slide_01.jpg": {
+"mean": 0.7784,
+"white": 0.0,
+"px": 1600
+},
+"http://www.shouguangpharm.com/Html/images/logo.png": {
+"mean": 0.9101,
+"white": 0.7412,
+"px": 1472
+},
+"http://www.shouguangpharm.com/Html/images/resource/about-11.jpg": {
+"mean": 0.5255,
+"white": 0.0,
+"px": 3904
+},
+"https://07.cdn.stada.com/media/fqzd2poh/20261125_press-release_stada_betta_ensartinib_1920x350.jpg?format=webp": {
+"mean": 0.7209,
+"white": 0.0,
+"px": 768
+},
+"https://07.cdn.stada.com/media/l1qpuqs1/stada_logo_white.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://a.storyblok.com/f/242085/212x24/3f1e0f2179/claim.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://adwia.com/assets/img/logo.png": {
+"mean": 1.0,
+"white": 1.0,
+"px": 1600
+},
+"https://ajapharma.com/wp-content/themes/aja/images/logo.png": {
+"mean": 0.8327,
+"white": 0.0352,
+"px": 1792
+},
+"https://ajapharma.com/wp-content/uploads/slider3/AJAVideo-Website-ezgifcom-video-to-gif-converter.gif": {
+"mean": 0.7723,
+"white": 0.7222,
+"px": 2304
+},
+"https://ammanpharma.com/apple-touch-icon.png": {
+"mean": 0.804,
+"white": 0.7102,
+"px": 4096
+},
+"https://apexpharmaeg.com/wp-content/uploads/2020/12/Group-25050.png": {
+"mean": 0.8866,
+"white": 0.5651,
+"px": 1152
+},
+"https://apexpharmaeg.com/wp-content/uploads/2023/03/18-march-banner.jpg": {
+"mean": 0.875,
+"white": 0.4392,
+"px": 1728
+},
+"https://arabio.com/wp-content/uploads/2023/05/Arabio-Logo-Saudia-Arabia.png": {
+"mean": 0.8081,
+"white": 0.4655,
+"px": 1536
+},
+"https://bnp.fra1.cdn.digitaloceanspaces.com/sabaa/uploads/1686adce-b5e7-4df0-aa58-7b3c33f785c4-lavender-pharma-lab-still-life.png": {
+"mean": 0.747,
+"white": 0.0011,
+"px": 2624
+},
+"https://bsg-i.nbxc.com/company/65/50bb64a72d6c24997f950cff16ebb4.jpg@95Q.webp": {
+"mean": 0.8135,
+"white": 0.5821,
+"px": 3008
+},
+"https://cadmach.com/wp-content/uploads/CadmachPlant-homepage1.jpg": {
+"mean": 0.4065,
+"white": 0.0236,
+"px": 2752
+},
+"https://cadmach.com/wp-content/uploads/logo-1.png": {
+"mean": 0.8948,
+"white": 0.6315,
+"px": 1536
+},
+"https://cdn-ildeidb.nitrocdn.com/JHwaSwJbVgZcVEnKQgoRXRbbbgkPIcfY/assets/images/optimized/rev-12332ad/augpharma.com/wp-content/uploads/2025/03/logo-1.png": {
+"mean": 0.7757,
+"white": 0.4642,
+"px": 1088
+},
+"https://cdn.gea.com/-/jssmedia/common/logos/gea-logo.svg?mw=85": {
+"err": "UnidentifiedImageError"
+},
+"https://cdn.gea.com/-/jssmedia/stories/circ-recycling-textiles-stylish-circular/circ-textiles-recycling-clothing-pet-banner.jpg?h=1000&amp;amp;iar=0&amp;amp;w=2400&amp;amp;rev=66b60380dc274e298db0e791aef54776&amp;amp;hash=8BBEA7DDD2AEFCE3AAB308EADDFDCBD4&amp;amp;mw=640": {
+"mean": 0.5413,
+"white": 0.0,
+"px": 1728
+},
+"https://cooperpharma.ma/wp-content/uploads/2023/04/LOGO2.png": {
+"mean": 0.8656,
+"white": 0.5529,
+"px": 832
+},
+"https://cooperpharma.ma/wp-content/uploads/2023/04/cp-slide-4.jpg": {
+"mean": 0.7808,
+"white": 0.0022,
+"px": 2752
+},
+"https://deltapharma.eg/wp-content/uploads/2026/02/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://deva.com.tr/assets/eastpharma-logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://deva.com.tr/img/containers/assets/home/tabs/67yil-deneyim-experience.jpg/c3876226247b8ee9d1a7c44bbb5b4f10/67yil-deneyim-experience.webp": {
+"mean": 0.6,
+"white": 0.0527,
+"px": 3264
+},
+"https://eipgp.com/wp-content/uploads/2022/05/Asset-2-8.png": {
+"mean": 0.9096,
+"white": 0.607,
+"px": 1280
+},
+"https://eipgp.com/wp-content/uploads/2024/02/science-experiment-with-plant-new-scaled.jpg": {
+"mean": 0.7429,
+"white": 0.0603,
+"px": 2752
+},
+"https://eipico.com.eg/DataImages/Master/HeaderMasterPage_LogoImageEipico3.png": {
+"mean": 0.5805,
+"white": 0.3575,
+"px": 3648
+},
+"https://en.huahaipharm.com/assets/web/images/logo.png": {
+"mean": 1.0,
+"white": 1.0,
+"px": 896
+},
+"https://en.tofflon.com/storage/uploads/20241108/384abb4fe603c63adea4f8665497bc95.png": {
+"mean": 0.5987,
+"white": 0.2991,
+"px": 896
+},
+"https://en.tofflon.com/storage/uploads/20241127/f1c406069eea0632624b5d8dac5e0540.jpg": {
+"mean": 0.6824,
+"white": 0.0932,
+"px": 1984
+},
+"https://evawebsite.blob.core.windows.net/media/assets/Microsoft_Teams_image_1_b3be05013a.png": {
+"mean": 0.8527,
+"white": 0.7146,
+"px": 2432
+},
+"https://frewitt.com/media/2j3dman5/brandidentitypowder.png": {
+"err": "OSError"
+},
+"https://frewitt.com/media/rplbq4pu/frewitt_blanc.png?format=webp&amp;width=500": {
+"mean": 1.0,
+"white": 1.0,
+"px": 1024
+},
+"https://gansons.com/wp-content/uploads/2026/01/Gansons-Logo-Colour-PNG.png": {
+"mean": 0.7767,
+"white": 0.4728,
+"px": 1728
+},
+"https://imagroup.com/wp-content/uploads/2017/03/IMA-prexima-cover.jpg": {
+"mean": 0.5495,
+"white": 0.0,
+"px": 2304
+},
+"https://imagroup.com/wp-content/uploads/2025/08/IMA-IBERICA_AdobeStock_570364235-1200x630.jpg": {
+"mean": 0.4219,
+"white": 0.0,
+"px": 2176
+},
+"https://imagroup.com/wp-content/uploads/2025/09/LogoIMA_ACTIVE_Division_Descr_RGB-1.png": {
+"mean": 0.8312,
+"white": 0.5443,
+"px": 1152
+},
+"https://imagroup.com/wp-content/uploads/2025/09/LogoIMA_SAFE_Division_Descr_RGB-1.png": {
+"mean": 0.8217,
+"white": 0.5788,
+"px": 1472
+},
+"https://imagroup.com/wp-content/uploads/2026/03/LogoIMASPA_SustainAbility_RGB_OG-1920x1080-1-1200x630.jpg": {
+"mean": 0.8745,
+"white": 0.739,
+"px": 2176
+},
+"https://imagroup.com/wp-content/uploads/2026/12/cover-news-tmc-1.jpg": {
+"mean": 0.6189,
+"white": 0.0,
+"px": 2304
+},
+"https://kahira-pharmaeg.com/Images/KahiraLogo1.png": {
+"mean": 0.6988,
+"white": 0.4763,
+"px": 4096
+},
+"https://kahira-pharmaeg.com/Slider/b96f251c-8d67-4ed1-bc62-2815eeee76c1_[freepicdownloader.com]-3d-vector-light-bulb-target-with-vision-concept-strategic-planning-operational-managem-medium.jpg": {
+"mean": 0.7778,
+"white": 0.3198,
+"px": 2752
+},
+"https://marcyrl.com/assets/marcyrl-logo-light.png": {
+"mean": 0.9864,
+"white": 0.9138,
+"px": 2112
+},
+"https://media.scheukniss.com/scheukniss/logo/default/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://mepaco-pharma.net/assets/images/ORIGINAL-LOGO.png": {
+"mean": 0.7035,
+"white": 0.4279,
+"px": 3136
+},
+"https://mepaco-pharma.net/assets/images/hero-slide-img-2.png": {
+"mean": 0.5742,
+"white": 0.0,
+"px": 3392
+},
+"https://mupeg.com/wp-content/uploads/2021/11/logo-en-60.png": {
+"mean": 0.8889,
+"white": 0.6426,
+"px": 1536
+},
+"https://mymsa-eg.com/assets/images/logo-6.png": {
+"mean": 1.0,
+"white": 1.0,
+"px": 2304
+},
+"https://mymsa-eg.com/dashboard/pic/slider/Left-Side-Final-CFR.png": {
+"mean": 0.726,
+"white": 0.0119,
+"px": 1856
+},
+"https://natoli.com/wp-content/uploads/2025/03/About_Image_1.png": {
+"mean": 0.8201,
+"white": 0.5976,
+"px": 2624
+},
+"https://natoli.com/wp-content/uploads/2025/03/Natoli_White-Logo_Icon_1.png": {
+"mean": 0.9444,
+"white": 0.8767,
+"px": 3008
+},
+"https://octoberpharma.com/assets/october-pharma-logo.png": {
+"mean": 0.8152,
+"white": 0.5215,
+"px": 1536
+},
+"https://orchidiapharma.com/storage/vecteezy-facebook-logo-png-facebook-icon-transparent-png-18930698-1.webp": {
+"mean": 0.8373,
+"white": 0.6782,
+"px": 4096
+},
+"https://pharmaceutical.basf.com/api/imaging/focalarea/1x1/1200x/dam/jcr%3A269abdb8-aab5-3b5c-a1da-6a75fa537cae/0.0_Pharmaceuticals_Header_overall_neu_1600x1200.jpg": {
+"mean": 0.6254,
+"white": 0.0037,
+"px": 4096
+},
+"https://pharmaceutical.basf.com/assets/favicons.v1/apple-touch-icon-57x57.png": {
+"mean": 0.7823,
+"white": 0.7633,
+"px": 3249
+},
+"https://pharmaghreb.com/wp-content/uploads/2025/06/logo-pharmaghreb.png": {
+"mean": 0.8265,
+"white": 0.5485,
+"px": 1216
+},
+"https://pharmaghreb.com/wp-content/uploads/2025/06/slide.png": {
+"mean": 0.7913,
+"white": 0.0096,
+"px": 1984
+},
+"https://public.cms.uhlmann.de/.imaging/focalpoint/Landscape/1920/dam/jcr:eb131efe-7998-49b3-831d-f82024fc2d2f/stage-home-fallback.jpg": {
+"mean": 0.7849,
+"white": 0.0003,
+"px": 3072
+},
+"https://qatarpharma.org/new/wp-content/uploads/2019/07/logo-1.png": {
+"mean": 0.8685,
+"white": 0.5974,
+"px": 1664
+},
+"https://qpi-qa.com/wp-content/uploads/2023/04/logoblue__qatar_pharmaceutical_industries.png": {
+"mean": 0.8002,
+"white": 0.5498,
+"px": 3392
+},
+"https://s3.fette-compacting.com/user_upload/LabToProduction/00_labtoproduction_slider_analyse.jpg": {
+"mean": 0.9301,
+"white": 0.252,
+"px": 2560
+},
+"https://sabaapharma.com/brand/logo-horizontal.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://sdi.industry.gov.iq/assets/images/intro/slide_2.jpeg": {
+"mean": 0.5461,
+"white": 0.0,
+"px": 2752
+},
+"https://sdi.industry.gov.iq/assets/images/logo/logo.png": {
+"mean": 0.884,
+"white": 0.4256,
+"px": 3776
+},
+"https://shababtec.com/storage/2019/05/logo-shababtecpng.png": {
+"mean": 0.7658,
+"white": 0.4658,
+"px": 1344
+},
+"https://sigma-pharm.com/wp-content/themes/sigma-group/assets/img/sigma-logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://sigma-pharm.com/wp-content/uploads/2026/07/hero-slide-1-1024x635.webp": {
+"mean": 0.5253,
+"white": 0.0023,
+"px": 2560
+},
+"https://static.wixstatic.com/media/c7497c_3ab5ff78dfa146e8b9bae7a00ffbc4a5~mv2.png/v1/fill/w_1068,h_669,al_c/c7497c_3ab5ff78dfa146e8b9bae7a00ffbc4a5~mv2.png": {
+"mean": 0.8806,
+"white": 0.7398,
+"px": 2560
+},
+"https://static.wixstatic.com/media/c7497c_bfbf0cf895a0423b9d3e0a11cb351687~mv2.gif": {
+"mean": 0.8055,
+"white": 0.4554,
+"px": 1792
+},
+"https://sudairpharma.com/wp-content/uploads/2026/08/sudair-logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://technoscient.org/wp-content/uploads/2025/11/logo-275x44.png": {
+"mean": 0.7826,
+"white": 0.3281,
+"px": 640
+},
+"https://technoscient.org/wp-content/uploads/slider/cache/f9efda0b2ab7e64ad330dca792b623bc/Slider1.jpg": {
+"mean": 0.5316,
+"white": 0.0268,
+"px": 1792
+},
+"https://www.abdiibrahim.com.tr/content/assets/images/img/abdi-ibrahim-logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.abdiibrahim.com.tr/content/assets/images/slides/1.jpg": {
+"mean": 0.3506,
+"white": 0.0,
+"px": 2048
+},
+"https://www.adcopharma-eg.com/Design/assets/img/banner/logo_ADCO.png": {
+"mean": 0.9584,
+"white": 0.5321,
+"px": 2368
+},
+"https://www.adcopharma-eg.com/Images/Banners/e0b031bb-a138-4075-b7e9-5f5da1ffa7e5.png": {
+"mean": 0.5997,
+"white": 0.0,
+"px": 2752
+},
+"https://www.alfasigma.com/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2026/04/Logo-Enterolactis-classico-264x189.png.webp": {
+"mean": 0.9372,
+"white": 0.8696,
+"px": 2944
+},
+"https://www.alfasigma.com/wp-content/webp-express/webp-images/doc-root/wp-content/uploads/2026/05/ALANNO_1218_FOTO_NICCOLO_BIDDAU-740x640.jpg.webp": {
+"mean": 0.5794,
+"white": 0.0,
+"px": 3520
+},
+"https://www.algorithm-lb.com/build/assets/main-logo-eabYobFY.png": {
+"mean": 0.861,
+"white": 0.4596,
+"px": 768
+},
+"https://www.americares.org/globalassets/logo-color.png": {
+"mean": 0.6632,
+"white": 0.3266,
+"px": 640
+},
+"https://www.amoun.com/wp-content/themes/amoun/assets/images/logo-inverse.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.anchormark.com/wp-content/uploads/2018/11/AnchorMark-logo-new.png": {
+"mean": 0.8302,
+"white": 0.4005,
+"px": 1216
+},
+"https://www.anchormark.com/wp-content/uploads/2019/11/hp-banner-encap-1.jpg": {
+"mean": 0.85,
+"white": 0.4131,
+"px": 4096
+},
+"https://www.angelinipharma.com/images/logo_pharma/angelini_pharma_v3.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.angelinipharma.com/media/njqksgn2/banner-website.jpg?mode=min&amp;amp;width=768&amp;amp;height=432&amp;amp;rnd=134412937575270000": {
+"err": "UnidentifiedImageError"
+},
+"https://www.aurobindo.com/images/banner/banner_6.webp": {
+"mean": 0.4991,
+"white": 0.0006,
+"px": 1664
+},
+"https://www.aurobindo.com/images/footprint1/curateq-logo.webp": {
+"mean": 0.864,
+"white": 0.5908,
+"px": 1024
+},
+"https://www.avalonpharmaceutical.com/avalon_logo_lg.png": {
+"mean": 1.0,
+"white": 1.0,
+"px": 3968
+},
+"https://www.bahrain-pharma.com/wp-content/themes/bahraini-international-medicine-manufacturing-company/assets/images/logo.png": {
+"mean": 0.7406,
+"white": 0.4133,
+"px": 4096
+},
+"https://www.bausch-stroebel.com/images/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.bilimilac.com.tr/public/website/images/social/facebook_icon2.png": {
+"mean": 0.6038,
+"white": 0.3618,
+"px": 4096
+},
+"https://www.borg-pharma.com/wp-content/themes/borg/images/logo.png": {
+"mean": 0.8507,
+"white": 0.6057,
+"px": 1344
+},
+"https://www.bpc.ps/public/assets/img/logo.webp": {
+"mean": 0.8581,
+"white": 0.5909,
+"px": 704
+},
+"https://www.bpc.ps/public/uploads/Slider/732441704618217.jpg": {
+"mean": 0.3155,
+"white": 0.0033,
+"px": 2752
+},
+"https://www.chamunda.in/wp-content/themes/chamunda/images/logo_chamunda.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.chiesi.com/adobe/dynamicmedia/deliver/dm-aid--38d620a9-1f7a-46fe-a628-6de8d4829269/our-purpose-homepage-hero-poster.webp?preferwebp=true&amp;width=1024&amp;quality=85": {
+"mean": 0.2649,
+"white": 0.0022,
+"px": 2304
+},
+"https://www.chiesi.com/content/dam/chiesi-corporate/shared/brand/logo-chiesi.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.cid-pharma.com/wp-content/uploads/2025/04/cidlogo-removebg-preview-85x87.webp": {
+"mean": 0.8429,
+"white": 0.6458,
+"px": 4032
+},
+"https://www.dadgroup.com/wp-content/uploads/2023/11/DAD-Group-Website-investors-page-02-e1710764065931.png": {
+"mean": 0.9663,
+"white": 0.8488,
+"px": 2560
+},
+"https://www.diosna.com/fileadmin/media/neue_Inhalte_sortieren/diosna-vorteig-teaserbild-1000x400px.png": {
+"mean": 0.8408,
+"white": 0.0042,
+"px": 1664
+},
+"https://www.diosna.com/typo3conf/ext/diosna_site_package/Resources/Public/Images/diosna-logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.dompe.com/adobe/dynamicmedia/deliver/dm-aid--72215431-c681-4a31-92e6-8543749bb126/slider-hp-disease-focus.png?quality=85&amp;preferwebp=true": {
+"mean": 0.5211,
+"white": 0.0,
+"px": 3008
+},
+"https://www.dompe.com/etc.clientlibs/dompemaster/clientlibs/clientlib-site/resources/svg/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.esteve.com/rc/img/banner/banner1.png": {
+"mean": 0.3842,
+"white": 0.0011,
+"px": 2624
+},
+"https://www.esteve.com/rc/img/logos/esteve-tagline-white.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.evapharma.com/images/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.exemedpharma.com/img/frontend/brand-logo.png": {
+"mean": 0.8925,
+"white": 0.5202,
+"px": 1088
+},
+"https://www.exemedpharma.com/webroot/files/Media/value/11-banner-image.png": {
+"mean": 0.896,
+"white": 0.6318,
+"px": 4096
+},
+"https://www.fette-compacting.com/_assets/061517bd25c698b910e4b710535327cb/Images/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.freund.co.jp/common/images/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.freund.co.jp/images/index/slide/04.png": {
+"mean": 0.7847,
+"white": 0.1611,
+"px": 1856
+},
+"https://www.gbgcn.com/Html/images/logo.png": {
+"mean": 0.8384,
+"white": 0.4159,
+"px": 1344
+},
+"https://www.gerteis.com/static/ico/apple-touch-icon.556ae6970988.png": {
+"err": "UnidentifiedImageError"
+},
+"https://www.gerteis.com/static/og_default.jpg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.globalpharma.ae/wp-content/uploads/2019/11/logo-global-pharma.png": {
+"mean": 0.99,
+"white": 0.9878,
+"px": 576
+},
+"https://www.globalpharma.ae/wp-content/uploads/2023/02/global-pharma-website-banner.jpg": {
+"mean": 0.3849,
+"white": 0.0,
+"px": 1664
+},
+"https://www.granulesindia.com/assets/logo.png": {
+"mean": 0.7363,
+"white": 0.375,
+"px": 3904
+},
+"https://www.gsk.com/media/p3clrlre/stvg_2_2022_smtlab_17_hess.jpg?width=600&amp;format=webp&amp;quality=100&amp;v=1dbd496701ca530&amp;hmac=ab24aca71bcd831e94bc74c882b7abfdb757d8f146e8db21ae52c0375a0fd10d": {
+"err": "UnidentifiedImageError"
+},
+"https://www.gsk.com/nuxtassets/img/favicons/apple-touch-icon-57x57.png": {
+"mean": 0.6978,
+"white": 0.2816,
+"px": 3249
+},
+"https://www.hengrui.com/images/logo.png": {
+"mean": 0.7522,
+"white": 0.5673,
+"px": 2496
+},
+"https://www.hikma.com/media/ma3j3uhz/logocoral.svg?width=145&amp;amp;height=40&amp;amp;v=133426217345700000": {
+"err": "UnidentifiedImageError"
+},
+"https://www.hikma.com/media/pqdkjrjk/banner2.jpg?width=960&amp;amp;height=919&amp;amp;v=133506901593130000&amp;amp;format=webp": {
+"mean": 0.5715,
+"white": 0.0025,
+"px": 2752
+},
+"https://www.hosokawa-alpine.com/_assets/534015e3ac8713bf89d9847ba03472b5/Images/Frontend/Logo/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.htds.fr/wp-content/uploads/2026/09/HTDS-LOGO-2026-1.png": {
+"mean": 0.8998,
+"white": 0.7986,
+"px": 2368
+},
+"https://www.ibsagroup.com/.resources/ibsa-templating-light/webresources/img/logo-ibsa.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.ibsagroup.com/dam/jcr:c70acf7a-9fa6-4517-a72e-962394c6dcd6/Desk-img-1200x630.2023-03-23-14-48-05.jpg": {
+"mean": 0.6333,
+"white": 0.0,
+"px": 2176
+},
+"https://www.iolcp.com/images/banner_cphi_milan.jpg": {
+"mean": 0.7435,
+"white": 0.097,
+"px": 1856
+},
+"https://www.iolcp.com/uploads/Logoiolcp.webp": {
+"mean": 0.9608,
+"white": 0.7648,
+"px": 1280
+},
+"https://www.italfarmaco.it/wp-content/uploads/sites/12/2024/05/Italfarmaco-SpA-FI-180x180-1.png": {
+"mean": 0.8065,
+"white": 0.6172,
+"px": 4096
+},
+"https://www.jepharm.ps/wp-content/uploads/2019/11/QP-logo.jpg": {
+"mean": 0.9212,
+"white": 0.7197,
+"px": 2048
+},
+"https://www.julphar.net/front/images/logo_white.png": {
+"mean": 1.0,
+"white": 1.0,
+"px": 960
+},
+"https://www.julphar.net/uploads/banners/image/1700x800/Julphar_Health_and_Safety1.jpg": {
+"mean": 0.7733,
+"white": 0.0151,
+"px": 1920
+},
+"https://www.karnavatiengineering.com/img/banner/bg2.png": {
+"mean": 0.5831,
+"white": 0.1927,
+"px": 1728
+},
+"https://www.karnavatiengineering.com/img/footer-img1.png": {
+"mean": 0.7428,
+"white": 0.3741,
+"px": 2304
+},
+"https://www.lbbohle.com/fileadmin/_processed_/0/f/csm_circles_34eb812ee7.png": {
+"mean": 0.9997,
+"white": 1.0,
+"px": 4096
+},
+"https://www.lbbohle.com/fileadmin/user_upload/startseite/mybohle-logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.marchesini.com/themes/custom/group/images/apple-icon-57x57.png": {
+"mean": 0.6928,
+"white": 0.51,
+"px": 3249
+},
+"https://www.medis.com.tn/sites/default/files/medis_logo.png": {
+"mean": 0.8678,
+"white": 0.6347,
+"px": 2880
+},
+"https://www.medis.com.tn/sites/default/files/styles/image_slider/public/2026-05/video-30-ans_0.jpg.webp?itok=LUZcDZj2": {
+"mean": 0.6517,
+"white": 0.0203,
+"px": 1920
+},
+"https://www.medis.tn/assets/img/logo2.png": {
+"mean": 0.5874,
+"white": 0.3242,
+"px": 3840
+},
+"https://www.medpharma.ae/fileadmin/Resources/Public/Images/logo-ae.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.memphis.com.eg/assets/Templates/Assets/logoEn.png": {
+"mean": 0.8247,
+"white": 0.5485,
+"px": 3008
+},
+"https://www.menarini.com/adobe/dynamicmedia/deliver/dm-aid--6004e202-6968-41e6-9388-16e67f0c21b8/about-us.png?preferwebp=true&amp;quality=60": {
+"mean": 0.3535,
+"white": 0.0,
+"px": 2048
+},
+"https://www.menarini.com/content/dam/logo/menarini-com/logo-neg.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.midas-pharma.com/media/img_hero_slider_L/midas-biopharma-headerbild_1.jpg?buster=1": {
+"mean": 0.2943,
+"white": 0.0,
+"px": 1536
+},
+"https://www.midas-pharma.com/theme/public/assets/frontend//images/midas-pharma_logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.neopharma.com/images/banner1-min.jpg": {
+"mean": 0.4177,
+"white": 0.0109,
+"px": 1920
+},
+"https://www.neopharma.com/images/logo.png": {
+"mean": 0.8929,
+"white": 0.6765,
+"px": 1088
+},
+"https://www.novartis.com/eg-en/sites/novartis_eg/files/styles/banner_gradient_half_image_1920/public/2026-03/homepage-header-image-egypt-v2-cosmos.jpg?h=69146a2b&amp;amp;itok=g6l3ALce": {
+"mean": 0.4511,
+"white": 0.0085,
+"px": 3904
+},
+"https://www.novartis.com/eg-en/themes/custom/cosmos/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.pharmaline.com.lb/ContentFiles/1593ShareImage.jpg?w=1600&amp;amp;h=628&amp;amp;scale=both": {
+"mean": 0.5132,
+"white": 0.0,
+"px": 2176
+},
+"https://www.prismpharmamachinery.com/wp-content/uploads/2023/02/image.png": {
+"mean": 0.8305,
+"white": 0.576,
+"px": 3712
+},
+"https://www.ptk4u.com/en/theme/responsive_ptk/include/img/top_logo_c.png": {
+"mean": 0.8333,
+"white": 0.5529,
+"px": 1664
+},
+"https://www.richpacking020.com/template/images/logo_text.png": {
+"mean": 0.8221,
+"white": 0.4453,
+"px": 1152
+},
+"https://www.richpacking020.com/uploadfile/bannerimg/17932364615975.jpg": {
+"mean": 0.6975,
+"white": 0.1181,
+"px": 1600
+},
+"https://www.riyadhpharma.com/wp-content/uploads/2025/01/cropped-svgviewer-output-15-180x180.png": {
+"mean": 0.8812,
+"white": 0.6572,
+"px": 4096
+},
+"https://www.roche.com/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.romaco.com/fileadmin/ns_theme_romaco/header-images/trunking.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.romaco.com/files/_processed_/7/5/csm_romaco_opengraph-image_2f0e1f41c2.png": {
+"mean": 0.5879,
+"white": 0.2532,
+"px": 2176
+},
+"https://www.sajapharma.com/wp-content/uploads/2020/01/logo-1.png": {
+"mean": 0.5689,
+"white": 0.2197,
+"px": 1024
+},
+"https://www.sanofi.com/icons/favicon-180x180.png": {
+"mean": 0.7989,
+"white": 0.7634,
+"px": 4096
+},
+"https://www.sanofi.com/optim/countries/egypt/images/sanofi-egypt-aboutus-ourlegacyfootprint_20231212072625.jpg?size=large": {
+"mean": 0.4191,
+"white": 0.0,
+"px": 2304
+},
+"https://www.scheukniss.com/og-default.png": {
+"mean": 0.8776,
+"white": 0.6801,
+"px": 2176
+},
+"https://www.sedicopharma.com/_next/static/media/sedico-logo.02951a82.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.shinmadryer.com/pcuploadfiles/128.1.164.122/webid2436/Mod/202506/683eb1a54c7db.png": {
+"mean": 0.7903,
+"white": 0.458,
+"px": 3072
+},
+"https://www.shinmadryer.com/uploadfiles/128.1.164.122/webid2436/banner/202506/6861f19eb89f1.jpg": {
+"mean": 0.4475,
+"white": 0.0,
+"px": 2816
+},
+"https://www.sinopharm.com/att/34.files/images/LOGO.png": {
+"mean": 0.89,
+"white": 0.6611,
+"px": 1856
+},
+"https://www.sjpmt.com/assets/images/logo_w.png": {
+"mean": 0.9056,
+"white": 0.7666,
+"px": 1024
+},
+"https://www.sothema.com/_next/image?url=https%3A%2F%2Fwww.sothema.com%2Fsites%2Fdefault%2Ffiles%2F2026-10%2Flogo-animated.webp&amp;amp;w=320&amp;amp;q=80": {
+"mean": 0.9188,
+"white": 0.8082,
+"px": 1408
+},
+"https://www.sphchina.com/images/index/sph-home-logo.jpg": {
+"mean": 0.8954,
+"white": 0.3701,
+"px": 1216
+},
+"https://www.syntegon.com/hubfs/00_assets/Logos/Syntegon-Logo-Black.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.syntegon.com/hubfs/Corporate_Aisle_02%20(1)_Desktop@2x.jpg": {
+"mean": 0.5631,
+"white": 0.0025,
+"px": 2432
+},
+"https://www.tabukpharmaceuticals.com/wp-content/uploads/2024/08/logo-loading.png": {
+"mean": 0.6838,
+"white": 0.4206,
+"px": 3968
+},
+"https://www.teriak.com/Fr/static/fr/image/logo.png": {
+"mean": 0.9545,
+"white": 0.7906,
+"px": 1600
+},
+"https://www.tianfengmachinery.com/wp-content/uploads/2026/10/logo-white.png": {
+"mean": 1.0,
+"white": 1.0,
+"px": 1344
+},
+"https://www.tianfengmachinery.com/wp-content/uploads/2026/10/tianfeng-home-cleanroom-banner-20261025.png": {
+"mean": 0.6394,
+"white": 0.0039,
+"px": 2304
+},
+"https://www.truking.com/uploadfiles/2019/12/20191202115209409.png?bG9nby5wbmc=": {
+"mean": 0.7653,
+"white": 0.4702,
+"px": 704
+},
+"https://www.truking.com/uploadfiles/2024/02/20240218151445493.png?5rO1NS5wbmc=": {
+"mean": 0.5624,
+"white": 0.0,
+"px": 1408
+},
+"https://www.uhlmann.de/uhlmann-pac/logo.svg": {
+"err": "UnidentifiedImageError"
+},
+"https://www.utopiapharma.com/sites/default/files/Utopia%20logo-01.png": {
+"mean": 0.8049,
+"white": 0.534,
+"px": 1792
+},
+"https://www.utopiapharma.com/sites/default/files/gallery/bf692ae9-e03e-4b45-81cf-cc4795546abc.jpg": {
+"mean": 0.5863,
+"white": 0.0894,
+"px": 2752
+},
+"https://www.zambon.com/sites/default/files/2026-07/covernewshome.png": {
+"err": "OSError"
+},
+"https://www.zambon.com/themes/custom/zambon_corporate/images/logo.svg": {
+"err": "UnidentifiedImageError"
+}
+}

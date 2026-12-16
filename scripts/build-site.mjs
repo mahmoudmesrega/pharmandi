@@ -9,6 +9,7 @@
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { minify } from 'terser';
+import { buildCompanyPages } from './build-company-pages.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 rmSync(root + 'dist', { recursive: true, force: true });
@@ -43,3 +44,6 @@ const gz = (s) => gzipSync(Buffer.from(s, 'utf8'), { level: 9 }).length;
 console.log('built dist/ from site/');
 console.log('minified ' + minified + ' inline script(s): ' + source.length + ' -> ' + built.length +
   ' bytes raw, ' + gz(source) + ' -> ' + gz(built) + ' gzipped');
+
+// 16 Dec 2026: one company page per record, from the same records the cards use, written into dist/co.
+await buildCompanyPages(root, root + 'dist/co');
