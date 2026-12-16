@@ -2079,7 +2079,14 @@ html[lang="en"] #co-static .t-ar{display:none}
     load();
   }
   document.getElementById('ce-save').addEventListener('click', function(){
-    var btn=this, d=collect(); btn.disabled=true; setMsg('بنحفظ...','hint');
+    var btn=this, d=collect();
+    /* 16 Dec 2026: the website field is checked here, before the write, so a missing scheme is a
+       message about the field and not a refusal that reads like "you do not own your own page". */
+    if(d.site){
+      if(d.site.length>200){ setMsg('الموقع الرسمي أطول من 200 حرف.','bad'); return; }
+      if(!/^https:\/\/[^ ]+$/.test(d.site)){ setMsg('الموقع الرسمي لازم يبدأ بـ https:// ومن غير مسافات، مثال: https://example.com','bad'); return; }
+    }
+    btn.disabled=true; setMsg('بنحفظ...','hint');
     if(!(window.BE&&window.BE.saveCompanyProfile)){ btn.disabled=false; setMsg('الصفحة لسه بتحمّل.','bad'); return; }
     window.BE.saveCompanyProfile(slug,d)
       .then(function(){ return window.BE.saveCompanyContacts(slug,d); })
@@ -2094,7 +2101,9 @@ html[lang="en"] #co-static .t-ar{display:none}
       .then(function(){ btn.disabled=false; setMsg('اتحفظ. اللي فوق ده اللي رجع من السجل.','ok'); })
       .catch(function(e){ btn.disabled=false;
         var c=(e&&e.code)||'';
-        setMsg(c==='permission-denied'?'مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.':'الحفظ ما تمش. جرّب تاني.','bad');
+        if(c==='permission-denied') setMsg('مفيش صلاحية للحفظ. الصفحة لازم تكون معتمدة والحساب ده صاحبها.','bad');
+        else if(c==='invalid-argument') setMsg('في خانة مرفوضة. راجع الموقع الرسمي والتليفون وحاول تاني.','bad');
+        else setMsg('الحفظ ما تمش. جرّب تاني.','bad');
         if(window.console&&console.warn) console.warn('save failed',e); });
   });
   var photoUrls=[];
