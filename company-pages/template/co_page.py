@@ -207,9 +207,27 @@ def facts(rec):
 {claimline}</div>"""
 
 
+def _paras(v):
+    """Normalise about text: join stray character lists, split on blank lines."""
+    if not v:
+        return []
+    if isinstance(v, str):
+        v = [v]
+    txt = "".join(map(str, v))
+    out = [x.strip() for x in re.split(r"\n\s*\n", txt) if x.strip()]
+    return out or []
+
+
+def bi(ar, en):
+    """Bilingual text: prefer Arabic, fall back to the other language rather than an empty cell."""
+    ar = (ar or "").strip()
+    en = (en or "").strip()
+    return T(esc(ar or en), esc(en or ar))
+
+
 def about(rec):
-    paras_en = rec.get("about_en") or []
-    paras_ar = rec.get("about_ar") or []
+    paras_en = _paras(rec.get("about_en"))
+    paras_ar = _paras(rec.get("about_ar"))
     if not paras_en and not paras_ar:
         return ""
     paras = ""
@@ -220,14 +238,14 @@ def about(rec):
 
     mini = ""
     rows = []
-    if rec.get("legal_en"):
-        rows.append((("الاسم القانوني", "Legal name"), (esc(rec.get("legal_ar") or rec["legal_en"]), esc(rec["legal_en"]))))
+    if rec.get("legal_en") or rec.get("legal_ar"):
+        rows.append((("الاسم القانوني", "Legal name"), (bi(rec.get("legal_ar"), rec.get("legal_en")), bi(rec.get("legal_ar"), rec.get("legal_en")))))
     if rec.get("founded"):
         rows.append((("التأسيس", "Founded"), (esc(rec["founded"]), esc(rec["founded"]))))
-    if rec.get("city_en"):
-        rows.append((("المقر", "Headquarters"), (esc(rec.get("city_ar")), esc(rec.get("city_en")))))
-    if rec.get("country_en"):
-        rows.append((("البلد", "Country"), (esc(rec.get("country_ar")), esc(rec.get("country_en")))))
+    if rec.get("city_en") or rec.get("city_ar"):
+        rows.append((("المقر", "Headquarters"), (bi(rec.get("city_ar"), rec.get("city_en")), bi(rec.get("city_ar"), rec.get("city_en")))))
+    if rec.get("country_en") or rec.get("country_ar"):
+        rows.append((("البلد", "Country"), (bi(rec.get("country_ar"), rec.get("country_en")), bi(rec.get("country_ar"), rec.get("country_en")))))
     if rec.get("contact", {}).get("site"):
         url = rec["contact"]["site"].replace("https://", "").replace("http://", "").rstrip("/")
         rows.append((("الموقع", "Website"), (f'<a href="{rec["contact"]["site"]}" target="_blank" rel="noopener">{esc(url)}</a>',) * 2))
@@ -354,7 +372,7 @@ def contact(rec):
     if c.get("address_en") or c.get("address_ar"):
         rows += (f'<div class="row"><div class="ic">{ICON["pin"]}</div><div>'
                  f'<div class="lb">{T("العنوان", "Address")}</div>'
-                 f'<div class="vl">{T(esc(c.get("address_ar")), esc(c.get("address_en")))}</div></div></div>')
+                 f'<div class="vl">{bi(c.get("address_ar"), c.get("address_en"))}</div></div></div>')
     for ph in c.get("phone") or []:
         rows += (f'<div class="row"><div class="ic">{ICON["tel"]}</div><div>'
                  f'<div class="lb">{T(esc(ph.get("label_ar")), esc(ph.get("label_en")))}</div>'
