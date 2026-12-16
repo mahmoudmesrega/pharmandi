@@ -1807,6 +1807,10 @@ html[lang="en"] #co-static .t-ar{display:none}
   <input id="ce-founded" type="text" dir="ltr" />
   <label><span class="t-ar">الحجم</span><span class="t-en">Size</span></label>
   <input id="ce-size" type="text" dir="ltr" />
+  <label><span class="t-ar">المنتجات (كل منتج في سطر: عربي | English)</span><span class="t-en">Products (one per line: Arabic | English)</span></label>
+  <textarea id="ce-products" dir="rtl" rows="3"></textarea>
+  <label><span class="t-ar">المعدات (كل واحدة في سطر: عربي | English)</span><span class="t-en">Equipment (one per line: Arabic | English)</span></label>
+  <textarea id="ce-equipment" dir="rtl" rows="3"></textarea>
   <label><span class="t-ar">تليفون (كل رقم في سطر)</span><span class="t-en">Phone (one per line)</span></label>
   <textarea id="ce-phone" dir="ltr" rows="2"></textarea>
   <label><span class="t-ar">بريد التواصل</span><span class="t-en">Contact email</span></label>
@@ -2034,10 +2038,19 @@ html[lang="en"] #co-static .t-ar{display:none}
     var p=(d&&d.profile)||{}, c=(d&&d.contacts)||{};
     F.forEach(function(k){ var el=document.getElementById('ce-'+k); if(el) el.value=(k in c?c[k]:p[k])||''; });
     var ph=document.getElementById('ce-phone'); ph.value=Array.isArray(c.phone)?c.phone.join('\n'):'';
+    function lines(list){ return (list||[]).map(function(o){ return typeof o==='string'?o:((o.ar||'')+' | '+(o.en||'')).replace(/\s*\|\s*$/,''); }).join('\n'); }
+    document.getElementById('ce-products').value=lines(p.products);
+    document.getElementById('ce-equipment').value=lines(p.equipment);
   }
   function collect(){
     var o={}; F.forEach(function(k){ var el=document.getElementById('ce-'+k); if(el) o[k]=el.value.trim(); });
     o.phone=document.getElementById('ce-phone').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
+    function lines(id){
+      return document.getElementById(id).value.split('\n').map(function(x){return x.trim();}).filter(Boolean)
+        .map(function(x){ var i=x.indexOf('|'); return i<0?{ar:'',en:x}:{ar:x.slice(0,i).trim(),en:x.slice(i+1).trim()}; })
+        .filter(function(o){ return o.ar||o.en; });
+    }
+    o.products=lines('ce-products'); o.equipment=lines('ce-equipment');
     return o;
   }
   function load(){
@@ -8384,6 +8397,8 @@ showView();
       ['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size'].forEach(function(k){
         if(d[k]!==undefined) body[k]=String(d[k]||'');
       });
+      if(d.products!==undefined) body.products=d.products;
+      if(d.equipment!==undefined) body.equipment=d.equipment;
       await fs.setDoc(fs.doc(db,'companyProfiles',slug),body,{merge:true});
       return body;
     },
