@@ -189,6 +189,7 @@ dialog::backdrop{background:rgba(10,22,45,.5)}
 .claimline{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.4px;color:var(--ink-3)}
 .claimline span{color:var(--ink-2);font-weight:600}
 .claimline a{color:var(--teal);font-weight:600;text-decoration:none}
+.claimline a:hover{text-decoration:none}
 .claimline a:hover{text-decoration:underline}
 .claimline small{font-size:11.6px;color:var(--ink-3)}
 .claimbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 2px}
@@ -292,7 +293,7 @@ h1 .sonly svg{width:24px;height:24px}
 
 <header class="top"><div class="wrap">
   <div class="hrow">
-    <a class="brand" href="/"><img src="/mark-gear-p-66.png" alt="" width="44" height="40" /><b>Pharma<span>ndi</span></b></a>
+    <a class="brand" href="/"><img src="/mark-gear-p-navy.png" alt="" width="44" height="40" /><b>Pharma<span>ndi</span></b></a>
     <nav class="main"><a href="/#home"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><a href="/#marketplace"><span class="t-ar">الماركت بليس</span><span class="t-en">Marketplace</span></a><a href="/#production"><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></a><a href="/#quality"><span class="t-ar">الجودة</span><span class="t-en">Quality</span></a><a href="/#supplies"><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></a><a href="/#companies" class="on"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><a href="/#jobs"><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></a><a href="/#apis"><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></a><a href="/#cvs"><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></a><a href="/#plans"><span class="t-ar">الاشتراكات</span><span class="t-en">Subscriptions</span></a></nav>
     <div class="langsw"><button type="button" data-lang="ar" class="on">ع</button><button type="button" data-lang="en">EN</button></div>
     <details class="mnav"><summary aria-label="Menu">☰</summary><div class="mm"><a href="/"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><a href="/"><span class="t-ar">الماركت بليس</span><span class="t-en">Marketplace</span></a><a href="/"><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></a><a href="/"><span class="t-ar">الجودة</span><span class="t-en">Quality</span></a><a href="/"><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></a><a href="/"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><a href="/"><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></a><a href="/"><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></a><a href="/"><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></a><a href="/"><span class="t-ar">الاشتراكات</span><span class="t-en">Subscriptions</span></a></div></details>
@@ -306,7 +307,7 @@ h1 .sonly svg{width:24px;height:24px}
 
 <div class="hero"><div class="wrap"><div class="hero-card solo">
   <div class="hero-txt">
-    <div class="logo-tile"><img src="/companies/jamjoom-pharma-logo.webp" alt="Jamjoom Pharma logo" /></div>
+    <div class="logo-tile init" aria-hidden="true">JP</div>
     <h1><span class="t-ar">جمجوم فارما</span><span class="t-en">Jamjoom Pharma</span><span class="pbadge" data-key="jamjoom-pharma"></span></h1>
     
     <p class="lead"><span class="t-ar">في Jamjoom Pharma نؤمن أن الصحة ليست امتيازًا، بل حق أساسي وضروري كالهواء الذي نتنفسه.</span><span class="t-en">At Jamjoom Pharma, we believe that health is not a privilege. It’s a right, as basic and essential as the air we breathe.</span></p>
@@ -379,8 +380,17 @@ h1 .sonly svg{width:24px;height:24px}
     btns.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-lang')===l); });
     document.querySelectorAll('[data-ph-'+l+']').forEach(function(x){ x.setAttribute('placeholder', x.getAttribute('data-ph-'+l)); });
   }
-  btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); }); });
-  setLang('ar');
+  btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); try{ localStorage.setItem('pm_lang', JSON.stringify(x.getAttribute('data-lang'))); }catch(e){} }); });
+  /* 16 Dec 2026: a company page reached from the English site opened in Arabic, because this page
+     started in Arabic and only honoured ?lang=en. It now takes the language from ?lang= or from the
+     reader's own saved choice, so the language survives a click. */
+  var startLang='ar';
+  try{
+    var qm=location.search.match(/[?&]lang=(ar|en)/);
+    if(qm) startLang=qm[1];
+    else{ var st=JSON.parse(localStorage.getItem('pm_lang')||'null'); if(st==='ar'||st==='en') startLang=st; }
+  }catch(e){}
+  setLang(startLang);
   var dlg=document.getElementById('claimdlg');
   if(location.hash==='#claim' && dlg.showModal) dlg.showModal();
   if(location.hash==='#en' || /[?&]lang=en/.test(location.search)) setLang('en');
