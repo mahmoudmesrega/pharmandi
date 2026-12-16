@@ -1851,6 +1851,43 @@ html[lang="en"] #co-static .t-ar{display:none}
       });
   });
 
+  /* 16 Dec 2026, the owner's rule: a card that cuts a word in half reads as broken, not as shortened.
+     Chrome's line clamp trims at the character, so the cut lands inside a word. This trims at the last
+     whole word that still fits the card's line limit and puts the ellipsis after it. The CSS clamp
+     stays as the backstop for a page whose script never runs. Each text keeps its original so it can
+     be re-fitted after a resize or a language change. */
+  function pmFit(el, textEl, maxLines){
+    var full=textEl.getAttribute('data-full');
+    if(full===null){ full=textEl.textContent||''; textEl.setAttribute('data-full',full); }
+    if(!full) return;
+    var lh=parseFloat(getComputedStyle(el).lineHeight)||0; if(!lh) return;
+    var maxH=maxLines*lh;
+    var o=[el.style.webkitLineClamp, el.style.display, el.style.overflow];
+    el.style.webkitLineClamp='none'; el.style.display='block'; el.style.overflow='visible';
+    textEl.textContent=full;
+    if(el.scrollHeight>maxH+0.5){
+      var lo=0, hi=full.length, mid;
+      while(lo<hi){ mid=Math.ceil((lo+hi)/2);
+        textEl.textContent=full.slice(0,mid).replace(/\s+$/,'')+'\u2026';
+        if(el.scrollHeight<=maxH+0.5) lo=mid; else hi=mid-1; }
+      var cut=full.lastIndexOf(' ',lo);
+      if(cut<1) cut=lo;
+      var head=full.slice(0,cut).replace(/[\s,;:\-\u2013\u2014]+$/,'');
+      textEl.textContent=(head||full.slice(0,cut))+'\u2026';
+    }
+    el.style.webkitLineClamp=o[0]; el.style.display=o[1]; el.style.overflow=o[2];
+  }
+  function pmFitCards(){
+    var cards=st.querySelectorAll('.cocard');
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i], ps=c.querySelectorAll('p.t-ar,p.t-en'), j;
+      for(j=0;j<ps.length;j++){ if(ps[j].offsetParent!==null) pmFit(ps[j], ps[j], 4); }
+      var h=c.querySelector('h3'), a=c.querySelector('h3 a');
+      if(h&&a){ var ns=a.querySelectorAll('.nm');
+        for(j=0;j<ns.length;j++){ if(ns[j].offsetParent!==null) pmFit(a, ns[j], 2); } }
+    }
+  }
+  window.pmFitCards=pmFitCards;
   function paintSeals(){
     if(typeof isVerified!=='function'||typeof verifiedBadge!=='function') return;
     var cards=document.querySelectorAll('#co-static .cocard');
@@ -1864,6 +1901,16 @@ html[lang="en"] #co-static .t-ar{display:none}
   window.pmPaintSeals=paintSeals;
   window.addEventListener('pm-be-ready', function(){ setTimeout(paintSeals,400); });
   window.addEventListener('load', function(){ setTimeout(paintSeals,1600); });
+  window.addEventListener('load', function(){ setTimeout(pmFitCards,1200); });
+  if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+    document.fonts.ready.then(function(){ setTimeout(pmFitCards,60); });
+  }
+  var pmFitT=null;
+  function pmFitSoon(){ if(pmFitT) clearTimeout(pmFitT); pmFitT=setTimeout(pmFitCards,180); }
+  window.addEventListener('resize', pmFitSoon);
+  if(window.MutationObserver){
+    new MutationObserver(pmFitSoon).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class','dir']});
+  }
   // A returning claimant whose address is now confirmed moves her own claim to "verified".
   window.addEventListener('load', function(){ setTimeout(function(){ try{ if(window.BE&&window.BE.claimSync) window.BE.claimSync(); }catch(e){} }, 1200); });
 })();
