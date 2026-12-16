@@ -1722,12 +1722,12 @@ html[lang="en"] #co-static .cocard h3{text-align:left !important}
 #co-static .cocard{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
 #co-static .ph{height:106px;background:linear-gradient(155deg,#f4f7fc 0%,#e9eefa 55%,#dfe7f4 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #co-static .ph:before{content:"";position:absolute;inset:0;background:radial-gradient(150px 80px at 76% 14%,rgba(255,255,255,.9),rgba(255,255,255,0) 72%)}
-#co-static .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:1}
+#co-static .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;z-index:1;background:#fff;padding:12px;box-sizing:border-box}
 #co-static .ph a.phlink{position:absolute;inset:0;display:block;z-index:2}
 #co-static .ph .ini{position:relative;font-weight:700;font-size:30px;letter-spacing:.04em;color:#b7c4d9;line-height:1;user-select:none}
 #co-static .body{padding:0 12px 11px;position:relative;display:flex;flex-direction:column;flex:1}
 #co-static .lt{width:58px;height:44px;border:1px solid #cfd9e8;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;margin-top:-22px;position:relative;box-shadow:0 5px 12px rgba(10,30,60,.08);overflow:hidden;flex:none}
-#co-static .lt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px 6px;box-sizing:border-box;z-index:1}
+#co-static .lt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;padding:7px 8px;box-sizing:border-box;z-index:1}
 #co-static .lt.dark{background:#1d2145;border-color:#1d2145}
 #co-static .lt.dark img{background:transparent}
 #co-static .lt .ini{font-weight:700;font-size:16px;letter-spacing:.02em;color:#33506f;line-height:1;user-select:none}
@@ -9734,9 +9734,33 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     q.addEventListener('input', apply);
     sel.addEventListener('change', apply);
     [].slice.call(document.querySelectorAll('.langsw [data-lang]')).forEach(function(b){
-      b.addEventListener('click', function(){ setTimeout(function(){ paintCountries(); apply(); }, 30); });
+      b.addEventListener('click', function(){ setTimeout(function(){ paintCountries(); apply(); fixClaimLinks(); }, 30); });
     });
-    paintCountries(); apply();
+    /* 16 Dec 2026: the card link used to drop ?lang=, so a reader on the Arabic page landed on the
+       English claim page. The href carries the language the page is in now. */
+    function langNow(){ return (document.documentElement.getAttribute('lang')||'ar')==='en'?'en':'ar'; }
+    function fixClaimLinks(){
+      var L=langNow();
+      [].slice.call(document.querySelectorAll('#co-static a.claim')).forEach(function(a){
+        var sl=a.getAttribute('data-claim'); if(sl) a.setAttribute('href','/?lang='+L+'#claim-'+sl);
+      });
+    }
+    /* 16 Dec 2026: a logo that loads but is blank white reads as an empty box. Sample it once on a
+       small canvas and drop it when there is nothing visible, so the card's initials show instead. */
+    function pruneBlankLogos(){
+      [].slice.call(document.querySelectorAll('#co-static .lt img')).forEach(function(im){
+        if(!im.complete||!im.naturalWidth) return;
+        try{
+          var c=document.createElement('canvas'); c.width=16; c.height=12;
+          var g=c.getContext('2d'); g.drawImage(im,0,0,16,12);
+          var d=g.getImageData(0,0,16,12).data, seen=0, lum=0;
+          for(var i=0;i<d.length;i+=4){ if(d[i+3]<8) continue; seen++; lum+=(0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])/255; }
+          if(!seen || (lum/seen)>0.97) im.remove();
+        }catch(e){}
+      });
+    }
+    paintCountries(); apply(); fixClaimLinks();
+    setTimeout(pruneBlankLogos, 900);
   })();
   </script>
 </body>
