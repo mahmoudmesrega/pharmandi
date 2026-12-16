@@ -493,15 +493,97 @@ service cloud.firestore {
     function okCompanyDoc(d) {
       return d.name is string
         && (!('verified' in d) || d.verified is bool)
-        && (!('badge' in d) || d.badge in ['blue', 'yellow']);
+        && (!('badge' in d) || d.badge in ['blue', 'yellow'])
+        && (!('approvedAt' in d) || d.approvedAt is int)
+        && (!('approvedBy' in d) || d.approvedBy is string)
+        && (!('approvedUid' in d) || d.approvedUid is string);
+    }
+    // 16 Dec 2026, layer 1 of real editing. One document per company page, written only by the
+    // company that has been approved for that page and by nobody else.
+    // "Approved" is the admin's blue badge on companies/{slug}: that document is admin-only (see the
+    // /companies block above), so an approval cannot be forged by a company. On top of that the writer
+    // must be signed in with a verified address and must hold the claim for that same slug on their own
+    // companyCards/{uid}. badge, verified and claimState are not in the allowed key list, so a company
+    // cannot write its own badge, its own verified flag or its own claim state through this path.
+    // Approval is its own field, never the badge: the owner's rule of 15 Dec 21:58 is that he can
+    // approve a request with no badge and grant the badge afterwards, as two separate actions. So
+    // editing is gated on approvedAt, and the badge gates nothing here.
+    // 16 Dec 2026, after the emulator run: the claim on companyCards is self-asserted, so it can never
+    // be the binding. Approval binds to a person: the admin writes approvedUid (plus approvedAt and
+    // approvedBy) onto companies/{slug}, and only that uid may write the company's documents. A second
+    // account that has put the same slug on its own card gets nothing.
+    function ownsCompanyPage(slug) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/companies/$(slug))
+        && get(/databases/$(database)/documents/companies/$(slug)).data.approvedUid == request.auth.uid;
+    }
+    function okProfile(d) {
+      /* 16 Dec 2026: logo is the company's own mark, uploaded from the dashboard and stored under
+         company-photos/<slug>/. One more key, held to the same https rule as site. */
+      return d.keys().hasOnly(['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn',
+                               'site','founded','size','products','equipment','photos','logo',
+                               'updatedAt','updatedBy'])
+        && (!('phone' in d)) && (!('email' in d)) && (!('contactPerson' in d))
+        && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
+        && (!('nameAr' in d) || d.nameAr is string) && (!('nameEn' in d) || d.nameEn is string)
+        && (!('oneLineAr' in d) || d.oneLineAr is string) && (!('oneLineEn' in d) || d.oneLineEn is string)
+        && (!('addressAr' in d) || d.addressAr is string) && (!('addressEn' in d) || d.addressEn is string)
+        /* 16 Dec 2026: an empty string means "no website", so an owner can clear a mistyped one. The
+           https pattern still holds for anything that is not empty. */
+        && (!('site' in d) || d.site == '' || (d.site is string && d.site.size() <= 200 && d.site.matches('https://[^ ]+')))
+        && (!('founded' in d) || d.founded is string) && (!('size' in d) || d.size is string)
+        && (!('logo' in d) || d.logo == '' || (d.logo is string && d.logo.size() <= 300 && d.logo.matches('https://[^ ]+')))
+        && (!('products' in d) || d.products is list)
+        && (!('equipment' in d) || d.equipment is list) && (!('photos' in d) || d.photos is list)
+        && (!('updatedAt' in d) || d.updatedAt is int)
+        && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
+    }
+    function okContacts(d) {
+      return d.keys().hasOnly(['phone','email','contactPerson','updatedAt','updatedBy'])
+        && (!('phone' in d) || d.phone is list)
+        && (!('email' in d) || d.email is string)
+        && (!('contactPerson' in d) || d.contactPerson is string)
+        && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
+        && (!('updatedAt' in d) || d.updatedAt is int)
+        && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
+    }
+    // 16 Dec 2026: Production and Quality are their own collections, keyed to the same approved uid and
+    // kept out of Companies on purpose - the owner was explicit that the two must not be mixed up.
+    function okSection(d) {
+      return d.keys().hasOnly(['items','updatedAt','updatedBy'])
+        && (!('items' in d) || d.items is list)
+        && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
+        && (!('updatedAt' in d) || d.updatedAt is int)
+        && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
+    }
+    match /companyProduction/{slug} {
+      allow read: if true;
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okSection(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /companyQuality/{slug} {
+      allow read: if true;
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okSection(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /companyProfiles/{slug} {
+      allow read: if true;
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okProfile(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    match /companyContacts/{slug} {
+      allow read: if isAdmin() || ownsCompanyPage(slug);
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okContacts(request.resource.data);
+      allow delete: if isAdmin();
     }
     match /companies/{key} {
       allow read: if true;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge'])
+        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy', 'approvedUid'])
         && okCompanyDoc(request.resource.data);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy', 'approvedUid'])
         && okCompanyDoc(request.resource.data);
       allow delete: if isAdmin();
     }
@@ -589,8 +671,7 @@ service cloud.firestore {
       return (!('claimCompany' in d) || (d.claimCompany is string && d.claimCompany.size() <= 120))
         && (!('contactEmail' in d) || (d.contactEmail is string && d.contactEmail.size() <= 120
               && d.contactEmail == request.auth.token.email))
-        && (!('claimState' in d) || (d.claimState in ['pending', 'verified']
-              && (d.claimState != 'verified' || request.auth.token.email_verified == true)));
+        && (!('claimState' in d) || d.claimState == 'pending');
     }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the

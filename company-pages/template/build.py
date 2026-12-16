@@ -237,19 +237,22 @@ dialog::backdrop{background:rgba(10,22,45,.5)}
 
 NAV = [
     ("الرئيسية", "Home", "/#home"),
-    ("السوق", "Marketplace", "/#marketplace"),
+    ("الماركت بليس", "Marketplace", "/#marketplace"),
     ("الإنتاج", "Production", "/#production"),
     ("الجودة", "Quality", "/#quality"),
     ("المستلزمات", "Supplies", "/#supplies"),
     ("الشركات", "Companies", "/#companies"),
-    ("وظائف", "Jobs", "/#jobs"),
+    ("الوظائف", "Jobs", "/#jobs"),
     ("المواد الفعالة", "APIs", "/#apis"),
     ("السير الذاتية", "CVs", "/#cvs"),
+    ("الاشتراكات", "Subscriptions", "/#plans"),
 ]
 
 # 16 Dec 2026: the page nav mirrors the live site nav, item for item, in the same order and with the
-# same destinations. Subscriptions is left out: it is paused and off the site, so it is not offered here.
-# The live site markup still lists it at #plans; that is the site's own nav to change, not this template's.
+# same words and destinations. It was checked against the live bar itself on 16 Dec (pharmandi.com
+# ?lang=ar), which reads: الرئيسية، الماركت بليس، الإنتاج، الجودة، المستلزمات، الشركات، الوظائف، المواد
+# الفعالة، السير الذاتية، الاشتراكات. Anything the live bar drops comes out here too, so a page and the
+# home page never disagree about the bar.
 def nav_html():
     out = ""
     for ar, en, href in NAV:

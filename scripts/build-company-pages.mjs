@@ -15,7 +15,7 @@ const BRIGHT_RULE = (b) => !!b && (b.mean > 0.90 || b.white > 0.95);
 
 // The card record is the page record. The only thing added here is where the page finds its pictures:
 // the assets the card build already mirrored into site/companies.
-function pageRecord(rec, bright, manifest) {
+function pageRecord(rec, bright, manifest, shipped) {
   // The mirrored assets are listed in site/companies/manifest.json, which is what the cards draw from.
   // A record may also carry its own assets block; the manifest wins because it is the file the site
   // actually ships.
@@ -24,7 +24,10 @@ function pageRecord(rec, bright, manifest) {
   const out = { ...rec };
   out.logo = a.logo && a.logo.file ? '/' + a.logo.file : '';
   out.logo_dark = !!(a.logo && BRIGHT_RULE(bright[a.logo.src]));
-  out.hero = a.photo && a.photo.file
+  // 16 Dec 2026 (deploy review): two records still carry the mirrored photo that commit fd469964 dropped
+  // from the site as blank, so the page pointed at a file the site does not ship. A photo is only used
+  // when the site actually has the file; otherwise the template's one-column hero takes over.
+  out.hero = a.photo && a.photo.file && shipped.has(a.photo.file)
     ? { src: '/' + a.photo.file, caption_en: '', caption_ar: '' }
     : {};
   // the records carry one published photograph at most, and it is the hero. No gallery is invented.
@@ -71,6 +74,10 @@ export async function buildCompanyPages(root, outDir) {
   const bright = existsSync(brightPath) ? JSON.parse(readFileSync(brightPath, 'utf8')) : {};
   const manifestPath = join(root, 'site', 'companies', 'manifest.json');
   const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
+  const companiesDir = join(root, 'site', 'companies');
+  const shipped = new Set(existsSync(companiesDir)
+    ? readdirSync(companiesDir).map((x) => 'companies/' + x)
+    : []);
   const work = join(tmpdir(), 'pharmandi-company-pages-' + process.pid);
   const recTmp = join(work, 'records');
   const outTmp = join(work, 'pages');
@@ -84,7 +91,7 @@ export async function buildCompanyPages(root, outDir) {
     const rec = JSON.parse(readFileSync(join(recDir, f), 'utf8'));
     // a record with nothing to say gets no page, and its card says so rather than linking nowhere
     if (rec.page === false) { skipped.push(rec.slug); continue; }
-    writeFileSync(join(recTmp, f), JSON.stringify(pageRecord(rec, bright, manifest)));
+    writeFileSync(join(recTmp, f), JSON.stringify(pageRecord(rec, bright, manifest, shipped)));
     n++;
   }
 
