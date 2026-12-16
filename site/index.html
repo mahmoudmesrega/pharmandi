@@ -2111,7 +2111,11 @@ html[lang="en"] #co-static .t-ar{display:none}
     window.BE.uploadCompanyPhoto(slug,f)
       .then(function(url){ photoUrls.push(url); paintPhotos(); return window.BE.saveCompanyProfile(slug,{photos:photoUrls}); })
       .then(function(){ return load(); })
-      .then(function(){ setMsg('الصورة اتحفظت وظهرت من السجل.','ok'); })
+      .then(function(d){
+        var got=(d&&d.profile&&d.profile.photos)||[];
+        if(got.length===photoUrls.length) setMsg('الصورة اتحفظت وظهرت من السجل.','ok');
+        else setMsg('الرفع تم بس الصورة ما رجعتش من السجل. متعتمدش عليها لحد ما تظهر.','bad');
+      })
       .catch(function(e){ setMsg('الرفع ما تمش.','bad'); if(window.console&&console.warn) console.warn('upload failed',e); });
   });
   document.getElementById('ce-reload').addEventListener('click', function(){ load(); });
@@ -8436,6 +8440,7 @@ showView();
       });
       if(d.products!==undefined) body.products=d.products;
       if(d.equipment!==undefined) body.equipment=d.equipment;
+      if(d.photos!==undefined) body.photos=d.photos;
       await fs.setDoc(fs.doc(db,'companyProfiles',slug),body,{merge:true});
       return body;
     },

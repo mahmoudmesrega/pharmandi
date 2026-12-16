@@ -527,7 +527,7 @@ service cloud.firestore {
         && (!('nameAr' in d) || d.nameAr is string) && (!('nameEn' in d) || d.nameEn is string)
         && (!('oneLineAr' in d) || d.oneLineAr is string) && (!('oneLineEn' in d) || d.oneLineEn is string)
         && (!('addressAr' in d) || d.addressAr is string) && (!('addressEn' in d) || d.addressEn is string)
-        && (!('site' in d) || d.site is string)
+        && (!('site' in d) || (d.site is string && d.site.size() <= 200 && d.site.matches('https://[^ ]+')))
         && (!('founded' in d) || d.founded is string) && (!('size' in d) || d.size is string)
         && (!('products' in d) || d.products is list)
         && (!('equipment' in d) || d.equipment is list) && (!('photos' in d) || d.photos is list)
