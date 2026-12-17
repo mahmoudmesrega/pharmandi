@@ -118,7 +118,12 @@ export async function buildCompanyPages(root, outDir) {
     let html = readFileSync(file, 'utf8');
     for (const [re, to] of REWRITES) html = html.replace(re, to);
     // the claim button opens this company's own card dialog on the site, not the top of the grid
-    html = html.replace(/class="btn claim" href="\/#companies"/g, 'class="btn claim" href="/#claim-' + row.slug + '"');
+    /* 17 Dec 2026: this button was rewritten to /#claim-<slug> with no language, so from the Arabic
+       company page it opened the claim page in English (the other claim link already carried the
+       reader's language). It now gets the same shape as that one: a default Arabic href plus
+       data-claim-link, which the page's own fixClaimLang() rewrites to the reader's language. */
+    html = html.replace(/class="btn claim" href="\/#companies"/g,
+      'class="btn claim" href="/?lang=ar#claim-' + row.slug + '" data-claim-link="' + row.slug + '"');
     if (/\bassets\//.test(html)) {
       const left = html.match(/assets\/[a-z0-9./_-]*/gi).slice(0, 3);
       throw new Error('company page ' + row.slug + ' still points at preview assets: ' + left.join(', '));
