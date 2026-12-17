@@ -1755,6 +1755,25 @@ html[lang="en"] #co-static .cocard .en.en-ar-page{display:none}
 html[lang="en"] #co-static .cocard p.t-ar{display:none}
 html[lang="en"] #co-static .cocard p.t-en{display:-webkit-box}
 #co-static .cocard p[dir="rtl"]{line-height:1.8}
+/* 17 Dec 2026: the directory's legal notice, on his text of 17 Dec. One muted line above the
+   directory with a small link to the full text, the full text at the bottom of the Companies
+   section, and a footer link. Plain small text, no box and no border around the line, so it does
+   not read as a legal page and does not push the cards down. */
+/* 17 Dec 2026: the line was running the full width of a 1280 page, which is unreadable at 12 px,
+   so it is capped to the same measure as the full text and wraps to two lines. The link gets a
+   separator with a real gap on both sides, so it never reads as a run-on. */
+#co-static .co-legal{margin:0 0 14px;font-size:12px;line-height:1.75;color:#7b8aa3;max-width:700px}
+#co-static .co-legal .co-more{white-space:nowrap}
+#co-static .co-legal .co-more .dot{margin:0 7px;color:#a9b4c6}
+#co-static .co-legal a{color:#4a5a78;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#co-static .co-legal-full{margin:26px 0 0;padding:16px 0 2px;border-top:1px solid var(--line);font-size:12px;line-height:1.9;color:#7b8aa3;max-width:920px}
+#co-static .co-legal-full p{margin:0}
+#co-static .co-legal .t-en,#co-static .co-legal-full .t-en{display:none}
+html[lang="en"] #co-static .co-legal .t-ar,html[lang="en"] #co-static .co-legal-full .t-ar{display:none}
+html[lang="en"] #co-static .co-legal .t-en,html[lang="en"] #co-static .co-legal-full .t-en{display:inline}
+.foot-notice .t-en{display:none}
+html[lang="en"] .foot-notice .t-ar{display:none}
+html[lang="en"] .foot-notice .t-en{display:inline}
 #co-static .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:9px;margin-top:auto;font-size:11px;color:#6b7d99}
 #co-static .loc{display:inline-flex;align-items:center;min-width:0}
 #co-static .loc img{width:14px;height:10px;border-radius:2px;margin-inline-end:5px;flex:none}
@@ -1945,6 +1964,7 @@ html[lang="en"] #co-static .t-ar{display:none}
 @media (max-width:540px){#co-static .cogrid{grid-template-columns:1fr}#co-static .cocard{--ph-h:150px}}
 </style>
 <div class="sec-head"><div><h2><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h2><p><span class="t-ar">دليل شركات صناعة الدواء في مصر والمنطقة. كل صفحة شركة اتعملت من بيانات الشركة المنشورة على موقعها الرسمي.</span><span class="t-en">Pharmaceutical companies in Egypt and the region. Every company page is built from the company’s own published data.</span></p></div></div>
+<p class="co-legal"><span class="t-ar">أسماء الشركات والعلامات التجارية والشعارات هنا ملك لأصحابها، وتُعرض للتعريف بالشركات العاملة في الصناعة الدوائية فقط، ووجودها لا يعني شراكة أو اعتمادًا أو تأييدًا.<span class="co-more"><span class="dot">·</span><a href="#co-notice">الإشعار الكامل</a></span></span><span class="t-en">Company names, trademarks, and logos here belong to their owners and identify companies in the pharmaceutical industry only; their presence does not imply partnership, endorsement, or approval.<span class="co-more"><span class="dot">·</span><a href="#co-notice">Full notice</a></span></span></p>
 <div class="co-filter" id="co-filter">
   <div class="co-f">
     <label for="co-q"><span class="t-ar">ابحث باسم الشركة</span><span class="t-en">Search by company name</span></label>
@@ -2029,6 +2049,7 @@ html[lang="en"] #co-static .t-ar{display:none}
   window.addEventListener('load', function(){ setTimeout(function(){ try{ if(window.BE&&window.BE.claimSync) window.BE.claimSync(); }catch(e){} }, 1200); });
 })();
 </script>
+<div class="co-legal-full" id="co-notice"><p><span class="t-ar">جميع أسماء الشركات والعلامات التجارية والشعارات المعروضة في هذا الدليل ملك لأصحابها، وتُعرض فقط بغرض التعريف بالشركات العاملة في الصناعة الدوائية. وجود أي شركة أو شعار في فارماندي لا يعني وجود شراكة أو اعتماد أو تأييد من الشركة أو لفارماندي. إذا كنت ممثلًا لشركة وتريد تعديل بياناتها أو إزالة شعارها، تواصل معنا وسنقوم بالتعديل أو الإزالة فورًا.</span><span class="t-en">All company names, trademarks, and logos shown in this directory belong to their respective owners and are displayed solely to identify companies operating in the pharmaceutical industry. The presence of any company or logo on Pharmandi does not imply any partnership, endorsement, or approval by or of that company. If you represent a company and would like its information corrected or its logo removed, please contact us and we will update or remove it promptly.</span></p></div>
 </div>
     </div>
   </section>
@@ -2970,7 +2991,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     <nav>
       <a href="#about" data-i18n="about_h">About us</a>
       <a href="#contact" data-i18n="contact_h">Contact us</a>
-      <a href="#privacy" data-i18n="priv_h">Privacy</a>
+      <a href="#privacy" data-i18n="priv_h">Privacy</a> <a href="#co-notice" class="foot-notice"><span class="t-ar">إشعار العلامات التجارية</span><span class="t-en">Trademark notice</span></a>
     </nav>
   </div>
   <div class="wrap foot-bar"><small>&copy; 2026 Pharmandi</small></div>
