@@ -101,6 +101,16 @@ const run = async (email, tag) => {
 const goldState = await run(GOLD_EMAIL, 'gold');
 check('the gold company opens the CVs', goldState && goldState.lock === false, JSON.stringify(goldState));
 const blueState = await run(BLUE_EMAIL, 'blue');
+// the same lock card in Arabic, and the corrected intro line in both languages
+await send('Page.navigate', { url: 'http://127.0.0.1:8123/?lang=ar#cvs' });
+await sleep(7000);
+await ev(`(function(){var d=document.getElementById('kind-dlg'); if(d&&d.open) d.close(); return 1})()`);
+await sleep(1200);
+await shot('cv_blue_ar');
+const arLock = await ev(`(function(){var l=document.querySelector('#cvs .cv-lock'); return l?l.innerText.replace(/\s+/g,' ').trim():''})()`);
+check('the Arabic lock card carries his sentence', /الشارة الذهبية/.test(arLock) && /pharmandi9@gmail.com/.test(arLock), arLock.slice(0, 200));
+const enIntro = await ev(`(function(){var p=document.querySelector('#cvs .cv-head p, #cvs .sec-head p'); return p?p.innerText.replace(/\s+/g,' ').trim():''})()`);
+console.log('INTRO', JSON.stringify(enIntro).slice(0, 300));
 check('the blue-only company is refused', blueState && blueState.lock === true, JSON.stringify(blueState));
 
 chrome.kill('SIGKILL'); srv.kill('SIGKILL'); emu.kill('SIGKILL');
