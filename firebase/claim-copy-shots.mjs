@@ -59,6 +59,16 @@ const run = async (lang, email, tag) => {
   check(tag + ': the step-1 panel reads the new copy', !/human approval|enough to claim|manual review|more than one domain/i.test(panel) && !/موافقة بشرية|مراجعة يدوية|أكتر من دومين/.test(panel), panel.slice(0, 200));
   await shot(`claim_${tag}_step1`);
 
+  // 17 Dec 2026, his word: the free-address refusal follows the page language, and it says work address
+  const free = await ev(`(function(){
+    var m=document.getElementById('cp-mail'); m.value='someone@gmail.com'; m.dispatchEvent(new Event('input',{bubbles:true}));
+    return document.getElementById('cp-s1-msg').innerText.replace(/\\s+/g,' ').trim();
+  })()`);
+  const wantFree = lang === 'ar' ? 'الإيميل المجاني مرفوض. اكتب إيميل شغل.' : 'Free addresses are not accepted. Use your work address.';
+  check(tag + ': the free-address refusal is in the page language, in his words', String(free).trim() === wantFree, String(free).slice(0, 160));
+  await ev(`(function(){ var m=document.getElementById('cp-mail'); m.value=${JSON.stringify(email)}; m.dispatchEvent(new Event('input',{bubbles:true})); return 1; })()`);
+  await sleep(400);
+
   // the real loop to step 3
   await ev(`document.getElementById('cp-send').click()`);
   await sleep(6000);
@@ -75,6 +85,20 @@ const run = async (lang, email, tag) => {
             seal:!!seal && !seal.hidden, dash:!!dash && !dash.hidden};
   })()`);
   check(tag + ': step 3 shows the new header and the waiting sentence', step3 && step3.open && step3.pending && !step3.seal && !step3.dash, JSON.stringify(step3).slice(0, 220));
+  const copy3 = await ev(`(function(){
+    var s3=document.getElementById('cp-s3');
+    var ps=s3.querySelector('.cp-body > div').querySelectorAll('p');
+    var body=ps.length>1?ps[1].innerText.replace(/\\s+/g,' ').trim():'';
+    var hd=(s3.querySelector('.cp-side h3')||{}).innerText||'';
+    var box=(s3.querySelector('.cp-side')||{}).innerText||'';
+    return {body:body, head:hd.replace(/\\s+/g,' ').trim(), box:box.replace(/\\s+/g,' ').trim()};
+  })()`);
+  const wantBody = lang === 'ar' ? 'طلبك محفوظ، والصفحة بتتفتح للتعديل بعد موافقة الإدارة.' : 'Your claim is saved, and the page opens for editing once Pharmandi approves it.';
+  const wantHead = lang === 'ar' ? 'اللي هيحصل بعد الموافقة' : 'What happens after approval';
+  check(tag + ': step 3 body is his sentence', copy3 && copy3.body === wantBody, (copy3||{}).body);
+  check(tag + ': the box heading is his', copy3 && copy3.head === wantHead, (copy3||{}).head);
+  check(tag + ': the box promises no 45 free days and no "verified company"',
+    copy3 && !/45|٤٥/.test(copy3.box) && !/verified company|شركة موثقة/i.test(copy3.box), (copy3||{}).box.slice(0,220));
   // the first-sign-in role question covers the page; Escape writes nothing
   await ev(`(function(){var d=document.getElementById('kind-dlg'); if(d&&d.open) d.close(); return 1})()`);
   await sleep(1200);

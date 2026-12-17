@@ -2687,16 +2687,15 @@ html[lang="en"] #co-static .t-ar{display:none}
         <div>
           <div class="done-ic">✓</div>
           <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">تأكدنا إنك من </span><span class="t-en">We confirmed you are from </span><span id="cp-s3-co">—</span></p>
-          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الصفحة بقت تحت إيدك، والعلامة ظهرت عليها، من هنا تعدّل أي حاجة، وتضيف منتجات ومعدات وصور.</span><span class="t-en">The page is yours, the mark is on it, and from here you can change anything and add products, equipment and photos.</span></p>
+          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">طلبك محفوظ، والصفحة بتتفتح للتعديل بعد موافقة الإدارة.</span><span class="t-en">Your claim is saved, and the page opens for editing once Pharmandi approves it.</span></p>
           <div class="seal">✓ <span class="t-ar">شركة موثقة</span><span class="t-en">Verified company</span></div>
           <p id="cp-s3-pending" style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">طلبك وصل ومحفوظ، وفي انتظار موافقة الإدارة قبل ما الصفحة تتفتح للتعديل. هنبلغك على نفس الإيميل.</span><span class="t-en">Your claim is in and saved. It waits for Pharmandi's approval before the page opens for editing, and we will tell you on the same address.</span></p>
           <div class="cp-acts"><a class="btn" id="cp-open-dash" href="#"><span class="t-ar">افتح لوحة الشركة →</span><span class="t-en">Open the company dashboard →</span></a></div>
         </div>
         <aside class="cp-side">
-          <h3><span class="t-ar">اللي بيحصل بعد كده</span><span class="t-en">What happens next</span></h3>
+          <h3><span class="t-ar">اللي هيحصل بعد الموافقة</span><span class="t-en">What happens after approval</span></h3>
           <ul>
             <li><span class="t-ar">العلامة الصفراء بتظهر جنب اسم الشركة في الدليل وفي صفحتها</span><span class="t-en">The yellow mark appears beside the company name in the directory and on its page</span></li>
-            <li><span class="t-ar">الشركة الموثقة بتشوف السير الذاتية لمدة ٤٥ يوم مجاناً</span><span class="t-en">A verified company sees the CVs free for 45 days</span></li>
             <li><span class="t-ar">أي تعديل بيعمله الشركة بيبان على طول، ومحدش غيرها يقدر يعدّل</span><span class="t-en">Any change the company makes shows immediately, and nobody else can edit</span></li>
           </ul>
         </aside>
@@ -2733,6 +2732,14 @@ html[lang="en"] #co-static .t-ar{display:none}
       }
     }
     function setMsg(id,txt,cls){ var e=$(id); if(!e) return; e.className='cp-msg '+(cls||''); e.textContent=txt||''; }
+    /* 17 Dec 2026, his word: a free address is refused with his sentence, and the refusal follows the
+       page language. It used to be a literal Arabic string, so the English page showed Arabic, and it
+       told the reader to use the company domain, which is no longer the rule. */
+    function freeMsg(){
+      return (typeof LANG!=='undefined' && LANG==='ar')
+        ? 'الإيميل المجاني مرفوض. اكتب إيميل شغل.'
+        : 'Free addresses are not accepted. Use your work address.';
+    }
     function domainOf(a){ return String(a||'').split('@')[1]||''; }
     function matches(d){ d=String(d||'').toLowerCase(); if(!d) return false; return domains.some(function(x){ return d===x || d.slice(-(x.length+1))==='.'+x; }); }
     /* 16 Dec 2026, his correction: a long Latin run inside an Arabic sentence scrambles the order and
@@ -2783,7 +2790,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       var d=domainOf(a), ok=$('cp-dom-ok');
       if(ok) ok.setAttribute('data-on', (a && matches(d)) ? '1' : '0');
       if(!a){ setMsg('cp-s1-msg',''); return; }
-      if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg','الإيميل المجاني مرفوض. اكتب إيميل على '+((domains[0])||'دومين الشركة')+'.','bad'); }
+      if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); }
       else if(d && !matches(d)){ setMsg('cp-s1-msg','الدومين ده مش دومين الشركة. الطلب هيروح لمراجعة يدوية من الإدارة.','hint'); }
       else { setMsg('cp-s1-msg',''); }
     }
@@ -2816,7 +2823,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       if(!name){ setMsg('cp-s1-msg','اكتب اسمك.','bad'); return; }
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){ setMsg('cp-s1-msg','اكتب بريد إلكتروني صحيح.','bad'); return; }
       var d=domainOf(a);
-      if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg','الإيميل المجاني مرفوض. اكتب إيميل على '+((domains[0])||'دومين الشركة')+'.','bad'); return; }
+      if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); return; }
       if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg','الإرسال لسه مش متوصل. جرّب تاني بعد شوية.','bad'); return; }
       var btn=this; btn.disabled=true; setMsg('cp-s1-msg','بنبعت الرسالة...','hint');
       BE.claimSendLink({slug:slug,name:name,role:role,email:a,domainMatch:matches(d)})
@@ -2827,7 +2834,7 @@ html[lang="en"] #co-static .t-ar{display:none}
         .catch(function(err){
           btn.disabled=false;
           var c=(err&&(err.code||err.message))||'';
-          if(c==='free-domain'){ setMsg('cp-s1-msg','الإيميل المجاني مرفوض. اكتب إيميل على '+((domains[0])||'دومين الشركة')+'.','bad'); }
+          if(c==='free-domain'){ setMsg('cp-s1-msg',freeMsg(),'bad'); }
           else if(c==='rate-limited'){ setMsg('cp-s1-msg','بعتنالك رسالة قريب. استنى دقيقة وجرّب تاني.','bad'); }
           else if(c==='exists'){ setMsg('cp-s1-msg','الإيميل ده عليه حساب بالفعل. سجّل الدخول بيه وارجع لنفس اللينك.','bad'); }
           else if(c==='send-failed-account-left'){ setMsg('cp-s1-msg','الرسالة ما اتبعتتش، والحساب اللي اتعمل فضل موجود. متجرّبش تاني بنفس الإيميل وكلّم الإدارة.','bad'); }
