@@ -1821,6 +1821,10 @@ a.btn,a.btn:hover,a.btn.ghost,a.btn.ghost:hover,.claimline a,.claimline a:hover,
 .admin-card .claim-main{flex:1;min-width:260px}
 .admin-card .claim-end{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
 .admin-card .claim-pair .lbl{font-size:10.5px;color:#6b7d99;letter-spacing:0}
+/* 17 Dec 2026: the four facts on a claim row read as a label over its value, one language at a time. */
+.admin-card .claim-fact{display:block;margin:5px 0}
+.admin-card .claim-fact .lbl{display:block;font-size:10.5px;color:#6b7d99;line-height:1.5}
+.admin-card .claim-fact b{display:block;font-size:13px;line-height:1.6}
 .admin-card .claim-pair b{font-size:12.5px}
 .admin-card .claim-warn{margin:2px 0 4px;font-size:12px;color:#a32626;font-weight:600}
 .admin-card .claim-tick{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:#44597a;margin:4px 0 2px}
@@ -2280,8 +2284,12 @@ html[lang="en"] #co-static .t-ar{display:none}
       b.setAttribute('aria-current', b.getAttribute('data-sec')===id ? 'true' : 'false');
     });
     var sec=null; SECS.forEach(function(s){ if(s.id===id) sec=s; });
+    /* 17 Dec 2026, the owner's answer: the heading follows the page language like the rest of the
+       site, so the English page carries the English name and the Arabic page the Arabic one. The
+       sidebar card below is deliberately both at once and is not touched. */
+    var nmAr=(PROF&&PROF.nameAr)||(PROF&&PROF.nameEn)||slug, nmEn=(PROF&&PROF.nameEn)||(PROF&&PROF.nameAr)||slug;
     var head = (id==='page')
-      ? ['لوحة الشركة – '+esc(companyName()), 'Company dashboard – '+esc(companyName())]
+      ? ['لوحة الشركة – '+esc(nmAr), 'Company dashboard – '+esc(nmEn)]
       : (sec&&sec.title ? ['لوحة الشركة – '+sec.title[0], 'Company dashboard – '+sec.title[1]]
                         : ['لوحة الشركة','Company dashboard']);
     $('dash-h1').innerHTML=T(head[0],head[1]);
@@ -2678,8 +2686,7 @@ html[lang="en"] #co-static .t-ar{display:none}
           <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">تأكدنا إنك من </span><span class="t-en">We confirmed you are from </span><span id="cp-s3-co">—</span></p>
           <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الصفحة بقت تحت إيدك، والعلامة ظهرت عليها، من هنا تعدّل أي حاجة، وتضيف منتجات ومعدات وصور.</span><span class="t-en">The page is yours, the mark is on it, and from here you can change anything and add products, equipment and photos.</span></p>
           <div class="seal">✓ <span class="t-ar">شركة موثقة</span><span class="t-en">Verified company</span></div>
-          <p id="cp-s3-auto" hidden style="margin:10px 0 0;font-size:13.2px;color:var(--ink-2);line-height:1.8"><span class="t-ar">إيميلك على دومين الشركة نفسه، فالتحقق تم تلقائيًا.</span><span class="t-en">Your address is on the company's own domain, so the check ran automatically.</span></p>
-          <p id="cp-s3-pending" hidden style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">طلبك وصل ومحفوظ، وفي انتظار موافقة الإدارة قبل ما الصفحة تتفتح للتعديل. هنبلغك على نفس الإيميل.</span><span class="t-en">Your claim is in and saved. It waits for Pharmandi's approval before the page opens for editing, and we will tell you on the same address.</span></p>
+          <p id="cp-s3-pending" style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">طلبك وصل ومحفوظ، وفي انتظار موافقة الإدارة قبل ما الصفحة تتفتح للتعديل. هنبلغك على نفس الإيميل.</span><span class="t-en">Your claim is in and saved. It waits for Pharmandi's approval before the page opens for editing, and we will tell you on the same address.</span></p>
           <div class="cp-acts"><a class="btn" id="cp-open-dash" href="#"><span class="t-ar">افتح لوحة الشركة →</span><span class="t-en">Open the company dashboard →</span></a></div>
         </div>
         <aside class="cp-side">
@@ -2767,20 +2774,13 @@ html[lang="en"] #co-static .t-ar{display:none}
       var e=$('cp-s3-co'); if(e) e.innerHTML='<bdi dir="ltr">'+esc(shortName())+'</bdi>';
       var d=$('cp-open-dash'); if(d) d.setAttribute('href','#dash-'+slug);
       step(3);
-      /* 17 Dec 2026, the owner's policy: an address on the company's own domain is verified here and
-         now; every other claim waits for his approval, and the page says that instead of telling a
-         company the page is already hers. The rules decide it, not this code: they refuse the write
-         for any address that is not on the company's own domain, and the refusal is what shows the
-         waiting line. */
-      if(window.BE && BE.claimAutoApprove){
-        BE.claimAutoApprove(slug, shortName()).then(function(r){
-          var auto=$('cp-s3-auto'), pend=$('cp-s3-pending'),
-              seal=document.querySelector('#cp-s3 .seal'), dash=$('cp-open-dash');
-          if(r&&r.auto){ if(auto) auto.hidden=false; if(pend) pend.hidden=true; return; }
-          if(auto) auto.hidden=true; if(pend) pend.hidden=false;
-          if(seal) seal.hidden=true; if(dash) dash.hidden=true;
-        }).catch(function(){});
-      }
+      /* 17 Dec 2026, the owner's word: nothing verifies automatically and every claim comes to him,
+         whatever it is. So step 3 says one thing, that the claim is saved and waiting, and the seal
+         and the dashboard button stay hidden until he approves in the admin panel. */
+      var pend=$('cp-s3-pending'), seal=document.querySelector('#cp-s3 .seal'), dash=$('cp-open-dash');
+      if(pend) pend.hidden=false;
+      if(seal) seal.hidden=true;
+      if(dash) dash.hidden=true;
     }
     function pollVerified(tries){
       if(!(window.BE&&BE.claimVerified)) return;
@@ -8217,25 +8217,62 @@ function renderAdminInbox(){
     BE.cardsAll().then(function(l){
       var claims=(l||[]).filter(function(c){ return String(c.claimState||'')==='pending'; });
       var cc=document.getElementById('co-claim-count'); if(cc) cc.textContent=claims.length;
+      /* 17 Dec 2026, the owner's ask: before he approves, the row tells him the four things he reads
+         on - the claimant's own address, the company's address already on record, whether the two are
+         the same, and whether the claimant's domain is the company's website domain. Information for
+         his decision; nothing here approves anything. Both languages, always. */
+      /* the row is written in the reader's language only: L1 picks one of the two strings */
+      var L1=function(ar,en){ return (document.documentElement.getAttribute('lang')||'ar')==='en'?en:ar; };
       cl.innerHTML = claims.length ? claims.map(function(c){
         var slug=String(c.claimCompany||'');
-        var card=document.querySelector('#co-static .cocard[data-slug="'+slug.replace(/"/g,'')+'"]');
-        var site=card?String(card.getAttribute('data-cosite')||''):'';
-        var dom=site.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/.*$/,'').toLowerCase();
-        var em=String(c.contactEmail||'').toLowerCase();
-        var edom=em.indexOf('@')>0?em.split('@')[1]:'';
-        var mismatch=!!(dom && edom && edom!==dom && edom.slice(-(dom.length+1))!=='.'+dom);
         var uid=esc(String(c.id));
-        return '<div class="admin-card'+(mismatch?' claim-bad':'')+'"><div class="claim-main">'
+        return '<div class="admin-card" data-claimrow="'+uid+'"><div class="claim-main">'
           + '<h4 style="margin-top:8px">'+esc(c.name||slug)+'</h4>'
-          + '<p class="claim-pair"><span class="lbl">جهة الاتصال</span><b dir="ltr">'+esc(em||'-')+'</b>'
-          + '<span class="lbl">دومين الشركة المسجل</span><b dir="ltr">'+esc(dom||'-')+'</b></p>'
-          + (mismatch?'<p class="claim-warn">تحذير: البريد ليس على دومين الشركة</p>':(dom?'':'<p class="claim-warn">مفيش دومين مسجل للشركة</p>'))
+          + '<p class="claim-fact"><span class="lbl">'+L1('البريد اللي سجّل بيه صاحب الطلب','The address the claimant signed up with')+'</span><b dir="ltr">'+esc(String(c.contactEmail||'').toLowerCase()||'-')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('بريد الشركة المسجل عندنا','The company&rsquo;s own address on record')+'</span><b dir="ltr" data-coemail="'+uid+'">&hellip;</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('هل هو نفس البريد؟','Are the two the same address?')+'</span><b data-cosame="'+uid+'">&hellip;</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('دومين بريد صاحب الطلب مقابل دومين موقع الشركة','The claimant&rsquo;s domain against the company&rsquo;s website domain')+'</span><b data-codom="'+uid+'">&hellip;</b></p>'
           + '<p class="mini">'+esc(c.city||'')+(c.country?' · '+esc(c.country):'')+(c.siteUrl?' · '+esc(c.siteUrl):'')+'</p>'
           + '<div class="claim-end"><label class="claim-tick"><input type="checkbox" data-claim-tick="'+uid+'" /> <span>أؤكد أن بريد التواصل على دومين الشركة نفسها</span></label>'
           + '<button class="btn small" data-claim-ok="'+uid+'" disabled>تأكيد ووضع الشارة الزرقاء</button></div>'
           + '</div></div>';
       }).join('') : '<p class="empty-note">مفيش طلبات مستنية.</p>';
+      /* the facts that need the company's own record, filled in per row */
+      claims.forEach(function(c){
+        var slug=String(c.claimCompany||''), uid=String(c.id);
+        var em=String(c.contactEmail||'').toLowerCase();
+        var edom=em.indexOf('@')>0?em.split('@')[1]:'';
+        var card=document.querySelector('#co-static .cocard[data-slug="'+slug.replace(/"/g,'')+'"]');
+        var site=card?String(card.getAttribute('data-cosite')||''):'';
+        var dom=site.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/.*$/,'').toLowerCase();
+        var domEl=cl.querySelector('[data-codom="'+uid+'"]');
+        var coEl=cl.querySelector('[data-coemail="'+uid+'"]');
+        var sameEl=cl.querySelector('[data-cosame="'+uid+'"]');
+        if(domEl) domEl.innerHTML = !dom
+          ? L1('مفيش موقع مسجل للشركة','No website on record for this company')
+          : ((edom && (edom===dom || edom.slice(-(dom.length+1))==='.'+dom))
+              ? L1('مطابق','Matches')
+              : L1('مش مطابق','Does not match'))
+            + ' <span dir="ltr">('+esc(edom||'-')+' / '+esc(dom)+')</span>';
+        /* a company with no address on record has no co/<slug>.json at all: that is "none on record",
+           not a failure. Only a real error in the request or the file is reported as unreadable. */
+        fetch('co/'+encodeURIComponent(slug)+'.json').then(function(r){
+          if(r.status===404) return null;
+          if(!r.ok) throw 0;
+          return r.json();
+        }).then(function(d){
+          var own=String((d&&(d.email||d.email2))||'').toLowerCase();
+          if(!d) own='';
+          if(coEl) coEl.innerHTML = own ? esc(own) : L1('مفيش بريد مسجل','None on record');
+          if(sameEl) sameEl.innerHTML = !own
+            ? L1('مفيش بريد مسجل للمقارنة','Nothing on record to compare')
+            : (own===em ? L1('نفس البريد','Same address')
+                        : L1('مختلف','Different'));
+        }).catch(function(){
+          if(coEl) coEl.innerHTML=L1('تعذر قراءة السجل','Could not read the record');
+          if(sameEl) sameEl.innerHTML=L1('تعذرت المقارنة','Cannot compare');
+        });
+      });
     }).catch(function(){});
   }
   var pl=document.getElementById('planreqs-list');
@@ -8685,7 +8722,10 @@ showView();
   try{ db=fs.initializeFirestore(a,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})}); }
   catch(e){ db=fs.getFirestore(a); }
     window.PM_FS={fs:fs,db:db}; try{ pmNetWatch(); }catch(e){}
-  if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]); }
+  if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]);
+    /* 17 Dec 2026: the photo path is tested against the emulator too, so a test upload never reaches
+       the real bucket. Only a config that names an emulator host takes this branch. */
+    if(cfg.emulator.storage){ try{ sg.connectStorageEmulator(sg.getStorage(a),cfg.emulator.storage[0],cfg.emulator.storage[1]); }catch(e){} } }
   function rows(q){ return q.docs.map(function(d){ return Object.assign({},d.data(),{id:d.id}); }); }
   // PH-33 (10 Dec 2026): the directory query carries no orderBy, so the page sorts the cards itself.
   function sortCards(list){ return (list||[]).slice().sort(function(a,b){ return String(a.name||'').localeCompare(String(b.name||'')); }); }
@@ -8836,28 +8876,6 @@ showView();
       var d=back.exists()?back.data():{};
       if(String(d.claimCompany||'')!==data.claimCompany) throw new Error('claim-not-recorded');
       return {verified:true, state:String(d.claimState||'')};
-    },
-    /* 17 Dec 2026, the owner's verification policy, his words of 11:21 ("الاثنين مع بعض"): the claim
-       is verified automatically only when the proven address sits on the company's own domain. The
-       domain is not chosen here - it comes from companyDomains/{slug}, which only the admin writes -
-       so this call cannot talk its way in. The rules refuse every other address, and a refusal is
-       reported as "waiting for approval", never as an error and never as a success. */
-    claimAutoApprove: async function(slug, name){
-      var u=auth.currentUser; if(!u) return {auto:false,reason:'no-user'};
-      try{ await u.reload(); }catch(e){}
-      if(!u.emailVerified) return {auto:false,reason:'unverified'};
-      try{ await u.getIdToken(true); }catch(e){}
-      var key=String(slug||''); if(!key) return {auto:false,reason:'no-slug'};
-      var ref=fs.doc(db,'companies',key);
-      var approval={approvedAt:Date.now(),approvedBy:'auto-domain',approvedUid:u.uid};
-      try{
-        var cur=await fs.getDoc(ref);
-        /* an existing record is only ever given the approval fields; a new one carries the name the
-           directory already shows for the company, never a name typed into this form. */
-        if(cur.exists()){ await fs.setDoc(ref,approval,{merge:true}); }
-        else { approval.name=String(name||'').slice(0,120); await fs.setDoc(ref,approval); }
-      }catch(e){ return {auto:false, reason:(e&&e.code)||'denied'}; }
-      return {auto:true};
     },
     claimSync: async function(){
       var u=auth.currentUser; if(!u) return null;
