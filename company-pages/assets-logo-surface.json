@@ -1,0 +1,689 @@
+{
+ "/companies/abdi-i-brahim-logo.svg": {
+  "cover": 4.9,
+  "lum": 0.263,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/adwia-pharmaceuticals-logo.webp": {
+  "cover": 22.1,
+  "lum": 0.843,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/aja-pharma-industries-co-ltd-logo.webp": {
+  "cover": 42.3,
+  "lum": 0.725,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/alfasigma-logo.webp": {
+  "cover": 9.6,
+  "lum": 0.244,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/algorithm-sal-logo.webp": {
+  "cover": 7.4,
+  "lum": 0.163,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/amoun-pharmaceutical-company-logo.svg": {
+  "cover": 23.6,
+  "lum": 0.909,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/anchor-mark-logo.webp": {
+  "cover": 10.5,
+  "lum": 0.121,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/angelini-pharma-logo.svg": {
+  "cover": 8.5,
+  "lum": 0.059,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/apex-pharma-logo.webp": {
+  "cover": 9.6,
+  "lum": 0.212,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/arab-drug-company-for-pharmaceuticals-and-chemical-industries-adco-logo.webp": {
+  "cover": 28.2,
+  "flipped_by": "render contrast on white under 1.5",
+  "lum": 0.628,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/arabio-arab-company-for-pharmaceutical-products-logo.webp": {
+  "cover": 17.4,
+  "lum": 0.232,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/aug-pharma-logo.webp": {
+  "cover": 14,
+  "lum": 0.252,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/aurobindo-pharma-logo.webp": {
+  "cover": 7.9,
+  "lum": 0.191,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/avalon-pharma-logo.webp": {
+  "cover": 38.9,
+  "lum": 0.911,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/bahrain-pharma-logo.webp": {
+  "cover": 80.5,
+  "lum": 0.539,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/bausch-str-bel-logo.svg": {
+  "cover": 4.2,
+  "lum": 0.154,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/birzeit-pharmaceutical-company-bpc-logo.webp": {
+  "cover": 10.1,
+  "lum": 0.439,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/borg-pharmaceutical-industries-logo.webp": {
+  "cover": 11.2,
+  "lum": 0.154,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/cadmach-machinery-logo.webp": {
+  "cover": 9,
+  "lum": 0.138,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/chamunda-pharma-machinery-logo.svg": {
+  "cover": 6,
+  "lum": 0.273,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/changzhou-shinma-drying-engineering-logo.webp": {
+  "cover": 31.3,
+  "lum": 0.338,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/chemipharm-logo.webp": {
+  "cover": 4,
+  "lum": 0.272,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/chiesi-farmaceutici-logo.svg": {
+  "cover": 9,
+  "lum": 0.128,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/cid-chemical-industries-development-logo.webp": {
+  "cover": 30.7,
+  "lum": 0.091,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/cooper-pharma-logo.webp": {
+  "cover": 6.8,
+  "lum": 0.249,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/dar-al-dawa-logo.webp": {
+  "cover": 7.3,
+  "lum": 0.258,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/delta-pharma-logo.svg": {
+  "cover": 33.1,
+  "lum": 0.046,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/deva-holding-logo.svg": {
+  "cover": 7.6,
+  "lum": 0.576,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/diosna-logo.svg": {
+  "cover": 8.4,
+  "lum": 0.192,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/domp-logo.svg": {
+  "cover": 13.3,
+  "lum": 0.243,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/eip-egyptian-international-pharmaceuticals-logo.webp": {
+  "cover": 8.3,
+  "lum": 0.195,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/eipico-egyptian-international-pharmaceutical-industries-company-logo.webp": {
+  "cover": 63,
+  "lum": 0.272,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/elizabeth-scheu-kniss-logo.svg": {
+  "cover": 14.8,
+  "lum": 0.137,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/esteve-logo.svg": {
+  "cover": 10.4,
+  "lum": 0.858,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/eva-pharma-logo.svg": {
+  "cover": 12.6,
+  "lum": 0.844,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/exemed-pharma-logo.webp": {
+  "cover": 26.7,
+  "lum": 0.811,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/fette-compacting-logo.svg": {
+  "cover": 8,
+  "lum": 0.56,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/freund-corporation-logo.svg": {
+  "cover": 7.4,
+  "lum": 0.143,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/frewitt-logo.webp": {
+  "cover": 8.6,
+  "lum": 0.745,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/gansons-logo.webp": {
+  "cover": 17.9,
+  "lum": 0.105,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/gea-logo.svg": {
+  "cover": 13.6,
+  "lum": 0.041,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/glatt-logo.webp": {
+  "cover": 26.9,
+  "lum": 0.085,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/globalpharma-logo.webp": {
+  "cover": 6.7,
+  "flipped_by": "render contrast on white under 1.5",
+  "lum": 0.633,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/granules-india-logo.webp": {
+  "cover": 58,
+  "lum": 0.264,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/groupe-laprophan-logo.webp": {
+  "cover": 54.7,
+  "lum": 0.782,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/harro-h-fliger-logo.svg": {
+  "cover": 3.1,
+  "lum": 0.395,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/hikma-pharmaceuticals-logo.svg": {
+  "cover": 13.7,
+  "lum": 0.289,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/hosokawa-alpine-logo.svg": {
+  "cover": 17.4,
+  "lum": 0.222,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/htds-egypt-ose-logo.webp": {
+  "cover": 42.3,
+  "lum": 0.788,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/ibsa-logo.svg": {
+  "cover": 27.6,
+  "lum": 0.215,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/ima-active-ima-group-logo.webp": {
+  "cover": 9.3,
+  "lum": 0.102,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/ima-group-logo.webp": {
+  "cover": 52.2,
+  "lum": 0.837,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/ima-iberica-logo.webp": {
+  "cover": 11.6,
+  "lum": 0.098,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/iol-chemicals-logo.webp": {
+  "cover": 5.8,
+  "flipped_by": "render contrast on white under 1.5",
+  "lum": 0.267,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/italfarmaco-logo.webp": {
+  "cover": 57.1,
+  "lum": 0.536,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/jerusalem-pharmaceutical-company-jpc-logo.webp": {
+  "cover": 50,
+  "lum": 0.866,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/jiangsu-hengrui-pharmaceuticals-logo.webp": {
+  "cover": 32.2,
+  "lum": 0.334,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/julphar-gulf-pharmaceutical-industries-logo.webp": {
+  "cover": 11.1,
+  "lum": 0.084,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/kahira-pharmaceuticals-chemical-industries-company-logo.webp": {
+  "cover": 49.4,
+  "lum": 0.099,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/karnavati-engineering-rimek-logo.webp": {
+  "cover": 34.1,
+  "lum": 0.26,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/l-b-bohle-logo.svg": {
+  "cover": 6.6,
+  "lum": 0.052,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/marcyrl-pharmaceutical-industries-logo.webp": {
+  "cover": 13.5,
+  "lum": 0.63,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/medical-union-pharmaceuticals-mup-logo.webp": {
+  "cover": 10.2,
+  "lum": 0.176,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/medis-logo.webp": {
+  "cover": 23.7,
+  "lum": 0.306,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/medis-medical-distribution-logo.webp": {
+  "cover": 59.1,
+  "lum": 0.153,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/medpharma-logo.svg": {
+  "cover": 12,
+  "lum": 0.343,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/memphis-pharmaceuticals-logo.webp": {
+  "cover": 25.4,
+  "lum": 0.157,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/menarini-logo.svg": {
+  "cover": 11.7,
+  "lum": 0.586,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/mepaco-logo.webp": {
+  "cover": 38.2,
+  "lum": 0.092,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/midas-pharma-gmbh-logo.svg": {
+  "cover": 6.7,
+  "lum": 0.756,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/mymsa-logo.webp": {
+  "cover": 32.3,
+  "lum": 0.692,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/national-pharmaceutical-industries-npi-logo.webp": {
+  "cover": 37.5,
+  "lum": 0.727,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/natoli-engineering-logo.webp": {
+  "cover": 48.7,
+  "lum": 0.779,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/neopharma-logo.webp": {
+  "cover": 6.1,
+  "lum": 0.139,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/nerhadou-pharmaceuticals-logo.webp": {
+  "cover": 18.3,
+  "lum": 0.537,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/novartis-egypt-logo.svg": {
+  "cover": 4.1,
+  "lum": 0.037,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/october-pharma-logo.webp": {
+  "cover": 36.9,
+  "lum": 0.748,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/oman-pharmaceutical-products-co-llc-opp-logo.webp": {
+  "cover": 16,
+  "lum": 0.531,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/pharmaghreb-logo.webp": {
+  "cover": 11.2,
+  "lum": 0.239,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/prism-pharma-machinery-logo.webp": {
+  "cover": 35.3,
+  "lum": 0.266,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/ptk-logo.webp": {
+  "cover": 12.5,
+  "lum": 0.115,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/qatar-pharma-logo.webp": {
+  "cover": 11.8,
+  "lum": 0.1,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/qatar-pharmaceutical-industries-qpi-logo.webp": {
+  "cover": 33.5,
+  "lum": 0.168,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/rich-packing-machinery-logo.webp": {
+  "cover": 10.6,
+  "lum": 0.106,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/riyadh-pharma-logo.webp": {
+  "cover": 32.4,
+  "lum": 0.275,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/roche-logo.svg": {
+  "cover": 12.2,
+  "lum": 0.091,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/romaco-logo.svg": {
+  "cover": 6.4,
+  "lum": 0.095,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/sabaa-pharmaceuticals-international-company-for-pharmaceutical-industries-and-chemicals-logo.svg": {
+  "cover": 6,
+  "lum": 0.056,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/saja-pharmaceuticals-logo.webp": {
+  "cover": 18.4,
+  "lum": 0.212,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/sedico-logo.svg": {
+  "cover": 10.7,
+  "lum": 0.048,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/sejong-pharmatech-logo.webp": {
+  "cover": 13.1,
+  "lum": 0.517,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/shababtec-logo.webp": {
+  "cover": 13.3,
+  "lum": 0.183,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/shanghai-pharmaceuticals-sph-logo.webp": {
+  "cover": 29.9,
+  "lum": 0.808,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/shouguang-fukang-logo.webp": {
+  "cover": 7.1,
+  "lum": 0.181,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/sigma-pharmaceutical-group-logo.svg": {
+  "cover": 16.4,
+  "lum": 0.121,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/sinopharm-group-logo.webp": {
+  "cover": 44.6,
+  "lum": 0.825,
+  "surface": "dark",
+  "white_ink": false
+ },
+ "/companies/sothema-logo.webp": {
+  "cover": 4.8,
+  "lum": 0.082,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/stada-logo.svg": {
+  "cover": 9.6,
+  "lum": 0.863,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/state-company-for-drug-industries-and-medical-appliances-sdi-logo.webp": {
+  "cover": 90.8,
+  "lum": 0.805,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/sudair-pharma-sudair-pharmaceutical-company-logo.svg": {
+  "cover": 15.5,
+  "lum": 0.258,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/syntegon-logo.svg": {
+  "cover": 7.9,
+  "lum": 0.015,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/tabuk-pharmaceuticals-logo.webp": {
+  "cover": 54.1,
+  "lum": 0.163,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/technoscient-logo.webp": {
+  "cover": 7.1,
+  "lum": 0.099,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/teriak-logo.webp": {
+  "cover": 6,
+  "lum": 0.348,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/tianfeng-pharmaceutical-machinery-logo.webp": {
+  "cover": 14.5,
+  "lum": 0.789,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/tofflon-logo.webp": {
+  "cover": 14.1,
+  "lum": 0.138,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/truking-logo.webp": {
+  "cover": 7.5,
+  "lum": 0.117,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/uhlmann-logo.svg": {
+  "cover": 7.8,
+  "lum": 0.839,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/united-pharmatek-logo.webp": {
+  "cover": 9,
+  "lum": 0.089,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/utopia-pharmaceuticals-logo.webp": {
+  "cover": 21,
+  "lum": 0.4,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/zambon-logo.svg": {
+  "cover": 10.9,
+  "lum": 0.923,
+  "surface": "dark",
+  "white_ink": true
+ },
+ "/companies/zhejiang-fuchang-machinery-logo.webp": {
+  "cover": 74.2,
+  "lum": 0.726,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/zhejiang-guobang-logo.webp": {
+  "cover": 6.6,
+  "lum": 0.157,
+  "surface": "light",
+  "white_ink": false
+ },
+ "/companies/zhejiang-huahai-logo.webp": {
+  "cover": 13.6,
+  "lum": 0.711,
+  "surface": "dark",
+  "white_ink": true
+ }
+}
