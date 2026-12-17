@@ -101,3 +101,19 @@ if [ -n "$SHIPPED_CO" ]; then git add -- $SHIPPED_CO; fi
 git -c user.name=pharmandi-bot -c user.email=bot@pharmandi.com commit -q -m "$MSG"
 git log --oneline -1
 git push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" HEAD:gh-pages
+
+# 17 Dec 2026, his rule: a deploy moves main with it. gh-pages had run four days ahead of main, so
+# everything deployed since 13 Dec sat outside the CI and the CodeQL that run on main. The same
+# commit that is now served goes to main, and then this checks that main really holds it: if it does
+# not, the deploy fails loudly instead of leaving the two apart again.
+SOURCE_SHA="$(git -C "$REPO_ROOT" rev-parse HEAD)"
+if ! git -C "$REPO_ROOT" push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" "$SOURCE_SHA:main"; then
+  echo "DEPLOY FAILED: the page is on gh-pages, but main could not be moved to $SOURCE_SHA" >&2
+  exit 6
+fi
+REMOTE_MAIN="$(git -C "$REPO_ROOT" ls-remote "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" refs/heads/main | awk '{print $1}')"
+if [ "$REMOTE_MAIN" != "$SOURCE_SHA" ]; then
+  echo "DEPLOY FAILED: main is $REMOTE_MAIN, the deployed source is $SOURCE_SHA" >&2
+  exit 6
+fi
+echo "main is $SOURCE_SHA, the same commit gh-pages now serves"
