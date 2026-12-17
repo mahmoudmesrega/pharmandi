@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -483,19 +487,19 @@ header.top{line-height:1.55}
 <main class="pgmain">
 
 
-<div class="hero"><div class="wrap"><div class="hero-card">
+<div class="hero"><div class="wrap"><div class="hero-card solo">
   <div class="hero-txt">
-    <div class="logo-tile"><img src="" alt="Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals &amp; Chemical Industries) logo" /></div>
+    <div class="logo-tile init" aria-hidden="true">AP</div>
     <h1><span class="t-ar">Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals & Chemical Industries)</span><span class="t-en">Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals & Chemical Industries)</span></h1>
-    <p class="nm-en"><span class="t-ar"></span><span class="t-en">Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals & Chemical Industries)</span></p>
+    <p class="nm-en"><span class="t-ar">Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals & Chemical Industries)</span><span class="t-en">Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals & Chemical Industries)</span></p>
     <p class="lead"><span class="t-ar">Alexandria Company for Pharmaceuticals & Chemical Industries واحدة من أكثر شركات الأدوية المعروفة في مصر؛ تصنّع وتسوّق وتوزّع أدوية جنيسة بعلامات تجارية لمنتجات صحة الإنسان والحيوان، إضافة إلى أجهزة طبية.</span><span class="t-en">Alexandria Company for Pharmaceuticals & Chemical industries is one of the most recognized pharmaceutical companies in Egypt that manufactures, markets and distributes branded generics of human and animal health products in addition to medical appliances.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">أدوية ومنتجات بيطرية وأجهزة طبية</span><span class="t-en">Pharmaceuticals, veterinary products and medical appliances</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">الإسكندرية</span><span class="t-en">Alexandria</span></span><span class="chip"><span class="t-ar">أدوية ومنتجات بيطرية وأجهزة طبية</span><span class="t-en">Pharmaceuticals, veterinary products and medical appliances</span></span><span class="chip"><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></span></div>
     <div class="cta">
       
       <a class="btn ghost" href="https://www.alexcopharma.net" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
     </div>
   </div>
-  <figure class="hero-photo"><img src="" alt="" /><figcaption><span class="t-ar"></span><span class="t-en"></span></figcaption></figure>
+  
 </div></div></div>
 
 <div class="wrap"><div class="facts"></div><div class="claimline"><span><span class="t-ar">هل دي شركتك؟</span><span class="t-en">Is this your company?</span></span><a href="/#claim-alexandria-pharmaceuticals-alexandria-co-for-pharmaceuticals-chemical-industries" data-claim-link="alexandria-pharmaceuticals-alexandria-co-for-pharmaceuticals-chemical-industries"><span class="t-ar">استلم الصفحة وعدّلها</span><span class="t-en">Claim this page and edit it</span> <span class="t-ar">←</span><span class="t-en">→</span></a><small><span class="t-ar">الدخول بإيميل على دومين الشركة الرسمي، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.</span><span class="t-en">Sign in with an email on the company official domain; the claim is reviewed before any editing right opens.</span></small></div></div>
@@ -503,7 +507,7 @@ header.top{line-height:1.55}
 <main class="pgmain2">
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></span></div>
+  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></div>
   <div class="two">
     <div class="card prose"><p><span class="t-ar">تمتلك شركة الإسكندرية محفظة متنوعة وكبيرة تضم أكثر من 185 منتجًا تشمل منتجات دوائية ومنتجات بيطرية وأجهزة طبية. ولتحقيق ذلك لدينا منشآت حديثة وعاملون على درجة عالية من المهارة والتفاني.
 
@@ -516,14 +520,17 @@ The company specializes in the production of pharmaceutical, veterinary products
 
 
 
-
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2><span class="t-ar">المنتجات والمجالات العلاجية</span><span class="t-en">Products and therapeutic areas</span></h2><span class="sub"><span class="t-ar">من موقع الشركة</span><span class="t-en">From the company's own site</span></span></div>
+  <div class="card prose"><p><span class="t-ar">منتجات دوائية ومنتجات بيطرية وأجهزة طبية؛ التخدير، وتخدير الأسنان، والمسكنات الموضعية، وأدوية الجهاز التنفسي، والجهاز الهضمي، والعيون، والقلب والأوعية.</span><span class="t-en">Pharmaceutical Products, Veterinary Products, and Medical appliances; anaesthetics, Dental anaesthetics, local analgesics, Respiratory, Gastrointestinal, ophthalmic, and cardiovascular drugs</span></p></div>
+</div></section>
 
 
 
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><span class="t-ar">https://www.alexcopharma.net</span><span class="t-en">https://www.alexcopharma.net</span></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://www.alexcopharma.net" target="_blank" rel="noopener" dir="ltr">https://www.alexcopharma.net</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>

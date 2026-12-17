@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -487,9 +491,9 @@ header.top{line-height:1.55}
   <div class="hero-txt">
     <div class="logo-tile"><img src="/companies/eva-pharma-logo.svg" alt="Eva Pharma logo" /></div>
     <h1><span class="t-ar">Eva Pharma</span><span class="t-en">Eva Pharma</span></h1>
-    <p class="nm-en"><span class="t-ar"></span><span class="t-en">Eva Pharma</span></p>
+    <p class="nm-en"><span class="t-ar">Eva Pharma</span><span class="t-en">Eva Pharma</span></p>
     <p class="lead"><span class="t-ar">EVA Pharma الأولى في صناعة الأدوية المصرية، بفريق من 5000 شخص و3 منشآت تصنيع معتمدة دوليًا وأكثر من 300 منتج في محفظتها.</span><span class="t-en">EVA Pharma is first in the Egyptian pharmaceutical industry, with 5,000 people on its team, 3 internationally accredited manufacturing facilities and 300+ products in its portfolio.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية</span><span class="t-en">Pharmaceutical manufacturing</span></span><span class="chip"><span class="t-ar">تأسست 1997</span><span class="t-en">Founded 1997</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">الجيزة</span><span class="t-en">Giza</span></span><span class="chip"><span class="t-ar">تأسست 1997</span><span class="t-en">Founded 1997</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية</span><span class="t-en">Pharmaceutical manufacturing</span></span><span class="chip"><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></span></div>
     <div class="cta">
       
       <a class="btn ghost" href="https://www.evapharma.com" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
@@ -503,7 +507,7 @@ header.top{line-height:1.55}
 <main class="pgmain2">
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></span></div>
+  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></div>
   <div class="two">
     <div class="card prose"><p><span class="t-ar">تأسست إيفا فارما في القاهرة عام 1997 على يد الدكتور منير أرمانيوس. وتمتد جذور المجموعة إلى عام 1917، حين أسّس الدكتور رياض أرمانيوس شركة للاستيراد والتصدير للمنتجات الدوائية.</span><span class="t-en">EVA Pharma was founded in Cairo in 1997 by Dr. Mounir Armanious. The group's roots go back to 1917, when Dr. Riad Armanious established an import and export company for pharmaceutical products.</span></p><p><span class="t-ar">تشمل المجالات العلاجية التي تركّز عليها: الأورام، وعلوم الأعصاب، والجهاز التنفسي، وطب القلب والأيض، ومضادات العدوى، وطب العيون، وصحة العظام، وإدارة الألم، وأمراض الكبد، والتخسيس والعافية، والصحة الجنسية والإنجابية.</span><span class="t-en">Therapeutic areas of focus include oncology, neuroscience, respiratory, cardiometabolic medicine, anti-infectives, ophthalmology, bone health and pain management, hepatology, slimming and wellbeing, and sexual and reproductive health.</span></p><p><span class="t-ar">تدعم منشآتها التصنيعية الثلاث المعتمدة عالميًا مركزان للأبحاث، وتنتج المنشآت نحو 1,000,000 عبوة يوميًا. وتعلن الشركة عن أكثر من 500 منتج في خط تطويرها.</span><span class="t-en">Its three globally certified manufacturing facilities are supported by two research centres, and the facilities produce around 1,000,000 packs daily. The company reports 500+ products in its pipeline.</span></p></div>
     
@@ -511,7 +515,7 @@ header.top{line-height:1.55}
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar"></span><span class="t-en">Facilities and accreditation</span></h2></div>
+  <div class="sec-h"><h2><span class="t-ar">Facilities and accreditation</span><span class="t-en">Facilities and accreditation</span></h2></div>
   <div class="cards3"></div>
   <div class="tagrow"><span class="tag"><span class="t-ar">El-Haram Facility, Giza</span><span class="t-en">El-Haram Facility, Giza</span></span><span class="tag"><span class="t-ar">6th of October Manufacturing Complex</span><span class="t-en">6th of October Manufacturing Complex</span></span><span class="tag"><span class="t-ar">Immunosuppressants Facility, 10th of Ramadan</span><span class="t-en">Immunosuppressants Facility, 10th of Ramadan</span></span><span class="tag"><span class="t-ar">EVA Pharma for Industry, Sudair, KSA</span><span class="t-en">EVA Pharma for Industry, Sudair, KSA</span></span><span class="tag"><span class="t-ar">Accredited by EDA, SFDA, EMA and Health Canada</span><span class="t-en">Accredited by EDA, SFDA, EMA and Health Canada</span></span></div>
 </div></section>
@@ -523,7 +527,7 @@ header.top{line-height:1.55}
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><span class="t-ar">https://www.evapharma.com</span><span class="t-en">https://www.evapharma.com</span></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://www.evapharma.com" target="_blank" rel="noopener" dir="ltr">https://www.evapharma.com</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>

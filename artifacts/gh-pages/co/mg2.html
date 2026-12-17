@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -483,19 +487,19 @@ header.top{line-height:1.55}
 <main class="pgmain">
 
 
-<div class="hero"><div class="wrap"><div class="hero-card">
+<div class="hero"><div class="wrap"><div class="hero-card solo">
   <div class="hero-txt">
-    <div class="logo-tile"><img src="" alt="MG2 logo" /></div>
+    <div class="logo-tile init" aria-hidden="true">M</div>
     <h1><span class="t-ar">MG2</span><span class="t-en">MG2</span></h1>
-    <p class="nm-en"><span class="t-ar"></span><span class="t-en">MG2</span></p>
+    <p class="nm-en"><span class="t-ar">MG2</span><span class="t-en">MG2</span></p>
     <p class="lead"><span class="t-ar">في MG2، ومنذ 1966، نعمل بجد لضمان أقصى قدر من الابتكار التقني لعملائنا في إنتاج آلات أوتوماتيكية لصناعات الأدوية والمكمّلات الغذائية ومستحضرات التجميل والأغذية.</span><span class="t-en">In MG2, since 1966, we have been working hard to guarantee to our customers the maximum technological innovation applied to the production of automatic machines for the pharmaceutical, nutraceutical, cosmetic and food industries.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/it.svg" alt="" /><span class="t-ar">إيطاليا</span><span class="t-en">Italy</span></span><span class="chip"><span class="t-ar">ماكينات آلية لصناعات الأدوية والمكمّلات ومستحضرات التجميل والأغذية (تعبئة الكبسولات وتقنيات التغليف)</span><span class="t-en">Automatic machines for the pharmaceutical, nutraceutical, cosmetic and food industries (capsule fillers and packaging technology)</span></span><span class="chip"><span class="t-ar">تأسست 1966</span><span class="t-en">Founded 1966</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/it.svg" alt="" /><span class="t-ar">إيطاليا</span><span class="t-en">Italy</span></span><span class="chip"><span class="t-ar">بيانورو (بولونيا)</span><span class="t-en">Pianoro (Bologna)</span></span><span class="chip"><span class="t-ar">تأسست 1966</span><span class="t-en">Founded 1966</span></span><span class="chip"><span class="t-ar">ماكينات آلية لصناعات الأدوية والمكمّلات ومستحضرات التجميل والأغذية (تعبئة الكبسولات وتقنيات التغليف)</span><span class="t-en">Automatic machines for the pharmaceutical, nutraceutical, cosmetic and food industries (capsule fillers and packaging technology)</span></span><span class="chip"><span class="chip role"><span class="t-ar">علامة معدات</span><span class="t-en">equipment brand</span></span></span></div>
     <div class="cta">
       
       <a class="btn ghost" href="https://www.mg2.it" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
     </div>
   </div>
-  <figure class="hero-photo"><img src="" alt="" /><figcaption><span class="t-ar"></span><span class="t-en"></span></figcaption></figure>
+  
 </div></div></div>
 
 <div class="wrap"><div class="facts"></div><div class="claimline"><span><span class="t-ar">هل دي شركتك؟</span><span class="t-en">Is this your company?</span></span><a href="/#claim-mg2" data-claim-link="mg2"><span class="t-ar">استلم الصفحة وعدّلها</span><span class="t-en">Claim this page and edit it</span> <span class="t-ar">←</span><span class="t-en">→</span></a><small><span class="t-ar">الدخول بإيميل على دومين الشركة الرسمي، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.</span><span class="t-en">Sign in with an email on the company official domain; the claim is reviewed before any editing right opens.</span></small></div></div>
@@ -506,14 +510,17 @@ header.top{line-height:1.55}
 
 
 
-
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2><span class="t-ar">المنتجات والمجالات العلاجية</span><span class="t-en">Products and therapeutic areas</span></h2><span class="sub"><span class="t-ar">من موقع الشركة</span><span class="t-en">From the company's own site</span></span></div>
+  <div class="card prose"><p><span class="t-ar">ماكينات آلية لصناعات الأدوية والمكمّلات ومستحضرات التجميل والأغذية؛ وماكينات تعبئة الكبسولات وتقنيات التغليف.</span><span class="t-en">Automatic machines for the pharmaceutical, nutraceutical, cosmetic and food industries; capsule fillers and packaging technology.</span></p></div>
+</div></section>
 
 
 
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span class="t-ar">Via del Savena, 18, 40065 Pian di Macina di Pianoro (Bologna), Italy</span><span class="t-en">Via del Savena, 18, 40065 Pian di Macina di Pianoro (Bologna), Italy</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="lb"><span class="t-ar">تليفون</span><span class="t-en">Phone</span></div><div class="vl"><span class="t-ar">+39 051 4694111</span><span class="t-en">+39 051 4694111</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><span class="t-ar">https://www.mg2.it</span><span class="t-en">https://www.mg2.it</span></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span dir="ltr">Via del Savena, 18, 40065 Pian di Macina di Pianoro (Bologna), Italy</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="lb"><span class="t-ar">تليفون</span><span class="t-en">Phone</span></div><div class="vl"><a href="tel:+390514694111" dir="ltr">+39 051 4694111</a></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://www.mg2.it" target="_blank" rel="noopener" dir="ltr">https://www.mg2.it</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>

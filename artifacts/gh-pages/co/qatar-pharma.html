@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -483,19 +487,19 @@ header.top{line-height:1.55}
 <main class="pgmain">
 
 
-<div class="hero"><div class="wrap"><div class="hero-card">
+<div class="hero"><div class="wrap"><div class="hero-card solo">
   <div class="hero-txt">
     <div class="logo-tile"><img src="/companies/qatar-pharma-logo.webp" alt="Qatar Pharma logo" /></div>
     <h1><span class="t-ar">Qatar Pharma</span><span class="t-en">Qatar Pharma</span></h1>
-    <p class="nm-en"><span class="t-ar"></span><span class="t-en">Qatar Pharma</span></p>
+    <p class="nm-en"><span class="t-ar">Qatar Pharma</span><span class="t-en">Qatar Pharma</span></p>
     <p class="lead"><span class="t-ar">Qatar Pharma منشأة لتصنيع محاليل الوريد ومحاليل الغسيل الكلوي والأدوية الموضعية، ملتزمة بتزويد السوق المحلية والعالمية بأدوية حديثة عالية الفعالية وآمنة.</span><span class="t-en">Qatar Pharma is Intravenous infusions, Dialysis solutions & Topical Drug Manufacturing facility, committed to provide local and international market with modern, highly effective, safe Drugs.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/qa.svg" alt="" /><span class="t-ar">قطر</span><span class="t-en">Qatar</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية (محاليل وريدية، ومحاليل غسيل كلوي، ومستحضرات موضعية)</span><span class="t-en">Pharmaceutical manufacturing (IV infusion, dialysis solutions, topicals)</span></span><span class="chip"><span class="t-ar">تأسست 2009</span><span class="t-en">Founded 2009</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/qa.svg" alt="" /><span class="t-ar">قطر</span><span class="t-en">Qatar</span></span><span class="chip"><span class="t-ar">الدوحة</span><span class="t-en">Doha</span></span><span class="chip"><span class="t-ar">تأسست 2009</span><span class="t-en">Founded 2009</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية (محاليل وريدية، ومحاليل غسيل كلوي، ومستحضرات موضعية)</span><span class="t-en">Pharmaceutical manufacturing (IV infusion, dialysis solutions, topicals)</span></span><span class="chip"><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></span></div>
     <div class="cta">
       
       <a class="btn ghost" href="https://qatarpharma.org" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
     </div>
   </div>
-  <figure class="hero-photo"><img src="" alt="" /><figcaption><span class="t-ar"></span><span class="t-en"></span></figcaption></figure>
+  
 </div></div></div>
 
 <div class="wrap"><div class="facts"></div><div class="claimline"><span><span class="t-ar">هل دي شركتك؟</span><span class="t-en">Is this your company?</span></span><a href="/#claim-qatar-pharma" data-claim-link="qatar-pharma"><span class="t-ar">استلم الصفحة وعدّلها</span><span class="t-en">Claim this page and edit it</span> <span class="t-ar">←</span><span class="t-en">→</span></a><small><span class="t-ar">الدخول بإيميل على دومين الشركة الرسمي، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.</span><span class="t-en">Sign in with an email on the company official domain; the claim is reviewed before any editing right opens.</span></small></div></div>
@@ -503,7 +507,7 @@ header.top{line-height:1.55}
 <main class="pgmain2">
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></span></div>
+  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></div>
   <div class="two">
     <div class="card prose"><p><span class="t-ar">قطر فارما هي أول منشأة للمحاليل الوريدية في الدوحة بقطر، وهي الشركة الدوائية الرائدة في الخليج العربي، وقد بدأت العمل عام 2009. ولديها إسهام واعد في تقديم منتجات طبية عالية الجودة في قطاع الرعاية الصحية.
 
@@ -527,7 +531,7 @@ Qatar Pharma manufacturing facilities have been designed and built to meet all m
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span class="t-ar">Industrial Area, Small & Mid. Industries Zone, Zone 81 Street 29, Bldg. 51, P.O. Box 41119, Doha, Qatar</span><span class="t-en">Industrial Area, Small & Mid. Industries Zone, Zone 81 Street 29, Bldg. 51, P.O. Box 41119, Doha, Qatar</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="lb"><span class="t-ar">تليفون</span><span class="t-en">Phone</span></div><div class="vl"><span class="t-ar">+974 44114242</span><span class="t-en">+974 44114242</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><div class="lb"><span class="t-ar">بريد إلكتروني</span><span class="t-en">Email</span></div><div class="vl"><span class="t-ar">info@qatarpharma.org</span><span class="t-en">info@qatarpharma.org</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><span class="t-ar">https://qatarpharma.org</span><span class="t-en">https://qatarpharma.org</span></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span dir="ltr">Industrial Area, Small &amp; Mid. Industries Zone, Zone 81 Street 29, Bldg. 51, P.O. Box 41119, Doha, Qatar</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="lb"><span class="t-ar">تليفون</span><span class="t-en">Phone</span></div><div class="vl"><a href="tel:+97444114242" dir="ltr">+974 44114242</a></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><div class="lb"><span class="t-ar">بريد إلكتروني</span><span class="t-en">Email</span></div><div class="vl"><a href="mailto:info@qatarpharma.org" dir="ltr">info@qatarpharma.org</a></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://qatarpharma.org" target="_blank" rel="noopener" dir="ltr">https://qatarpharma.org</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>

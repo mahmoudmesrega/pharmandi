@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -483,19 +487,19 @@ header.top{line-height:1.55}
 <main class="pgmain">
 
 
-<div class="hero"><div class="wrap"><div class="hero-card">
+<div class="hero"><div class="wrap"><div class="hero-card solo">
   <div class="hero-txt">
     <div class="logo-tile"><img src="/companies/amoun-pharmaceutical-company-logo.svg" alt="Amoun Pharmaceutical Company logo" /></div>
     <h1><span class="t-ar">Amoun Pharmaceutical Company</span><span class="t-en">Amoun Pharmaceutical Company</span></h1>
-    <p class="nm-en"><span class="t-ar"></span><span class="t-en">Amoun Pharmaceutical Company</span></p>
+    <p class="nm-en"><span class="t-ar">Amoun Pharmaceutical Company</span><span class="t-en">Amoun Pharmaceutical Company</span></p>
     <p class="lead"><span class="t-ar">Amoun Pharmaceutical Company واحدة من شركات تصنيع الأدوية الرائدة في مصر، وتقدّم أدوية عالية الجودة تحسّن حياة المرضى في الأسواق المحلية والعالمية.</span><span class="t-en">Amoun Pharmaceutical Company is one of Egypt's leading pharmaceutical manufacturers, delivering high-quality medicines that improve patients' lives across local and international markets.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية</span><span class="t-en">Pharmaceutical manufacturing</span></span><span class="chip"><span class="t-ar">تأسست 1998</span><span class="t-en">Founded 1998</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">مدينة العبور</span><span class="t-en">El Obour City</span></span><span class="chip"><span class="t-ar">تأسست 1998</span><span class="t-en">Founded 1998</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية</span><span class="t-en">Pharmaceutical manufacturing</span></span><span class="chip"><span class="chip role"><span class="t-ar">مورّد مواد فعالة</span><span class="t-en">API supplier</span></span></span><span class="chip"><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></span></div>
     <div class="cta">
       
       <a class="btn ghost" href="https://amoun.com" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
     </div>
   </div>
-  <figure class="hero-photo"><img src="" alt="" /><figcaption><span class="t-ar"></span><span class="t-en"></span></figcaption></figure>
+  
 </div></div></div>
 
 <div class="wrap"><div class="facts"><div class="fact"><div class="k"><span class="t-ar">تأسست</span><span class="t-en">Founded</span></div><div class="v"><span class="t-ar">1998</span><span class="t-en">1998</span></div></div><div class="fact"><div class="k"><span class="t-ar">المقر</span><span class="t-en">Headquarters</span></div><div class="v"><span class="t-ar">El Obour City, Egypt</span><span class="t-en">El Obour City, Egypt</span></div></div><div class="fact"><div class="k"><span class="t-ar">المجموعة الأم</span><span class="t-en">Parent group</span></div><div class="v"><span class="t-ar">Arcera, Abu Dhabi</span><span class="t-en">Arcera, Abu Dhabi</span></div></div></div><div class="claimline"><span><span class="t-ar">هل دي شركتك؟</span><span class="t-en">Is this your company?</span></span><a href="/#claim-amoun-pharmaceutical-company" data-claim-link="amoun-pharmaceutical-company"><span class="t-ar">استلم الصفحة وعدّلها</span><span class="t-en">Claim this page and edit it</span> <span class="t-ar">←</span><span class="t-en">→</span></a><small><span class="t-ar">الدخول بإيميل على دومين الشركة الرسمي، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.</span><span class="t-en">Sign in with an email on the company official domain; the claim is reviewed before any editing right opens.</span></small></div></div>
@@ -503,7 +507,7 @@ header.top{line-height:1.55}
 <main class="pgmain2">
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></span></div>
+  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></div>
   <div class="two">
     <div class="card prose"><p><span class="t-ar">منذ 1998 بنت أمون قدراتها على امتداد سلسلة قيمة الدواء، من البحث والتطوير إلى التصنيع والتسويق والتوزيع والتصدير.</span><span class="t-en">Since 1998, Amoun has built capabilities across the pharmaceutical value chain, from research and development to manufacturing, marketing, distribution and export.</span></p><p><span class="t-ar">أمون ركن أساسي في Arcera، وهي شركة دولية لعلوم الحياة مقرها أبوظبي. ومع Acino وBirgi Mefar تشكّل جزءًا من شبكة عالمية تجمع الخبرة العلمية وتميّز التصنيع والانتشار الدولي.</span><span class="t-en">Amoun is a key pillar of Arcera, an international life sciences company based in Abu Dhabi. Together with Acino and Birgi Mefar it is part of a global network that combines scientific expertise, manufacturing excellence and international reach.</span></p><p><span class="t-ar">يقع مقر أمون في مدينة العبور، وتشغّل واحدة من أكبر منشآت تصنيع الأدوية وأكثرها تقدمًا تقنيًا في أفريقيا والشرق الأوسط.</span><span class="t-en">Headquartered in El Obour City, Amoun operates one of Africa's and the Middle East's largest and most technologically advanced pharmaceutical manufacturing facilities.</span></p></div>
     
@@ -511,7 +515,7 @@ header.top{line-height:1.55}
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar"></span><span class="t-en">What the company does</span></h2></div>
+  <div class="sec-h"><h2><span class="t-ar">What the company does</span><span class="t-en">What the company does</span></h2></div>
   <div class="cards3"></div>
   <div class="tagrow"><span class="tag"><span class="t-ar">Research and development</span><span class="t-en">Research and development</span></span><span class="tag"><span class="t-ar">Manufacturing</span><span class="t-en">Manufacturing</span></span><span class="tag"><span class="t-ar">Marketing</span><span class="t-en">Marketing</span></span><span class="tag"><span class="t-ar">Distribution</span><span class="t-en">Distribution</span></span><span class="tag"><span class="t-ar">Export</span><span class="t-en">Export</span></span></div>
 </div></section>
@@ -523,7 +527,7 @@ header.top{line-height:1.55}
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><span class="t-ar">https://amoun.com</span><span class="t-en">https://amoun.com</span></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://amoun.com" target="_blank" rel="noopener" dir="ltr">https://amoun.com</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>
