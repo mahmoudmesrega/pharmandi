@@ -4965,7 +4965,19 @@ function lazyFlag(code){ return '<img data-src="flags/'+code+'.svg" alt="" width
 /* 17 Dec 2026, CodeQL (DOM text reinterpreted as HTML): the value comes from our own markup, but a
    scheme check costs nothing and makes it impossible for a javascript: or data: URL to become an img
    src if that attribute is ever filled from data. */
-function pmFillImgs(root){ var imgs=(root||document).querySelectorAll('img[data-src]'); for(var i=0;i<imgs.length;i++){ if(!imgs[i].getAttribute('src')){ var d=String(imgs[i].getAttribute('data-src')||''); if(d && !/^\s*(?:javascript|data|vbscript):/i.test(d) && !/^\s*\/\//.test(d)) imgs[i].setAttribute('src', d); } } }
+/* 17 Dec 2026, CodeQL (DOM text reinterpreted as HTML): the value is parsed as a URL and only a
+   same-origin http(s) path is written back, so no other scheme and no other host can become an img
+   src, whatever the attribute holds. */
+function pmFillImgs(root){
+  var imgs=(root||document).querySelectorAll('img[data-src]');
+  for(var i=0;i<imgs.length;i++){
+    if(imgs[i].getAttribute('src')) continue;
+    var u=null; try{ u=new URL(String(imgs[i].getAttribute('data-src')||''), location.href); }catch(e){ u=null; }
+    if(u && (u.protocol==='http:'||u.protocol==='https:') && u.origin===location.origin){
+      imgs[i].setAttribute('src', u.pathname+u.search);
+    }
+  }
+}
 function renderCompDD(){
   var box=document.getElementById('comp-dd'); if(!box) return;
   var seen=[], items=[], cur=null;
@@ -8711,7 +8723,10 @@ var pmApplyLang0=applyLang;
 applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){} };
 /* PH-S3: the address bar, the canonical and og:url all follow the language, so the page a visitor is
    reading is the page a search engine indexes and the page a copied link reopens. */
-function pmLangUrl(code){ return 'https://pharmandi.com/' + (code==='en' ? '' : '?lang='+code); }
+/* 17 Dec 2026, CodeQL: the canonical address is one of four literals rather than a string built at
+   run time, so what reaches the canonical and og:url tags is a constant this file wrote. */
+var PM_LANG_URL={en:'https://pharmandi.com/',ar:'https://pharmandi.com/?lang=ar',de:'https://pharmandi.com/?lang=de',it:'https://pharmandi.com/?lang=it'};
+function pmLangUrl(code){ return PM_LANG_URL[code]||PM_LANG_URL.en; }
 function pmSyncLangUrl(){
   var want=pmLangUrl(LANG);
   try{
