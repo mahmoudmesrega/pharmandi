@@ -134,6 +134,23 @@ check('and the blue seal in the same action', f.badge && f.badge.stringValue ===
 const card = await (await fetch(docUrl('companyCards/uid-claim-own'), { headers: { Authorization: 'Bearer owner' } })).json();
 check('and the card is listed in the directory', !!(card.fields && card.fields.listed && card.fields.listed.booleanValue === true), JSON.stringify(card.fields && card.fields.listed));
 await shot('e2e_14_claim_approved_blue');
+// the panel read back from the record: the queue no longer holds her, and the seal list shows her blue
+await send('Page.navigate', { url: 'http://127.0.0.1:8123/?lang=en#owner' });
+await sleep(9000);
+await ev(`(function(){var d=document.getElementById('kind-dlg'); if(d&&d.open) d.close(); return 1})()`);
+await sleep(1500);
+const afterApproval = await ev(`(function(){
+  var q=document.getElementById('co-claim-count'), b=document.getElementById('co-badge-list');
+  var rows=[].map.call(b.querySelectorAll('.admin-card'), function(c){
+    var h=c.querySelector('h4'), m=c.querySelector('.mini');
+    return {name:h?h.textContent.trim():'', tier:m?m.textContent.trim():''};
+  }).filter(function(r){ return /Adwia/.test(r.name); });
+  return {queue:q?q.textContent:'', adwia:rows};
+})()`);
+check('after a reload she has left the queue and carries the blue seal', afterApproval && afterApproval.queue === '2' && afterApproval.adwia.length === 1 && /Blue/.test(afterApproval.adwia[0].tier), JSON.stringify(afterApproval).slice(0, 220));
+await ev(`(function(){var b=document.getElementById('co-badge-list'); if(b) b.scrollIntoView({block:'start'}); return 1})()`);
+await sleep(1000);
+await shot('e2e_15_badge_list_after_approval');
 
 // the panel, in English and in Arabic
 const box = await ev(`(function(){var l=document.getElementById('co-claim-list'); var r=l.getBoundingClientRect(); return {x:0,y:Math.max(0,r.top-60+window.scrollY),width:1360,height:Math.min(900, r.height+120)};})()`);

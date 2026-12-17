@@ -7937,7 +7937,12 @@ function beLoadAds(){
   return Promise.all([BE.loadAds(uidAtStart,ownerMode),BE.loadVerified()]).then(function(r){
     if(seq!==beLoadSeq) return;
     if(!uidAtStart && ACCT && ACCT.uid) return;
-    userAds=r[0]; verifiedCompanies={}; companyTiers={}; r[1].forEach(function(c){ verifiedCompanies[c.id]=c.name; if(c.badge) companyTiers[c.id]=c.badge; });
+    userAds=r[0]; verifiedCompanies={}; companyTiers={};
+    /* 17 Dec 2026: the badge document is keyed by the page slug, while the panel lists companies by
+       name, so both keys are filled here. Before this, a company whose document was keyed by its slug
+       read as carrying no seal even when it did. */
+    r[1].forEach(function(c){ verifiedCompanies[c.id]=c.name; verifiedCompanies[normCo(c.name)]=c.name;
+      if(c.badge){ companyTiers[c.id]=c.badge; companyTiers[normCo(c.name)]=c.badge; } });
     renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); refreshAcct();
   }).catch(function(){});
 }
@@ -9307,6 +9312,9 @@ showView();
          approved and unsealed. The gold badge is untouched here and stays his alone. */
       b.set(fs.doc(db,'companies',key),{name:name,approvedAt:Date.now(),approvedBy:(auth.currentUser&&auth.currentUser.uid)||'',
         approvedUid:String(claimantUid||''),badge:'blue'},{merge:true});
+      /* and the claim leaves the queue in the same commit, so an approved company is not left sitting
+         in front of him as if it were still waiting */
+      b.set(fs.doc(db,'companyCards',String(claimantUid)),{claimState:'approved'},{merge:true});
       BE.auditAppend(b,'company.approve',key,'',name+' '+(claimantUid||'')); return b.commit(); },
     verify:function(key,name){ return BE.setBadge(key,name,'blue'); },
     unverify:function(key,name){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'companies',key)); BE.auditAppend(b,'company.unverify',key,name,''); return b.commit(); }
