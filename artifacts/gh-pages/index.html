@@ -1762,6 +1762,9 @@ html[lang="en"] #co-static .cocard p.t-en{display:-webkit-box}
 /* 17 Dec 2026: the line was running the full width of a 1280 page, which is unreadable at 12 px,
    so it is capped to the same measure as the full text and wraps to two lines. The link gets a
    separator with a real gap on both sides, so it never reads as a run-on. */
+/* 17 Dec 2026: the subheading is gone at his word, so the heading sits close to the notice line
+   and the filters follow it; nothing floats in the gap where the paragraph used to be. */
+#co-static .sec-head{margin-bottom:10px}
 #co-static .co-legal{margin:0 0 14px;font-size:12px;line-height:1.75;color:#7b8aa3;max-width:700px}
 /* 17 Dec 2026: he asked for the full notice behind a small icon at the end of the line instead of a
    link to a block further down. The icon is a round muted button, 44px of tap area on a phone. */
@@ -1985,7 +1988,7 @@ html[lang="en"] #co-static .t-ar{display:none}
 @media (max-width:860px){#co-static .cogrid{grid-template-columns:repeat(2,1fr)}#co-static .cocard{--ph-h:120px}}
 @media (max-width:540px){#co-static .cogrid{grid-template-columns:1fr}#co-static .cocard{--ph-h:150px}}
 </style>
-<div class="sec-head"><div><h2><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h2><p><span class="t-ar">دليل شركات صناعة الأدوية. كل صفحة شركة اتعملت من بيانات الشركة المنشورة على موقعها الرسمي.</span><span class="t-en">Pharmaceutical companies. Every company page is built from the company’s own published data.</span></p></div></div>
+<div class="sec-head"><div><h2><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h2></div></div>
 <p class="co-legal"><span class="t-ar">أسماء الشركات والعلامات التجارية والشعارات هنا ملك لأصحابها، وتُعرض للتعريف بالشركات العاملة في الصناعة الدوائية فقط، ووجودها لا يعني شراكة أو اعتمادًا أو تأييدًا.<button type="button" class="co-legal-btn" data-co-legal aria-haspopup="dialog" aria-controls="co-legal-dlg" aria-label="الإشعار الكامل"><span aria-hidden="true">!</span></button><a class="co-legal-link" href="disclaimer.html" data-co-legal aria-haspopup="dialog" aria-controls="co-legal-dlg">إخلاء المسؤولية</a></span><span class="t-en">Company names, trademarks, and logos here belong to their owners and identify companies in the pharmaceutical industry only; their presence does not imply partnership, endorsement, or approval.<button type="button" class="co-legal-btn" data-co-legal aria-haspopup="dialog" aria-controls="co-legal-dlg" aria-label="Full notice"><span aria-hidden="true">!</span></button><a class="co-legal-link" href="disclaimer.html" data-co-legal aria-haspopup="dialog" aria-controls="co-legal-dlg">Disclaimer</a></span></p>
 <div class="co-filter" id="co-filter">
   <div class="co-f">
