@@ -111,9 +111,13 @@ if ! git -C "$REPO_ROOT" push "https://x-access-token:${GH_PAT}@github.com/mahmo
   echo "DEPLOY FAILED: the page is on gh-pages, but main could not be moved to $SOURCE_SHA" >&2
   exit 6
 fi
+# 17 Dec 2026: main is protected - changes come through a pull request and five status checks - so a
+# merge makes main a different commit from the source it deploys. The test is therefore that main
+# CONTAINS the deployed source, not that it equals it: main may not be behind what is served.
 REMOTE_MAIN="$(git -C "$REPO_ROOT" ls-remote "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" refs/heads/main | awk '{print $1}')"
-if [ "$REMOTE_MAIN" != "$SOURCE_SHA" ]; then
-  echo "DEPLOY FAILED: main is $REMOTE_MAIN, the deployed source is $SOURCE_SHA" >&2
+git -C "$REPO_ROOT" fetch -q "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" main 2>/dev/null || true
+if ! git -C "$REPO_ROOT" merge-base --is-ancestor "$SOURCE_SHA" FETCH_HEAD 2>/dev/null; then
+  echo "DEPLOY FAILED: main ($REMOTE_MAIN) does not contain the deployed source $SOURCE_SHA" >&2
   exit 6
 fi
-echo "main is $SOURCE_SHA, the same commit gh-pages now serves"
+echo "main contains $SOURCE_SHA, the commit gh-pages now serves"
