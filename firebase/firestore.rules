@@ -622,26 +622,34 @@ service cloud.firestore {
       return !exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
         || acctDoc(request.auth.uid).get('suspended', false) != true;
     }
-    function cvAccess() {
-      // Owner rule (12 Dec 2026, in his words: the yellow or blue badge is the verification):
-      // a company Pharmandi has verified reads the CVs when it is on Premium or Premium Plus, or
-      // when he opens them for it by hand with the control in the admin panel, which writes
-      // accounts/<uid>.cvGrant; the grant counts on any plan, Basic included. A plan alone never
-      // opens a CV, so an unverified company is refused whatever it pays. This is the same test
-      // cvReader() in the upload Worker makes on the CV file.
+    // 17 Dec 2026, the owner's rule, in his words: the gold seal is what opens the CVs and the blue
+    // one does not. Nothing has to sit on top of the gold seal, and the seal is the only badge
+    // document in the database, which only he writes - so a company cannot give itself the CVs.
+    function myClaimSlug() {
+      return signedIn() && exists(/databases/$(database)/documents/companyCards/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.get('claimCompany', '')
+        : '';
+    }
+    function goldSealed() {
       return signedIn()
-        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
-        // suspend: a suspended company reads no CVs, whatever its plan or grant says.
-        && acctDoc(request.auth.uid).get('suspended', false) != true
-        // 12 Dec 2026, the owner's rule: the badge is the verification. A CV record and the private
-        // contact record behind it open only to a company he has verified, never to a plan alone.
-        // This is the same test cvReader() in the upload Worker already makes on the CV file.
-        && acctDoc(request.auth.uid).get('verified', false) == true
+        && myClaimSlug() != ''
+        && exists(/databases/$(database)/documents/companies/$(myClaimSlug()))
+        && get(/databases/$(database)/documents/companies/$(myClaimSlug())).data.get('badge', '') == 'yellow';
+    }
+    function cvAccess() {
+      return signedIn()
+        // suspend: a suspended company reads no CVs, whatever seal it carries.
+        && notSuspended()
         && (
-             acctDoc(request.auth.uid).get('plan', '') == 'premium'
-          || acctDoc(request.auth.uid).get('plan', '') == 'plus'
-          || acctDoc(request.auth.uid).get('cvGrant', false) == true
-        );
+             // the gold seal, on its own
+             goldSealed()
+             // the older path, kept as it was: a verified company on a paid plan or with his grant
+             || (exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+                 && acctDoc(request.auth.uid).get('verified', false) == true
+                 && (acctDoc(request.auth.uid).get('plan', '') == 'premium'
+                     || acctDoc(request.auth.uid).get('plan', '') == 'plus'
+                     || acctDoc(request.auth.uid).get('cvGrant', false) == true))
+           );
     }
     // Public company cards (10 Dec 2026): the Companies section shows the registered companies to
     // visitors, so this collection holds the display copy only - name, country, city and the plan
