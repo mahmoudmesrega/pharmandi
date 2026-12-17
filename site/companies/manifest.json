@@ -143,13 +143,7 @@
    "fmt": "svg"
   }
  },
- "bilim-i-la": {
-  "logo": {
-   "file": "companies/bilim-i-la-logo.webp",
-   "src": "https://www.bilimilac.com.tr/public/website/images/social/facebook_icon2.png",
-   "fmt": "webp"
-  }
- },
+ "bilim-i-la": {},
  "birzeit-pharmaceutical-company-bpc": {
   "logo": {
    "file": "companies/birzeit-pharmaceutical-company-bpc-logo.webp",
@@ -733,13 +727,7 @@
    "dark": true
   }
  },
- "orchidia-pharmaceutical-industries": {
-  "logo": {
-   "file": "companies/orchidia-pharmaceutical-industries-logo.webp",
-   "src": "https://orchidiapharma.com/storage/vecteezy-facebook-logo-png-facebook-icon-transparent-png-18930698-1.webp",
-   "fmt": "webp"
-  }
- },
+ "orchidia-pharmaceutical-industries": {},
  "ptk": {
   "logo": {
    "file": "companies/ptk-logo.webp",
