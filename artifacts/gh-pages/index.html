@@ -1738,6 +1738,9 @@ html[lang="en"] #co-static .cocard .loc,html[lang="en"] #co-static .cocard .loc 
    pinned inside that area's start corner, and the name and text below it with nothing overlapping. */
 #co-static .lt{position:absolute;top:-54px;inset-inline-start:10px;z-index:3;width:58px;height:44px;border:1px solid #cfd9e8;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(10,30,60,.08);overflow:hidden;flex:none}
 #co-static .lt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;padding:7px 8px;box-sizing:border-box;z-index:1}
+/* 17 Dec 2026: the tile's image sat on a white plate, so a logo drawn in white ink disappeared into it.
+   On the dark tile the plate goes, which is what the company page already did for the same reason. */
+.lt.dark img{background:transparent}
 #co-static .lt.dark{background:#1d2145;border-color:#1d2145}
 #co-static .lt.dark img{background:transparent}
 #co-static .lt .ini{font-weight:700;font-size:16px;letter-spacing:.02em;color:#33506f;line-height:1;user-select:none}
