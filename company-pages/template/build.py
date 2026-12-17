@@ -81,7 +81,7 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 .hero-card.solo .logo-tile{margin-inline:auto}
 .hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
-.logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
+.logo-tile{min-width:96px;height:96px;border:1px solid #c2cddd;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#d5dce9;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
 .logo-tile.init{width:96px;height:96px;min-width:96px;padding:0;background:var(--teal-soft);border-color:var(--line);font-size:30px;font-weight:800;color:var(--teal-deep);letter-spacing:.02em}
 h1{font-size:33px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:-.2px}
@@ -528,7 +528,13 @@ def hero(d):
     # empty <figure> with an empty <img>, which drew a blank grey panel on 101 of the 160 pages.
     # 17 Dec 2026: a company that publishes no logo gets its initials in the tile, never an empty frame.
     if d.get('logo'):
-        logo_tile = (f'<div class="logo-tile{" dark" if d.get("logo_dark") else ""}">'
+        # 17 Dec 2026: the tile used to be white, so the thirteen companies whose published mark is white
+        # artwork (Amoun, Adwia, Stada, Uhlmann, Zambon, Esteve, Avalon, Nerhadou, Mymsa, Frewitt,
+        # Laprophan, Tianfeng, Zhejiang Huahai) drew white on white and the tile read as an empty box. The
+        # tile now carries one light neutral surface for every company, measured to show both white and
+        # dark marks, so no logo depends on a per-logo brightness flag. The old "dark" class is gone with
+        # the flag: it was wrong in both directions (six white marks unmarked, thirteen dark ones marked).
+        logo_tile = (f'<div class="logo-tile">'
                      f'<img src="{d["logo"]}" alt="{html.escape(d["name_en_short"])} logo" /></div>')
     else:
         logo_tile = f'<div class="logo-tile init" aria-hidden="true">{html.escape(d.get("initials") or "")}</div>'
