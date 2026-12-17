@@ -537,12 +537,17 @@ def hero(d):
                                              f'<figcaption>{T(d["hero_cap_ar"], d["hero_cap_en"])}</figcaption></figure>')
     else:
         card_cls, hero_photo = 'hero-card solo', ''
+    # 17 Dec 2026: the line under the title carries the company's name in the reader's other language, so
+    # the two lines never print the same string. A record that holds one name has no second line at all -
+    # it used to fall back to the title's own language and print the name twice.
+    nm_line = (f'<p class="nm-en">{T(d["name_line_ar"], d["name_line_en"])}</p>'
+               if (d.get('name_line_ar') or d.get('name_line_en')) else '')
     return f"""
 <div class="hero"><div class="wrap"><div class="{card_cls}">
   <div class="hero-txt">
     {logo_tile}
     <h1>{T(d['name_ar'], d['name_en_short'])}{d.get('vchip','')}</h1>
-    <p class="nm-en">{T(d['name_line_ar'], d['name_line_en'])}</p>
+    {nm_line}
     <p class="lead">{T(d['lead_ar'], d['lead_en'])}</p>
     <div class="chips">{chips}</div>
     <div class="cta">
