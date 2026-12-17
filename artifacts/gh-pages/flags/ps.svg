@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-ps" viewBox="0 0 640 480">
+  <defs>
+    <clipPath id="ps-a">
+      <path fill-opacity=".7" d="M-118 0h682.7v512H-118z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#ps-a)" transform="translate(-77.7)scale(.9375)">
+    <g fill-rule="evenodd" stroke-width="1pt">
+      <path fill="#000" d="M-123.3 0h852.6v170.7h-852.6z"/>
+      <path fill="#fff" d="M-123.3 170.7h852.6v170.7h-852.6z"/>
+      <path fill="#090" d="M-123.3 341.3h852.6V512h-852.6z"/>
+      <path fill="#f00" d="M-123.3 0l255.8 256-255.8 256z"/>
+    </g>
+  </g>
+</svg>

@@ -90,9 +90,12 @@ def record_to_page(rec):
     # 17 Dec 2026: the chips are every fact the record carries about where and what the company is -
     # country, city, founding year, sector, and each role it holds - the same set the live pages showed.
     chips = []
-    cc = (rec.get('country_code') or 'eg').lower()
+    # 17 Dec 2026: a record with no country_code used to get the Egypt flag, which put Egypt on two
+    # Palestinian companies. A chip carries a flag only when the record names its own country code.
+    cc = (rec.get('country_code') or '').lower()
     if rec.get('country_en') or rec.get('country_ar'):
-        chips.append('<img src="/flags/%s.svg" alt="" />' % cc + B.T(rec.get('country_ar') or '', rec.get('country_en') or ''))
+        flag = ('<img src="/flags/%s.svg" alt="" />' % cc) if cc else ''
+        chips.append(flag + B.T(rec.get('country_ar') or '', rec.get('country_en') or ''))
     if rec.get('city_en') or rec.get('city_ar'):
         chips.append(B.T(rec.get('city_ar') or '', rec.get('city_en') or ''))
     if rec.get('founded'):

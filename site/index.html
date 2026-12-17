@@ -2635,7 +2635,7 @@ html[lang="en"] #co-static .t-ar{display:none}
   <section id="claimpage">
    <div class="cp-wrap">
     <div class="cp-head">
-      <h1><span class="t-ar">استلام الصفحة<span id="cp-name-slot-ar"> – <span id="cp-co-name">—</span></span></span><span class="t-en">Claim this page<span id="cp-name-slot-en"> – <span id="cp-co-name-en">—</span></span></span></h1>
+      <h1><span class="t-ar">استلام الصفحة<span id="cp-name-slot-ar" style="display:none"> – <span id="cp-co-name"></span></span></span><span class="t-en">Claim this page<span id="cp-name-slot-en" style="display:none"> – <span id="cp-co-name-en"></span></span></span></h1>
       <p><span class="t-ar">ثلاث خطوات: التأكيد، التحقق من الإيميل، وبعدها طلبك بيروح للإدارة.</span><span class="t-en">Three steps: confirm, verify the email, and then your claim goes to Pharmandi.</span></p>
     </div>
 
@@ -2756,7 +2756,10 @@ html[lang="en"] #co-static .t-ar{display:none}
       ['cp-co-name','cp-co-name-en'].forEach(function(id){ var e=$(id); if(e) e.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>'; });
       /* 16 Dec 2026, his correction: the name slot is dropped entirely for an unknown slug, and the
          read-only box goes with it, so nothing renders as an empty box ending in a colon. */
-      ['cp-name-slot-ar','cp-name-slot-en'].forEach(function(id){ var e=$(id); if(e) e.style.display=''; });
+      /* 17 Dec 2026: the name slot is shown only when a company is actually resolved, so the heading
+         never reads "Claim this page - -" on a link that names no company. */
+      var hasName=!!(coName||slug);
+      ['cp-name-slot-ar','cp-name-slot-en'].forEach(function(id){ var e=$(id); if(e) e.style.display=hasName?'':'none'; });
       var rob=$('cp-ro-line'); if(rob&&rob.parentNode) rob.parentNode.style.display='';
       var ro=$('cp-ro-line');
       if(ro) ro.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>'+(dom?' · <bdi dir="ltr">'+esc(dom)+'</bdi>':'');

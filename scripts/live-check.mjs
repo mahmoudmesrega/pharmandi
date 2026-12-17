@@ -66,10 +66,21 @@ const freeMail = await ev(`(async()=>{
   await new Promise(function(r){setTimeout(r,1500)});
   return document.getElementById('cp-s1-msg').textContent.trim();
 })()`);
-check('a free-mail address is still refused at step 1', /free|مجاني/i.test(freeMail || ''), String(freeMail).slice(0, 140));
+check('the free-address refusal is his English sentence on the English page',
+  String(freeMail||'').trim() === 'Free addresses are not accepted. Use your work address.', String(freeMail).slice(0, 160));
 await shot('live_25_claim_step1_new');
 await go(BASE + '/?lang=ar#claim-aug-pharma', 8000);
 const panelAr = await ev(`(function(){var a=document.querySelector('#cp-s1 .cp-side'); var lead=document.querySelector('#claimpage .cp-head p'); return {panel:a?a.innerText.replace(/\\s+/g,' ').trim():'', lead:lead?lead.innerText.replace(/\\s+/g,' ').trim():''};})()`);
+const freeAr = await ev(`(async()=>{
+  var set=function(id,v){var e=document.getElementById(id); if(e) e.value=v;};
+  set('cp-name','Sam'); set('cp-mail','sam.test@gmail.com');
+  document.getElementById('cp-mail').dispatchEvent(new Event('input',{bubbles:true}));
+  await new Promise(function(r){setTimeout(r,300)});
+  return document.getElementById('cp-s1-msg').textContent.trim();
+})()`);
+check('the free-address refusal is his Arabic sentence on the Arabic page',
+  String(freeAr||'').trim() === 'الإيميل المجاني مرفوض. اكتب إيميل شغل.', String(freeAr).slice(0, 160));
+await shot('live_26b_claim_step1_ar_refusal');
 check('the Arabic step 1 carries his sentences', /طلبك بيروح للإدارة/.test(panelAr.lead) && /مش شرط يكون على دومين الشركة نفسها/.test(panelAr.panel) && /كل طلب بيستنى موافقة الإدارة/.test(panelAr.panel), JSON.stringify(panelAr).slice(0, 220));
 await shot('live_26_claim_step1_new_ar');
 
