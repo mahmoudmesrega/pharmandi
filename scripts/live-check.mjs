@@ -53,6 +53,26 @@ const dash = await ev(`(function(){
 check('the dashboard ships and shows the sign-in gate to a visitor', dash && dash.gate === true && dash.grid === 'none', JSON.stringify(dash).slice(0, 200));
 await shot('live_20_dashboard_gate');
 
+// ---- 3b. the claim page's new copy, and the free-address refusal ---------------------------------
+await go(BASE + '/?lang=en#claim-aug-pharma', 8000);
+const panelEn = await ev(`(function(){var a=document.querySelector('#cp-s1 .cp-side'); var lead=document.querySelector('#claimpage .cp-head p'); return {panel:a?a.innerText.replace(/\\s+/g,' ').trim():'', lead:lead?lead.innerText.replace(/\\s+/g,' ').trim():''};})()`);
+check('step 1 carries the new lead and the new panel', /then your claim goes to Pharmandi/.test(panelEn.lead) && /does not have to be on the company/.test(panelEn.panel) && /Every claim waits for Pharmandi/.test(panelEn.panel) && !/manual review|more than one domain|enough to claim/i.test(panelEn.panel), JSON.stringify(panelEn).slice(0, 260));
+const freeMail = await ev(`(async()=>{
+  var set=function(id,v){var e=document.getElementById(id); if(e) e.value=v;};
+  set('cp-name','Sam'); set('cp-mail','sam.test@gmail.com');
+  document.getElementById('cp-mail').dispatchEvent(new Event('input',{bubbles:true}));
+  await new Promise(function(r){setTimeout(r,300)});
+  document.getElementById('cp-send').click();
+  await new Promise(function(r){setTimeout(r,1500)});
+  return document.getElementById('cp-s1-msg').textContent.trim();
+})()`);
+check('a free-mail address is still refused at step 1', /free|مجاني/i.test(freeMail || ''), String(freeMail).slice(0, 140));
+await shot('live_25_claim_step1_new');
+await go(BASE + '/?lang=ar#claim-aug-pharma', 8000);
+const panelAr = await ev(`(function(){var a=document.querySelector('#cp-s1 .cp-side'); var lead=document.querySelector('#claimpage .cp-head p'); return {panel:a?a.innerText.replace(/\\s+/g,' ').trim():'', lead:lead?lead.innerText.replace(/\\s+/g,' ').trim():''};})()`);
+check('the Arabic step 1 carries his sentences', /طلبك بيروح للإدارة/.test(panelAr.lead) && /مش شرط يكون على دومين الشركة نفسها/.test(panelAr.panel) && /كل طلب بيستنى موافقة الإدارة/.test(panelAr.panel), JSON.stringify(panelAr).slice(0, 220));
+await shot('live_26_claim_step1_new_ar');
+
 // ---- 4. the claim page ---------------------------------------------------------------------------
 await go(BASE + '/?lang=en#claim-aug-pharma', 8000);
 const claim = await ev(`(function(){var b=document.getElementById('cp-send'); var s1=document.getElementById('cp-s1'); return {step1: s1? !s1.hidden : false, button: !!b};})()`);
