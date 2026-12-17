@@ -1822,6 +1822,9 @@ a.btn,a.btn:hover,a.btn.ghost,a.btn.ghost:hover,.claimline a,.claimline a:hover,
 .admin-card .claim-end{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
 .admin-card .claim-pair .lbl{font-size:10.5px;color:#6b7d99;letter-spacing:0}
 /* 17 Dec 2026: the four facts on a claim row read as a label over its value, one language at a time. */
+/* 17 Dec 2026: one language at a time inside the admin panel too. */
+html[lang="en"] #owner .t-ar{display:none}
+html[lang="ar"] #owner .t-en{display:none}
 .admin-card .claim-fact{display:block;margin:5px 0}
 .admin-card .claim-fact .lbl{display:block;font-size:10.5px;color:#6b7d99;line-height:1.5}
 .admin-card .claim-fact b{display:block;font-size:13px;line-height:1.6}
@@ -3074,7 +3077,7 @@ html[lang="en"] #co-static .t-ar{display:none}
        its own domain appears here with the company, the address and one confirm. Confirming sets the
        badge through BE.verify and puts the card in the directory through BE.setListed; nothing else
        on this row, and no bulk action. -->
-  <h4 class="od-sub"><span>الصفحات المستلمة</span> <span class="status-badge status-pending" id="co-claim-count">0</span></h4>
+  <h4 class="od-sub"><span class="t-ar">الصفحات المستلمة</span><span class="t-en">Claimed pages</span> <span class="status-badge status-pending" id="co-claim-count">0</span></h4>
   <div class="admin-list" id="co-claim-list"></div>
   <h4 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h4>
   <div class="admin-list" id="apps-list"></div>
@@ -6061,13 +6064,13 @@ function renderCompaniesAdmin(){
        claim queue's confirm also grants. The second gives or takes the gold one, which is his alone and
        only exists on top of blue, so it stays dead until the blue is on. Neither is offered to a company:
        this row lives in the admin panel and the rules refuse every other writer. */
-    var tierTxt = tier==='yellow' ? 'الشارة الذهبية' : (tier==='blue' ? 'الشارة الزرقاء' : 'بدون شارة');
+    var tierTxt = tier==='yellow' ? pick(0,'Gold badge','الشارة الذهبية') : (tier==='blue' ? pick(0,'Blue badge','الشارة الزرقاء') : pick(0,'No badge','بدون شارة'));
     return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin:0">'+esc(n)+'</h4>'+
       '<p class="mini">'+esc(tierTxt)+'</p></div>'+
       '<div class="admin-actions">'+
-        '<button class="btn small" type="button" data-co-approve="'+esc(n)+'">اعتماد الطلب</button>'+
-        '<button class="btn small" type="button" data-co-badge="'+esc(n)+'">'+(tier?'إزالة الشارة الزرقاء':'وضع الشارة الزرقاء')+'</button>'+
-        '<button class="btn small" type="button" data-co-gold="'+esc(n)+'"'+(tier?'':' disabled')+'>'+(tier==='yellow'?'إزالة الشارة الذهبية':'منح الشارة الذهبية')+'</button>'+
+        '<button class="btn small" type="button" data-co-approve="'+esc(n)+'">'+pick(0,'Approve the request','اعتماد الطلب')+'</button>'+
+        '<button class="btn small" type="button" data-co-badge="'+esc(n)+'">'+(tier?pick(0,'Remove the blue badge','إزالة الشارة الزرقاء'):pick(0,'Give the blue badge','وضع الشارة الزرقاء'))+'</button>'+
+        '<button class="btn small" type="button" data-co-gold="'+esc(n)+'"'+(tier?'':' disabled')+'>'+(tier==='yellow'?pick(0,'Remove the gold badge','إزالة الشارة الذهبية'):pick(0,'Give the gold badge','منح الشارة الذهبية'))+'</button>'+
       '</div></div>';
   }).join('');
   var bs=box.querySelectorAll('[data-co-badge]');
@@ -6077,8 +6080,8 @@ function renderCompaniesAdmin(){
     var nm=this.getAttribute('data-co-approve'); var btn=this; btn.disabled=true;
     if(!(window.BE&&window.BE.approveClaim)){ btn.disabled=false; return; }
     var uid=(window.CO_UID&&CO_UID[normCo(nm)])||'';
-    if(!uid){ btn.disabled=false; pmSay('مش قادرين نحدد صاحب الطلب لـ '+nm+'. لازم الطلب يكون من حساب مسجل قبل الاعتماد.'); return; }
-    BE.approveClaim(coKey(nm),nm,uid).then(function(){ pmSay('الطلب اتعمد لـ '+nm+'. الشارة لوحدها من الزرار اللي جنبه.'); renderCompaniesAdmin(); })
+    if(!uid){ btn.disabled=false; pmSay(pick(0,'We cannot tell who claimed '+nm+'. The claim has to come from a registered account before it can be approved.','مش قادرين نحدد صاحب الطلب لـ '+nm+'. لازم الطلب يكون من حساب مسجل قبل الاعتماد.')); return; }
+    BE.approveClaim(coKey(nm),nm,uid).then(function(){ pmSay(pick(0,'The request for '+nm+' is approved. The badge is its own button beside it.','الطلب اتعمد لـ '+nm+'. الشارة لوحدها من الزرار اللي جنبه.')); renderCompaniesAdmin(); })
       .catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
   });
   var gs=box.querySelectorAll('[data-co-gold]');
@@ -6125,13 +6128,13 @@ async function removeBadge(name){
    taking it write the same single field, so there is one truth and no second flag to drift. */
 async function toggleGold(name){
   var k=normCo(name), cur=badgeTier(name);
-  if(!cur){ pmSay('الشارة الزرقاء الأول، وبعدها الذهبية.'); return; }
+  if(!cur){ pmSay(pick(0,'The blue badge first, then the gold one.','الشارة الزرقاء الأول، وبعدها الذهبية.')); return; }
   try{
     if(cur==='yellow'){ await BE.setBadge(coKey(name),name,'blue'); companyTiers[k]='blue'; }
     else { await BE.setBadge(coKey(name),name,'yellow'); companyTiers[k]='yellow'; }
     renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
     if(window.pmPaintSeals) window.pmPaintSeals();
-    pmSay(cur==='yellow' ? ('رجعت الشارة الزرقاء لـ '+name) : ('الشارة الذهبية بقت على '+name));
+    pmSay(cur==='yellow' ? pick(0,'The blue badge is back on '+name,'رجعت الشارة الزرقاء لـ '+name) : pick(0,'The gold badge is on '+name,'الشارة الذهبية بقت على '+name));
   }catch(e){ pmWarn('setting the gold badge',e); pmSay(t('pm_action_failed')); }
 }
 function renderApprovals(){
@@ -8233,10 +8236,10 @@ function renderAdminInbox(){
           + '<p class="claim-fact"><span class="lbl">'+L1('هل هو نفس البريد؟','Are the two the same address?')+'</span><b data-cosame="'+uid+'">&hellip;</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('دومين بريد صاحب الطلب مقابل دومين موقع الشركة','The claimant&rsquo;s domain against the company&rsquo;s website domain')+'</span><b data-codom="'+uid+'">&hellip;</b></p>'
           + '<p class="mini">'+esc(c.city||'')+(c.country?' · '+esc(c.country):'')+(c.siteUrl?' · '+esc(c.siteUrl):'')+'</p>'
-          + '<div class="claim-end"><label class="claim-tick"><input type="checkbox" data-claim-tick="'+uid+'" /> <span>أؤكد أن بريد التواصل على دومين الشركة نفسها</span></label>'
-          + '<button class="btn small" data-claim-ok="'+uid+'" disabled>تأكيد ووضع الشارة الزرقاء</button></div>'
+          + '<div class="claim-end"><label class="claim-tick"><input type="checkbox" data-claim-tick="'+uid+'" /> <span>'+pick(0,'I confirm the contact address is on the company&rsquo;s own domain','أؤكد أن بريد التواصل على دومين الشركة نفسها')+'</span></label>'
+          + '<button class="btn small" data-claim-ok="'+uid+'" disabled>'+pick(0,'Confirm and set the blue badge','تأكيد ووضع الشارة الزرقاء')+'</button></div>'
           + '</div></div>';
-      }).join('') : '<p class="empty-note">مفيش طلبات مستنية.</p>';
+      }).join('') : '<p class="empty-note">'+pick(0,'No claims waiting.','مفيش طلبات مستنية.')+'</p>';
       /* the facts that need the company's own record, filled in per row */
       claims.forEach(function(c){
         var slug=String(c.claimCompany||''), uid=String(c.id);
@@ -8307,7 +8310,9 @@ document.addEventListener('click',function(e){
       var c=(l||[]).filter(function(x){ return String(x.id)===String(cuid); })[0];
       if(!c) throw new Error('no-card');
       var nm=String(c.name||'').trim(); if(!nm) throw new Error('no-name');
-      return BE.setBadge(normCo(nm), nm, 'blue').then(function(){
+      /* the claim row's one press: the approval, the blue seal and the directory listing together */
+      var slugKey=String(c.claimCompany||'').trim()||normCo(nm);
+      return BE.approveClaim(slugKey, nm, cuid).then(function(){
         verifiedCompanies[normCo(nm)]=nm; companyTiers[normCo(nm)]='blue';
         return BE.setListed(cuid,true); });
     }).then(function(){
@@ -9297,8 +9302,11 @@ showView();
       var b=fs.writeBatch(db);
       /* 16 Dec 2026: approval binds to a person. approvedUid is the claimant the admin approved, and
          it is the only thing ownsCompanyPage compares against - not the slug on a card. */
+      /* 17 Dec 2026, his rule: approval and the blue seal are one action. Approving a claim writes the
+         approval and the blue badge in the same commit, so a company he approved is never left
+         approved and unsealed. The gold badge is untouched here and stays his alone. */
       b.set(fs.doc(db,'companies',key),{name:name,approvedAt:Date.now(),approvedBy:(auth.currentUser&&auth.currentUser.uid)||'',
-        approvedUid:String(claimantUid||'')},{merge:true});
+        approvedUid:String(claimantUid||''),badge:'blue'},{merge:true});
       BE.auditAppend(b,'company.approve',key,'',name+' '+(claimantUid||'')); return b.commit(); },
     verify:function(key,name){ return BE.setBadge(key,name,'blue'); },
     unverify:function(key,name){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'companies',key)); BE.auditAppend(b,'company.unverify',key,name,''); return b.commit(); }
