@@ -117,6 +117,7 @@ service cloud.firestore {
       // two fields the page moves are accepted, the timestamp must be the server's own, and nothing
       // about the ad's text, company or status can change on this path.
       allow update: if isSelf(resource.data.ownerUid)
+        && notSuspended()
         && resource.data.status == 'published'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts','day'])
         && request.resource.data.ts == request.time
@@ -129,6 +130,7 @@ service cloud.firestore {
          batch, and the pending counter moves with it, so it reaches the board again only when he
          approves the new text. An ad that is still pending is edited in place with no counter move. */
       allow update: if isSelf(resource.data.ownerUid)
+        && notSuspended()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','desc','price','location','contact','images','cond','cur','section','cat','status'])
         && okAdEdit(request.resource.data)
         && (
@@ -136,6 +138,7 @@ service cloud.firestore {
           || (resource.data.status == 'published' && request.resource.data.status == 'pending' && pendIncOk())
         );
       allow delete: if (isSelf(resource.data.ownerUid) || isAdmin())
+        && notSuspended()
         && (resource.data.status != 'pending' || pendDecOk());
     }
 
@@ -559,22 +562,22 @@ service cloud.firestore {
     }
     match /companyProduction/{slug} {
       allow read: if true;
-      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okSection(request.resource.data);
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && notSuspended() && okSection(request.resource.data);
       allow delete: if isAdmin();
     }
     match /companyQuality/{slug} {
       allow read: if true;
-      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okSection(request.resource.data);
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && notSuspended() && okSection(request.resource.data);
       allow delete: if isAdmin();
     }
     match /companyProfiles/{slug} {
       allow read: if true;
-      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okProfile(request.resource.data);
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && notSuspended() && okProfile(request.resource.data);
       allow delete: if isAdmin();
     }
     match /companyContacts/{slug} {
       allow read: if isAdmin() || ownsCompanyPage(slug);
-      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okContacts(request.resource.data);
+      allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && notSuspended() && okContacts(request.resource.data);
       allow delete: if isAdmin();
     }
     match /companies/{key} {
@@ -630,10 +633,13 @@ service cloud.firestore {
         ? get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.get('claimCompany', '')
         : '';
     }
+    // 17 Dec 2026, the reviewer's finding, and it was real: this used to trust myClaimSlug(), which is
+    // the slug the account itself wrote onto its own card. Any signed-in account could put a yellow
+    // company's slug on its card and read every CV through cvAccess(). The slug is now only a lookup
+    // key; the binding is approvedUid on that company, which only the owner writes, and the address
+    // has to be verified before any of it counts. Same binding ownsCompanyPage() has always used.
     function goldSealed() {
-      return signedIn()
-        && myClaimSlug() != ''
-        && exists(/databases/$(database)/documents/companies/$(myClaimSlug()))
+      return ownsCompanyPage(myClaimSlug())
         && get(/databases/$(database)/documents/companies/$(myClaimSlug())).data.get('badge', '') == 'yellow';
     }
     function cvAccess() {
