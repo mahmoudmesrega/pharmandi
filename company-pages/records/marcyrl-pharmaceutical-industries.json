@@ -4,8 +4,8 @@
  "name_ar": "مارسيرل",
  "legal_en": "",
  "legal_ar": "",
- "one_line_en": "",
- "one_line_ar": "",
+ "one_line_en": "An Egyptian manufacturer of specialty generic medicines, which it distributes in Egypt and exports across Africa.",
+ "one_line_ar": "شركة مصرية تصنّع أدوية جنيسة متخصصة، وتوزّعها في مصر وتصدّرها إلى أفريقيا.",
  "lead_en": "",
  "lead_ar": "",
  "country_en": "Egypt",
@@ -45,6 +45,11 @@
    "label_en": "Company website (maintenance page)",
    "label_ar": "موقع الشركة",
    "url": "https://marcyrl.com"
+  },
+  {
+   "label_en": "Amethis, Marcyrl portfolio page",
+   "label_ar": "أميثيس — صفحة الشركة في المحفظة",
+   "url": "https://amethis.com/en/portfolio/marcyrl/"
   }
  ],
  "roles": [

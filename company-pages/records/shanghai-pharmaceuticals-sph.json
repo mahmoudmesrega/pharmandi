@@ -4,8 +4,8 @@
  "name_ar": "",
  "legal_en": "",
  "legal_ar": "",
- "one_line_en": "",
- "one_line_ar": "",
+ "one_line_en": "A Chinese pharmaceutical group listed on the Shanghai Stock Exchange, operating in the production, distribution and retail of chemical and biological drugs, Chinese medicine and medical devices.",
+ "one_line_ar": "مجموعة أدوية صينية مقيدة في بورصة شنغهاي، وتعمل في إنتاج وتوزيع وتجزئة الأدوية الكيميائية والحيوية والأدوية الصينية والأجهزة الطبية.",
  "lead_en": "",
  "lead_ar": "",
  "country_en": "China",
@@ -43,6 +43,11 @@
    "label_en": "Footer address, phone and e-mail (Chinese)",
    "label_ar": "",
    "url": "https://www.sphchina.com/index/"
+  },
+  {
+   "label_en": "StockAnalysis, SHA:601607 company description",
+   "label_ar": "ستوك أناليسيس — وصف الشركة",
+   "url": "https://stockanalysis.com/quote/sha/601607/company/"
   }
  ],
  "roles": [
