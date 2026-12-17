@@ -11,6 +11,24 @@ import { join } from 'node:path';
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// the text inside the card's location chip: from just after its opening tag to its own closing tag,
+// matched by counting nested spans so the claim link after the chip is never included
+function locInner(card) {
+  const open = card.indexOf('<span class="loc"');
+  if (open < 0) return null;
+  const bodyStart = card.indexOf('>', open) + 1;
+  let depth = 1, i = bodyStart;
+  while (i < card.length) {
+    const nextOpen = card.indexOf('<span', i);
+    const nextClose = card.indexOf('</span>', i);
+    if (nextClose < 0) return null;
+    if (nextOpen >= 0 && nextOpen < nextClose) { depth++; i = nextOpen + 5; continue; }
+    depth--; i = nextClose + 7;
+    if (depth === 0) return card.slice(bodyStart, nextClose);
+  }
+  return null;
+}
+
 export function renderCards(root) {
   const recDir = join(root, 'company-pages', 'records');
   const records = {};
@@ -59,12 +77,21 @@ export function renderCards(root) {
     const placeAr = [cityAr, countryAr].filter(Boolean).join(', ');
     const placeEn = [cityEn, countryEn].filter(Boolean).join(', ');
     if (placeEn) {
-      // the chip is a flag plus two language spans; only their text is replaced, so the flag and the
-      // language switching stay exactly as the page has them
-      out = out.replace(/(<span class="loc"[^>]*>[\s\S]*?<span class="t-ar">)([\s\S]*?)(<\/span>)/, (m0, open, inner, close) =>
-        open + esc(placeAr || placeEn) + close);
-      out = out.replace(/(<span class="loc"[^>]*>[\s\S]*?<span class="t-en">)([\s\S]*?)(<\/span>)/, (m0, open, inner, close) =>
-        open + esc(placeEn) + close);
+      // the chip is a flag plus the place. Some cards hold the place in two language spans, others in
+      // one plain span; either way only the text inside the chip is replaced. The claim link that
+      // follows the chip has language spans of its own, so the chip's own close is found first and
+      // nothing past it is touched.
+      const inner = locInner(out);
+      if (inner) {
+        let place = inner;
+        if (/<span class="t-ar">/.test(place)) {
+          place = place.replace(/(<span class="t-ar">)([\s\S]*?)(<\/span>)/, (m0, a, x, b) => a + esc(placeAr || placeEn) + b);
+          place = place.replace(/(<span class="t-en">)([\s\S]*?)(<\/span>)/, (m0, a, x, b) => a + esc(placeEn) + b);
+        } else {
+          place = place.replace(/(<span>)([\s\S]*?)(<\/span>)/, (m0, a, x, b) => a + esc(placeEn) + b);
+        }
+        if (place !== inner) out = out.replace(inner, () => place);
+      }
     }
 
     // the official site, when the record has one
