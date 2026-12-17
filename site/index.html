@@ -4962,7 +4962,10 @@ function flagTag(code){ return '<img src="flags/'+code+'.svg" alt="" loading="la
    loading="lazy", so every flag in a menu is written with its address in data-src and put into src
    the moment the menu opens. Nothing inside a closed menu is requested. */
 function lazyFlag(code){ return '<img data-src="flags/'+code+'.svg" alt="" width="22" height="16" decoding="async" />'; }
-function pmFillImgs(root){ var imgs=(root||document).querySelectorAll('img[data-src]'); for(var i=0;i<imgs.length;i++){ if(!imgs[i].getAttribute('src')) imgs[i].setAttribute('src', imgs[i].getAttribute('data-src')); } }
+/* 17 Dec 2026, CodeQL (DOM text reinterpreted as HTML): the value comes from our own markup, but a
+   scheme check costs nothing and makes it impossible for a javascript: or data: URL to become an img
+   src if that attribute is ever filled from data. */
+function pmFillImgs(root){ var imgs=(root||document).querySelectorAll('img[data-src]'); for(var i=0;i<imgs.length;i++){ if(!imgs[i].getAttribute('src')){ var d=String(imgs[i].getAttribute('data-src')||''); if(d && !/^\s*(?:javascript|data|vbscript):/i.test(d) && !/^\s*\/\//.test(d)) imgs[i].setAttribute('src', d); } } }
 function renderCompDD(){
   var box=document.getElementById('comp-dd'); if(!box) return;
   var seen=[], items=[], cur=null;
@@ -6727,8 +6730,11 @@ function openBuy(brand, model, url){
   }
   var link=document.getElementById('buy-link');
   var href=(ag && ag.site) ? ag.site : url;
-  var hrefOk=false; if(href){ try{ var pu=new URL(href, location.href); hrefOk=(pu.protocol==='http:'||pu.protocol==='https:'); }catch(e){} }
-  if(hrefOk){ link.href=href; link.style.display='inline-flex'; } else { link.style.display='none'; }
+  /* 17 Dec 2026, CodeQL: the address is parsed and only http(s) survives, and what is written is the
+     parsed URL rather than the raw string, so no other scheme can reach the href. */
+  var pu=null; if(href){ try{ pu=new URL(href, location.href); }catch(e){ pu=null; } }
+  var hrefOk=!!pu && (pu.protocol==='http:'||pu.protocol==='https:');
+  if(hrefOk){ link.setAttribute('href', pu.href); link.style.display='inline-flex'; } else { link.style.display='none'; }
   buyDlg.showModal();
 }
 var currentJob=null;
@@ -7494,7 +7500,9 @@ function openSearchHit(h){
   var tries=0, scrolled=false;
   (function tick(){
     var el=null;
-    try{ el=document.querySelector('[data-k="'+String(h.key).replace(/"/g,'\\"')+'"]'); }catch(e){ el=null; }
+    /* 17 Dec 2026, CodeQL (incomplete string escaping): a backslash in the key could end the escape
+       and change the selector, so both characters are escaped. */
+    try{ var kk=String(h.key).replace(/\\/g,'\\\\').replace(/"/g,'\\"'); el=document.querySelector('[data-k="'+kk+'"]'); }catch(e){ el=null; }
     if(el){
       if(!scrolled){
         scrolled=true;
@@ -8367,12 +8375,12 @@ document.addEventListener('click',function(e){
   var box=b.closest('.admin-actions'); if(!box) return;
   if(b.hasAttribute('data-rm')){
     box.__rmKeep=box.innerHTML;
-    box.innerHTML='<span class="mini" style="align-self:center;font-weight:700">'+t('own_rm_q')+'</span><button class="btn small danger" data-rm-yes="'+b.getAttribute('data-rm')+'" data-id="'+b.getAttribute('data-id')+'">'+t('own_rm_yes')+'</button><button class="btn small ghost" data-rm-no="1">'+t('own_rm_no')+'</button>';
+    box.innerHTML='<span class="mini" style="align-self:center;font-weight:700">'+t('own_rm_q')+'</span><button class="btn small danger" data-rm-yes="'+esc(b.getAttribute('data-rm'))+'" data-id="'+esc(b.getAttribute('data-id'))+'">'+t('own_rm_yes')+'</button><button class="btn small ghost" data-rm-no="1">'+t('own_rm_no')+'</button>';
   } else if(b.hasAttribute('data-rm-no')){
     box.innerHTML=box.__rmKeep||'';
   } else if(b.hasAttribute('data-ap')){
     box.__rmKeep=box.innerHTML;
-    box.innerHTML='<span class="mini" style="align-self:center;font-weight:700">'+esc(t('own_ap_q').replace('{p}',b.getAttribute('data-plan-label')||b.getAttribute('data-plan')||''))+'</span><button class="btn small" data-ap-yes="'+b.getAttribute('data-ap')+'" data-uid="'+b.getAttribute('data-uid')+'" data-plan="'+b.getAttribute('data-plan')+'">'+t('own_ap_yes')+'</button><button class="btn small ghost" data-ap-no="1">'+t('own_ap_no')+'</button>';
+    box.innerHTML='<span class="mini" style="align-self:center;font-weight:700">'+esc(t('own_ap_q').replace('{p}',b.getAttribute('data-plan-label')||b.getAttribute('data-plan')||''))+'</span><button class="btn small" data-ap-yes="'+esc(b.getAttribute('data-ap'))+'" data-uid="'+esc(b.getAttribute('data-uid'))+'" data-plan="'+esc(b.getAttribute('data-plan'))+'">'+t('own_ap_yes')+'</button><button class="btn small ghost" data-ap-no="1">'+t('own_ap_no')+'</button>';
   } else if(b.hasAttribute('data-ap-no')){
     box.innerHTML=box.__rmKeep||'';
   } else if(b.hasAttribute('data-ap-yes')){
