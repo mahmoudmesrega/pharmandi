@@ -675,11 +675,22 @@ service cloud.firestore {
     // carry somebody else's mail; claimState may only reach 'verified' once Firebase Auth has
     // verified that address. listed, plan and the /companies seal are untouched by this function -
     // the seal is still set by an admin and only by an admin.
+    // 17 Dec 2026, the owner's rule: a free mailbox can never open a claim. The page refuses one, but
+    // the page is not the control - a caller that goes straight to the API never sees the page. The
+    // domain is taken from the address Firebase Auth has verified for this account, never from the
+    // request, so a claimant cannot write a work address into contactEmail and sign in with a free one.
+    function freeMailDomain() {
+      return ['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','outlook.com',
+              'live.com','msn.com','icloud.com','me.com','aol.com','proton.me','protonmail.com',
+              'gmx.com','mail.com','yandex.com','zoho.com']
+        .hasAny([request.auth.token.email.split('@')[1].lower()]);
+    }
     function okClaim(d) {
-      return (!('claimCompany' in d) || (d.claimCompany is string && d.claimCompany.size() <= 120))
+      return (!('claimCompany' in d) || (d.claimCompany is string && d.claimCompany.size() <= 120
+              && !freeMailDomain()))
         && (!('contactEmail' in d) || (d.contactEmail is string && d.contactEmail.size() <= 120
               && d.contactEmail == request.auth.token.email))
-        && (!('claimState' in d) || d.claimState == 'pending');
+        && (!('claimState' in d) || (d.claimState == 'pending' && !freeMailDomain()));
     }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the
