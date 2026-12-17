@@ -51,6 +51,8 @@ await seed(`admins/${j.localId}`, { admin: { booleanValue: true } });
 // two pending claims: one on the company's own recorded address, one on a personal address
 await seed('companyCards/uid-claim-own', { name: s('Adwia Pharmaceuticals'), claimCompany: s('adwia-pharmaceuticals'), contactEmail: s('adwia@adwia.com'), claimState: s('pending'), city: s('Alexandria'), country: s('Egypt'), ts: i(Date.now()) });
 await seed('companyCards/uid-claim-personal', { name: s('AUG Pharma'), claimCompany: s('aug-pharma'), contactEmail: s('sam.claimant@gmail.com'), claimState: s('pending'), city: s('Cairo'), country: s('Egypt'), ts: i(Date.now()) });
+// one company with a badge, so the badge row and its three buttons are on the panel too
+await seed('companies/acg', { name: s('ACG'), badge: s('blue'), approvedAt: i(Date.now()), approvedBy: s('uid-admin'), approvedUid: s('uid-acg-owner') });
 // a company with no website on record, to show that line too
 await seed('companyCards/uid-claim-nosite', { name: s('Life Trade Egypt'), claimCompany: s('life-trade-egypt'), contactEmail: s('info@lifetrade-eg.com'), claimState: s('pending'), city: s('Cairo'), country: s('Egypt'), ts: i(Date.now()) });
 
@@ -90,6 +92,48 @@ const facts = await ev(`(function(){
 })()`);
 check('each row carries the four facts', Array.isArray(facts) && facts.length === 3 && facts.every((f) => f.who && f.own && f.same && f.dom), JSON.stringify(facts).slice(0, 500));
 console.log('FACTS', JSON.stringify(facts, null, 1));
+
+const arabicLeft = await ev(`(function(){
+  var sec=document.getElementById('owner'), out=[];
+  var walk=function(n){
+    if(n.nodeType===3){
+      if(/[\u0600-\u06FF]/.test(n.textContent)){
+        var p=n.parentElement;
+        if(p && p.offsetParent!==null) out.push(n.textContent.replace(/\s+/g,' ').trim().slice(0,70));
+      }
+      return;
+    }
+    if(n.nodeType!==1) return;
+    var cs=getComputedStyle(n);
+    if(cs.display==='none'||cs.visibility==='hidden') return;
+    for(var i=0;i<n.childNodes.length;i++) walk(n.childNodes[i]);
+  };
+  walk(sec);
+  return out;
+})()`);
+check('no Arabic is left on the English admin panel', Array.isArray(arabicLeft) && arabicLeft.length === 0, JSON.stringify(arabicLeft).slice(0, 400));
+
+// ---- one press: approval, blue seal and listing together -------------------------------------
+const approve = await ev(`(async()=>{
+  var row=document.querySelector('#co-claim-list [data-claimrow]');
+  if(!row) return 'no-row';
+  var tick=row.querySelector('[data-claim-tick]');
+  tick.click();
+  await new Promise(function(r){setTimeout(r,300)});
+  var b=row.querySelector('[data-claim-ok]');
+  if(!b||b.disabled) return 'button-disabled';
+  b.click();
+  await new Promise(function(r){setTimeout(r,5000)});
+  return {clicked:true};
+})()`);
+check('the claim confirm is one press', approve && approve.clicked === true, JSON.stringify(approve));
+const rec = await (await fetch(docUrl('companies/adwia-pharmaceuticals'), { headers: { Authorization: 'Bearer owner' } })).json();
+const f = rec.fields || {};
+check('that one press wrote the approval', !!(f.approvedAt && f.approvedUid), JSON.stringify({ approvedUid: f.approvedUid?.stringValue, at: !!f.approvedAt }).slice(0, 160));
+check('and the blue seal in the same action', f.badge && f.badge.stringValue === 'blue', JSON.stringify(f.badge));
+const card = await (await fetch(docUrl('companyCards/uid-claim-own'), { headers: { Authorization: 'Bearer owner' } })).json();
+check('and the card is listed in the directory', !!(card.fields && card.fields.listed && card.fields.listed.booleanValue === true), JSON.stringify(card.fields && card.fields.listed));
+await shot('e2e_14_claim_approved_blue');
 
 // the panel, in English and in Arabic
 const box = await ev(`(function(){var l=document.getElementById('co-claim-list'); var r=l.getBoundingClientRect(); return {x:0,y:Math.max(0,r.top-60+window.scrollY),width:1360,height:Math.min(900, r.height+120)};})()`);
