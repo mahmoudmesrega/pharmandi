@@ -59,12 +59,12 @@ export function renderCards(root) {
     const placeAr = [cityAr, countryAr].filter(Boolean).join(', ');
     const placeEn = [cityEn, countryEn].filter(Boolean).join(', ');
     if (placeEn) {
-      // the chip carries a flag image and the place text; only the text is replaced, so the flag stays
-      out = out.replace(/(<span class="loc"[^>]*>)([\s\S]*?)(<\/span>)(?=\s*(?:<\/span>|<a class="claim"))/, (m0, open, inner, close) => {
-        // the old card carried one plain string here, so the rendered card keeps one plain string
-        const flag = (inner.match(/<img[^>]*flags\/[a-z]{2}\.svg[^>]*>/) || [''])[0];
-        return open + flag + esc(placeEn) + close;
-      });
+      // the chip is a flag plus two language spans; only their text is replaced, so the flag and the
+      // language switching stay exactly as the page has them
+      out = out.replace(/(<span class="loc"[^>]*>[\s\S]*?<span class="t-ar">)([\s\S]*?)(<\/span>)/, (m0, open, inner, close) =>
+        open + esc(placeAr || placeEn) + close);
+      out = out.replace(/(<span class="loc"[^>]*>[\s\S]*?<span class="t-en">)([\s\S]*?)(<\/span>)/, (m0, open, inner, close) =>
+        open + esc(placeEn) + close);
     }
 
     // the official site, when the record has one
