@@ -4634,6 +4634,7 @@ function renderQCDist(){
 { var _rq2=renderQC; renderQC=function(){ _rq2.apply(this,arguments); renderQCDist(); }; }
 
 /* ================= AD APPROVAL SYSTEM (demo, in-memory only) ================= */
+var MY_CLAIM='';           /* the page slug this signed-in account is approved for */
 var verifiedCompanies={};   /* name key -> display name, any tier */
 var companyTiers={};        /* name key -> 'blue' | 'yellow' */
 // 16 Dec 2026, the owner's rule: no company carries the seal until he says so, so this seed names
@@ -6889,7 +6890,12 @@ function cvViewer(){
   // suspended company keeps its plan and its grant but reads no CV, so the page must not draw the
   // list for it either; scripts/test-ph37-cv-gate-parity.mjs holds the four gates to one answer.
   var suspended=a.suspended===true;
-  var mayRead=verified&&open&&!suspended;
+  /* 17 Dec 2026, his rule: the gold seal is what opens the CVs, and nothing else is needed on top of
+     it. The blue seal opens nothing. The seal is read from the company's own badge document, which
+     only he writes, so a company cannot give it to itself. This is the same test as cvAccess() in
+     firestore.rules. */
+  var gold=(typeof MY_CLAIM!=='undefined') && MY_CLAIM && companyTiers[MY_CLAIM]==='yellow';
+  var mayRead=gold||(verified&&open&&!suspended);
   return {ok:admin||mayRead, plan:a.plan, company:a.company, admin:admin, badged:mayRead, verified:verified, suspended:suspended};
 }
 function showPlanLock(kind){
@@ -7938,6 +7944,8 @@ function beLoadAds(){
     if(seq!==beLoadSeq) return;
     if(!uidAtStart && ACCT && ACCT.uid) return;
     userAds=r[0]; verifiedCompanies={}; companyTiers={};
+    /* the page slug this account is approved for, so the seal can be read from its own badge document */
+    try{ if(BE.myClaim){ BE.myClaim().then(function(sl){ if(sl){ MY_CLAIM=sl; if(typeof cvLoad==='function') cvLoad(); } }); } }catch(e){}
     /* 17 Dec 2026: the badge document is keyed by the page slug, while the panel lists companies by
        name, so both keys are filled here. Before this, a company whose document was keyed by its slug
        read as carrying no seal even when it did. */
@@ -9202,6 +9210,13 @@ showView();
       await b.commit();
     },
     listAll:async function(col){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.orderBy('ts','desc'),fs.limit(50)))); },
+    /* 17 Dec 2026: which page the signed-in account is approved for, read from its own card. The
+       page uses it to read its own seal; the rules decide every read anyway. */
+    myClaim:async function(){
+      var u=auth.currentUser; if(!u) return '';
+      try{ var d=await fs.getDoc(fs.doc(db,'companyCards',String(u.uid))); return d.exists()?String(d.data().claimCompany||''):''; }
+      catch(e){ return ''; }
+    },
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ var t=(c.badge==='yellow'||c.badge==='blue')?c.badge:(c.verified===true?'yellow':''); return {id:c.id,name:c.name,badge:t}; }); },
     loadAccounts:async function(){ return rows(await fs.getDocs(fs.collection(db,'accounts'))); },
     // 10 Dec 2026: the card menu sends the state it wants (true for Open CVs, false for Close CVs).

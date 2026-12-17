@@ -109,6 +109,39 @@ await expect('CM-16', 'an approved company cannot move its approval to another u
 await expect('CM-17', 'the admin keeps his own badge power', 'ALLOW', () =>
   setDoc(doc(admin(), 'companies', SLUG), { badge: 'blue' }, { merge: true }));
 
+// ---- the CVs follow the gold seal, and only the gold seal -----------------------------------------
+const GOLD = 'uid-gold-company';
+const BLUE = 'uid-blue-company';
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'companyCards', GOLD), { name: 'Gold Co', claimCompany: 'gold-co', claimState: 'approved', ts: 1 });
+  await setDoc(doc(db, 'companyCards', BLUE), { name: 'Blue Co', claimCompany: 'blue-co', claimState: 'approved', ts: 1 });
+  await setDoc(doc(db, 'companies', 'gold-co'), { name: 'Gold Co', approvedAt: 1, approvedBy: ADMIN, approvedUid: GOLD, badge: 'yellow' });
+  await setDoc(doc(db, 'companies', 'blue-co'), { name: 'Blue Co', approvedAt: 1, approvedBy: ADMIN, approvedUid: BLUE, badge: 'blue' });
+  // the candidate record the CVs live in
+  await setDoc(doc(db, 'cvs', 'cv-1'), { name: 'Candidate', status: 'approved', qual: 'pharmacist', ts: 1 });
+});
+
+await expect('CV-1', 'a gold-sealed company reads the CVs with nothing else on its account', 'ALLOW', async () => {
+  const snap = await getDoc(doc(verified(GOLD, 'hr@gold-co.com'), 'cvs', 'cv-1'));
+  if (!snap.exists()) throw new Error('no record');
+});
+
+await expect('CV-2', 'a blue-only company is refused the same record', 'DENY', () =>
+  getDoc(doc(verified(BLUE, 'hr@blue-co.com'), 'cvs', 'cv-1')));
+
+await expect('CV-3', 'a suspended gold company is refused as well', 'DENY', async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'accounts', GOLD), { plan: 'free', suspended: true });
+  });
+  await getDoc(doc(verified(GOLD, 'hr@gold-co.com'), 'cvs', 'cv-1'));
+});
+
+await expect('CV-4', 'the owner still reads everything', 'ALLOW', async () => {
+  const snap = await getDoc(doc(admin(), 'cvs', 'cv-1'));
+  if (!snap.exists()) throw new Error('no record');
+});
+
 await env.cleanup();
 const pass = results.filter((r) => r.ok).length;
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.id} ${r.name} (expected ${r.want})${r.ok ? '' : ' :: ' + r.err}`);
