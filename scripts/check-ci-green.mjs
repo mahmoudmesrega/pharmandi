@@ -21,9 +21,17 @@ if (!/^[0-9a-f]{40}$/.test(sha)) {
 const url = 'https://api.github.com/repos/mahmoudmesrega/pharmandi/actions/workflows/ci.yml/runs'
   + '?head_sha=' + sha + '&per_page=20';
 
+// 17 Dec 2026: unauthenticated GitHub allows 60 requests an hour per address, and this check plus a
+// deploy script can use that up, after which the check fails closed and blocks a deploy that is fine.
+// When a token is in the environment the request uses it; the verdict logic below is unchanged, and
+// with no token the request stays anonymous exactly as before.
+const token = process.env.GITHUB_TOKEN || process.env.GH_PAT || '';
+const headers = { accept: 'application/vnd.github+json' };
+if (token) headers.authorization = 'Bearer ' + token;
+
 let runs;
 try {
-  const res = await fetch(url, { headers: { accept: 'application/vnd.github+json' } });
+  const res = await fetch(url, { headers });
   if (!res.ok) throw new Error('GitHub API answered HTTP ' + res.status);
   runs = (await res.json()).workflow_runs || [];
 } catch (e) {
