@@ -84,9 +84,9 @@ if (cmd === 'status') {
   const madeJson = await made.json();
   if (!made.ok) throw new Error('create ruleset failed: ' + JSON.stringify(madeJson).slice(0, 300));
   console.log(`${kind}: created ruleset ${madeJson.name.split('/').pop()}`);
-  const rel = await api('/projects/' + PROJECT + '/releases/' + encodeURIComponent(name), {
+  const rel = await api('/projects/' + PROJECT + '/releases/' + encodeURIComponent(name) + '?updateMask=rulesetName', {
     method: 'PATCH',
-    body: JSON.stringify({ rulesetName: madeJson.name }),
+    body: JSON.stringify({ release: { name: 'projects/' + PROJECT + '/releases/' + name, rulesetName: madeJson.name }, updateMask: 'rulesetName' }),
   }, tok);
   const relJson = await rel.json();
   if (!rel.ok) throw new Error('release failed: ' + JSON.stringify(relJson).slice(0, 300));
@@ -96,9 +96,9 @@ if (cmd === 'status') {
   const kind = process.argv[3];
   const target = process.argv[4];
   if (!RELEASES[kind] || !target) throw new Error('usage: rollback firestore|storage <rulesetName>');
-  const rel = await api('/projects/' + PROJECT + '/releases/' + encodeURIComponent(RELEASES[kind]), {
+  const rel = await api('/projects/' + PROJECT + '/releases/' + encodeURIComponent(RELEASES[kind]) + '?updateMask=rulesetName', {
     method: 'PATCH',
-    body: JSON.stringify({ rulesetName: 'projects/' + PROJECT + '/rulesets/' + target }),
+    body: JSON.stringify({ release: { name: 'projects/' + PROJECT + '/releases/' + RELEASES[kind], rulesetName: 'projects/' + PROJECT + '/rulesets/' + target }, updateMask: 'rulesetName' }),
   }, tok);
   const j = await rel.json();
   if (!rel.ok) throw new Error('rollback failed: ' + JSON.stringify(j).slice(0, 300));
