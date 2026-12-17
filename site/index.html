@@ -4972,10 +4972,9 @@ function pmFillImgs(root){
   var imgs=(root||document).querySelectorAll('img[data-src]');
   for(var i=0;i<imgs.length;i++){
     if(imgs[i].getAttribute('src')) continue;
-    var u=null; try{ u=new URL(String(imgs[i].getAttribute('data-src')||''), location.href); }catch(e){ u=null; }
-    if(u && (u.protocol==='http:'||u.protocol==='https:') && u.origin===location.origin){
-      imgs[i].setAttribute('src', u.pathname+u.search);
-    }
+    /* only a path this site ships: one of the asset folders, then letters, digits and . _ - only */
+    var m=/^(flags|sections|companies|machines|logos|media|icons)\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*$/.exec(String(imgs[i].getAttribute('data-src')||''));
+    if(m){ imgs[i].setAttribute('src', '/' + m[1] + '/' + m[2]); }
   }
 }
 function renderCompDD(){
