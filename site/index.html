@@ -9288,7 +9288,30 @@ showView();
        owner's own endorsement, given by hand in the companies admin list, on top of blue. Both are
        admin writes and the rules refuse everybody else, so nothing a company does can set either.
        A document written before this change carries verified:true, and that is read as yellow. */
-    setBadge:function(key,name,tier){ var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),{name:name,badge:tier}); BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit(); },
+    /* 17 Dec 2026: the gold seal is what opens the CVs, and the rules bind that to approvedUid on the
+       company, not to the seal alone. So sealing a company here writes the approval person in the same
+       commit: the claimant the admin already approved for that slug if there is one, and if the card is
+       not there, the first card that names this company. Without it he would seal a company and it
+       would lose both the CVs and the page it just got. Taking the gold back off never removes it. */
+    setBadge:async function(key,name,tier){
+      var patch={name:name,badge:tier};
+      try{
+        var snap=await fs.getDoc(fs.doc(db,'companies',key));
+        var hasUid=!!(snap.exists() && String(((snap.data()||{}).approvedUid)||''));
+        if(!hasUid && tier==='yellow'){
+          var uid='';
+          var q=await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('claimCompany','==',key),fs.where('claimState','==','approved'),fs.limit(1)));
+          if(!q.empty){ uid=q.docs[0].id; }
+          else{
+            var q2=await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('claimCompany','==',key),fs.limit(1)));
+            if(!q2.empty){ uid=q2.docs[0].id; }
+          }
+          if(uid){ patch.approvedUid=String(uid); patch.approvedAt=Date.now(); patch.approvedBy=(auth.currentUser&&auth.currentUser.uid)||''; }
+        }
+      }catch(e){}
+      var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),patch,{merge:true});
+      BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit();
+    },
     /* 16 Dec 2026: approving a claim is its own admin action, with no badge attached. The owner's
        rule: approve first, then grant the badge separately from the companies page. */
     /* 16 Dec 2026, layer 2: the company's own page documents. companyProfiles is the public display
