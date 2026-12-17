@@ -44,6 +44,14 @@ const meas=(img,bg)=>{const S=240;const c=document.createElement('canvas');c.wid
  window.__R=out; document.title='done';})();
 </script>`;
 
+// 17 Dec 2026: three marks measure as light artwork but read worse on white than on the navy tile,
+// so they are kept on the navy tile by name. Without this list a re-run silently moved them to white.
+const KEEP_DARK = {
+  '/companies/arab-drug-company-for-pharmaceuticals-and-chemical-industries-adco-logo.webp': 'white wordmark, render contrast on white under 1.5',
+  '/companies/globalpharma-logo.webp': 'white wordmark, render contrast on white under 1.5',
+  '/companies/iol-chemicals-logo.webp': 'coloured mark that carries its own white background',
+};
+
 const DIR = '/tmp/logo-surface-profile-' + Date.now();
 const chrome = spawn('/usr/bin/google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox',
   '--disable-dev-shm-usage', '--user-data-dir=' + DIR, '--remote-debugging-port=9481', 'about:blank'], { stdio: 'ignore' });
@@ -63,6 +71,7 @@ for (const [k, v] of Object.entries(out)) {
   if (v.lum === null) continue;
   // light artwork, with no baked background, belongs on the navy tile; a mark that vanishes on white does too
   v.surface = (v.lum > 0.7 && v.cover <= 60) || v.white_ink ? 'dark' : 'light';
+  if (KEEP_DARK[k]) { v.surface = 'dark'; v.flipped_by = KEEP_DARK[k]; }
 }
 writeFileSync(root + 'company-pages/assets-logo-surface.json', JSON.stringify(out, null, 1) + '\n');
 console.log('logos measured', Object.keys(out).length,
