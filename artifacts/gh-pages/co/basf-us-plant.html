@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -485,11 +489,11 @@ header.top{line-height:1.55}
 
 <div class="hero"><div class="wrap"><div class="hero-card">
   <div class="hero-txt">
-    <div class="logo-tile"><img src="" alt="BASF (US plant) logo" /></div>
+    <div class="logo-tile init" aria-hidden="true">BP</div>
     <h1><span class="t-ar">BASF (US plant)</span><span class="t-en">BASF (US plant)</span></h1>
-    <p class="nm-en"><span class="t-ar"></span><span class="t-en">BASF (US plant)</span></p>
+    <p class="nm-en"><span class="t-ar">BASF (US plant)</span><span class="t-en">BASF (US plant)</span></p>
     <p class="lead"><span class="t-ar">تنتج BASF Pharma Solutions سواغات ومكوّنات فعالة مبتكرة بجودة وأداء متميزين.</span><span class="t-en">BASF Pharma Solutions produces innovative excipients and active ingredients of outstanding quality and performance.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/us.svg" alt="" /><span class="t-ar">الولايات المتحدة</span><span class="t-en">United States</span></span><span class="chip"><span class="t-ar">إنتاج سواغات ومواد فعالة دوائية، مع خدمات رقمية تساعد العملاء على تطوير مستحضرات فعّالة وميسورة وموثوقة.</span><span class="t-en">Production of pharmaceutical excipients and active ingredients, with digital services that support customers in developing efficient, cost-effective and reliable formulations.</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/us.svg" alt="" /><span class="t-ar">الولايات المتحدة</span><span class="t-en">United States</span></span><span class="chip"><span class="t-ar">فلورهام بارك</span><span class="t-en">Florham Park</span></span><span class="chip"><span class="t-ar">إنتاج سواغات ومواد فعالة دوائية، مع خدمات رقمية تساعد العملاء على تطوير مستحضرات فعّالة وميسورة وموثوقة.</span><span class="t-en">Production of pharmaceutical excipients and active ingredients, with digital services that support customers in developing efficient, cost-effective and reliable formulations.</span></span><span class="chip"><span class="chip role"><span class="t-ar">مورّد مواد فعالة</span><span class="t-en">API supplier</span></span></span></div>
     <div class="cta">
       
       <a class="btn ghost" href="https://pharmaceutical.basf.com" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
@@ -506,14 +510,17 @@ header.top{line-height:1.55}
 
 
 
-
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2><span class="t-ar">المنتجات والمجالات العلاجية</span><span class="t-en">Products and therapeutic areas</span></h2><span class="sub"><span class="t-ar">من موقع الشركة</span><span class="t-en">From the company's own site</span></span></div>
+  <div class="card prose"><p><span class="t-ar">سواغات ومواد فعالة (APIs) ومواد خام للمستحضرات الصيدلانية.</span><span class="t-en">Excipients, active ingredients (APIs) and raw materials for pharmaceutical formulations.</span></p></div>
+</div></section>
 
 
 
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><span class="t-ar">https://pharmaceutical.basf.com</span><span class="t-en">https://pharmaceutical.basf.com</span></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://pharmaceutical.basf.com" target="_blank" rel="noopener" dir="ltr">https://pharmaceutical.basf.com</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>

@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -489,7 +493,7 @@ header.top{line-height:1.55}
     <h1><span class="t-ar">أبيكس فارما</span><span class="t-en">Apex Pharma</span></h1>
     <p class="nm-en"><span class="t-ar">أبيكس فارما</span><span class="t-en">Apex Pharma</span></p>
     <p class="lead"><span class="t-ar">منذ تأسيسها في 1997، تسعى APEX Pharma إلى توطين التصنيع الدوائي في مصر دعمًا للاكتفاء الذاتي الوطني في الدواء.</span><span class="t-en">APEX Pharma, since its 1997 establishment, has pursued the ambition of localizing pharmaceutical manufacturing in Egypt to support national self-sufficiency in medicine.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">تصنيع أدوية جنيسة</span><span class="t-en">Generic pharmaceutical manufacturing</span></span><span class="chip"><span class="t-ar">تأسست 1997</span><span class="t-en">Founded 1997</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">القاهرة الجديدة</span><span class="t-en">New Cairo</span></span><span class="chip"><span class="t-ar">تأسست 1997</span><span class="t-en">Founded 1997</span></span><span class="chip"><span class="t-ar">تصنيع أدوية جنيسة</span><span class="t-en">Generic pharmaceutical manufacturing</span></span><span class="chip"><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></span></div>
     <div class="cta">
       
       <a class="btn ghost" href="https://apexpharmaeg.com" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
@@ -503,7 +507,7 @@ header.top{line-height:1.55}
 <main class="pgmain2">
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></span></div>
+  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></div>
   <div class="two">
     <div class="card prose"><p><span class="t-ar">تصف APEX Pharma نفسها بأنها مؤسسة مدفوعة بالتسويق تنتج منتجات دوائية جنيسة، وتغطي الطب النفسي والعصبي، وأمراض القلب والأيض، والجلدية، والعظام، والمسالك البولية، والنساء والتوليد، ومجالات علاجية أخرى.</span><span class="t-en">APEX Pharma describes itself as a marketing-driven organization producing generic pharmaceutical products, covering neuropsychiatry, cardiometabolic, dermatology, orthopedic, urology, gynecology and other therapeutic areas.</span></p><p><span class="t-ar">المصنع مصمّم وفق متطلبات التصنيع الجيد cGMP، بثلاث مناطق لإنتاج الأشكال الصلبة والسائلة ونصف الصلبة، إضافة إلى التخزين والإدارة ومرافق المصنع.</span><span class="t-en">The plant is designed to cGMP requirements, with three areas for the manufacturing of solid, liquid and semisolid dosage forms, in addition to warehousing, administration and plant utilities.</span></p><p><span class="t-ar">يذكر الموقع شهادات ISO 9001:2015 وISO/IEC 17025:2017 وOHSMS 45001:2018 وISO 14001:2015.</span><span class="t-en">The site lists ISO 9001:2015, ISO/IEC 17025:2017, OHSMS 45001:2018 and ISO 14001:2015 certification.</span></p></div>
     
@@ -511,19 +515,22 @@ header.top{line-height:1.55}
 </div></section>
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar"></span><span class="t-en">Certification</span></h2></div>
+  <div class="sec-h"><h2><span class="t-ar">Certification</span><span class="t-en">Certification</span></h2></div>
   <div class="cards3"></div>
   <div class="tagrow"><span class="tag"><span class="t-ar">ISO 9001:2015</span><span class="t-en">ISO 9001:2015</span></span><span class="tag"><span class="t-ar">ISO/IEC 17025:2017</span><span class="t-en">ISO/IEC 17025:2017</span></span><span class="tag"><span class="t-ar">OHSMS 45001:2018</span><span class="t-en">OHSMS 45001:2018</span></span><span class="tag"><span class="t-ar">ISO 14001:2015</span><span class="t-en">ISO 14001:2015</span></span></div>
 </div></section>
 
-
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2><span class="t-ar">المنتجات والمجالات العلاجية</span><span class="t-en">Products and therapeutic areas</span></h2><span class="sub"><span class="t-ar">من موقع الشركة</span><span class="t-en">From the company's own site</span></span></div>
+  <div class="card prose"><p><span class="t-ar">أدوية جنيسة في الطب النفسي والعصبي، وأمراض القلب والأيض، والجلدية، والعظام، والمسالك البولية، والنساء والتوليد.</span><span class="t-en">Generic pharmaceuticals across neuropsychiatry, cardiometabolic, dermatology, orthopedic, urology and gynecology.</span></p></div>
+</div></section>
 
 
 
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span class="t-ar">Plot No. 226, Second Sector, City Center, 5th Settlement, New Cairo, Egypt</span><span class="t-en">Plot No. 226, Second Sector, City Center, 5th Settlement, New Cairo, Egypt</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="lb"><span class="t-ar">تليفون</span><span class="t-en">Phone</span></div><div class="vl"><span class="t-ar">+2 02 261 48600</span><span class="t-en">+2 02 261 48600</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><span class="t-ar">https://apexpharmaeg.com</span><span class="t-en">https://apexpharmaeg.com</span></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span dir="ltr">Plot No. 226, Second Sector, City Center, 5th Settlement, New Cairo, Egypt</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="lb"><span class="t-ar">تليفون</span><span class="t-en">Phone</span></div><div class="vl"><a href="tel:+20226148600" dir="ltr">+2 02 261 48600</a></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://apexpharmaeg.com" target="_blank" rel="noopener" dir="ltr">https://apexpharmaeg.com</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>

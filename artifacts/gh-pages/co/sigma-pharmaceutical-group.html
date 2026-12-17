@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -487,9 +491,9 @@ header.top{line-height:1.55}
   <div class="hero-txt">
     <div class="logo-tile"><img src="/companies/sigma-pharmaceutical-group-logo.svg" alt="Sigma Pharmaceutical Group logo" /></div>
     <h1><span class="t-ar">Sigma Pharmaceutical Group</span><span class="t-en">Sigma Pharmaceutical Group</span></h1>
-    <p class="nm-en"><span class="t-ar"></span><span class="t-en">Sigma Pharmaceutical Group</span></p>
+    <p class="nm-en"><span class="t-ar">Sigma Pharmaceutical Group</span><span class="t-en">Sigma Pharmaceutical Group</span></p>
     <p class="lead"><span class="t-ar">Sigma Pharmaceutical Group، التي تأسست في 1996، مؤسسة دوائية متكاملة رائدة في مصر.</span><span class="t-en">Sigma Pharmaceutical Group, established in 1996, is a leading integrated pharmaceutical organization in Egypt.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية</span><span class="t-en">Pharmaceutical manufacturing</span></span><span class="chip"><span class="t-ar">تأسست 1996</span><span class="t-en">Founded 1996</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/eg.svg" alt="" /><span class="t-ar">مصر</span><span class="t-en">Egypt</span></span><span class="chip"><span class="t-ar">السادس من أكتوبر، الجيزة</span><span class="t-en">6th of October City, Giza</span></span><span class="chip"><span class="t-ar">تأسست 1996</span><span class="t-en">Founded 1996</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية</span><span class="t-en">Pharmaceutical manufacturing</span></span><span class="chip"><span class="chip role"><span class="t-ar">مورّد مواد فعالة</span><span class="t-en">API supplier</span></span></span><span class="chip"><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></span></div>
     <div class="cta">
       
       <a class="btn ghost" href="https://sigma-pharm.com" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
@@ -503,7 +507,7 @@ header.top{line-height:1.55}
 <main class="pgmain2">
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></span></div>
+  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من مصادر الشركة نفسها</span><span class="t-en">Everything here comes from the company's own sources</span></span></div>
   <div class="two">
     <div class="card prose"><p><span class="t-ar">تقدّم مجموعة سيجما خبرة متكاملة تمتد من تطوير المنتجات والتصنيع المتقدم وضمان الجودة والشؤون التنظيمية والتسويق، عبر ثلاث شركات: سيجما للصناعات الدوائية (SPI)، وسيجما تك للصناعات الدوائية، وأوزموفارم في سويسرا.</span><span class="t-en">Sigma Group delivers integrated expertise spanning product development, advanced manufacturing, quality assurance, regulatory affairs and commercialization, through three companies: Sigma Pharmaceutical Industries (SPI), Sigmatec Pharmaceutical Industries, and Osmopharm S.A. in Switzerland.</span></p><p><span class="t-ar">تأسست سيجما تك، ذراع التصنيع المتقدم للمجموعة، عام 2005 وتتخصص في المستحضرات الدوائية المعقّمة والتقنية العالية. وتُسهم أوزموفارم بخبرة سويسرية في أنظمة إطلاق الدواء ممتدة المفعول.</span><span class="t-en">Sigmatec, the group's advanced manufacturing arm, was established in 2005 and specializes in sterile and high-technology pharmaceutical formulations. Osmopharm contributes Swiss expertise in modified-release drug delivery systems.</span></p></div>
     
@@ -516,14 +520,17 @@ header.top{line-height:1.55}
   <div class="tagrow"><span class="tag"><span class="t-ar">Sigma Pharmaceutical Industries (SPI)</span><span class="t-en">Sigma Pharmaceutical Industries (SPI)</span></span><span class="tag"><span class="t-ar">Sigmatec Pharmaceutical Industries</span><span class="t-en">Sigmatec Pharmaceutical Industries</span></span><span class="tag"><span class="t-ar">Osmopharm S.A., Switzerland</span><span class="t-en">Osmopharm S.A., Switzerland</span></span></div>
 </div></section>
 
-
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2><span class="t-ar">المنتجات والمجالات العلاجية</span><span class="t-en">Products and therapeutic areas</span></h2><span class="sub"><span class="t-ar">من موقع الشركة</span><span class="t-en">From the company's own site</span></span></div>
+  <div class="card prose"><p><span class="t-ar">أدوية جنيسة بعلامات تجارية في مجالات علاجية واسعة، ومستحضرات معقّمة وعالية التقنية، وأنظمة إطلاق دواء ممتدة المفعول.</span><span class="t-en">Branded generic medicines across a wide range of therapeutic areas, sterile and high-technology formulations, and modified-release drug delivery systems.</span></p></div>
+</div></section>
 
 
 
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span class="t-ar">Sigma Group Headquarters, First Industrial Zone, 6th of October City, Giza, Egypt</span><span class="t-en">Sigma Group Headquarters, First Industrial Zone, 6th of October City, Giza, Egypt</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><div class="lb"><span class="t-ar">بريد إلكتروني</span><span class="t-en">Email</span></div><div class="vl"><span class="t-ar">marketing@sigma-pharm.com</span><span class="t-en">marketing@sigma-pharm.com</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><span class="t-ar">https://sigma-pharm.com</span><span class="t-en">https://sigma-pharm.com</span></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span dir="ltr">Sigma Group Headquarters, First Industrial Zone, 6th of October City, Giza, Egypt</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div><div class="lb"><span class="t-ar">بريد إلكتروني</span><span class="t-en">Email</span></div><div class="vl"><a href="mailto:marketing@sigma-pharm.com" dir="ltr">marketing@sigma-pharm.com</a></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://sigma-pharm.com" target="_blank" rel="noopener" dir="ltr">https://sigma-pharm.com</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>
