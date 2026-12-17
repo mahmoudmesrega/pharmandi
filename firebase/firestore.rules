@@ -702,6 +702,11 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['listed'])
         && request.resource.data.listed is bool;
+      // 17 Dec 2026: the admin's approval closes the claim. One field, two values, admin only, so an
+      // approved company leaves the queue and nothing else about the card can move this way.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimState'])
+        && request.resource.data.claimState in ['approved','rejected'];
       allow delete: if isAdmin();
     }
     match /accounts/{uid} {
