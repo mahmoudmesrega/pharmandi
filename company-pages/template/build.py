@@ -7,6 +7,10 @@ OUT = "/tmp/build"
 ASSETS = os.path.join(OUT, "assets")
 
 def T(ar, en):
+    # 17 Dec 2026: the page shows one language at a time, so a field the record carries in only one
+    # language has to print in both, or the reader in the other language gets a blank heading.
+    ar = ar or en or ''
+    en = en or ar
     return f'<span class="t-ar">{ar}</span><span class="t-en">{en}</span>'
 
 PV_EN = "<b>Preview</b> — a sample company page built from the company's own published data. Not published on the site and not sent to the company."
@@ -72,6 +76,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -513,10 +521,23 @@ def crumbs(d):
 def hero(d):
     chips = "".join(f'<span class="chip">{c}</span>' for c in d["chips"])
     claim_btn = ''
+    # 17 Dec 2026: a record with no published photograph gets the one-column hero. It used to render an
+    # empty <figure> with an empty <img>, which drew a blank grey panel on 101 of the 160 pages.
+    # 17 Dec 2026: a company that publishes no logo gets its initials in the tile, never an empty frame.
+    if d.get('logo'):
+        logo_tile = (f'<div class="logo-tile{" dark" if d.get("logo_dark") else ""}">'
+                     f'<img src="{d["logo"]}" alt="{html.escape(d["name_en_short"])} logo" /></div>')
+    else:
+        logo_tile = f'<div class="logo-tile init" aria-hidden="true">{html.escape(d.get("initials") or "")}</div>'
+    if d.get('hero_img'):
+        card_cls, hero_photo = 'hero-card', (f'<figure class="hero-photo"><img src="{d["hero_img"]}" alt="" />'
+                                             f'<figcaption>{T(d["hero_cap_ar"], d["hero_cap_en"])}</figcaption></figure>')
+    else:
+        card_cls, hero_photo = 'hero-card solo', ''
     return f"""
-<div class="hero"><div class="wrap"><div class="hero-card">
+<div class="hero"><div class="wrap"><div class="{card_cls}">
   <div class="hero-txt">
-    <div class="logo-tile"><img src="{d['logo']}" alt="{html.escape(d['name_en_short'])} logo" /></div>
+    {logo_tile}
     <h1>{T(d['name_ar'], d['name_en_short'])}{d.get('vchip','')}</h1>
     <p class="nm-en">{T(d['name_line_ar'], d['name_line_en'])}</p>
     <p class="lead">{T(d['lead_ar'], d['lead_en'])}</p>
@@ -526,7 +547,7 @@ def hero(d):
       <a class="btn ghost" href="{d['site']}" target="_blank" rel="noopener">{T('الموقع الرسمي','Official website')} ↗</a>
     </div>
   </div>
-  <figure class="hero-photo"><img src="{d['hero_img']}" alt="" /><figcaption>{T(d['hero_cap_ar'], d['hero_cap_en'])}</figcaption></figure>
+  {hero_photo}
 </div></div></div>
 """
 
@@ -545,7 +566,7 @@ def about(d):
     mini = "".join(f'<div class="mini"><span class="k">{T(k[0],k[1])}</span><span class="v">{T(v[0],v[1])}</span></div>' for k, v in d["mini"])
     return f"""
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2>{T('نبذة عن الشركة','About the company')}</h2><span class="sub">{T('كل ما هنا منقول من مصادر الشركة نفسها',SUB_ABOUT)}</span></div>
+  <div class="sec-h"><h2>{T('نبذة عن الشركة','About the company')}</h2><span class="sub">{T('كل ما هنا منقول من مصادر الشركة نفسها',"Everything here comes from the company's own sources")}</span></div>
   <div class="two">
     <div class="card prose">{paras}</div>
     <div class="card aside-facts">{mini}</div>
@@ -569,10 +590,18 @@ def products(d):
     for name_ar, name_en, sub_ar, sub_en, img in d["products"]:
         ph = f'<div class="ph"><img src="{img}" alt="{html.escape(name_en)}" loading="lazy" /></div>' if img else ""
         items += f'<div class="prod">{ph}<h3>{T(name_ar, name_en)}</h3><p>{T(sub_ar, sub_en)}</p></div>'
+    # 17 Dec 2026: most records state what the company makes as one sourced paragraph rather than as
+    # product cards. That paragraph is the block that answers "what does this company make", so it
+    # renders as prose inside the same section instead of the section disappearing.
+    prose = ""
+    ta, te = d.get('prod_text_ar') or '', d.get('prod_text_en') or ''
+    if ta or te:
+        prose = f'<div class="card prose"><p>{T(ta, te)}</p></div>'
+    body = f'<div class="prods">{items}</div>' if items else prose
     return f"""
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2>{T(d['prod_title_ar'], d['prod_title_en'])}</h2><span class="sub">{T(d['prod_sub_ar'], d['prod_sub_en'])}</span></div>
-  <div class="prods">{items}</div>
+  {body}
 </div></section>"""
 
 def gallery(d):
@@ -582,7 +611,7 @@ def gallery(d):
         figs += f'<figure><img src="{img}" alt="" loading="lazy" /><figcaption>{T(ca, ce)}{tag}</figcaption></figure>'
     return f"""
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2>{T('صور من الشركة','Photographs')}</h2><span class="sub">{T('مصدرها موقع الشركة الرسمي',SUB_GAL)}</span></div>
+  <div class="sec-h"><h2>{T('صور من الشركة','Photographs')}</h2><span class="sub">{T('مصدرها موقع الشركة الرسمي',"From the company's own website")}</span></div>
   <div class="gal">{figs}</div>
 </div></section>"""
 
@@ -598,7 +627,22 @@ def contact(d):
     rows = ""
     for ic, lab_ar, lab_en, val_ar, val_en, note_ar, note_en in d["contact"]:
         note = f'<div class="note">{T(note_ar, note_en)}</div>' if (note_ar or note_en) else ""
-        rows += f'<div class="row"><div class="ic">{ICON[ic]}</div><div><div class="lb">{T(lab_ar, lab_en)}</div><div class="vl">{T(val_ar, val_en)}</div>{note}</div></div>'
+        # 17 Dec 2026: a phone number, an email address and a website are the same text in both
+        # languages. Wrapped in the bilingual span pair they printed the value twice in the page
+        # text; they now print once and stay clickable.
+        if val_ar and val_ar == val_en:
+            v = html.escape(val_ar)
+            if ic == 'mail':
+                val = f'<a href="mailto:{v}" dir="ltr">{v}</a>'
+            elif ic == 'tel':
+                val = f'<a href="tel:{html.escape(val_ar.replace(" ", ""))}" dir="ltr">{v}</a>'
+            elif ic == 'web':
+                val = f'<a href="{v}" target="_blank" rel="noopener" dir="ltr">{v}</a>'
+            else:
+                val = f'<span dir="ltr">{v}</span>'
+        else:
+            val = T(val_ar, val_en)
+        rows += f'<div class="row"><div class="ic">{ICON[ic]}</div><div><div class="lb">{T(lab_ar, lab_en)}</div><div class="vl">{val}</div>{note}</div></div>'
     return f"""
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2>{T('بيانات التواصل','Contact details')}</h2></div>

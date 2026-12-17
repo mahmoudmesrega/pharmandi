@@ -16,6 +16,20 @@ import build as B
 B.SITE = True   # a page on the site, not the preview harness: no preview banner
 
 
+ROLE_AR = {
+    'manufacturer': 'مُصنّع',
+    'equipment brand': 'علامة معدات',
+    'API supplier': 'مورّد مواد فعالة',
+    'API manufacturer': 'مُصنّع مواد فعالة',
+    'distributor / service provider': 'موزّع / مقدّم خدمات',
+}
+
+
+def _initials(name):
+    words = [w for w in re.split(r'\s+', (name or '').strip()) if w[:1].isalnum()]
+    return ''.join(w[0] for w in words[:2]).upper() or (name or '')[:2].upper()
+
+
 def _paras(v):
     if not v:
         return []
@@ -67,14 +81,20 @@ def record_to_page(rec):
             continue
         facts.append(((f.get('label_ar') or f.get('label_en') or '', f.get('label_en') or ''), (v, v)))
 
+    # 17 Dec 2026: the chips are every fact the record carries about where and what the company is -
+    # country, city, founding year, sector, and each role it holds - the same set the live pages showed.
     chips = []
     cc = (rec.get('country_code') or 'eg').lower()
     if rec.get('country_en') or rec.get('country_ar'):
         chips.append('<img src="/flags/%s.svg" alt="" />' % cc + B.T(rec.get('country_ar') or '', rec.get('country_en') or ''))
-    if rec.get('sector_en') or rec.get('sector_ar'):
-        chips.append(B.T(rec.get('sector_ar') or rec.get('sector_en'), rec.get('sector_en') or rec.get('sector_ar')))
+    if rec.get('city_en') or rec.get('city_ar'):
+        chips.append(B.T(rec.get('city_ar') or '', rec.get('city_en') or ''))
     if rec.get('founded'):
         chips.append(B.T('تأسست ' + str(rec['founded']), 'Founded ' + str(rec['founded'])))
+    if rec.get('sector_en') or rec.get('sector_ar'):
+        chips.append(B.T(rec.get('sector_ar') or rec.get('sector_en'), rec.get('sector_en') or rec.get('sector_ar')))
+    for role in (rec.get('roles') or []):
+        chips.append('<span class="chip role">' + B.T(ROLE_AR.get(role, role), role) + '</span>')
 
     tags_ar = cap.get('tags_ar') or []
     tags_en = cap.get('tags_en') or []
@@ -126,7 +146,8 @@ def record_to_page(rec):
         name_en_short=rec.get('name_en') or '',
         name_en_full=rec.get('legal_en') or rec.get('name_en') or '',
         name_line_ar=rec.get('name_ar') or '', name_line_en=rec.get('name_en') or '',
-        vchip='', logo=rec.get('logo') or '',
+        vchip='', logo=rec.get('logo') or '', logo_dark=bool(rec.get('logo_dark')),
+        initials=_initials(rec.get('name_en') or rec.get('name_ar') or ''),
         lead_ar=rec.get('one_line_ar') or rec.get('lead_ar') or '',
         lead_en=rec.get('one_line_en') or rec.get('lead_en') or '',
         chips=chips, site=contact.get('site') or '',
@@ -134,7 +155,12 @@ def record_to_page(rec):
         facts=facts, about=_pairs(rec.get('about_ar'), rec.get('about_en')), mini=[],
         cap_title_ar=cap.get('title_ar') or '', cap_title_en=cap.get('title_en') or '',
         caps=caps, tags=tags,
-        prod_title_ar='', prod_title_en='', prod_sub_ar='', prod_sub_en='',
+        prod_title_ar=('المنتجات والمجالات العلاجية' if (rec.get('products_text') or rec.get('products_text_ar') or products) else ''),
+        prod_title_en=('Products and therapeutic areas' if (rec.get('products_text') or rec.get('products_text_ar') or products) else ''),
+        prod_sub_ar=('من موقع الشركة' if (rec.get('products_text') or rec.get('products_text_ar')) else ''),
+        prod_sub_en=("From the company's own site" if (rec.get('products_text') or rec.get('products_text_ar')) else ''),
+        prod_text_ar=rec.get('products_text_ar') or rec.get('products_text') or '',
+        prod_text_en=rec.get('products_text') or rec.get('products_text_ar') or '',
         products=products, gallery=gallery, contact=rows,
         sources=sources,
         email_domain_hint=contact.get('domain_hint') or 'name@company.com',
