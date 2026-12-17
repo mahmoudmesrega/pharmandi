@@ -263,26 +263,248 @@ def nav_html():
 
 CSS = CSS + CHIP_CSS
 
+# 17 Dec 2026: the company page header is the site header, so it carries the site's own header rules.
+HOME_HEADER_CSS = r"""
+header.top{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:18px;padding:12px 0}
+.wordmark{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark span{color:var(--teal)}
+nav.main{display:flex;gap:4px;margin-inline-start:12px;flex-wrap:wrap}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:9px 13px;border-radius:9px}
+nav.main a:hover{background:var(--teal-soft)}
+.top-actions{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-toggle button{border:0;background:transparent;padding:6px 14px;font-weight:700;color:var(--ink-2)}
+.lang-toggle button.on{background:var(--teal);color:#fff}
+header.top .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1.5px solid var(--teal);
+    background:var(--teal);color:#fff;font-weight:700;padding:9px 18px;text-decoration:none;font-size:.95rem}
+header.top .btn.ghost{background:transparent;color:var(--teal-deep)}
+header.top .btn:hover{filter:brightness(1.06)}
+.burger{display:none;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;
+    width:44px;height:44px;font-size:1.25rem;color:var(--ink)}
+.avatar-chip{display:none;align-items:center;gap:8px;font-weight:700}
+.avatar-chip .dot{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-weight:800}
+.ticker{background:#ffffff;color:var(--teal-deep);overflow:hidden;position:relative;border-top:1px solid var(--line)}
+.ticker-track{display:flex;align-items:center;gap:0;width:max-content;min-height:42px;box-sizing:border-box;animation:tick 240s linear infinite;padding:8px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{color:var(--teal-deep);font-size:.88rem;font-weight:600;
+    padding:2px 26px;white-space:nowrap;border-inline-end:1px solid var(--line)}
+.ticker-track span.soon{min-width:34vw;box-sizing:border-box;text-align:center}
+[dir="rtl"] .ticker-track{animation-name:tickr}
+.searchbox{display:flex;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+    padding:6px;box-shadow:var(--shadow);position:relative;max-width:36rem}
+.searchbox input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 12px;min-width:0}
+.searchbox input:focus{outline:none}
+.search-results{position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:none;z-index:30}
+.search-results.open{display:block}
+.search-results button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:transparent;
+    padding:12px 14px;text-align:start;color:var(--ink);font-weight:600}
+.search-results button:hover{background:var(--teal-soft)}
+.search-results .tag{font-size:.72rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);
+    border-radius:6px;padding:2px 8px;text-transform:uppercase;letter-spacing:.04em}
+header.top a:focus-visible,header.top button:focus-visible,header.top input:focus-visible,header.top select:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #212263}
+@media (max-width:760px){header.top .btn,header.top .signin-btn,header.top .avatar-chip{min-height:44px;min-width:44px}
+header.top nav.main a{display:inline-flex;align-items:center;min-height:44px}}
+.steps .arr{color:var(--line);align-self:center}
+.mini{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+header.top .btn.small{padding:7px 14px;font-size:.88rem}
+header.top .btn.danger{background:#b42318;border-color:#b42318;color:#fff}
+header.top .btn.success{background:#2c3190;border-color:#2c3190;color:#fff}
+.bell{position:relative;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:0}
+.bell:hover{background:rgba(255,255,255,.12)}
+.bell-n{position:absolute;top:-5px;inset-inline-end:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d92d20;color:#fff;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #0b3a73}
+.bell.zero .bell-n{display:none}
+.cart-btn{position:relative;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:0}
+.cart-btn:hover{background:rgba(255,255,255,.12)}
+.cart-btn .bell-n{background:var(--teal)}
+.cart-btn.zero .bell-n{display:none}
+.avatar-chip{background:transparent;border:0;padding:0;cursor:pointer;min-height:0;color:inherit}
+.avatar-chip .dot{border:2px solid rgba(255,255,255,.7)}
+.acct{position:relative;display:flex;align-items:center}
+.acct-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:240px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(33,34,99,.25);padding:8px;z-index:120}
+.acct-menu.open{display:block}
+.acct-who{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.acct-who span{color:var(--ink-2);font-size:.85rem;font-weight:600}
+.acct-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;border-radius:9px;padding:10px 12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
+.acct-menu button:hover{background:var(--teal-soft)}
+.acct-menu button i{font-style:normal;background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:1px 9px;font-size:.8rem}
+.acct-menu button.out{color:#b42318;border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:6px}
+.bell-menu{position:fixed;z-index:300;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(33,34,99,.28);display:none;overflow:hidden;max-height:min(70vh,520px);overflow-y:auto}
+.bell-menu.open{display:block}
+#proc-list .card p.mini,#qc-list .card p.mini{display:none}
+.api-dd-btn .arr{color:var(--ink-2);transition:transform .15s}
+.api-dd.open .api-dd-btn .arr{transform:rotate(180deg)}
+.cdL-ev .ev.miss .sh{background:rgba(148,163,184,.16);color:#8494a8}
+.cdA-claims .lbl{font-size:.7rem;font-weight:800;letter-spacing:.04em;color:#6b7d95;text-transform:uppercase}
+.acct-menu .mi,.acct-menu .big-dot,.acct-grp{display:none}
+.acct-menu button span{flex:1}
+.acct[data-v="b"] .acct-menu{min-width:290px;padding:10px}
+.acct[data-v="b"] .acct-grp{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:10px 12px 4px}
+.acct[data-v="b"] .acct-menu .mi{display:block;flex:none;color:var(--teal-deep)}
+.acct[data-v="b"] .acct-menu button.out{border:1.5px solid #f1b7b0;border-radius:10px;margin-top:10px;justify-content:center;color:#b42318}
+.acct[data-v="b"] .acct-menu button.out span{flex:none}
+.acct[data-v="b"] .acct-menu button.out .mi{color:#b42318}
+.acct[data-v="c"] .acct-menu{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(340px,92vw);border-radius:0;border:0;padding:0;overflow:auto;box-shadow:-10px 0 40px rgba(33,34,99,.3);flex-direction:column}
+.acct[data-v="c"] .acct-menu.open{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:10px;padding:0 14px 16px}
+.acct[data-v="c"] .acct-who{grid-column:1/-1;background:var(--navy,#0a3a6e);color:#fff;margin:0 -14px 6px;padding:26px 18px 20px;border:0;align-items:flex-start;gap:4px}
+.acct[data-v="c"] .acct-who span{color:#cfe0f3}
+.acct[data-v="c"] .acct-who .big-dot{display:inline-flex;width:56px;height:56px;border-radius:50%;background:#fff;color:#2c3190;font-size:1.6rem;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.acct[data-v="c"] .acct-menu>button{flex-direction:column;justify-content:center;text-align:center;gap:6px;margin:0;width:auto;min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px 8px;position:relative}
+.acct[data-v="c"] .acct-menu>button span{flex:none;font-size:.9rem}
+.acct[data-v="c"] .acct-menu .mi{display:block;color:var(--teal-deep);width:24px;height:24px}
+.acct[data-v="c"] .acct-menu button i{position:absolute;top:8px;inset-inline-end:8px}
+.acct[data-v="c"] .acct-menu button.out{grid-column:1/-1;flex-direction:row;justify-content:center;color:#b42318;border-color:#f1b7b0;margin:8px 0 0;padding:12px}
+.acct[data-v="c"] .acct-menu button.out .mi{color:#b42318;width:18px;height:18px}
+.acct-field{margin-bottom:10px}
+@media (max-width:760px){.wordmark{font-size:1.2rem}
+.lang-toggle button{padding:6px 9px}
+.top-actions{gap:7px}
+#signin-btn{padding:8px 11px}
+nav.main{display:none;position:absolute;top:100%;inset-inline:0;background:var(--surface);
+      border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px 16px;gap:2px}
+nav.main.open{display:flex}
+nav.main a{padding:12px 10px}
+.burger{display:grid;place-items:center}
+header.top .wrap{position:relative}
+.signin-txt{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+nav.main{flex-wrap:nowrap;gap:2px;margin-inline-start:8px}
+nav.main a{font-size:.9rem;padding:8px 10px;white-space:nowrap}
+.top-actions{flex-shrink:0}
+#signin-btn{white-space:nowrap}
+.topbar{gap:12px}
+nav.main a.cur{background:var(--teal);color:#fff}
+@media (max-width:1240px){nav.main a{font-size:.85rem;padding:7px 7px}
+.wordmark{font-size:1.35rem}}
+footer .foot-logo .wm-mark{height:32px}
+footer .foot-logo .wm::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q50 -3 100 6 Q50 1.6 0 7Z' fill='%231eaaaf'/%3E%3C/svg%3E")}
+header.top nav.main a:first-child{margin-inline-start:-10px}
+.comp-dd{position:relative}
+.comp-dd-btn{display:flex;align-items:center;gap:10px;height:100%;min-width:240px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
+.comp-dd-btn .lbl{flex:1;display:flex;align-items:center;gap:8px}
+.comp-dd-btn img,.comp-dd-menu img{width:22px;height:15px;object-fit:cover;border-radius:2px}
+.comp-dd-btn .arr{transition:transform .15s}
+.comp-dd.open .arr{transform:rotate(180deg)}
+.comp-dd-menu{display:none;position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:100%;max-height:340px;overflow:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(33,34,99,.16);padding:6px;z-index:50}
+.comp-dd.open .comp-dd-menu{display:block}
+.lang-dd .comp-dd-btn{min-width:132px;padding:9px 14px}
+.lang-dd .comp-dd-menu{min-width:170px;max-height:min(480px,calc(100vh - 90px))}
+.lang-dd img.lflag{width:22px;height:16px;object-fit:cover;border-radius:3px;border:1px solid rgba(0,0,0,.18);flex:none}
+.lang-dd .lbl{display:inline-flex;align-items:center;gap:8px}
+.lang-dd .comp-dd-menu button{display:flex;align-items:center;gap:9px}
+.comp-dd-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;background:transparent;border-radius:8px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;white-space:nowrap}
+.comp-dd-menu button:hover{background:var(--teal-soft)}
+.comp-dd-menu button.sel{background:var(--teal-soft);color:var(--teal-deep);font-weight:800}
+header.top{background:var(--teal);border-bottom:0}
+header.top .wordmark{color:#fff}
+header.top .wordmark span{color:#9ec2ec}
+header.top .wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
+.wm-mark{height:38px;width:auto;max-width:none;flex:none;transform:translateY(1px)}
+.wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
+.wm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q50 -3 100 6 Q50 1.6 0 7Z' fill='%234fd1d0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media (max-width:640px){.wm-mark{height:30px}}
+header.top .burger{border-color:rgba(255,255,255,.45);background:transparent;color:#fff}
+header.top .searchbox{flex:1 1 auto;max-width:640px;background:#fff;border:0;border-radius:999px;
+    box-shadow:0 2px 12px rgba(4,20,44,.22);padding:5px}
+header.top .searchbox .btn{border-radius:999px}
+header.top nav.main{margin:0;padding:0 0 10px;background:var(--teal)}
+header.top nav.main a{color:#e8f0f9}
+header.top nav.main a:hover{background:rgba(255,255,255,.15);color:#fff}
+header.top .lang-toggle{border-color:rgba(255,255,255,.5);background:transparent}
+header.top .lang-toggle button{color:#d3d6f2}
+header.top .lang-toggle button.on{background:#fff;color:var(--teal-deep)}
+header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
+@media (max-width:760px){header.top .topbar{flex-wrap:wrap}
+header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}}
+header.top nav.main a.cur{background:#fff;color:var(--teal-deep)}
+header.top .comp-dd-btn{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+header.top .comp-dd-menu button{color:var(--ink)}
+header.top .comp-dd-menu button.sel,header.top .comp-dd-menu button:hover{background:var(--teal-soft)}
+header.top .ticker{border-top:0}
+header.top{background:linear-gradient(135deg,#212263 0%,#2c3190 55%,#3c41a9 100%)}
+header.top nav.main{background:transparent}
+@media (max-width:760px){header.top nav.main{background:#2c3190;padding:50px 16px 16px}}
+@media (min-width:761px) and (max-width:1100px){header.top .wrap{position:relative}
+.burger{display:grid;place-items:center}
+header.top .topbar{flex-wrap:wrap}
+header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
+header.top nav.main{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;
+      gap:2px;padding:57px 16px 16px;background:#2c3190;border-bottom:1px solid rgba(255,255,255,.18);
+      max-height:calc(100vh - 64px);overflow-y:auto;box-shadow:0 14px 28px rgba(6,14,36,.3)}
+header.top nav.main.open{display:flex}
+header.top nav.main a{padding:12px 10px;font-size:.95rem}}
+header.top .wordmark span{color:#b9c0f5}
+header.top nav.main a.cur{background:#fff;color:#212263}
+header.top .searchbox .btn{background:#212263;border-color:#212263}
+header.top .ticker{background:linear-gradient(90deg,#2a2d85,#3c41a9);border-top:1px solid rgba(255,255,255,.18)}
+header.top .ticker-track span{color:#fff}
+nav.main{margin-inline-start:0}
+.cv-lock .mini{margin-top:12px;max-width:640px}
+.cv-mine-in .mini{display:block}
+/* 17 Dec 2026: the search results list links to company pages, not buttons; and an empty result says so. */
+.search-results a{display:flex;width:100%;gap:10px;align-items:center;padding:9px 12px;border-radius:8px;
+    color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.search-results a:hover{background:var(--teal-soft)}
+.search-results .tag{font-size:11px;font-weight:700;color:var(--teal-deep);background:var(--teal-soft);
+    border-radius:6px;padding:2px 7px;white-space:nowrap}
+.search-results .no-hit{padding:10px 12px;color:var(--ink-2);font-size:14px}
+
+
+/* 17 Dec 2026: the header keeps the site's own column and type scale, so it lines up with the site
+   header to the pixel rather than with the narrower company-page column below it. */
+header.top .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+header.top{line-height:1.55}
+"""
+CSS = CSS + HOME_HEADER_CSS
+
 # 16 Dec 2026: the site build turns this on. The preview banner says the page is not published, which is
 # true of a preview and false of a page on pharmandi.com, so the same template serves both.
 SITE = False
 
+CO_INDEX = "[]"
+
 def header(d):
-    mnav = "".join(f'<a href="#">{T(ar, en)}</a>' for ar, en, _ in NAV)
+    # 17 Dec 2026: the header is the site header, lifted from the claim page (the home page's own header),
+    # because a company page is part of the site and must not look like a different site. Same lockup,
+    # same search field, same nav, same language control; the page's own script makes them work.
+    nav = ""
+    for ar, en, href in NAV:
+        sec = href.split('#')[-1]
+        cur = ' class="cur"' if sec == 'companies' else ''
+        nav += f'<a href="/?lang=ar#{sec}" data-sec="{sec}"{cur}>{T(ar, en)}</a>'
     banner = "" if SITE else """
 <div class="pv"><div class="wrap">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
   <span>{T('<b>معاينة</b> — صفحة شركة تجريبية أُنشئت من بيانات الشركة الرسمية. لم تُنشر على الموقع ولم تُرسل لأي شركة.', PV_EN)}</span>
 </div></div>"""
     return f"""{banner}
-<header class="top"><div class="wrap">
-  <div class="hrow">
-    <a class="brand" href="#"><img src="assets/mark-gear-p-navy.png" alt="" width="44" height="40" /><b>Pharma<span>ndi</span></b></a>
-    <nav class="main">{nav_html()}</nav>
-    <div class="langsw"><button type="button" data-lang="ar" class="on">ع</button><button type="button" data-lang="en">EN</button></div>
-    <details class="mnav"><summary aria-label="Menu">☰</summary><div class="mm">{mnav}</div></details>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mainnav" aria-expanded="false">☰</button>
+      <a class="wordmark has-mark" href="/?lang=ar" data-home aria-label="Pharmandi"><img class="wm-mark" src="/mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <div class="searchbox">
+        <input id="search" type="search" data-ph-ar="ابحث عن شركة…" data-ph-en="Search a company…" placeholder="ابحث عن شركة…" autocomplete="off" />
+        <button class="btn" id="search-btn" type="button">{T('بحث','Search')}</button>
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <div class="top-actions">
+        <div class="comp-dd lang-dd" id="lang-dd">
+          <button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span class="lbl"><svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="t-ar">Arabic</span><span class="t-en">English</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="comp-dd-menu" role="listbox"><button type="button" role="option" data-lang="ar">العربية</button><button type="button" role="option" data-lang="en">English</button></div>
+        </div>
+        <div class="acct" id="acct" data-v="a" aria-hidden="true"></div>
+        <a class="btn" id="signin-btn" href="/?lang=ar" data-home><span class="signin-txt">{T('تسجيل الدخول','Sign in')}</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;vertical-align:-2px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      </div>
+    </div>
+    <nav class="main" id="mainnav">
+      {nav}
+    </nav>
   </div>
-</div></header>
+</header>
+<script type="application/json" id="co-index">{CO_INDEX}</script>
 """
 
 def crumbs(d):
@@ -447,6 +669,72 @@ def footer(d):
   }}
   fixClaimLang();
   btns.forEach(function(x){{ x.addEventListener('click', fixClaimLang); }});
+  /* 17 Dec 2026: the header is the site header, so its controls have to work here too. The language
+     control, the menu button and the search field are wired to this page's own data; nothing is
+     loaded from the home page's script stack. */
+  var dd=document.getElementById('lang-dd');
+  if(dd){{
+    var ddb=dd.querySelector('.comp-dd-btn');
+    ddb.addEventListener('click', function(e){{
+      e.stopPropagation();
+      var open=dd.classList.toggle('open');
+      ddb.setAttribute('aria-expanded', open?'true':'false');
+    }});
+    document.addEventListener('click', function(e){{
+      if(!dd.contains(e.target)){{ dd.classList.remove('open'); ddb.setAttribute('aria-expanded','false'); }}
+    }});
+    dd.querySelectorAll('[data-lang]').forEach(function(x){{
+      x.addEventListener('click', function(){{ dd.classList.remove('open'); ddb.setAttribute('aria-expanded','false'); }});
+    }});
+  }}
+  var bg=document.getElementById('burger'), mn=document.getElementById('mainnav');
+  if(bg&&mn){{
+    bg.addEventListener('click', function(){{
+      var open=mn.classList.toggle('open');
+      bg.setAttribute('aria-expanded', open?'true':'false');
+    }});
+  }}
+  /* the site search: this page ships an index of every company page, so the field searches the
+     company directory and opens the page the reader picks. */
+  var si=document.getElementById('search'), sr=document.getElementById('search-results');
+  var CIX=[];
+  try{{ CIX=JSON.parse(document.getElementById('co-index').textContent||'[]'); }}catch(e){{ CIX=[]; }}
+  function sNorm(v){{ return String(v||'').toLowerCase().replace(/\s+/g,' ').trim(); }}
+  function renderHits(){{
+    var q=sNorm(si.value);
+    if(q.length<2){{ sr.classList.remove('open'); sr.innerHTML=''; return; }}
+    var L=document.documentElement.lang||'ar';
+    var hits=CIX.filter(function(c){{
+      return sNorm(c.a).indexOf(q)>-1 || sNorm(c.e).indexOf(q)>-1 || sNorm(c.s).indexOf(q)>-1;
+    }}).slice(0,7);
+    if(hits.length){{
+      sr.innerHTML=hits.map(function(c){{
+        return '<a href="/co/'+c.s+'.html"><span class="tag">'+(L==='ar'?'شركة':'Company')+'</span>'+(L==='ar'?c.a:c.e)+'</a>';
+      }}).join('');
+    }} else {{
+      sr.innerHTML='<div class="no-hit">'+(L==='ar'?'لا نتائج':'No results')+'</div>';
+    }}
+    sr.classList.add('open');
+  }}
+  if(si&&sr){{
+    si.addEventListener('input', renderHits);
+    si.addEventListener('focus', renderHits);
+    document.getElementById('search-btn').addEventListener('click', function(){{
+      var first=sr.querySelector('a'); if(first) location.href=first.getAttribute('href'); else renderHits();
+    }});
+    si.addEventListener('keydown', function(e){{
+      if(e.key==='Enter'){{ e.preventDefault(); var f=sr.querySelector('a'); if(f) location.href=f.getAttribute('href'); }}
+    }});
+    document.addEventListener('click', function(e){{ if(!e.target.closest('.searchbox')) sr.classList.remove('open'); }});
+  }}
+  /* the site links carry the reader's language, so the home page opens in it */
+  function fixSiteLinks(){{
+    var L=document.documentElement.lang||'ar';
+    document.querySelectorAll('a[data-sec]').forEach(function(a){{ a.setAttribute('href','/?lang='+L+'#'+a.getAttribute('data-sec')); }});
+    document.querySelectorAll('a[data-home]').forEach(function(a){{ a.setAttribute('href','/?lang='+L); }});
+  }}
+  fixSiteLinks();
+  btns.forEach(function(x){{ x.addEventListener('click', fixSiteLinks); }});
   var dlg=document.getElementById('claimdlg');
   if(location.hash==='#claim' && dlg.showModal) dlg.showModal();
   if(location.hash==='#en' || /[?&]lang=en/.test(location.search)) setLang('en');

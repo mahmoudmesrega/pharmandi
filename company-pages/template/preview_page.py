@@ -151,6 +151,16 @@ def main():
     a = ap.parse_args()
 
     os.makedirs(a.out, exist_ok=True)
+    # 17 Dec 2026: the header carries the site's search field, so the page ships the index it searches:
+    # every company page on the site, built from the same records. Nothing here is invented.
+    idx = []
+    for f in sorted(os.listdir(a.records)):
+        if not f.endswith('.json'):
+            continue
+        r = json.load(open(os.path.join(a.records, f), encoding='utf-8'))
+        idx.append({'s': r['slug'], 'a': r.get('name_ar') or r.get('name_en') or '',
+                    'e': r.get('name_en') or ''})
+    B.CO_INDEX = json.dumps(idx, ensure_ascii=False)
     report = []
     for f in sorted(os.listdir(a.records)):
         if not f.endswith('.json'):
