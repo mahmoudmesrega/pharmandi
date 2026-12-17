@@ -48,3 +48,22 @@ Live = package 3, source `461654d7`, gh-pages `5c396db2`. main = `461654d7`.
 7. Screenshots owed: the two Palestinian company pages + Pharmaghreb with the right flags
    (live), one fixed French card (live), and the rules test output.
 8. Delete the PAT and SA key files from `/home/sandbox/.vault/...` afterwards and say so.
+
+## 17 Dec, later: the deploy gate (read this before the next deploy)
+- The rules ARE deployed: 773d9b4d live (replaced 7182cece, which replaced 6371e8bd).
+- The site deploy of `f2186b14` is blocked, twice over:
+  1. CI (`ci.yml`) only runs on `push: branches: [main]` and on pull requests, so a push to
+     `release/live-source` produces no run, and `check-ci-green.mjs` correctly refuses.
+  2. `workflow_dispatch` is refused: the deploy PAT answers 403 "Resource not accessible by
+     personal access token" - it has no `actions: write`.
+  3. `main` carries a repository ruleset: "Changes must be made through a pull request" plus five
+     required status checks. A direct push is rejected (GH013). The earlier fast-forward to
+     `461654d7` worked only because that commit already had a green CI run and its checks recorded.
+- So the route is a pull request from `feat/claim-verify-dashboard` into `main`: the PR run supplies
+  the checks, and merging satisfies the rule. Two consequences:
+  a. a merge (or squash) makes `main` a different sha from the deployed source, so the deploy
+     script's "main == source" check must become "main contains the source commit"
+     (`git merge-base --is-ancestor <source> origin/main`), or it will fail on every deploy;
+  b. merging into `main` is a change to his repository under his own rule - it needs his word.
+- Alternative if he prefers no PRs: a PAT with `actions: write` and a rule that lets the bot push
+  a fast-forward to `main`. That is his decision, not mine.
