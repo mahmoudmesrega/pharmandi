@@ -577,33 +577,6 @@ service cloud.firestore {
       allow create, update: if (ownsCompanyPage(slug) || isAdmin()) && okContacts(request.resource.data);
       allow delete: if isAdmin();
     }
-    // 17 Dec 2026, the owner's verification policy, his words of 11:21 that day ("الاثنين مع بعض"):
-    // a claimant who proves an address on the company's own domain is verified automatically, and
-    // every other claimant waits for his approval in the admin panel. Nothing else about the claim
-    // flow changes.
-    // The domain can never come from the claimant. It lives in companyDomains/{slug}, which only the
-    // admin writes and which is seeded from the directory's own records, so pointing a company at a
-    // mailbox someone controls is a write only he can make.
-    function claimDomain(slug) {
-      return exists(/databases/$(database)/documents/companyDomains/$(slug))
-        && get(/databases/$(database)/documents/companyDomains/$(slug)).data.domain is string
-        ? get(/databases/$(database)/documents/companyDomains/$(slug)).data.domain : '';
-    }
-    function ownDomainClaim(slug) {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && claimDomain(slug) != ''
-        && request.auth.token.email.split('@')[1] == claimDomain(slug);
-    }
-    match /companyDomains/{slug} {
-      allow read: if true;
-      allow write: if isAdmin()
-        && request.resource.data.keys().hasOnly(['domain'])
-        && request.resource.data.domain is string
-        && request.resource.data.domain.size() <= 120
-        && request.resource.data.domain.matches('^[a-z0-9][a-z0-9.-]*[a-z0-9]$');
-      allow delete: if isAdmin();
-    }
     match /companies/{key} {
       allow read: if true;
       allow create: if isAdmin()
@@ -612,22 +585,6 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy', 'approvedUid'])
         && okCompanyDoc(request.resource.data);
-      // The automatic half of the policy: the claimant herself writes the approval, and only when her
-      // proven address sits on the company's own domain, only on her own uid, and only the approval
-      // fields. A gmail address, an unconfirmed address, a badge, a verified flag or any other field
-      // falls to the admin path and is refused here.
-      allow create: if ownDomainClaim(key)
-        && request.resource.data.keys().hasOnly(['name', 'approvedAt', 'approvedBy', 'approvedUid'])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 120
-        && request.resource.data.approvedUid == request.auth.uid
-        && request.resource.data.approvedBy == 'auto-domain'
-        && request.resource.data.approvedAt is int;
-      allow update: if ownDomainClaim(key)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approvedAt', 'approvedBy', 'approvedUid'])
-        && request.resource.data.approvedUid == request.auth.uid
-        && request.resource.data.approvedBy == 'auto-domain'
-        && request.resource.data.approvedAt is int;
       allow delete: if isAdmin();
     }
 

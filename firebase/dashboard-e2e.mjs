@@ -135,10 +135,6 @@ const recJ = await rec.json();
 const stored = { oneLineEn: recJ.fields?.oneLineEn?.stringValue, founded: recJ.fields?.founded?.stringValue, addressEn: recJ.fields?.addressEn?.stringValue, updatedBy: recJ.fields?.updatedBy?.stringValue };
 check('Firestore itself holds the new values, written by the owner', stored.oneLineEn === NEW_LINE && stored.founded === '1990' && stored.updatedBy === uid, JSON.stringify(stored).slice(0, 250));
 
-// ---- the policy, through the rules, in the same session ------------------------------------------
-const autoSame = await ev(`(async()=>{try{await window.BE.claimAutoApprove(${JSON.stringify(SLUG)},'AUG Pharma');return 'OK'}catch(e){return 'ERR:'+(e.code||e.message)}})()`);
-check('an own-domain confirmed account approves its company automatically', autoSame === 'OK', String(autoSame).slice(0, 120));
-
 chrome.kill('SIGKILL');
 srv.kill('SIGKILL');
 emu.kill('SIGKILL');
