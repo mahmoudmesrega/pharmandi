@@ -163,6 +163,9 @@ section.blk{padding:26px 0}
 .sources h3{margin:0 0 8px;font-size:14px;color:var(--ink-2)}
 .sources ul{margin:0;padding-inline-start:18px;font-size:12.8px;color:var(--ink-3);line-height:1.9;word-break:break-word}
 .sources li b{color:var(--ink-2);font-weight:600}
+.sources li{display:block;margin-bottom:2px}
+.sources a.su{display:block;direction:ltr;unicode-bidi:isolate;text-align:right}
+body.en .sources a.su{text-align:left}
 
 footer.site{background:var(--teal-deep);color:#cfd3ef;margin-top:26px;padding:26px 0 30px}
 footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
@@ -663,7 +666,10 @@ def contact(d):
 </div></section>"""
 
 def sources(d):
-    items = "".join(f'<li><b>{T(a,e)}</b> — <a href="{u}" target="_blank" rel="noopener">{u}</a></li>' for a, e, u in d["sources"])
+    # 17 Dec 2026: the label and the URL sat on one RTL line, and the browser moved the URL's trailing
+    # slash to the front of the line ("/Company profile: ..."). The URL now sits on its own line,
+    # isolated as left-to-right text, so no part of it can be reordered into the label.
+    items = "".join(f'<li><b>{T(a,e)}</b><a class="su" href="{u}" target="_blank" rel="noopener" dir="ltr">{u}</a></li>' for a, e, u in d["sources"])
     return f"""
 <section class="blk"><div class="wrap"><div class="sources">
   <h3>{T('مصادر البيانات','Data sources') if SITE else T('مصادر البيانات — تُحذف من الصفحة قبل نشرها','Data sources — removed from the page before it is published')}</h3>
