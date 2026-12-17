@@ -2636,7 +2636,7 @@ html[lang="en"] #co-static .t-ar{display:none}
    <div class="cp-wrap">
     <div class="cp-head">
       <h1><span class="t-ar">استلام الصفحة<span id="cp-name-slot-ar"> – <span id="cp-co-name">—</span></span></span><span class="t-en">Claim this page<span id="cp-name-slot-en"> – <span id="cp-co-name-en">—</span></span></span></h1>
-      <p><span class="t-ar">ثلاث خطوات: التأكيد، التحقق من الإيميل، وبعد كده الصفحة بقت بتاعتكم. القاعدة كلها إن الإيميل لازم يكون على دومين الشركة نفسها.</span><span class="t-en">Three steps: confirm, verify the email, and the page is yours. The whole rule is that the address has to be on the company's own domain.</span></p>
+      <p><span class="t-ar">ثلاث خطوات: التأكيد، التحقق من الإيميل، وبعدها طلبك بيروح للإدارة.</span><span class="t-en">Three steps: confirm, verify the email, and then your claim goes to Pharmandi.</span></p>
     </div>
 
     <div class="cp-card cp-step" id="cp-s1">
@@ -2654,11 +2654,11 @@ html[lang="en"] #co-static .t-ar{display:none}
         </div>
         <aside class="cp-side">
           <h3><span class="t-ar">قاعدة التحقق</span><span class="t-en">The verification rule</span></h3>
-          <p class="rule"><span class="t-ar">الإيميل لازم يبقى بـ <b id="cp-dom-inline">—</b>، أي إيميل مجاني زي Yahoo أو Gmail مرفوض، لأن ملكية الدومين هي اللي تثبت إنك من الشركة.</span><span class="t-en">The address has to be on <b id="cp-dom-inline-en">—</b>. Any free address such as Yahoo or Gmail is refused, because owning the domain is what proves you are from the company.</span></p>
+          <p class="rule"><span class="t-ar">الإيميل لازم يكون إيميل شغل، مش إيميل مجاني زي Yahoo أو Gmail. مش شرط يكون على دومين الشركة نفسها.</span><span class="t-en">The address has to be a work address, not a free one such as Yahoo or Gmail. It does not have to be on the company's own domain.</span></p>
           <ul>
-            <li><span class="t-ar">لو الشركة عندها أكتر من دومين، بنسألهم بكذا الدومين التاني</span><span class="t-en">If the company has more than one domain, the other domains are accepted too</span></li>
-            <li><span class="t-ar">مفيش موافقة بشرية في الأول: التحقق من الإيميل كفاية للاستلام</span><span class="t-en">No human approval first: verifying the email is enough to claim</span></li>
-            <li><span class="t-ar">لو الدومين مش واضح، بيحول الطلب لمراجعة يدوية من الإدارة</span><span class="t-en">If the domain does not match, the request goes to manual review by the admin</span></li>
+            
+            <li><span class="t-ar">كل طلب بيستنى موافقة الإدارة</span><span class="t-en">Every claim waits for Pharmandi's approval</span></li>
+            
           </ul>
         </aside>
       </div>
@@ -2682,7 +2682,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     </div>
 
     <div class="cp-card cp-step" id="cp-s3" hidden>
-      <div class="hd"><span class="n">3</span><span class="t-ar">الصفحة بقت بتاعتك</span><span class="t-en">The page is yours</span></div>
+      <div class="hd"><span class="n">3</span><span class="t-ar">طلبك اتسجل</span><span class="t-en">Your claim is recorded</span></div>
       <div class="cp-body">
         <div>
           <div class="done-ic">✓</div>
@@ -2715,7 +2715,23 @@ html[lang="en"] #co-static .t-ar{display:none}
     function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     var FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','outlook.com','live.com','msn.com','icloud.com','me.com','aol.com','proton.me','protonmail.com','gmx.com','mail.com','yandex.com','zoho.com'];
     var slug='', coName='', domains=[], mail='', code='';
-    function step(n){ ['cp-s1','cp-s2','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!=='cp-s'+n); }); }
+    /* 17 Dec 2026: step 3 is the waiting step for every claimant, whoever opened it and whichever
+       path got here (the button, the returning-claimant check or a re-render after sign-in). So the
+       seal and the dashboard button are hidden here, where the step is shown, and not only in the one
+       function that used to reach it. */
+    function step(n){
+      ['cp-s1','cp-s2','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!=='cp-s'+n); });
+      if(n===3){
+        var s3=$('cp-s3'); if(s3){
+          var seal=s3.querySelector('.seal'), dash=$('cp-open-dash'), pend=$('cp-s3-pending');
+          /* the class rules on .seal and .btn set a display of their own, so the hidden attribute
+             alone leaves them on screen; the display is what has to go */
+          if(seal){ seal.hidden=true; seal.style.display='none'; }
+          if(dash){ dash.hidden=true; dash.style.display='none'; }
+          if(pend){ pend.hidden=false; pend.style.display='block'; }
+        }
+      }
+    }
     function setMsg(id,txt,cls){ var e=$(id); if(!e) return; e.className='cp-msg '+(cls||''); e.textContent=txt||''; }
     function domainOf(a){ return String(a||'').split('@')[1]||''; }
     function matches(d){ d=String(d||'').toLowerCase(); if(!d) return false; return domains.some(function(x){ return d===x || d.slice(-(x.length+1))==='.'+x; }); }
@@ -2781,9 +2797,9 @@ html[lang="en"] #co-static .t-ar{display:none}
          whatever it is. So step 3 says one thing, that the claim is saved and waiting, and the seal
          and the dashboard button stay hidden until he approves in the admin panel. */
       var pend=$('cp-s3-pending'), seal=document.querySelector('#cp-s3 .seal'), dash=$('cp-open-dash');
-      if(pend) pend.hidden=false;
-      if(seal) seal.hidden=true;
-      if(dash) dash.hidden=true;
+      if(pend){ pend.hidden=false; pend.style.display='block'; }
+      if(seal){ seal.hidden=true; seal.style.display='none'; }
+      if(dash){ dash.hidden=true; dash.style.display='none'; }
     }
     function pollVerified(tries){
       if(!(window.BE&&BE.claimVerified)) return;
