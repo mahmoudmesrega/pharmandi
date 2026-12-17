@@ -1,7 +1,11 @@
 rules_version = '2';
-// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-02; updated 2026-12-05 (subscriptions, CVs) and 2026-12-06 (plan_requests).
-// 2026-12-06 (not yet deployed): subscriptions paused, so a CV upload needs only a signed-in account.
-// Rules tested in the emulator (see test.mjs).
+// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-17, ruleset 7182cece.
+// Before that: 2026-12-02 first release, 2026-12-05 (subscriptions, CVs), 2026-12-06 (plan_requests),
+// 2026-12-17 morning (company pages, claims, the gold seal). This line is updated on every deploy, so
+// it is the record of when the file last went live - two readers took a stale header to mean the fixes
+// were not deployed, which cost a night of doubt.
+// Rules tested in the emulator: security-tests.mjs, cv-gold-seal-test.mjs, suspension-test.mjs,
+// claim-free-domain-test.mjs, claim-manual-tests.mjs.
 // Admin = a signed-in, email-verified account whose UID has a document in /admins (created by hand in the console).
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -536,9 +540,16 @@ service cloud.firestore {
            https pattern still holds for anything that is not empty. */
         && (!('site' in d) || d.site == '' || (d.site is string && d.site.size() <= 200 && d.site.matches('https://[^ ]+')))
         && (!('founded' in d) || d.founded is string) && (!('size' in d) || d.size is string)
-        && (!('logo' in d) || d.logo == '' || (d.logo is string && d.logo.size() <= 300 && d.logo.matches('https://[^ ]+')))
-        && (!('products' in d) || d.products is list)
-        && (!('equipment' in d) || d.equipment is list) && (!('photos' in d) || d.photos is list)
+        /* 17 Dec 2026: the logo is the company's own upload, so it may only point at this site's upload
+           host, exactly as the card's logoUrl does. An arbitrary https address is not a logo. */
+        && (!('logo' in d) || d.logo == '' || (d.logo is string && d.logo.size() <= 300
+              && d.logo.matches('https://pharmandi-upload\\.pharmandi9\\.workers\\.dev/file/logo/.+')))
+        /* 17 Dec 2026: the three lists had no ceiling, so one save could push an unbounded document.
+           The caps are far above anything a page shows; every collection was empty when this went in,
+           so no existing record could be refused by them. */
+        && (!('products' in d) || (d.products is list && d.products.size() <= 200))
+        && (!('equipment' in d) || (d.equipment is list && d.equipment.size() <= 200))
+        && (!('photos' in d) || (d.photos is list && d.photos.size() <= 24))
         && (!('updatedAt' in d) || d.updatedAt is int)
         && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
     }

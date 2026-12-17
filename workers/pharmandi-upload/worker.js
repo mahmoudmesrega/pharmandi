@@ -137,9 +137,33 @@ async function cvReader(user) {
   const f = await accountRow(user);
   if (!f) return false;
   if (fieldBool(f, 'suspended')) return false;
+  // 17 Dec 2026: the gold seal, the same test cvAccess() now makes. The slug on the caller's own card
+  // is only the lookup key - the binding is approvedUid on the sealed company, which only the owner
+  // writes - and the address has to be verified. Without this branch a company he seals reads the CV
+  // record under the rules and then cannot download the file here.
+  if (await goldSealed(user)) return true;
   if (!fieldBool(f, 'verified')) return false;
   const plan = fieldStr(f, 'plan');
   return plan === 'premium' || plan === 'plus' || fieldBool(f, 'cvGrant');
+}
+
+// The sealed company for this account, if the owner put its gold badge there and approved this uid.
+async function goldSealed(user) {
+  if (!user || !user.emailVerified) return false;
+  try {
+    const base = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/`;
+    const h = { Authorization: 'Bearer ' + user.token };
+    const c = await fetch(base + 'companyCards/' + user.uid, { headers: h });
+    if (!c.ok) return false;
+    const slug = fieldStr((await c.json().catch(() => ({}))).fields, 'claimCompany');
+    if (!slug || slug.length > 120) return false;
+    const co = await fetch(base + 'companies/' + encodeURIComponent(slug), { headers: h });
+    if (!co.ok) return false;
+    const cf = (await co.json().catch(() => ({}))).fields;
+    return fieldStr(cf, 'badge') === 'yellow' && fieldStr(cf, 'approvedUid') === user.uid;
+  } catch (e) {
+    return false;
+  }
 }
 
 // Reads at most `max` bytes and gives up as soon as the body passes it.
