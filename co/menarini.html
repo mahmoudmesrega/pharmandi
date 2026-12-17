@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Menarini — Menarini | Pharmandi</title>
-
+<meta name="robots" content="noindex,nofollow" />
 <style>
 @font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-500-arabic.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -64,6 +64,10 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 /* hero */
 .hero{padding:16px 0 4px}
 .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.08fr .92fr}
+.hero-card.solo{grid-template-columns:1fr}
+.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
+.hero-card.solo .logo-tile{margin-inline:auto}
+.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
 .logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
@@ -253,36 +257,197 @@ h1 .sonly svg{width:24px;height:24px}
 .cocard h3 .sonly svg{width:18px;height:18px}
 .vchip .vsl{transform:translateY(-.75px)}
 
-.logo-tile.dark{background:#1d2145;border-color:#1d2145}
-.logo-tile.dark img{filter:none}
-.signup-line{margin:12px 0 0;font-size:13.5px;color:var(--ink-3)}
-.signup-line a{color:var(--teal);font-weight:600}
-.chip.role{background:#f2f3fb;border-color:#dfe0f4;color:#3d3f8f;font-weight:600}
-.hero-photo figcaption:empty{display:none}
-.pbadge{display:none}
-.pbadge.vseal{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:-3px;margin-inline-start:9px}
-.pbadge.vseal svg{width:22px;height:22px;display:block}
-.pbadge.vseal path:first-child{fill:currentColor}
-.pbadge.vseal .ck{fill:none;stroke:#231704;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.pbadge.vseal.vb{color:#f2b705}
-.pbadge.vseal.vbl{color:#2c3190}
-.hero-card.solo{grid-template-columns:1fr}
-.sources a{unicode-bidi:isolate}
-.hero-card.solo .hero-txt{max-width:880px;margin-inline:auto;text-align:center}
-.hero-card.solo .logo-tile{margin-inline:auto}
-.hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
-/* the line that says where the page came from */
-.publicbox{display:flex;gap:14px;align-items:center;margin:14px 0 0;background:#fff7e6;border:1px solid #f0dcb4;border-radius:14px;padding:14px 16px}
-.publicbox .pb-ic{flex:none;width:34px;height:34px;border-radius:10px;background:#f6e2b8;color:#7a5410;display:flex;align-items:center;justify-content:center}
-.publicbox .pb-tx{min-width:0}
-.publicbox b{display:block;color:#7a5410;font-size:14.5px;margin-bottom:3px}
-.publicbox p{margin:0;color:#7a5410;font-size:13.4px;line-height:1.75;max-width:80ch;opacity:.92}
-.publicbox .btn{flex:none}
-.statebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0 0;background:#eef7f2;border:1px solid #bfe6d3;border-radius:14px;padding:12px 16px}
-.statebar .vd{display:inline-flex;align-items:center;gap:7px;color:#1c7a52;font-weight:600;font-size:14px}
-.statebar .vd i{width:16px;height:16px;border-radius:50%;background:#1c7a52;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-style:normal}
-.statebar .meta{font-size:12.4px;color:#3d6b57}
-.statebar .editbtn{margin-inline-start:auto}
+header.top{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:18px;padding:12px 0}
+.wordmark{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark span{color:var(--teal)}
+nav.main{display:flex;gap:4px;margin-inline-start:12px;flex-wrap:wrap}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:9px 13px;border-radius:9px}
+nav.main a:hover{background:var(--teal-soft)}
+.top-actions{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+.lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-toggle button{border:0;background:transparent;padding:6px 14px;font-weight:700;color:var(--ink-2)}
+.lang-toggle button.on{background:var(--teal);color:#fff}
+header.top .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1.5px solid var(--teal);
+    background:var(--teal);color:#fff;font-weight:700;padding:9px 18px;text-decoration:none;font-size:.95rem}
+header.top .btn.ghost{background:transparent;color:var(--teal-deep)}
+header.top .btn:hover{filter:brightness(1.06)}
+.burger{display:none;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;
+    width:44px;height:44px;font-size:1.25rem;color:var(--ink)}
+.avatar-chip{display:none;align-items:center;gap:8px;font-weight:700}
+.avatar-chip .dot{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-weight:800}
+.ticker{background:#ffffff;color:var(--teal-deep);overflow:hidden;position:relative;border-top:1px solid var(--line)}
+.ticker-track{display:flex;align-items:center;gap:0;width:max-content;min-height:42px;box-sizing:border-box;animation:tick 240s linear infinite;padding:8px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{color:var(--teal-deep);font-size:.88rem;font-weight:600;
+    padding:2px 26px;white-space:nowrap;border-inline-end:1px solid var(--line)}
+.ticker-track span.soon{min-width:34vw;box-sizing:border-box;text-align:center}
+[dir="rtl"] .ticker-track{animation-name:tickr}
+.searchbox{display:flex;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+    padding:6px;box-shadow:var(--shadow);position:relative;max-width:36rem}
+.searchbox input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 12px;min-width:0}
+.searchbox input:focus{outline:none}
+.search-results{position:absolute;top:calc(100% + 8px);inset-inline:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:none;z-index:30}
+.search-results.open{display:block}
+.search-results button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:transparent;
+    padding:12px 14px;text-align:start;color:var(--ink);font-weight:600}
+.search-results button:hover{background:var(--teal-soft)}
+.search-results .tag{font-size:.72rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);
+    border-radius:6px;padding:2px 8px;text-transform:uppercase;letter-spacing:.04em}
+header.top a:focus-visible,header.top button:focus-visible,header.top input:focus-visible,header.top select:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #212263}
+@media (max-width:760px){header.top .btn,header.top .signin-btn,header.top .avatar-chip{min-height:44px;min-width:44px}
+header.top nav.main a{display:inline-flex;align-items:center;min-height:44px}}
+.steps .arr{color:var(--line);align-self:center}
+.mini{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+header.top .btn.small{padding:7px 14px;font-size:.88rem}
+header.top .btn.danger{background:#b42318;border-color:#b42318;color:#fff}
+header.top .btn.success{background:#2c3190;border-color:#2c3190;color:#fff}
+.bell{position:relative;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:0}
+.bell:hover{background:rgba(255,255,255,.12)}
+.bell-n{position:absolute;top:-5px;inset-inline-end:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d92d20;color:#fff;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #0b3a73}
+.bell.zero .bell-n{display:none}
+.cart-btn{position:relative;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:0}
+.cart-btn:hover{background:rgba(255,255,255,.12)}
+.cart-btn .bell-n{background:var(--teal)}
+.cart-btn.zero .bell-n{display:none}
+.avatar-chip{background:transparent;border:0;padding:0;cursor:pointer;min-height:0;color:inherit}
+.avatar-chip .dot{border:2px solid rgba(255,255,255,.7)}
+.acct{position:relative;display:flex;align-items:center}
+.acct-menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:240px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(33,34,99,.25);padding:8px;z-index:120}
+.acct-menu.open{display:block}
+.acct-who{padding:10px 12px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.acct-who span{color:var(--ink-2);font-size:.85rem;font-weight:600}
+.acct-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;border-radius:9px;padding:10px 12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
+.acct-menu button:hover{background:var(--teal-soft)}
+.acct-menu button i{font-style:normal;background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:1px 9px;font-size:.8rem}
+.acct-menu button.out{color:#b42318;border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:6px}
+.bell-menu{position:fixed;z-index:300;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(33,34,99,.28);display:none;overflow:hidden;max-height:min(70vh,520px);overflow-y:auto}
+.bell-menu.open{display:block}
+#proc-list .card p.mini,#qc-list .card p.mini{display:none}
+.api-dd-btn .arr{color:var(--ink-2);transition:transform .15s}
+.api-dd.open .api-dd-btn .arr{transform:rotate(180deg)}
+.cdL-ev .ev.miss .sh{background:rgba(148,163,184,.16);color:#8494a8}
+.cdA-claims .lbl{font-size:.7rem;font-weight:800;letter-spacing:.04em;color:#6b7d95;text-transform:uppercase}
+.acct-menu .mi,.acct-menu .big-dot,.acct-grp{display:none}
+.acct-menu button span{flex:1}
+.acct[data-v="b"] .acct-menu{min-width:290px;padding:10px}
+.acct[data-v="b"] .acct-grp{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:10px 12px 4px}
+.acct[data-v="b"] .acct-menu .mi{display:block;flex:none;color:var(--teal-deep)}
+.acct[data-v="b"] .acct-menu button.out{border:1.5px solid #f1b7b0;border-radius:10px;margin-top:10px;justify-content:center;color:#b42318}
+.acct[data-v="b"] .acct-menu button.out span{flex:none}
+.acct[data-v="b"] .acct-menu button.out .mi{color:#b42318}
+.acct[data-v="c"] .acct-menu{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(340px,92vw);border-radius:0;border:0;padding:0;overflow:auto;box-shadow:-10px 0 40px rgba(33,34,99,.3);flex-direction:column}
+.acct[data-v="c"] .acct-menu.open{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:10px;padding:0 14px 16px}
+.acct[data-v="c"] .acct-who{grid-column:1/-1;background:var(--navy,#0a3a6e);color:#fff;margin:0 -14px 6px;padding:26px 18px 20px;border:0;align-items:flex-start;gap:4px}
+.acct[data-v="c"] .acct-who span{color:#cfe0f3}
+.acct[data-v="c"] .acct-who .big-dot{display:inline-flex;width:56px;height:56px;border-radius:50%;background:#fff;color:#2c3190;font-size:1.6rem;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.acct[data-v="c"] .acct-menu>button{flex-direction:column;justify-content:center;text-align:center;gap:6px;margin:0;width:auto;min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px 8px;position:relative}
+.acct[data-v="c"] .acct-menu>button span{flex:none;font-size:.9rem}
+.acct[data-v="c"] .acct-menu .mi{display:block;color:var(--teal-deep);width:24px;height:24px}
+.acct[data-v="c"] .acct-menu button i{position:absolute;top:8px;inset-inline-end:8px}
+.acct[data-v="c"] .acct-menu button.out{grid-column:1/-1;flex-direction:row;justify-content:center;color:#b42318;border-color:#f1b7b0;margin:8px 0 0;padding:12px}
+.acct[data-v="c"] .acct-menu button.out .mi{color:#b42318;width:18px;height:18px}
+.acct-field{margin-bottom:10px}
+@media (max-width:760px){.wordmark{font-size:1.2rem}
+.lang-toggle button{padding:6px 9px}
+.top-actions{gap:7px}
+#signin-btn{padding:8px 11px}
+nav.main{display:none;position:absolute;top:100%;inset-inline:0;background:var(--surface);
+      border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px 16px;gap:2px}
+nav.main.open{display:flex}
+nav.main a{padding:12px 10px}
+.burger{display:grid;place-items:center}
+header.top .wrap{position:relative}
+.signin-txt{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}
+nav.main{flex-wrap:nowrap;gap:2px;margin-inline-start:8px}
+nav.main a{font-size:.9rem;padding:8px 10px;white-space:nowrap}
+.top-actions{flex-shrink:0}
+#signin-btn{white-space:nowrap}
+.topbar{gap:12px}
+nav.main a.cur{background:var(--teal);color:#fff}
+@media (max-width:1240px){nav.main a{font-size:.85rem;padding:7px 7px}
+.wordmark{font-size:1.35rem}}
+footer .foot-logo .wm-mark{height:32px}
+footer .foot-logo .wm::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q50 -3 100 6 Q50 1.6 0 7Z' fill='%231eaaaf'/%3E%3C/svg%3E")}
+header.top nav.main a:first-child{margin-inline-start:-10px}
+.comp-dd{position:relative}
+.comp-dd-btn{display:flex;align-items:center;gap:10px;height:100%;min-width:240px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
+.comp-dd-btn .lbl{flex:1;display:flex;align-items:center;gap:8px}
+.comp-dd-btn img,.comp-dd-menu img{width:22px;height:15px;object-fit:cover;border-radius:2px}
+.comp-dd-btn .arr{transition:transform .15s}
+.comp-dd.open .arr{transform:rotate(180deg)}
+.comp-dd-menu{display:none;position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:100%;max-height:340px;overflow:auto;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(33,34,99,.16);padding:6px;z-index:50}
+.comp-dd.open .comp-dd-menu{display:block}
+.lang-dd .comp-dd-btn{min-width:132px;padding:9px 14px}
+.lang-dd .comp-dd-menu{min-width:170px;max-height:min(480px,calc(100vh - 90px))}
+.lang-dd img.lflag{width:22px;height:16px;object-fit:cover;border-radius:3px;border:1px solid rgba(0,0,0,.18);flex:none}
+.lang-dd .lbl{display:inline-flex;align-items:center;gap:8px}
+.lang-dd .comp-dd-menu button{display:flex;align-items:center;gap:9px}
+.comp-dd-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;background:transparent;border-radius:8px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:start;white-space:nowrap}
+.comp-dd-menu button:hover{background:var(--teal-soft)}
+.comp-dd-menu button.sel{background:var(--teal-soft);color:var(--teal-deep);font-weight:800}
+header.top{background:var(--teal);border-bottom:0}
+header.top .wordmark{color:#fff}
+header.top .wordmark span{color:#9ec2ec}
+header.top .wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
+.wm-mark{height:38px;width:auto;max-width:none;flex:none;transform:translateY(1px)}
+.wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
+.wm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q50 -3 100 6 Q50 1.6 0 7Z' fill='%234fd1d0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media (max-width:640px){.wm-mark{height:30px}}
+header.top .burger{border-color:rgba(255,255,255,.45);background:transparent;color:#fff}
+header.top .searchbox{flex:1 1 auto;max-width:640px;background:#fff;border:0;border-radius:999px;
+    box-shadow:0 2px 12px rgba(4,20,44,.22);padding:5px}
+header.top .searchbox .btn{border-radius:999px}
+header.top nav.main{margin:0;padding:0 0 10px;background:var(--teal)}
+header.top nav.main a{color:#e8f0f9}
+header.top nav.main a:hover{background:rgba(255,255,255,.15);color:#fff}
+header.top .lang-toggle{border-color:rgba(255,255,255,.5);background:transparent}
+header.top .lang-toggle button{color:#d3d6f2}
+header.top .lang-toggle button.on{background:#fff;color:var(--teal-deep)}
+header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
+@media (max-width:760px){header.top .topbar{flex-wrap:wrap}
+header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}}
+header.top nav.main a.cur{background:#fff;color:var(--teal-deep)}
+header.top .comp-dd-btn{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+header.top .comp-dd-menu button{color:var(--ink)}
+header.top .comp-dd-menu button.sel,header.top .comp-dd-menu button:hover{background:var(--teal-soft)}
+header.top .ticker{border-top:0}
+header.top{background:linear-gradient(135deg,#212263 0%,#2c3190 55%,#3c41a9 100%)}
+header.top nav.main{background:transparent}
+@media (max-width:760px){header.top nav.main{background:#2c3190;padding:50px 16px 16px}}
+@media (min-width:761px) and (max-width:1100px){header.top .wrap{position:relative}
+.burger{display:grid;place-items:center}
+header.top .topbar{flex-wrap:wrap}
+header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
+header.top nav.main{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;
+      gap:2px;padding:57px 16px 16px;background:#2c3190;border-bottom:1px solid rgba(255,255,255,.18);
+      max-height:calc(100vh - 64px);overflow-y:auto;box-shadow:0 14px 28px rgba(6,14,36,.3)}
+header.top nav.main.open{display:flex}
+header.top nav.main a{padding:12px 10px;font-size:.95rem}}
+header.top .wordmark span{color:#b9c0f5}
+header.top nav.main a.cur{background:#fff;color:#212263}
+header.top .searchbox .btn{background:#212263;border-color:#212263}
+header.top .ticker{background:linear-gradient(90deg,#2a2d85,#3c41a9);border-top:1px solid rgba(255,255,255,.18)}
+header.top .ticker-track span{color:#fff}
+nav.main{margin-inline-start:0}
+.cv-lock .mini{margin-top:12px;max-width:640px}
+.cv-mine-in .mini{display:block}
+/* 17 Dec 2026: the search results list links to company pages, not buttons; and an empty result says so. */
+.search-results a{display:flex;width:100%;gap:10px;align-items:center;padding:9px 12px;border-radius:8px;
+    color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.search-results a:hover{background:var(--teal-soft)}
+.search-results .tag{font-size:11px;font-weight:700;color:var(--teal-deep);background:var(--teal-soft);
+    border-radius:6px;padding:2px 7px;white-space:nowrap}
+.search-results .no-hit{padding:10px 12px;color:var(--ink-2);font-size:14px}
+
+
+/* 17 Dec 2026: the header keeps the site's own column and type scale, so it lines up with the site
+   header to the pixel rather than with the narrower company-page column below it. */
+header.top .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+header.top{line-height:1.55}
 </style>
 </head>
 <body class="ar">
@@ -291,61 +456,71 @@ h1 .sonly svg{width:24px;height:24px}
 <linearGradient id="vsB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC0FA"/><stop offset=".42" stop-color="#3E76E0"/><stop offset=".75" stop-color="#2C63D9"/><stop offset="1" stop-color="#1B45A0"/></linearGradient>
 </defs></svg>
 
-<header class="top"><div class="wrap">
-  <div class="hrow">
-    <a class="brand" href="/"><img src="/mark-gear-p-navy.png" alt="" width="44" height="40" /><b>Pharma<span>ndi</span></b></a>
-    <nav class="main"><a href="/#home"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><a href="/#marketplace"><span class="t-ar">الماركت بليس</span><span class="t-en">Marketplace</span></a><a href="/#production"><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></a><a href="/#quality"><span class="t-ar">الجودة</span><span class="t-en">Quality</span></a><a href="/#supplies"><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></a><a href="/#companies" class="on"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><a href="/#jobs"><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></a><a href="/#apis"><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></a><a href="/#cvs"><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></a><a href="/#plans"><span class="t-ar">الاشتراكات</span><span class="t-en">Subscriptions</span></a></nav>
-    <div class="langsw"><button type="button" data-lang="ar" class="on">ع</button><button type="button" data-lang="en">EN</button></div>
-    <details class="mnav"><summary aria-label="Menu">☰</summary><div class="mm"><a href="/"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><a href="/"><span class="t-ar">الماركت بليس</span><span class="t-en">Marketplace</span></a><a href="/"><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></a><a href="/"><span class="t-ar">الجودة</span><span class="t-en">Quality</span></a><a href="/"><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></a><a href="/"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><a href="/"><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></a><a href="/"><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></a><a href="/"><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></a><a href="/"><span class="t-ar">الاشتراكات</span><span class="t-en">Subscriptions</span></a></div></details>
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mainnav" aria-expanded="false">☰</button>
+      <a class="wordmark has-mark" href="/?lang=ar" data-home aria-label="Pharmandi"><img class="wm-mark" src="/mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <div class="searchbox">
+        <input id="search" type="search" data-ph-ar="ابحث عن شركة…" data-ph-en="Search a company…" placeholder="ابحث عن شركة…" autocomplete="off" />
+        <button class="btn" id="search-btn" type="button"><span class="t-ar">بحث</span><span class="t-en">Search</span></button>
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <div class="top-actions">
+        <div class="comp-dd lang-dd" id="lang-dd">
+          <button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span class="lbl"><svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="t-ar">Arabic</span><span class="t-en">English</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="comp-dd-menu" role="listbox"><button type="button" role="option" data-lang="ar">العربية</button><button type="button" role="option" data-lang="en">English</button></div>
+        </div>
+        <div class="acct" id="acct" data-v="a" aria-hidden="true"></div>
+        <a class="btn" id="signin-btn" href="/?lang=ar" data-home><span class="signin-txt"><span class="t-ar">تسجيل الدخول</span><span class="t-en">Sign in</span></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;vertical-align:-2px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      </div>
+    </div>
+    <nav class="main" id="mainnav">
+      <a href="/?lang=ar#home" data-sec="home"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><a href="/?lang=ar#marketplace" data-sec="marketplace"><span class="t-ar">الماركت بليس</span><span class="t-en">Marketplace</span></a><a href="/?lang=ar#production" data-sec="production"><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></a><a href="/?lang=ar#quality" data-sec="quality"><span class="t-ar">الجودة</span><span class="t-en">Quality</span></a><a href="/?lang=ar#supplies" data-sec="supplies"><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></a><a href="/?lang=ar#companies" data-sec="companies" class="cur"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><a href="/?lang=ar#jobs" data-sec="jobs"><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></a><a href="/?lang=ar#apis" data-sec="apis"><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></a><a href="/?lang=ar#cvs" data-sec="cvs"><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></a><a href="/?lang=ar#plans" data-sec="plans"><span class="t-ar">الاشتراكات</span><span class="t-en">Subscriptions</span></a>
+    </nav>
   </div>
-</div></header>
+</header>
+<script type="application/json" id="co-index">[{"s": "abdi-i-brahim", "a": "Abdi İbrahim", "e": "Abdi İbrahim"}, {"s": "acg", "a": "ACG", "e": "ACG"}, {"s": "adwia-pharmaceuticals", "a": "أدويا", "e": "Adwia Pharmaceuticals"}, {"s": "aja-pharma-industries-co-ltd", "a": "أجا فارما", "e": "AJA Pharma Industries Co. Ltd."}, {"s": "al-andalous-pharmaceutical-industries", "a": "Al-Andalous Pharmaceutical Industries", "e": "Al-Andalous Pharmaceutical Industries"}, {"s": "alexandria-pharmaceuticals-alexandria-co-for-pharmaceuticals-chemical-industries", "a": "Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals & Chemical Industries)", "e": "Alexandria Pharmaceuticals (Alexandria Co. for Pharmaceuticals & Chemical Industries)"}, {"s": "alfasigma", "a": "Alfasigma", "e": "Alfasigma"}, {"s": "algorithm-sal", "a": "Algorithm SAL", "e": "Algorithm SAL"}, {"s": "amman-pharmaceutical-industries-api", "a": "شركة عمّان للصناعات الدوائية", "e": "Amman Pharmaceutical Industries (API)"}, {"s": "amoun-pharmaceutical-company", "a": "Amoun Pharmaceutical Company", "e": "Amoun Pharmaceutical Company"}, {"s": "anchor-mark", "a": "Anchor Mark", "e": "Anchor Mark"}, {"s": "angelini-pharma", "a": "Angelini Pharma", "e": "Angelini Pharma"}, {"s": "apex-pharma", "a": "أبيكس فارما", "e": "Apex Pharma"}, {"s": "arab-drug-company-for-pharmaceuticals-and-chemical-industries-adco", "a": "الشركة العربية للأدوية (أدكو)", "e": "Arab Drug Company for Pharmaceuticals and Chemical Industries (ADCO)"}, {"s": "arabio-arab-company-for-pharmaceutical-products", "a": "Arabio (Arab Company for Pharmaceutical Products)", "e": "Arabio (Arab Company for Pharmaceutical Products)"}, {"s": "aug-pharma", "a": "AUG Pharma", "e": "AUG Pharma"}, {"s": "aurobindo-pharma", "a": "Aurobindo Pharma", "e": "Aurobindo Pharma"}, {"s": "avalon-pharma", "a": "أفالون فارما", "e": "Avalon Pharma"}, {"s": "bahrain-pharma", "a": "Bahrain Pharma", "e": "Bahrain Pharma"}, {"s": "basf-us-plant", "a": "BASF (US plant)", "e": "BASF (US plant)"}, {"s": "bausch-str-bel", "a": "Bausch+Ströbel", "e": "Bausch+Ströbel"}, {"s": "bayer", "a": "Bayer", "e": "Bayer"}, {"s": "bilim-i-la", "a": "Bilim İlaç", "e": "Bilim İlaç"}, {"s": "biocon", "a": "Biocon", "e": "Biocon"}, {"s": "birzeit-pharmaceutical-company-bpc", "a": "Birzeit Pharmaceutical Company (BPC)", "e": "Birzeit Pharmaceutical Company (BPC)"}, {"s": "boehringer-ingelheim", "a": "Boehringer Ingelheim", "e": "Boehringer Ingelheim"}, {"s": "borg-pharmaceutical-industries", "a": "Borg Pharmaceutical Industries", "e": "Borg Pharmaceutical Industries"}, {"s": "cadmach-machinery", "a": "Cadmach Machinery", "e": "Cadmach Machinery"}, {"s": "chamunda-pharma-machinery", "a": "Chamunda Pharma Machinery", "e": "Chamunda Pharma Machinery"}, {"s": "changzhou-shinma-drying-engineering", "a": "Changzhou Shinma Drying Engineering", "e": "Changzhou Shinma Drying Engineering"}, {"s": "chemipharm", "a": "Chemipharm", "e": "Chemipharm"}, {"s": "chiesi-farmaceutici", "a": "Chiesi Farmaceutici", "e": "Chiesi Farmaceutici"}, {"s": "cid-chemical-industries-development", "a": "سيد CID", "e": "CID (Chemical Industries Development)"}, {"s": "cipla", "a": "Cipla", "e": "Cipla"}, {"s": "cooper-pharma", "a": "Cooper Pharma", "e": "Cooper Pharma"}, {"s": "cspc-pharmaceutical-group", "a": "CSPC Pharmaceutical Group", "e": "CSPC Pharmaceutical Group"}, {"s": "dar-al-dawa", "a": "دار الدواء", "e": "Dar Al Dawa"}, {"s": "delta-pharma", "a": "Delta Pharma", "e": "Delta Pharma"}, {"s": "deva-holding", "a": "Deva Holding", "e": "Deva Holding"}, {"s": "diosna", "a": "Diosna", "e": "Diosna"}, {"s": "domp", "a": "Dompé", "e": "Dompé"}, {"s": "dr-reddy-s-laboratories", "a": "Dr. Reddy's Laboratories", "e": "Dr. Reddy's Laboratories"}, {"s": "eip-egyptian-international-pharmaceuticals", "a": "المصرية الدولية للأدوية", "e": "EIP (Egyptian International Pharmaceuticals)"}, {"s": "eipico-egyptian-international-pharmaceutical-industries-company", "a": "EIPICO (Egyptian International Pharmaceutical Industries Company)", "e": "EIPICO (Egyptian International Pharmaceutical Industries Company)"}, {"s": "elizabeth-scheu-kniss", "a": "Elizabeth Scheu & Kniss", "e": "Elizabeth Scheu & Kniss"}, {"s": "esteve", "a": "Esteve", "e": "Esteve"}, {"s": "eva-pharma", "a": "Eva Pharma", "e": "Eva Pharma"}, {"s": "exemed-pharma", "a": "Exemed Pharma", "e": "Exemed Pharma"}, {"s": "fette-compacting", "a": "Fette Compacting", "e": "Fette Compacting"}, {"s": "freund-corporation", "a": "Freund Corporation", "e": "Freund Corporation"}, {"s": "frewitt", "a": "Frewitt", "e": "Frewitt"}, {"s": "gansons", "a": "Gansons", "e": "Gansons"}, {"s": "gea", "a": "GEA", "e": "GEA"}, {"s": "gerteis", "a": "Gerteis", "e": "Gerteis"}, {"s": "glatt", "a": "Glatt", "e": "Glatt"}, {"s": "global-napi-pharmaceuticals", "a": "Global NAPI Pharmaceuticals", "e": "Global NAPI Pharmaceuticals"}, {"s": "globalpharma", "a": "شركة جلوبال فارما", "e": "Globalpharma"}, {"s": "granules-india", "a": "Granules India", "e": "Granules India"}, {"s": "groupe-laprophan", "a": "Groupe Laprophan", "e": "Groupe Laprophan"}, {"s": "gsk-egypt", "a": "GSK Egypt", "e": "GSK Egypt"}, {"s": "gulf-inject", "a": "Gulf Inject", "e": "Gulf Inject"}, {"s": "harro-h-fliger", "a": "Harro Höfliger", "e": "Harro Höfliger"}, {"s": "hayat-pharmaceutical-industries-co", "a": "شركة الحياة للصناعات الدوائية", "e": "Hayat Pharmaceutical Industries Co."}, {"s": "hebei-jiheng", "a": "Hebei Jiheng", "e": "Hebei Jiheng"}, {"s": "hikma-pharmaceuticals", "a": "Hikma Pharmaceuticals", "e": "Hikma Pharmaceuticals"}, {"s": "hosokawa-alpine", "a": "Hosokawa Alpine", "e": "Hosokawa Alpine"}, {"s": "htds-egypt-ose", "a": "HTDS Egypt - OSE", "e": "HTDS Egypt - OSE"}, {"s": "ibsa", "a": "IBSA", "e": "IBSA"}, {"s": "ima-active-ima-group", "a": "IMA Active (IMA Group)", "e": "IMA Active (IMA Group)"}, {"s": "ima-group", "a": "IMA Group", "e": "IMA Group"}, {"s": "ima-iberica", "a": "IMA Iberica Processing and Packaging", "e": "IMA Iberica Processing and Packaging"}, {"s": "iol-chemicals", "a": "IOL Chemicals", "e": "IOL Chemicals"}, {"s": "italfarmaco", "a": "Italfarmaco", "e": "Italfarmaco"}, {"s": "jamjoom-pharma", "a": "جمجوم فارما", "e": "Jamjoom Pharma"}, {"s": "jerusalem-pharmaceutical-company-jpc", "a": "Jerusalem Pharmaceutical Company (JPC)", "e": "Jerusalem Pharmaceutical Company (JPC)"}, {"s": "jiangsu-hengrui-pharmaceuticals", "a": "Jiangsu Hengrui Pharmaceuticals", "e": "Jiangsu Hengrui Pharmaceuticals"}, {"s": "jordanian-pharmaceutical-manufacturing-group-jpm", "a": "Jordanian Pharmaceutical Manufacturing Group (JPM)", "e": "Jordanian Pharmaceutical Manufacturing Group (JPM)"}, {"s": "julphar-gulf-pharmaceutical-industries", "a": "Julphar (Gulf Pharmaceutical Industries)", "e": "Julphar (Gulf Pharmaceutical Industries)"}, {"s": "kahira-pharmaceuticals-chemical-industries-company", "a": "شركة القاهرة للأدوية والصناعات الكيماوية", "e": "Kahira Pharmaceuticals & Chemical Industries Company"}, {"s": "karnavati-engineering-rimek", "a": "Karnavati Engineering (Rimek)", "e": "Karnavati Engineering (Rimek)"}, {"s": "kedrion-biopharma", "a": "Kedrion Biopharma", "e": "Kedrion Biopharma"}, {"s": "korsch", "a": "Korsch", "e": "Korsch"}, {"s": "kuwait-saudi-pharmaceutical-industries-company-kspico", "a": "Kuwait Saudi Pharmaceutical Industries Company (KSPICO)", "e": "Kuwait Saudi Pharmaceutical Industries Company (KSPICO)"}, {"s": "l-b-bohle", "a": "L.B. Bohle", "e": "L.B. Bohle"}, {"s": "laboratoires-unimed", "a": "Laboratoires UNIMED", "e": "Laboratoires UNIMED"}, {"s": "marchesini-group", "a": "Marchesini Group", "e": "Marchesini Group"}, {"s": "marcyrl-pharmaceutical-industries", "a": "مارسيرل", "e": "Marcyrl Pharmaceutical Industries"}, {"s": "medical-solutions-medsol", "a": "Medical Solutions (Medsol)", "e": "Medical Solutions (Medsol)"}, {"s": "medical-union-pharmaceuticals-mup", "a": "Medical Union Pharmaceuticals (MUP)", "e": "Medical Union Pharmaceuticals (MUP)"}, {"s": "medis-medical-distribution", "a": "MEDIS (Medical Distribution)", "e": "MEDIS (Medical Distribution)"}, {"s": "medis", "a": "Medis", "e": "Medis"}, {"s": "medpharma", "a": "Medpharma", "e": "Medpharma"}, {"s": "memphis-pharmaceuticals", "a": "Memphis Pharmaceuticals", "e": "Memphis Pharmaceuticals"}, {"s": "menarini", "a": "Menarini", "e": "Menarini"}, {"s": "mepaco", "a": "ميباكو", "e": "Mepaco"}, {"s": "merck-kgaa", "a": "Merck KGaA", "e": "Merck KGaA"}, {"s": "mg2", "a": "MG2", "e": "MG2"}, {"s": "midas-pharma-gmbh", "a": "Midas Pharma GmbH", "e": "Midas Pharma GmbH"}, {"s": "minapharm-pharmaceuticals", "a": "مينافارم", "e": "Minapharm Pharmaceuticals"}, {"s": "mymsa", "a": "MYMSA", "e": "MYMSA"}, {"s": "national-pharmaceutical-industries-npi", "a": "National Pharmaceutical Industries (NPI)", "e": "National Pharmaceutical Industries (NPI)"}, {"s": "natoli-engineering", "a": "Natoli Engineering", "e": "Natoli Engineering"}, {"s": "neopharma", "a": "نيوفارما", "e": "Neopharma"}, {"s": "nerhadou-pharmaceuticals", "a": "Nerhadou Pharmaceuticals", "e": "Nerhadou Pharmaceuticals"}, {"s": "nile-pharmaceuticals-the-nile-company-for-pharmaceuticals-and-chemical-industries", "a": "شركة النيل للأدوية", "e": "Nile Pharmaceuticals (The Nile Company for Pharmaceuticals and Chemical Industries)"}, {"s": "novartis-egypt", "a": "Novartis Egypt", "e": "Novartis Egypt"}, {"s": "october-pharma", "a": "أكتوبر فارما", "e": "October Pharma"}, {"s": "oman-pharmaceutical-products-co-llc-opp", "a": "الشركة العمانية لمستحضرات الصيدلة ش.م. م", "e": "Oman Pharmaceutical Products Co. LLC (OPP)"}, {"s": "orchidia-pharmaceutical-industries", "a": "أوركيديا للصناعات الدوائية", "e": "Orchidia Pharmaceutical Industries"}, {"s": "pharco-pharmaceuticals", "a": "فاركو للأدوية", "e": "Pharco Pharmaceuticals"}, {"s": "pharmaceutical-solutions-industry-psi", "a": "Pharmaceutical Solutions Industry (PSI)", "e": "Pharmaceutical Solutions Industry (PSI)"}, {"s": "pharmaghreb", "a": "Pharmaghreb", "e": "Pharmaghreb"}, {"s": "pharmaline", "a": "Pharmaline", "e": "Pharmaline"}, {"s": "prism-pharma-machinery", "a": "Prism Pharma Machinery", "e": "Prism Pharma Machinery"}, {"s": "ptk", "a": "PTK", "e": "PTK"}, {"s": "qatar-pharma", "a": "Qatar Pharma", "e": "Qatar Pharma"}, {"s": "qatar-pharmaceutical-industries-qpi", "a": "الشركة القطرية للصناعات الدوائية", "e": "Qatar Pharmaceutical Industries (QPI)"}, {"s": "rameda", "a": "Rameda", "e": "Rameda"}, {"s": "recordati", "a": "Recordati", "e": "Recordati"}, {"s": "rich-packing-machinery", "a": "Rich Packing Machinery", "e": "Rich Packing Machinery"}, {"s": "riyadh-pharma", "a": "Riyadh Pharma", "e": "Riyadh Pharma"}, {"s": "roche", "a": "Roche", "e": "Roche"}, {"s": "romaco", "a": "Romaco", "e": "Romaco"}, {"s": "sabaa-pharmaceuticals-international-company-for-pharmaceutical-industries-and-chemicals", "a": "Sabaa Pharmaceuticals (International Company for Pharmaceutical Industries and Chemicals)", "e": "Sabaa Pharmaceuticals (International Company for Pharmaceutical Industries and Chemicals)"}, {"s": "saintyco", "a": "SaintyCo", "e": "SaintyCo"}, {"s": "saja-pharmaceuticals", "a": "ساجا الصيدلانية", "e": "Saja Pharmaceuticals"}, {"s": "sanofi-egypt", "a": "Sanofi Egypt", "e": "Sanofi Egypt"}, {"s": "sedico", "a": "سيديكو", "e": "SEDICO"}, {"s": "sejong-pharmatech", "a": "Sejong Pharmatech", "e": "Sejong Pharmatech"}, {"s": "shababtec", "a": "ShababTec", "e": "ShababTec"}, {"s": "shandong-xinhua", "a": "Shandong Xinhua", "e": "Shandong Xinhua"}, {"s": "shanghai-pharmaceuticals-sph", "a": "Shanghai Pharmaceuticals (SPH)", "e": "Shanghai Pharmaceuticals (SPH)"}, {"s": "shanghai-tianhe-pharmaceutical-machinery", "a": "Shanghai Tianhe Pharmaceutical Machinery", "e": "Shanghai Tianhe Pharmaceutical Machinery"}, {"s": "shouguang-fukang", "a": "Shouguang Fukang", "e": "Shouguang Fukang"}, {"s": "sigma-pharmaceutical-group", "a": "Sigma Pharmaceutical Group", "e": "Sigma Pharmaceutical Group"}, {"s": "sinopharm-group", "a": "Sinopharm Group", "e": "Sinopharm Group"}, {"s": "sothema", "a": "Sothema", "e": "Sothema"}, {"s": "spimaco-saudi-pharmaceutical-industries-and-medical-appliances-corporation", "a": "سبيماكو", "e": "SPIMACO (Saudi Pharmaceutical Industries and Medical Appliances Corporation)"}, {"s": "stada", "a": "STADA", "e": "STADA"}, {"s": "state-company-for-drug-industries-and-medical-appliances-sdi", "a": "الشركة العامة لصناعة الأدوية والمستلزمات الطبية / سامراء", "e": "State Company for Drug Industries and Medical Appliances (SDI)"}, {"s": "sudair-pharma-sudair-pharmaceutical-company", "a": "Sudair Pharma (Sudair Pharmaceutical Company)", "e": "Sudair Pharma (Sudair Pharmaceutical Company)"}, {"s": "sun-pharma", "a": "Sun Pharma", "e": "Sun Pharma"}, {"s": "syntegon", "a": "Syntegon", "e": "Syntegon"}, {"s": "tabuk-pharmaceuticals", "a": "Tabuk Pharmaceuticals", "e": "Tabuk Pharmaceuticals"}, {"s": "technoscient", "a": "Technoscient", "e": "Technoscient"}, {"s": "teriak", "a": "Teriak", "e": "Teriak"}, {"s": "tianfeng-pharmaceutical-machinery", "a": "Tianfeng Pharmaceutical Machinery", "e": "Tianfeng Pharmaceutical Machinery"}, {"s": "tofflon", "a": "Tofflon", "e": "Tofflon"}, {"s": "truking", "a": "Truking", "e": "Truking"}, {"s": "trustar-pharma-packing-equipment", "a": "Trustar Pharma & Packing Equipment", "e": "Trustar Pharma & Packing Equipment"}, {"s": "uhlmann", "a": "Uhlmann", "e": "Uhlmann"}, {"s": "umang-pharmatech", "a": "Umang Pharmatech", "e": "Umang Pharmatech"}, {"s": "united-pharmatek", "a": "United Pharmatek", "e": "United Pharmatek"}, {"s": "utopia-pharmaceuticals", "a": "يوتوبيا فارما", "e": "Utopia Pharmaceuticals"}, {"s": "zambon", "a": "Zambon", "e": "Zambon"}, {"s": "zhejiang-canaan-technology", "a": "Zhejiang Canaan Technology", "e": "Zhejiang Canaan Technology"}, {"s": "zhejiang-fuchang-machinery", "a": "Zhejiang Fuchang Machinery", "e": "Zhejiang Fuchang Machinery"}, {"s": "zhejiang-guobang", "a": "Zhejiang Guobang", "e": "Zhejiang Guobang"}, {"s": "zhejiang-huahai", "a": "Zhejiang Huahai", "e": "Zhejiang Huahai"}, {"s": "zhuhai-united-labs", "a": "Zhuhai United Labs", "e": "Zhuhai United Labs"}]</script>
 
-<div class="wrap"><div class="crumbs"><a href="/"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><span>/</span>
-  <a href="/"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><span>/</span><span class="t-ar"></span><span class="t-en">Menarini</span></div></div>
+<div class="wrap"><div class="crumbs"><a href="/"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><span>/</span><a href="/"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><span>/</span><span class="t-ar">Menarini</span><span class="t-en">Menarini</span></div></div>
 <div class="pgwrap nosib">
 <main class="pgmain">
+
 
 <div class="hero"><div class="wrap"><div class="hero-card">
   <div class="hero-txt">
     <div class="logo-tile"><img src="/companies/menarini-logo.svg" alt="Menarini logo" /></div>
-    <h1><span class="t-ar">Menarini</span><span class="t-en">Menarini</span><span class="pbadge" data-key="menarini"></span></h1>
-    
+    <h1><span class="t-ar">Menarini</span><span class="t-en">Menarini</span></h1>
+    <p class="nm-en"><span class="t-ar">Menarini</span><span class="t-en">Menarini</span></p>
     <p class="lead"><span class="t-ar">Menarini شركة أدوية متكاملة مملوكة للقطاع الخاص، ولها إرث طويل وناجح في الشراكات الاستراتيجية حول العالم.</span><span class="t-en">Menarini is a fully integrated privately owned pharma company with a long and successful heritage in strategic partnering across the globe.</span></p>
-    <div class="chips"><span class="chip"><img src="/flags/it.svg" alt="" /><span class="t-ar">إيطاليا</span><span class="t-en">Italy</span></span><span class="chip"><span class="t-ar">فلورنسا</span><span class="t-en">Florence</span></span><span class="chip"><span class="t-ar">تأسست 1886</span><span class="t-en">Founded 1886</span></span><span class="chip"><span class="t-ar">شركة دوائية إيطالية تقدّم حلولًا علاجية وتشخيصية عالية الجودة للمرضى.</span><span class="t-en">Italian pharmaceutical company providing high quality therapeutics and diagnostics solutions for patients.</span></span><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></div>
+    <div class="chips"><span class="chip"><img src="/flags/it.svg" alt="" /><span class="t-ar">إيطاليا</span><span class="t-en">Italy</span></span><span class="chip"><span class="t-ar">فلورنسا</span><span class="t-en">Florence</span></span><span class="chip"><span class="t-ar">تأسست 1886</span><span class="t-en">Founded 1886</span></span><span class="chip"><span class="t-ar">شركة دوائية إيطالية تقدّم حلولًا علاجية وتشخيصية عالية الجودة للمرضى.</span><span class="t-en">Italian pharmaceutical company providing high quality therapeutics and diagnostics solutions for patients.</span></span><span class="chip"><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></span></div>
     <div class="cta">
-      <a class="btn claim" href="/#claim-menarini"><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></a>
+      
       <a class="btn ghost" href="https://www.menarini.com" target="_blank" rel="noopener"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span> ↗</a>
     </div>
-    <p class="signup-line"><span class="t-ar">أو ابدأ من الأول:</span><span class="t-en">Or start from scratch:</span> <a href="/#companies"><span class="t-ar">حساب شركة مجاني على Pharmandi</span><span class="t-en">create a free company account</span></a></p>
   </div>
   <figure class="hero-photo"><img src="/companies/menarini-photo.webp" alt="" /><figcaption><span class="t-ar"></span><span class="t-en"></span></figcaption></figure>
 </div></div></div>
 
-
-<div class="wrap"><div class="publicbox">
-  <div class="pb-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div>
-  <div class="pb-tx">
-    <b><span class="t-ar">الصفحة دي مبنية من بيانات عامة</span><span class="t-en">This page was built from public data</span></b>
-    <p><span class="t-ar">جمعناها من موقع الشركة الرسمي ومن بيانات منشورة، ومفيش فيها حاجة من عندنا. لو دي شركتك، استلم الصفحة وصحّح أي حاجة، والصفحة تاخد الختم وتفضل تحت إيدك.</span><span class="t-en">It was put together from the company's own website and from published data, with nothing added by us. If this is your company, claim the page to correct anything, and it gets the verified seal and becomes yours to edit.</span></p>
-  </div>
-</div></div>
-
+<div class="wrap"><div class="facts"></div><div class="claimline"><span><span class="t-ar">هل دي شركتك؟</span><span class="t-en">Is this your company?</span></span><a href="/#claim-menarini" data-claim-link="menarini"><span class="t-ar">استلم الصفحة وعدّلها</span><span class="t-en">Claim this page and edit it</span> <span class="t-ar">←</span><span class="t-en">→</span></a><small><span class="t-ar">الدخول بإيميل على دومين الشركة الرسمي، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.</span><span class="t-en">Sign in with an email on the company official domain; the claim is reviewed before any editing right opens.</span></small></div></div>
 </main>
 <main class="pgmain2">
 
 
 
+
+
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar">المنتجات والمجالات العلاجية</span><span class="t-en">Products and therapeutic areas</span></h2>
-    <span class="sub"><span class="t-ar">من موقع الشركة</span><span class="t-en">From the company's own site</span></span></div>
-  <div class="card prose"><p><span class="t-ar">مضادات العدوى؛ القلب والأيض؛ الجهاز التنفسي والحساسية؛ اضطرابات الجهاز الهضمي؛ الألم؛ صحة الرجل؛ الجلدية؛ الأورام؛ الرعاية الصحية للمستهلك؛ الطب التجميلي؛ التشخيص.</span><span class="t-en">Anti Infectives; Cardiometabolic; Respiratory &amp; Allergology; Gastrointestinal Disorders; Pain; Men&#x27;s Health; Dermatology; Oncology; Consumer Healthcare; Aesthetic Medicine; Diagnostics</span></p></div>
+  <div class="sec-h"><h2><span class="t-ar">المنتجات والمجالات العلاجية</span><span class="t-en">Products and therapeutic areas</span></h2><span class="sub"><span class="t-ar">من موقع الشركة</span><span class="t-en">From the company's own site</span></span></div>
+  <div class="card prose"><p><span class="t-ar">مضادات العدوى؛ القلب والأيض؛ الجهاز التنفسي والحساسية؛ اضطرابات الجهاز الهضمي؛ الألم؛ صحة الرجل؛ الجلدية؛ الأورام؛ الرعاية الصحية للمستهلك؛ الطب التجميلي؛ التشخيص.</span><span class="t-en">Anti Infectives; Cardiometabolic; Respiratory & Allergology; Gastrointestinal Disorders; Pain; Men's Health; Dermatology; Oncology; Consumer Healthcare; Aesthetic Medicine; Diagnostics</span></p></div>
 </div></section>
+
 
 
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
   <div class="contact">
-    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">العنوان</span><span class="t-en">Address</span></div><div class="vl"><span class="t-ar">A. Menarini Industrie Farmaceutiche Riunite S.r.l., Via Sette Santi, 1, 50131 Firenze, Italy</span><span class="t-en">A. Menarini Industrie Farmaceutiche Riunite S.r.l., Via Sette Santi, 1, 50131 Firenze, Italy</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="lb"><span class="t-ar">تليفون</span><span class="t-en">Phone</span></div><div class="vl" dir="ltr">+39 055 56801</div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://www.menarini.com" target="_blank" rel="noopener">www.menarini.com</a></div></div></div></div>
+    <div class="card kv"><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lb"><span class="t-ar">المقر الرئيسي</span><span class="t-en">Head office</span></div><div class="vl"><span dir="ltr">A. Menarini Industrie Farmaceutiche Riunite S.r.l., Via Sette Santi, 1, 50131 Firenze, Italy</span></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div class="lb"><span class="t-ar">تليفون</span><span class="t-en">Phone</span></div><div class="vl"><a href="tel:+3905556801" dir="ltr">+39 055 56801</a></div></div></div><div class="row"><div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div><div><div class="lb"><span class="t-ar">الموقع الرسمي</span><span class="t-en">Official website</span></div><div class="vl"><a href="https://www.menarini.com" target="_blank" rel="noopener" dir="ltr">https://www.menarini.com</a></div></div></div></div>
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
       <p><span class="t-ar">الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.</span><span class="t-en">This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.</span></p>
@@ -354,14 +529,15 @@ h1 .sonly svg{width:24px;height:24px}
         <li><span class="t-ar">تعدّل الاسم والوصف والتواصل والصور بنفسك.</span><span class="t-en">Edit the name, description, contact details and photos yourself.</span></li>
         <li><span class="t-ar">تضيف منتجاتكم ومعداتكم وإعلانات الوظائف.</span><span class="t-en">Add your products, equipment and job ads.</span></li>
       </ol>
-      <div class="fine"><span class="t-ar">الاستلام من الزرار اللي فوق. الاستلام مجاني، والصفحة تفضل ظاهرة للجميع قبل الاستلام وبعده.</span><span class="t-en">Claim from the button at the top. Claiming is free, and the page stays visible to everyone before and after.</span></div>
+      <a class="btn claim" href="/#claim-menarini"><span class="t-ar">استلم الصفحة</span><span class="t-en">Claim this page</span></a>
+      <div class="fine"><span class="t-ar">الاستلام مجاني، والصفحة تفضل ظاهرة للجميع قبل الاستلام وبعده.</span><span class="t-en">Claiming is free, and the page stays visible to everyone before and after.</span></div>
     </div>
   </div>
 </div></section>
 
 <section class="blk"><div class="wrap"><div class="sources">
-  <h3><span class="t-ar">مصادر البيانات</span><span class="t-en">Data sources</span></h3>
-  <ul><li><b><span class="t-ar"></span><span class="t-en">Company description, founded 1886, headquarters — </span></b><a href="https://www.menarini.com/en-us/about-us.html" target="_blank" rel="noopener" dir="ltr">https://www.menarini.com/en-us/about-us.html</a></li><li><b><span class="t-ar"></span><span class="t-en">Therapeutic areas — </span></b><a href="https://www.menarini.com/en-us/pharmaceuticals.html" target="_blank" rel="noopener" dir="ltr">https://www.menarini.com/en-us/pharmaceuticals.html</a></li><li><b><span class="t-ar"></span><span class="t-en">Address and phone — </span></b><a href="https://www.menarini.com/en-us/contact-us.html" target="_blank" rel="noopener" dir="ltr">https://www.menarini.com/en-us/contact-us.html</a></li></ul>
+  <h3><span class="t-ar">مصادر البيانات — تُحذف من الصفحة قبل نشرها</span><span class="t-en">Data sources — removed from the page before it is published</span></h3>
+  <ul><li><b><span class="t-ar">Company description, founded 1886, headquarters</span><span class="t-en">Company description, founded 1886, headquarters</span></b> — <a href="https://www.menarini.com/en-us/about-us.html" target="_blank" rel="noopener">https://www.menarini.com/en-us/about-us.html</a></li><li><b><span class="t-ar">Therapeutic areas</span><span class="t-en">Therapeutic areas</span></b> — <a href="https://www.menarini.com/en-us/pharmaceuticals.html" target="_blank" rel="noopener">https://www.menarini.com/en-us/pharmaceuticals.html</a></li><li><b><span class="t-ar">Address and phone</span><span class="t-en">Address and phone</span></b> — <a href="https://www.menarini.com/en-us/contact-us.html" target="_blank" rel="noopener">https://www.menarini.com/en-us/contact-us.html</a></li></ul>
 </div></div></section>
 </main>
 </div>
@@ -391,39 +567,86 @@ h1 .sonly svg{width:24px;height:24px}
     else{ var st=JSON.parse(localStorage.getItem('pm_lang')||'null'); if(st==='ar'||st==='en') startLang=st; }
   }catch(e){}
   setLang(startLang);
+  /* 17 Dec 2026: a claim link carries the language the reader is in, so the claim page opens in it. */
+  function fixClaimLang(){
+    var L=document.documentElement.lang||'ar';
+    document.querySelectorAll('a[data-claim-link]').forEach(function(a){
+      a.setAttribute('href','/?lang='+L+'#claim-'+a.getAttribute('data-claim-link'));
+    });
+  }
+  fixClaimLang();
+  btns.forEach(function(x){ x.addEventListener('click', fixClaimLang); });
+  /* 17 Dec 2026: the header is the site header, so its controls have to work here too. The language
+     control, the menu button and the search field are wired to this page's own data; nothing is
+     loaded from the home page's script stack. */
+  var dd=document.getElementById('lang-dd');
+  if(dd){
+    var ddb=dd.querySelector('.comp-dd-btn');
+    ddb.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open=dd.classList.toggle('open');
+      ddb.setAttribute('aria-expanded', open?'true':'false');
+    });
+    document.addEventListener('click', function(e){
+      if(!dd.contains(e.target)){ dd.classList.remove('open'); ddb.setAttribute('aria-expanded','false'); }
+    });
+    dd.querySelectorAll('[data-lang]').forEach(function(x){
+      x.addEventListener('click', function(){ dd.classList.remove('open'); ddb.setAttribute('aria-expanded','false'); });
+    });
+  }
+  var bg=document.getElementById('burger'), mn=document.getElementById('mainnav');
+  if(bg&&mn){
+    bg.addEventListener('click', function(){
+      var open=mn.classList.toggle('open');
+      bg.setAttribute('aria-expanded', open?'true':'false');
+    });
+  }
+  /* the site search: this page ships an index of every company page, so the field searches the
+     company directory and opens the page the reader picks. */
+  var si=document.getElementById('search'), sr=document.getElementById('search-results');
+  var CIX=[];
+  try{ CIX=JSON.parse(document.getElementById('co-index').textContent||'[]'); }catch(e){ CIX=[]; }
+  function sNorm(v){ return String(v||'').toLowerCase().replace(/\s+/g,' ').trim(); }
+  function renderHits(){
+    var q=sNorm(si.value);
+    if(q.length<2){ sr.classList.remove('open'); sr.innerHTML=''; return; }
+    var L=document.documentElement.lang||'ar';
+    var hits=CIX.filter(function(c){
+      return sNorm(c.a).indexOf(q)>-1 || sNorm(c.e).indexOf(q)>-1 || sNorm(c.s).indexOf(q)>-1;
+    }).slice(0,7);
+    if(hits.length){
+      sr.innerHTML=hits.map(function(c){
+        return '<a href="/co/'+c.s+'.html"><span class="tag">'+(L==='ar'?'شركة':'Company')+'</span>'+(L==='ar'?c.a:c.e)+'</a>';
+      }).join('');
+    } else {
+      sr.innerHTML='<div class="no-hit">'+(L==='ar'?'لا نتائج':'No results')+'</div>';
+    }
+    sr.classList.add('open');
+  }
+  if(si&&sr){
+    si.addEventListener('input', renderHits);
+    si.addEventListener('focus', renderHits);
+    document.getElementById('search-btn').addEventListener('click', function(){
+      var first=sr.querySelector('a'); if(first) location.href=first.getAttribute('href'); else renderHits();
+    });
+    si.addEventListener('keydown', function(e){
+      if(e.key==='Enter'){ e.preventDefault(); var f=sr.querySelector('a'); if(f) location.href=f.getAttribute('href'); }
+    });
+    document.addEventListener('click', function(e){ if(!e.target.closest('.searchbox')) sr.classList.remove('open'); });
+  }
+  /* the site links carry the reader's language, so the home page opens in it */
+  function fixSiteLinks(){
+    var L=document.documentElement.lang||'ar';
+    document.querySelectorAll('a[data-sec]').forEach(function(a){ a.setAttribute('href','/?lang='+L+'#'+a.getAttribute('data-sec')); });
+    document.querySelectorAll('a[data-home]').forEach(function(a){ a.setAttribute('href','/?lang='+L); });
+  }
+  fixSiteLinks();
+  btns.forEach(function(x){ x.addEventListener('click', fixSiteLinks); });
   var dlg=document.getElementById('claimdlg');
   if(location.hash==='#claim' && dlg.showModal) dlg.showModal();
   if(location.hash==='#en' || /[?&]lang=en/.test(location.search)) setLang('en');
   document.querySelectorAll('[data-claim]').forEach(function(x){ x.addEventListener('click', function(){ if(dlg.showModal) dlg.showModal(); }); });
   document.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click', function(){ dlg.close(); }); });
-})();
-</script>
-<script>
-/* 16 Dec 2026: the badge on this page. It reads the company's own document - the one field the card
-   reads - so the page and the card cannot disagree: yellow if present, otherwise blue, otherwise
-   nothing. Read-only and public; nothing on this page can write it. */
-(function(){
-  var el=document.querySelector('.pbadge[data-key]'); if(!el) return;
-  var key=el.getAttribute('data-key'); if(!key) return;
-  var url='https://firestore.googleapis.com/v1/projects/pharmandi/databases/(default)/documents/companies/'
-        + encodeURIComponent(key) + '?key=AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
-  function paint(t){
-    if(t!=='blue' && t!=='yellow') return;
-    var ar=document.documentElement.lang==='ar';
-    var tip=(ar?'شركة موثقة':'Verified company')+' · '
-          + (t==='yellow' ? (ar?'شارة ذهبية':'Gold badge') : (ar?'شارة زرقاء':'Blue badge'));
-    el.className='pbadge vseal '+(t==='yellow'?'vb':'vbl');
-    el.setAttribute('title',tip); el.setAttribute('aria-label',tip); el.setAttribute('role','img');
-    el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
-  }
-  try{
-    fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
-      if(!d || !d.fields) return;
-      var f=d.fields, b=f.badge && f.badge.stringValue;
-      if(b!=='blue' && b!=='yellow') b=(f.verified && f.verified.booleanValue)?'yellow':'';
-      paint(b);
-    }).catch(function(){});
-  }catch(e){}
 })();
 </script>
 </body>
