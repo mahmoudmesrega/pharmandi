@@ -48,9 +48,9 @@
  },
  "amoun-pharmaceutical-company": {
   "logo": {
-   "file": "companies/amoun-pharmaceutical-company-logo.svg",
+   "file": "companies/amoun-pharmaceutical-company-logo.png",
    "src": "https://www.amoun.com/wp-content/themes/amoun/assets/images/logo-inverse.svg",
-   "fmt": "svg"
+   "fmt": "png"
   }
  },
  "anchor-mark": {
@@ -822,9 +822,9 @@
  },
  "stada": {
   "logo": {
-   "file": "companies/stada-logo.svg",
+   "file": "companies/stada-logo.png",
    "src": "https://07.cdn.stada.com/media/l1qpuqs1/stada_logo_white.svg",
-   "fmt": "svg"
+   "fmt": "png"
   },
   "photo": {
    "file": "companies/stada-photo.webp",
@@ -988,9 +988,9 @@
  },
  "uhlmann": {
   "logo": {
-   "file": "companies/uhlmann-logo.svg",
+   "file": "companies/uhlmann-logo.png",
    "src": "https://www.uhlmann.de/uhlmann-pac/logo.svg",
-   "fmt": "svg"
+   "fmt": "png"
   },
   "photo": {
    "file": "companies/uhlmann-photo.webp",
@@ -1019,9 +1019,9 @@
  },
  "zambon": {
   "logo": {
-   "file": "companies/zambon-logo.svg",
+   "file": "companies/zambon-logo.png",
    "src": "https://www.zambon.com/themes/custom/zambon_corporate/images/logo.svg",
-   "fmt": "svg"
+   "fmt": "png"
   }
  },
  "zhejiang-fuchang-machinery": {
