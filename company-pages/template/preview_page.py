@@ -25,6 +25,12 @@ ROLE_AR = {
 }
 
 
+def _two_names(rec):
+    ar = (rec.get('name_ar') or '').strip()
+    en = (rec.get('name_en') or '').strip()
+    return bool(ar and en and ar != en)
+
+
 def _initials(name):
     words = [w for w in re.split(r'\s+', (name or '').strip()) if w[:1].isalnum()]
     return ''.join(w[0] for w in words[:2]).upper() or (name or '')[:2].upper()
@@ -145,7 +151,13 @@ def record_to_page(rec):
         name_ar=rec.get('name_ar') or rec.get('name_en') or '',
         name_en_short=rec.get('name_en') or '',
         name_en_full=rec.get('legal_en') or rec.get('name_en') or '',
-        name_line_ar=rec.get('name_ar') or '', name_line_en=rec.get('name_en') or '',
+        # 17 Dec 2026: the line under the title is the name in the reader's other language - Latin on the
+        # Arabic page, Arabic on the English page - the same rule the directory cards follow. It used to
+        # carry the same-language name, so once a record had an Arabic name the Arabic page printed that
+        # name twice. A record with only one name gets no second line: repeating the title is not
+        # information, and the owner's rule is no copy that is not needed.
+        name_line_ar=(rec.get('name_en') or '').strip() if _two_names(rec) else '',
+        name_line_en=(rec.get('name_ar') or '').strip() if _two_names(rec) else '',
         vchip='', logo=rec.get('logo') or '', logo_dark=bool(rec.get('logo_dark')),
         initials=_initials(rec.get('name_en') or rec.get('name_ar') or ''),
         lead_ar=rec.get('one_line_ar') or rec.get('lead_ar') or '',
