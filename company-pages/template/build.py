@@ -81,8 +81,9 @@ details.mnav .mm a{padding:9px 10px;border-radius:8px;color:var(--ink-2);font-si
 .hero-card.solo .logo-tile{margin-inline:auto}
 .hero-card.solo .chips,.hero-card.solo .cta{justify-content:center}
 .hero-txt{padding:30px 32px 28px}
-.logo-tile{min-width:96px;height:96px;border:1px solid #c2cddd;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#d5dce9;padding:10px 16px;margin-bottom:16px}
+.logo-tile{min-width:96px;height:96px;border:1px solid var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;background:#fff;padding:10px 16px;margin-bottom:16px}
 .logo-tile img{max-height:72px;max-width:150px;object-fit:contain;margin:auto}
+.logo-tile.dark{background:#212263;border-color:#212263}
 .logo-tile.init{width:96px;height:96px;min-width:96px;padding:0;background:var(--teal-soft);border-color:var(--line);font-size:30px;font-weight:800;color:var(--teal-deep);letter-spacing:.02em}
 h1{font-size:33px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:-.2px}
 .nm-en{color:var(--ink-3);font-size:15px;font-family:'Manrope','PlexAr',sans-serif;margin:0 0 14px}
@@ -534,7 +535,7 @@ def hero(d):
         # tile now carries one light neutral surface for every company, measured to show both white and
         # dark marks, so no logo depends on a per-logo brightness flag. The old "dark" class is gone with
         # the flag: it was wrong in both directions (six white marks unmarked, thirteen dark ones marked).
-        logo_tile = (f'<div class="logo-tile">'
+        logo_tile = (f'<div class="logo-tile{" dark" if d.get("logo_dark") else ""}">'
                      f'<img src="{d["logo"]}" alt="{html.escape(d["name_en_short"])} logo" /></div>')
     else:
         logo_tile = f'<div class="logo-tile init" aria-hidden="true">{html.escape(d.get("initials") or "")}</div>'

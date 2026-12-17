@@ -13,6 +13,14 @@ import { tmpdir } from 'node:os';
 
 const BRIGHT_RULE = (b) => !!b && (b.mean > 0.90 || b.white > 0.95);
 
+/* 17 Dec 2026: the tile surface is decided from the logo file's own pixels, not from a hand flag.
+   company-pages/assets-logo-surface.json holds, per shipped logo, the mean luminance of its artwork and
+   the surface that suits it: light artwork (mean above 0.7, no baked background) goes on the navy tile,
+   everything else on white. Measured with scripts/logo-surface.mjs, read here, so no page is labelled by
+   hand. */
+const SURFACE_PATH = new URL('../company-pages/assets-logo-surface.json', import.meta.url).pathname;
+const LOGO_SURFACE = existsSync(SURFACE_PATH) ? JSON.parse(readFileSync(SURFACE_PATH, 'utf8')) : {};
+
 // The card record is the page record. The only thing added here is where the page finds its pictures:
 // the assets the card build already mirrored into site/companies.
 /* 16 Dec 2026: a company's social icon, favicon or share image is not its logo. The crawler took
@@ -30,7 +38,12 @@ function pageRecord(rec, bright, manifest, shipped) {
   const out = { ...rec };
   const logoSrc = (a.logo && (a.logo.src || '')) + ' ' + (a.logo && (a.logo.file || ''));
   out.logo = (a.logo && a.logo.file && !BAD_LOGO.test(logoSrc)) ? '/' + a.logo.file : '';
-  out.logo_dark = !!(a.logo && BRIGHT_RULE(bright[a.logo.src]));
+  /* 17 Dec 2026: the tile surface is decided from the logo file's own pixels, not from a hand flag.
+     company-pages/assets-logo-surface.json holds, per shipped logo, the mean luminance of its artwork and
+     the surface that suits it: light artwork (mean above 0.7, no baked background) goes on the dark tile,
+     everything else on white. Measured once with scripts/logo-surface.mjs and read here, so no page is
+     labelled by hand. */
+  out.logo_dark = !!(a.logo && (LOGO_SURFACE['/' + a.logo.file] || {}).surface === 'dark');
   // 16 Dec 2026 (deploy review): two records still carry the mirrored photo that commit fd469964 dropped
   // from the site as blank, so the page pointed at a file the site does not ship. A photo is only used
   // when the site actually has the file; otherwise the template's one-column hero takes over.
