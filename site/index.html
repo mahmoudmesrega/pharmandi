@@ -1780,6 +1780,14 @@ dialog.co-legal-dlg::backdrop{background:rgba(10,30,60,.45)}
 .co-legal-dlg p{margin:0 0 14px;font-size:13px;line-height:1.9;color:#44597a}
 .co-legal-dlg p:last-child{margin-bottom:0}
 .co-legal-dlg p.co-dlg-p{margin:0 0 14px}
+#co-static .co-legal-dlg .dlg-ar{display:block}
+#co-static .co-legal-dlg .dlg-en{display:none}
+html[lang="en"] #co-static .co-legal-dlg .dlg-ar{display:none}
+html[lang="en"] #co-static .co-legal-dlg .dlg-en{display:block}
+#co-static .co-legal-dlg p.co-dlg-more .dlg-ar{display:inline}
+#co-static .co-legal-dlg p.co-dlg-more .dlg-en{display:none}
+html[lang="en"] #co-static .co-legal-dlg p.co-dlg-more .dlg-ar{display:none}
+html[lang="en"] #co-static .co-legal-dlg p.co-dlg-more .dlg-en{display:inline}
 .co-legal-dlg p.co-dlg-more{margin:2px 0 0;font-size:13px;line-height:1.9}
 .co-legal-dlg p.co-dlg-more a{color:#2c3190;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .co-legal-x{position:absolute;top:10px;inset-inline-end:10px;width:32px;height:32px;border:0;border-radius:50%;background:#eef1f7;color:#44597a;font:400 20px/1 system-ui,sans-serif;cursor:pointer}
@@ -2067,9 +2075,9 @@ html[lang="en"] #co-static .t-ar{display:none}
   <div class="co-legal-dlg-in">
     <button type="button" class="co-legal-x" data-co-legal-close aria-label="إغلاق / Close">×</button>
     <h3 id="co-legal-dlg-t"><span class="t-ar">إشعار العلامات التجارية</span><span class="t-en">Trademark notice</span></h3>
-    <p class="co-dlg-p" lang="ar" dir="rtl">جميع أسماء الشركات والعلامات التجارية والشعارات المعروضة في هذا الدليل ملك لأصحابها، وتُعرض فقط بغرض التعريف بالشركات العاملة في الصناعة الدوائية. وجود أي شركة أو شعار في فارماندي لا يعني وجود شراكة أو اعتماد أو تأييد من الشركة أو لفارماندي. إذا كنت ممثلًا لشركة وتريد تعديل بياناتها أو إزالة شعارها، تواصل معنا وسنقوم بالتعديل أو الإزالة فورًا.</p>
-    <p class="co-dlg-p" lang="en" dir="ltr">All company names, trademarks, and logos shown in this directory belong to their respective owners and are displayed solely to identify companies operating in the pharmaceutical industry. The presence of any company or logo on Pharmandi does not imply any partnership, endorsement, or approval by or of that company. If you represent a company and would like its information corrected or its logo removed, please contact us and we will update or remove it promptly.</p>
-    <p class="co-dlg-more"><a href="disclaimer.html">إخلاء المسؤولية</a></p>
+    <p class="co-dlg-p dlg-ar" lang="ar" dir="rtl">جميع أسماء الشركات والعلامات التجارية والشعارات المعروضة في هذا الدليل ملك لأصحابها، وتُعرض فقط بغرض التعريف بالشركات العاملة في الصناعة الدوائية. وجود أي شركة أو شعار في فارماندي لا يعني وجود شراكة أو اعتماد أو تأييد من الشركة أو لفارماندي. إذا كنت ممثلًا لشركة وتريد تعديل بياناتها أو إزالة شعارها، تواصل معنا وسنقوم بالتعديل أو الإزالة فورًا.</p>
+    <p class="co-dlg-p dlg-en" lang="en" dir="ltr">All company names, trademarks, and logos shown in this directory belong to their respective owners and are displayed solely to identify companies operating in the pharmaceutical industry. The presence of any company or logo on Pharmandi does not imply any partnership, endorsement, or approval by or of that company. If you represent a company and would like its information corrected or its logo removed, please contact us and we will update or remove it promptly.</p>
+    <p class="co-dlg-more"><a href="disclaimer.html"><span class="dlg-ar">إخلاء المسؤولية</span><span class="dlg-en">Disclaimer</span></a></p>
   </div>
 </dialog>
 </div>
@@ -9846,6 +9854,13 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     if(e.target===dlg) dlg.close();
   });
   dlg.addEventListener('close',function(){ if(opener&&opener.focus) opener.focus(); opener=null; });
+})();
+/* the notice page carries the language you are reading in */
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('.foot-notice,.co-dlg-more a'):null;
+    if(a) a.setAttribute('href','disclaimer.html?lang='+((document.documentElement.lang==='en')?'en':'ar'));
+  },true);
 })();
 </script>
 </body>
