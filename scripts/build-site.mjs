@@ -10,12 +10,17 @@ import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib';
 import { minify } from 'terser';
 import { buildCompanyPages } from './build-company-pages.mjs';
+import { renderCards } from './render-cards.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 rmSync(root + 'dist', { recursive: true, force: true });
 mkdirSync(root + 'dist');
 cpSync(root + 'site', root + 'dist', { recursive: true });
 cpSync(root + 'public/CNAME', root + 'dist/CNAME');
+
+// 17 Dec 2026: the directory cards are rendered from the records here, before minification.
+const cardStats = renderCards(root);
+console.log('directory cards rendered from the records: ' + cardStats.touched + (cardStats.missing.length ? ', no record for: ' + cardStats.missing.join(', ') : ''));
 
 const pagePath = root + 'dist/index.html';
 const source = readFileSync(pagePath, 'utf8');
