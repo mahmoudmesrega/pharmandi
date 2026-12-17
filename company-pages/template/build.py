@@ -666,7 +666,7 @@ def sources(d):
     items = "".join(f'<li><b>{T(a,e)}</b> — <a href="{u}" target="_blank" rel="noopener">{u}</a></li>' for a, e, u in d["sources"])
     return f"""
 <section class="blk"><div class="wrap"><div class="sources">
-  <h3>{T('مصادر البيانات — تُحذف من الصفحة قبل نشرها','Data sources — removed from the page before it is published')}</h3>
+  <h3>{T('مصادر البيانات','Data sources') if SITE else T('مصادر البيانات — تُحذف من الصفحة قبل نشرها','Data sources — removed from the page before it is published')}</h3>
   <ul>{items}</ul>
 </div></div></section>"""
 
