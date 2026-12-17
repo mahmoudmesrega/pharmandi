@@ -56,10 +56,13 @@ const signUp = async () => {
   const j = await r.json();
   if (!j.localId) throw new Error('auth signUp failed ' + JSON.stringify(j).slice(0, 300));
   // the confirmation the claim flow relies on
-  await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/accounts:update?key=fake-key`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
+  // the emulator's admin call, the way a real verification link leaves the account
+  const v = await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/projects/${PROJECT}/accounts:update`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner' },
     body: JSON.stringify({ localId: j.localId, emailVerified: true }),
   });
+  if (!v.ok) throw new Error('verify failed ' + (await v.text()).slice(0, 160));
   return j.localId;
 };
 const uid = await signUp();
