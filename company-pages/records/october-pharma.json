@@ -4,8 +4,8 @@
  "name_ar": "أكتوبر فارما",
  "legal_en": "",
  "legal_ar": "",
- "one_line_en": "",
- "one_line_ar": "",
+ "one_line_en": "An Egyptian manufacturer of human medicines, listed on the Egyptian Exchange since 2005, making capsules, tablets, suppositories, syrups, drops, sprays and inhalers.",
+ "one_line_ar": "شركة مصرية لتصنيع الأدوية البشرية، مقيدة في البورصة المصرية منذ 2005، وتنتج كبسولات وأقراصًا ولبوسًا وشرابًا وقطرة وبخاخات وأجهزة استنشاق.",
  "lead_en": "",
  "lead_ar": "",
  "country_en": "Egypt",
@@ -41,6 +41,16 @@
    "label_en": "Holding page and contact e-mail",
    "label_ar": "",
    "url": "https://octoberpharma.com"
+  },
+  {
+   "label_en": "Mubasher, EGX company profile",
+   "label_ar": "مباشر — ملف الشركة في البورصة المصرية",
+   "url": "https://english.mubasher.info/markets/EGX/stocks/OCPH/profile/"
+  },
+  {
+   "label_en": "StockAnalysis, EGX:OCPH company description",
+   "label_ar": "ستوك أناليسيس — وصف الشركة",
+   "url": "https://stockanalysis.com/quote/egx/OCPH/company/"
   }
  ],
  "roles": [
