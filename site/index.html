@@ -2678,6 +2678,8 @@ html[lang="en"] #co-static .t-ar{display:none}
           <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">تأكدنا إنك من </span><span class="t-en">We confirmed you are from </span><span id="cp-s3-co">—</span></p>
           <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الصفحة بقت تحت إيدك، والعلامة ظهرت عليها، من هنا تعدّل أي حاجة، وتضيف منتجات ومعدات وصور.</span><span class="t-en">The page is yours, the mark is on it, and from here you can change anything and add products, equipment and photos.</span></p>
           <div class="seal">✓ <span class="t-ar">شركة موثقة</span><span class="t-en">Verified company</span></div>
+          <p id="cp-s3-auto" hidden style="margin:10px 0 0;font-size:13.2px;color:var(--ink-2);line-height:1.8"><span class="t-ar">إيميلك على دومين الشركة نفسه، فالتحقق تم تلقائيًا.</span><span class="t-en">Your address is on the company's own domain, so the check ran automatically.</span></p>
+          <p id="cp-s3-pending" hidden style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">طلبك وصل ومحفوظ، وفي انتظار موافقة الإدارة قبل ما الصفحة تتفتح للتعديل. هنبلغك على نفس الإيميل.</span><span class="t-en">Your claim is in and saved. It waits for Pharmandi's approval before the page opens for editing, and we will tell you on the same address.</span></p>
           <div class="cp-acts"><a class="btn" id="cp-open-dash" href="#"><span class="t-ar">افتح لوحة الشركة →</span><span class="t-en">Open the company dashboard →</span></a></div>
         </div>
         <aside class="cp-side">
@@ -2765,6 +2767,20 @@ html[lang="en"] #co-static .t-ar{display:none}
       var e=$('cp-s3-co'); if(e) e.innerHTML='<bdi dir="ltr">'+esc(shortName())+'</bdi>';
       var d=$('cp-open-dash'); if(d) d.setAttribute('href','#dash-'+slug);
       step(3);
+      /* 17 Dec 2026, the owner's policy: an address on the company's own domain is verified here and
+         now; every other claim waits for his approval, and the page says that instead of telling a
+         company the page is already hers. The rules decide it, not this code: they refuse the write
+         for any address that is not on the company's own domain, and the refusal is what shows the
+         waiting line. */
+      if(window.BE && BE.claimAutoApprove){
+        BE.claimAutoApprove(slug, shortName()).then(function(r){
+          var auto=$('cp-s3-auto'), pend=$('cp-s3-pending'),
+              seal=document.querySelector('#cp-s3 .seal'), dash=$('cp-open-dash');
+          if(r&&r.auto){ if(auto) auto.hidden=false; if(pend) pend.hidden=true; return; }
+          if(auto) auto.hidden=true; if(pend) pend.hidden=false;
+          if(seal) seal.hidden=true; if(dash) dash.hidden=true;
+        }).catch(function(){});
+      }
     }
     function pollVerified(tries){
       if(!(window.BE&&BE.claimVerified)) return;
@@ -8820,6 +8836,28 @@ showView();
       var d=back.exists()?back.data():{};
       if(String(d.claimCompany||'')!==data.claimCompany) throw new Error('claim-not-recorded');
       return {verified:true, state:String(d.claimState||'')};
+    },
+    /* 17 Dec 2026, the owner's verification policy, his words of 11:21 ("الاثنين مع بعض"): the claim
+       is verified automatically only when the proven address sits on the company's own domain. The
+       domain is not chosen here - it comes from companyDomains/{slug}, which only the admin writes -
+       so this call cannot talk its way in. The rules refuse every other address, and a refusal is
+       reported as "waiting for approval", never as an error and never as a success. */
+    claimAutoApprove: async function(slug, name){
+      var u=auth.currentUser; if(!u) return {auto:false,reason:'no-user'};
+      try{ await u.reload(); }catch(e){}
+      if(!u.emailVerified) return {auto:false,reason:'unverified'};
+      try{ await u.getIdToken(true); }catch(e){}
+      var key=String(slug||''); if(!key) return {auto:false,reason:'no-slug'};
+      var ref=fs.doc(db,'companies',key);
+      var approval={approvedAt:Date.now(),approvedBy:'auto-domain',approvedUid:u.uid};
+      try{
+        var cur=await fs.getDoc(ref);
+        /* an existing record is only ever given the approval fields; a new one carries the name the
+           directory already shows for the company, never a name typed into this form. */
+        if(cur.exists()){ await fs.setDoc(ref,approval,{merge:true}); }
+        else { approval.name=String(name||'').slice(0,120); await fs.setDoc(ref,approval); }
+      }catch(e){ return {auto:false, reason:(e&&e.code)||'denied'}; }
+      return {auto:true};
     },
     claimSync: async function(){
       var u=auth.currentUser; if(!u) return null;
