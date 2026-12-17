@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Render every company page in the agreed preview layout, from the same records.
+
+16 Dec 2026: the live pages were being rendered by a second, simpler template (co_page.py) while the
+design the owner agreed was the one in build.py. This is the bridge: it takes the record files the build
+step prepares and hands each one to build.page(), so there is one page layout and it is the agreed one.
+
+A block with no sourced content is dropped whole, heading included, rather than left as an empty band.
+Nothing is invented to fill a section.
+"""
+import argparse, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build as B
+
+B.SITE = True   # a page on the site, not the preview harness: no preview banner
+
+
+def _paras(v):
+    if not v:
+        return []
+    if isinstance(v, str):
+        return [v]
+    out = []
+    for x in v:
+        if isinstance(x, str):
+            out.append(x)
+        elif isinstance(x, (list, tuple)):
+            out.extend([y for y in x if isinstance(y, str)])
+    return out
+
+
+def _pairs(ar, en):
+    ar, en = _paras(ar), _paras(en)
+    n = max(len(ar), len(en))
+    return [(ar[i] if i < len(ar) else (en[i] if i < len(en) else ''),
+             en[i] if i < len(en) else (ar[i] if i < len(ar) else '')) for i in range(n)]
+
+
+def _drop_empty(html):
+    def keep(m):
+        body = m.group(0)
+        # measure what is under the heading, not the heading itself: a section that is only its title
+        # is an empty band with a label on it
+        inner = re.sub(r'<div class="sec-h">.*?</div>\s*(?=<div|</div>)', '', body, count=1, flags=re.S)
+        text = re.sub(r'\s+', '', re.sub(r'<[^>]+>', '', inner))
+        has_media = '<img' in body
+        return body if (len(text) > 30 or has_media) else ''
+    html = re.sub(r'<section class="blk">.*?</section>', keep, html, flags=re.S)
+    html = re.sub(r'<div class="card aside-facts">\s*(<div class="mini">\s*</div>)?\s*</div>', '', html)
+    return html
+
+
+def record_to_page(rec):
+    contact = rec.get('contact') or {}
+    cap = rec.get('capability') or {}
+    hero = rec.get('hero') or {}
+    photos = rec.get('photos') or []
+
+    facts = []
+    for f in (rec.get('facts') or []):
+        if not isinstance(f, dict):
+            continue
+        v = f.get('value')
+        v = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+        if not v:
+            continue
+        facts.append(((f.get('label_ar') or f.get('label_en') or '', f.get('label_en') or ''), (v, v)))
+
+    chips = []
+    cc = (rec.get('country_code') or 'eg').lower()
+    if rec.get('country_en') or rec.get('country_ar'):
+        chips.append('<img src="/flags/%s.svg" alt="" />' % cc + B.T(rec.get('country_ar') or '', rec.get('country_en') or ''))
+    if rec.get('sector_en') or rec.get('sector_ar'):
+        chips.append(B.T(rec.get('sector_ar') or rec.get('sector_en'), rec.get('sector_en') or rec.get('sector_ar')))
+    if rec.get('founded'):
+        chips.append(B.T('تأسست ' + str(rec['founded']), 'Founded ' + str(rec['founded'])))
+
+    tags_ar = cap.get('tags_ar') or []
+    tags_en = cap.get('tags_en') or []
+    tags = [(tags_ar[i] if i < len(tags_ar) else tags_en[i], tags_en[i]) for i in range(len(tags_en))]
+
+    caps = []
+    for c in (cap.get('items') or []):
+        if isinstance(c, dict):
+            caps.append((c.get('title_ar') or c.get('title_en') or '', c.get('title_en') or '',
+                         c.get('body_ar') or c.get('body_en') or '', c.get('body_en') or ''))
+
+    products = []
+    for p in (rec.get('products') or []):
+        if isinstance(p, dict):
+            products.append((p.get('name') or '', p.get('name') or '', p.get('desc_ar') or p.get('desc_en') or '',
+                             p.get('desc_en') or '', p.get('img') or ''))
+
+    gallery = []
+    for p in photos:
+        if isinstance(p, dict) and p.get('file'):
+            gallery.append(('/' + p['file'].lstrip('/'), p.get('caption_ar') or '', p.get('caption_en') or ''))
+        elif isinstance(p, str):
+            gallery.append(('/' + p.lstrip('/'), '', ''))
+
+    rows = []
+    if contact.get('address_ar') or contact.get('address_en'):
+        rows.append(('pin', 'المقر الرئيسي', 'Head office', contact.get('address_ar') or contact.get('address_en'),
+                     contact.get('address_en') or contact.get('address_ar'), '', ''))
+    for ph in (contact.get('phone') or []):
+        v = ph.get('value') if isinstance(ph, dict) else ph
+        if v:
+            rows.append(('tel', 'تليفون', 'Phone', v, v, '', ''))
+    for em in (contact.get('email') or []):
+        v = em.get('value') if isinstance(em, dict) else em
+        if v:
+            rows.append(('mail', 'بريد إلكتروني', 'Email', v, v, '', ''))
+    if contact.get('site'):
+        rows.append(('web', 'الموقع الرسمي', 'Official website', contact['site'], contact['site'], '', ''))
+
+    sources = []
+    for s in (rec.get('sources') or []):
+        if isinstance(s, dict) and s.get('url'):
+            sources.append((s.get('label_ar') or s.get('label_en') or '', s.get('label_en') or '', s['url']))
+
+    return dict(
+        slug=rec['slug'],
+        title=f"{rec.get('name_ar') or rec.get('name_en')} — {rec.get('name_en')} | Pharmandi",
+        name_ar=rec.get('name_ar') or rec.get('name_en') or '',
+        name_en_short=rec.get('name_en') or '',
+        name_en_full=rec.get('legal_en') or rec.get('name_en') or '',
+        name_line_ar=rec.get('name_ar') or '', name_line_en=rec.get('name_en') or '',
+        vchip='', logo=rec.get('logo') or '',
+        lead_ar=rec.get('one_line_ar') or rec.get('lead_ar') or '',
+        lead_en=rec.get('one_line_en') or rec.get('lead_en') or '',
+        chips=chips, site=contact.get('site') or '',
+        hero_img=hero.get('src') or '', hero_cap_ar=hero.get('caption_ar') or '', hero_cap_en=hero.get('caption_en') or '',
+        facts=facts, about=_pairs(rec.get('about_ar'), rec.get('about_en')), mini=[],
+        cap_title_ar=cap.get('title_ar') or '', cap_title_en=cap.get('title_en') or '',
+        caps=caps, tags=tags,
+        prod_title_ar='', prod_title_en='', prod_sub_ar='', prod_sub_en='',
+        products=products, gallery=gallery, contact=rows,
+        sources=sources,
+        email_domain_hint=contact.get('domain_hint') or 'name@company.com',
+    )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--records', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--prefix', default='')
+    ap.add_argument('--site', action='store_true')
+    ap.add_argument('--report', required=True)
+    a = ap.parse_args()
+
+    os.makedirs(a.out, exist_ok=True)
+    report = []
+    for f in sorted(os.listdir(a.records)):
+        if not f.endswith('.json'):
+            continue
+        rec = json.load(open(os.path.join(a.records, f), encoding='utf-8'))
+        d = record_to_page(rec)
+        html = _drop_empty(B.page(d))
+        # the harness points at ./assets/…, which only exists beside the previews
+        html = (html.replace('assets/flags/', '/flags/')
+                    .replace('assets/mark-gear-p-navy.png', '/mark-gear-p-navy.png')
+                    .replace('assets/mark-gear-p-66.png', '/mark-gear-p-66.png'))
+        # the claim link carries the language the reader is in, set by the page's own script
+        html = html.replace('href="/?lang=ar#claim-%s"' % d['slug'],
+                            'href="/#claim-%s" data-claim-link="%s"' % (d['slug'], d['slug']))
+        blocks = html.count('class="blk"')
+        open(os.path.join(a.out, d['slug'] + '.html'), 'w', encoding='utf-8').write(html)
+        report.append({'slug': d['slug'], 'blocks': blocks})
+    json.dump(report, open(a.report, 'w', encoding='utf-8'))
+
+
+if __name__ == '__main__':
+    main()

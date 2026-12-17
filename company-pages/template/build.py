@@ -438,6 +438,15 @@ def footer(d):
     else{{ var st=JSON.parse(localStorage.getItem('pm_lang')||'null'); if(st==='ar'||st==='en') startLang=st; }}
   }}catch(e){{}}
   setLang(startLang);
+  /* 17 Dec 2026: a claim link carries the language the reader is in, so the claim page opens in it. */
+  function fixClaimLang(){{
+    var L=document.documentElement.lang||'ar';
+    document.querySelectorAll('a[data-claim-link]').forEach(function(a){{
+      a.setAttribute('href','/?lang='+L+'#claim-'+a.getAttribute('data-claim-link'));
+    }});
+  }}
+  fixClaimLang();
+  btns.forEach(function(x){{ x.addEventListener('click', fixClaimLang); }});
   var dlg=document.getElementById('claimdlg');
   if(location.hash==='#claim' && dlg.showModal) dlg.showModal();
   if(location.hash==='#en' || /[?&]lang=en/.test(location.search)) setLang('en');

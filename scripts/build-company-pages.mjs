@@ -78,7 +78,9 @@ const REWRITES = [
 
 export async function buildCompanyPages(root, outDir) {
   const recDir = join(root, 'company-pages', 'records');
-  const template = join(root, 'company-pages', 'template', 'co_page.py');
+  // 17 Dec 2026: the agreed preview layout is the page layout now. build.py's page() renders every
+  // company page through preview_page.py, which drops any block with no sourced content.
+  const template = join(root, 'company-pages', 'template', 'preview_page.py');
   const brightPath = join(root, 'company-pages', 'assets-bright.json');
   const bright = existsSync(brightPath) ? JSON.parse(readFileSync(brightPath, 'utf8')) : {};
   const manifestPath = join(root, 'site', 'companies', 'manifest.json');
