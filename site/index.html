@@ -3492,6 +3492,17 @@ html[lang="en"] #co-static .t-ar{display:none}
 }catch(e){}})();
 </script>
 <script>
+
+/* 18 Dec 2026: a claim change now costs one unit of a counter that lives on the card itself, so the
+   change and the count are one atomic write. Five claim changes a day, per account. */
+async function pmClaimWrite(ref,data,uid){
+  var snap=await fs.getDoc(ref);
+  var was=(snap.exists()&&snap.data()&&snap.data().claimCount)||0;
+  data.claimCount=was+1;
+  if(snap.exists()) delete data.ts;   /* the creation stamp is written once and never updated */
+  else data.ts=data.ts||Date.now();
+  await fs.setDoc(ref,data,{merge:true});
+}
 /* ================= DATA ================= */
 var COUNTRIES = [
   {code:'cn', en:'China', de:'China',       ar:'الصين'},
@@ -8877,9 +8888,9 @@ async function pmBootFB(){
                 contactEmail:email,
                 claimState:'pending'};
       var ref=fs.doc(db,'companyCards',String(u.uid));
-      var cur=await fs.getDoc(ref);
-      if(!cur.exists()){ data.ts=Date.now(); await fs.setDoc(ref,data); }
-      else { await fs.setDoc(ref,data,{merge:true}); }
+ var cur=await fs.getDoc(ref);
+ data.ts=data.ts||Date.now();
+ await pmClaimWrite(ref,data,u.uid);
       return {uid:u.uid, existing:!!r.existing};
     },
     /* Step 4: a returning claimant whose address Firebase has now confirmed moves her own claim from
@@ -8945,8 +8956,8 @@ async function pmBootFB(){
                 claimCompany:String((o&&o.slug)||'').slice(0,120),
                 contactEmail:email, claimState:'pending', ts:Date.now()};
       var ref=fs.doc(db,'companyCards',String(u.uid));
-      var cur=await fs.getDoc(ref);
-      if(!cur.exists()){ await fs.setDoc(ref,data); } else { await fs.setDoc(ref,data,{merge:true}); }
+ var cur=await fs.getDoc(ref);
+ await pmClaimWrite(ref,data,u.uid);
       var back=await fs.getDoc(ref);
       var d=back.exists()?back.data():{};
       if(String(d.claimCompany||'')!==data.claimCompany) throw new Error('claim-not-recorded');

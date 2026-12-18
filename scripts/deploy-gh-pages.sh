@@ -68,6 +68,15 @@ if [ -d "$DIST_DIR/co" ]; then
     mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
   done
 fi
+# 18 Dec 2026: the page's scripts are no longer inline, they are files under js/. Ship them with the
+# page, or every visitor gets a page with no behaviour.
+SHIPPED_JS=""
+if [ -d "$DIST_DIR/js" ]; then
+  SHIPPED_JS="$(cd "$DIST_DIR" && find js -type f ! -name '.*' | sed 's|^|./|')"
+  for f in $SHIPPED_JS; do
+    mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
+  done
+fi
 MISSING=""
 for ref in $(grep -oE '(src|href)="[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png|svg|ico)"' index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
   case "$ref" in http*|//*) continue ;; esac
@@ -98,6 +107,7 @@ done
 git add index.html
 if [ -n "$ASSETS" ]; then git add -- $ASSETS; fi
 if [ -n "$SHIPPED_CO" ]; then git add -- $SHIPPED_CO; fi
+if [ -n "$SHIPPED_JS" ]; then git add -- $SHIPPED_JS; fi
 git -c user.name=pharmandi-bot -c user.email=bot@pharmandi.com commit -q -m "$MSG"
 git log --oneline -1
 git push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" HEAD:gh-pages

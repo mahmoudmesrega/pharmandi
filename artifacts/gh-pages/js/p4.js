@@ -1,0 +1,1 @@
+!function(){try{var r=/[?&]lang=([a-z]{2})/.exec(location.search),t=r?r[1]:"";if(!t){var a=localStorage.getItem("pm_lang");if(!a)return;t=String(JSON.parse(a)||"")}if(["zh","hi","fr","es","tr","ko","ja","ru"].indexOf(t)<0)return;document.write('<script src="lang/pack.js?v=20261212"><\/script>')}catch(r){}}();

@@ -288,6 +288,16 @@ service cloud.firestore {
         && getAfter(p).data.get('count', 0) == before + 1
         && getAfter(p).data.get('count', 0) <= cap;
     }
+    // 18 Dec 2026: a company card can carry a claim, and one account could walk its claim from
+    // company to company all day and fill the queue with pending claims. The card now carries its own
+    // claim counter: every claim change must raise it by exactly one, and it stops at five. The count
+    // lives on the record itself, so the change and the count are one atomic write and two parallel
+    // claims cannot both pass.
+    function claimCountOk(d, prev) {
+      let now = d.get('claimCount', 0);
+      let was = prev == null ? 0 : prev.get('claimCount', 0);
+      return now is int && now == was + 1 && now <= 5;
+    }
     // PHM-042 (9 Dec 2026): the daily cap used to trust a date string the poster chose, so a
     // future date bought a fresh bucket. The window is now proved against the server clock: the ad
     // carries the UTC midnight of its day as a timestamp, the rules require request.time to fall
@@ -723,13 +733,18 @@ service cloud.firestore {
       // that was admin-only before is admitted here: listed, plan, verified and the /companies seal
       // are still refused for the card's own owner.
       allow create: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState'])
+        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','claimCount'])
         && okCard(request.resource.data)
-        && okClaim(request.resource.data);
+        && okClaim(request.resource.data)
+        && (request.resource.data.get('claimCompany', '') == ''
+              ? !('claimCount' in request.resource.data)
+              : claimCountOk(request.resource.data, null));
       allow update: if isSelf(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','claimCount'])
         && okCard(request.resource.data)
-        && okClaim(request.resource.data);
+        && okClaim(request.resource.data)
+        && (request.resource.data.get('claimCompany', '') == resource.data.get('claimCompany', '')
+              || claimCountOk(request.resource.data, resource.data));
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plan'])
         && request.resource.data.plan in ['free','basic','premium','plus'];
