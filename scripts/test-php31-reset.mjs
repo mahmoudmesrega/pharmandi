@@ -9,12 +9,13 @@
 //                       submit (proved by counting the requests the page makes)
 //   - Arabic         -> right to left, Arabic copy, and the link back to the site still present
 // The network is stubbed, so nothing touches the real project and no code is consumed anywhere.
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+const DIR = process.env.PM_SITE_DIR || REPO + '/site';
 const PORT = 8206, DBG = 9526;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 const srv = createServer(async (q, r) => {

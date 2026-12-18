@@ -8,13 +8,14 @@
 //      the person waited for a limit that would never clear
 // The dialog surface is exercised in the page itself; the two code paths that reach it are checked
 // against the served file so a later edit cannot quietly drop them.
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+const DIR = process.env.PM_SITE_DIR || REPO + '/site';
 const PORT = 8209, DBG = 9529;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

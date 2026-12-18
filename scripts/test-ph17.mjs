@@ -9,13 +9,13 @@
 //   3. one appended byte is refused
 //   4. a page built from a changed tree is refused
 //   5. the deploy script runs the check, so it cannot be skipped by hand
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, copyFileSync, mkdtempSync, appendFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 
-const REPO = new URL('../', import.meta.url).pathname;
 const GUARD = 'scripts/check-page-from-head.mjs';
 const TMP = mkdtempSync(join(tmpdir(), 'ph17-'));
 

@@ -1,12 +1,15 @@
 // A picture of the notice surface, and a check that it does not move the layout.
 //   node /tmp/notice.mjs
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+import os from 'node:os';
+import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
-const DIR = '/tmp/rep/site', OUT = '/downloads/ux';
+const DIR = REPO + '/site', OUT = path.join(os.tmpdir(), 'pm-ux');
 mkdirSync(OUT, { recursive: true });
 const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = createServer(async (q, r) => {

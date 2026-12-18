@@ -5,6 +5,7 @@
 // Firebase picks the mail template from auth.languageCode. The page never set it, so the SDK fell back
 // to the browser's language: a person reading the site in Arabic with an English browser got English
 // mail. This checks the value actually set on the real auth instance, in a real page.
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -15,10 +16,10 @@ import { tmpdir } from 'node:os';
 
 const before = process.argv.includes('--before');
 const PORT = 8210, DBG = 9530;
-let DIR = '/tmp/rep/site';
+let DIR = REPO + '/site';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php29c-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: REPO }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

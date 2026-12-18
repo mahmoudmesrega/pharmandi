@@ -6,6 +6,9 @@
 //   - the tiles the browser picks are the 560w files, not the 720w originals
 //   - the header wordmark is the small file and is still drawn at 33x30
 //   - the flag images inside closed dropdowns are not fetched until a menu opens
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+import os from 'node:os';
+import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
@@ -18,12 +21,12 @@ const before = process.argv.includes('--before');
 const revArg = process.argv.indexOf('--rev');
 const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
 const PORT = 8197, DBG = 9517;
-const OUT = '/downloads/ux'; mkdirSync(OUT, { recursive: true });
+const OUT = path.join(os.tmpdir(), 'pm-ux'); mkdirSync(OUT, { recursive: true });
 
-let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+let DIR = process.env.PM_SITE_DIR || REPO + '/site';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php2-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: REPO }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = createServer(async (q, r) => {

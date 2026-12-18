@@ -4,6 +4,7 @@
 //
 // Before: all fifteen routes served one title, so a tab, a bookmark and a share all said the home
 // page. After: the route's own label, and og:title / twitter:title follow it.
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -14,10 +15,10 @@ import { tmpdir } from 'node:os';
 
 const before = process.argv.includes('--before');
 const PORT = 8205, DBG = 9525;
-let DIR = '/tmp/rep/site';
+let DIR = REPO + '/site';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'phs1-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: REPO }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

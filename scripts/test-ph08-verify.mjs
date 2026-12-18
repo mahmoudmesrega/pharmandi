@@ -1,6 +1,7 @@
 // PH-08 end to end: verify-backup against a real dump, then against the same dump with one byte
 // changed. The source counts come from the Firestore emulator, so the whole CLI path runs.
 //   node /tmp/ph08.mjs
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
@@ -50,7 +51,7 @@ const SA = JSON.stringify({ client_email: 'backup@test.example', private_key: pr
 function run() {
   return new Promise(resolve => {
     const p = spawn('node', ['scripts/verify-backup.mjs'], {
-      cwd: '/tmp/rep',
+      cwd: REPO,
       env: { ...process.env, BACKUP_URL: `http://127.0.0.1:${RECV_PORT}`, FIREBASE_SA_KEY: SA, FIRESTORE_EMULATOR_HOST: `127.0.0.1:${FS_PORT}`, FIREBASE_PROJECT: PROJ },
     });
     let out = '';

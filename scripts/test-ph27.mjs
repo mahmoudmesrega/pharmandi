@@ -10,6 +10,7 @@
 // one, and reads the DOM for the banner. It runs twice: once against site/, once against a copy of
 // the page with the grace window taken out, which is the behaviour the finding describes - so the
 // case is proved to fail without the fix, not only to pass with it.
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
@@ -17,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+const DIR = process.env.PM_SITE_DIR || REPO + '/site';
 const PORT = 8237, OLD_PORT = 8238, DBG = 9537;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 

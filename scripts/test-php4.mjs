@@ -8,13 +8,14 @@
 //      account is used, so this measures the SDK boot, not the signed-in header itself)
 //   3. a cold data view: from a fresh page, open #apis and time it until the first supplier row is
 //      on screen - the number a deferral must not make worse
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
 const label = process.argv.includes('--label') ? process.argv[process.argv.indexOf('--label') + 1] : 'build';
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/dist';
+const DIR = process.env.PM_SITE_DIR || REPO + '/dist';
 const PORT = 8204, DBG = 9524;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

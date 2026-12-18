@@ -10,6 +10,7 @@
 //   - every window.X the source assigns is still assigned in the built page
 //   - the built page loads and walks four views with no console error
 //   - and it reports the byte and gzip difference it is paying for
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -19,7 +20,7 @@ import { gzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
-const ROOT = '/tmp/rep';
+const ROOT = REPO;
 execFileSync('node', [ROOT + '/scripts/build-site.mjs'], { stdio: 'inherit' });
 const src = readFileSync(ROOT + '/site/index.html', 'utf8');
 const built = readFileSync(ROOT + '/dist/index.html', 'utf8');
