@@ -2675,7 +2675,11 @@ html[lang="en"] #co-static .t-ar{display:none}
           <p style="margin:8px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">افتح الرسالة واضغط اللينك، وبعدها ارجع للصفحة دي وكمّل.</span><span class="t-en">Open it and press the link, then come back to this page and carry on.</span></p>
           <p style="margin:6px 0 0;font-size:12.4px;color:var(--ink-3)"><span class="t-ar">اللينك صالح لمدة ساعة. لو مفيش رسالة، بص في السبام أو استنى دقيقتين.</span><span class="t-en">The link is valid for an hour. If nothing arrives, check spam or give it a couple of minutes.</span></p>
           <p class="cp-msg" id="cp-s2-msg"></p>
-          <div class="cp-acts"><button type="button" class="btn" id="cp-verify"><span class="t-ar">ضغطت اللينك — كمّل</span><span class="t-en">I pressed it — carry on</span></button></div>
+          <!-- 18 Dec 2026: a claim is recorded only after the address is confirmed, and the counter it
+               raises is refused for an unverified account. Saying so here, with the resend beside it,
+               is what stops the claim button from failing with nothing on screen. -->
+          <p style="margin:10px 0 0;font-size:13px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الطلب بيتسجل بعد ما تتأكد من الإيميل. لو الرسالة مجتش، ابعت اللينك تاني.</span><span class="t-en">The claim is recorded once you confirm the address. If the message has not arrived, send the link again.</span></p>
+          <div class="cp-acts"><button type="button" class="btn" id="cp-verify"><span class="t-ar">ضغطت اللينك — كمّل</span><span class="t-en">I pressed it — carry on</span></button><button type="button" class="btn ghost" id="cp-resend"><span class="t-ar">ابعت لينك التحقق تاني</span><span class="t-en">Send the verification link again</span></button></div>
         </div>
         <aside class="cp-side">
           <h3><span class="t-ar">ليه التأكيد على إيميل الشركة</span><span class="t-en">Why the confirmation goes to the company address</span></h3>
@@ -2847,6 +2851,17 @@ html[lang="en"] #co-static .t-ar{display:none}
           else { setMsg('cp-s1-msg','الرسالة ما اتبعتتش. جرّب تاني.','bad'); }
           if(window.console&&console.warn) console.warn('claim send failed',err);
         });
+    });
+    /* 18 Dec 2026: the resend beside the verify button. It uses the page's own sender, so it goes out
+       from the same address and with the same link as the first message. */
+    var cpResend=$('cp-resend');
+    if(cpResend) cpResend.addEventListener('click', function(){
+      var ar=(typeof LANG!=='undefined' && LANG==='ar');
+      if(!(window.BE&&BE.resendVerification)){ setMsg('cp-s2-msg', ar?'الإرسال لسه مش متوصل. جرّب تاني بعد شوية.':'Sending is not connected yet. Try again in a moment.', 'bad'); return; }
+      var btn=this; btn.disabled=true;
+      setMsg('cp-s2-msg', ar?'بنبعت اللينك تاني...':'Sending the link again...', 'hint');
+      BE.resendVerification().then(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'بعتنا اللينك تاني على نفس الإيميل.':'We sent the link again to the same address.', 'hint'); })
+        .catch(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'ما قدرناش نبعت اللينك. جرّب تاني بعد شوية.':'We could not send the link. Try again in a moment.', 'bad'); });
     });
     $('cp-verify').addEventListener('click', function(){
       if(!(window.BE&&BE.claimConfirm)){ setMsg('cp-s2-msg','التأكيد لسه مش متوصل.','bad'); return; }
