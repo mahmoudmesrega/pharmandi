@@ -2911,6 +2911,10 @@ html[lang="en"] #co-static .t-ar{display:none}
 
   <script src="/js/p9.js" defer></script>
 <script src="/js/p10.js" defer></script>
+<script data-keep>/* 18 Dec 2026, finding F: if one script file fails to load, the page says so instead of half working in silence. */
+(function(){function say(){var n=document.getElementById('pm-notice');if(!n)return;n.textContent=(document.documentElement.lang==='en'?'Part of the page did not load. Reload to try again.':'جزء من الصفحة مش اتحمّل. حدّث الصفحة.');n.hidden=false;}
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')say();},true);})();
+</script>
 </body>
 
 </html>

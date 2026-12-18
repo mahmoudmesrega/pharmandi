@@ -33,6 +33,9 @@ let m;
 while ((m = inline.exec(source)) !== null) {
   const body = m[2];
   if (body.trim().length < 400) continue;
+  // 18 Dec 2026, finding F: a script marked data-keep stays inline. The load-failure guard has to run
+  // before the deferred files, and it cannot do that from a deferred file of its own.
+  if (/data-keep/.test(m[1] || '')) continue;
   // never minify a data block: JSON-LD is not JavaScript
   if (/type\s*=\s*["']?application\/(ld\+json|json)/i.test(m[1] || '')) continue;
   const out = await minify(body, { compress: true, mangle: true, format: { ascii_only: false } });
