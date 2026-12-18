@@ -130,6 +130,12 @@ async function tick(env, now = new Date()) {
   const retentionDays = Number(env.MISSING_RETENTION_DAYS || MISSING_RETENTION_DAYS);
   const retentionMs = retentionDays * 864e5;
   const purged = [];
+  // 18 Dec 2026: the ratio guard exempts mirrors under five objects, because there a real deletion and a
+  // broken listing look the same. This is the size-independent net under it: no single run may purge more
+  // than a fifth of what the mirror knows (at least one), so even a wrong answer cannot empty the mirror in
+  // one pass, and a genuine mass deletion still finishes over a few daily runs.
+  const purgeCap = Math.max(1, Math.ceil(knownCount * 0.2));
+  const deferred = [];
   for (const [key, entry] of Object.entries(state.objects)) {
     if (suspectListing) break;
     if (present.has(key)) continue;
@@ -140,12 +146,14 @@ async function tick(env, now = new Date()) {
     }
     const gone = Date.parse(at) - Date.parse(entry.missingSince);
     if (Number.isFinite(gone) && gone >= retentionMs) {
+      if (purged.length >= purgeCap) { deferred.push(key); continue; }
       await env.MIRROR.delete(`mirror/${key}`);
       state.totalBytes -= entry.size || 0;
       delete state.objects[key];
       purged.push(key);
     }
   }
+  if (deferred.length) report.deferredPurge = deferred;
   if (purged.length) {
     report.purged = purged;
     console.log(`purged ${purged.length} object(s) missing from the source for more than ${retentionDays} days`);
