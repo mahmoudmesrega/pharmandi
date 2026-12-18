@@ -32,6 +32,7 @@ function fakeBucket(seed = {}) {
       store.set(key, { value: text, size: text.length, etag: `etag-${text}`, httpMetadata: opts.httpMetadata });
       return { key, size: text.length };
     },
+    async delete(key) { store.delete(key); },
     keys: () => [...store.keys()].sort(),
   };
 }
@@ -113,4 +114,36 @@ test('the run report is recorded for later inspection', async () => {
 test('the Worker answers the internet with 404', async () => {
   const res = await worker.fetch();
   assert.equal(res.status, 404);
+});
+
+
+/* SEC-12 (18 Dec 2026 audit): a deleted file must not live in the mirror forever. The copy is kept for
+   the retention window so a mistake can be undone, then it is deleted with the source. */
+test('a copy is kept inside the retention window', async () => {
+  const source = fakeBucket({ 'cv/uid1/cv-a.pdf': 'cv-a' });
+  const mirror = fakeBucket({});
+  await worker.scheduled({}, env(source, mirror), {});
+  assert.ok(mirror.keys().includes('mirror/cv/uid1/cv-a.pdf'), 'the first run mirrors it');
+  // the candidate deletes it, five days ago
+  source.store.delete('cv/uid1/cv-a.pdf');
+  const state = JSON.parse(mirror.store.get('mirror/state.json').value);
+  state.objects['cv/uid1/cv-a.pdf'].missingSince = new Date(Date.now() - 5 * 864e5).toISOString();
+  mirror.store.set('mirror/state.json', { value: JSON.stringify(state), size: 1, etag: 'e', httpMetadata: {} });
+  await worker.scheduled({}, env(source, mirror), {});
+  assert.ok(mirror.keys().includes('mirror/cv/uid1/cv-a.pdf'), 'five days is still inside the window');
+});
+
+test('a copy is deleted once it has been missing for longer than the window', async () => {
+  const source = fakeBucket({ 'cv/uid1/cv-b.pdf': 'cv-b' });
+  const mirror = fakeBucket({});
+  await worker.scheduled({}, env(source, mirror), {});
+  source.store.delete('cv/uid1/cv-b.pdf');
+  const state = JSON.parse(mirror.store.get('mirror/state.json').value);
+  state.objects['cv/uid1/cv-b.pdf'].missingSince = new Date(Date.now() - 31 * 864e5).toISOString();
+  mirror.store.set('mirror/state.json', { value: JSON.stringify(state), size: 1, etag: 'e', httpMetadata: {} });
+  await worker.scheduled({}, env(source, mirror), {});
+  assert.equal(mirror.keys().includes('mirror/cv/uid1/cv-b.pdf'), false, 'the mirror copy is gone');
+  const after = JSON.parse(mirror.store.get('mirror/state.json').value);
+  assert.equal('cv/uid1/cv-b.pdf' in after.objects, false, 'and it is out of the state file');
+  assert.deepEqual(after.runs[0].purged, ['cv/uid1/cv-b.pdf']);
 });
