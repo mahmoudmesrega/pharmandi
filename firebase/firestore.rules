@@ -556,9 +556,7 @@ service cloud.firestore {
       return d.name is string
         && (!('verified' in d) || d.verified is bool)
         && (!('badge' in d) || d.badge in ['blue', 'yellow'])
-        && (!('approvedAt' in d) || d.approvedAt is int)
-        && (!('approvedBy' in d) || d.approvedBy is string)
-        && (!('approvedUid' in d) || d.approvedUid is string);
+        && (!('approvedAt' in d) || d.approvedAt is int);
     }
     // 16 Dec 2026, layer 1 of real editing. One document per company page, written only by the
     // company that has been approved for that page and by nobody else.
@@ -577,8 +575,8 @@ service cloud.firestore {
     function ownsCompanyPage(slug) {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && exists(/databases/$(database)/documents/companies/$(slug))
-        && get(/databases/$(database)/documents/companies/$(slug)).data.approvedUid == request.auth.uid;
+        && exists(/databases/$(database)/documents/companyOwners/$(slug))
+        && get(/databases/$(database)/documents/companyOwners/$(slug)).data.approvedUid == request.auth.uid;
     }
     function okProfile(d) {
       /* 16 Dec 2026: logo is the company's own mark, uploaded from the dashboard and stored under
@@ -649,12 +647,21 @@ service cloud.firestore {
     match /companies/{key} {
       allow read: if true;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy', 'approvedUid'])
+        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt'])
         && okCompanyDoc(request.resource.data);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'approvedBy', 'approvedUid'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt'])
         && okCompanyDoc(request.resource.data);
       allow delete: if isAdmin();
+    }
+
+    // 18 Dec 2026, finding D of the deep review: companies/{key} is world-readable, so anything on it
+    // is handed to every visitor - and it carried approvedUid, the account that owns the page, which
+    // is the discovery half of a claim attack. Rules cannot hide a field on a readable document, so
+    // the owner moves to its own document. The public page still reads the badge; only the admin reads
+    // this. The badge write puts both documents in one batch, and ownsCompanyPage reads this one.
+    match /companyOwners/{key} {
+      allow read, write: if isAdmin();
     }
 
     // ---- Subscriptions and CVs (deployed 2026-12-05) ----

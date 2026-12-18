@@ -30,7 +30,9 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
   await setDoc(doc(db, 'admins', ADM), { admin: true });
   await setDoc(doc(db, 'companies', S1), { name: 'Suspended Co', badge: 'yellow', approvedUid: SUS });
+  await setDoc(doc(db, 'companyOwners', S1), { approvedUid: SUS  });
   await setDoc(doc(db, 'companies', S2), { name: 'Approved Co', badge: 'yellow', approvedUid: OK });
+  await setDoc(doc(db, 'companyOwners', S2), { approvedUid: OK  });
   await setDoc(doc(db, 'accounts', SUS), { plan: 'premium', verified: true, suspended: true });
   await setDoc(doc(db, 'accounts', OK), { plan: 'premium', verified: true });
   await setDoc(doc(db, 'companyCards', SUS), { name: 'Suspended Co', claimCompany: S1, contactEmail: 'a@suspended-co.com', claimState: 'approved' });

@@ -9193,9 +9193,16 @@ async function pmBootFB(){
     // always meant to write would have been refused and taken the batch with it. The action exists now
     // and the row is written in the same batch as the deletion, carrying what the CV was before it went.
     // A candidate removing their own CV does not write the row: that action stays admin-only in the rules.
-    deleteCv:async function(id,opts){ var audit=!!(opts&&opts.audit); var was='';
-      if(audit){ try{ var d=await fs.getDoc(fs.doc(db,'cvs',id)); was=d.exists()?String(d.data().status||''):''; }catch(e){} }
+    /* 18 Dec 2026, finding I: the rule accepts a decrement only when the same batch deletes a CV the
+       caller owns and names it on the private half, so the deletion and the counter move together. Read
+       the CV first: its qualification and owner are what the rule proves against. If either is missing
+       the counter is left alone rather than guessed at. */
+    deleteCv:async function(id,opts){ var audit=!!(opts&&opts.audit); var was='', qual='';
+      try{ var d=await fs.getDoc(fs.doc(db,'cvs',id));
+        if(d.exists()){ var v=d.data()||{}; was=String(v.status||''); qual=String(v.qual||''); } }catch(e){ pmWarn('reading the CV before deleting it',e); }
       var b=fs.writeBatch(db); b.delete(fs.doc(db,'cvs',id)); b.delete(fs.doc(db,'cvs_private',id));
+      if(qual) b.set(fs.doc(db,'cv_stats',qual),{n:fs.increment(-1)},{merge:true});
+      if(qual) b.set(fs.doc(db,'cv_stats_private',qual),{via:String(id)},{merge:true});
       if(audit) BE.auditAppend(b,'cv.delete',id,was,'deleted');
       await b.commit(); },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
@@ -9393,9 +9400,11 @@ async function pmBootFB(){
        not there, the first card that names this company. Without it he would seal a company and it
        would lose both the CVs and the page it just got. Taking the gold back off never removes it. */
     setBadge:async function(key,name,tier){
-      var patch={name:name,badge:tier};
+      /* 18 Dec 2026, finding D: the account that owns the page lives on companyOwners/{key}, which only
+         the admin can read, so a visitor reading the public badge no longer learns a uid. */
+      var patch={name:name,badge:tier}, owner=null;
       try{
-        var snap=await fs.getDoc(fs.doc(db,'companies',key));
+        var snap=await fs.getDoc(fs.doc(db,'companyOwners',key));
         var hasUid=!!(snap.exists() && String(((snap.data()||{}).approvedUid)||''));
         if(!hasUid && tier==='yellow'){
           var uid='';
@@ -9405,10 +9414,11 @@ async function pmBootFB(){
             var q2=await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('claimCompany','==',key),fs.limit(1)));
             if(!q2.empty){ uid=q2.docs[0].id; }
           }
-          if(uid){ patch.approvedUid=String(uid); patch.approvedAt=Date.now(); patch.approvedBy=(auth.currentUser&&auth.currentUser.uid)||''; }
+          if(uid){ owner={approvedUid:String(uid),approvedAt:Date.now(),approvedBy:(auth.currentUser&&auth.currentUser.uid)||''}; }
         }
       }catch(e){ pmSayErr('finding the account behind the badge',e,'الشارة اتسجلت من غير حساب صاحبها. راجع الشركة.','The badge was saved without the account that owns it. Check the company.'); }
       var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),patch,{merge:true});
+      if(owner) b.set(fs.doc(db,'companyOwners',key),owner,{merge:true});
       BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit();
     },
     /* 16 Dec 2026: approving a claim is its own admin action, with no badge attached. The owner's
@@ -9475,8 +9485,10 @@ async function pmBootFB(){
       /* 17 Dec 2026, his rule: approval and the blue seal are one action. Approving a claim writes the
          approval and the blue badge in the same commit, so a company he approved is never left
          approved and unsealed. The gold badge is untouched here and stays his alone. */
-      b.set(fs.doc(db,'companies',key),{name:name,approvedAt:Date.now(),approvedBy:(auth.currentUser&&auth.currentUser.uid)||'',
-        approvedUid:String(claimantUid||''),badge:'blue'},{merge:true});
+      b.set(fs.doc(db,'companies',key),{name:name,approvedAt:Date.now(),badge:'blue'},{merge:true});
+      /* the owner of the page, on the document only the admin can read */
+      b.set(fs.doc(db,'companyOwners',key),{approvedUid:String(claimantUid||''),approvedAt:Date.now(),
+        approvedBy:(auth.currentUser&&auth.currentUser.uid)||''},{merge:true});
       /* and the claim leaves the queue in the same commit, so an approved company is not left sitting
          in front of him as if it were still waiting */
       b.set(fs.doc(db,'companyCards',String(claimantUid)),{claimState:'approved'},{merge:true});
