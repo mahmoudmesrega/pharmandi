@@ -6,7 +6,7 @@
 // The renderer is Python, so this step runs it; porting it would mean two renderers to keep in step.
 //
 // A block with no sourced data is left out by the template itself. Nothing here fills a gap.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -120,7 +120,9 @@ export async function buildCompanyPages(root, outDir) {
   const shipped = new Set(existsSync(companiesDir)
     ? readdirSync(companiesDir).map((x) => 'companies/' + x)
     : []);
-  const work = join(tmpdir(), 'pharmandi-company-pages-' + process.pid);
+  // 18 Dec 2026 (CodeQL insecure-temporary-file): mkdtemp makes a unique directory with mode 0700,
+  // where a name built from the pid could be predicted and pre-created by another process.
+  const work = mkdtempSync(join(tmpdir(), 'pharmandi-company-pages-'));
   const recTmp = join(work, 'records');
   const outTmp = join(work, 'pages');
   rmSync(work, { recursive: true, force: true });
