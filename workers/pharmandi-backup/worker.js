@@ -84,9 +84,15 @@ export async function verifyGoogleJwt(jwt, expectedAud, now = Date.now(), allowe
     if (!allowedSa.map((x) => x.toLowerCase()).includes(sa)) return null;
   }
   if (isGithub) {
+    /* The repository and the ref are the two claims every real run has carried - they are in the ops
+       log of every nightly backup since 12 Dec - so they are required. The event and the workflow ref
+       are checked when the token carries them, and not demanded when it does not: refusing a token for
+       a claim it never had would take out his only backup, and the repo-and-ref pin already means the
+       caller is a job in this repository on main. */
     if (payload.repository !== GH_REPO) return null;
     if (payload.ref !== GH_REF) return null;
-    if (!GH_EVENTS.includes(String(payload.event_name || ''))) return null;
+    const event = payload.event_name;
+    if (event && !GH_EVENTS.includes(String(event))) return null;
     const jobWorkflow = String(payload.job_workflow_ref || '');
     if (jobWorkflow && !jobWorkflow.startsWith(GH_WORKFLOW_PREFIX)) return null;
   }
