@@ -225,7 +225,11 @@ def main():
         r = json.load(open(os.path.join(a.records, f), encoding='utf-8'))
         idx.append({'s': r['slug'], 'a': r.get('name_ar') or r.get('name_en') or '',
                     'e': r.get('name_en') or ''})
-    B.CO_INDEX = json.dumps(idx, ensure_ascii=False)
+    # 18 Dec 2026: the index sits inside <script type="application/json">, so a company name containing a
+    # closing tag would end the block early and the rest of the name would be read as markup. The three
+    # characters that can do that are written as JSON escapes, which parse back to the same text.
+    B.CO_INDEX = (json.dumps(idx, ensure_ascii=False)
+                  .replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026'))
     report = []
     for f in sorted(os.listdir(a.records)):
         if not f.endswith('.json'):
