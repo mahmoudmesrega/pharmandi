@@ -8558,7 +8558,16 @@ function bellItems(){
      bell can say which CV, whose, and when without reading anything else. */
   (ownerLast.cvs||[]).forEach(function(x){
     var parts=String(x.before||'').split(' · ');
-    out.push({ts:auditTs(x),isNew:auditTs(x)>seen,type:auditLabel('cv.delete'),who:parts.slice(2).join(' · ')||t('bell_anon'),what:parts.slice(0,2).join(' · ')});
+    var st=parts[0]||'', qual=parts[1]||'', who=parts.slice(2).join(' · ');
+    /* 18 Dec 2026: the row stores what the record held - the status and the qualification code - and the
+       bell shows the site's own words for them, in the language the admin is reading. The qualification is
+       one of the six the CV page lists, so it has a label; a record carrying anything else keeps its own
+       text rather than being blanked. */
+    var stLabel=t('cv_badge_'+st); if(!stLabel||stLabel==='cv_badge_'+st) stLabel=st;
+    var qLabel=qual, ar=(document.documentElement.lang==='ar');
+    (typeof CVSTATS!=='undefined'?CVSTATS:[]).forEach(function(q){ if(q&&q.v===qual) qLabel=(ar?q.ar:q.en); });
+    out.push({ts:auditTs(x),isNew:auditTs(x)>seen,type:auditLabel('cv.delete'),who:who||t('bell_anon'),
+      what:[stLabel,qLabel].filter(Boolean).join(' · ')});
   });
   out.sort(function(a,b){ return (b.isNew-a.isNew) || (b.ts-a.ts); });
   return out;
