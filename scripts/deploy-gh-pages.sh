@@ -14,9 +14,22 @@ if [ -z "$PAGE" ] || [ ! -f "$PAGE" ]; then
   echo "usage: GH_PAT=... $0 <page.html> [commit message]" >&2
   exit 2
 fi
-if [ -z "$GH_PAT" ]; then
-  echo "GH_PAT is not set; refusing to push" >&2
-  exit 2
+# 18 Dec 2026: the owner has no personal access token and will not mint one. A repository deploy key
+# with write access does the same job over SSH, so the script takes either: GH_PAT as before, or
+# GH_SSH_KEY pointing at a private key. The key is used only through GIT_SSH_COMMAND and never echoed.
+if [ -n "$GH_SSH_KEY" ]; then
+  if [ ! -f "$GH_SSH_KEY" ]; then
+    echo "GH_SSH_KEY is set but no such key file exists; refusing to push" >&2
+    exit 2
+  fi
+  export GIT_SSH_COMMAND="ssh -i $GH_SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+  PUSH_URL="git@github.com:mahmoudmesrega/pharmandi.git"
+else
+  if [ -z "$GH_PAT" ]; then
+    echo "GH_PAT is not set; refusing to push" >&2
+    exit 2
+  fi
+  PUSH_URL="https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git"
 fi
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -113,22 +126,22 @@ if [ -n "$SHIPPED_CO" ]; then git add -- $SHIPPED_CO; fi
 if [ -n "$SHIPPED_JS" ]; then git add -- $SHIPPED_JS; fi
 git -c user.name=pharmandi-bot -c user.email=bot@pharmandi.com commit -q -m "$MSG"
 git log --oneline -1
-git push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" HEAD:gh-pages
+git push "$PUSH_URL" HEAD:gh-pages
 
 # 17 Dec 2026, his rule: a deploy moves main with it. gh-pages had run four days ahead of main, so
 # everything deployed since 13 Dec sat outside the CI and the CodeQL that run on main. The same
 # commit that is now served goes to main, and then this checks that main really holds it: if it does
 # not, the deploy fails loudly instead of leaving the two apart again.
 SOURCE_SHA="$(git -C "$REPO_ROOT" rev-parse HEAD)"
-if ! git -C "$REPO_ROOT" push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" "$SOURCE_SHA:main"; then
+if ! git -C "$REPO_ROOT" push "$PUSH_URL" "$SOURCE_SHA:main"; then
   echo "DEPLOY FAILED: the page is on gh-pages, but main could not be moved to $SOURCE_SHA" >&2
   exit 6
 fi
 # 17 Dec 2026: main is protected - changes come through a pull request and five status checks - so a
 # merge makes main a different commit from the source it deploys. The test is therefore that main
 # CONTAINS the deployed source, not that it equals it: main may not be behind what is served.
-REMOTE_MAIN="$(git -C "$REPO_ROOT" ls-remote "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" refs/heads/main | awk '{print $1}')"
-git -C "$REPO_ROOT" fetch -q "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" main 2>/dev/null || true
+REMOTE_MAIN="$(git -C "$REPO_ROOT" ls-remote "$PUSH_URL" refs/heads/main | awk '{print $1}')"
+git -C "$REPO_ROOT" fetch -q "$PUSH_URL" main 2>/dev/null || true
 if ! git -C "$REPO_ROOT" merge-base --is-ancestor "$SOURCE_SHA" FETCH_HEAD 2>/dev/null; then
   echo "DEPLOY FAILED: main ($REMOTE_MAIN) does not contain the deployed source $SOURCE_SHA" >&2
   exit 6
