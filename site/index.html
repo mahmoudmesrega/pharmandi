@@ -7071,7 +7071,7 @@ function cvRemove(btn){
        instead of leaving a record behind with nothing behind it, or a file behind with no record. */
     deleteCvFile(cvFileUrl(c.cvUrl||'')).then(function(ok){
       if(!ok){ renderCvs(); pmSay(t('cv_remove_file_failed')); return null; }
-      return BE.deleteCv(c.id).then(function(){ cvLoad(); });
+      return BE.deleteCv(c.id,{audit:true,note:(auth.currentUser&&auth.currentUser.email)||''}).then(function(){ cvLoad(); });
     }).catch(function(){ renderCvs(); });
     return;
   }
@@ -8295,26 +8295,31 @@ function updateJobGate(){
 /* PH-40 (12 Dec 2026): the demo passcode is gone. Owner mode now comes only from BE.isAdmin(uid),
    which asks Firestore for admins/{uid}, so nothing in the page can grant it to itself. */
 var ownerMode=false;
-var ownerNew={apps:0,reqs:0,cos:0}, ownerLast={apps:[],reqs:[]};
+var ownerNew={apps:0,reqs:0,cos:0,cvs:0}, ownerLast={apps:[],reqs:[],cvs:[]};
+function auditTs(x){ if(!x) return 0; var a=x.at; if(typeof a==='number') return a; if(a&&a.seconds) return a.seconds*1000; if(a&&a.toMillis) return a.toMillis(); return 0; }
 function ownerSeenTs(){ return lsGet('pm_owner_seen',0)||0; }
 function ownerCount(){
   if(!ownerMode||!BE) return;
-  Promise.all([BE.listAll('applications'),BE.listAll('requests')]).then(function(r){
+  var trail=(BE.auditPage?BE.auditPage(null,40).then(function(x){ return (x&&x.rows)||[]; }).catch(function(){ return []; }):Promise.resolve([]));
+  Promise.all([BE.listAll('applications'),BE.listAll('requests'),trail]).then(function(r){
     var seen=ownerSeenTs();
     ownerLast.apps=r[0]; ownerLast.reqs=r[1];
     ownerNew.apps=r[0].filter(function(x){ return (x.ts||0)>seen; }).length;
     ownerNew.reqs=r[1].filter(function(x){ return (x.ts||0)>seen; }).length;
+    ownerLast.cvs=(r[2]||[]).filter(function(x){ return x&&x.action==='cv.delete'; });
+    ownerNew.cvs=ownerLast.cvs.filter(function(x){ return auditTs(x)>seen; }).length;
     if(typeof refreshNewCompanies==='function') refreshNewCompanies();
     updateBell(); var bm=document.getElementById('bell-menu'); if(bm&&bm.classList.contains('open')) renderBellMenu();
   }).catch(function(){});
 }
 function ownerMarkSeen(){
   var mx=ownerSeenTs(); ownerLast.apps.concat(ownerLast.reqs).forEach(function(x){ if((x.ts||0)>mx) mx=x.ts; });
-  lsSet('pm_owner_seen',mx); ownerNew.apps=0; ownerNew.reqs=0; updateBell();
+  (ownerLast.cvs||[]).forEach(function(x){ var t=auditTs(x); if(t>mx) mx=t; });
+  lsSet('pm_owner_seen',mx); ownerNew.apps=0; ownerNew.reqs=0; ownerNew.cvs=0; updateBell();
 }
 setInterval(ownerCount,60000);
 function updateBell(){
-  var n=userAds.filter(function(a){ return a.status==='pending'; }).length + (ownerNew.apps||0) + (ownerNew.reqs||0) + (ownerNew.cos||0);
+  var n=userAds.filter(function(a){ return a.status==='pending'; }).length + (ownerNew.apps||0) + (ownerNew.reqs||0) + (ownerNew.cos||0) + (ownerNew.cvs||0);
   var b=document.getElementById('owner-bell'); if(!b) return;
   document.getElementById('bell-n').textContent=n; b.classList.toggle('zero', n===0);
 }
@@ -8548,6 +8553,12 @@ function bellItems(){
   (ownerLast.reqs||[]).forEach(function(x){
     var n=(x.items||[]).length;
     out.push({ts:x.ts||0,isNew:(x.ts||0)>seen,type:t('bell_t_req'),who:x.requesterName||x.requesterEmail||t('bell_anon'),what:(x.items||[]).slice(0,2).join(', ')+(n>2?' +'+(n-2):'')});
+  });
+  /* 18 Dec 2026: a CV its owner removed. The trail row carries status · qualification · address, so the
+     bell can say which CV, whose, and when without reading anything else. */
+  (ownerLast.cvs||[]).forEach(function(x){
+    var parts=String(x.before||'').split(' · ');
+    out.push({ts:auditTs(x),isNew:auditTs(x)>seen,type:auditLabel('cv.delete'),who:parts.slice(2).join(' · ')||t('bell_anon'),what:parts.slice(0,2).join(' · ')});
   });
   out.sort(function(a,b){ return (b.isNew-a.isNew) || (b.ts-a.ts); });
   return out;
@@ -9309,6 +9320,10 @@ async function pmBootFB(){
     deleteCv:async function(id,opts){ var audit=!!(opts&&opts.audit); var was='', qual='';
       try{ var d=await fs.getDoc(fs.doc(db,'cvs',id));
         if(d.exists()){ var v=d.data()||{}; was=String(v.status||''); qual=String(v.qual||''); } }catch(e){ pmWarn('reading the CV before deleting it',e); }
+      /* 18 Dec 2026, his decision: the owner removes a CV with no approval step, and the admin is told.
+         When the page asks for it, the trail row carries the three things the bell shows: the status the
+         CV had, the qualification it was filed under, and the address of the account that removed it. */
+      if(opts&&opts.note) was=[was||'—', qual||'—', String(opts.note||'')].join(' · ');
       var b=fs.writeBatch(db); b.delete(fs.doc(db,'cvs',id)); b.delete(fs.doc(db,'cvs_private',id));
       if(qual) b.set(fs.doc(db,'cv_stats',qual),{n:fs.increment(-1)},{merge:true});
       if(qual) b.set(fs.doc(db,'cv_stats_private',qual),{via:String(id)},{merge:true});
