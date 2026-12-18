@@ -30,10 +30,14 @@ jobs:
           echo "checked $checked files"
 
   build-parity:
-    name: Build matches the served artifact
+    name: Build matches what is served
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the served branch
+        run: git fetch origin gh-pages:refs/remotes/origin/gh-pages
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -43,8 +47,12 @@ jobs:
         run: npm install --no-save --no-audit --no-fund terser@5.51.4
       # The page GitHub Pages serves is artifacts/gh-pages/index.html. If a rebuild from site/ no
       # longer produces those exact bytes, the source tree has drifted from production and this fails.
-      - name: Build site/ and compare with artifacts/gh-pages
-        run: node scripts/check-build-parity.mjs
+      # FE-13 (18 Dec 2026 audit): the comparison is against the gh-pages branch, not a committed
+      # snapshot that had fallen 165 files behind. On main this blocks - main must build exactly what
+      # is served. On a pull request it reports, because a PR is allowed to change the page before it
+      # is deployed.
+      - name: Build site/ and compare with what is served
+        run: node scripts/check-build-parity.mjs ${{ github.event_name == 'pull_request' && '--report-only' || '' }}
 
   rules:
     name: Firestore rules compile
