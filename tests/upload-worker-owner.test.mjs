@@ -4,13 +4,15 @@
 //   node --test tests/upload-worker-owner.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 // the Worker only exports its fetch handler, so the two predicates are exported from a copy
 const src = readFileSync(new URL('../workers/pharmandi-upload/worker.js', import.meta.url), 'utf8');
-const copy = join(tmpdir(), 'worker-owner-' + process.pid + '.mjs');
+// 18 Dec 2026 (CodeQL insecure-temporary-file): mkdtemp makes a directory only this process can use, where a
+// name built from the pid can be predicted and pre-created by another process on the same machine.
+const copy = join(mkdtempSync(join(tmpdir(), 'worker-owner-')), 'worker-owner.mjs');
 writeFileSync(copy, src + '\nexport { goldSealed, cvReader, fieldStr };\n');
 const w = await import(copy);
 

@@ -38,13 +38,14 @@ await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
-let id = 0; const pend = {}; let reqs = [];
+let id = 0; const pend = new Map(); let reqs = [];
 ws.onmessage = e => {
   const m = JSON.parse(e.data);
-  if (m.id && pend[m.id]) { pend[m.id](m.result); delete pend[m.id]; return; }
+  const k = Number(m && m.id);
+  if (Number.isInteger(k) && pend.has(k)) { pend.get(k)(m.result); pend.delete(k); return; }
   if (m.method === 'Network.requestWillBeSent' && /pack\.js/.test(m.params.request.url)) reqs.push(m.params.request.url.split('/').pop());
 };
-const send = (m, p = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+const send = (m, p = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
 const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r && r.exceptionDetails) return 'EXC:' + String((r.exceptionDetails.exception || {}).description || '').slice(0, 300); return r.result && r.result.value; };
 await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
 const URL = `http://127.0.0.1:${PORT}/index.html`;

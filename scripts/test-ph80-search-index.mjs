@@ -18,8 +18,9 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
+import { confinePath } from './lib/confine-path.mjs';
 
-const DIR = resolve(process.env.PM_SITE_DIR || 'dist');
+const DIR = confinePath(process.env.PM_SITE_DIR, 'dist');
 const PORT = Number(process.env.PM_PAGE_PORT || 8281);
 const DBG = Number(process.env.PM_PAGE_DEBUG || 9611);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
