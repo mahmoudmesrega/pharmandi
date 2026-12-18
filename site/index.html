@@ -9346,8 +9346,8 @@ async function pmBootFB(){
       /* 13 Dec 2026, his ownership rule: a company account's ad is tied to its own card. The card id is
          the account uid, so the tie is the uid itself, and the name on the ad is the card's name, not
          whatever was typed into the box. An account with no card posts exactly as before. */
-      var cardName='';
-      try{ var cd=await fs.getDoc(fs.doc(db,'companyCards',uid)); if(cd.exists()) cardName=String(cd.data().name||'').trim().slice(0,100); }catch(e){}
+      var cardName='', cardSlug='';
+      try{ var cd=await fs.getDoc(fs.doc(db,'companyCards',uid)); if(cd.exists()){ cardName=String(cd.data().name||'').trim().slice(0,100); cardSlug=String(cd.data().claimCompany||'').trim().slice(0,120); } }catch(e){}
       if(cardName){ ad.companyUid=uid; company=cardName; }
       if(!company){
         var pd=await fs.getDoc(fs.doc(db,'users',uid));
@@ -9360,7 +9360,9 @@ async function pmBootFB(){
       // The counter is keyed on the account alone and is read first, because the client has to know
       // whether the window rolled over: count 1 when it did, previous + 1 when it did not.
       var dayStart=fs.Timestamp.fromMillis(Date.UTC(parseInt(day.slice(0,4),10),parseInt(day.slice(5,7),10)-1,parseInt(day.slice(8,10),10)));
-      ad.company=company; ad.companyKey=company.toLowerCase(); ad.day=day; ad.dayStart=dayStart; ad.ts=fs.serverTimestamp();
+      /* 18 Dec 2026, audit SEC-10: the badge and the owner row are keyed by slug, so the ad carries the
+         card's own slug and the rules look the company up by it instead of by the lowercased name. */
+      ad.company=company; ad.companyKey=company.toLowerCase(); if(cardSlug) ad.companySlug=cardSlug; ad.day=day; ad.dayStart=dayStart; ad.ts=fs.serverTimestamp();
       var dayRef=fs.doc(db,'counters','adDay_'+uid), dayPrev=null;
       try{ var ds=await fs.getDoc(dayRef); if(ds.exists()) dayPrev=ds.data(); }catch(e){ dayPrev=null; }
       var sameWindow=!!(dayPrev&&dayPrev.dayStart&&dayPrev.dayStart.toMillis&&dayPrev.dayStart.toMillis()===dayStart.toMillis());
