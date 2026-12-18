@@ -3493,15 +3493,23 @@ html[lang="en"] #co-static .t-ar{display:none}
 </script>
 <script>
 
-/* 18 Dec 2026: a claim change now costs one unit of a counter that lives on the card itself, so the
-   change and the count are one atomic write. Five claim changes a day, per account. */
+/* 18 Dec 2026: a claim change costs one unit of a daily counter, the same pattern the applications,
+   requests, CVs and plan requests use. The card stamps the UTC midnight of its window in dayStart and
+   the counter is raised in the same batch, so the rules can prove the increment and the window, and
+   two parallel claims cannot both pass. Five claim changes a day, per account. */
 async function pmClaimWrite(ref,data,uid){
+  var now=Date.now(); var ms=now-(now%86400000);
   var snap=await fs.getDoc(ref);
-  var was=(snap.exists()&&snap.data()&&snap.data().claimCount)||0;
-  data.claimCount=was+1;
-  if(snap.exists()) delete data.ts;   /* the creation stamp is written once and never updated */
-  else data.ts=data.ts||Date.now();
-  await fs.setDoc(ref,data,{merge:true});
+  var prevDay=(snap.exists()&&snap.data()&&snap.data().dayStart&&snap.data().dayStart.toMillis)?snap.data().dayStart.toMillis():null;
+  var cref=fs.doc(db,'counters','claimDay_'+uid);
+  var csnap=await fs.getDoc(cref);
+  var next=(prevDay===ms&&csnap.exists()&&csnap.data())?((csnap.data().count||0)+1):1;
+  data.dayStart=fs.Timestamp.fromMillis(ms);
+  if(snap.exists()) delete data.ts; else data.ts=Date.now();
+  var b=fs.writeBatch(db);
+  b.set(cref,{count:next,dayStart:data.dayStart},{merge:true});
+  b.set(ref,data,{merge:true});
+  await b.commit();
 }
 /* ================= DATA ================= */
 var COUNTRIES = [

@@ -8,7 +8,7 @@
 //     --config firebase.json "node claim-free-domain-test.mjs"
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, setDoc, writeBatch, Timestamp } from 'firebase/firestore';
 
 const RULES = readFileSync(process.env.RULES_FILE || 'firestore.rules', 'utf8');
 const env = await initializeTestEnvironment({
@@ -49,10 +49,18 @@ await expect('FD-3', 'an outlook account creating a claim is refused by the rule
 await expect('FD-4', 'a gmail account adding a claim to an existing card is refused', 'DENY',
   () => setDoc(doc(as('uid-existing-gmail', 'sam@gmail.com'), 'companyCards', 'uid-existing-gmail'), claim('sam@gmail.com'), { merge: true }));
 // 4. a work address still claims
-// 18 Dec 2026: a claim now carries its own counter, raised by one per claim change, so a normal claim
-// writes claimCount as well. The domain rule is what this case is about.
+// 18 Dec 2026: a claim now costs one unit of the daily counter and stamps its window, so a normal claim
+// writes the counter in the same batch, exactly as the page does. The domain rule is what this case is
+// about; the cap has its own suite.
 await expect('FD-5', 'a work address creating a claim is allowed', 'ALLOW',
-  () => setDoc(doc(as('uid-work', 'sam@distributor-pharma.com'), 'companyCards', 'uid-work'), { ...claim('sam@distributor-pharma.com'), claimCount: 1 }));
+  async () => {
+    const db5 = as('uid-work', 'sam@distributor-pharma.com');
+    const ms = Date.now() - (Date.now() % 86400000);
+    const b = writeBatch(db5);
+    b.set(doc(db5, 'counters', 'claimDay_uid-work'), { count: 1, dayStart: Timestamp.fromMillis(ms) }, { merge: true });
+    b.set(doc(db5, 'companyCards', 'uid-work'), { ...claim('sam@distributor-pharma.com'), dayStart: Timestamp.fromMillis(ms) });
+    await b.commit();
+  });
 // 5. a card that is not a claim is still writable from a free address
 await expect('FD-6', 'a gmail account writing a card with no claim is still allowed', 'ALLOW',
   () => setDoc(doc(as('uid-gmail-2', 'someone@gmail.com'), 'companyCards', 'uid-gmail-2'), { name: 'Plain Card', ts: 2 }));

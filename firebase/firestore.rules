@@ -289,14 +289,24 @@ service cloud.firestore {
         && getAfter(p).data.get('count', 0) <= cap;
     }
     // 18 Dec 2026: a company card can carry a claim, and one account could walk its claim from
-    // company to company all day and fill the queue with pending claims. The card now carries its own
-    // claim counter: every claim change must raise it by exactly one, and it stops at five. The count
-    // lives on the record itself, so the change and the count are one atomic write and two parallel
-    // claims cannot both pass.
-    function claimCountOk(d, prev) {
-      let now = d.get('claimCount', 0);
-      let was = prev == null ? 0 : prev.get('claimCount', 0);
-      return now is int && now == was + 1 && now <= 5;
+    // company to company all day and fill the queue with pending claims. Claims are capped at five a
+    // day on the same pattern as applications, requests, CVs and plan requests: the card stamps the
+    // UTC midnight of its window in dayStart, the same batch raises counters/claimDay_<uid>, the
+    // window is proved against the server clock, and the count resets when the window rolls over. Two
+    // parallel claims cannot both pass: both would have to take the counter from the same value to the
+    // same next value.
+    function claimDayOk(d) {
+      let p = /databases/$(database)/documents/counters/$(('claimDay_' + request.auth.uid));
+      let same = exists(p) && get(p).data.get('dayStart', d.dayStart) == d.dayStart;
+      return getAfter(p).data.keys().hasOnly(['count','dayStart'])
+        && getAfter(p).data.dayStart == d.dayStart
+        && d.dayStart is timestamp
+        && d.dayStart.toMillis() % 86400000 == 0
+        && request.time >= d.dayStart
+        && request.time < d.dayStart + duration.value(24, 'h')
+        && ((same && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1)
+            || (!same && getAfter(p).data.get('count', 0) == 1))
+        && getAfter(p).data.get('count', 0) <= 5;
     }
     // PHM-042 (9 Dec 2026): the daily cap used to trust a date string the poster chose, so a
     // future date bought a fresh bucket. The window is now proved against the server clock: the ad
@@ -353,13 +363,17 @@ service cloud.firestore {
       // PHM-042: an account may read its own daily ad counter, because the client has to
       // know whether the window has rolled over before it writes the next count. That is
       // one document: its own ad count for the current window, nothing else in counters.
-      allow read: if isAdmin() || cid == ('adDay_' + request.auth.uid);
+      allow read: if isAdmin() || cid == ('adDay_' + request.auth.uid) || cid == ('claimDay_' + request.auth.uid);
       allow create: if verifiedUser() && (
         (cid == 'pendingGlobal'
           && request.resource.data.keys().hasOnly(['count','ad'])
           && request.resource.data.count == 1
           && pendAdIncOk(request.resource.data.ad))
         || (ownAdDay(cid)
+          && request.resource.data.keys().hasOnly(['count','dayStart'])
+          && request.resource.data.count == 1
+          && request.resource.data.dayStart is timestamp)
+        || (cid == ('claimDay_' + request.auth.uid)
           && request.resource.data.keys().hasOnly(['count','dayStart'])
           && request.resource.data.count == 1
           && request.resource.data.dayStart is timestamp)
@@ -390,6 +404,15 @@ service cloud.firestore {
               || (resource.data.get('dayStart', request.resource.data.dayStart) != request.resource.data.dayStart
                 && request.resource.data.count == 1))
           && request.resource.data.count <= 20)
+        || (cid == ('claimDay_' + request.auth.uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','dayStart'])
+          && request.resource.data.keys().hasOnly(['count','dayStart'])
+          && request.resource.data.dayStart is timestamp
+          && ((resource.data.get('dayStart', request.resource.data.dayStart) == request.resource.data.dayStart
+                && request.resource.data.count == resource.data.count + 1)
+              || (resource.data.get('dayStart', request.resource.data.dayStart) != request.resource.data.dayStart
+                && request.resource.data.count == 1))
+          && request.resource.data.count <= 5)
         || (ownLastAd(cid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts'])
           && request.resource.data.ts == request.time)
@@ -726,12 +749,28 @@ service cloud.firestore {
               'gmx.com','mail.com','yandex.com','zoho.com']
         .hasAny([request.auth.token.email.split('@')[1].lower()]);
     }
-    function okClaim(d) {
-      return (!('claimCompany' in d) || (d.claimCompany is string && d.claimCompany.size() <= 120
-              && !freeMailDomain()))
+    // PH-55 (18 Dec 2026): the free-mail test used to run against the whole card on every self
+    // update, so a company whose account email is a free mailbox and whose card already carries a
+    // claim could not change anything on it - not even its city. Shape and contact address are checked
+    // on every write; the domain only when a claim field actually changes.
+    function claimShapeOk(d) {
+      return (!('claimCompany' in d) || (d.claimCompany is string && d.claimCompany.size() <= 120))
         && (!('contactEmail' in d) || (d.contactEmail is string && d.contactEmail.size() <= 120
               && d.contactEmail == request.auth.token.email))
-        && (!('claimState' in d) || (d.claimState == 'pending' && !freeMailDomain()));
+        && (!('claimState' in d) || d.claimState == 'pending' || d.claimState == '');
+    }
+    function claimCleared(d) {
+      return d.get('claimCompany', '') == '' && d.get('claimState', '') == '';
+    }
+    function okClaim(d) {
+      return claimShapeOk(d)
+        && (!('claimCompany' in d) || !freeMailDomain())
+        && (!('claimState' in d) || !freeMailDomain());
+    }
+    function okClaimUpdate(d, prev) {
+      let changed = d.get('claimCompany', '') != prev.get('claimCompany', '')
+        || d.get('claimState', '') != prev.get('claimState', '');
+      return claimShapeOk(d) && (!changed || !freeMailDomain() || claimCleared(d));
     }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the
@@ -747,18 +786,20 @@ service cloud.firestore {
       // that was admin-only before is admitted here: listed, plan, verified and the /companies seal
       // are still refused for the card's own owner.
       allow create: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','claimCount'])
+        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
         && okCard(request.resource.data)
         && okClaim(request.resource.data)
         && (request.resource.data.get('claimCompany', '') == ''
-              ? !('claimCount' in request.resource.data)
-              : claimCountOk(request.resource.data, null));
+              ? !('dayStart' in request.resource.data)
+              : claimDayOk(request.resource.data));
       allow update: if isSelf(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','claimCount'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
         && okCard(request.resource.data)
-        && okClaim(request.resource.data)
-        && (request.resource.data.get('claimCompany', '') == resource.data.get('claimCompany', '')
-              || claimCountOk(request.resource.data, resource.data));
+        && okClaimUpdate(request.resource.data, resource.data)
+        && ((request.resource.data.get('claimCompany', '') == resource.data.get('claimCompany', '')
+              && request.resource.data.get('claimState', '') == resource.data.get('claimState', ''))
+              || claimCleared(request.resource.data)
+              || claimDayOk(request.resource.data));
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plan'])
         && request.resource.data.plan in ['free','basic','premium','plus'];
