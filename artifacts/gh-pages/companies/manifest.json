@@ -202,11 +202,7 @@
   }
  },
  "chemipharm": {
-  "logo": {
-   "file": "companies/chemipharm-logo.webp",
-   "src": "https://static.wixstatic.com/media/c7497c_bfbf0cf895a0423b9d3e0a11cb351687~mv2.gif",
-   "fmt": "webp"
-  },
+  "logo": null,
   "photo": {
    "file": "companies/chemipharm-photo.webp",
    "src": "https://static.wixstatic.com/media/c7497c_3ab5ff78dfa146e8b9bae7a00ffbc4a5~mv2.png/v1/fill/w_1068,h_669,al_c/c7497c_3ab5ff78dfa146e8b9bae7a00ffbc4a5~mv2.png",
@@ -444,11 +440,7 @@
   }
  },
  "hosokawa-alpine": {
-  "logo": {
-   "file": "companies/hosokawa-alpine-logo.svg",
-   "src": "https://www.hosokawa-alpine.com/_assets/534015e3ac8713bf89d9847ba03472b5/Images/Frontend/Logo/logo.svg",
-   "fmt": "svg"
-  }
+  "logo": null
  },
  "ibsa": {
   "logo": {
@@ -999,11 +991,7 @@
   }
  },
  "united-pharmatek": {
-  "logo": {
-   "file": "companies/united-pharmatek-logo.webp",
-   "src": "https://www.americares.org/globalassets/logo-color.png",
-   "fmt": "webp"
-  }
+  "logo": null
  },
  "utopia-pharmaceuticals": {
   "logo": {
@@ -1167,13 +1155,7 @@
   }
  },
  "national-pharmaceutical-industries-npi": {
-  "logo": {
-   "file": "companies/national-pharmaceutical-industries-npi-logo.webp",
-   "src": "https://npioman.om/wp-content/uploads/2020/03/elixir.jpg",
-   "fmt": "webp",
-   "why": "img-logo",
-   "dark": false
-  }
+  "logo": null
  },
  "nerhadou-pharmaceuticals": {
   "logo": {

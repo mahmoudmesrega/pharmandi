@@ -66,11 +66,7 @@
  "_tier": "page-worth",
  "_has_contact": true,
  "assets": {
-  "logo": {
-   "file": "companies/united-pharmatek-logo.webp",
-   "src": "https://www.americares.org/globalassets/logo-color.png",
-   "fmt": "webp"
-  },
+  "logo": null,
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
  },
  "products_text_ar": "معدات معالجة وتعبئة ومعدات مختبرات."
