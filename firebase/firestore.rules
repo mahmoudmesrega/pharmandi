@@ -1084,6 +1084,16 @@ service cloud.firestore {
                && exists(/databases/$(database)/documents/ads/$(request.resource.data.target))
                && get(/databases/$(database)/documents/ads/$(request.resource.data.target)).data.ownerUid == request.auth.uid
                && !existsAfter(/databases/$(database)/documents/ads/$(request.resource.data.target)))
+          // 18 Dec 2026, his decision: the person who filed a CV removes it themselves, with no approval
+          // step, and the admin is told. The trail row is written in the same batch as the delete, so the
+          // rules can prove it: the CV existed, it belonged to the caller, and it is gone after. Same shape
+          // as the ad row above - nothing here can write a row about somebody else's CV or about a CV that
+          // still exists.
+          || (request.resource.data.action == 'cv.delete'
+               && request.resource.data.after == 'deleted'
+               && exists(/databases/$(database)/documents/cvs/$(request.resource.data.target))
+               && get(/databases/$(database)/documents/cvs/$(request.resource.data.target)).data.applicantUid == request.auth.uid
+               && !existsAfter(/databases/$(database)/documents/cvs/$(request.resource.data.target)))
         );
       allow update, delete: if false;
     }
