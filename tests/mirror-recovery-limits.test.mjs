@@ -18,6 +18,10 @@ function fakeBucket(seed = {}) {
         truncated: false,
       };
     },
+    async head(key) {
+      const o = store.get(key);
+      return o ? { key, size: o.size, etag: o.etag } : null;
+    },
     async get(key) {
       const o = store.get(key);
       if (!o) return null;
@@ -85,6 +89,8 @@ test('a small mirror cannot be emptied by one wrong answer, and a real deletion 
   const source = fakeBucket({ 'cv/u1/a.pdf': 'a', 'cv/u2/b.pdf': 'b', 'photo/u1/c.jpg': 'c' });
   const mirror = fakeBucket({});
   await worker.scheduled({}, env(source, mirror), {});
+  // the files really are gone from the source, which is what the direct head check must agree with
+  for (const k of ['cv/u1/a.pdf', 'cv/u2/b.pdf', 'photo/u1/c.jpg']) source.store.delete(k);
   const empty = { ...source, list: async () => ({ objects: [], truncated: false }) };
   await worker.scheduled({}, env(empty, mirror), {});   // marks all three missing
   let state = JSON.parse(mirror.store.get('mirror/state.json').value);
@@ -124,4 +130,44 @@ test('a paginated listing is compared whole, so a page that stops early is caugh
   const state = JSON.parse(mirror.store.get('mirror/state.json').value);
   assert.equal(Object.values(state.objects).some((e) => e.missingSince), false, 'no object is marked missing');
   assert.equal(mirror.keys().filter((k) => k !== 'mirror/state.json').length, 10, 'all ten copies remain');
+});
+
+test('before a purge the source is asked directly, and an inconclusive answer keeps the copy', async () => {
+  const source = fakeBucket({ 'cv/u1/a.pdf': 'a', 'cv/u2/b.pdf': 'b' });
+  const mirror = fakeBucket({});
+  await worker.scheduled({}, env(source, mirror), {});
+  source.store.delete('cv/u1/a.pdf');
+  source.store.delete('cv/u2/b.pdf');
+  let state = JSON.parse(mirror.store.get('mirror/state.json').value);
+  for (const e of Object.values(state.objects)) e.missingSince = new Date(Date.now() - 16 * 864e5).toISOString();
+  mirror.store.set('mirror/state.json', { value: JSON.stringify(state), size: 1, etag: 'e', httpMetadata: {} });
+
+  // 1. the object is back in the source: the head check says so, the copy is kept and the mark cleared
+  source.store.set('cv/u1/a.pdf', { value: 'a', size: 1, etag: 'e-a', httpMetadata: {} });
+  let report = await worker.scheduled({}, env(source, mirror), {});
+  state = JSON.parse(mirror.store.get('mirror/state.json').value);
+  assert.equal(state.objects['cv/u1/a.pdf'] !== undefined, true);
+  assert.equal(state.objects['cv/u1/a.pdf'].missingSince, null, 'the mark is cleared, the object is not missing');
+  assert.ok(mirror.keys().includes('mirror/cv/u1/a.pdf'), 'and the copy stays');
+
+  // 2. the head check throws: inconclusive, so the copy is kept and reported
+  source.store.delete('cv/u1/a.pdf');
+  state = JSON.parse(mirror.store.get('mirror/state.json').value);
+  state.objects['cv/u1/a.pdf'].missingSince = new Date(Date.now() - 16 * 864e5).toISOString();
+  mirror.store.set('mirror/state.json', { value: JSON.stringify(state), size: 1, etag: 'e', httpMetadata: {} });
+  const flaky = { ...source, head: async () => { throw new Error('R2 hiccup'); } };
+  report = await worker.scheduled({}, env(flaky, mirror), {});
+  assert.ok(report.unverifiedBeforePurge?.includes('cv/u1/a.pdf'), 'an inconclusive check is reported');
+  assert.ok(mirror.keys().includes('mirror/cv/u1/a.pdf'), 'and nothing is deleted on an inconclusive check');
+
+  // 3. a binding that cannot head at all is also inconclusive, never a reason to delete
+  const noHead = { ...source };
+  delete noHead.head;
+  report = await worker.scheduled({}, env(noHead, mirror), {});
+  assert.ok(report.unverifiedBeforePurge?.length >= 1, 'a missing head method fails closed too');
+  assert.ok(mirror.keys().filter((k) => k !== 'mirror/state.json').length >= 1, 'copies survive');
+
+  // 4. only a positive "the object is not there" purges
+  report = await worker.scheduled({}, env(source, mirror), {});
+  assert.ok(report.purged?.length >= 1, 'a confirmed absence purges');
 });
