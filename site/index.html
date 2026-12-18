@@ -4976,7 +4976,10 @@ function pmFillImgs(root){
   for(var i=0;i<imgs.length;i++){
     if(imgs[i].getAttribute('src')) continue;
     /* only a path this site ships: one of the asset folders, then letters, digits and . _ - only */
-    var m=/^(flags|sections|companies|machines|logos|media|icons)\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*$/.exec(String(imgs[i].getAttribute('data-src')||''));
+    /* 18 Dec 2026: the file name was matched but not captured, so m[2] was always undefined and every
+       flag in every menu was set to /flags/undefined.svg - the menu opened with empty slots for all
+       twelve languages. The path is captured whole now. */
+    var m=/^(flags|sections|companies|machines|logos|media|icons)\/([A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*)$/.exec(String(imgs[i].getAttribute('data-src')||''));
     if(m){ imgs[i].setAttribute('src', '/' + m[1] + '/' + m[2]); }
   }
 }
