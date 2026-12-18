@@ -47,6 +47,28 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/cvs/$(v)).data.applicantUid == request.auth.uid
         && getAfter(/databases/$(database)/documents/cvs/$(v)).data.qual == qual;
     }
+    // 18 Dec 2026, finding I of the deep review: the public counter could only go up, so a deleted CV
+    // left its number behind and the page kept counting CVs the site no longer held. A decrement is now
+    // allowed on the same proof shape as the increment: the private half names a CV that existed before
+    // the batch, is gone after it, belonged to the caller and carries this qualification. One deletion,
+    // one decrement, and no other way to move the counter down.
+    function cvStatDelProofOk(qual) {
+      let v = request.resource.data.get('via', '');
+      return v is string && v.size() > 0 && v.size() <= 200
+        && exists(/databases/$(database)/documents/cvs/$(v))
+        && !existsAfter(/databases/$(database)/documents/cvs/$(v))
+        && get(/databases/$(database)/documents/cvs/$(v)).data.applicantUid == request.auth.uid
+        && get(/databases/$(database)/documents/cvs/$(v)).data.qual == qual;
+    }
+    function cvStatDecOk(qual) {
+      let p = /databases/$(database)/documents/cv_stats_private/$(qual);
+      let v = existsAfter(p) ? getAfter(p).data.get('via', '') : '';
+      return v is string && v.size() > 0 && v.size() <= 200
+        && exists(/databases/$(database)/documents/cvs/$(v))
+        && !existsAfter(/databases/$(database)/documents/cvs/$(v))
+        && get(/databases/$(database)/documents/cvs/$(v)).data.applicantUid == request.auth.uid
+        && get(/databases/$(database)/documents/cvs/$(v)).data.qual == qual;
+    }
     function cvFileOk(u, uid) {
       return u == ''
         || (u is string && u.matches('^https://pharmandi-upload[.]pharmandi9[.]workers[.]dev/file/cv/' + uid + '/[A-Za-z0-9-]{1,64}[.]([pP][dD][fF]|[dD][oO][cC][xX]?)$'));
@@ -935,9 +957,12 @@ service cloud.firestore {
         && cvStatOk(qual);
       allow update: if verifiedUser()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
-        && getAfter(/databases/$(database)/documents/cv_stats/$(qual)).data.n
-           == get(/databases/$(database)/documents/cv_stats/$(qual)).data.n + 1
-        && cvStatOk(qual);
+        && (getAfter(/databases/$(database)/documents/cv_stats/$(qual)).data.n
+              == get(/databases/$(database)/documents/cv_stats/$(qual)).data.n + 1
+            && cvStatOk(qual)
+            || (getAfter(/databases/$(database)/documents/cv_stats/$(qual)).data.n
+              == get(/databases/$(database)/documents/cv_stats/$(qual)).data.n - 1
+              && cvStatDecOk(qual)));
       allow write: if isAdmin();
     }
 
@@ -947,7 +972,7 @@ service cloud.firestore {
       allow read: if false;
       allow create, update: if verifiedUser()
         && request.resource.data.keys().hasOnly(['via'])
-        && cvStatProofOk(qual);
+        && (cvStatProofOk(qual) || cvStatDelProofOk(qual));
       allow delete, write: if isAdmin();
     }
 
