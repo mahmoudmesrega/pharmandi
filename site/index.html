@@ -8762,7 +8762,11 @@ showView();
 </script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
 <script type="module">
-(async function(){
+/* 18 Dec 2026: the Firebase SDK is about 350 KB and costs roughly 0.7 s of main-thread work. It used
+   to start on every page load, for every visitor, including the ones who only read the directory.
+   It now starts when it is needed: immediately on a view that needs an account, otherwise on the
+   first interaction, with a late idle fallback so background features still come up. */
+async function pmBootFB(){
   var cfg=window.PM_FB_CONFIG; if(!cfg) return;
   // The three SDK files are about 350 KB and the landing page has already painted by the time it
   // needs them, so they are imported after the load event instead of competing with first paint.
@@ -9411,6 +9415,18 @@ showView();
     unverify:function(key,name){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'companies',key)); BE.auditAppend(b,'company.unverify',key,name,''); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
+}
+(function(){
+  var started=false;
+  function start(){ if(started) return; started=true; try{ pmBootFB(); }catch(e){} }
+  window.PM_BOOT_FB=start;
+  if(/^#(dash|cvs|jobs|admin|claim)/.test(location.hash||'')){ start(); return; }
+  ['pointerdown','keydown','touchstart','focusin'].forEach(function(t){
+    window.addEventListener(t, start, {once:true, passive:true});
+  });
+  window.addEventListener('hashchange', start, {once:true});
+  var late=function(){ setTimeout(start, 6000); };
+  if(document.readyState==='complete') late(); else window.addEventListener('load', late, {once:true});
 })();
 </script>
 <script>
