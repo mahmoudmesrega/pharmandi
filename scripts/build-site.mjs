@@ -6,11 +6,12 @@
 // file people read and review. What ships is the same code with the inline scripts minified:
 // 820,159 -> 711,296 bytes raw, 245,636 -> 215,137 gzipped, so every visitor downloads 30 KB less.
 // Only the built copy is touched, so a change can never be made in dist/ and lost.
-import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { minify } from 'terser';
 import { buildCompanyPages } from './build-company-pages.mjs';
 import { renderCards } from './render-cards.mjs';
+import { buildSitemap } from './build-sitemap.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 rmSync(root + 'dist', { recursive: true, force: true });
@@ -62,4 +63,22 @@ console.log('minified ' + minified + ' inline script(s): ' + source.length + ' -
   ' bytes raw, ' + gz(source) + ' -> ' + gz(built) + ' gzipped');
 
 // 16 Dec 2026: one company page per record, from the same records the cards use, written into dist/co.
-await buildCompanyPages(root, root + 'dist/co');
+const builtPages = await buildCompanyPages(root, root + 'dist/co');
+
+/* 18 Dec 2026, finding PH-84: one directory card linked to a page that was never built, so a visitor
+   who clicked it landed on a 404. A record can legitimately have no page - that is what page:false
+   means - but then its card must not exist either. The build refuses to ship the mismatch rather
+   than leave the card pointing at nothing. */
+{
+  const page = readFileSync(root + 'dist/index.html', 'utf8');
+  const slugs = [...page.matchAll(/<article class="cocard"[^>]*data-slug="([^"]+)"/g)].map((m) => m[1]);
+  const missing = slugs.filter((slug) => !existsSync(root + 'dist/co/' + slug + '.html'));
+  if (missing.length) throw new Error('directory cards with no page behind them: ' + missing.join(', '));
+  const orphans = builtPages.report.map((r) => r.slug).filter((slug) => !slugs.includes(slug));
+  console.log('directory cards: ' + slugs.length + ' cards, ' + builtPages.report.length + ' pages, 0 cards without a page' +
+    (orphans.length ? ', ' + orphans.length + ' page(s) with no card: ' + orphans.join(', ') : ''));
+}
+
+// 18 Dec 2026: the sitemap is written from what the build just produced, so it lists the real pages.
+const sm = buildSitemap(root + 'dist');
+console.log('sitemap: ' + sm.urls + ' addresses, ' + sm.companyPages + ' company pages');

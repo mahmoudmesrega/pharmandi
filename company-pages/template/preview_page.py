@@ -25,6 +25,30 @@ ROLE_AR = {
 }
 
 
+def _title_name_key(s):
+    """One name, stripped of the words and marks that do not tell two names apart.
+
+    18 Dec 2026, the audit's doubled titles: the page title was "{Arabic} — {English}", so a company
+    whose Arabic name is its English name with the word شركة in front printed the same name twice -
+    "شركة ACG — ACG". The comparison is on the letters and digits only, with the company words and a
+    leading article dropped, so "شركة ACG" and "ACG" are one name, while "أجا فارما" and
+    "AJA Pharma Industries Co. Ltd." are two and both belong in the title.
+    """
+    t = (s or '').lower()
+    t = t.replace('شركة', ' ').replace('company', ' ').replace('co.', ' ').replace('ltd', ' ')
+    t = re.sub(r'[^\w\u0600-\u06FF]+', '', t)
+    return t
+
+
+def _page_title(rec):
+    """The one place a company page's title is built, so the pattern is fixed once, not 160 times."""
+    ar = (rec.get('name_ar') or '').strip()
+    en = (rec.get('name_en') or rec.get('slug') or '').strip()
+    if not ar or _title_name_key(ar) == _title_name_key(en):
+        return f"{en or ar} | Pharmandi"
+    return f"{ar} — {en} | Pharmandi"
+
+
 def _two_names(rec):
     ar = (rec.get('name_ar') or '').strip()
     en = (rec.get('name_en') or '').strip()
@@ -150,7 +174,7 @@ def record_to_page(rec):
 
     return dict(
         slug=rec['slug'],
-        title=f"{rec.get('name_ar') or rec.get('name_en')} — {rec.get('name_en')} | Pharmandi",
+        title=_page_title(rec),
         name_ar=rec.get('name_ar') or rec.get('name_en') or '',
         name_en_short=rec.get('name_en') or '',
         name_en_full=rec.get('legal_en') or rec.get('name_en') or '',

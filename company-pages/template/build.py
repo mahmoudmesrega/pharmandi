@@ -844,7 +844,16 @@ def page(d, claimed=False):
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{html.escape(d['title'])}</title>
-<meta name="robots" content="noindex,nofollow" />
+<link rel="canonical" href="https://pharmandi.com/co/{d['slug']}.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Pharmandi" />
+<meta property="og:title" content="{html.escape(d['title'])}" />
+<meta property="og:url" content="https://pharmandi.com/co/{d['slug']}.html" />
+<meta property="og:image" content="https://pharmandi.com/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+{"" if SITE else '<meta name="robots" content="noindex,nofollow" />'}
 <style>{CSS}</style>
 </head>
 <body class="ar">
