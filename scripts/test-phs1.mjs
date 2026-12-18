@@ -4,7 +4,7 @@
 //
 // Before: all fifteen routes served one title, so a tab, a bookmark and a share all said the home
 // page. After: the route's own label, and og:title / twitter:title follow it.
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';

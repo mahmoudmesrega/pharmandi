@@ -9,7 +9,7 @@
 //                       submit (proved by counting the requests the page makes)
 //   - Arabic         -> right to left, Arabic copy, and the link back to the site still present
 // The network is stubbed, so nothing touches the real project and no code is consumed anywhere.
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';

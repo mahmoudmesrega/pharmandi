@@ -9,7 +9,7 @@
 //   2. an admin asking for #owner -> the admin view is shown, as before
 // A third check runs the same page with the guard removed, so the case is proved to fail without
 // the fix rather than only pass with it.
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';

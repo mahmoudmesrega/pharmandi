@@ -1,7 +1,7 @@
 // PH-08, second leg: restore the dump into an empty emulator and compare what landed with what the
 // dump said, then prove a corrupted dump cannot be restored through the same path.
 //   node /tmp/ph08b.mjs
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { gzipSync } from 'node:zlib';

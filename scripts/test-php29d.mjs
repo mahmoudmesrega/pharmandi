@@ -9,7 +9,7 @@
 //   3. send refused                        -> names the failure, keeps the code, button usable
 //   4. send ok, account unreadable         -> still says the link is on its way, no crash
 // The last check reads the served file so a later edit cannot quietly drop the read-back.
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
