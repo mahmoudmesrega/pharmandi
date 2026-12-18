@@ -707,11 +707,10 @@ service cloud.firestore {
     // 18 Dec 2026: the owner's rule is that the API and the CVs are for companies he has verified by
     // hand. The API used to be a public file, so the rule held for the CVs only. Both now ask this one
     // predicate, so there is a single notion of a verified company in the system.
-    function verifiedAcct() {
-      return signedIn()
-        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
-        && acctDoc(request.auth.uid).get('verified', false) == true;
-    }
+    /* 18 Dec 2026, the deep review: verifiedCompany() and verifiedAcct() were the same predicate written
+       twice, so a future tightening of one would have left the other behind. One predicate, and every
+       call site keeps its name through the alias below. */
+    function verifiedAcct() { return verifiedCompany(); }
     function goldSealed() {
       return ownsCompanyPage(myClaimSlug())
         && get(/databases/$(database)/documents/companies/$(myClaimSlug())).data.get('badge', '') == 'yellow';
