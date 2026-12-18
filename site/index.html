@@ -8690,6 +8690,19 @@ function pmPurgeExcluded(){
     if(PM_EXCLUDED_KEYS.indexOf(k)>-1) els[i].textContent='';
   }
 }
+/* 18 Dec 2026: on a cold load of ?lang=ar a few header labels kept the markup's English, because the
+   first applyLang ran before the Arabic dictionary was complete. Every pass now settles the nav from
+   the dictionary in the language the page is in, so the header cannot disagree with the address. */
+function pmSettleNav(){
+  if(typeof I18N==='undefined'||typeof LANG==='undefined') return;
+  var els=document.querySelectorAll('nav.main a[data-i18n]');
+  for(var i=0;i<els.length;i++){
+    var k=els[i].getAttribute('data-i18n');
+    var v=(I18N[LANG]||{})[k]||(I18N.en||{})[k];
+    if(v && els[i].textContent!==v) els[i].textContent=v;
+  }
+}
+window.pmSettleNav=pmSettleNav;
 window.pmPurgeExcluded=pmPurgeExcluded;
 function pmGatePlans(){
   var pl=document.getElementById('plans'); if(!pl) return;
@@ -8697,6 +8710,7 @@ function pmGatePlans(){
   var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
   w.style.display = admin ? '' : 'none';
   try{ pmPurgeExcluded(); }catch(e){}
+  try{ pmSettleNav(); }catch(e){}
 }
 window.pmGatePlans=pmGatePlans;
 function renderPlans(){
@@ -8890,10 +8904,15 @@ function pmSetTitle(){
   var tw=document.querySelector('meta[name="twitter:title"]'); if(tw) tw.setAttribute('content',title);
 }
 var pmApplyLang0=applyLang;
-applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ if(window.pmPurgeExcluded) pmPurgeExcluded(); }catch(e){} try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){}
+applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ if(window.pmPurgeExcluded) pmPurgeExcluded(); }catch(e){} try{ if(window.pmSettleNav) pmSettleNav(); }catch(e){} try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){}
 /* ...and once more when the page has fully loaded, because the language pack and the first applyLang
    can land in either order on a deferred build. Cheap, and it only writes two attributes. */
-try{ if(!window.PM_LANG_URL_LOAD){ window.PM_LANG_URL_LOAD=1; window.addEventListener('load', function(){ try{ pmSyncLangUrl(); }catch(e){} }); } }catch(e){} };
+try{ if(!window.PM_LANG_URL_LOAD){ window.PM_LANG_URL_LOAD=1; window.addEventListener('load', function(){ try{ pmSyncLangUrl(); }catch(e){} }); } }catch(e){}
+/* 18 Dec 2026: a cold load on ?lang=ar left a few labels in English - the first applyLang runs from a
+   block that comes before the Arabic dictionary is complete, so anything it touched kept the markup's
+   English text until the reader switched language. One more pass once everything has loaded costs
+   nothing and makes the first paint match the language the address asked for. */
+try{ window.addEventListener('load', function(){ try{ applyLang(); }catch(e){} }); }catch(e){} };
 /* 18 Dec 2026: the first applyLang() on load runs earlier in this file than the wrapper above, so a
    visitor arriving on ?lang=fr kept the English canonical until they touched the menu. Sync once
    here, where the wrapper and the map both exist. */
