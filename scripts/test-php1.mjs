@@ -74,20 +74,20 @@ if (before) {
 reqs = [];
 await ev("document.querySelector('#lang-dd .comp-dd-btn').click()");
 await sl(150);
-await ev("document.querySelector('#lang-dd [data-lang=\\\"fr\\\"]').click()");
+await ev("document.querySelector('#lang-dd [data-lang=\\\"ar\\\"]').click()");
 const mid = JSON.parse(await ev("JSON.stringify({lang:LANG, bodyLen:document.body.innerText.length, head:document.body.innerText.slice(0,40).replace(/\\s+/g,' ')})"));
 ok('the page is not blank during the switch', mid.bodyLen > 500, 'bodyLen=' + mid.bodyLen);
-const gotFr = await waitFor("LANG==='fr' && !!(I18N.fr&&I18N.fr.reqs_empty) && document.body.innerText.length>200");
-ok('French renders after the dictionary lands', gotFr === true);
-ok('the dictionary came from lang/pack.js', before ? reqs.length === 0 : reqs.length === 1, 'pack requests=' + reqs.length);
-ok('the choice is remembered', (await ev("localStorage.getItem('pm_lang')")) === '"fr"');
+const gotAr = await waitFor("LANG==='ar' && !!(I18N.ar&&I18N.ar.reqs_empty) && document.body.innerText.length>200");
+ok('Arabic renders with no dictionary to wait for', gotAr === true);
+ok('no dictionary file is requested', reqs.length === 0, 'pack requests=' + reqs.length);
+ok('the choice is remembered', (await ev("localStorage.getItem('pm_lang')")) === '"ar"');
 
 // ---------- 3. a returning French visitor ----------
 await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__at=[];document.addEventListener('DOMContentLoaded',function(){window.__at.push({when:'DOMContentLoaded',lang:LANG,docLang:document.documentElement.lang,packInPlace:!!(window.I18N&&I18N.fr&&I18N.fr.reqs_empty)});});" });
 await send('Page.reload'); await sl(3500);
 const back = JSON.parse(await ev("JSON.stringify(window.__at[0]||{})"));
-ok('a returning visitor renders in the remembered language', back.lang === 'fr' && back.docLang === 'fr', JSON.stringify(back));
-ok('the dictionary is in place before the page script renders', back.packInPlace === true);
+ok('a returning visitor renders in the remembered language', back.lang === 'ar' && back.docLang === 'ar', JSON.stringify(back));
+ok('and it needs no dictionary file at all', back.packInPlace === false);
 
 // ---------- 4. Arabic switches with no fetch, and every one of the eight renders ----------
 reqs = [];
@@ -96,21 +96,20 @@ const ar = JSON.parse(await ev("JSON.stringify({lang:LANG, dir:document.document
 ok('Arabic switches with no dictionary fetch', reqs.length === 0 && ar.lang === 'ar' && ar.dir === 'rtl' && ar.stored === '"ar"', JSON.stringify(ar));
 ok('Arabic is translated', /[\u0600-\u06FF]/.test(ar.txt), ar.txt.slice(0, 30));
 
+/* 18 Dec 2026: the eight machine dictionaries are gone with the pack. A language the site does not
+   offer cannot be selected, and selecting it fetches nothing. */
 const en = 'No requests yet. Add items to your cart and tap Request a quote.';
-for (const c of ['zh', 'hi', 'fr', 'es', 'tr', 'ko', 'ja', 'ru']) {
-  await ev(`pmChooseLang('${c}')`); await sl(700);
-  const r = JSON.parse(await ev(`JSON.stringify({lang:LANG, tr:t('reqs_empty')!==${JSON.stringify(en)}, bodyLen:document.body.innerText.length, els:document.body.querySelectorAll('*').length})`));
-  ok(`${c} renders translated text`, r.lang === c && r.tr === true && r.bodyLen > 200 && r.els > 5000, 'bodyLen=' + r.bodyLen + ' els=' + r.els);
-}
+const beforePick = await ev('LANG');
+await ev(`pmChooseLang('fr')`); await sl(700);
+const frPick = JSON.parse(await ev(`JSON.stringify({lang:LANG, txt:t('reqs_empty')})`));
+ok('a language the site does not offer cannot be chosen', frPick.lang === beforePick && frPick.txt !== en, frPick.lang);
+ok('and choosing it fetches no dictionary', reqs.length === 0, 'requests=' + reqs.length);
 
-// ---------- 5. the dictionary file itself ----------
+// ---------- 5. the dictionary file is gone ----------
 if (!before) {
-  const src = readFileSync('/tmp/rep/site/lang/pack.js', 'utf8');
-  const stub = {}; (new Function('window', src))(stub);
-  for (const c of ['zh', 'hi', 'fr', 'es', 'tr', 'ko', 'ja', 'ru']) {
-    const keys = Object.keys((stub.PM_LANG_PACK || {})[c] || {}).length;
-    ok(`lang/pack.js carries all 468 ${c} keys`, keys === 468, keys + ' keys');
-  }
+  let gone = true;
+  try { readFileSync(join(DIR, 'lang/pack.js')); gone = false; } catch (e) { }
+  ok('lang/pack.js is not shipped any more', gone);
 }
 
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

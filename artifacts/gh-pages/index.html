@@ -15,16 +15,6 @@
      keeps its language and a search engine can tell the versions apart. These are the alternates. -->
 <link rel="alternate" hreflang="en" href="https://pharmandi.com/" />
 <link rel="alternate" hreflang="ar" href="https://pharmandi.com/?lang=ar" />
-<link rel="alternate" hreflang="de" href="https://pharmandi.com/?lang=de" />
-<link rel="alternate" hreflang="it" href="https://pharmandi.com/?lang=it" />
-<link rel="alternate" hreflang="zh" href="https://pharmandi.com/?lang=zh" />
-<link rel="alternate" hreflang="hi" href="https://pharmandi.com/?lang=hi" />
-<link rel="alternate" hreflang="fr" href="https://pharmandi.com/?lang=fr" />
-<link rel="alternate" hreflang="es" href="https://pharmandi.com/?lang=es" />
-<link rel="alternate" hreflang="tr" href="https://pharmandi.com/?lang=tr" />
-<link rel="alternate" hreflang="ko" href="https://pharmandi.com/?lang=ko" />
-<link rel="alternate" hreflang="ja" href="https://pharmandi.com/?lang=ja" />
-<link rel="alternate" hreflang="ru" href="https://pharmandi.com/?lang=ru" />
 <link rel="alternate" hreflang="x-default" href="https://pharmandi.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Pharmandi" />
@@ -41,7 +31,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":"https://pharmandi.com/#org","name":"Pharmandi","url":"https://pharmandi.com/","logo":"https://pharmandi.com/mark-gear-p.png"},
-  {"@type":"WebSite","@id":"https://pharmandi.com/#site","name":"Pharmandi","url":"https://pharmandi.com/","inLanguage":["en","ar","de","it","zh","hi","fr","es","tr","ko","ja","ru"],"publisher":{"@id":"https://pharmandi.com/#org"}}
+  {"@type":"WebSite","@id":"https://pharmandi.com/#site","name":"Pharmandi","url":"https://pharmandi.com/","inLanguage":["en","ar"],"publisher":{"@id":"https://pharmandi.com/#org"}}
 ]}
 </script>
 <!-- Fonts are self-hosted: the Google Fonts stylesheet was a render-blocking third-party request
@@ -2846,13 +2836,16 @@ html[lang="en"] #co-static .t-ar{display:none}
   </div>
 </dialog>
 
+<script>
+/* 18 Dec 2026: there is no second language pack to fetch any more. Arabic and English are both in
+   the page itself, so nothing is requested before the first paint. */
+</script>
 <script src="/js/p4.js" defer></script>
-<script src="/js/p5.js" defer></script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
-<script type="module" src="/js/p6.js"></script>
-<script src="/js/p7.js" defer></script>
+<script type="module" src="/js/p5.js"></script>
+<script src="/js/p6.js" defer></script>
 <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
-<script src="/js/p8.js" defer></script>
+<script src="/js/p7.js" defer></script>
 <style id="reg-css">
 .reg-views{display:inline-flex;align-items:center;border:1px solid #d6dbe9;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(20,30,70,.06)}
 .reg-v{display:inline-flex;align-items:center;justify-content:center;width:56px;height:45px;padding:0;border:0;background:#fff;color:#3a4066;font-size:13px;line-height:1;cursor:pointer}
@@ -2914,10 +2907,10 @@ html[lang="en"] #co-static .t-ar{display:none}
   .reg-card.adm:not(.has-logo) h3{padding-right:30px}
 }
 </style>
-<script src="/js/p9.js" defer></script>
+<script src="/js/p8.js" defer></script>
 
-  <script src="/js/p10.js" defer></script>
-<script src="/js/p11.js" defer></script>
+  <script src="/js/p9.js" defer></script>
+<script src="/js/p10.js" defer></script>
 </body>
 
 </html>
