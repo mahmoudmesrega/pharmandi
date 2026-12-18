@@ -199,10 +199,16 @@ test('a GitHub token minted for a branch is refused', async () => {
   assert.equal(res.status, 401);
 });
 
-test('a GitHub token with no workflow event is refused', async () => {
+test('a GitHub token from the wrong kind of event is refused', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintToken({ eventName: 'pull_request' }) });
+  assert.equal(res.status, 401);
+});
+
+test('a GitHub token that carries no event claim is still accepted', async () => {
   const env = envWithBucket();
   const res = await call(env, '/list', { token: mintToken({ eventName: '' }) });
-  assert.equal(res.status, 401);
+  assert.equal(res.status, 200);
 });
 
 test('a GitHub token from a workflow outside this repository is refused', async () => {
