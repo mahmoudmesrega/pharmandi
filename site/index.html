@@ -3117,13 +3117,13 @@ html[lang="en"] #co-static .t-ar{display:none}
           <h4 data-i18n="priv_cv_h">CVs</h4>
           <p data-i18n="priv_cv_p1">When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.</p>
           <p data-i18n="priv_cv_p2">CVs are not public. Only a company carrying the gold seal can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV. Pharmandi's admin can also open them to run the site and to remove anything wrong.</p>
-          <p data-i18n="priv_cv_p3">We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.</p>
+          <p data-i18n="priv_cv_p3">We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file deleted as well, write to us and we will delete it; our own copy of the file then follows the schedule under Files.</p>
         </div>
         <div>
           <h4 data-i18n="priv_acct_h">Your account</h4>
           <p data-i18n="priv_acct_p">We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.</p>
           <h4 data-i18n="priv_files_h">Files</h4>
-          <p data-i18n="priv_files_p">CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV.</p>
+          <p data-i18n="priv_files_p">CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV. A deleted CV file does not leave our storage at once. We keep our own copy of the files uploaded here: when a file goes missing, our copy is scheduled for deletion 15 days after we first notice it is gone. We also keep a daily snapshot of CV files, and each snapshot is scheduled for deletion about 15 days after it is taken. A stored copy of a deleted CV file may remain for about two weeks, or longer if a cleanup run is delayed. If a file was deleted by mistake, write to us and Pharmandi can check whether a usable copy still exists. A file deleted before any copy of it was made has no copy to restore. The nightly database backup, which can hold your CV's details, is scheduled for deletion about 15 days after it is taken.</p>
         </div>
         <div>
           <h4 data-i18n="priv_stats_h">Visit counts</h4>
@@ -3534,7 +3534,7 @@ html[lang="en"] #co-static .t-ar{display:none}
         <button class="btn ghost small" type="button" id="cv-file-clear" style="display:none" data-i18n="pj_remove">Remove</button>
         <span class="mini" id="cv-file-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
       </div>
-      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.</p>
+      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and delete the stored file, and our own copy of it follows the schedule in the Privacy section.</p>
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
     </form>
     <div class="done-msg" id="cv-done" style="margin-top:16px;display:none"></div>
@@ -4211,7 +4211,7 @@ Object.assign(I18N.ar,{
 Object.assign(I18N.en,{
   cvs_p:'Add your CV once, and companies Pharmandi has verified can find you. Open to pharmacy, science and commerce graduates and any other qualification.',
   cvs_priv_link:'How we handle CVs',
-  cvs_form_priv:'Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.',
+  cvs_form_priv:'Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and delete the stored file, and our own copy of it follows the schedule in the Privacy section.',
   cvs_saved_be:'Saved. Pharmandi reviews it before companies can see it.',
   cv_approve:'Approve',cv_reject:'Reject',cv_badge_pending:'Pending',cv_badge_approved:'Approved',cv_badge_rejected:'Rejected',
   cv_remove:'Remove',cv_anon:'this applicant',
@@ -4242,11 +4242,11 @@ Object.assign(I18N.en,{
   vfy_btn:'Send the link again',
   vfy_sent:'Link sent. Check your inbox, including the spam folder.',
   vfy_err:'That did not go through. Try again in a minute.',
-  priv_cv_p3:'We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.',
+  priv_cv_p3:'We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file deleted as well, write to us and we will delete it; our own copy of the file then follows the schedule under Files.',
   priv_acct_h:'Your account',
   priv_acct_p:'We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.',
   priv_files_h:'Files',
-  priv_files_p:'CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV.',
+  priv_files_p:'CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV. A deleted CV file does not leave our storage at once. We keep our own copy of the files uploaded here: when a file goes missing, our copy is scheduled for deletion 15 days after we first notice it is gone. We also keep a daily snapshot of CV files, and each snapshot is scheduled for deletion about 15 days after it is taken. A stored copy of a deleted CV file may remain for about two weeks, or longer if a cleanup run is delayed. If a file was deleted by mistake, write to us and Pharmandi can check whether a usable copy still exists. A file deleted before any copy of it was made has no copy to restore. The nightly database backup, which can hold your CV\'s details, is scheduled for deletion about 15 days after it is taken.',
   priv_stats_h:'Visit counts',
   priv_stats_p:'We count page views per day, without cookies and without personal data. If your browser asks sites not to track you, we do not count the visit.',
   priv_fonts_p:'The page loads its fonts from Google Fonts, so Google receives your IP address when the page opens.',
@@ -4256,7 +4256,7 @@ Object.assign(I18N.en,{
 Object.assign(I18N.ar,{
   cvs_p:'ارفع سيرتك الذاتية مرة واحدة، والشركات التي وثّقتها فارماندي هي التي ستجدك. مفتوح لخريجي الصيدلة والعلوم والتجارة ولأي مؤهل آخر.',
   cvs_priv_link:'كيف نتعامل مع السير الذاتية',
-  cvs_form_priv:'من يستطيع الاطلاع عليها: الشركات التي وثّقتها فارماندي فقط. لا يستطيع أي طرف آخر فتحها، لا الجمهور ولا أي شركة غير موثقة. ويمكن لفريق فارماندي فتحها للمراجعة أو عند وجود مشكلة. لحذفها: سجّل الدخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو راسل pharmandi9@gmail.com لنحذفها من الموقع ونمسح الملف.',
+  cvs_form_priv:'من يستطيع الاطلاع عليها: الشركات التي وثّقتها فارماندي فقط. لا يستطيع أي طرف آخر فتحها، لا الجمهور ولا أي شركة غير موثقة. ويمكن لفريق فارماندي فتحها للمراجعة أو عند وجود مشكلة. لحذفها: سجّل الدخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو راسل pharmandi9@gmail.com لنحذفها من الموقع ونحذف الملف المخزّن؛ أما نسختنا من الملف فتتبع المدة الموضّحة في قسم الخصوصية.',
   cvs_saved_be:'تم الحفظ. تراجعها فارماندي قبل أن تراها الشركات.',
   cv_approve:'موافقة',cv_reject:'رفض',cv_remove:'حذف',cv_anon:'هذا المتقدم',
   cv_remove_confirm:'حذف السيرة الذاتية الخاصة بـ {name} نهائيًا؟ سيُحذف الملف من التخزين ويُحذف السجل معه. لا يمكن التراجع عن هذا.',
@@ -4286,11 +4286,11 @@ Object.assign(I18N.ar,{
   vfy_btn:'أعد إرسال الرابط',
   vfy_sent:'تم إرسال الرابط. تحقق من بريدك الإلكتروني، ومن مجلد الرسائل غير المرغوب فيها أيضاً.',
   vfy_err:'تعذّر إرسال الرابط حالياً. حاول مرة أخرى بعد قليل.',
-  priv_cv_p3:'نحتفظ بسيرتك الذاتية إلى أن تحذفها بنفسك أو تحذفها فارماندي، ولا يوجد حذف تلقائي بعد مدة معينة. يمكنك حذفها من صفحة السير الذاتية في أي وقت، أو أن تطلب منا حذفها. وعند حذفها تُزال من الموقع. وإن أردت مسح الملف نفسه أيضاً فراسلنا وسنمسحه.',
+  priv_cv_p3:'نحتفظ بسيرتك الذاتية إلى أن تحذفها بنفسك أو تحذفها فارماندي، ولا يوجد حذف تلقائي بعد مدة معينة. يمكنك حذفها من صفحة السير الذاتية في أي وقت، أو أن تطلب منا حذفها. وعند حذفها تُزال من الموقع. وإن أردت حذف الملف المخزّن نفسه أيضاً فراسلنا وسنحذفه؛ أما نسختنا من الملف فتتبع المدة الموضّحة في قسم الملفات.',
   priv_acct_h:'حسابك',
   priv_acct_p:'نحفظ اسمك وبريدك الإلكتروني. أما كلمة المرور فتتولى معالجتها خدمة Firebase Authentication ولا نطّلع عليها. وتسجيل الدخول هو ما يتيح للموقع معرفة السيرة الذاتية التي تخصك.',
   priv_files_h:'الملفات',
-  priv_files_p:'ملفات السير الذاتية مخزّنة على Cloudflare R2 وليست على الموقع نفسه. ويتطلب تنزيل أي سيرة ذاتية حساباً مسجّل الدخول ومصرّحاً له بفتح تلك السيرة.',
+  priv_files_p:'ملفات السير الذاتية مخزّنة على Cloudflare R2 وليست على الموقع نفسه. ويتطلب تنزيل أي سيرة ذاتية حساباً مسجّل الدخول ومصرّحاً له بفتح تلك السيرة. الملف المحذوف لا يخرج من مخزّننا فوراً. نحتفظ بنسخة خاصة بنا من الملفات المرفوعة إلى الموقع: وعندما يختفي ملف، تُجدول نسختنا للحذف بعد 15 يوماً من أول مرة نلاحظ فيها اختفاءه. ونحتفظ أيضاً بنسخة يومية من ملفات السير الذاتية، وكل نسخة تُجدول للحذف بعد نحو 15 يوماً من أخذها. وقد تبقى نسخة مخزّنة من ملف السيرة المحذوف نحو أسبوعين، أو أكثر إذا تأخرت عملية تنظيف. وإذا حُذف ملف بالخطأ فراسلنا، ويمكن لفارماندي التحقق مما إذا كانت هناك نسخة صالحة للاستعادة. والملف الذي يُحذف قبل أخذ أي نسخة منه لا توجد له نسخة للاستعادة. أما النسخة الاحتياطية اليومية لقاعدة البيانات، والتي قد تحتوي على بيانات سيرتك الذاتية، فتُجدول للحذف بعد نحو 15 يوماً من أخذها.',
   priv_stats_h:'عدّ الزيارات',
   priv_stats_p:'نحسب مشاهدات الصفحات يوماً بيوم، دون ملفات تعريف الارتباط (كوكيز) ودون بيانات شخصية. وإذا كان متصفحك يطلب من المواقع عدم التتبع فلا نحتسب الزيارة.',
   priv_fonts_p:'تحمّل الصفحة الخطوط من Google Fonts، لذا ترى Google عنوان IP الخاص بك عند فتح الصفحة.',
