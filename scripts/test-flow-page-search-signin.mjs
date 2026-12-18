@@ -2,7 +2,7 @@
 /* Section 7 flows that live in the page and need no account: the header search, and the
  * sign-in dialog's signed-out behaviour.
  *
- *   node scripts/test-flow-page-search-signin.mjs                  against artifacts/gh-pages, the page the site serves
+ *   node scripts/test-flow-page-search-signin.mjs                  against dist/, the build of this tree
  *   PM_SITE_DIR=/path/to/built/site node scripts/test-flow-page-search-signin.mjs   against a build
  *
  * What this cannot do, and does not pretend to: a real sign-in, sign-out and email verification
@@ -16,7 +16,7 @@ import { extname, join, resolve } from 'node:path';
 
 // The page the site actually serves. Defaulting to dist/ was wrong: dist/ is not in the repo, so a
 // fresh clone served nothing and every check failed for the wrong reason.
-const DIR = resolve(process.env.PM_SITE_DIR || 'artifacts/gh-pages');
+const DIR = resolve(process.env.PM_SITE_DIR || 'dist'); // FE-13: the build of this tree, not a stale snapshot
 const PORT = Number(process.env.PM_PAGE_PORT || 8271);
 const DBG = Number(process.env.PM_PAGE_DEBUG || 9601);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',

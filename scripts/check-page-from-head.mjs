@@ -2,8 +2,8 @@
 //   node scripts/check-page-from-head.mjs dist/index.html
 //   node scripts/check-page-from-head.mjs /tmp/some-page.html --quiet
 //
-// PH-17 (12 Dec 2026): the guard we had compared the build to artifacts/gh-pages, a snapshot of the
-// same build committed beside it. That catches a source change nobody rebuilt, but it cannot catch
+// PH-17 (12 Dec 2026): the guard we had compared the build to a committed snapshot (since removed by
+// FE-13). That caught a source change nobody rebuilt, but it could not catch
 // the failure that actually shipped on 12 Dec: a deploy built from a tree older than main. The page
 // and the snapshot agreed with each other and both were behind. This check asks the only question
 // that catches it - is the file you are about to push the build of this tree? - and answers with the

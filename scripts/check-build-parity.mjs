@@ -1,16 +1,43 @@
-// Fails when the site build stops reproducing the page we serve.
-// artifacts/gh-pages/ holds the reviewed copy of what GitHub Pages serves. Every file in it must
-// come out of `node scripts/build-site.mjs` byte for byte, so a change made only in site/ cannot
-// ship, and a change made only in the served copy cannot silently stay the only copy.
+// Fails when the build of this tree stops reproducing what GitHub Pages is serving.
+//
+// FE-13 (18 Dec 2026 audit): this used to compare dist/ against artifacts/gh-pages, a 26 MB snapshot
+// committed beside it. The snapshot was 165 files behind the live branch, so the gate compared the
+// build to a stale copy of itself - worse than no gate, because it reported green while main and what
+// is served disagreed. The comparison is now against the gh-pages branch itself.
+//
+//   node scripts/check-build-parity.mjs               # blocking: build must equal what is served
+//   node scripts/check-build-parity.mjs --report-only # print the difference, exit 0
+//
+// Needs the branch locally: git fetch origin gh-pages:refs/remotes/origin/gh-pages
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const ARTIFACT = 'artifacts/gh-pages';
+const REPORT_ONLY = process.argv.includes('--report-only');
+const BRANCH = process.env.PM_SERVED_REF || 'origin/gh-pages';
 const DIST = 'dist';
 
 execFileSync('node', ['scripts/build-site.mjs'], { stdio: 'inherit' });
 
-function walk(dir, base = dir) {
+const git = (args) => execFileSync('git', args, { encoding: 'buffer' });
+let served;
+try {
+  served = git(['ls-tree', '-r', '--name-only', BRANCH]).toString('utf8').split('\n').filter(Boolean);
+} catch (e) {
+  console.error('cannot read ' + BRANCH + ': run `git fetch origin gh-pages:refs/remotes/origin/gh-pages` first');
+  process.exit(2);
+}
+
+let bad = 0;
+const differences = [];
+for (const rel of served) {
+  let got = null;
+  try { got = readFileSync(DIST + '/' + rel); } catch { got = null; }
+  const want = git(['show', BRANCH + ':' + rel]);
+  if (!got) { differences.push('missing from the build: ' + rel); bad++; continue; }
+  if (!got.equals(want)) { differences.push('differs from what is served: ' + rel + ' (' + got.length + ' built, ' + want.length + ' served)'); bad++; }
+}
+
+const walk = (dir, base = dir) => {
   const out = [];
   for (const name of readdirSync(dir)) {
     const p = dir + '/' + name;
@@ -18,25 +45,22 @@ function walk(dir, base = dir) {
     else out.push(p.slice(base.length + 1));
   }
   return out;
+};
+for (const rel of walk(DIST)) {
+  if (!served.includes(rel)) { differences.push('built but not served: ' + rel); bad++; }
 }
 
-let bad = 0;
-const files = walk(ARTIFACT);
-for (const rel of files) {
-  const want = readFileSync(ARTIFACT + '/' + rel);
-  let got = null;
-  try { got = readFileSync(DIST + '/' + rel); } catch (e) { got = null; }
-  if (!got) {
-    console.log('missing from dist: ' + rel);
-    bad++;
-  } else if (!got.equals(want)) {
-    console.log('differs from the served copy: ' + rel + ' (' + got.length + ' bytes built, ' + want.length + ' served)');
-    bad++;
-  }
-}
 if (bad) {
   console.log('');
-  console.log(bad + ' file(s) in ' + ARTIFACT + ' do not match the build. The source tree has drifted from what is served.');
+  for (const d of differences.slice(0, 40)) console.log('  ' + d);
+  if (differences.length > 40) console.log('  ... and ' + (differences.length - 40) + ' more');
+  console.log('');
+  console.log(bad + ' file(s) differ between this build and ' + BRANCH + '.');
+  if (REPORT_ONLY) {
+    console.log('report-only: not failing this run (a pull request may change the page before it is deployed)');
+    process.exit(0);
+  }
+  console.log('main must build exactly what is served: deploy, or revert.');
   process.exit(1);
 }
-console.log('build matches ' + ARTIFACT + ' (' + files.length + ' file(s) checked)');
+console.log('build matches ' + BRANCH + ' exactly (' + served.length + ' file(s) checked)');
