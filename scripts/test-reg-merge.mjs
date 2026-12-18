@@ -63,6 +63,11 @@ ok('and the record it collides with is the one suppressed', caseB.hide.length ==
 const caseC = JSON.parse(await ev(`JSON.stringify(pmRegMerge([{id:'u3',name:'Zzz Unique Name'},{id:'u4',name:'Zzz Unique Name'}], ${JSON.stringify(idx)}))`));
 ok('cards that match no record are all drawn', caseC.list.length === 2 && caseC.hide.length === 0, caseC.list.length + '/' + caseC.hide.length);
 
+// two accounts that both claimed the same company: both cards are drawn, the record is hidden once,
+// and the merge must not fall over (the queue is his problem, a crash would be ours)
+const caseD = JSON.parse(await ev(`JSON.stringify(pmRegMerge([{id:'u5',name:'One',claimCompany:${JSON.stringify(aSlug)}},{id:'u6',name:'Two',claimCompany:${JSON.stringify(aSlug)}}], ${JSON.stringify(idx)}))`));
+ok('two cards claiming one record both draw and the merge survives', caseD.list.length === 2 && caseD.hide.length === 2, caseD.list.length + '/' + caseD.hide.length);
+
 // ---------- 2. the page itself, with a card injected ----------
 const before = await ev(`document.querySelectorAll('#co-static .cocard:not([style*="display: none"])').length`);
 await ev(`pmRegApply([{id:'u9',name:'A Name That Is Not On Any Record',claimCompany:${JSON.stringify(aSlug)}}])`);
