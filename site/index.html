@@ -5010,7 +5010,10 @@ function pmFillImgs(root){
   for(var i=0;i<imgs.length;i++){
     if(imgs[i].getAttribute('src')) continue;
     /* only a path this site ships: one of the asset folders, then letters, digits and . _ - only */
-    var m=/^(flags|sections|companies|machines|logos|media|icons)\/[A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*$/.exec(String(imgs[i].getAttribute('data-src')||''));
+    /* 18 Dec 2026: the file name was matched but not captured, so m[2] was always undefined and every
+       flag in every menu was set to /flags/undefined.svg - the language menu opened with twelve empty
+       slots and each country menu with its own. The path is captured whole now. */
+    var m=/^(flags|sections|companies|machines|logos|media|icons)\/([A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*)$/.exec(String(imgs[i].getAttribute('data-src')||''));
     if(m){ imgs[i].setAttribute('src', '/' + m[1] + '/' + m[2]); }
   }
 }
@@ -8778,12 +8781,24 @@ function pmSetTitle(){
   var tw=document.querySelector('meta[name="twitter:title"]'); if(tw) tw.setAttribute('content',title);
 }
 var pmApplyLang0=applyLang;
-applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){} };
+applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){}
+/* ...and once more when the page has fully loaded, because the language pack and the first applyLang
+   can land in either order on a deferred build. Cheap, and it only writes two attributes. */
+try{ if(!window.PM_LANG_URL_LOAD){ window.PM_LANG_URL_LOAD=1; window.addEventListener('load', function(){ try{ pmSyncLangUrl(); }catch(e){} }); } }catch(e){} };
+/* 18 Dec 2026: the first applyLang() on load runs earlier in this file than the wrapper above, so a
+   visitor arriving on ?lang=fr kept the English canonical until they touched the menu. Sync once
+   here, where the wrapper and the map both exist. */
+try{ pmSyncLangUrl(); }catch(e){}
 /* PH-S3: the address bar, the canonical and og:url all follow the language, so the page a visitor is
    reading is the page a search engine indexes and the page a copied link reopens. */
 /* 17 Dec 2026, CodeQL: the canonical address is one of four literals rather than a string built at
    run time, so what reaches the canonical and og:url tags is a constant this file wrote. */
-var PM_LANG_URL={en:'https://pharmandi.com/',ar:'https://pharmandi.com/?lang=ar',de:'https://pharmandi.com/?lang=de',it:'https://pharmandi.com/?lang=it'};
+/* 18 Dec 2026: this map held four of the twelve languages, so a French, Spanish, Chinese, Hindi,
+   Turkish, Korean, Japanese or Russian page told a search engine its canonical was the English one -
+   the duplicate the hreflang set says it is not. All twelve, as literals. */
+var PM_LANG_URL={en:'https://pharmandi.com/',ar:'https://pharmandi.com/?lang=ar',de:'https://pharmandi.com/?lang=de',it:'https://pharmandi.com/?lang=it',
+  zh:'https://pharmandi.com/?lang=zh',hi:'https://pharmandi.com/?lang=hi',fr:'https://pharmandi.com/?lang=fr',es:'https://pharmandi.com/?lang=es',
+  tr:'https://pharmandi.com/?lang=tr',ko:'https://pharmandi.com/?lang=ko',ja:'https://pharmandi.com/?lang=ja',ru:'https://pharmandi.com/?lang=ru'};
 function pmLangUrl(code){ return PM_LANG_URL[code]||PM_LANG_URL.en; }
 function pmSyncLangUrl(){
   var want=pmLangUrl(LANG);
