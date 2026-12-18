@@ -7528,7 +7528,7 @@ function buildIndex(){
       }
       if(!en && !ar) return;
       var names=[en, ar, cx('.en .t-ar'), cx('.en .t-en'), card.getAttribute('data-coname')||'', cx('.loc'), cx('p.t-en'), cx('p.t-ar')];
-      INDEX.push({label:function(){ return LANG==='ar' ? (ar||en) : (en||ar); }, tag:'Company', sec:'#companies',
+      INDEX.push({label:function(){ return LANG==='ar' ? (ar||en) : (en||ar); }, tag:function(){ return LANG==='ar' ? 'شركة' : 'Company'; }, sec:'#companies',
                   key:'d|'+slug, slug:slug, q:sNorm(names.join(' | '))});
     })(coCards[ci]);
   }
@@ -7560,7 +7560,7 @@ function doSearch(){
   if(!hits.length){ searchBox.innerHTML='<button type="button">'+t('no_results')+'</button>'; }
   else searchBox.innerHTML=hits.map(function(h,ix){
     var lab = typeof h.label==='function' ? h.label() : h.label;
-    return '<button type="button" data-hit="'+ix+'"><span class="tag">'+esc(h.tag)+'</span>'+esc(lab)+'</button>'; }).join('');
+    return '<button type="button" data-hit="'+ix+'"><span class="tag">'+esc(typeof h.tag==='function'?h.tag():h.tag)+'</span>'+esc(lab)+'</button>'; }).join('');
   searchBox.classList.add('open');
   var btns=searchBox.querySelectorAll('[data-hit]');
   for(var i=0;i<btns.length;i++) btns[i].addEventListener('click', function(){
