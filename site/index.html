@@ -5190,19 +5190,41 @@ APIX.forEach(function(a){ var cc={},ord=[]; (SUP_BY_API[a.id]||[]).forEach(funct
 /* Supplier rows live in data/suppliers.json (670 KB) and are fetched on demand, so the first paint
    does not wait for them. Every caller already tolerates an empty SUPPLIERS array. */
 var PM_SUP_READY=false, PM_SUP_LOADING=false, PM_SUP_WAIT=[];
+/* 18 Dec 2026: the API records are no longer a public file. They live in Firestore under apiData/,
+   and the rules give them only to a signed-in, non-suspended, verified company - the same predicate
+   the CV gate uses. The client gate below is courtesy; the rule is the gate. */
 function loadSuppliers(cb){
   if(PM_SUP_READY){ if(cb) cb(); return; }
   if(cb) PM_SUP_WAIT.push(cb);
   if(PM_SUP_LOADING) return;
   PM_SUP_LOADING=true;
-  fetch('data/suppliers.json').then(function(r){ return r.json(); }).then(function(d){
-    SUPPLIERS=d.SUPPLIERS||[]; SUP_UNV=d.SUP_UNV||[];
+  function finish(){
     PM_SUP_READY=true; PM_SUP_LOADING=false;
     buildSupIndexes(); buildIndex();
     if(currentView()==='apis'){ if(typeof renderApis==='function') renderApis(); if(typeof renderApiGate==='function') renderApiGate(); }
     var w=PM_SUP_WAIT; PM_SUP_WAIT=[];
     for(var i=0;i<w.length;i++){ try{ w[i](); }catch(e){} }
-  }).catch(function(){ PM_SUP_LOADING=false; PM_SUP_WAIT=[]; });
+  }
+  function fail(){ PM_SUP_LOADING=false; var w=PM_SUP_WAIT; PM_SUP_WAIT=[]; for(var i=0;i<w.length;i++){ try{ w[i](); }catch(e){} } }
+  function read(){
+    try{
+      var fs=window.PM_FS.fs, db=window.PM_FS.db;
+      fs.getDocs(fs.collection(db,'apiData')).then(function(snap){
+        var sup=[], unv=[];
+        snap.forEach(function(d){
+          var v=d.data()||{}; var items=v.items||[];
+          if(v.kind==='sup') sup=sup.concat(items); else if(v.kind==='unv') unv=unv.concat(items);
+        });
+        SUPPLIERS=sup; SUP_UNV=unv; finish();
+      }).catch(fail);
+    }catch(e){ fail(); }
+  }
+  if(window.PM_FS&&window.PM_FS.fs){ read(); return; }
+  if(typeof window.PM_BOOT_FB==='function') window.PM_BOOT_FB();
+  var done=false;
+  function once(){ if(done) return; done=true; read(); }
+  window.addEventListener('pm-be-ready', once, {once:true});
+  setTimeout(function(){ if(!done&&window.PM_FS&&window.PM_FS.fs) once(); }, 4000);
 }
 var SUP_COLORS=['#2c3190','#8f3a2e','#2f5d50','#4a3f7a','#7a5a1e','#26546e','#6b2f4a','#3d5a2e'];
 function supColor(n){ var h=0; for(var i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))>>>0; return SUP_COLORS[h%SUP_COLORS.length]; }
