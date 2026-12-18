@@ -4096,7 +4096,7 @@ Object.assign(I18N.ar,{api_h:'المواد الفعالة (APIs)',api_p:'ابح�
     api_gate_search:'لا توجد نتائج مطابقة للعرض لأن المواد الفعالة متاحة للشركات الموثّقة فقط؛ سجّل الدخول بحساب الشركة أو اطلب توثيق صفحة شركتك.',api_show_all:'اعرض كل المواد',api_show_less:'اعرض أقل',rate_none:'لا يوجد تقييم بعد',sup_details:'عرض التفاصيل',sup_hide:'أخفِ التفاصيل',fl_title:'فلترة',fl_clear:'مسح',fl_show:'اعرض الفلاتر',fl_country:'الدولة',fl_cert:'الشهادة',fl_role:'الدور',mf_sup:'المصنّعون والموزّعون',api_req:'طلب التوريد',api_cat_all:'جميع الأقسام',api_qual_all:'كل المؤهلات',api_cat_api:'المواد الفعالة',lay_label:'العرض',lay_v:'قائمة',lay_2:'اثنان في كل صف',lay_3:'ثلاثة في كل صف',req_service:'طلب الخدمة',det_show:'التفاصيل',det_hide:'أخفِ',fl_type:'النوع',fl_region:'منطقة الإنتاج',fl_qual:'المؤهلات',fl_origin:'بلد الشركة',reg_asia:'آسيا',reg_eu:'أوروبا',reg_na:'أمريكا الشمالية',reg_other:'أخرى'});
 Object.assign(I18N.ar,{mc_api:'المادة',mc_checked:'متحقَّق منه في السجل',mc_claimed:'بحسب الشركة، غير متحقَّق منه'});
 Object.assign(I18N.ar,{mc_checked_no:'فُحص في السجل ولم تظهر نتيجة'});
-Object.assign(I18N.ar,{cd_cert:'الشهادة',cd_status:'الحالة',cd_details:'التفاصيل',mc_claimed_short:'حسب الشركة',cd_other:'شهادات أخرى'});
+Object.assign(I18N.ar,{cd_cert:'الشهادة',cd_status:'الحالة',cd_details:'التفاصيل',mc_claimed_short:'بحسب الشركة',cd_other:'شهادات أخرى'});
 /* MACHINE-QUALITY translations (zh, hi, fr, es, tr, ko, ja, ru): written without native review. Needs native review before reliance. Missing keys fall back to English via t(). */
 /* PH-P1 (12 Dec 2026): the eight machine dictionaries now live in lang/pack.js and are merged here
    when the visitor's language needs one, so an English or Arabic visitor never downloads or parses
@@ -5830,7 +5830,7 @@ var MFR_CARDS={
   stats:[
    {k:{ar:'CEP · EDQM',en:'CEP · EDQM'},n:{ar:'2020-092',en:'2020-092'},s:{ar:'موثّق',en:'Verified'},d:{ar:'آخر إصدار 25/09/2026',en:'issued 25/09/2026'},ok:true},
    {k:{ar:'DMF · FDA',en:'DMF · FDA'},n:{ar:'3 ملفات',en:'3 filings'},s:{ar:'نشط',en:'Active'},d:{ar:'18468 · 19997 · 21125',en:'18468 · 19997 · 21125'},ok:true},
-   {k:{ar:'حسب الشركة',en:'Claimed'},n:{ar:'6 أسواق',en:'6 markets'},s:{ar:'غير متحقَّق منها',en:'not checked'},ok:false}
+   {k:{ar:'بحسب الشركة',en:'Claimed'},n:{ar:'6 أسواق',en:'6 markets'},s:{ar:'غير متحقَّق منها',en:'not checked'},ok:false}
   ],
   claim:[{ar:'DMF البرازيل · EU DMF · كندا · اليابان · روسيا · الصين',en:'Brazil DMF · EU DMF · Canada · Japan · Russia · China'}],
   note:null,
@@ -5851,13 +5851,13 @@ var MFR_CARDS={
   made:{ar:'بلد الإنتاج: غير معلن',en:'Produced in: not stated'},
   ok:[],
   no:[
-   {t:{ar:'CEP: لا توجد شهادة باسمه في EDQM',en:'CEP: none under this name at EDQM'},d:{ar:'اتفحص في سجل EDQM',en:'Checked in the EDQM register'},short:{ar:'CEP · EDQM',en:'CEP · EDQM'},st:{ar:'لا يوجد',en:'None'}},
-   {t:{ar:'DMF: لا يوجد DMF باسمه في FDA',en:'DMF: none under this name at FDA'},d:{ar:'اتفحص في قائمة DMF ربع 3 لسنة 2026',en:'Checked in the Q3 2026 DMF list'},short:{ar:'DMF · FDA',en:'DMF · FDA'},st:{ar:'مفيش',en:'None'}}
+   {t:{ar:'CEP: لا توجد شهادة باسمه في EDQM',en:'CEP: none under this name at EDQM'},d:{ar:'فُحص في سجل EDQM',en:'Checked in the EDQM register'},short:{ar:'CEP · EDQM',en:'CEP · EDQM'},st:{ar:'لا يوجد',en:'None'}},
+   {t:{ar:'DMF: لا يوجد DMF باسمه في FDA',en:'DMF: none under this name at FDA'},d:{ar:'فُحص في قائمة DMF للربع الثالث 2026',en:'Checked in the Q3 2026 DMF list'},short:{ar:'DMF · FDA',en:'DMF · FDA'},st:{ar:'لا يوجد',en:'None'}}
   ],
   stats:[
-   {k:{ar:'CEP · EDQM',en:'CEP · EDQM'},n:{ar:'مفيش',en:'None'},s:{ar:'اتفحص',en:'checked'},d:{ar:'سجل EDQM',en:'EDQM register'},ok:false},
-   {k:{ar:'DMF · FDA',en:'DMF · FDA'},n:{ar:'مفيش',en:'None'},s:{ar:'اتفحص',en:'checked'},d:{ar:'قائمة ربع 3 / 2026',en:'Q3 2026 list'},ok:false},
-   {k:{ar:'حسب الشركة',en:'Claimed'},n:{ar:'3',en:'3'},s:{ar:'مش متحقَّق منها',en:'not checked'},ok:false}
+   {k:{ar:'CEP · EDQM',en:'CEP · EDQM'},n:{ar:'لا يوجد',en:'None'},s:{ar:'تم الفحص',en:'checked'},d:{ar:'سجل EDQM',en:'EDQM register'},ok:false},
+   {k:{ar:'DMF · FDA',en:'DMF · FDA'},n:{ar:'لا يوجد',en:'None'},s:{ar:'تم الفحص',en:'checked'},d:{ar:'قائمة ربع 3 / 2026',en:'Q3 2026 list'},ok:false},
+   {k:{ar:'بحسب الشركة',en:'Claimed'},n:{ar:'3',en:'3'},s:{ar:'غير متحقَّق منها',en:'not checked'},ok:false}
   ],
   claim:[{ar:'CEP · USDMF · EDMF (من صفحة الشركة)',en:'CEP · USDMF · EDMF (from the company page)'}],
   note:{ar:'MIDAS مسجّلة في EDQM كحامل CEP لمواد أخرى، مثل الوارفارين والكيتوبروفين، وليست لهذه المادة.',en:'Midas is registered at EDQM as a CEP holder for other APIs, such as warfarin and ketoprofen, not this one.'},
