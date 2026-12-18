@@ -157,10 +157,22 @@ async function goldSealed(user) {
     if (!c.ok) return false;
     const slug = fieldStr((await c.json().catch(() => ({}))).fields, 'claimCompany');
     if (!slug || slug.length > 120) return false;
+    /* 18 Dec 2026, PH-74: the rules moved the owner binding off the world-readable companies document
+       and onto companyOwners/{key}, which only an admin can read. This Worker read the old field, so
+       after the rules deployed a gold-sealed company would still see its CVs listed and would get a
+       silent 403 on the file. The badge is read from companies and the owner from companyOwners - the
+       same two sources the rules use, one of each.
+       If the owner row is missing, this fails closed, exactly as the rules do: a badge on its own opens
+       nothing. It never falls back to approvedUid on companies, because that field is gone from the
+       rules and a fallback would quietly keep the hole open. */
     const co = await fetch(base + 'companies/' + encodeURIComponent(slug), { headers: h });
     if (!co.ok) return false;
     const cf = (await co.json().catch(() => ({}))).fields;
-    return fieldStr(cf, 'badge') === 'yellow' && fieldStr(cf, 'approvedUid') === user.uid;
+    if (fieldStr(cf, 'badge') !== 'yellow') return false;
+    const ow = await fetch(base + 'companyOwners/' + encodeURIComponent(slug), { headers: h });
+    if (!ow.ok) return false;
+    const of = (await ow.json().catch(() => ({}))).fields;
+    return fieldStr(of, 'approvedUid') === user.uid;
   } catch (e) {
     return false;
   }

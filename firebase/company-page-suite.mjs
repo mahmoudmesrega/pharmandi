@@ -87,6 +87,12 @@ await expect('CP-19', 'the public company document is readable and carries the b
   if ('approvedUid' in d.data()) throw new Error('the public document still carries a uid');
 });
 await expect('CP-20', 'the owner document is not readable by a visitor', 'DENY', () => getDoc(doc(anon, 'companyOwners', SLUG)));
+// the upload Worker reads the owner row with the caller's own token, so the owner must be able to read it
+await expect('CP-20b', 'but the approved owner reads its own owner row', 'ALLOW', async () => {
+  const d = await getDoc(doc(ver(OWNER, 'o@acg.test'), 'companyOwners', SLUG));
+  if (!d.exists() || d.data().approvedUid !== OWNER) throw new Error('no row');
+});
+await expect('CP-20c', 'and another company cannot read it', 'DENY', () => getDoc(doc(ver(OTHER, 'x@other.test'), 'companyOwners', SLUG)));
 
 // ---- suspension still bites on the company page layer
 await env.withSecurityRulesDisabled(async (ctx) => { await setDoc(doc(ctx.firestore(), 'accounts', OWNER), { plan: 'free', verified: true, suspended: true }); });

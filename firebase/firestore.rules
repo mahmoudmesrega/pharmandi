@@ -661,7 +661,12 @@ service cloud.firestore {
     // the owner moves to its own document. The public page still reads the badge; only the admin reads
     // this. The badge write puts both documents in one batch, and ownsCompanyPage reads this one.
     match /companyOwners/{key} {
-      allow read, write: if isAdmin();
+      /* 18 Dec 2026: the owner reads its own row and nobody else does. The upload Worker checks the
+         gold seal with the caller's own token, so it has to be able to read this document as the owner
+         - that is what keeps a sealed company able to download its own CV file after the split. Writes
+         stay admin-only, so nothing a company does can move the binding. */
+      allow read: if isAdmin() || (signedIn() && resource.data.get('approvedUid', '') == request.auth.uid);
+      allow write: if isAdmin();
     }
 
     // ---- Subscriptions and CVs (deployed 2026-12-05) ----
