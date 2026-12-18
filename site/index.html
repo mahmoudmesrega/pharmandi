@@ -4707,7 +4707,7 @@ function renderQCDist(){
   if(ql) ql.style.display='none';
   var h='<h3>'+esc(t('qc_dist_chip'))+'</h3><p class="qd-note">'+esc(t('qc_dist_note'))+'</p><div class="qd-grid">';
   QCDIST.forEach(function(d){
-    h+='<div class="qd-item"><b>'+esc(d.name)+'</b><span>'+esc(d.city[LANG]||d.city.en)+' \u00b7 '+esc(d.brand)+'</span><span>'+esc(d.how[LANG]||d.how.en)+'</span>'+(d.site?'<a href="'+esc(d.site)+'" target="_blank" rel="noopener">'+esc(t('qc_dist_site'))+'</a>':'')+'<a href="'+esc(d.src)+'" target="_blank" rel="noopener">'+esc(t('qc_dist_src'))+' '+esc(d.brand)+'</a></div>';
+    h+='<div class="qd-item"><b>'+esc(d.name)+'</b><span>'+esc(d.city[LANG]||d.city.en)+' \u00b7 '+esc(d.brand)+'</span><span>'+esc(d.how[LANG]||d.how.en)+'</span>'+(safeHref(d.site)?'<a href="'+esc(safeHref(d.site))+'" target="_blank" rel="noopener">'+esc(t('qc_dist_site'))+'</a>':'')+(safeHref(d.src)?'<a href="'+esc(safeHref(d.src))+'" target="_blank" rel="noopener">'+esc(t('qc_dist_src'))+' '+esc(d.brand)+'</a>':'')+'</div>';
   });
   box.innerHTML=h+'</div>'; box.style.display='';
 }
@@ -5068,7 +5068,7 @@ function renderCompanies(){
     var IE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
     var IM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
     function mailRow(e){ return '<span class="co-row"><a href="mailto:'+esc(e)+'" dir="ltr">'+IM+esc(e)+'</a><button type="button" class="co-copy" data-copy="'+esc(e)+'">'+t('comp_copy')+'</button></span>'; }
-    if(c.site) links+='<a href="'+esc(c.site)+'" target="_blank" rel="noopener">'+IE+t('comp_site')+'</a>';
+    if(safeHref(c.site)) links+='<a href="'+esc(safeHref(c.site))+'" target="_blank" rel="noopener">'+IE+t('comp_site')+'</a>';
     // D1 (10 Dec 2026): the address lives in the company's own file, site/co/<slug>.json, and is
     // fetched when that company is opened. The list request no longer carries any address, and
     // neither does the search box. A company already opened this session keeps its rows.
@@ -5080,8 +5080,8 @@ function renderCompanies(){
     }
     else if(c.co) links+='<button type="button" class="co-mail" data-mail="'+esc(c.co)+'">'+IM+t('comp_show_mail')+'</button>';
     if(!c.co && !c.contact && !c.careers) links+='<span class="co-none">'+t('comp_noemail')+'</span>';
-    if(c.contact) links+='<a href="'+esc(c.contact)+'" target="_blank" rel="noopener">'+IE+t('comp_contact')+'</a>';
-    if(c.careers) links+='<a href="'+esc(c.careers)+'" target="_blank" rel="noopener">'+IE+t('comp_apply')+'</a>';
+    if(safeHref(c.contact)) links+='<a href="'+esc(safeHref(c.contact))+'" target="_blank" rel="noopener">'+IE+t('comp_contact')+'</a>';
+    if(safeHref(c.careers)) links+='<a href="'+esc(safeHref(c.careers))+'" target="_blank" rel="noopener">'+IE+t('comp_apply')+'</a>';
     html+='<article class="card co-card" data-k="c|'+esc(c.en)+'"><div class="bd"><h3>'+esc(title)+verifiedBadge(c.en)+'</h3><span class="co-sub">'+esc(sub)+'</span>'+
       '<div class="co-loc"><img src="flags/'+c.code+'.svg" alt="" />'+esc(LANG==='ar'?c.country+' · '+c.city:ctry(c)+' · '+c.cityEn)+'</div>'+
       '<div class="co-links">'+links+'</div></div></article>';
@@ -5411,7 +5411,7 @@ function mfrCardSup(sp,L){
   if(sp.unv&&sp.unvnote) ev=(sp.salt?ev:'')+'<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(dTxt(sp.unvnote))+'</span></div>';
   else if(sp.unv) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مدرجة كمنتج لدى الجهة المذكورة، ولا يوجد CEP أو DMF متحقَّق في المصادر التي قرأناها.':X('Listed as a producer by the source below. No CEP or DMF verified in the sources we read.'))+'</span></div>'+(sp.note&&/Sanctions/.test(sp.note)?'<div class="ev miss"><span class="sh">!</span><span>'+esc(ar?'قد تنطبق قيود تصدير أو عقوبات على المشتري المصري. يجب مراجعتها قبل أي تعامل.':X('Sanctions or export restrictions may apply to an Egyptian buyer. Check before any dealing.'))+'</span></div>':'')+(sp.ev&&/buyer guide/.test(sp.ev)?'<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'ورد اسمها في دليل مشترين نشرته Farmson، أي أنه تسويق منافس وليس مصدراً مستقلاً.':X('Named in a buyer guide published by Farmson, which is competitor marketing, not an independent source.'))+'</span></div>':'');
   if(!ev) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'لا يوجد CEP أو DMF متحقَّق حتى الآن':X('No CEP or DMF verified yet'))+'</span></div>';
-  var srcs=srcList(sp).map(function(o){ return '<a href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(srcLab2(o.u,ar))+'</a>'; }).join('');
+  var srcs=srcList(sp).map(function(o){ return safeHref(o.u)?'<a href="'+esc(safeHref(o.u))+'" target="_blank" rel="noopener">'+esc(srcLab2(o.u,ar))+'</a>':''; }).filter(Boolean).join('');
   var det='<div class="sr-det" hidden><div class="cdL-ev" style="margin-top:0;padding-top:0;border-top:0">'+ev+
     '<div class="ev-src"><span>'+esc(ar?'آخر تحقق: '+sp.chk:X('Checked: ')+chkTxt(sp.chk))+'</span>'+srcs+'</div>'+(sp.merged&&sp.merged.length?'<div class="ev-src"><span>'+esc(ar?('أسماء متقاربة في السجلات اتجمعت في بند واحد: '+sp.merged.join('، ')):(X('Register spellings merged into this entry: ')+sp.merged.join(', ')))+'</span></div>':'')+'</div>'+
     '</div>';
@@ -5894,7 +5894,7 @@ var MFR_CARDS={
   ]
  }
 };
-function mfrSrcLinks(c,L){ return c.src.map(function(x){ return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.l[L])+'</a>'; }).join(''); }
+function mfrSrcLinks(c,L){ return c.src.map(function(x){ return safeHref(x.u)?'<a href="'+esc(safeHref(x.u))+'" target="_blank" rel="noopener">'+esc(x.l[L])+'</a>':''; }).filter(Boolean).join(''); }
 function mfrRfq(c){ return '<button type="button" class="btn" onclick="apiRfqOpen(\''+c.apiId+'\')">'+esc(t('api_rfq'))+'</button>'; }
 function mfrChips(c,L,cls1,cls2){
   var h='';
@@ -8026,6 +8026,19 @@ function safeSite(u){
   if(!/^https:\/\/[^\s]+$/i.test(v)) return '';
   try{ var x=new URL(v); return (x.protocol==='https:')?x.href:''; }catch(e){ return ''; }
 }
+/* 18 Dec 2026, audit finding 3: esc() escapes quotes, not schemes, and the company, supplier and QC
+   links were built straight from stored values - so a stored "javascript:..." was a live link on a
+   public page. Every href that comes from data goes through here: https for an outside address,
+   mailto: for an address, a site-relative path for an internal one, and nothing else. safeSite above
+   stays as it was for the places that only ever want an outside https address. */
+function safeHref(u){
+  var v=String(u==null?'':u).trim();
+  if(!v) return '';
+  if(/^https:\/\//i.test(v)){ try{ var x=new URL(v); return x.protocol==='https:'?x.href:''; }catch(e){ return ''; } }
+  if(/^mailto:[^"'<>\s]+$/i.test(v)) return v;
+  if(/^\/(?!\/)[A-Za-z0-9._~\-/%?=&#]*$/.test(v)) return v;
+  return '';
+}
 function renderAcctPanel(){
   var m=userDrawerMode, body=document.getElementById('ud-body'), h='';
   document.getElementById('ud-title').textContent=t({profile:'prof_h',reqs:'reqs_h',ads:'ads_h',apps:'apps_h'}[m]);
@@ -9723,7 +9736,7 @@ function ddRenderList(){
       var inner='<b dir="auto">'+esc(meta.title(it))+'</b>'+
         (sub?'<div class="mini" style="margin-top:4px">'+sub+'</div>':'')+
         (ex?'<div class="mini" style="margin-top:4px" dir="auto">'+esc(String(ex).slice(0,260))+'</div>':'')+
-        (lk?'<a class="mini" style="margin-top:6px;display:inline-block" href="'+esc(lk[0])+'" target="_blank" rel="noopener">'+esc(lk[1])+'</a>':'');
+        (lk&&safeHref(lk[0])?'<a class="mini" style="margin-top:6px;display:inline-block" href="'+esc(safeHref(lk[0]))+'" target="_blank" rel="noopener">'+esc(lk[1])+'</a>':'');
       h+=ddCard(inner);
     });
     out.innerHTML=h+'</div>';
