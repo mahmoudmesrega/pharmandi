@@ -7,6 +7,7 @@
 // 820,159 -> 711,296 bytes raw, 245,636 -> 215,137 gzipped, so every visitor downloads 30 KB less.
 // Only the built copy is touched, so a change can never be made in dist/ and lost.
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { minify } from 'terser';
 import { buildCompanyPages } from './build-company-pages.mjs';
@@ -27,6 +28,7 @@ mkdirSync(root + 'dist/js', { recursive: true });
 const pagePath = root + 'dist/index.html';
 const source = readFileSync(pagePath, 'utf8');
 const parts = [];
+const scriptFiles = [];
 let pos = 0;
 let minified = 0;
 const inline = /<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g;
@@ -45,9 +47,18 @@ while ((m = inline.exec(source)) !== null) {
   // could not paint the directory until it had parsed and executed all of them. Each block becomes
   // its own file under js/, loaded with defer, which keeps document order and lets the markup paint
   // first. A module keeps its type, which is deferred anyway.
-  const file = 'js/p' + (minified + 1) + '.js';
+  /* 18 Dec 2026: the file name carries a hash of its own bytes, so a page can never pair with a
+     JavaScript file it was not built against. GitHub Pages serves js/*.js with max-age 14400 under a
+     name that never changed, so a returning visitor could hold new HTML and four-hour-old scripts -
+     and since the split boundaries move when the page changes, "old scripts" can mean the wrong code
+     in the wrong file. With the hash in the name the page fetches exactly what it was built with, and
+     the deploy keeps the previous generation's files so a page still in a visitor's cache keeps
+     working. The build refuses to emit an unhashed name below. */
+  const hash = createHash('sha256').update(out.code).digest('hex').slice(0, 8);
+  const file = 'js/p' + (minified + 1) + '.' + hash + '.js';
   const isModule = /type\s*=\s*["']?module/i.test(m[1] || '');
   writeFileSync(root + 'dist/' + file, out.code);
+  scriptFiles.push(file);
   parts.push(source.slice(pos, m.index));
   parts.push('<script' + (isModule ? ' type="module"' : '') + ' src="/' + file + '"' + (isModule ? '' : ' defer') + '></script>');
   pos = m.index + m[0].length;
@@ -57,8 +68,18 @@ parts.push(source.slice(pos));
 const built = parts.join('');
 writeFileSync(pagePath, built);
 
+/* 18 Dec 2026: a script tag without a content hash is the fault this build change exists to remove,
+   so the build refuses to write one rather than trusting the code above to stay correct. */
+{
+  const unhashed = [...built.matchAll(/src="\/js\/(p[0-9]+)\.js"/g)].map((x) => x[1]);
+  if (unhashed.length) throw new Error('script tags with no content hash in their name: ' + unhashed.join(', '));
+  const missing = scriptFiles.filter((f) => !existsSync(root + 'dist/' + f));
+  if (missing.length) throw new Error('script files referenced but not written: ' + missing.join(', '));
+}
+
 const gz = (s) => gzipSync(Buffer.from(s, 'utf8'), { level: 9 }).length;
 console.log('built dist/ from site/');
+console.log('script files: ' + scriptFiles.join(', '));
 console.log('minified ' + minified + ' inline script(s): ' + source.length + ' -> ' + built.length +
   ' bytes raw, ' + gz(source) + ' -> ' + gz(built) + ' gzipped');
 

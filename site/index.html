@@ -10304,9 +10304,43 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   },true);
 })();
 </script>
-<script data-keep>/* 18 Dec 2026, finding F: if one script file fails to load, the page says so instead of half working in silence. */
-(function(){function say(){var n=document.getElementById('pm-notice');if(!n)return;n.textContent=(document.documentElement.lang==='en'?'Part of the page did not load. Reload to try again.':'لم يُحمَّل جزء من الصفحة. حدّث الصفحة.');n.hidden=false;}
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')say();},true);})();
+<script data-keep>/* 18 Dec 2026, finding F: if one script file fails to load, the page says so instead of half working in silence.
+   18 Dec 2026, second pass: the guard covers the three ways a section actually died, not just one. (1) The file does not
+   arrive at all - the element fires an error event. (2) The file arrives truncated or half-parsed, so it fires load and
+   then defines nothing - no error event, and the sections that use its symbols die with ReferenceErrors. (3) A script
+   runs and throws. After the page has loaded it also checks that the symbols the sections stand on are really there.
+   The notice speaks the page's own language even when the module that sets the language is the file that went missing.
+   When everything loads, no listener fires, nothing is written and the page behaves exactly as before. */
+(function(){
+  function lang(){
+    var q=(location.search.match(/[?&]lang=(en|ar)(?:&|$)/)||[])[1];
+    if(q) return q;
+    try{ var st=localStorage.getItem('pm_lang'); if(st==='ar'||st==='en') return st; }catch(e){}
+    return document.documentElement.lang==='en'?'en':'ar';
+  }
+  var shown=false;
+  function say(){
+    if(shown) return; shown=true;
+    var n=document.getElementById('pm-notice'); if(!n) return;
+    n.textContent=(lang()==='ar'?'لم يُحمَّل جزء من الصفحة. حدّث الصفحة.':'Part of the page did not load. Reload to try again.');
+    n.hidden=false;
+  }
+  /* the file never arrived */
+  document.addEventListener('error',function(e){ var t=e.target; if(t&&t.tagName==='SCRIPT') say(); },true);
+  /* a script ran and threw: only the faults that leave a section dead, never a stray third-party error */
+  window.addEventListener('error',function(e){
+    var msg=(e&&(e.message||(e.error&&e.error.message)))||'';
+    if(/is not defined|before initialization|SyntaxError|Unexpected token|Unexpected end of input/i.test(msg)) say();
+  });
+  /* the file arrived but defined nothing: ask for the symbols the sections stand on */
+  function verify(){
+    var need=['I18N','t','itInit'],miss=[];
+    for(var i=0;i<need.length;i++){ if(typeof window[need[i]]==='undefined') miss.push(need[i]); }
+    if(miss.length) say();
+  }
+  if(document.readyState==='complete') setTimeout(verify,0);
+  else window.addEventListener('load',function(){ setTimeout(verify,0); },{once:true});
+})();
 </script>
 </body>
 
