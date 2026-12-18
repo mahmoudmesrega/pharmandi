@@ -2227,7 +2227,9 @@ html[lang="en"] #co-static .t-ar{display:none}
   var CUR='page';
 
   function $(id){ return document.getElementById(id); }
-  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  /* 18 Dec 2026, deep review item 3: the apostrophe is escaped too. It was the one character that could
+     end a single-quoted attribute or an inline handler early. */
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   function T(ar,en){ return '<span class="t-ar">'+ar+'</span><span class="t-en">'+en+'</span>'; }
   function msg(id,html,cls){ var e=$(id); if(!e) return; e.className='dmsg '+(cls||''); e.innerHTML=html||''; }
   function val(id){ var e=$(id); return e?e.value.trim():''; }
@@ -2708,7 +2710,7 @@ html[lang="en"] #co-static .t-ar{display:none}
   (function(){
     var S=document.getElementById('claimpage'); if(!S) return;
     function $(id){ return document.getElementById(id); }
-    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
     var FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','outlook.com','live.com','msn.com','icloud.com','me.com','aol.com','proton.me','protonmail.com','gmx.com','mail.com','yandex.com','zoho.com'];
     var slug='', coName='', domains=[], mail='', code='';
     /* 17 Dec 2026: step 3 is the waiting step for every claimant, whoever opened it and whichever
@@ -4748,7 +4750,7 @@ function verifiedBadge(name){
 function monoFrom(name){ var p=(name||'?').trim().split(/\s+/); var m=''; for(var i=0;i<p.length&&i<2;i++) m+=p[i].charAt(0).toUpperCase(); return m||'?'; }
 // 10 Dec 2026: esc is called on whatever a record holds, and a quote request holds its items as a
 // list, so (s||'').replace threw a TypeError and the whole My requests panel died. Coerce first.
-function esc(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function esc(s){ s=(s==null?'':String(s)); return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
 /* ================= MARKETPLACE / QUALITY / SUPPLIES ================= */
 var mktFilter='all';
@@ -9127,6 +9129,7 @@ async function pmBootFB(){
       var email=String(r.email==null?'':r.email).trim(), phone=String(r.phone==null?'':r.phone).trim();
       if(!email) return Promise.reject(new Error(say('Enter an email address.','اكتب إيميل.','Bitte eine E-Mail-Adresse eingeben.','Inserisci un indirizzo e-mail.')));
       if(over(email,120)) return Promise.reject(new Error(say('The email address is longer than 120 characters. Shorten it and send again.','الإيميل أطول من ١٢٠ حرف. قصّره وابعت تاني.','Die E-Mail-Adresse ist länger als 120 Zeichen. Bitte kürzen und erneut senden.','L\'indirizzo e-mail supera i 120 caratteri. Accorcialo e invia di nuovo.')));
+      if(!phone) return Promise.reject(new Error(say('Enter a phone number.','اكتب رقم تليفون.','Bitte eine Telefonnummer eingeben.','Inserisci un numero di telefono.')));
       if(over(phone,40)) return Promise.reject(new Error(say('The phone number is longer than 40 characters. Shorten it and send again.','رقم التليفون أطول من ٤٠ حرف. قصّره وابعت تاني.','Die Telefonnummer ist länger als 40 Zeichen. Bitte kürzen und erneut senden.','Il numero di telefono supera i 40 caratteri. Accorcialo e invia di nuovo.')));
       r=Object.assign({},r,{
         planName:cut(r.planName,80)||String(r.plan||''),
