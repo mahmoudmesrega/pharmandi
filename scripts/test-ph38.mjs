@@ -1,6 +1,6 @@
 // PH-38: does a Google sign-in end with a users/{uid} profile, and is a returning user's kept?
 //   node /tmp/ph38.mjs <page file> <label>
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { readFileSync } from 'node:fs';
 
 const FILE = process.argv[2] || REPO + '/site/index.html';

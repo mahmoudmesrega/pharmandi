@@ -1,6 +1,6 @@
 // PH-S3: each language has a real URL, so a shared link keeps its language and the alternates are real.
 //   node scripts/test-phs3.mjs
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';

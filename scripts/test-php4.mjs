@@ -8,7 +8,7 @@
 //      account is used, so this measures the SDK boot, not the signed-in header itself)
 //   3. a cold data view: from a fresh page, open #apis and time it until the first supplier row is
 //      on screen - the number a deferral must not make worse
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';

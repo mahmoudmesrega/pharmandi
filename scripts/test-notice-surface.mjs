@@ -1,6 +1,6 @@
 // A picture of the notice surface, and a check that it does not move the layout.
 //   node /tmp/notice.mjs
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';

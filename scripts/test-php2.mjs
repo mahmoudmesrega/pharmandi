@@ -6,7 +6,7 @@
 //   - the tiles the browser picks are the 560w files, not the 720w originals
 //   - the header wordmark is the small file and is still drawn at 33x30
 //   - the flag images inside closed dropdowns are not fetched until a menu opens
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';

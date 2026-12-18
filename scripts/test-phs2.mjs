@@ -1,6 +1,6 @@
 // PH-S2: the page states what it is, in the shape search engines read, and says nothing it cannot prove.
 //   node scripts/test-phs2.mjs
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { readFileSync } from 'node:fs';
 const DIR = process.env.PM_SITE_DIR || REPO + '/site';
 const page = readFileSync(DIR + '/index.html', 'utf8');

@@ -8,7 +8,7 @@
 //      the person waited for a limit that would never clear
 // The dialog surface is exercised in the page itself; the two code paths that reach it are checked
 // against the served file so a later edit cannot quietly drop them.
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';

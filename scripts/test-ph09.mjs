@@ -1,6 +1,6 @@
 // PH-09: does a stored CV file that refuses to delete leave an orphan behind, silently?
 //   node /tmp/ph09.mjs <page file> <label>
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { readFileSync } from 'node:fs';
 
 const FILE = process.argv[2] || REPO + '/site/index.html';

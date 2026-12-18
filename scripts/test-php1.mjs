@@ -7,7 +7,7 @@
 // Before the change the page carried 8 dictionaries of 468 keys each in every visitor's download:
 // ~1.1 MB of HTML, all of it parsed on a phone before anything could be used, and no way to switch
 // to one of those languages without the whole file already being there.
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';

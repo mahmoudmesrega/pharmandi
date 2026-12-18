@@ -5,7 +5,7 @@
 // Firebase picks the mail template from auth.languageCode. The page never set it, so the SDK fell back
 // to the browser's language: a person reading the site in Arabic with an English browser got English
 // mail. This checks the value actually set on the real auth instance, in a real page.
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';

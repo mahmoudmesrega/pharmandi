@@ -3,7 +3,7 @@
 //   1. the language selector's label is in the reader's language, not always English
 //   2. a dialog takes focus when it opens and gives it back when it closes
 //   3. a form error is announced and tied to the fields it is about
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';

@@ -11,7 +11,7 @@
 //   2. cached state says unverified, the server agrees          -> still unverified, resend offered
 //   3. landing on #verified before the account is known          -> no dialog is opened at all
 //   4. the shipped code reads the account back before deciding
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';

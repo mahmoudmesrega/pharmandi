@@ -1,6 +1,6 @@
 // PH-23 / PH-25: the CV access matrix, including a grant being revoked and coming back.
 //   node /tmp/ph23.mjs <rules file> <port> <label>
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { spawn } from 'node:child_process';
 const RULES = process.argv[2] || REPO + '/firebase/firestore.rules';
 const PORT = process.argv[3] || '8091';

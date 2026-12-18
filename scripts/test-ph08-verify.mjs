@@ -1,7 +1,7 @@
 // PH-08 end to end: verify-backup against a real dump, then against the same dump with one byte
 // changed. The source counts come from the Firestore emulator, so the whole CLI path runs.
 //   node /tmp/ph08.mjs
-const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
