@@ -5677,9 +5677,12 @@ function renderApis(){
   var ix=document.getElementById('api-index-list');
   if(ix){
     var groups={}, order=[];
-    list.forEach(function(a){ var L=a.en.charAt(0).toUpperCase(); if(!groups[L]){ groups[L]=[]; order.push(L); } groups[L].push(a); });
+    /* 19 Dec 2026, his word: the panel is the index, so it lists every ingredient that matches, not the
+       six the grid shows before "Show all". The grid's cap is a screen-length choice; the index must not
+       repeat it, or the panel reads as if the rest of the register was deleted. */
+    full.forEach(function(a){ var L=a.en.charAt(0).toUpperCase(); if(!groups[L]){ groups[L]=[]; order.push(L); } groups[L].push(a); });
     order.sort();
-    var g='<button type="button" class="ix-all" onclick="apiBack()">'+esc(t('api_cat_all'))+'</button>';
+    var g='<button type="button" class="ix-all" onclick="apiBack()">'+esc(t('api_cat_all'))+' ('+full.length+')</button>';
     order.forEach(function(L){
       g+='<div class="ix-l">'+L+'</div>';
       groups[L].forEach(function(a){ g+='<button type="button" onclick="apiOpen(\''+a.id+'\')">'+esc(apiName(a))+'<small>'+esc(apiSub(a))+'</small></button>'; });
@@ -9021,10 +9024,20 @@ function showView(){
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
   var links=document.querySelectorAll('nav.main a');
   for(var j=0;j<links.length;j++) links[j].classList.toggle('cur', links[j].getAttribute('href')==='#'+v);
-  if(lastView!==v) window.scrollTo(0,0); lastView=v;
+  var viewChanged = lastView!==v;
+  if(viewChanged) window.scrollTo(0,0); lastView=v;
   try{ pmSetTitle(); }catch(e){}
   if(typeof window.pmGatePlans==='function') window.pmGatePlans();
-  if(v==='apis') loadSuppliers();
+  /* 19 Dec 2026, his word: a search he typed stayed in the box and stayed applied when he came back to
+     the page. Coming back to the section now starts from an empty field and the whole register. */
+  if(v==='apis'){
+    if(viewChanged){
+      apiQ='';
+      var aqi=document.getElementById('api-q'); if(aqi) aqi.value='';
+      if(typeof renderApis==='function') renderApis();
+    }
+    loadSuppliers();
+  }
 }
 window.addEventListener('hashchange', showView);
 showView();
