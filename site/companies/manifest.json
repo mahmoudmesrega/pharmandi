@@ -1026,13 +1026,7 @@
    "fmt": "webp"
   }
  },
- "aug-pharma": {
-  "logo": {
-   "file": "companies/aug-pharma-logo.webp",
-   "src": "https://cdn-ildeidb.nitrocdn.com/JHwaSwJbVgZcVEnKQgoRXRbbbgkPIcfY/assets/images/optimized/rev-12332ad/augpharma.com/wp-content/uploads/2025/03/logo-1.png",
-   "fmt": "webp"
-  }
- },
+ "aug-pharma": {},
  "medis-medical-distribution": {
   "logo": {
    "file": "companies/medis-medical-distribution-logo.webp",

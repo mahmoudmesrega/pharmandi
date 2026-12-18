@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>404 — Pharmandi | فارماندي</title>
+<title>الصفحة غير موجودة | Pharmandi</title>
 <!-- 18 Dec 2026, finding PH-65. This file used to be the React preview's shell: a navy body with an
      empty #root and a script tag pointing at ./assets/index-*.js, which this site does not ship. A
      visitor who mistyped an address, or followed a card with no page behind it, got a blank dark
@@ -58,8 +58,8 @@ html[lang="en"] body{font-family:'Manrope',system-ui,sans-serif}
   <div class="box">
     <p class="code" aria-hidden="true">404</p>
     <h1><span class="t-ar">الصفحة غير موجودة</span><span class="t-en">Page not found</span></h1>
-    <p><span class="t-ar">الرابط الذي فتحته غير موجود، أو أن الصفحة أُزيلت.</span><span class="t-en">The address you opened does not exist, or the page has been removed.</span></p>
-    <a class="btn" href="/"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a>
+    <p><span class="t-ar">ربما نُقلت هذه الصفحة أو لم تعد متاحة.</span><span class="t-en">This page may have moved or is no longer available.</span></p>
+    <a class="btn" href="/"><span class="t-ar">العودة إلى الرئيسية</span><span class="t-en">Back to Home</span></a>
   </div>
 </main>
 <footer><span class="t-ar">&copy; 2026 فارماندي</span><span class="t-en">&copy; 2026 Pharmandi</span></footer>
@@ -76,6 +76,7 @@ html[lang="en"] body{font-family:'Manrope',system-ui,sans-serif}
   }catch(e){}
   document.documentElement.lang = code;
   document.documentElement.dir = code==='ar' ? 'rtl' : 'ltr';
+  document.title = code==='ar' ? 'الصفحة غير موجودة | Pharmandi' : 'Page not found | Pharmandi';
 })();
 </script>
 </body>
