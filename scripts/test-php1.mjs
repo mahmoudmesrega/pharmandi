@@ -11,8 +11,8 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { readFile as rf } from 'node:fs/promises';
-import { extname, join } from 'node:path';
-import { execSync } from 'node:child_process';
+import { extname, join, resolve, sep } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
 const before = process.argv.includes('--before');
@@ -23,12 +23,17 @@ const PORT = 8195, DBG = 9515;
 let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php1-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  // 18 Dec 2026 (CodeQL js/indirect-command-line-injection): the revision comes from argv, so it is checked
+  // against the shape of a revision and passed as an argument array - no shell, nothing to interpolate.
+  if (!/^[A-Za-z0-9._~^@{}\-]+$/.test(rev) || rev.startsWith('-')) throw new Error('unexpected --rev value: ' + rev);
+  writeFileSync(join(DIR, 'index.html'), execFileSync('git', ['show', `${rev}:site/index.html`], { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = createServer(async (q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html';
-  try { const b = await rf(join(DIR, p)); r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); return; } catch { }
+      const target = resolve(DIR, '.' + p);
+    if (target !== DIR && !target.startsWith(DIR + sep)) { r.writeHead(403); r.end('forbidden'); return; }
+    try { const b = await rf(target); r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); return; } catch { }
   r.writeHead(404); r.end('not found');
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));

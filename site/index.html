@@ -5016,8 +5016,15 @@ function pmFillImgs(root){
        previous pattern allowed dots, which let a path climb out of its folder once the browser resolved it. */
     var m=/^(flags|sections|companies|machines|logos|media|icons)\/([A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)*)$/.exec(raw);
     if(m && imgs[i].tagName==='IMG'){
-      var parts=m[2].split('/').map(encodeURIComponent);
-      imgs[i].src='/' + m[1] + '/' + parts.join('/');
+      /* 18 Dec 2026: the folder half of the address comes from a fixed table with no prototype, not from the
+         matched text, so the request can only ever be one of these seven folders. The file half is encoded
+         segment by segment. Same addresses as before, for every data-src the page actually carries. */
+      var FOLDER=Object.assign(Object.create(null),{flags:'/flags/',sections:'/sections/',companies:'/companies/',machines:'/machines/',logos:'/logos/',media:'/media/',icons:'/icons/'});
+      var folder=FOLDER[m[1]];
+      if(folder){
+        var parts=m[2].split('/').map(encodeURIComponent);
+        imgs[i].src=folder + parts.join('/');
+      }
     }
   }
 }
