@@ -2271,7 +2271,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     {id:'cv',        label:['السيرة الذاتية','CVs'],          title:['السيرة الذاتية','CVs']}
   ];
   var SUBS={
-    page:['بعد الاستلام، كل اللي إحنا كتبناه ده تقدر تعدّله وتحفظه، وتضيف منتجاتك ومعداتك وصورك.','Once claimed, everything we wrote here is yours to change and save, and you can add your products, equipment and photos.'],
+    page:['بعد ثبوت ملكية الصفحة، يمكنك تعديل كل ما كتبناه هنا وحفظه، وإضافة منتجاتك ومعداتك وصورك.','Once claimed, everything we wrote here is yours to change and save, and you can add your products, equipment and photos.'],
     products:['المنتجات التي تظهر على صفحة الشركة.','The products that appear on the company page.'],
     equipment:['المعدات التي تظهر على صفحة الشركة.','The equipment that appears on the company page.'],
     photos:['شعار الشركة والصور التي تظهر على صفحتها.','The company logo and the photos on its page.'],
@@ -2395,9 +2395,9 @@ html[lang="en"] #co-static .t-ar{display:none}
         btn.disabled=false; var c=(e&&e.code)||'';
         /* a rules refusal and a refused field both arrive as permission-denied, so this message names
            both possibilities instead of telling an owner they do not own their own page */
-        if(c==='permission-denied') msg('d-msg-page', T('الحفظ اترفض. اتأكد إن الصفحة معتمدة وإنك داخل بحساب صاحبها، ولو الموقع الرسمي فيه حاجة راجعها، وبعدين حاول تاني.','The save was refused. Check that the page is approved and that you are signed in as its owner, and check the website field, then try again.'),'bad');
+        if(c==='permission-denied') msg('d-msg-page', T('رُفض الحفظ. تأكد من أن الصفحة معتمدة وأنك مسجّل الدخول بحساب صاحبها، وإن كان في الموقع الرسمي شيء فراجعه، ثم حاول مرة أخرى.','The save was refused. Check that the page is approved and that you are signed in as its owner, and check the website field, then try again.'),'bad');
         else if(c==='invalid-argument') msg('d-msg-page', T('في خانة مرفوضة. راجع الموقع الرسمي والتليفون وحاول تاني.','A field was refused. Check the website and the phone, then try again.'),'bad');
-        else msg('d-msg-page', T('الحفظ ما تمش. جرّب تاني.','The save did not go through. Try again.'),'bad');
+        else msg('d-msg-page', T('لم يتم الحفظ. حاول مرة أخرى.','The save did not go through. Try again.'),'bad');
       });
   }
 
@@ -2541,7 +2541,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       renderPhotos();
       msg('d-msg-photos', T('تم رفع الصورة. اضغط «حفظ الصور» ليُسجَّل ذلك في بيانات الشركة.','The photo is uploaded. Press save photos so it is recorded in the company data.'),'hint');
     }).catch(function(){
-      msg('d-msg-photos', T('الرفع ما تمش. جرّب تاني.','The upload did not go through. Try again.'),'bad');
+      msg('d-msg-photos', T('لم يتم الرفع. حاول مرة أخرى.','The upload did not go through. Try again.'),'bad');
     });
   }
 
@@ -2552,7 +2552,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       LOGO=url; renderPhotos(); paintId();
       msg('d-msg-photos', T('تم رفع الشعار. اضغط «حفظ الصور» ليُسجَّل.','The logo is uploaded. Press save photos so it is recorded.'),'hint');
     }).catch(function(){
-      msg('d-msg-photos', T('رفع الشعار ما تمش. جرّب تاني.','The logo upload did not go through. Try again.'),'bad');
+      msg('d-msg-photos', T('لم يتم رفع الشعار. حاول مرة أخرى.','The logo upload did not go through. Try again.'),'bad');
     });
   }
 
@@ -2574,7 +2574,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       else msg('d-msg-photos', T('الرفع تم بس الصورة ما رجعتش من السجل. متعتمدش عليها لحد ما تظهر.','The upload happened, but the photo did not come back from the record. Do not rely on it until it shows.'),'bad');
     }).catch(function(e){
       btn.disabled=false; var c=(e&&e.code)||'';
-      if(c==='permission-denied') msg('d-msg-photos', T('الحفظ اترفض. اتأكد إن الصفحة معتمدة وإنك داخل بحساب صاحبها، وبعدين حاول تاني.','The save was refused. Check that the page is approved and that you are signed in as its owner, then try again.'),'bad');
+      if(c==='permission-denied') msg('d-msg-photos', T('رُفض الحفظ. تأكد من أن الصفحة معتمدة وأنك مسجّل الدخول بحساب صاحبها، ثم حاول مرة أخرى.','The save was refused. Check that the page is approved and that you are signed in as its owner, then try again.'),'bad');
       else msg('d-msg-photos', T('الحفظ ما تمش. جرّب تاني.','The save did not go through. Try again.'),'bad');
     });
   }
@@ -2663,7 +2663,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     </div>
 
     <div class="cp-card cp-step" id="cp-s1">
-      <div class="hd"><span class="n">1</span><span class="t-ar">أكد إنك من الشركة</span><span class="t-en">Confirm you are from the company</span></div>
+      <div class="hd"><span class="n">1</span><span class="t-ar">أكد أنك من الشركة</span><span class="t-en">Confirm you are from the company</span></div>
       <div class="cp-body">
         <div>
           <div class="cp-ro"><span class="t-ar">الصفحة التي تطلب ملكيتها: </span><span class="t-en">The page you are claiming: </span><b id="cp-ro-line">—</b></div>
@@ -2680,7 +2680,7 @@ html[lang="en"] #co-static .t-ar{display:none}
           <p class="rule"><span class="t-ar">يجب أن يكون البريد الإلكتروني بريد عمل، وليس بريداً مجانياً مثل Yahoo أو Gmail. ولا يُشترط أن يكون على نطاق الشركة نفسها.</span><span class="t-en">The address has to be a work address, not a free one such as Yahoo or Gmail. It does not have to be on the company's own domain.</span></p>
           <ul>
             
-            <li><span class="t-ar">كل طلب بيستنى موافقة الإدارة</span><span class="t-en">Every claim waits for Pharmandi's approval</span></li>
+            <li><span class="t-ar">كل طلب ينتظر موافقة الإدارة</span><span class="t-en">Every claim waits for Pharmandi's approval</span></li>
             
           </ul>
         </aside>
@@ -2866,8 +2866,8 @@ html[lang="en"] #co-static .t-ar{display:none}
           var c=(err&&(err.code||err.message))||'';
           if(c==='free-domain'){ setMsg('cp-s1-msg',freeMsg(),'bad'); }
           else if(c==='rate-limited'){ setMsg('cp-s1-msg','بعتنالك رسالة قريب. استنى دقيقة وجرّب تاني.','bad'); }
-          else if(c==='exists'){ setMsg('cp-s1-msg','الإيميل ده عليه حساب بالفعل. سجّل الدخول بيه وارجع لنفس اللينك.','bad'); }
-          else if(c==='send-failed-account-left'){ setMsg('cp-s1-msg','الرسالة ما اتبعتتش، والحساب اللي اتعمل فضل موجود. متجرّبش تاني بنفس الإيميل وكلّم الإدارة.','bad'); }
+          else if(c==='exists'){ setMsg('cp-s1-msg','يوجد حساب على هذا البريد الإلكتروني بالفعل. سجّل الدخول به ثم عد إلى الرابط نفسه.','bad'); }
+          else if(c==='send-failed-account-left'){ setMsg('cp-s1-msg','لم تُرسل الرسالة، والحساب الذي أُنشئ ما زال موجوداً. لا تحاول مرة أخرى بالبريد الإلكتروني نفسه، وتواصل مع الإدارة.','bad'); }
           else { setMsg('cp-s1-msg','الرسالة ما اتبعتتش. جرّب تاني.','bad'); }
           if(window.console&&console.warn) console.warn('claim send failed',err);
         });
@@ -2880,7 +2880,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       if(!(window.BE&&BE.resendVerification)){ setMsg('cp-s2-msg', ar?'لم يُربط الإرسال بعد. حاول مرة أخرى بعد قليل.':'Sending is not connected yet. Try again in a moment.', 'bad'); return; }
       var btn=this; btn.disabled=true;
       setMsg('cp-s2-msg', ar?'جارٍ إعادة إرسال الرابط...':'Sending the link again...', 'hint');
-      BE.resendVerification().then(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'بعتنا اللينك تاني على نفس الإيميل.':'We sent the link again to the same address.', 'hint'); })
+      BE.resendVerification().then(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'أعدنا إرسال الرابط إلى البريد الإلكتروني نفسه.':'We sent the link again to the same address.', 'hint'); })
         .catch(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'تعذّر إرسال الرابط. حاول مرة أخرى بعد قليل.':'We could not send the link. Try again in a moment.', 'bad'); });
     });
     $('cp-verify').addEventListener('click', function(){
@@ -2890,14 +2890,14 @@ html[lang="en"] #co-static .t-ar{display:none}
         .then(function(r){
           btn.disabled=false; setMsg('cp-s2-msg','');
           if(r&&r.verified){ toStep3(); return; }
-          setMsg('cp-s2-msg','الإيميل لسه مش متأكد. افتح الرسالة واضغط اللينك، وبعدها اضغط هنا تاني.','bad');
+          setMsg('cp-s2-msg','لم يتم تأكيد البريد الإلكتروني بعد. افتح الرسالة واضغط على الرابط، ثم اضغط هنا مرة أخرى.','bad');
         })
         .catch(function(err){
           btn.disabled=false;
           var c2=(err&&(err.code||err.message))||'';
           if(c2==='not-signed-in'){ setMsg('cp-s2-msg','افتح رابط الرسالة أولاً في المتصفح نفسه، ثم اضغط هنا.','bad'); }
           else if(c2==='claim-not-recorded'){ setMsg('cp-s2-msg','الإيميل اتأكد، بس الطلب ما اتسجّلش. جرّب تاني بعد شوية، ولو فضل كده كلّم الإدارة.','bad'); }
-          else { setMsg('cp-s2-msg','التأكيد ما تمش. جرّب تاني.','bad'); }
+          else { setMsg('cp-s2-msg','لم يتم التأكيد. حاول مرة أخرى.','bad'); }
         });
     });
     window.addEventListener('hashchange', route);
@@ -3085,7 +3085,7 @@ html[lang="en"] #co-static .t-ar{display:none}
   </section>
 
   <section id="plans">
-    <div class="wrap">
+    <div class="wrap" style="display:none">
       <div class="sec-head"><div><h2 data-i18n="plans_h">Subscriptions</h2><p data-i18n="plans_p">Anyone can create an account and look around. Everything else needs a subscription.</p></div></div>
       <div class="pl-grid" id="pl-grid"></div>
       <h3 class="pl-h3" data-i18n="plans_what_h">What each subscription includes</h3>
@@ -4019,7 +4019,7 @@ var I18N = {
     q1:'التحليل والنقاء بـ HPLC / UPLC',q1s:'الهوية والتركيز والشوائب للمواد الفعالة والمنتجات النهائية.',q2:'اختبارات الذوبان والتفكك',q2s:'أقراص وكبسولات تُختبر بطرق دستور الأدوية.',q3:'الأحياء الدقيقة والتعقيم',q3s:'اختبارات العبء الميكروبي والسموم الداخلية (الإندوتوكسينات) والتعقيم للخطوط المعقمة.',q4:'دراسات الثبات',q4s:'غرف ثبات طويلة الأجل ومسرّعة بشروط ICH.',
     about_h:'عن فارماندي',contact_p:'لأي استفسار أو شراكة أو إضافة شركتك، راسلنا على:',about_v_t:'رؤيتنا',about_v_p:'أن نكون المرجع الأول لصناعة الدواء في المعدات والشركات والوظائف.',about_m_t:'مهمتنا',about_m_p:'نجمع في مكان واحد ماكينات الإنتاج المستعملة وقطع الغيار والمصنّعين والموزّعين وشركات التصنيع الحقيقية وإعلانات الوظائف، ليصل المصانع والمتخصصون إلى بعضهم مباشرة.',about_w_t:'من نحن',about_w_p:'فارماندي منصة إلكترونية لصناعة الدواء: سوق للماكينات المستعملة، ودليل لشركات تصنيع حقيقية، ولوحة وظائف.',contact_h:'تواصل معنا',comp_h:'شركات الأدوية',comp_verified_line:'اللوجو الأصفر معناه شركة موثقة.',comp_p2:'شركات تصنيع حقيقية في 21 دولة يمكنك التقديم إليها بسيرتك.',comp_note:'شركات تصنيع أدوية حقيقية (وليست موزّعين) في 21 دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ وإذا لم تنشر الشركة بريداً موثّقاً يظهر رابط صفحة التقديم أو التواصل الرسمية.',comp_search:'ابحث عن شركة أو مدينة',prod_search:'ابحث عن ماركة أو ماكينة',comp_all:'كل الدول',comp_n:'شركة',comp_site:'الموقع الرسمي',comp_contact:'صفحة التواصل',comp_apply:'صفحة التقديم الرسمية',comp_noemail:'لا يوجد بريد إلكتروني موثّق على موقع الشركة. استخدم صفحة التقديم الرسمية.',comp_show_mail:'اعرض البريد الإلكتروني',comp_mail_loading:'جارٍ جلب البريد الإلكتروني…',comp_mail_fail:'تعذّر التحميل. حاول مرة أخرى.',rfq_goes_admin:'Your email app is opening with the request addressed to Pharmandi, with the supplier named inside it. We pass it to the supplier once the supplier is verified. Nothing is sent until you press Send there.',rfq_loading:'جارٍ جلب العنوان من صفحة البائع…',rfq_goes_admin:'سيفتح تطبيق البريد لديك وفيه الطلب موجّهاً إلى فارماندي، واسم البائع مذكور داخله. نحن نحيله إلى البائع بعد توثيقه. لا يُرسل شيء إلا بعد أن تضغط «إرسال» هناك.',comp_none:'لا توجد شركة مطابقة لبحثك.',prod_none:'لا توجد ماركة أو ماكينة مطابقة لبحثك.',comp_p:'شركات أدوية ومصنّعو معدات، مع حضور قوي للشركات المصرية.',
     jobs_h:'الوظائف',jobs_p:'الشركات تنشر هنا مباشرة على فارماندي — قدّم من هنا، بدون مواقع توظيف خارجية.',apply:'قدّم الآن',
-    api_h:'المواد الفعالة والخامات',api_p:'المواد الفعالة تفضل دليل مورّدين لوحدها — مش في ماركت بليس المكن. بودرة حقيقية وبائعون بأسمائهم، والسعر للكيلو بالدولار يتحدد حسب الطلب، مع شهادة تحليل وحد أدنى للكمية. صفِّ البائعين حسب الدولة: الهند والصين ومصر وغيرها.',api_filter:'بلد الشركة',api_all:'كل الدول',sellers:'البائعون',quote:'اطلب عرض سعر بالدولار',
+    api_h:'المواد الفعالة والخامات',api_p:'تبقى المواد الفعالة دليلاً مستقلاً للشركات المصنّعة والموزّعة، وليست في سوق الماكينات. بودرة حقيقية وبائعون بأسمائهم، ويُحدَّد سعر الكيلو بالدولار حسب الطلب، مع شهادة تحليل وحد أدنى للكمية. صفِّ البائعين حسب الدولة: الهند والصين ومصر وغيرها.',api_filter:'بلد الشركة',api_all:'كل الدول',sellers:'البائعون',quote:'اطلب عرض سعر بالدولار',
     rnd_h:'البحث والتطوير',rnd_p:'تطوير التركيبات الدوائية والتكافؤ الحيوي ونقل التكنولوجيا، من المعمل إلى خط الإنتاج.',
     r1:'تطوير التركيبات',r1s:'أقراص وكبسولات وشراب ومنتجات معقمة، من المعمل إلى النطاق التجريبي.',r2:'دراسات التكافؤ الحيوي',r2s:'تصميم الدراسات ومراكز معتمدة في مصر والمنطقة.',r3:'التصعيد ونقل التكنولوجيا',r3s:'تشغيلات تحقق من العملية ومستندات ملفات التسجيل.',
     news_h:'أخبار الدواء',news_read:'اقرأ المقال كاملاً على',news_note:'المقال الكامل على موقع الناشر ويُفتح في تبويب جديد. تعرض فارماندي العنوان والمصدر والتاريخ فقط.',news_img:'الصورة',news_noimg:'لا توجد صورة معاينة من الناشر',news_p:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً.',sample:'عنوان تجريبي',
@@ -4045,7 +4045,7 @@ Object.assign(I18N.ar,{ad_pill:'إعلانات',ad_soon:'قريبًا'});
 Object.assign(I18N.de,{ad_pill:'Werbung',ad_soon:'Demnächst'});
 Object.assign(I18N.en,{"mkt_cat_all": "All", "mkt_cat_mach": "Machines", "mkt_cat_part": "Spare parts", "mkt_cond_any": "Any condition", "sell_btn": "Post a listing", "sell_title": "Post a Marketplace listing", "sell_intro": "Add clear photos, the condition, the location and a price (optional). Every listing is checked by the admin before it appears in the public listings.", "sell_name": "Title", "sell_name_ph": "e.g. Fette 2090i rotary tablet press", "sell_cat": "Category", "sell_cond": "Condition", "sell_loc": "Location", "sell_desc": "Description", "sell_desc_ph": "Brand, model, year, running condition, what is included, how it can be inspected", "sell_price": "Price (optional)", "sell_cur": "Currency", "sell_contact": "How buyers reach you (email or phone)", "sell_photos": "Photos", "sell_photos_hint": "Optional. Up to 5 pictures (PNG, JPG or WebP), 8 MB each. They are shrunk to about 900 px, and about 600 KB in total is allowed.", "sell_choose": "Add pictures", "sell_submit": "Submit listing", "sell_need_photo": "Add at least one picture of the item.", "sell_photo_note_demo": "Demo: pictures stay on this device only.", "price_req2": "Price on request", "spare_badge": "Spare part", "mach_badge": "Machine"});
 Object.assign(I18N.de,{"mkt_cat_all": "Alle", "mkt_cat_mach": "Maschinen", "mkt_cat_part": "Ersatzteile", "mkt_cond_any": "Jeder Zustand", "sell_btn": "Anzeige aufgeben", "sell_title": "Marktplatz-Anzeige aufgeben", "sell_intro": "F\u00fcgen Sie klare Fotos, Zustand, Standort und optional einen Preis hinzu. Jede Anzeige wird vom Admin gepr\u00fcft, bevor sie in den \u00f6ffentlichen Listen erscheint.", "sell_name": "Titel", "sell_name_ph": "z. B. Fette 2090i Rundl\u00e4ufer-Tablettenpresse", "sell_cat": "Kategorie", "sell_cond": "Zustand", "sell_loc": "Standort", "sell_desc": "Beschreibung", "sell_desc_ph": "Marke, Modell, Baujahr, Betriebszustand, Lieferumfang, Besichtigung", "sell_price": "Preis (optional)", "sell_cur": "W\u00e4hrung", "sell_contact": "Kontakt f\u00fcr K\u00e4ufer (E-Mail oder Telefon)", "sell_photos": "Fotos", "sell_photos_hint": "Optional. Bis zu 5 Bilder (PNG, JPG oder WebP), je 8 MB. Sie werden auf ca. 900 px verkleinert, insgesamt sind ca. 600 KB erlaubt.", "sell_choose": "Bilder hinzuf\u00fcgen", "sell_submit": "Anzeige senden", "sell_need_photo": "Bitte mindestens ein Bild des Artikels hinzuf\u00fcgen.", "sell_photo_note_demo": "Demo: Bilder bleiben nur auf diesem Ger\u00e4t.", "price_req2": "Preis auf Anfrage", "spare_badge": "Ersatzteil", "mach_badge": "Maschine"});
-Object.assign(I18N.ar,{"mkt_cat_all": "الكل", "mkt_cat_mach": "ماكينات", "mkt_cat_part": "قطع غيار", "mkt_cond_any": "أي حالة", "sell_btn": "انشر إعلان", "sell_title": "انشر إعلان في الماركت بليس", "sell_intro": "أضف صور واضحة والحالة والمكان وسعر (اختياري). كل إعلان يراجعه الأدمن قبل ما يظهر في القوائم العامة.", "sell_name": "العنوان", "sell_name_ph": "مثال: ماكينة أقراص دوارة Fette 2090i", "sell_cat": "القسم", "sell_cond": "الحالة", "sell_loc": "المكان", "sell_desc": "الوصف", "sell_desc_ph": "الماركة والموديل وسنة الصنع وحالة التشغيل وإيه المرفق وإزاي تتعاين", "sell_price": "السعر (اختياري)", "sell_cur": "العملة", "sell_contact": "إزاي المشتري يوصلك (إيميل أو تليفون)", "sell_photos": "الصور", "sell_photos_hint": "اختياري. لحد 5 صور (PNG أو JPG أو WebP)، 8 ميجا للصورة. بتتصغر لحوالي 900 بكسل، والمجموع المسموح حوالي 600 ك.ب.", "sell_choose": "أضف صور", "sell_submit": "ابعت الإعلان", "sell_need_photo": "أضف صورة واحدة على الأقل للمنتج.", "sell_photo_note_demo": "تجريبي: الصور بتفضل على الجهاز ده بس.", "price_req2": "السعر عند الطلب", "spare_badge": "قطعة غيار", "mach_badge": "ماكينة"});
+Object.assign(I18N.ar,{"mkt_cat_all": "الكل", "mkt_cat_mach": "ماكينات", "mkt_cat_part": "قطع غيار", "mkt_cond_any": "أي حالة", "sell_btn": "انشر إعلان", "sell_title": "انشر إعلان في الماركت بليس", "sell_intro": "أضف صور واضحة والحالة والمكان وسعر (اختياري). كل إعلان يراجعه الأدمن قبل ما يظهر في القوائم العامة.", "sell_name": "العنوان", "sell_name_ph": "مثال: ماكينة أقراص دوارة Fette 2090i", "sell_cat": "القسم", "sell_cond": "الحالة", "sell_loc": "المكان", "sell_desc": "الوصف", "sell_desc_ph": "الماركة والموديل وسنة الصنع وحالة التشغيل وإيه المرفق وإزاي تتعاين", "sell_price": "السعر (اختياري)", "sell_cur": "العملة", "sell_contact": "كيف يتواصل معك المشتري (بريد إلكتروني أو هاتف)", "sell_photos": "الصور", "sell_photos_hint": "اختياري. لحد 5 صور (PNG أو JPG أو WebP)، 8 ميجا للصورة. بتتصغر لحوالي 900 بكسل، والمجموع المسموح حوالي 600 ك.ب.", "sell_choose": "أضف صور", "sell_submit": "ابعت الإعلان", "sell_need_photo": "أضف صورة واحدة على الأقل للمنتج.", "sell_photo_note_demo": "تجريبي: الصور بتفضل على الجهاز ده بس.", "price_req2": "السعر عند الطلب", "spare_badge": "قطعة غيار", "mach_badge": "ماكينة"});
 Object.assign(I18N.en,{"st_h": "Visitors", "st_7": "Last 7 days", "st_30": "Last 30 days", "st_visits": "Visits", "st_views": "Page views", "st_pages": "Most viewed pages", "st_src": "Where visitors come from", "st_since": "Counting since", "st_none_h": "No data yet.", "st_none": "Counting starts once the site is live on pharmandi.com. Visits to preview or local copies are not counted, so these are not zeros.", "st_nobe": "Visitor numbers need the live database and are only counted on pharmandi.com. Nothing is counted in this demo or preview.", "st_note": "Anonymous counts only: no cookies, no IP addresses, no visitor IDs. Visits from browsers with Do Not Track on are not counted."});
 Object.assign(I18N.ar,{"st_h": "\u0627\u0644\u0632\u0648\u0627\u0631", "st_7": "\u0622\u062e\u0631 7 \u0623\u064a\u0627\u0645", "st_30": "\u0622\u062e\u0631 30 \u064a\u0648\u0645", "st_visits": "\u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a", "st_views": "\u0645\u0634\u0627\u0647\u062f\u0627\u062a \u0627\u0644\u0635\u0641\u062d\u0627\u062a", "st_pages": "\u0623\u0643\u062a\u0631 \u0627\u0644\u0635\u0641\u062d\u0627\u062a \u0645\u0634\u0627\u0647\u062f\u0629", "st_src": "\u0627\u0644\u0632\u0648\u0627\u0631 \u062c\u0627\u064a\u064a\u0646 \u0645\u0646\u064a\u0646", "st_since": "\u0627\u0644\u0639\u062f \u0628\u062f\u0623 \u0645\u0646", "st_none_h": "\u0645\u0641\u064a\u0634 \u0628\u064a\u0627\u0646\u0627\u062a \u0644\u0633\u0647.", "st_none": "\u0627\u0644\u0639\u062f \u0628\u064a\u0628\u062f\u0623 \u0644\u0645\u0627 \u0627\u0644\u0645\u0648\u0642\u0639 \u064a\u0634\u062a\u063a\u0644 \u0639\u0644\u0649 pharmandi.com. \u0632\u064a\u0627\u0631\u0627\u062a \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0623\u0648 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0645\u062d\u0644\u064a\u0629 \u0645\u0634 \u0628\u062a\u062a\u062d\u0633\u0628\u060c \u0641\u062f\u064a \u0645\u0634 \u0623\u0635\u0641\u0627\u0631 \u062d\u0642\u064a\u0642\u064a\u0629.", "st_nobe": "\u0623\u0631\u0642\u0627\u0645 \u0627\u0644\u0632\u0648\u0627\u0631 \u0645\u062d\u062a\u0627\u062c\u0629 \u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0642\u064a\u0642\u064a\u0629 \u0648\u0628\u062a\u062a\u062d\u0633\u0628 \u0639\u0644\u0649 pharmandi.com \u0628\u0633. \u0645\u0641\u064a\u0634 \u062d\u0627\u062c\u0629 \u0628\u062a\u062a\u062d\u0633\u0628 \u0641\u064a \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u0623\u0648 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629.", "st_note": "\u0623\u0639\u062f\u0627\u062f \u0645\u062c\u0647\u0648\u0644\u0629 \u0628\u0633: \u0645\u0646 \u063a\u064a\u0631 \u0643\u0648\u0643\u064a\u0632 \u0648\u0644\u0627 \u0639\u0646\u0627\u0648\u064a\u0646 IP \u0648\u0644\u0627 \u0647\u0648\u064a\u0629 \u0644\u0644\u0632\u0627\u0626\u0631. \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a \u0645\u0646 \u0645\u062a\u0635\u0641\u062d\u0627\u062a \u0645\u0641\u0639\u0651\u0644 \u0641\u064a\u0647\u0627 Do Not Track \u0645\u0634 \u0628\u062a\u062a\u062d\u0633\u0628."});
 Object.assign(I18N.de,{"st_h": "Besucher", "st_7": "Letzte 7 Tage", "st_30": "Letzte 30 Tage", "st_visits": "Besuche", "st_views": "Seitenaufrufe", "st_pages": "Meistgesehene Seiten", "st_src": "Woher die Besucher kommen", "st_since": "Z\u00e4hlung seit", "st_none_h": "Noch keine Daten.", "st_none": "Die Z\u00e4hlung beginnt, sobald die Seite auf pharmandi.com live ist. Besuche von Vorschau- oder lokalen Kopien werden nicht gez\u00e4hlt, das sind also keine echten Nullen.", "st_nobe": "Besucherzahlen brauchen die Live-Datenbank und werden nur auf pharmandi.com gez\u00e4hlt. In dieser Demo oder Vorschau wird nichts gez\u00e4hlt.", "st_note": "Nur anonyme Z\u00e4hlungen: keine Cookies, keine IP-Adressen, keine Besucher-IDs. Besuche mit Do Not Track werden nicht gez\u00e4hlt."});
@@ -4057,7 +4057,7 @@ Object.assign(I18N.en,{"own_rm": "Remove", "own_rm_q": "Remove this for good?", 
 Object.assign(I18N.ar,{"own_rm": "حذف", "own_rm_q": "تحذف ده نهائي؟", "own_rm_yes": "أيوه، احذف", "own_rm_no": "إلغاء"});
 Object.assign(I18N.en,{"own_apps": "Job applications", "own_reqs": "Quote requests", "own_none": "Nothing here yet.", "cv_dl": "Download CV"});
 Object.assign(I18N.de,{"own_apps": "Stellenbewerbungen", "own_reqs": "Angebotsanfragen", "own_none": "Noch nichts hier.", "cv_dl": "Lebenslauf herunterladen"});
-Object.assign(I18N.ar,{"own_apps": "\u062a\u0642\u062f\u064a\u0645\u0627\u062a \u0627\u0644\u0648\u0638\u0627\u0626\u0641", "own_reqs": "\u0637\u0644\u0628\u0627\u062a \u0639\u0631\u0648\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631", "own_none": "مفيش حاجة هنا دلوقتي.", "cv_dl": "\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0633\u064a\u0631\u0629 \u0627\u0644\u0630\u0627\u062a\u064a\u0629"});
+Object.assign(I18N.ar,{"own_apps": "\u062a\u0642\u062f\u064a\u0645\u0627\u062a \u0627\u0644\u0648\u0638\u0627\u0626\u0641", "own_reqs": "\u0637\u0644\u0628\u0627\u062a \u0639\u0631\u0648\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631", "own_none": "لا يوجد شيء هنا حالياً.", "cv_dl": "\u062a\u062d\u0645\u064a\u0644 \u0627\u0644\u0633\u064a\u0631\u0629 \u0627\u0644\u0630\u0627\u062a\u064a\u0629"});
 Object.assign(I18N.en,{"own_ap": "Approve", "own_ap_q": "Set the company's plan to {p} and remove the request? The plan shows on the Companies page. It does not open the CVs.", "own_ap_yes": "Yes, approve", "own_ap_no": "Cancel", "own_ap_nocard": "This account has no company card yet, so the plan has nowhere to go. Nothing was changed.", "own_ap_err": "Could not approve this request."});
 Object.assign(I18N.ar,{"own_ap": "موافقة", "own_ap_q": "تحوّل خطة الشركة لـ{p} وتشيل الطلب؟ الخطة بتظهر على صفحة الشركات بس، ومش بتفتح السير.", "own_ap_yes": "أيوه، وافق", "own_ap_no": "إلغاء", "own_ap_nocard": "الحساب ده لسه ماعندوش كارت شركة، فمفيش حاجة الخطة تتحط عليها. مفيش حاجة اتغيرت.", "own_ap_err": "الموافقة ما تمتش."});
 Object.assign(I18N.ar,{"mkt_note_be": "<b>\u0645\u0643\u0627\u0646 \u0648\u0627\u062d\u062f \u0644\u0644\u0645\u0627\u0643\u064a\u0646\u0627\u062a \u0648\u0642\u0637\u0639 \u0627\u0644\u063a\u064a\u0627\u0631:</b> \u0627\u0644\u0645\u0627\u0643\u064a\u0646\u0627\u062a \u0648\u0642\u0637\u0639 \u0627\u0644\u063a\u064a\u0627\u0631 \u0645\u0648\u062c\u0648\u062f\u0629 \u0647\u0646\u0627 \u0641\u064a \u0627\u0644\u0645\u0627\u0631\u0643\u062a \u0628\u0644\u064a\u0633\u060c \u0628\u0635\u0648\u0631 \u0648\u062d\u0627\u0644\u0629 \u0648\u0645\u0643\u0627\u0646\u060c \u0639\u0634\u0627\u0646 \u0627\u0644\u0644\u064a \u0628\u064a\u0634\u062a\u0631\u064a \u064a\u0644\u0627\u0642\u064a \u0627\u0644\u0633\u0639\u0631 \u0648\u0627\u0644\u062d\u0627\u0644\u0629 \u0628\u0633\u0631\u0639\u0629.", "demo_note2_be": "كل إعلان يراجعه الأدمن قبل ما يظهر في القوائم العامة.", "apply_p_be": "\u062a\u0642\u062f\u064a\u0645\u0643 \u0628\u064a\u062a\u062d\u0641\u0638 \u0641\u064a \u062a\u0642\u062f\u064a\u0645\u0627\u062a\u064a. \u0645\u0634 \u0628\u064a\u062a\u0628\u0639\u062a \u0644\u0644\u0634\u0631\u0643\u0629 \u062a\u0644\u0642\u0627\u0626\u064a\u0627\u064b.", "forgot_demo_be": "\u0644\u0648 \u0641\u064a \u062d\u0633\u0627\u0628 \u0628\u0647\u0630\u0627 \u0627\u0644\u0628\u0631\u064a\u062f \u0647\u0646\u0628\u0639\u062a\u0644\u0643 \u0644\u064a\u0646\u0643 \u0644\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631.", "ap_thanks_p_be": "\u0645\u0644\u0641 \u0633\u064a\u0631\u062a\u0643 \u0627\u0644\u0630\u0627\u062a\u064a\u0629 \u0628\u064a\u062a\u062d\u0641\u0638 \u0628\u062e\u0635\u0648\u0635\u064a\u0629 \u0645\u0639 \u062a\u0642\u062f\u064a\u0645\u0643. \u0644\u0645 \u064a\u064f\u0631\u0633\u0644 \u0644\u0644\u0634\u0631\u0643\u0629 \u0628\u0639\u062f."});
@@ -4238,7 +4238,7 @@ Object.assign(I18N.ar,{
   cv_st_approved:'تمت الموافقة. لا يستطيع فتحها إلا الشركات التي وثّقتها فارماندي.',
   cv_st_rejected:'لم تتم الموافقة. راسل pharmandi9@gmail.com إن رأيت أن في ذلك خطأً.',
   cvs_lock_h:'يقتصر فتح السير الذاتية على الشركات الحاصلة على الشارة الصفراء. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.',
-  cvs_lock_p:'المتقدمين بيبعتوا سيرهم لفارماندي، مش للويب المفتوح. القايمة وبيانات التواصل وملفات السير مش عامة، وأي شركة من غير الشارة الذهبية عمرها ما تشوفها.',
+  cvs_lock_p:'يرسل المتقدمون سيرهم الذاتية إلى فارماندي وليس إلى الإنترنت المفتوح. القائمة وبيانات التواصل وملفات السير الذاتية ليست عامة، ولا تراها أي شركة لا تحمل الشارة الصفراء.',
   cvs_lock_signin:'سجّل دخول كشركة',cvs_lock_unv:'هذا الحساب غير موثق بعد. راسل pharmandi9@gmail.com واطلب من فارماندي توثيق شركتك.',
   cvs_lock_plans:'شوف الاشتراكات',
   cvs_lock_note:'عندك حساب شركة بالفعل؟ سجّل دخول بيه.',
@@ -4323,7 +4323,7 @@ Object.assign(I18N.ar,{co_unverified:'غير موثقة',co_unverified_tip:'لم
 /* Owner 10 Dec 2026: the registered-companies pane has its own Arabic. Only these four strings
    differ; the English UI keeps the wording it already has. */
 Object.assign(I18N.en,{reg_h:'Companies',reg_p:'Pharmaceutical companies registered on Pharmandi.',reg_empty_paid:'No subscribed companies yet.',reg_empty_none:'No companies have registered yet.'});
-Object.assign(I18N.ar,{reg_h:'الشركات المشتركة',reg_p:'الشركات المشتركة معانا على فارماندي',reg_empty_paid:'لا توجد شركات مشتركة بعد.',reg_empty_none:'لا توجد شركات مسجلة بعد.'});
+Object.assign(I18N.ar,{reg_h:'الشركات المشتركة',reg_p:'الشركات المشتركة معنا على فارماندي',reg_empty_paid:'لا توجد شركات مشتركة بعد.',reg_empty_none:'لا توجد شركات مسجلة بعد.'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
 function applyLang(){
@@ -5286,11 +5286,11 @@ function certChips(sp,L){
   function ok(lab,tip){ return '<span class="cert cert-ok" title="'+esc(tip)+'"><span class="ck">\u2713</span>'+lab+'</span>'; }
   function no(lab,tip){ return '<span class="cert cert-no" title="'+esc(tip)+'">'+lab+'<span class="q">'+(ar?'\u061f':'?')+'</span></span>'; }
   var h='';
-  if(sp.dist){ var dt0=ar?'ده موزع. الشهادات دي بتخص المصنّع، وماتحققناش منها للموزع.':X('This is a distributor. These certificates belong to the manufacturer and were not checked for the distributor.'); return no('CEP',dt0)+no('DMF',dt0)+no('ISO',dt0)+no('GMP',dt0); }
+  if(sp.dist){ var dt0=ar?'هذا موزّع. هذه الشهادات تخص المصنّع، ولم نتحقق منها للموزّع.':X('This is a distributor. These certificates belong to the manufacturer and were not checked for the distributor.'); return no('CEP',dt0)+no('DMF',dt0)+no('ISO',dt0)+no('GMP',dt0); }
   h += sp.cep ? ok('CEP', ar?('CEP متحقّق من سجل EDQM: '+sp.cep):('CEP verified in the EDQM register: '+sp.cep))
-              : no('CEP', ar?('مفيش CEP لهذه المادة في سجل EDQM ما فحصناه '+dchk+'. هذا لا يعني أن الشركة مش حاصل عليها.'):('No CEP for this material in the EDQM register we checked '+chkTxt(dchk)+'. That does not mean the company does not hold one.'));
+              : no('CEP', ar?('لا يوجد CEP لهذه المادة في سجل EDQM الذي فحصناه '+dchk+'. هذا لا يعني أن الشركة غير حاصلة عليها.'):('No CEP for this material in the EDQM register we checked '+chkTxt(dchk)+'. That does not mean the company does not hold one.'));
   h += sp.dmf ? ok('DMF', ar?('DMF متسجّل عند FDA: '+sp.dmf):('DMF on file with FDA: '+sp.dmf))
-              : no('DMF', ar?('مفيش DMF لهذه المادة في قائمة FDA ما فحصناه '+dchk+'. هذا لا يعني أن الشركة مش حاصل عليها.'):('No DMF for this material in the FDA list we checked '+chkTxt(dchk)+'. That does not mean the company does not hold one.'));
+              : no('DMF', ar?('لا يوجد DMF لهذه المادة في قائمة FDA التي فحصناها '+dchk+'. هذا لا يعني أن الشركة مش حاصل عليها.'):('No DMF for this material in the FDA list we checked '+chkTxt(dchk)+'. That does not mean the company does not hold one.'));
   h += no('ISO', ar?'لا يوجد تأكيد لدينا حتى الآن. ISO بيتأكد من شهادة الشركة أو من الجهة المانحة، والشيب رمادي لحد ما نشوف مستند.':X('No confirmation yet. ISO is checked from the company certificate or its certification body; the chip stays grey until we see a document.'));
   var gv=CERT_GMP[sp.n+'|'+sp.api]||[sp.nog?'u':'n'];
   var gs=gv[0], gTip='';
@@ -5348,23 +5348,23 @@ var DT_AR={
  'قيد التحقق':'Under review','شكل مختلف':'Different form',
  'مذكورة كمصنّع في سجل PMDA الياباني بحسب مصدر ثانوي. لم يُفحص السجل نفسه بعد، ولا يوجد DMF أو CEP باسمها.':'Listed as a manufacturer in the Japanese PMDA register according to a secondary source. The register itself has not been checked yet, and there is no DMF or CEP in its name.',
  'عندها شهادة EU GMP في EudraGMDP وتواريخ التفتيش مطابقة، لكن لم يُفتح بعد نطاق الشهادة الخاص بالمادة الفعالة. لا يوجد DMF أو CEP باسمها.':'Has an EU GMP certificate in EudraGMDP with matching inspection dates, but the certificate scope for this active substance has not been opened yet. No DMF or CEP in its name.',
- 'مسجّلة كـملح اللايسين وليس القاعدة العادية للمادة. مش داخلة في عدد المادة.':'Registered as the lysine salt, not the plain substance. Not counted for this material.',
- 'مسجّلة كملح الهيدروكلوريد وليس الفوسفات القياسي للمادة. مش داخلة في عدد المادة.':'Registered as the hydrochloride salt, not the standard phosphate of this substance. Not counted for this material.',
- 'مسجّلة كملح الزنك (rosuvastatin zinc tetrahydrate) وليس روسوفاستاتين كالسيوم القياسي. مش داخلة في عدد المادة.':'Registered as the zinc salt (rosuvastatin zinc tetrahydrate), not the standard rosuvastatin calcium. Not counted for this material.',
- 'مسجّلة كملح الصوديوم وليس القاعدة/الشكل القياسي للمادة. مش داخلة في عدد المادة.':'Registered as the sodium salt, not the plain base or standard form of this substance. Not counted for this material.',
- 'مسجّلة كملح الصوديوم المعقّم (للحقن) فقط، وليس القاعدة العادية للمادة. مش داخلة في عدد المادة.':'Registered only as the sterile sodium salt (for injection), not the plain substance. Not counted for this material.',
- 'مسجّلة كملح البوتاسيوم وليس ديكلوفيناك الصوديوم القياسي. مش داخلة في عدد المادة.':'Registered as the potassium salt, not the standard diclofenac sodium. Not counted for this material.',
- 'مسجّلة كملح الإيبولامين وليس ديكلوفيناك الصوديوم القياسي. مش داخلة في عدد المادة.':'Registered as the epolamine salt, not the standard diclofenac sodium. Not counted for this material.',
- 'مسجّلة كإسترات (أسيتات / هيدروجين سكسينات) وليس هيدروكورتيزون القاعدة. مش داخلة في عدد المادة.':'Registered as esters (acetate / hydrogen succinate), not hydrocortisone base. Not counted for this material.',
- 'مسجّلة كملح فوسفات الصوديوم وليس ديكساميثازون القاعدة. مش داخلة في عدد المادة.':'Registered as the sodium phosphate salt, not dexamethasone base. Not counted for this material.',
- 'مسجّلة كأسيتات (إستر) وليس بريدنيزولون القاعدة. مش داخلة في عدد المادة.':'Registered as the acetate (ester), not prednisolone base. Not counted for this material.'
+ 'مسجّلة كملح اللايسين وليس القاعدة العادية للمادة. لا تدخل في عدد المادة.':'Registered as the lysine salt, not the plain substance. Not counted for this material.',
+ 'مسجّلة كملح الهيدروكلوريد وليس الفوسفات القياسي للمادة. لا تدخل في عدد المادة.':'Registered as the hydrochloride salt, not the standard phosphate of this substance. Not counted for this material.',
+ 'مسجّلة كملح الزنك (rosuvastatin zinc tetrahydrate) وليس روسوفاستاتين كالسيوم القياسي. لا تدخل في عدد المادة.':'Registered as the zinc salt (rosuvastatin zinc tetrahydrate), not the standard rosuvastatin calcium. Not counted for this material.',
+ 'مسجّلة كملح الصوديوم وليس القاعدة/الشكل القياسي للمادة. لا تدخل في عدد المادة.':'Registered as the sodium salt, not the plain base or standard form of this substance. Not counted for this material.',
+ 'مسجّلة كملح الصوديوم المعقّم (للحقن) فقط، وليس القاعدة العادية للمادة. لا تدخل في عدد المادة.':'Registered only as the sterile sodium salt (for injection), not the plain substance. Not counted for this material.',
+ 'مسجّلة كملح البوتاسيوم وليس ديكلوفيناك الصوديوم القياسي. لا تدخل في عدد المادة.':'Registered as the potassium salt, not the standard diclofenac sodium. Not counted for this material.',
+ 'مسجّلة كملح الإيبولامين وليس ديكلوفيناك الصوديوم القياسي. لا تدخل في عدد المادة.':'Registered as the epolamine salt, not the standard diclofenac sodium. Not counted for this material.',
+ 'مسجّلة كإسترات (أسيتات / هيدروجين سكسينات) وليس هيدروكورتيزون القاعدة. لا تدخل في عدد المادة.':'Registered as esters (acetate / hydrogen succinate), not hydrocortisone base. Not counted for this material.',
+ 'مسجّلة كملح فوسفات الصوديوم وليس ديكساميثازون القاعدة. لا تدخل في عدد المادة.':'Registered as the sodium phosphate salt, not dexamethasone base. Not counted for this material.',
+ 'مسجّلة كأسيتات (إستر) وليس بريدنيزولون القاعدة. لا تدخل في عدد المادة.':'Registered as the acetate (ester), not prednisolone base. Not counted for this material.'
 };
 /* Data strings written in Arabic are shown in English outside Arabic mode. Unknown Arabic is never shown in a non-Arabic UI. */
 function dTxt(s){
   s=String(s==null?'':s);
   if(LANG==='ar' || !/[\u0600-\u06FF]/.test(s)) return s;
   if(DT_AR[s]) return X(DT_AR[s]);
-  s=s.replace(/ · الحامل مسجّل في FDA باسم "([^"]+)" \(اختلاف في الاسم، لازم يتأكد إنها نفس الكيان\)/,' · Holder registered at FDA under the name "$1" (name differs; same entity not yet confirmed)');
+  s=s.replace(/ · الحامل مسجّل في FDA باسم "([^"]+)" \(اختلاف في الاسم، ويجب التأكد من أنها الكيان نفسه\)/,' · Holder registered at FDA under the name "$1" (name differs; same entity not yet confirmed)');
   s=s.replace(/ · ملح الماغنسيوم/,' · magnesium salt').replace(/ · ملح الصوديوم/,' · sodium salt');
   return /[\u0600-\u06FF]/.test(s)?'':s;
 }
@@ -5405,8 +5405,8 @@ function mfrCardSup(sp,L){
   if(!(sp.evl&&sp.evl.length&&!sp.unv)&&sp.dmf) ev+='<div class="ev"><span class="sh">\u2713</span><span>'+esc(ar?(sp.dmf+' · متسجّل عند FDA'):(sp.dmf+' · on file with FDA'))+'</span></div>';
   if(sp.dist&&!(sp.evl&&sp.evl.length)) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مدرج كموزع عند الجهة المذكورة تحت. ماتحققناش من سجل رسمي.':X('Listed as a distributor by the source below. Not checked against an official register.'))+'</span></div>';
   if(sp.unv&&sp.unvnote) ev=(sp.salt?ev:'')+'<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(dTxt(sp.unvnote))+'</span></div>';
-  else if(sp.unv) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مدرجة كمنتج لدى الجهة المذكورة، ولا يوجد CEP أو DMF متحقَّق في المصادر التي قرأناها.':X('Listed as a producer by the source below. No CEP or DMF verified in the sources we read.'))+'</span></div>'+(sp.note&&/Sanctions/.test(sp.note)?'<div class="ev miss"><span class="sh">!</span><span>'+esc(ar?'ممكن تنطبق قيود تصدير أو عقوبات على المشتري المصري. لازم تتراجع قبل أي تعامل.':X('Sanctions or export restrictions may apply to an Egyptian buyer. Check before any dealing.'))+'</span></div>':'')+(sp.ev&&/buyer guide/.test(sp.ev)?'<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'اسمها ورد في دليل مشترين نشرته Farmson، يعني تسويق منافس مش مصدر مستقل.':X('Named in a buyer guide published by Farmson, which is competitor marketing, not an independent source.'))+'</span></div>':'');
-  if(!ev) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مفيش CEP أو DMF متحقّق لحد الآن':X('No CEP or DMF verified yet'))+'</span></div>';
+  else if(sp.unv) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مدرجة كمنتج لدى الجهة المذكورة، ولا يوجد CEP أو DMF متحقَّق في المصادر التي قرأناها.':X('Listed as a producer by the source below. No CEP or DMF verified in the sources we read.'))+'</span></div>'+(sp.note&&/Sanctions/.test(sp.note)?'<div class="ev miss"><span class="sh">!</span><span>'+esc(ar?'قد تنطبق قيود تصدير أو عقوبات على المشتري المصري. يجب مراجعتها قبل أي تعامل.':X('Sanctions or export restrictions may apply to an Egyptian buyer. Check before any dealing.'))+'</span></div>':'')+(sp.ev&&/buyer guide/.test(sp.ev)?'<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'ورد اسمها في دليل مشترين نشرته Farmson، أي أنه تسويق منافس وليس مصدراً مستقلاً.':X('Named in a buyer guide published by Farmson, which is competitor marketing, not an independent source.'))+'</span></div>':'');
+  if(!ev) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'لا يوجد CEP أو DMF متحقَّق حتى الآن':X('No CEP or DMF verified yet'))+'</span></div>';
   var srcs=srcList(sp).map(function(o){ return '<a href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(srcLab2(o.u,ar))+'</a>'; }).join('');
   var det='<div class="sr-det" hidden><div class="cdL-ev" style="margin-top:0;padding-top:0;border-top:0">'+ev+
     '<div class="ev-src"><span>'+esc(ar?'آخر تحقق: '+sp.chk:X('Checked: ')+chkTxt(sp.chk))+'</span>'+srcs+'</div>'+(sp.merged&&sp.merged.length?'<div class="ev-src"><span>'+esc(ar?('أسماء متقاربة في السجلات اتجمعت في بند واحد: '+sp.merged.join('، ')):(X('Register spellings merged into this entry: ')+sp.merged.join(', ')))+'</span></div>':'')+'</div>'+
@@ -5414,7 +5414,7 @@ function mfrCardSup(sp,L){
   var reg=apiRegion(sp.c);
   return '<div class="sup-row sup-simple" data-c="'+esc(sp.c)+'" data-region="'+esc(reg.en)+'" data-cep="'+(sp.cep?1:0)+'" data-dmf="'+(sp.dmf?1:0)+'" data-gmp="'+esc(gv)+'" data-role="'+(sp.unv?'unv':(sp.role==='hold'?'hold':(sp.cep?'mfr':'sup')))+'">'+
     '<div class="ss-wrap"><div class="sr-sq'+(REVIEW_LOGOS[sp.n]?' sr-sq-lg':'')+'" aria-hidden="true">'+(REVIEW_LOGOS[sp.n]?'<img class="sr-lg'+(/^(atabay|arshine|chr-olesen)/.test(REVIEW_LOGOS[sp.n])?' sr-lg-dk':'')+'" src="logos-review/'+REVIEW_LOGOS[sp.n]+'" alt="'+esc(sp.n)+'" loading="lazy">':'<span class="sq-t">'+esc(sqIni(sp.n))+'</span>')+'</div><div class="ss-body"><div class="ss-top"><h3 class="sr-name">'+esc(sp.n)+'</h3><button type="button" class="ss-det" onclick="supToggle(this)">'+esc(t('det_show'))+'</button></div>'+
-    '<div class="sr-sub"><span class="sr-role'+(sp.unv?' sr-unv':'')+'"'+(sp.role==='hold'?' title="'+esc(ar?'حامل DMF أو CEP رسمي لهذه المادة. وهذا لا يعني أنه صاحب المصنع.':X('Holds an official DMF or CEP for this material. This does not prove it owns the plant.'))+'"':'')+'>'+esc(sp.unv?(sp.badge?(ar?sp.badge:dTxt(sp.badge)):(ar?'غير متحقق':X('Unverified'))):(sp.role==='hold'?(ar?'حامل تسجيل':X('Registration holder')):t(sp.cep?'role_mfr':'role_sup')))+'</span><span class="cdL-dot">\u00b7</span>'+((sp.made||sp.dist||sp.unv||sp.based)?apiFlag(sp.c):'')+'<span'+(sp.cs?' title="'+esc(sp.cs==='web'?(ar?'البلد من موقع الشركة الرسمي':X('Country taken from the company\'s own website')):(sp.cs==='co'?(ar?'البلد مأخوذ من بند تاني لنفس الشركة (مادة تانية). مش متحقق لهذه المادة تحديداً.':X('Country taken from another entry of the same company (a different material). Not checked separately for this material.')):(ar?'البلد من عنوان حامل الشهادة في سجل EDQM':X('Country taken from the certificate holder address in the EDQM register'))))+'"':'')+'>'+esc(ar?(sp.made?'صنع في '+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?'بلد الشركة غير معلن':'مقر الشركة: '+cnName):'بلد الإنتاج مش معلن')):(sp.made?X('Made in: ')+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?X('Company country not stated'):X('Based in: ')+cnName):X('Made in: not stated'))))+'</span></div>'+formsLine(sp,ar)+
+    '<div class="sr-sub"><span class="sr-role'+(sp.unv?' sr-unv':'')+'"'+(sp.role==='hold'?' title="'+esc(ar?'حامل DMF أو CEP رسمي لهذه المادة. وهذا لا يعني أنه صاحب المصنع.':X('Holds an official DMF or CEP for this material. This does not prove it owns the plant.'))+'"':'')+'>'+esc(sp.unv?(sp.badge?(ar?sp.badge:dTxt(sp.badge)):(ar?'غير متحقق':X('Unverified'))):(sp.role==='hold'?(ar?'حامل تسجيل':X('Registration holder')):t(sp.cep?'role_mfr':'role_sup')))+'</span><span class="cdL-dot">\u00b7</span>'+((sp.made||sp.dist||sp.unv||sp.based)?apiFlag(sp.c):'')+'<span'+(sp.cs?' title="'+esc(sp.cs==='web'?(ar?'البلد من موقع الشركة الرسمي':X('Country taken from the company\'s own website')):(sp.cs==='co'?(ar?'البلد مأخوذ من بند آخر لنفس الشركة (مادة أخرى). غير متحقَّق منه لهذه المادة تحديداً.':X('Country taken from another entry of the same company (a different material). Not checked separately for this material.')):(ar?'البلد من عنوان حامل الشهادة في سجل EDQM':X('Country taken from the certificate holder address in the EDQM register'))))+'"':'')+'>'+esc(ar?(sp.made?'صنع في '+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?'بلد الشركة غير معلن':'مقر الشركة: '+cnName):'بلد الإنتاج غير معلن')):(sp.made?X('Made in: ')+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?X('Company country not stated'):X('Based in: ')+cnName):X('Made in: not stated'))))+'</span></div>'+formsLine(sp,ar)+
     (sp.unv?'<div class="sr-unvnote">'+esc(sp.unvnote?dTxt(sp.unvnote):(ar?'ادعاء ذاتي بأنها منتجة، لم يُتحقق منه بعد من سجل رسمي.':X('Self-declared producer, not yet verified in an official register.')))+'</div>':'<div class="sr-certs">'+chips+'</div>'+
     '<div class="sr-stats">'+supStats(L)+'</div>'+
     '<button type="button" class="ss-act" data-api="'+esc(sp.api)+'" data-i="'+((SUP_BY_API[sp.api]||[]).indexOf(sp))+'" onclick="apiRfqOpenFrom(this)">'+esc(t('api_rfq'))+'</button>')+
@@ -5432,7 +5432,7 @@ function supStats(L){
   var heart='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg>';
   var share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 10.8l6.6-3.4M8.2 13.2l6.6 3.4"/></svg>';
   var star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg>';
-  var tip=ar?'لسه مفيش بيانات للمؤشر ده. هيظهر لما يبقى عندنا أرقام حقيقية.':X('No data for this metric yet. It will show once we have real numbers.');
+  var tip=ar?'لا توجد بعد بيانات لهذا المؤشر. سيظهر عندما تتوفر لدينا أرقام حقيقية.':X('No data for this metric yet. It will show once we have real numbers.');
   return '<span class="st-pill st-views empty" title="'+esc(tip)+'">'+eye+'<span>\u2014</span></span>'+
    '<span class="st-pill st-likes empty" title="'+esc(tip)+'">'+heart+'<span>\u2014</span></span>'+
    '<span class="st-pill st-shares empty" title="'+esc(tip)+'">'+share+'<span>\u2014</span></span>'+
@@ -5620,7 +5620,7 @@ function renderApis(){
        '<div class="api-nm"><h3>'+esc(apiName(a))+'</h3><button type="button" class="api-req" onclick="event.stopPropagation();apiOpen(\''+a.id+'\')">'+esc(t('api_rfq'))+'</button></div>'+
        '<span class="api-en">'+esc(apiSub(a))+'</span>'+
        '<p class="api-line">'+esc(apiLine(a))+'</p>'+
-       '<div class="api-foot"><span class="api-count">'+esc(apiCountFor(a)?apiCountTxt(apiCountFor(a)):(LANG==='ar'?'لسه مفيش بيانات متحقق منها':X('No verified data yet')))+'</span><span class="api-flags">'+
+       '<div class="api-foot"><span class="api-count">'+esc(apiCountFor(a)?apiCountTxt(apiCountFor(a)):(LANG==='ar'?'لا توجد بعد بيانات متحقَّق منها':X('No verified data yet')))+'</span><span class="api-flags">'+
        a.mf.slice(0,8).map(function(m){ return apiFlag(m[0]); }).join('')+'</span></div></article>';
   });
   if(!h) h='<p class="empty-note">'+esc(t('api_none'))+'</p>';
@@ -5709,7 +5709,7 @@ function apiOpen(id,fromPop){
     h+='</div></div>';
   }
   if(unv.length){
-    h+='<div class="sup-unv"><h4 class="sup-unv-h">'+esc(LANG==='ar'?('جهات لم يُتحقق منها بعد ('+unv.length+')'):(X('Not yet verified (')+unv.length+')'))+'</h4><p class="sup-unv-p">'+esc(LANG==='ar'?'هذه لا تدخل في النتائج المتحقَّق منها ولا في الفلاتر. فيها شركات تقول إنها منتجة على Pharmaoffer أو مصدر آخر، وحالات ما زلنا نفحصها، ولا يوجد CEP أو DMF متحقق ليها.':X('These are not part of the verified results or filters. They include self-declared producers listed on Pharmaoffer or another source, and cases still being checked, with no verified CEP or DMF.'))+'</p><div class="sup-unv-l lay-v">';
+    h+='<div class="sup-unv"><h4 class="sup-unv-h">'+esc(LANG==='ar'?('جهات لم يُتحقق منها بعد ('+unv.length+')'):(X('Not yet verified (')+unv.length+')'))+'</h4><p class="sup-unv-p">'+esc(LANG==='ar'?'هذه لا تدخل في النتائج المتحقَّق منها ولا في الفلاتر. فيها شركات تقول إنها منتجة على Pharmaoffer أو مصدر آخر، وحالات ما زلنا نفحصها، ولا يوجد CEP أو DMF متحقق لها.':X('These are not part of the verified results or filters. They include self-declared producers listed on Pharmaoffer or another source, and cases still being checked, with no verified CEP or DMF.'))+'</p><div class="sup-unv-l lay-v">';
     unv.forEach(function(sp){ h+=mfrCardSup(sp,LANG==='ar'?'ar':'en'); });
     h+='</div></div>';
   }
@@ -5843,7 +5843,7 @@ var MFR_CARDS={
   stats:[
    {k:{ar:'CEP · EDQM',en:'CEP · EDQM'},n:{ar:'2020-092',en:'2020-092'},s:{ar:'موثّق',en:'Verified'},d:{ar:'آخر إصدار 25/09/2026',en:'issued 25/09/2026'},ok:true},
    {k:{ar:'DMF · FDA',en:'DMF · FDA'},n:{ar:'3 ملفات',en:'3 filings'},s:{ar:'نشط',en:'Active'},d:{ar:'18468 · 19997 · 21125',en:'18468 · 19997 · 21125'},ok:true},
-   {k:{ar:'حسب الشركة',en:'Claimed'},n:{ar:'6 أسواق',en:'6 markets'},s:{ar:'مش متحقَّق منها',en:'not checked'},ok:false}
+   {k:{ar:'حسب الشركة',en:'Claimed'},n:{ar:'6 أسواق',en:'6 markets'},s:{ar:'غير متحقَّق منها',en:'not checked'},ok:false}
   ],
   claim:[{ar:'DMF البرازيل · EU DMF · كندا · اليابان · روسيا · الصين',en:'Brazil DMF · EU DMF · Canada · Japan · Russia · China'}],
   note:null,
@@ -5861,11 +5861,11 @@ var MFR_CARDS={
   name:'Midas Pharma GmbH', apiId:'ondansetron',
   city:{ar:'إنجلهايم',en:'Ingelheim'}, country:{ar:'ألمانيا',en:'Germany'}, code:'de',
   api:{ar:'أوندانسيترون',en:'Ondansetron'},
-  made:{ar:'بلد الإنتاج: مش معلن',en:'Produced in: not stated'},
+  made:{ar:'بلد الإنتاج: غير معلن',en:'Produced in: not stated'},
   ok:[],
   no:[
-   {t:{ar:'CEP: لا توجد شهادة باسمه في EDQM',en:'CEP: none under this name at EDQM'},d:{ar:'اتفحص في سجل EDQM',en:'Checked in the EDQM register'},short:{ar:'CEP · EDQM',en:'CEP · EDQM'},st:{ar:'مفيش',en:'None'}},
-   {t:{ar:'DMF: مفيش DMF باسمه في FDA',en:'DMF: none under this name at FDA'},d:{ar:'اتفحص في قائمة DMF ربع 3 لسنة 2026',en:'Checked in the Q3 2026 DMF list'},short:{ar:'DMF · FDA',en:'DMF · FDA'},st:{ar:'مفيش',en:'None'}}
+   {t:{ar:'CEP: لا توجد شهادة باسمه في EDQM',en:'CEP: none under this name at EDQM'},d:{ar:'اتفحص في سجل EDQM',en:'Checked in the EDQM register'},short:{ar:'CEP · EDQM',en:'CEP · EDQM'},st:{ar:'لا يوجد',en:'None'}},
+   {t:{ar:'DMF: لا يوجد DMF باسمه في FDA',en:'DMF: none under this name at FDA'},d:{ar:'اتفحص في قائمة DMF ربع 3 لسنة 2026',en:'Checked in the Q3 2026 DMF list'},short:{ar:'DMF · FDA',en:'DMF · FDA'},st:{ar:'مفيش',en:'None'}}
   ],
   stats:[
    {k:{ar:'CEP · EDQM',en:'CEP · EDQM'},n:{ar:'مفيش',en:'None'},s:{ar:'اتفحص',en:'checked'},d:{ar:'سجل EDQM',en:'EDQM register'},ok:false},
@@ -6150,7 +6150,7 @@ function renderAudit(reset){
     paintAudit();
   }).catch(function(e){
     AUDIT.busy=false;
-    box.innerHTML='<p class="empty-note">'+esc(pick(0,'Could not read the trail. ','مش قادر أقرأ السجل. ')+(e&&(e.code||e.message)||''))+'</p>';
+    box.innerHTML='<p class="empty-note">'+esc(pick(0,'Could not read the trail. ','تعذّرت قراءة السجل. ')+(e&&(e.code||e.message)||''))+'</p>';
   });
 }
 function coBadgeWords(){
@@ -6201,7 +6201,7 @@ function renderCompaniesAdmin(){
     var nm=this.getAttribute('data-co-approve'); var btn=this; btn.disabled=true;
     if(!(window.BE&&window.BE.approveClaim)){ btn.disabled=false; return; }
     var uid=(window.CO_UID&&CO_UID[normCo(nm)])||'';
-    if(!uid){ btn.disabled=false; pmSay(pick(0,'We cannot tell who claimed '+nm+'. The claim has to come from a registered account before it can be approved.','مش قادرين نحدد صاحب الطلب لـ '+nm+'. لازم الطلب يكون من حساب مسجل قبل الاعتماد.')); return; }
+    if(!uid){ btn.disabled=false; pmSay(pick(0,'We cannot tell who claimed '+nm+'. The claim has to come from a registered account before it can be approved.','تعذّر تحديد صاحب الطلب لـ '+nm+'. يجب أن يكون الطلب من حساب مسجّل قبل الاعتماد.')); return; }
     BE.approveClaim(coKey(nm),nm,uid).then(function(){ pmSay(pick(0,'The request for '+nm+' is approved. The badge is its own button beside it.','الطلب اتعمد لـ '+nm+'. الشارة وحدها من الزر المجاور.')); renderCompaniesAdmin(); })
       .catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
   });
@@ -6691,7 +6691,7 @@ document.getElementById('sl-files').addEventListener('change', async function(){
     try{ var u=await shrinkImage(fl[i]), uu=u; var tot=slImgs.reduce(function(a,b){return a+b.length;},0)+u.length;
       try{ uu=await uploadToR2(dataUrlToBlob(u),'photo',fl[i].name); tot=0; }catch(x){ pmWarn('uploading a picture',x); }
       if(tot>MAX_TOT){ err.textContent=pick(0,'"'+fl[i].name+'" was not added: the pictures together would reach '+Math.round(tot/1000)+' KB after shrinking. The limit is '+Math.round(MAX_TOT/1000)+' KB in total. Remove one picture first.','"'+fl[i].name+'" ماااتضافتش: الصور مع بعض هتوصل '+Math.round(tot/1000)+' ك.ب بعد التصغير. الحد '+Math.round(MAX_TOT/1000)+' ك.ب. أزل صورة أولاً.','"'+fl[i].name+'" nicht hinzugef\u00fcgt: zusammen '+Math.round(tot/1000)+' KB nach dem Verkleinern, Limit '+Math.round(MAX_TOT/1000)+' KB. Bitte zuerst ein Bild entfernen.','"'+fl[i].name+'" non è stata aggiunta: insieme le immagini arriverebbero a '+Math.round(tot/1000)+' KB dopo la riduzione. Il limite totale è '+Math.round(MAX_TOT/1000)+' KB. Rimuovi prima un\'immagine.'); continue; }
-      slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
+      slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" غير قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
   slRender();
 });
 /* Subscriptions paused (Mahmoud's decision, 6 December 2026): the whole plan system stays
@@ -7701,7 +7701,7 @@ function pmWarn(where,err){ try{ if(typeof console!=='undefined'&&console.warn) 
    one plain line to the person, in the page's language. */
 function pmSayErr(where,err,ar,en){
   pmWarn(where,err);
-  try{ pmSay((document.documentElement.getAttribute('lang')||'ar')==='en' ? (en||'Something went wrong. Please try again.') : (ar||'حصلت مشكلة. جرّب تاني.')); }catch(e){}
+  try{ pmSay((document.documentElement.getAttribute('lang')||'ar')==='en' ? (en||'Something went wrong. Please try again.') : (ar||'حدثت مشكلة. جرّب مرة أخرى.')); }catch(e){}
 }
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
@@ -8433,7 +8433,7 @@ function renderAdminInbox(){
           + '<div class="claim-end"><label class="claim-tick"><input type="checkbox" data-claim-tick="'+uid+'" /> <span>'+pick(0,'I confirm the contact address is on the company&rsquo;s own domain','أؤكد أن بريد التواصل على دومين الشركة نفسها')+'</span></label>'
           + '<button class="btn small" data-claim-ok="'+uid+'" disabled>'+pick(0,'Confirm and set the blue badge','تأكيد ووضع الشارة الزرقاء')+'</button></div>'
           + '</div></div>';
-      }).join('') : '<p class="empty-note">'+pick(0,'No claims waiting.','مفيش طلبات مستنية.')+'</p>';
+      }).join('') : '<p class="empty-note">'+pick(0,'No claims waiting.','لا توجد طلبات قيد الانتظار.')+'</p>';
       /* the facts that need the company's own record, filled in per row */
       claims.forEach(function(c){
         var slug=String(c.claimCompany||''), uid=String(c.id);
@@ -8449,7 +8449,7 @@ function renderAdminInbox(){
           ? L1('لا يوجد موقع مسجل للشركة','No website on record for this company')
           : ((edom && (edom===dom || edom.slice(-(dom.length+1))==='.'+dom))
               ? L1('مطابق','Matches')
-              : L1('مش مطابق','Does not match'))
+              : L1('غير مطابق','Does not match'))
             + ' <span dir="ltr">('+esc(edom||'-')+' / '+esc(dom)+')</span>';
         /* a company with no address on record has no co/<slug>.json at all: that is "none on record",
            not a failure. Only a real error in the request or the file is reported as unreadable. */
@@ -8673,16 +8673,39 @@ var PLANROWS=[
    everyone until he edits it himself. The section's own contents are hidden from anyone who is not
    the admin; nothing is deleted, so his own account still sees the page as it was, and the day he
    edits it the page is already in place. */
+/* 18 Dec 2026: hiding the section left the subscription copy in the page - the plan request dialog
+   and the lock messages on the posting and CV forms are filled by applyLang wherever they sit, so the
+   text was in the DOM even when nothing showed it. These are the 47 keys his order covers; for a
+   visitor who is not the admin their text is emptied and the request dialog leaves the page. The nav
+   word is not in this list: that one stays. */
+var PM_EXCLUDED_KEYS=['api_lock_cta','api_lock_h','api_lock_p','api_lock_signin','co_plan_cv','cvpay_back','cvpay_cta','cvpay_h','cvpay_p','cvs_lock_plans','own_ap_q','own_planreqs','plan_demo','plan_done_h','plan_done_p','plan_err','plan_f_co','plan_f_email','plan_f_name','plan_f_note','plan_f_phone','plan_h','plan_nopay','plan_p','plan_send','plans_choose','plans_choose_free','plans_cta','plans_cta_note','plans_feature','plans_h','plans_p','plans_what_h','plock_cta','plock_cv_h','plock_cv_p','plock_h','plock_p','pub_lock_h','pub_lock_p','pubpay_back','pubpay_cta','pubpay_h','pubpay_p','vb_plus','vb_premium'];
+function pmPurgeExcluded(){
+  var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
+  var dlg=document.getElementById('plan-dlg');
+  if(!admin && dlg && dlg.parentNode) dlg.parentNode.removeChild(dlg);
+  if(admin) return;
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++){
+    var k=els[i].getAttribute('data-i18n');
+    if(PM_EXCLUDED_KEYS.indexOf(k)>-1) els[i].textContent='';
+  }
+}
+window.pmPurgeExcluded=pmPurgeExcluded;
 function pmGatePlans(){
   var pl=document.getElementById('plans'); if(!pl) return;
   var w=pl.querySelector('.wrap'); if(!w) return;
   var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
   w.style.display = admin ? '' : 'none';
+  try{ pmPurgeExcluded(); }catch(e){}
 }
 window.pmGatePlans=pmGatePlans;
 function renderPlans(){
   var L=(typeof LANG!=='undefined' && LANG==='ar')?'ar':'en';
   var grid=document.getElementById('pl-grid'); if(!grid) return;
+  /* 18 Dec 2026: hiding the section was not enough - the plan names and the request form were still
+     in the DOM behind display:none, which is not "nothing shows to anyone". For anyone who is not the
+     admin the two containers are emptied and nothing is built at all. */
+  if(!((typeof ownerMode!=='undefined') && !!ownerMode)){ grid.innerHTML=''; var tb0=document.getElementById('pl-tbl'); if(tb0) tb0.innerHTML=''; return; }
   var h='';
   PLANS.forEach(function(p){
     h+='<article class="pl-card'+(p.feat?' feat':'')+'">'
@@ -8867,7 +8890,7 @@ function pmSetTitle(){
   var tw=document.querySelector('meta[name="twitter:title"]'); if(tw) tw.setAttribute('content',title);
 }
 var pmApplyLang0=applyLang;
-applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){}
+applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ if(window.pmPurgeExcluded) pmPurgeExcluded(); }catch(e){} try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){}
 /* ...and once more when the page has fully loaded, because the language pack and the first applyLang
    can land in either order on a deferred build. Cheap, and it only writes two attributes. */
 try{ if(!window.PM_LANG_URL_LOAD){ window.PM_LANG_URL_LOAD=1; window.addEventListener('load', function(){ try{ pmSyncLangUrl(); }catch(e){} }); } }catch(e){} };
@@ -10251,7 +10274,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
 })();
 </script>
 <script data-keep>/* 18 Dec 2026, finding F: if one script file fails to load, the page says so instead of half working in silence. */
-(function(){function say(){var n=document.getElementById('pm-notice');if(!n)return;n.textContent=(document.documentElement.lang==='en'?'Part of the page did not load. Reload to try again.':'جزء من الصفحة مش اتحمّل. حدّث الصفحة.');n.hidden=false;}
+(function(){function say(){var n=document.getElementById('pm-notice');if(!n)return;n.textContent=(document.documentElement.lang==='en'?'Part of the page did not load. Reload to try again.':'لم يُحمَّل جزء من الصفحة. حدّث الصفحة.');n.hidden=false;}
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')say();},true);})();
 </script>
 </body>
