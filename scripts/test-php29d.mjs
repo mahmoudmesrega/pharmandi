@@ -9,13 +9,14 @@
 //   3. send refused                        -> names the failure, keeps the code, button usable
 //   4. send ok, account unreadable         -> still says the link is on its way, no crash
 // The last check reads the served file so a later edit cannot quietly drop the read-back.
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+const DIR = process.env.PM_SITE_DIR || REPO + '/site';
 const PORT = 8231, DBG = 9531;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

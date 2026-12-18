@@ -1,6 +1,7 @@
 // PH-08, second leg: restore the dump into an empty emulator and compare what landed with what the
 // dump said, then prove a corrupted dump cannot be restored through the same path.
 //   node /tmp/ph08b.mjs
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
@@ -42,7 +43,7 @@ const SA = JSON.stringify({ client_email: 'backup@test.example', private_key: pr
 function runRestore() {
   return new Promise(resolve => {
     const p = spawn('node', ['scripts/restore-firestore.mjs'], {
-      cwd: '/tmp/rep',
+      cwd: REPO,
       env: {
         ...process.env,
         BACKUP_URL: `http://127.0.0.1:${RECV_PORT}`,

@@ -9,12 +9,13 @@
 //   2. an admin asking for #owner -> the admin view is shown, as before
 // A third check runs the same page with the guard removed, so the case is proved to fail without
 // the fix rather than only pass with it.
+const REPO = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+const DIR = process.env.PM_SITE_DIR || REPO + '/site';
 const PORT = 8233, DBG = 9533;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 
