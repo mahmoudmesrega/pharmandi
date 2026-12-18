@@ -2272,9 +2272,9 @@ html[lang="en"] #co-static .t-ar{display:none}
   ];
   var SUBS={
     page:['بعد الاستلام، كل اللي إحنا كتبناه ده تقدر تعدّله وتحفظه، وتضيف منتجاتك ومعداتك وصورك.','Once claimed, everything we wrote here is yours to change and save, and you can add your products, equipment and photos.'],
-    products:['المنتجات اللي بتظهر على صفحة الشركة.','The products that appear on the company page.'],
-    equipment:['المعدات اللي بتظهر على صفحة الشركة.','The equipment that appears on the company page.'],
-    photos:['شعار الشركة والصور اللي بتظهر على صفحتها.','The company logo and the photos on its page.'],
+    products:['المنتجات التي تظهر على صفحة الشركة.','The products that appear on the company page.'],
+    equipment:['المعدات التي تظهر على صفحة الشركة.','The equipment that appears on the company page.'],
+    photos:['شعار الشركة والصور التي تظهر على صفحتها.','The company logo and the photos on its page.'],
     jobs:['الوظائف التي تنشرها الشركة.','The jobs the company posts.'],
     cv:['السير الذاتية التي تستقبلها الشركة.','The CVs the company receives.']
   };
@@ -2356,7 +2356,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       LOGO=PROF.logo||'';
       fillPage(); paintId(); renderTiles('products'); renderTiles('equipment'); renderPhotos();
       select(CUR);
-      if(d&&d.contactsDenied) msg('d-msg-page', T('التليفون والبريد مش ظاهرين للحساب ده. لازم تكون داخل بحساب صاحب الصفحة المعتمد.','Phone and email are not visible to this account. You need to be signed in as the approved owner.'),'hint');
+      if(d&&d.contactsDenied) msg('d-msg-page', T('الهاتف والبريد غير ظاهرين لهذا الحساب. يجب أن تكون مسجّل الدخول بحساب صاحب الصفحة المعتمد.','Phone and email are not visible to this account. You need to be signed in as the approved owner.'),'hint');
       else msg('d-msg-page', T('محفوظ في السجل. عدّل واحفظ.','Read from the record. Change it and save.'),'hint');
       return d;
     });
@@ -2376,7 +2376,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     }
     d.phone=$('d-phone').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
     d.email=val('d-email'); d.contactPerson=val('d-contactPerson');
-    if(!(window.BE&&BE.saveCompanyProfile)){ msg('d-msg-page', T('الصفحة لسه بتحمّل.','The page is still loading.'),'bad'); return; }
+    if(!(window.BE&&BE.saveCompanyProfile)){ msg('d-msg-page', T('ما زالت الصفحة قيد التحميل.','The page is still loading.'),'bad'); return; }
     btn.disabled=true; msg('d-msg-page', T('بنحفظ...','Saving...'),'hint');
     BE.saveCompanyProfile(slug,d)
       .then(function(){ return BE.saveCompanyContacts(slug,d); })
@@ -2388,8 +2388,8 @@ html[lang="en"] #co-static .t-ar{display:none}
           return String(p[k]||'')===String(d[k]||'');
         });
         var sameContact=JSON.stringify(c.phone||[])===JSON.stringify(d.phone) && String(c.email||'')===d.email;
-        if(sameFields&&sameContact) msg('d-msg-page', T('اتحفظ. اللي قدامك ده اللي رجع من السجل.','Saved. What you see is what came back from the record.'),'ok');
-        else msg('d-msg-page', T('الحفظ ما رجعش زي اللي كتبته. متعتمدش عليه، جرّب تاني أو قول لنا.','What came back from the record is not what you wrote. Do not rely on it: try again or tell us.'),'bad');
+        if(sameFields&&sameContact) msg('d-msg-page', T('تم الحفظ. ما أمامك هو ما أُعيد من السجل.','Saved. What you see is what came back from the record.'),'ok');
+        else msg('d-msg-page', T('لم يرجع المحفوظ مطابقاً لما كتبته. لا تعتمد عليه، حاول مرة أخرى أو أخبرنا.','What came back from the record is not what you wrote. Do not rely on it: try again or tell us.'),'bad');
       })
       .catch(function(e){
         btn.disabled=false; var c=(e&&e.code)||'';
@@ -2458,8 +2458,8 @@ html[lang="en"] #co-static .t-ar{display:none}
       var p=(res&&res.profile)||{};
       var got=(p[kind]||[]).filter(function(x){return x&&typeof x==='object';});
       var same=got.length===want.length && got.every(function(o,i){ return String(o.ar||'')===String(want[i].ar||'') && String(o.en||'')===String(want[i].en||''); });
-      if(same) msg(msgOf(kind), T('اتحفظ. اللي قدامك ده اللي رجع من السجل.','Saved. What you see is what came back from the record.'),'ok');
-      else msg(msgOf(kind), T('الحفظ ما رجعش زي اللي كتبته. متعتمدش عليه.','What came back is not what you wrote. Do not rely on it.'),'bad');
+      if(same) msg(msgOf(kind), T('تم الحفظ. ما أمامك هو ما أُعيد من السجل.','Saved. What you see is what came back from the record.'),'ok');
+      else msg(msgOf(kind), T('لم يرجع المحفوظ مطابقاً لما كتبته. لا تعتمد عليه.','What came back is not what you wrote. Do not rely on it.'),'bad');
     }).catch(function(e){
       msg(msgOf(kind), T('الحفظ ما تمش. جرّب تاني.','The save did not go through. Try again.'),'bad');
     });
@@ -2499,7 +2499,7 @@ html[lang="en"] #co-static .t-ar{display:none}
           var i=parseInt(b.getAttribute('data-i'),10);
           if(b.getAttribute('data-op')==='del'){
             PHOTOS.splice(i,1); renderPhotos();
-            msg('d-msg-photos', T('الصورة اتشالت من اللي هيتحفظ. دوس حفظ الصور.','The photo is removed from what will be saved. Press save photos.'),'hint');
+            msg('d-msg-photos', T('أُزيلت الصورة مما سيُحفظ. اضغط «حفظ الصور».','The photo is removed from what will be saved. Press save photos.'),'hint');
           } else {
             pickFile(function(file){ uploadInto(file, i); });
           }
@@ -2515,7 +2515,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       });
     }
     var lg=$('d-logo');
-    if(lg){ lg.innerHTML = LOGO ? '<img src="'+esc(LOGO)+'" alt="" />' : '<span style="font-size:11.5px;color:#6d7789">'+T('مفيش شعار','No logo')+'</span>'; }
+    if(lg){ lg.innerHTML = LOGO ? '<img src="'+esc(LOGO)+'" alt="" />' : '<span style="font-size:11.5px;color:#6d7789">'+T('لا يوجد شعار','No logo')+'</span>'; }
   }
 
   var pending=null;
@@ -2529,7 +2529,7 @@ html[lang="en"] #co-static .t-ar{display:none}
   function checkFile(f){
     if(!/^image\//.test(f.type)){ msg('d-msg-photos', T('الملف لازم يكون صورة.','The file must be an image.'),'bad'); return false; }
     if(f.size>5*1024*1024){ msg('d-msg-photos', T('الصورة أكبر من 5 ميجا.','The photo is larger than 5 MB.'),'bad'); return false; }
-    if(!(window.BE&&BE.uploadCompanyPhoto)){ msg('d-msg-photos', T('الرفع مش متاح دلوقتي.','Uploading is not available right now.'),'bad'); return false; }
+    if(!(window.BE&&BE.uploadCompanyPhoto)){ msg('d-msg-photos', T('الرفع غير متاح حالياً.','Uploading is not available right now.'),'bad'); return false; }
     return true;
   }
 
@@ -2539,7 +2539,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     BE.uploadCompanyPhoto(slug,file).then(function(url){
       if(index===-1){ PHOTOS.push(url); } else { PHOTOS[index]=url; }
       renderPhotos();
-      msg('d-msg-photos', T('الصورة اترفعت. دوس حفظ الصور عشان تتسجل في بيانات الشركة.','The photo is uploaded. Press save photos so it is recorded in the company data.'),'hint');
+      msg('d-msg-photos', T('تم رفع الصورة. اضغط «حفظ الصور» ليُسجَّل ذلك في بيانات الشركة.','The photo is uploaded. Press save photos so it is recorded in the company data.'),'hint');
     }).catch(function(){
       msg('d-msg-photos', T('الرفع ما تمش. جرّب تاني.','The upload did not go through. Try again.'),'bad');
     });
@@ -2550,7 +2550,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     msg('d-msg-photos', T('بنرفع الشعار...','Uploading the logo...'),'hint');
     BE.uploadCompanyPhoto(slug,file).then(function(url){
       LOGO=url; renderPhotos(); paintId();
-      msg('d-msg-photos', T('الشعار اترفع. دوس حفظ الصور عشان يتسجل.','The logo is uploaded. Press save photos so it is recorded.'),'hint');
+      msg('d-msg-photos', T('تم رفع الشعار. اضغط «حفظ الصور» ليُسجَّل.','The logo is uploaded. Press save photos so it is recorded.'),'hint');
     }).catch(function(){
       msg('d-msg-photos', T('رفع الشعار ما تمش. جرّب تاني.','The logo upload did not go through. Try again.'),'bad');
     });
@@ -2558,7 +2558,7 @@ html[lang="en"] #co-static .t-ar{display:none}
 
   function savePhotos(){
     var btn=$('d-save-photos');
-    if(!(window.BE&&BE.saveCompanyProfile)){ msg('d-msg-photos', T('الصفحة لسه بتحمّل.','The page is still loading.'),'bad'); return; }
+    if(!(window.BE&&BE.saveCompanyProfile)){ msg('d-msg-photos', T('ما زالت الصفحة قيد التحميل.','The page is still loading.'),'bad'); return; }
     btn.disabled=true; msg('d-msg-photos', T('بنحفظ...','Saving...'),'hint');
     var want=PHOTOS.slice(), wantLogo=LOGO||'';
     var payload={photos:want.slice()};
@@ -2569,7 +2569,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       var got=(p.photos||[]).filter(function(x){return typeof x==='string'&&x;});
       var same=got.length===want.length && got.every(function(u,i){ return u===want[i]; });
       var sameLogo=String(p.logo||'')===String(wantLogo);
-      if(same&&sameLogo) msg('d-msg-photos', T('اتحفظ. اللي قدامك ده اللي رجع من السجل.','Saved. What you see is what came back from the record.'),'ok');
+      if(same&&sameLogo) msg('d-msg-photos', T('تم الحفظ. ما أمامك هو ما أُعيد من السجل.','Saved. What you see is what came back from the record.'),'ok');
       else if(same&&!sameLogo) msg('d-msg-photos', T('الصور اتحفظت، والشعار ما رجعش من السجل. متعتمدش على الشعار.','The photos are saved, but the logo did not come back from the record. Do not rely on the logo.'),'bad');
       else msg('d-msg-photos', T('الرفع تم بس الصورة ما رجعتش من السجل. متعتمدش عليها لحد ما تظهر.','The upload happened, but the photo did not come back from the record. Do not rely on it until it shows.'),'bad');
     }).catch(function(e){
@@ -2583,11 +2583,11 @@ html[lang="en"] #co-static .t-ar{display:none}
   buildNav();
   $('d-save-page').addEventListener('click', savePage);
   $('d-cancel-page').addEventListener('click', function(){
-    load().then(function(){ msg('d-msg-page', T('رجّعنا اللي في السجل.','Back to what the record holds.'),'hint'); }).catch(function(){});
+    load().then(function(){ msg('d-msg-page', T('أعدنا ما هو مسجّل في السجل.','Back to what the record holds.'),'hint'); }).catch(function(){});
   });
   $('d-save-photos').addEventListener('click', savePhotos);
   $('d-cancel-photos').addEventListener('click', function(){
-    load().then(function(){ msg('d-msg-photos', T('رجّعنا اللي في السجل.','Back to what the record holds.'),'hint'); }).catch(function(){});
+    load().then(function(){ msg('d-msg-photos', T('أعدنا ما هو مسجّل في السجل.','Back to what the record holds.'),'hint'); }).catch(function(){});
   });
   $('d-up').addEventListener('click', function(){ pickFile(function(f){ uploadInto(f,-1); }); });
   $('d-logo-btn').addEventListener('click', function(){ pickFile(uploadLogo); });
@@ -2632,8 +2632,8 @@ html[lang="en"] #co-static .t-ar{display:none}
     }).catch(function(e){
       var c=(e&&e.code)||'';
       msg('d-msg-page', c==='permission-denied'
-        ? T('مفيش صلاحية لقراءة الصفحة دي.','No permission to read this page.')
-        : T('مش قادرين نقرا السجل دلوقتي. جرّب تحديث الصفحة.','We cannot read the record right now. Try reloading the page.'),'bad');
+        ? T('لا توجد صلاحية لقراءة هذه الصفحة.','No permission to read this page.')
+        : T('تعذّرت قراءة السجل حالياً. جرّب تحديث الصفحة.','We cannot read the record right now. Try reloading the page.'),'bad');
       gate('pending');
     });
   }
@@ -2659,7 +2659,7 @@ html[lang="en"] #co-static .t-ar{display:none}
    <div class="cp-wrap">
     <div class="cp-head">
       <h1><span class="t-ar">طلب ملكية الصفحة<span id="cp-name-slot-ar" style="display:none"> – <span id="cp-co-name"></span></span></span><span class="t-en">Claim this page<span id="cp-name-slot-en" style="display:none"> – <span id="cp-co-name-en"></span></span></span></h1>
-      <p><span class="t-ar">ثلاث خطوات: التأكيد، التحقق من البريد الإلكتروني، وبعدها طلبك بيروح للإدارة.</span><span class="t-en">Three steps: confirm, verify the email, and then your claim goes to Pharmandi.</span></p>
+      <p><span class="t-ar">ثلاث خطوات: التأكيد، ثم التحقق من البريد الإلكتروني، ثم يُرسل طلبك إلى الإدارة.</span><span class="t-en">Three steps: confirm, verify the email, and then your claim goes to Pharmandi.</span></p>
     </div>
 
     <div class="cp-card cp-step" id="cp-s1">
@@ -2699,7 +2699,7 @@ html[lang="en"] #co-static .t-ar{display:none}
                raises is refused for an unverified account. Saying so here, with the resend beside it,
                is what stops the claim button from failing with nothing on screen. -->
           <p style="margin:10px 0 0;font-size:13px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الطلب بيتسجل بعد ما تتأكد من الإيميل. لو الرسالة مجتش، ابعت اللينك تاني.</span><span class="t-en">The claim is recorded once you confirm the address. If the message has not arrived, send the link again.</span></p>
-          <div class="cp-acts"><button type="button" class="btn" id="cp-verify"><span class="t-ar">بعد الضغط على الرابط، أكمل</span><span class="t-en">I pressed it — carry on</span></button><button type="button" class="btn ghost" id="cp-resend"><span class="t-ar">ابعت لينك التحقق تاني</span><span class="t-en">Send the verification link again</span></button></div>
+          <div class="cp-acts"><button type="button" class="btn" id="cp-verify"><span class="t-ar">بعد الضغط على الرابط، أكمل</span><span class="t-en">I pressed it — carry on</span></button><button type="button" class="btn ghost" id="cp-resend"><span class="t-ar">أعد إرسال رابط التحقق</span><span class="t-en">Send the verification link again</span></button></div>
         </div>
         <aside class="cp-side">
           <h3><span class="t-ar">لماذا يلزم التأكيد على بريد الشركة الإلكتروني</span><span class="t-en">Why the confirmation goes to the company address</span></h3>
@@ -2806,12 +2806,12 @@ html[lang="en"] #co-static .t-ar{display:none}
         ['cp-name-slot-ar','cp-name-slot-en'].forEach(function(id){ var e=$(id); if(e) e.style.display='none'; });
         var ro2=$('cp-ro-line'); if(ro2&&ro2.parentNode) ro2.parentNode.style.display='none';
         var dom2=$('cp-dom-inline'); if(dom2) dom2.textContent='—';
-        setMsg('cp-s1-msg','الشركة دي مش موجودة على فارماندي. ارجع لدليل الشركات واختار الشركة من هناك.','bad'); }
+        setMsg('cp-s1-msg','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.','bad'); }
       else if(sendBtn){ sendBtn.disabled=false; }
       if(window.BE&&BE.companyDomains){
         BE.companyDomains(s).then(function(list){
           if(list&&list.length){ domains=list.map(function(x){ return String(x).toLowerCase(); }); paint(); }
-          else if(!card){ setMsg('cp-s1-msg','الشركة دي مش موجودة على فارماندي. ارجع لدليل الشركات واختار الشركة من هناك.','bad'); }
+          else if(!card){ setMsg('cp-s1-msg','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.','bad'); }
         }).catch(function(){});
       }
     }
@@ -2821,7 +2821,7 @@ html[lang="en"] #co-static .t-ar{display:none}
       if(ok) ok.setAttribute('data-on', (a && matches(d)) ? '1' : '0');
       if(!a){ setMsg('cp-s1-msg',''); return; }
       if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); }
-      else if(d && !matches(d)){ setMsg('cp-s1-msg','الدومين ده مش دومين الشركة. الطلب هيروح لمراجعة يدوية من الإدارة.','hint'); }
+      else if(d && !matches(d)){ setMsg('cp-s1-msg','هذا النطاق ليس نطاق الشركة. الطلب هيروح لمراجعة يدوية من الإدارة.','hint'); }
       else { setMsg('cp-s1-msg',''); }
     }
     /* 16 Dec 2026: the mail carries a link, not a code. The page waits for the account's address to be
@@ -2854,12 +2854,12 @@ html[lang="en"] #co-static .t-ar{display:none}
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){ setMsg('cp-s1-msg','اكتب بريد إلكتروني صحيح.','bad'); return; }
       var d=domainOf(a);
       if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); return; }
-      if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg','الإرسال لسه مش متوصل. جرّب تاني بعد شوية.','bad'); return; }
+      if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg','لم يُربط الإرسال بعد. حاول مرة أخرى بعد قليل.','bad'); return; }
       var btn=this; btn.disabled=true; setMsg('cp-s1-msg','بنبعت الرسالة...','hint');
       BE.claimSendLink({slug:slug,name:name,role:role,email:a,domainMatch:matches(d)})
         .then(function(){ btn.disabled=false; mail=a; $('cp-s2-mail').textContent=a;
           if(matches(d)) setMsg('cp-s2-msg','');
-          else setMsg('cp-s2-msg','إيميلك مش على دومين الشركة المسجّل، فطلبك هيتحوّل لمراجعة يدوية من الإدارة بعد ما تتأكد من الإيميل.','hint');
+          else setMsg('cp-s2-msg','بريدك الإلكتروني ليس على نطاق الشركة المسجّل، فطلبك هيتحوّل لمراجعة يدوية من الإدارة بعد ما تتأكد من الإيميل.','hint');
           step(2); pollVerified(30); })
         .catch(function(err){
           btn.disabled=false;
@@ -2877,14 +2877,14 @@ html[lang="en"] #co-static .t-ar{display:none}
     var cpResend=$('cp-resend');
     if(cpResend) cpResend.addEventListener('click', function(){
       var ar=(typeof LANG!=='undefined' && LANG==='ar');
-      if(!(window.BE&&BE.resendVerification)){ setMsg('cp-s2-msg', ar?'الإرسال لسه مش متوصل. جرّب تاني بعد شوية.':'Sending is not connected yet. Try again in a moment.', 'bad'); return; }
+      if(!(window.BE&&BE.resendVerification)){ setMsg('cp-s2-msg', ar?'لم يُربط الإرسال بعد. حاول مرة أخرى بعد قليل.':'Sending is not connected yet. Try again in a moment.', 'bad'); return; }
       var btn=this; btn.disabled=true;
-      setMsg('cp-s2-msg', ar?'بنبعت اللينك تاني...':'Sending the link again...', 'hint');
+      setMsg('cp-s2-msg', ar?'جارٍ إعادة إرسال الرابط...':'Sending the link again...', 'hint');
       BE.resendVerification().then(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'بعتنا اللينك تاني على نفس الإيميل.':'We sent the link again to the same address.', 'hint'); })
-        .catch(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'ما قدرناش نبعت اللينك. جرّب تاني بعد شوية.':'We could not send the link. Try again in a moment.', 'bad'); });
+        .catch(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'تعذّر إرسال الرابط. حاول مرة أخرى بعد قليل.':'We could not send the link. Try again in a moment.', 'bad'); });
     });
     $('cp-verify').addEventListener('click', function(){
-      if(!(window.BE&&BE.claimConfirm)){ setMsg('cp-s2-msg','التأكيد لسه مش متوصل.','bad'); return; }
+      if(!(window.BE&&BE.claimConfirm)){ setMsg('cp-s2-msg','لم يُربط التأكيد بعد.','bad'); return; }
       var btn=this; btn.disabled=true; setMsg('cp-s2-msg','بنتأكد...','hint');
       BE.claimConfirm({slug:slug,email:mail,name:($('cp-name').value||'').trim()})
         .then(function(r){
@@ -2895,7 +2895,7 @@ html[lang="en"] #co-static .t-ar{display:none}
         .catch(function(err){
           btn.disabled=false;
           var c2=(err&&(err.code||err.message))||'';
-          if(c2==='not-signed-in'){ setMsg('cp-s2-msg','افتح لينك الرسالة الأول على نفس المتصفح، وبعدها اضغط هنا.','bad'); }
+          if(c2==='not-signed-in'){ setMsg('cp-s2-msg','افتح رابط الرسالة أولاً في المتصفح نفسه، ثم اضغط هنا.','bad'); }
           else if(c2==='claim-not-recorded'){ setMsg('cp-s2-msg','الإيميل اتأكد، بس الطلب ما اتسجّلش. جرّب تاني بعد شوية، ولو فضل كده كلّم الإدارة.','bad'); }
           else { setMsg('cp-s2-msg','التأكيد ما تمش. جرّب تاني.','bad'); }
         });
@@ -3998,12 +3998,12 @@ var I18N = {
     welcome:'Willkommen zur\u00fcck \u2013 Sie sind angemeldet.',sent:'Bewerbung gesendet an',ref:'Referenz',
     part_note_machine:'Komplette Maschine, installationsbereit.',part_note_punch:'Nur Stempelsatz \u2013 geh\u00e4rteter Werkzeugstahl, EU- / TSM-Standard.',part_note_dies:'Nur Matrizensatz \u2013 passend zu Ihrer Tablettenform und -gr\u00f6\u00dfe.',part_note_hopper:'Nur F\u00fclltrichter \u2013 Edelstahl, GMP-Oberfl\u00e4che.',
     no_results:'Keine Treffer \u2013 versuchen Sie eine Maschine, einen Wirkstoff oder einen Firmennamen.'},
-  ar:{reqs_empty:'لا توجد طلبات بعد. عند إرسال طلب عرض سعر سيظهر هنا.',apps_empty:'لا توجد طلبات توظيف بعد. عند التقديم على وظيفة ستظهر هنا.',mine_loading:'جارٍ تحميل حسابك...',bad_cred:'البريد أو كلمة المرور غير صحيحة.',auth_err:'حدث خطأ. حاول مرة أخرى.',ad_need_company:'الإعلان يأخذ اسم الشركة من ملفك الشخصي، فلا يمكن نشر إعلان باسم شركة ليست شركتك. أضف شركتك في ملفك الشخصي أولاً ثم أعد نشر الإعلان.',reset_sent:'إن وُجد حساب بهذا البريد فقد أُرسل رابط إعادة تعيين كلمة المرور.',prof_demo_be:'تم الحفظ في حسابك.',req_badge_be:'محفوظ، لم يُرسل',cart_demo_be:'تم حفظ طلبك في طلباتي. لم يُرسل إلى أي بائع بعد.',ap_demo_be:'',ap_thanks_p_be:'سيرتك محفوظة عندنا في مكان خاص، ومحدش يقدر يفتحها غير فارماندي لحد ما نسمح لشركة إنها تشوفها. ولسه ما اتبعتتش لأي شركة.',acct_grp1:'حسابي',acct_grp2:'المحفوظات والسلة',acct_profile:'ملفي الشخصي',acct_reqs:'طلباتي',acct_ads:'إعلاناتي',acct_apps:'تقديماتي',demo_auth:'تجريبي فقط: الحسابات محفوظة في هذا المتصفح وليس على خادم. من فضلك لا تستخدم كلمة مرور حقيقية.',full_name:'الاسم الكامل',confirm_pw:'تأكيد كلمة المرور',create_acct:'إنشاء حساب',no_acct:'جديد هنا؟ أنشئ حسابا',have_acct:'لديك حساب؟ سجّل الدخول',forgot_pw:'نسيت كلمة المرور؟',pw_min:'كلمة المرور لا تقل عن 8 أحرف.',pw_mismatch:'كلمتا المرور غير متطابقتين.',acct_exists:'يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلا من ذلك.',acct_none:'لا يوجد حساب بهذا البريد في النسخة التجريبية. أنشئ حسابا أولا.',pw_wrong:'كلمة المرور غير صحيحة.',google_demo:'الدخول بجوجل غير متصل بعد. استخدم البريد وكلمة المرور في النسخة التجريبية.',forgot_h:'إعادة تعيين كلمة المرور',forgot_demo:'تجريبي فقط: لا يُرسل أي بريد. اكتب بريدك وكلمة مرور جديدة لتغييرها على هذا الجهاز.',new_pw:'كلمة المرور الجديدة',reset_btn:'تغيير كلمة المرور',reset_ok:'تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن.',back_signin:'الرجوع لتسجيل الدخول',prof_h:'ملفي الشخصي',phone:'الهاتف',company:'الشركة',save:'حفظ',saved:'تم الحفظ على هذا الجهاز.',prof_demo:'تجريبي فقط: محفوظ في هذا المتصفح وليس على خادم.',reqs_h:'طلباتي',reqs_empty:'لا توجد طلبات بعد. أضف عناصر للسلة ثم اضغط اطلب عرض سعر.',req_badge:'تجريبي، لم يُرسل',ads_h:'إعلاناتي',ads_empty:'ليس لديك إعلانات بعد. استخدم انشر وظيفة أو انشر إعلان لإضافة إعلان.',apps_h:'تقديماتي',apps_empty:'لا توجد تقديمات بعد. قدّم على وظيفة وستظهر هنا.',own_login_h:'دخول أدمن الموقع',own_login_p:'لأدمن الموقع فقط.',own_foot:'الأدمن',cart_demo:'تجريبي فقط: لم يُرسل شيء. طلبك محفوظ في طلباتي على هذا الجهاز فقط. لا يوجد نظام خلفي متصل بعد.',ap_demo:'',nav_market:'السوق',nav_supplies:'المستلزمات',nav_production:'الإنتاج',nav_quality:'الجودة',nav_companies:'الشركات',nav_jobs:'الوظائف',nav_apis:'المواد الفعالة',nav_rnd:'البحث والتطوير',nav_news:'الأخبار',nav_owner:'الأدمن',signin:'تسجيل الدخول',nav_approvals:'الموافقات',post_ad:'انشر إعلان',post_machine_ad:'انشر إعلان ماكينة',pj_title:'انشر وظيفة',pj_intro:'اكتب الوظيفة كاملة. أضف شعار شركتك أو صورة ليتعرف عليك المتقدمون.',pj_jobtitle:'المسمى الوظيفي',pj_jobtitle_ph:'مثال: صيدلي إنتاج، فني صيانة',pj_cat:'تصنيف الوظيفة',pj_emp:'نوع الدوام',pj_pick:'اختر التصنيف',pj_loc_ph:'المدينة، الدولة (مثال: القاهرة، مصر)',pj_desc:'الوصف الكامل للوظيفة',pj_desc_ph:'اكتب كل شيء هنا:\n• مهام الوظيفة\n• المتطلبات والمؤهل وسنوات الخبرة\n• الراتب والمزايا (إن أحببت)\n• ساعات العمل وأي معلومات أخرى للمتقدمين',pj_contact:'طريقة التقديم (بريد إلكتروني أو هاتف)',pj_logo:'شعار الشركة أو صورة (اختياري)',pj_choose:'اختر صورة',pj_remove:'إزالة',pj_logo_hint:'PNG أو JPG أو WebP، حتى 2 ميجابايت.',pj_logo_big:'حجم الصورة أكبر من 2 ميجابايت. اختر صورة أصغر.',pj_submit:'إرسال الوظيفة',ap_cv:'سيرتك الذاتية',ap_cv_choose:'اختر ملف السيرة الذاتية',ap_cv_hint:'PDF أو DOC أو DOCX، حتى 5 ميجابايت.',ap_cv_big:'حجم الملف أكبر من 5 ميجابايت. اختر ملفا أصغر.',ap_cv_type:'الملفات المقبولة: PDF أو DOC أو DOCX فقط.',ap_cv_need:'من فضلك أرفق سيرتك الذاتية (PDF أو DOC أو DOCX).',ap_thanks_h:'شكرا',ap_thanks_p:'يُحفظ اسم الملف فقط في تقديماتي على هذا الجهاز. ملف السيرة الذاتية نفسه غير محفوظ.',own_h:'إشعارات الأدمن',own_p:'أنت فقط من يرى هذا. شخص يريد النشر. وافق للنشر وتوثيق الشركة، أو ارفض.',own_or:'أدمن الموقع',own_btn:'دخول الأدمن',own_bad:'الرمز غير صحيح.',acct_fav:'المفضلة',acct_cart:'السلة',signout:'تسجيل الخروج',cart_add:'أضف للسلة',cart_in:'في السلة',cart_h:'سلتك',fav_h:'مفضلتك',cart_empty:'سلتك فارغة. أضف ماكينات أو مستلزمات بزر أضف للسلة.',fav_empty:'لا توجد عناصر في المفضلة بعد. اضغط على القلب في أي ماكينة أو منتج لحفظه هنا.',cart_p:'العناصر التي تريد عرض سعر لها.',fav_p:'محفوظة على هذا الجهاز. ستجدها هنا عند تسجيل الدخول مرة أخرى.',rm_item:'إزالة',cart_items:'عدد العناصر في السلة',cart_note:'لا يوجد دفع على الموقع. الأسعار عند الطلب، لذلك أرسل طلب عرض سعر واحد لكل العناصر.',cart_quote:'اطلب عرض سعر',cart_clear:'تفريغ السلة',own_name:'أدمن الموقع',post_job_ad:'انشر وظيفة',verified:'موثقة',
+  ar:{reqs_empty:'لا توجد طلبات بعد. عند إرسال طلب عرض سعر سيظهر هنا.',apps_empty:'لا توجد طلبات توظيف بعد. عند التقديم على وظيفة ستظهر هنا.',mine_loading:'جارٍ تحميل حسابك...',bad_cred:'البريد أو كلمة المرور غير صحيحة.',auth_err:'حدث خطأ. حاول مرة أخرى.',ad_need_company:'الإعلان يأخذ اسم الشركة من ملفك الشخصي، فلا يمكن نشر إعلان باسم شركة ليست شركتك. أضف شركتك في ملفك الشخصي أولاً ثم أعد نشر الإعلان.',reset_sent:'إن وُجد حساب بهذا البريد فقد أُرسل رابط إعادة تعيين كلمة المرور.',prof_demo_be:'تم الحفظ في حسابك.',req_badge_be:'محفوظ، لم يُرسل',cart_demo_be:'تم حفظ طلبك في طلباتي. لم يُرسل إلى أي بائع بعد.',ap_demo_be:'',ap_thanks_p_be:'سيرتك محفوظة لدينا في مكان خاص، ولا يستطيع فتحها غير فارماندي إلى أن نسمح لشركة بالاطلاع عليها. ولم تُرسل إلى أي شركة بعد.',acct_grp1:'حسابي',acct_grp2:'المحفوظات والسلة',acct_profile:'ملفي الشخصي',acct_reqs:'طلباتي',acct_ads:'إعلاناتي',acct_apps:'تقديماتي',demo_auth:'تجريبي فقط: الحسابات محفوظة في هذا المتصفح وليس على خادم. من فضلك لا تستخدم كلمة مرور حقيقية.',full_name:'الاسم الكامل',confirm_pw:'تأكيد كلمة المرور',create_acct:'إنشاء حساب',no_acct:'جديد هنا؟ أنشئ حسابا',have_acct:'لديك حساب؟ سجّل الدخول',forgot_pw:'نسيت كلمة المرور؟',pw_min:'كلمة المرور لا تقل عن 8 أحرف.',pw_mismatch:'كلمتا المرور غير متطابقتين.',acct_exists:'يوجد حساب بهذا البريد بالفعل. سجّل الدخول بدلا من ذلك.',acct_none:'لا يوجد حساب بهذا البريد في النسخة التجريبية. أنشئ حسابا أولا.',pw_wrong:'كلمة المرور غير صحيحة.',google_demo:'الدخول بجوجل غير متصل بعد. استخدم البريد وكلمة المرور في النسخة التجريبية.',forgot_h:'إعادة تعيين كلمة المرور',forgot_demo:'تجريبي فقط: لا يُرسل أي بريد. اكتب بريدك وكلمة مرور جديدة لتغييرها على هذا الجهاز.',new_pw:'كلمة المرور الجديدة',reset_btn:'تغيير كلمة المرور',reset_ok:'تم تغيير كلمة المرور. يمكنك تسجيل الدخول الآن.',back_signin:'الرجوع لتسجيل الدخول',prof_h:'ملفي الشخصي',phone:'الهاتف',company:'الشركة',save:'حفظ',saved:'تم الحفظ على هذا الجهاز.',prof_demo:'تجريبي فقط: محفوظ في هذا المتصفح وليس على خادم.',reqs_h:'طلباتي',reqs_empty:'لا توجد طلبات بعد. أضف عناصر للسلة ثم اضغط اطلب عرض سعر.',req_badge:'تجريبي، لم يُرسل',ads_h:'إعلاناتي',ads_empty:'ليس لديك إعلانات بعد. استخدم انشر وظيفة أو انشر إعلان لإضافة إعلان.',apps_h:'تقديماتي',apps_empty:'لا توجد تقديمات بعد. قدّم على وظيفة وستظهر هنا.',own_login_h:'دخول أدمن الموقع',own_login_p:'لأدمن الموقع فقط.',own_foot:'الأدمن',cart_demo:'تجريبي فقط: لم يُرسل شيء. طلبك محفوظ في طلباتي على هذا الجهاز فقط. لا يوجد نظام خلفي متصل بعد.',ap_demo:'',nav_market:'السوق',nav_supplies:'المستلزمات',nav_production:'الإنتاج',nav_quality:'الجودة',nav_companies:'الشركات',nav_jobs:'الوظائف',nav_apis:'المواد الفعالة',nav_rnd:'البحث والتطوير',nav_news:'الأخبار',nav_owner:'الأدمن',signin:'تسجيل الدخول',nav_approvals:'الموافقات',post_ad:'انشر إعلان',post_machine_ad:'انشر إعلان ماكينة',pj_title:'انشر وظيفة',pj_intro:'اكتب الوظيفة كاملة. أضف شعار شركتك أو صورة ليتعرف عليك المتقدمون.',pj_jobtitle:'المسمى الوظيفي',pj_jobtitle_ph:'مثال: صيدلي إنتاج، فني صيانة',pj_cat:'تصنيف الوظيفة',pj_emp:'نوع الدوام',pj_pick:'اختر التصنيف',pj_loc_ph:'المدينة، الدولة (مثال: القاهرة، مصر)',pj_desc:'الوصف الكامل للوظيفة',pj_desc_ph:'اكتب كل شيء هنا:\n• مهام الوظيفة\n• المتطلبات والمؤهل وسنوات الخبرة\n• الراتب والمزايا (إن أحببت)\n• ساعات العمل وأي معلومات أخرى للمتقدمين',pj_contact:'طريقة التقديم (بريد إلكتروني أو هاتف)',pj_logo:'شعار الشركة أو صورة (اختياري)',pj_choose:'اختر صورة',pj_remove:'إزالة',pj_logo_hint:'PNG أو JPG أو WebP، حتى 2 ميجابايت.',pj_logo_big:'حجم الصورة أكبر من 2 ميجابايت. اختر صورة أصغر.',pj_submit:'إرسال الوظيفة',ap_cv:'سيرتك الذاتية',ap_cv_choose:'اختر ملف السيرة الذاتية',ap_cv_hint:'PDF أو DOC أو DOCX، حتى 5 ميجابايت.',ap_cv_big:'حجم الملف أكبر من 5 ميجابايت. اختر ملفا أصغر.',ap_cv_type:'الملفات المقبولة: PDF أو DOC أو DOCX فقط.',ap_cv_need:'من فضلك أرفق سيرتك الذاتية (PDF أو DOC أو DOCX).',ap_thanks_h:'شكرا',ap_thanks_p:'يُحفظ اسم الملف فقط في تقديماتي على هذا الجهاز. ملف السيرة الذاتية نفسه غير محفوظ.',own_h:'إشعارات الأدمن',own_p:'أنت فقط من يرى هذا. شخص يريد النشر. وافق للنشر وتوثيق الشركة، أو ارفض.',own_or:'أدمن الموقع',own_btn:'دخول الأدمن',own_bad:'الرمز غير صحيح.',acct_fav:'المفضلة',acct_cart:'السلة',signout:'تسجيل الخروج',cart_add:'أضف للسلة',cart_in:'في السلة',cart_h:'سلتك',fav_h:'مفضلتك',cart_empty:'سلتك فارغة. أضف ماكينات أو مستلزمات بزر أضف للسلة.',fav_empty:'لا توجد عناصر في المفضلة بعد. اضغط على القلب في أي ماكينة أو منتج لحفظه هنا.',cart_p:'العناصر التي تريد عرض سعر لها.',fav_p:'محفوظة على هذا الجهاز. ستجدها هنا عند تسجيل الدخول مرة أخرى.',rm_item:'إزالة',cart_items:'عدد العناصر في السلة',cart_note:'لا يوجد دفع على الموقع. الأسعار عند الطلب، لذلك أرسل طلب عرض سعر واحد لكل العناصر.',cart_quote:'اطلب عرض سعر',cart_clear:'تفريغ السلة',own_name:'أدمن الموقع',post_job_ad:'انشر وظيفة',verified:'موثقة',
     vb_premium:'شركة موثقة على بريميوم',vb_plus:'شركة موثقة على بريميوم بلس',
     cvpay_h:'محتاج اشتراك أساسي عشان تنشر سيرتك الذاتية',
-    cvpay_p:'كل اللي كتبته لسه موجود في الفورم. اشترك واضغط أضف سيرتي تاني، أو اكتب على pharmandi9@gmail.com',
+    cvpay_p:'كل ما كتبته ما زال موجوداً في النموذج. اشترك واضغط أضف سيرتي تاني، أو اكتب على pharmandi9@gmail.com',
     cvpay_cta:'اشترك',cvpay_back:'ارجع لسيرتي',pending_badge:'بانتظار الموافقة',published_badge:'منشور',
-    approvals_h:'انشر إعلان — بموافقة الأدمن',approvals_h_ar:'الموافقات',approvals_p:'تنشر الشركات إعلاناتها بنفسها، وظائف وماكينات. يراجع الأدمن كل إعلان قبل ظهوره في القوائم العامة، أياً كان ناشره أو اسم الشركة، وللأدمن حذف أي إعلان في أي وقت.',flow1_t:'الشركة ترسل الإعلان',flow1_p:'وظيفة (مثلاً: تحتاج الشركة إلى فنيين) أو ماكينة مستعملة تُعرض في السوق، والسعر بالدولار.',flow2_t:'الأدمن يراجع أول إعلان',flow2_p:'الحالة: بانتظار الموافقة. يبقى الإعلان مخفياً عن الجمهور إلى أن يتأكد الأدمن من أن الشركة حقيقية ويوافق عليه.',flow3_t:'الموثقة تنشر فوراً',flow3_p:'بعد الموافقة الشركة تاخد شارة موثقة، وإعلاناتها الجاية تنزل على طول من غير انتظار.',demo_note:'',demo_note2:'',pending_h:'بانتظار الموافقة',pending_p:'عرض الأدمن: هذه الإعلانات غير ظاهرة بعد في الوظائف ولا في السوق. وافق لنشرها وتوثيق الشركة، أو ارفض لإلغائها.',published_h:'الإعلانات المنشورة: يمكن للأدمن حذف أي إعلان',published_p:'كل إعلان وظيفة أو ماكينة منشور حالياً. الحذف من هنا يخفيه فوراً من لوحة الوظائف أو السوق في هذه التجربة.',approve:'موافقة وتوثيق الشركة',reject:'رفض',remove_ad:'حذف الإعلان',no_pending:'لا توجد إعلانات بانتظار الموافقة حالياً.',no_published:'لا توجد إعلانات منشورة للإدارة.',postad_p:'للشركات فقط. تذهب الوظائف إلى لوحة وظائف فارماندي نفسها، وتذهب الماكينات إلى السوق (الماكينات فقط، والسعر بالدولار).',ad_type:'نوع الإعلان',ad_type_job:'إعلان وظيفة — تعيين',ad_type_machine:'السوق: ماكينة',ad_cond:'حالة الماكينة',company_name:'اسم الشركة',contact_label:'التواصل (إيميل أو تليفون)',ad_title:'عنوان الإعلان',ad_desc:'الوصف',ad_location:'المكان',ad_price:'السعر — للماكينات فقط',ad_submit:'أرسل الإعلان',postad_hint:'',pending_msg:'بانتظار الموافقة. شكراً لك. ينتظر أول إعلان من هذه الشركة توثيق الأدمن للشركة، وهو غير ظاهر للجمهور بعد. بعد الموافقة يظهر في القوائم العامة، ويمكنك متابعته من «إعلاناتي».',published_msg:'نُشر فوراً. شركتك موثقة، لذلك أصبح هذا الإعلان ظاهراً الآن في القوائم العامة.',job_label:'وظيفة',machine_label:'ماكينة',
+    approvals_h:'انشر إعلان — بموافقة الأدمن',approvals_h_ar:'الموافقات',approvals_p:'تنشر الشركات إعلاناتها بنفسها، وظائف وماكينات. يراجع الأدمن كل إعلان قبل ظهوره في القوائم العامة، أياً كان ناشره أو اسم الشركة، وللأدمن حذف أي إعلان في أي وقت.',flow1_t:'الشركة ترسل الإعلان',flow1_p:'وظيفة (مثلاً: تحتاج الشركة إلى فنيين) أو ماكينة مستعملة تُعرض في السوق، والسعر بالدولار.',flow2_t:'الأدمن يراجع أول إعلان',flow2_p:'الحالة: بانتظار الموافقة. يبقى الإعلان مخفياً عن الجمهور إلى أن يتأكد الأدمن من أن الشركة حقيقية ويوافق عليه.',flow3_t:'الموثقة تنشر فوراً',flow3_p:'بعد الموافقة الشركة تاخد شارة موثقة، وإعلاناتها الجاية تنزل على طول من غير انتظار.',demo_note:'',demo_note2:'',pending_h:'بانتظار الموافقة',pending_p:'عرض الأدمن: هذه الإعلانات غير ظاهرة بعد في الوظائف ولا في السوق. وافق لنشرها وتوثيق الشركة، أو ارفض لإلغائها.',published_h:'الإعلانات المنشورة: يمكن للأدمن حذف أي إعلان',published_p:'كل إعلان وظيفة أو ماكينة منشور حالياً. الحذف من هنا يخفيه فوراً من لوحة الوظائف أو السوق في هذه التجربة.',approve:'موافقة وتوثيق الشركة',reject:'رفض',remove_ad:'حذف الإعلان',no_pending:'لا توجد إعلانات بانتظار الموافقة حالياً.',no_published:'لا توجد إعلانات منشورة للإدارة.',postad_p:'للشركات فقط. تذهب الوظائف إلى لوحة وظائف فارماندي نفسها، وتذهب الماكينات إلى السوق (الماكينات فقط، والسعر بالدولار).',ad_type:'نوع الإعلان',ad_type_job:'إعلان وظيفة — تعيين',ad_type_machine:'السوق: ماكينة',ad_cond:'حالة الماكينة',company_name:'اسم الشركة',contact_label:'التواصل (بريد إلكتروني أو هاتف)',ad_title:'عنوان الإعلان',ad_desc:'الوصف',ad_location:'المكان',ad_price:'السعر — للماكينات فقط',ad_submit:'أرسل الإعلان',postad_hint:'',pending_msg:'بانتظار الموافقة. شكراً لك. ينتظر أول إعلان من هذه الشركة توثيق الأدمن للشركة، وهو غير ظاهر للجمهور بعد. بعد الموافقة يظهر في القوائم العامة، ويمكنك متابعته من «إعلاناتي».',published_msg:'نُشر فوراً. شركتك موثقة، لذلك أصبح هذا الإعلان ظاهراً الآن في القوائم العامة.',job_label:'وظيفة',machine_label:'ماكينة',
     hero_h:'كل ما تحتاجه صناعة الأدوية <em>في مكان واحد</em>',hero_p:'السوق أولاً: ماكينات الإنتاج المستعملة بأسعار بالدولار أو الجنيه المصري، إضافةً إلى أجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.',browse_machines:'تصفح الماكينات',feat_h:'ماكينات مميزة',feat_p:'مختارات من الماكينات المستعملة في السوق، تعرضها المصانع مباشرة. تعرض كل بطاقة الحالة والدولة.',feat_all:'عرض كل الماكينات',
     search_ph:'ابحث عن معدات أو ماركات أو ماكينات…',search:'بحث',stat_machines:'ماكينة مدرجة',stat_companies:'شركة',stat_countries:'دولة',
     explore_cat:'استكشف الفئات',join_brand:'انضم كماركة موثّقة',trust_verified:'',trust_gmp:'',
@@ -4017,14 +4017,14 @@ var I18N = {
     qual_h:'الجودة — أجهزة المعامل والـ IPC',qual_p:'كل ما يعتمد عليه قسم الجودة في المصنع: أجهزة معامل مراقبة الجودة في مجموعة، وأجهزة التحكم أثناء التصنيع (IPC)، وهي أجهزة القياس على خط الإنتاج، في مجموعة مستقلة.',
     lab_h:'أجهزة المعامل',lab_p:'أجهزة التحليل ومراقبة الجودة. تصفّح حسب النوع، ثم الماركة والموديل، بالطريقة نفسها المتبعة في ماكينات الإنتاج.',ipc_h:'IPC: القياس أثناء الإنتاج',ipc_p:'أجهزة تفحص المنتج وهو بيتصنّع على الخط: الوزن والصلابة وكشف المعادن والفحص بالكاميرات.',qual_note:'<b>مكان أجهزة المعامل هنا، في قسم الجودة:</b> تُتصفَّح أجهزة المعامل في هذا القسم فقط، ولا تُباع في سوق الماكينات.',browse:'تصفح الشركات',sup_h:'المستلزمات',sup_p:'المستلزمات التي يعيد المصنع طلبها باستمرار: مناديل وشاش لتنظيف الماكينات، وأكياس معقمة، ومرشحات. أما قطع الغيار فتجدها في السوق.',
     q1:'التحليل والنقاء بـ HPLC / UPLC',q1s:'الهوية والتركيز والشوائب للمواد الفعالة والمنتجات النهائية.',q2:'اختبارات الذوبان والتفكك',q2s:'أقراص وكبسولات تُختبر بطرق دستور الأدوية.',q3:'الأحياء الدقيقة والتعقيم',q3s:'اختبارات العبء الميكروبي والسموم الداخلية (الإندوتوكسينات) والتعقيم للخطوط المعقمة.',q4:'دراسات الثبات',q4s:'غرف ثبات طويلة الأجل ومسرّعة بشروط ICH.',
-    about_h:'عن فارماندي',contact_p:'لأي استفسار أو شراكة أو إضافة شركتك، راسلنا على:',about_v_t:'رؤيتنا',about_v_p:'أن نكون المرجع الأول لصناعة الدواء في المعدات والشركات والوظائف.',about_m_t:'مهمتنا',about_m_p:'نجمع في مكان واحد ماكينات الإنتاج المستعملة وقطع الغيار والمصنّعين والموزّعين وشركات التصنيع الحقيقية وإعلانات الوظائف، ليصل المصانع والمتخصصون إلى بعضهم مباشرة.',about_w_t:'من نحن',about_w_p:'فارماندي منصة إلكترونية لصناعة الدواء: سوق للماكينات المستعملة، ودليل لشركات تصنيع حقيقية، ولوحة وظائف.',contact_h:'تواصل معنا',comp_h:'شركات الأدوية',comp_verified_line:'اللوجو الأصفر معناه شركة موثقة.',comp_p2:'شركات تصنيع حقيقية في 21 دولة يمكنك التقديم إليها بسيرتك.',comp_note:'شركات تصنيع أدوية حقيقية (وليست موزّعين) في 21 دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ وإذا لم تنشر الشركة بريداً موثّقاً يظهر رابط صفحة التقديم أو التواصل الرسمية.',comp_search:'ابحث عن شركة أو مدينة',prod_search:'ابحث عن ماركة أو ماكينة',comp_all:'كل الدول',comp_n:'شركة',comp_site:'الموقع الرسمي',comp_contact:'صفحة التواصل',comp_apply:'صفحة التقديم الرسمية',comp_noemail:'لا يوجد بريد إلكتروني موثّق على موقع الشركة. استخدم صفحة التقديم الرسمية.',comp_show_mail:'اعرض البريد الإلكتروني',comp_mail_loading:'جارٍ جلب البريد الإلكتروني…',comp_mail_fail:'تعذّر التحميل. حاول مرة أخرى.',rfq_goes_admin:'Your email app is opening with the request addressed to Pharmandi, with the supplier named inside it. We pass it to the supplier once the supplier is verified. Nothing is sent until you press Send there.',rfq_loading:'جارٍ جلب العنوان من صفحة البائع…',rfq_goes_admin:'تطبيق البريد بيتفتح والطلب متوجّه لفارماندي، واسم المورد جواه. إحنا بنوصّله للمورد لما يتوثّق. مفيش حاجة بتتبعت غير لما تدوس إرسال هناك.',comp_none:'لا توجد شركة مطابقة لبحثك.',prod_none:'لا توجد ماركة أو ماكينة مطابقة لبحثك.',comp_p:'شركات أدوية ومصنّعو معدات، مع حضور قوي للشركات المصرية.',
+    about_h:'عن فارماندي',contact_p:'لأي استفسار أو شراكة أو إضافة شركتك، راسلنا على:',about_v_t:'رؤيتنا',about_v_p:'أن نكون المرجع الأول لصناعة الدواء في المعدات والشركات والوظائف.',about_m_t:'مهمتنا',about_m_p:'نجمع في مكان واحد ماكينات الإنتاج المستعملة وقطع الغيار والمصنّعين والموزّعين وشركات التصنيع الحقيقية وإعلانات الوظائف، ليصل المصانع والمتخصصون إلى بعضهم مباشرة.',about_w_t:'من نحن',about_w_p:'فارماندي منصة إلكترونية لصناعة الدواء: سوق للماكينات المستعملة، ودليل لشركات تصنيع حقيقية، ولوحة وظائف.',contact_h:'تواصل معنا',comp_h:'شركات الأدوية',comp_verified_line:'اللوجو الأصفر معناه شركة موثقة.',comp_p2:'شركات تصنيع حقيقية في 21 دولة يمكنك التقديم إليها بسيرتك.',comp_note:'شركات تصنيع أدوية حقيقية (وليست موزّعين) في 21 دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ وإذا لم تنشر الشركة بريداً موثّقاً يظهر رابط صفحة التقديم أو التواصل الرسمية.',comp_search:'ابحث عن شركة أو مدينة',prod_search:'ابحث عن ماركة أو ماكينة',comp_all:'كل الدول',comp_n:'شركة',comp_site:'الموقع الرسمي',comp_contact:'صفحة التواصل',comp_apply:'صفحة التقديم الرسمية',comp_noemail:'لا يوجد بريد إلكتروني موثّق على موقع الشركة. استخدم صفحة التقديم الرسمية.',comp_show_mail:'اعرض البريد الإلكتروني',comp_mail_loading:'جارٍ جلب البريد الإلكتروني…',comp_mail_fail:'تعذّر التحميل. حاول مرة أخرى.',rfq_goes_admin:'Your email app is opening with the request addressed to Pharmandi, with the supplier named inside it. We pass it to the supplier once the supplier is verified. Nothing is sent until you press Send there.',rfq_loading:'جارٍ جلب العنوان من صفحة البائع…',rfq_goes_admin:'سيفتح تطبيق البريد لديك وفيه الطلب موجّهاً إلى فارماندي، واسم البائع مذكور داخله. نحن نحيله إلى البائع بعد توثيقه. لا يُرسل شيء إلا بعد أن تضغط «إرسال» هناك.',comp_none:'لا توجد شركة مطابقة لبحثك.',prod_none:'لا توجد ماركة أو ماكينة مطابقة لبحثك.',comp_p:'شركات أدوية ومصنّعو معدات، مع حضور قوي للشركات المصرية.',
     jobs_h:'الوظائف',jobs_p:'الشركات تنشر هنا مباشرة على فارماندي — قدّم من هنا، بدون مواقع توظيف خارجية.',apply:'قدّم الآن',
     api_h:'المواد الفعالة والخامات',api_p:'المواد الفعالة تفضل دليل مورّدين لوحدها — مش في ماركت بليس المكن. بودرة حقيقية وبائعون بأسمائهم، والسعر للكيلو بالدولار يتحدد حسب الطلب، مع شهادة تحليل وحد أدنى للكمية. صفِّ البائعين حسب الدولة: الهند والصين ومصر وغيرها.',api_filter:'بلد الشركة',api_all:'كل الدول',sellers:'البائعون',quote:'اطلب عرض سعر بالدولار',
     rnd_h:'البحث والتطوير',rnd_p:'تطوير التركيبات الدوائية والتكافؤ الحيوي ونقل التكنولوجيا، من المعمل إلى خط الإنتاج.',
     r1:'تطوير التركيبات',r1s:'أقراص وكبسولات وشراب ومنتجات معقمة، من المعمل إلى النطاق التجريبي.',r2:'دراسات التكافؤ الحيوي',r2s:'تصميم الدراسات ومراكز معتمدة في مصر والمنطقة.',r3:'التصعيد ونقل التكنولوجيا',r3s:'تشغيلات تحقق من العملية ومستندات ملفات التسجيل.',
     news_h:'أخبار الدواء',news_read:'اقرأ المقال كاملاً على',news_note:'المقال الكامل على موقع الناشر ويُفتح في تبويب جديد. تعرض فارماندي العنوان والمصدر والتاريخ فقط.',news_img:'الصورة',news_noimg:'لا توجد صورة معاينة من الناشر',news_p:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً.',sample:'عنوان تجريبي',
     foot_note:'كل ما تحتاجه صناعة الأدوية في مكان واحد.',
-    signin_h:'أهلاً بك في فارماندي',signin_p:'بضغطة واحدة بجوجل، أو بإيميلك.',google_btn:'المتابعة بجوجل',or:'أو',email:'البريد الإلكتروني',password:'كلمة المرور',close:'إغلاق',
+    signin_h:'أهلاً بك في فارماندي',signin_p:'بضغطة واحدة عبر جوجل، أو ببريدك الإلكتروني.',google_btn:'المتابعة بجوجل',or:'أو',email:'البريد الإلكتروني',password:'كلمة المرور',close:'إغلاق',
     buy_p:'الشراء يتم عبر الموقع الرسمي للشركة المصنّعة. الخطوات بالظبط:',buy1:'افتح صفحة الشركة الرسمية لهذا الموديل.',buy2:'اطلب عرض سعر — الموديل والكمية ودولة التسليم.',buy3:'يصلك عرض سعر (Proforma) بالدولار شامل الشحن وشروط التركيب.',buy4:'ادفع بتحويل بنكي، ثم تُعبّأ الماكينة وتُشحن إلى ميناء الوصول.',buy_btn:'افتح الموقع الرسمي',
     apply_p:'',ap_name:'الاسم بالكامل',ap_msg:'نبذة قصيرة',ap_send:'إرسال الطلب',
     welcome:'أهلاً بعودتك — تم تسجيل دخولك.',sent:'تم إرسال الطلب إلى',ref:'الرقم المرجعي',
@@ -4172,8 +4172,8 @@ Object.assign(I18N.ar,{
   cvs_qual:'المؤهل',cvs_qual_other:'ما هو المؤهل؟',cvs_years:'سنين الخبرة',cvs_role:'الوظيفة الحالية أو الأخيرة',cvs_role_ph:'مثلاً: محلل مراقبة جودة',
   cvs_exp:'خبرتك',cvs_exp_hint:'تقرأ الشركات هذا الحقل أولاً: أين عملت، وماذا أنجزت، وما الماكينات أو الاختبارات التي تعاملت معها.',
   cvs_file:'ملف السيرة الذاتية',cvs_file_choose:'اختر ملف السيرة الذاتية',cvs_file_need:'ارفع ملف السيرة الذاتية.',cvs_submit:'أضف سيرتي',
-  cvs_form_priv:'رقمك وإيميلك مش بيظهروا في القايمة العامة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحهم عشان تكلمك وتنزل ملف السيرة.',
-  cvs_thanks_h:'تم حفظ سيرتك الذاتية',cvs_err_h:'لم تُحفظ',cvs_saved_be:'اتحفظت. الشركات المسجلة دخول تقدر تلاقي سيرتك دلوقتي.',
+  cvs_form_priv:'رقمك وبريدك الإلكتروني لا يظهران في القائمة العامة. الشركات التي وثّقتها فارماندي فقط هي التي تستطيع فتحهما للتواصل معك وتنزيل ملف السيرة.',
+  cvs_thanks_h:'تم حفظ سيرتك الذاتية',cvs_err_h:'لم تُحفظ',cvs_saved_be:'تم الحفظ. تستطيع الشركات المسجّلة الدخول العثور على سيرتك الآن.',
   cvs_demo_saved:'',cvs_err:'تعذّر الحفظ حالياً. حاول مرة أخرى.',
   cvs_contact:'اعرض بيانات التواصل',cvs_signin:'سجّل الدخول لعرض بيانات التواصل والسيرة الذاتية',cvs_no_contact:'لا توجد بيانات تواصل.'
 });
@@ -4223,7 +4223,7 @@ Object.assign(I18N.en,{
   priv_contact_p:'Write to pharmandi9@gmail.com, including to have a CV deleted.'
 });
 Object.assign(I18N.ar,{
-  cvs_p:'ارفع سيرتك الذاتية مرة واحدة، والشركات اللي فارماندي وثّقتها هي اللي تلاقيك. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',
+  cvs_p:'ارفع سيرتك الذاتية مرة واحدة، والشركات التي وثّقتها فارماندي هي التي ستجدك. مفتوح لخريجي الصيدلة والعلوم والتجارة ولأي مؤهل آخر.',
   cvs_priv_link:'كيف نتعامل مع السير الذاتية',
   cvs_form_priv:'من يستطيع الاطلاع عليها: الشركات التي وثّقتها فارماندي فقط. لا يستطيع أي طرف آخر فتحها، لا الجمهور ولا أي شركة غير موثقة. ويمكن لفريق فارماندي فتحها للمراجعة أو عند وجود مشكلة. لحذفها: سجّل الدخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو راسل pharmandi9@gmail.com لنحذفها من الموقع ونمسح الملف.',
   cvs_saved_be:'تم الحفظ. تراجعها فارماندي قبل أن تراها الشركات.',
@@ -4250,7 +4250,7 @@ Object.assign(I18N.ar,{
   priv_cv_h:'السير الذاتية',
   priv_cv_p1:'عند إضافة سيرتك الذاتية نحفظ الاسم، والمدينة أو المحافظة، والمؤهل، وسنوات الخبرة، والوظيفة، ونص الخبرة، والبريد الإلكتروني المسجل في حسابك، ورقم الهاتف المحمول إن أدخلته، والملف الذي رفعته.',
   priv_cv_p2:'السير الذاتية ليست عامة. لا تستطيع فتح السيرة المعتمدة وبيانات التواصل إلا الشركات الحاصلة على الشارة الصفراء. ولا تطّلع أي شركة على شيء قبل موافقة فارماندي على السيرة.',
-  vfy_h:'أكد إيميلك الأول',
+  vfy_h:'أكّد بريدك الإلكتروني أولاً',
   vfy_p:'أرسلنا إليك رابطاً عند التسجيل. افتحه ثم عد وأعد الإرسال.',
   vfy_btn:'أعد إرسال الرابط',
   vfy_sent:'تم إرسال الرابط. تحقق من بريدك الإلكتروني، ومن مجلد الرسائل غير المرغوب فيها أيضاً.',
@@ -4297,7 +4297,7 @@ Object.assign(I18N.ar,{
   pub_lock_h:'النشر محتاج بريميوم أو بريميوم بلس',
   pub_lock_p:'إضافة ماكينتك أو جهازك أو صنفك على الموقع جزء من بريميوم وبريميوم بلس. أساسي مش داخل فيه النشر.',
   pubpay_h:'محتاج اشتراك بريميوم أو بريميوم بلس عشان تنشر',
-  pubpay_p:'كل اللي كتبته لسه موجود في الفورم. اشترك واضغط أرسل الإعلان تاني، أو اكتب على pharmandi9@gmail.com',
+  pubpay_p:'كل ما كتبته ما زال موجوداً في النموذج. اشترك واضغط أرسل الإعلان تاني، أو اكتب على pharmandi9@gmail.com',
   pubpay_cta:'اشترك',pubpay_back:'ارجع لإعلاني',
   api_lock_h:'APIs جزء من بريميوم بلس',
   api_lock_p:'دليل الـ APIs والمواد الخام، مع بيانات تواصل الموردين وطلب عروض السعر، داخل في بريميوم بلس.',
@@ -4819,7 +4819,7 @@ function stockPhoto(alt){
 function safeImg(u){ u=String(u||''); return /["'<>\s]|javascript:/i.test(u)?'none':u; }
 function ph(img,alt,label){
   img=safeImg(img);
-  if(img==='none'||!img) return '<div class="ph noimg"><span>'+pick(0,'No photo provided. Illustration only.','مفيش صورة. توضيحي فقط.','Kein Foto vorhanden. Nur Illustration.','Nessuna foto fornita. Solo illustrazione.')+'</span></div>';
+  if(img==='none'||!img) return '<div class="ph noimg"><span>'+pick(0,'No photo provided. Illustration only.','لا توجد صورة. للتوضيح فقط.','Kein Foto vorhanden. Nur Illustration.','Nessuna foto fornita. Solo illustrazione.')+'</span></div>';
   img = img || stockPhoto(alt);
   return '<div class="ph"><img src="'+img+'" alt="'+esc(alt)+'" loading="lazy" /></div>';
 }
@@ -5288,23 +5288,23 @@ function certChips(sp,L){
   var h='';
   if(sp.dist){ var dt0=ar?'ده موزع. الشهادات دي بتخص المصنّع، وماتحققناش منها للموزع.':X('This is a distributor. These certificates belong to the manufacturer and were not checked for the distributor.'); return no('CEP',dt0)+no('DMF',dt0)+no('ISO',dt0)+no('GMP',dt0); }
   h += sp.cep ? ok('CEP', ar?('CEP متحقّق من سجل EDQM: '+sp.cep):('CEP verified in the EDQM register: '+sp.cep))
-              : no('CEP', ar?('مفيش CEP للمادة دي في سجل EDQM اللي فحصناه '+dchk+'. ده مش معناه إن الشركة مش حاصل عليها.'):('No CEP for this material in the EDQM register we checked '+chkTxt(dchk)+'. That does not mean the company does not hold one.'));
+              : no('CEP', ar?('مفيش CEP لهذه المادة في سجل EDQM ما فحصناه '+dchk+'. هذا لا يعني أن الشركة مش حاصل عليها.'):('No CEP for this material in the EDQM register we checked '+chkTxt(dchk)+'. That does not mean the company does not hold one.'));
   h += sp.dmf ? ok('DMF', ar?('DMF متسجّل عند FDA: '+sp.dmf):('DMF on file with FDA: '+sp.dmf))
-              : no('DMF', ar?('مفيش DMF للمادة دي في قائمة FDA اللي فحصناه '+dchk+'. ده مش معناه إن الشركة مش حاصل عليها.'):('No DMF for this material in the FDA list we checked '+chkTxt(dchk)+'. That does not mean the company does not hold one.'));
-  h += no('ISO', ar?'مفيش تأكيد عندنا لحد الآن. ISO بيتأكد من شهادة الشركة أو من الجهة المانحة، والشيب رمادي لحد ما نشوف مستند.':X('No confirmation yet. ISO is checked from the company certificate or its certification body; the chip stays grey until we see a document.'));
+              : no('DMF', ar?('مفيش DMF لهذه المادة في قائمة FDA ما فحصناه '+dchk+'. هذا لا يعني أن الشركة مش حاصل عليها.'):('No DMF for this material in the FDA list we checked '+chkTxt(dchk)+'. That does not mean the company does not hold one.'));
+  h += no('ISO', ar?'لا يوجد تأكيد لدينا حتى الآن. ISO بيتأكد من شهادة الشركة أو من الجهة المانحة، والشيب رمادي لحد ما نشوف مستند.':X('No confirmation yet. ISO is checked from the company certificate or its certification body; the chip stays grey until we see a document.'));
   var gv=CERT_GMP[sp.n+'|'+sp.api]||[sp.nog?'u':'n'];
   var gs=gv[0], gTip='';
   if(gs==='v'){
     var dt=gmpDate(gv[2],L);
-    gTip = ar?('شهادة EU GMP لتصنيع المادة الفعالة، EudraGMDP، آخر تفتيش '+dt+' · شهادة '+gv[1]+'. دي شهادة للموقع: نفس الرقم ممكن ينطبق على أكتر من مادة بتتصنّع في الموقع ده.')
+    gTip = ar?('شهادة EU GMP لتصنيع المادة الفعالة، EudraGMDP، آخر تفتيش '+dt+' · شهادة '+gv[1]+'. هذه شهادة للموقع: قد ينطبق الرقم نفسه على أكثر من مادة تُصنَّع في هذا الموقع.')
              :('EU GMP certificate (active substance), EudraGMDP, inspected '+dt+' · certificate '+gv[1]+'. This is a site certificate: the same number can apply to several materials made at that site.');
     h += ok('GMP', gTip);
   } else {
-    if(gs==='p') gTip = ar?'الشركة عندها شهادة EU GMP لتصنيع مواد فعالة، بس الشهادة مش باسم المادة دي.':X('The company holds an EU GMP certificate for active-substance manufacture, but the certificate does not name this substance.');
-    else if(gs==='o') gTip = ar?'شهادة EU GMP باسم المادة دي، بس آخر تفتيش أقدم من 3 سنين.':X('An EU GMP certificate names this substance, but the last inspection is older than three years.');
-    else if(gs==='x') gTip = ar?'الشهادات اللي لقيناها للشركة لتصنيع مستحضر نهائي أو عمليات تانية، مش للمادة الفعالة.':X('The certificates found for the company cover finished-dose manufacture or other operations, not the active substance.');
-    else if(gs==='u') gTip = ar?'لسه ماتحققناش من شهادة EU GMP للشركة دي في EudraGMDP. الشيب رمادي لحد ما نفحص.':X('EU GMP not checked yet in EudraGMDP for this company. The chip stays grey until we check.');
-    else gTip = ar?'مفيش شهادة EU GMP لاقيناها في EudraGMDP للمادة دي.':X('No EU GMP certificate found in EudraGMDP for this material.');
+    if(gs==='p') gTip = ar?'الشركة عندها شهادة EU GMP لتصنيع مواد فعالة، لكن الشهادة ليست باسم هذه المادة.':X('The company holds an EU GMP certificate for active-substance manufacture, but the certificate does not name this substance.');
+    else if(gs==='o') gTip = ar?'شهادة EU GMP باسم هذه المادة، لكن آخر تفتيش أقدم من 3 سنوات.':X('An EU GMP certificate names this substance, but the last inspection is older than three years.');
+    else if(gs==='x') gTip = ar?'الشهادات التي وجدناها للشركة لتصنيع مستحضر نهائي أو عمليات أخرى، وليست للمادة الفعالة.':X('The certificates found for the company cover finished-dose manufacture or other operations, not the active substance.');
+    else if(gs==='u') gTip = ar?'لم نتحقق بعد من شهادة EU GMP لهذه الشركة في EudraGMDP. الشيب رمادي لحد ما نفحص.':X('EU GMP not checked yet in EudraGMDP for this company. The chip stays grey until we check.');
+    else gTip = ar?'لا توجد شهادة EU GMP لاقيناها في EudraGMDP لهذه المادة.':X('No EU GMP certificate found in EudraGMDP for this material.');
     h += no('GMP', gTip);
   }
   return h;
@@ -5324,7 +5324,7 @@ function formsLine(sp,ar){
   var h='';
   if(sp.forms&&sp.forms.length){
     h='<div class="sr-forms">'+esc((ar?'الأشكال المسجّلة: ':X('Registered forms: '))+sp.forms.map(function(f){ return FL[f]||f; }).join(ar?' · ':' · '))+'</div>';
-    if(sp.formonly) h+='<div class="sr-forms warn">'+esc(ar?'ملح الماغنسيوم فقط. مفيش تسجيل لأوميبرازول (القاعدة) باسم الشركة دي.':X('Magnesium salt only. No registration for omeprazole base in this company\'s name.'))+'</div>';
+    if(sp.formonly) h+='<div class="sr-forms warn">'+esc(ar?'ملح الماغنسيوم فقط. لا يوجد تسجيل لأوميبرازول (القاعدة) باسم الشركة دي.':X('Magnesium salt only. No registration for omeprazole base in this company\'s name.'))+'</div>';
   } else if(sp.ftxt&&sp.ftxt.length){
     h='<div class="sr-forms">'+esc((ar?'الأشكال المغطاة: ':X('Forms covered: '))+sp.ftxt.join(' · '))+'</div>';
   }
@@ -5346,8 +5346,8 @@ function chkTxt(c){
 
 var DT_AR={
  'قيد التحقق':'Under review','شكل مختلف':'Different form',
- 'مذكورة كمصنّع في سجل PMDA الياباني حسب مصدر ثانوي. السجل نفسه لسه ماتفحصش، ومفيش DMF أو CEP باسمها.':'Listed as a manufacturer in the Japanese PMDA register according to a secondary source. The register itself has not been checked yet, and there is no DMF or CEP in its name.',
- 'عندها شهادة EU GMP في EudraGMDP وتواريخ التفتيش مطابقة، بس نطاق الشهادة للمادة الفعالة لسه ماتفتحش. مفيش DMF أو CEP باسمها.':'Has an EU GMP certificate in EudraGMDP with matching inspection dates, but the certificate scope for this active substance has not been opened yet. No DMF or CEP in its name.',
+ 'مذكورة كمصنّع في سجل PMDA الياباني بحسب مصدر ثانوي. لم يُفحص السجل نفسه بعد، ولا يوجد DMF أو CEP باسمها.':'Listed as a manufacturer in the Japanese PMDA register according to a secondary source. The register itself has not been checked yet, and there is no DMF or CEP in its name.',
+ 'عندها شهادة EU GMP في EudraGMDP وتواريخ التفتيش مطابقة، لكن لم يُفتح بعد نطاق الشهادة الخاص بالمادة الفعالة. لا يوجد DMF أو CEP باسمها.':'Has an EU GMP certificate in EudraGMDP with matching inspection dates, but the certificate scope for this active substance has not been opened yet. No DMF or CEP in its name.',
  'مسجّلة كـملح اللايسين وليس القاعدة العادية للمادة. مش داخلة في عدد المادة.':'Registered as the lysine salt, not the plain substance. Not counted for this material.',
  'مسجّلة كملح الهيدروكلوريد وليس الفوسفات القياسي للمادة. مش داخلة في عدد المادة.':'Registered as the hydrochloride salt, not the standard phosphate of this substance. Not counted for this material.',
  'مسجّلة كملح الزنك (rosuvastatin zinc tetrahydrate) وليس روسوفاستاتين كالسيوم القياسي. مش داخلة في عدد المادة.':'Registered as the zinc salt (rosuvastatin zinc tetrahydrate), not the standard rosuvastatin calcium. Not counted for this material.',
@@ -5405,7 +5405,7 @@ function mfrCardSup(sp,L){
   if(!(sp.evl&&sp.evl.length&&!sp.unv)&&sp.dmf) ev+='<div class="ev"><span class="sh">\u2713</span><span>'+esc(ar?(sp.dmf+' · متسجّل عند FDA'):(sp.dmf+' · on file with FDA'))+'</span></div>';
   if(sp.dist&&!(sp.evl&&sp.evl.length)) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مدرج كموزع عند الجهة المذكورة تحت. ماتحققناش من سجل رسمي.':X('Listed as a distributor by the source below. Not checked against an official register.'))+'</span></div>';
   if(sp.unv&&sp.unvnote) ev=(sp.salt?ev:'')+'<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(dTxt(sp.unvnote))+'</span></div>';
-  else if(sp.unv) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مدرجة كمنتج عند الجهة المذكورة، ومفيش CEP أو DMF متحقق في المصادر اللي قرأناها.':X('Listed as a producer by the source below. No CEP or DMF verified in the sources we read.'))+'</span></div>'+(sp.note&&/Sanctions/.test(sp.note)?'<div class="ev miss"><span class="sh">!</span><span>'+esc(ar?'ممكن تنطبق قيود تصدير أو عقوبات على المشتري المصري. لازم تتراجع قبل أي تعامل.':X('Sanctions or export restrictions may apply to an Egyptian buyer. Check before any dealing.'))+'</span></div>':'')+(sp.ev&&/buyer guide/.test(sp.ev)?'<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'اسمها ورد في دليل مشترين نشرته Farmson، يعني تسويق منافس مش مصدر مستقل.':X('Named in a buyer guide published by Farmson, which is competitor marketing, not an independent source.'))+'</span></div>':'');
+  else if(sp.unv) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مدرجة كمنتج لدى الجهة المذكورة، ولا يوجد CEP أو DMF متحقَّق في المصادر التي قرأناها.':X('Listed as a producer by the source below. No CEP or DMF verified in the sources we read.'))+'</span></div>'+(sp.note&&/Sanctions/.test(sp.note)?'<div class="ev miss"><span class="sh">!</span><span>'+esc(ar?'ممكن تنطبق قيود تصدير أو عقوبات على المشتري المصري. لازم تتراجع قبل أي تعامل.':X('Sanctions or export restrictions may apply to an Egyptian buyer. Check before any dealing.'))+'</span></div>':'')+(sp.ev&&/buyer guide/.test(sp.ev)?'<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'اسمها ورد في دليل مشترين نشرته Farmson، يعني تسويق منافس مش مصدر مستقل.':X('Named in a buyer guide published by Farmson, which is competitor marketing, not an independent source.'))+'</span></div>':'');
   if(!ev) ev='<div class="ev miss"><span class="sh">\u2013</span><span>'+esc(ar?'مفيش CEP أو DMF متحقّق لحد الآن':X('No CEP or DMF verified yet'))+'</span></div>';
   var srcs=srcList(sp).map(function(o){ return '<a href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(srcLab2(o.u,ar))+'</a>'; }).join('');
   var det='<div class="sr-det" hidden><div class="cdL-ev" style="margin-top:0;padding-top:0;border-top:0">'+ev+
@@ -5414,8 +5414,8 @@ function mfrCardSup(sp,L){
   var reg=apiRegion(sp.c);
   return '<div class="sup-row sup-simple" data-c="'+esc(sp.c)+'" data-region="'+esc(reg.en)+'" data-cep="'+(sp.cep?1:0)+'" data-dmf="'+(sp.dmf?1:0)+'" data-gmp="'+esc(gv)+'" data-role="'+(sp.unv?'unv':(sp.role==='hold'?'hold':(sp.cep?'mfr':'sup')))+'">'+
     '<div class="ss-wrap"><div class="sr-sq'+(REVIEW_LOGOS[sp.n]?' sr-sq-lg':'')+'" aria-hidden="true">'+(REVIEW_LOGOS[sp.n]?'<img class="sr-lg'+(/^(atabay|arshine|chr-olesen)/.test(REVIEW_LOGOS[sp.n])?' sr-lg-dk':'')+'" src="logos-review/'+REVIEW_LOGOS[sp.n]+'" alt="'+esc(sp.n)+'" loading="lazy">':'<span class="sq-t">'+esc(sqIni(sp.n))+'</span>')+'</div><div class="ss-body"><div class="ss-top"><h3 class="sr-name">'+esc(sp.n)+'</h3><button type="button" class="ss-det" onclick="supToggle(this)">'+esc(t('det_show'))+'</button></div>'+
-    '<div class="sr-sub"><span class="sr-role'+(sp.unv?' sr-unv':'')+'"'+(sp.role==='hold'?' title="'+esc(ar?'حامل DMF أو CEP رسمي للمادة دي. ده مش معناه إنه صاحب المصنع.':X('Holds an official DMF or CEP for this material. This does not prove it owns the plant.'))+'"':'')+'>'+esc(sp.unv?(sp.badge?(ar?sp.badge:dTxt(sp.badge)):(ar?'غير متحقق':X('Unverified'))):(sp.role==='hold'?(ar?'حامل تسجيل':X('Registration holder')):t(sp.cep?'role_mfr':'role_sup')))+'</span><span class="cdL-dot">\u00b7</span>'+((sp.made||sp.dist||sp.unv||sp.based)?apiFlag(sp.c):'')+'<span'+(sp.cs?' title="'+esc(sp.cs==='web'?(ar?'البلد من موقع الشركة الرسمي':X('Country taken from the company\'s own website')):(sp.cs==='co'?(ar?'البلد مأخوذ من بند تاني لنفس الشركة (مادة تانية). مش متحقق لهذه المادة تحديداً.':X('Country taken from another entry of the same company (a different material). Not checked separately for this material.')):(ar?'البلد من عنوان حامل الشهادة في سجل EDQM':X('Country taken from the certificate holder address in the EDQM register'))))+'"':'')+'>'+esc(ar?(sp.made?'صنع في '+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?'بلد الشركة غير معلن':'مقر الشركة: '+cnName):'بلد الإنتاج مش معلن')):(sp.made?X('Made in: ')+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?X('Company country not stated'):X('Based in: ')+cnName):X('Made in: not stated'))))+'</span></div>'+formsLine(sp,ar)+
-    (sp.unv?'<div class="sr-unvnote">'+esc(sp.unvnote?dTxt(sp.unvnote):(ar?'ادعاء ذاتي بإنها منتجة، لسه مش متحقق من سجل رسمي.':X('Self-declared producer, not yet verified in an official register.')))+'</div>':'<div class="sr-certs">'+chips+'</div>'+
+    '<div class="sr-sub"><span class="sr-role'+(sp.unv?' sr-unv':'')+'"'+(sp.role==='hold'?' title="'+esc(ar?'حامل DMF أو CEP رسمي لهذه المادة. وهذا لا يعني أنه صاحب المصنع.':X('Holds an official DMF or CEP for this material. This does not prove it owns the plant.'))+'"':'')+'>'+esc(sp.unv?(sp.badge?(ar?sp.badge:dTxt(sp.badge)):(ar?'غير متحقق':X('Unverified'))):(sp.role==='hold'?(ar?'حامل تسجيل':X('Registration holder')):t(sp.cep?'role_mfr':'role_sup')))+'</span><span class="cdL-dot">\u00b7</span>'+((sp.made||sp.dist||sp.unv||sp.based)?apiFlag(sp.c):'')+'<span'+(sp.cs?' title="'+esc(sp.cs==='web'?(ar?'البلد من موقع الشركة الرسمي':X('Country taken from the company\'s own website')):(sp.cs==='co'?(ar?'البلد مأخوذ من بند تاني لنفس الشركة (مادة تانية). مش متحقق لهذه المادة تحديداً.':X('Country taken from another entry of the same company (a different material). Not checked separately for this material.')):(ar?'البلد من عنوان حامل الشهادة في سجل EDQM':X('Country taken from the certificate holder address in the EDQM register'))))+'"':'')+'>'+esc(ar?(sp.made?'صنع في '+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?'بلد الشركة غير معلن':'مقر الشركة: '+cnName):'بلد الإنتاج مش معلن')):(sp.made?X('Made in: ')+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?X('Company country not stated'):X('Based in: ')+cnName):X('Made in: not stated'))))+'</span></div>'+formsLine(sp,ar)+
+    (sp.unv?'<div class="sr-unvnote">'+esc(sp.unvnote?dTxt(sp.unvnote):(ar?'ادعاء ذاتي بأنها منتجة، لم يُتحقق منه بعد من سجل رسمي.':X('Self-declared producer, not yet verified in an official register.')))+'</div>':'<div class="sr-certs">'+chips+'</div>'+
     '<div class="sr-stats">'+supStats(L)+'</div>'+
     '<button type="button" class="ss-act" data-api="'+esc(sp.api)+'" data-i="'+((SUP_BY_API[sp.api]||[]).indexOf(sp))+'" onclick="apiRfqOpenFrom(this)">'+esc(t('api_rfq'))+'</button>')+
     '<a class="ss-fix" href="'+esc(fixHref(sp))+'">'+esc(t('fix_link'))+'</a>'+
@@ -5704,12 +5704,12 @@ function apiOpen(id,fromPop){
   var unvAll=SUP_UNV.filter(function(u){ return u.api===a.id; });
   var salts=unvAll.filter(function(u){ return u.salt; }), unv=unvAll.filter(function(u){ return !u.salt; });
   if(salts.length){
-    h+='<div class="sup-unv"><h4 class="sup-unv-h">'+esc(LANG==='ar'?('مسجّلة لشكل مختلف (ملح أو شكل تاني) ('+salts.length+')'):(X('Registered for a different form (')+salts.length+')'))+'</h4><p class="sup-unv-p">'+esc(LANG==='ar'?'دي عندها تسجيل رسمي بس لشكل غير القاعدة العادية للمادة، فمش داخلة في عدد المادة ولا في الفلاتر.':X('These hold an official registration, but for a different form than the plain substance, so they are not in the count or filters.'))+'</p><div class="sup-unv-l lay-v">';
+    h+='<div class="sup-unv"><h4 class="sup-unv-h">'+esc(LANG==='ar'?('مسجّلة لشكل مختلف (ملح أو شكل تاني) ('+salts.length+')'):(X('Registered for a different form (')+salts.length+')'))+'</h4><p class="sup-unv-p">'+esc(LANG==='ar'?'هذه لديها تسجيل رسمي لكن لشكل غير القاعدة العادية للمادة، لذلك لا تدخل في عدد المادة ولا في الفلاتر.':X('These hold an official registration, but for a different form than the plain substance, so they are not in the count or filters.'))+'</p><div class="sup-unv-l lay-v">';
     salts.forEach(function(sp){ h+=mfrCardSup(sp,LANG==='ar'?'ar':'en'); });
     h+='</div></div>';
   }
   if(unv.length){
-    h+='<div class="sup-unv"><h4 class="sup-unv-h">'+esc(LANG==='ar'?('جهات لسه غير متحقق منها ('+unv.length+')'):(X('Not yet verified (')+unv.length+')'))+'</h4><p class="sup-unv-p">'+esc(LANG==='ar'?'دي مش داخلة في النتايج المتحقق منها ولا في الفلاتر. فيها شركات بتقول إنها منتجة على Pharmaoffer أو مصدر تاني، وحالات لسه بنفحصها، ومفيش CEP أو DMF متحقق ليها.':X('These are not part of the verified results or filters. They include self-declared producers listed on Pharmaoffer or another source, and cases still being checked, with no verified CEP or DMF.'))+'</p><div class="sup-unv-l lay-v">';
+    h+='<div class="sup-unv"><h4 class="sup-unv-h">'+esc(LANG==='ar'?('جهات لم يُتحقق منها بعد ('+unv.length+')'):(X('Not yet verified (')+unv.length+')'))+'</h4><p class="sup-unv-p">'+esc(LANG==='ar'?'هذه لا تدخل في النتائج المتحقَّق منها ولا في الفلاتر. فيها شركات تقول إنها منتجة على Pharmaoffer أو مصدر آخر، وحالات ما زلنا نفحصها، ولا يوجد CEP أو DMF متحقق ليها.':X('These are not part of the verified results or filters. They include self-declared producers listed on Pharmaoffer or another source, and cases still being checked, with no verified CEP or DMF.'))+'</p><div class="sup-unv-l lay-v">';
     unv.forEach(function(sp){ h+=mfrCardSup(sp,LANG==='ar'?'ar':'en'); });
     h+='</div></div>';
   }
@@ -5857,14 +5857,14 @@ var MFR_CARDS={
   logo:'MP', mono:'#33506f', role:{ar:'موزع',en:'Distributor'}, roleCls:' dist',
   solid:[],
   dash:[{ar:'CEP',en:'CEP'},{ar:'USDMF',en:'USDMF'},{ar:'EDMF',en:'EDMF'}],
-  sum:{ar:'مفيش شهادات موثّقة في سجل EDQM أو FDA',en:'No certificates verified in the EDQM or FDA registers'},
+  sum:{ar:'لا توجد شهادات موثّقة في سجل EDQM أو FDA',en:'No certificates verified in the EDQM or FDA registers'},
   name:'Midas Pharma GmbH', apiId:'ondansetron',
   city:{ar:'إنجلهايم',en:'Ingelheim'}, country:{ar:'ألمانيا',en:'Germany'}, code:'de',
   api:{ar:'أوندانسيترون',en:'Ondansetron'},
   made:{ar:'بلد الإنتاج: مش معلن',en:'Produced in: not stated'},
   ok:[],
   no:[
-   {t:{ar:'CEP: مفيش شهادة باسمه في EDQM',en:'CEP: none under this name at EDQM'},d:{ar:'اتفحص في سجل EDQM',en:'Checked in the EDQM register'},short:{ar:'CEP · EDQM',en:'CEP · EDQM'},st:{ar:'مفيش',en:'None'}},
+   {t:{ar:'CEP: لا توجد شهادة باسمه في EDQM',en:'CEP: none under this name at EDQM'},d:{ar:'اتفحص في سجل EDQM',en:'Checked in the EDQM register'},short:{ar:'CEP · EDQM',en:'CEP · EDQM'},st:{ar:'مفيش',en:'None'}},
    {t:{ar:'DMF: مفيش DMF باسمه في FDA',en:'DMF: none under this name at FDA'},d:{ar:'اتفحص في قائمة DMF ربع 3 لسنة 2026',en:'Checked in the Q3 2026 DMF list'},short:{ar:'DMF · FDA',en:'DMF · FDA'},st:{ar:'مفيش',en:'None'}}
   ],
   stats:[
@@ -5873,7 +5873,7 @@ var MFR_CARDS={
    {k:{ar:'حسب الشركة',en:'Claimed'},n:{ar:'3',en:'3'},s:{ar:'مش متحقَّق منها',en:'not checked'},ok:false}
   ],
   claim:[{ar:'CEP · USDMF · EDMF (من صفحة الشركة)',en:'CEP · USDMF · EDMF (from the company page)'}],
-  note:{ar:'MIDAS مسجّلة في EDQM كحامل CEP لمواد تانية، زي الوارفارين والكيتوبروفين، مش للمادة دي.',en:'Midas is registered at EDQM as a CEP holder for other APIs, such as warfarin and ketoprofen, not this one.'},
+  note:{ar:'MIDAS مسجّلة في EDQM كحامل CEP لمواد أخرى، مثل الوارفارين والكيتوبروفين، وليست لهذه المادة.',en:'Midas is registered at EDQM as a CEP holder for other APIs, such as warfarin and ketoprofen, not this one.'},
   checked:{ar:'تاريخ الفحص: 3 ديسمبر 2026',en:'Checked: 3 December 2026'},
   src:[
    {u:'https://extranet.edqm.eu/4DLink1/4DCGI/EXPORT_WEB_CEP.txt',l:{ar:'سجل EDQM',en:'EDQM register'}},
@@ -6132,7 +6132,7 @@ function paintAudit(){
   var cnt=document.getElementById('audit-count'), more=document.getElementById('audit-more');
   if(cnt) cnt.textContent=String(AUDIT.rows.length)+(AUDIT.more?'+':'');
   box.innerHTML=AUDIT.rows.length?AUDIT.rows.map(auditRowHtml).join('')
-    :'<p class="empty-note">'+esc(pick(0,'Nothing recorded yet.','مفيش حاجة متسجلة لسه.'))+'</p>';
+    :'<p class="empty-note">'+esc(pick(0,'Nothing recorded yet.','لا يوجد شيء مسجّل بعد.'))+'</p>';
   if(more) more.style.display=AUDIT.more?'':'none';
 }
 function renderAudit(reset){
@@ -6164,7 +6164,7 @@ function coBadgeWords(){
     badge: pick(0,'Badge','اللوجو','Logo','Logo'),
     given: pick(0,'The blue badge is on','تم وضع الشارة الزرقاء على','Das Logo ist an','Il logo è su'),
     taken: pick(0,'The blue badge is off','تم إزالة الشارة الزرقاء من','Das Logo ist weg von','Il logo è stato tolto a'),
-    ask: pick(0,'Only you see this. The badge shows on every ad and company card for every visitor.','إنت بس اللي شايف ده. اللوجو بيظهر على كل إعلان وكارت شركة لكل الزوار.','Nur Sie sehen das. Das Logo erscheint bei jedem Besucher auf jeder Anzeige und jeder Firmenkarte.','Solo tu vedi questo. Il logo appare a ogni visitatore su ogni annuncio e scheda azienda.')
+    ask: pick(0,'Only you see this. The badge shows on every ad and company card for every visitor.','أنت وحدك من يرى هذا. يظهر الشعار على كل إعلان وبطاقة شركة لجميع الزوار.','Nur Sie sehen das. Das Logo erscheint bei jedem Besucher auf jeder Anzeige und jeder Firmenkarte.','Solo tu vedi questo. Il logo appare a ogni visitatore su ogni annuncio e scheda azienda.')
   };
 }
 function renderCompaniesAdmin(){
@@ -6202,7 +6202,7 @@ function renderCompaniesAdmin(){
     if(!(window.BE&&window.BE.approveClaim)){ btn.disabled=false; return; }
     var uid=(window.CO_UID&&CO_UID[normCo(nm)])||'';
     if(!uid){ btn.disabled=false; pmSay(pick(0,'We cannot tell who claimed '+nm+'. The claim has to come from a registered account before it can be approved.','مش قادرين نحدد صاحب الطلب لـ '+nm+'. لازم الطلب يكون من حساب مسجل قبل الاعتماد.')); return; }
-    BE.approveClaim(coKey(nm),nm,uid).then(function(){ pmSay(pick(0,'The request for '+nm+' is approved. The badge is its own button beside it.','الطلب اتعمد لـ '+nm+'. الشارة لوحدها من الزرار اللي جنبه.')); renderCompaniesAdmin(); })
+    BE.approveClaim(coKey(nm),nm,uid).then(function(){ pmSay(pick(0,'The request for '+nm+' is approved. The badge is its own button beside it.','الطلب اتعمد لـ '+nm+'. الشارة وحدها من الزر المجاور.')); renderCompaniesAdmin(); })
       .catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
   });
   var gs=box.querySelectorAll('[data-co-gold]');
@@ -6352,10 +6352,10 @@ function postResultHtml(pending){
   // the site is created pending, so the honest sentence is "waiting for the admin", not the old
   // "later ads publish instantly", which the rules no longer do.
   var head = pending
-    ? '\u23f3 <b>'+esc(t('pending_badge'))+'</b> \u2014 '+esc(pick(0,'your ad is waiting for the site admin to approve it. It is not public yet. Once approved, it appears in the public listings.','إعلانك مستني موافقة أدمن الموقع. مش ظاهر للعامة لحد دلوقتي. بعد الموافقة بيظهر في القوائم العامة.','Ihre Anzeige wartet auf die Freigabe durch den Admin der Seite. Sie ist noch nicht \u00f6ffentlich. Nach der Freigabe erscheint sie in den \u00f6ffentlichen Listen.','il tuo annuncio \u00e8 in attesa dell\'approvazione dell\'admin del sito. Non \u00e8 ancora pubblico. Dopo l\'approvazione compare negli elenchi pubblici.'))
+    ? '\u23f3 <b>'+esc(t('pending_badge'))+'</b> \u2014 '+esc(pick(0,'your ad is waiting for the site admin to approve it. It is not public yet. Once approved, it appears in the public listings.','إعلانك بانتظار موافقة أدمن الموقع. وهو غير ظاهر للعامة حتى الآن. وبعد الموافقة يظهر في القوائم العامة.','Ihre Anzeige wartet auf die Freigabe durch den Admin der Seite. Sie ist noch nicht \u00f6ffentlich. Nach der Freigabe erscheint sie in den \u00f6ffentlichen Listen.','il tuo annuncio \u00e8 in attesa dell\'approvazione dell\'admin del sito. Non \u00e8 ancora pubblico. Dopo l\'approvazione compare negli elenchi pubblici.'))
     : '\u2713 <b>'+esc(t('published_badge'))+'</b> \u2014 '+esc(t('published_msg'));
   return head + '<span class="mini">'+
-    esc(pick(0,'Your ad is in My ads, under your account, where you can follow its status.','إعلانك موجود في إعلاناتي على حسابك، وتقدر تتابع حالته من هناك.','Ihre Anzeige steht unter Meine Anzeigen in Ihrem Konto, wo Sie den Status verfolgen k\u00f6nnen.','Il tuo annuncio \u00e8 in I miei annunci, nel tuo account, dove puoi seguirne lo stato.'))+
+    esc(pick(0,'Your ad is in My ads, under your account, where you can follow its status.','إعلانك موجود في إعلاناتي على حسابك، ويمكنك متابعة حالته من هناك.','Ihre Anzeige steht unter Meine Anzeigen in Ihrem Konto, wo Sie den Status verfolgen k\u00f6nnen.','Il tuo annuncio \u00e8 in I miei annunci, nel tuo account, dove puoi seguirne lo stato.'))+
     '</span><span class="mini"><button type="button" class="link-btn" data-open-ads>'+
     esc(pick(0,'Open My ads','افتح إعلاناتي','Meine Anzeigen \u00f6ffnen','Apri I miei annunci'))+'</button></span>';
 }
@@ -6364,7 +6364,7 @@ function postResultHtml(pending){
 function postWaitingHtml(){
   return '<div class="form-err" role="status">\u23f3 '+esc(pick(0,
     'Still sending. The connection dropped, so this is waiting on your device and goes out on its own when you are back online. Do not send it again.',
-    'لسه بيتبعت. الاتصال قطع، فالإعلان مستني على جهازك وهينشر لوحده أول ما النت يرجع. متبعتهوش تاني.',
+    'ما زال الإرسال جارياً. انقطع الاتصال، فالإعلان ينتظر على جهازك وسيُنشر تلقائياً فور عودة الإنترنت. لا ترسله مرة أخرى.',
     'Wird noch gesendet. Die Verbindung ist abgebrochen, daher wartet die Anzeige auf Ihrem Ger\u00e4t und geht automatisch raus, sobald Sie wieder online sind. Bitte nicht erneut senden.',
     'Invio ancora in corso. La connessione \u00e8 caduta: l\'annuncio resta in attesa sul tuo dispositivo e parte da solo quando torni online. Non inviarlo di nuovo.'))+'</div>';
 }
@@ -6395,7 +6395,7 @@ function pmNetBanner(on){
     : 'position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:12px 16px;background:#7a1f1f;color:#fff;font:600 14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;display:'+(on?'block':'none');
   if(on) b.textContent=pick(0,
     'You are offline. Nothing you send now reaches the site until the connection is back.',
-    'انت مش متصل بالنت. أي حاجة تبعتها دلوقتي مش هتوصل للموقع غير لما الاتصال يرجع.',
+    'أنت غير متصل بالإنترنت. لن يصل إلى الموقع أي شيء ترسله الآن إلا بعد عودة الاتصال.',
     'Sie sind offline. Was Sie jetzt senden, erreicht die Seite erst, wenn die Verbindung wieder da ist.',
     'Sei offline. Quello che invii ora arriva al sito solo quando la connessione torna.');
 }
@@ -6441,7 +6441,7 @@ function pmNetWatch(){
 function pmOfflineHtml(){
   return '<div class="form-err" role="alert">'+esc(pick(0,
     'You are offline, so nothing was sent and nothing was saved. Your text is still in the form. Send it when the connection is back.',
-    'انت مش متصل بالنت، فماحصلش إرسال وماحصلش حفظ. الكلام اللي كتبته لسه في الفورم. ابعته لما النت يرجع.',
+    'أنت غير متصل بالإنترنت، لذلك لم يتم الإرسال ولا الحفظ. ما كتبته ما زال في النموذج. أرسله عندما يعود الاتصال.',
     'Sie sind offline: nichts wurde gesendet und nichts gespeichert. Ihr Text steht noch im Formular. Senden Sie ihn, wenn die Verbindung wieder da ist.',
     'Sei offline: non \u00e8 stato inviato n\u00e9 salvato nulla. Il testo \u00e8 ancora nel modulo. Invialo quando la connessione torna.'))+'</div>';
 }
@@ -6453,7 +6453,7 @@ function pmSendBusy(btn,on){
 function postSlowHtml(){
   return '<div class="form-err" role="status">\u23f3 '+esc(pick(0,
     'Still sending after 25 seconds. The connection is slow, so this can take a minute. Do not press Submit again.',
-    'لسه بيتبعت بعد 25 ثانية. النت بطيء، فالموضوع ممكن ياخد دقيقة. متضغطش على النشر تاني.',
+    'ما زال الإرسال جارياً بعد 25 ثانية. الإنترنت بطيء، فقد يستغرق الأمر دقيقة. لا تضغط على النشر مرة أخرى.',
     'Seit 25 Sekunden noch am Senden. Die Verbindung ist langsam, das kann eine Minute dauern. Bitte nicht erneut senden.',
     'Invio ancora in corso dopo 25 secondi. La connessione \u00e8 lenta: pu\u00f2 richiedere un minuto. Non inviare di nuovo.'))+'</div>';
 }
@@ -6474,8 +6474,8 @@ function jobGateFailed(err){
 function postFailHtml(err){
   var code=String((err&&(err.code||err.message))||'error');
   var msg;
-  if(/need-company/.test(code)) msg=pick(0,'Type the company name on the ad, then send it again. Nothing was saved.','اكتب اسم الشركة على الإعلان وابعته تاني. ماحصلش أي حفظ.','Bitte den Firmennamen in die Anzeige eintragen und erneut senden. Es wurde nichts gespeichert.','Scrivi il nome dell\'azienda nell\'annuncio e invia di nuovo. Non \u00e8 stato salvato nulla.');
-  else if(/day-cap/.test(code)) msg=pick(0,'This account has reached the daily limit for ads. Nothing was saved. Try again tomorrow.','الحساب ده وصل للحد اليومي للإعلانات. ماحصلش أي حفظ. جرّب بكرة.','Dieses Konto hat das Tageslimit f\u00fcr Anzeigen erreicht. Es wurde nichts gespeichert.','Questo account ha raggiunto il limite giornaliero di annunci. Non \u00e8 stato salvato nulla.');
+  if(/need-company/.test(code)) msg=pick(0,'Type the company name on the ad, then send it again. Nothing was saved.','اكتب اسم الشركة على الإعلان وأرسله مرة أخرى. لم يتم أي حفظ.','Bitte den Firmennamen in die Anzeige eintragen und erneut senden. Es wurde nichts gespeichert.','Scrivi il nome dell\'azienda nell\'annuncio e invia di nuovo. Non \u00e8 stato salvato nulla.');
+  else if(/day-cap/.test(code)) msg=pick(0,'This account has reached the daily limit for ads. Nothing was saved. Try again tomorrow.','وصل هذا الحساب إلى الحد اليومي للإعلانات. لم يتم أي حفظ. جرّب غداً.','Dieses Konto hat das Tageslimit f\u00fcr Anzeigen erreicht. Es wurde nichts gespeichert.','Questo account ha raggiunto il limite giornaliero di annunci. Non \u00e8 stato salvato nulla.');
   else if(/permission-denied|insufficient/i.test(code)) msg=(function(){
       /* PH-29b: if this account has not confirmed its address, that is the refusal, not a limit.
          Saying "daily limit" sends the person to wait for something that will never clear. */
@@ -6486,8 +6486,8 @@ function postFailHtml(err){
     // old text said "the site refused the post", which told the poster nothing they could act on.
     var last=0; try{ last=parseInt(localStorage.getItem('pm_lastad')||'0',10)||0; }catch(e){ last=0; }
     var left=last?(60-Math.floor((Date.now()-last)/1000)):0;
-    if(left>0) return pick(0,'You can post one ad a minute. Try again in '+left+' seconds. Nothing was saved.','تقدر تنشر إعلان واحد كل دقيقة. جرّب تاني بعد '+left+' ثانية. ماحصلش أي حفظ.','Sie k\u00f6nnen eine Anzeige pro Minute aufgeben. Versuchen Sie es in '+left+' Sekunden erneut. Es wurde nichts gespeichert.','Puoi pubblicare un annuncio al minuto. Riprova tra '+left+' secondi. Non \u00e8 stato salvato nulla.');
-    return pick(0,'The site refused the post (permission denied). Nothing was saved. An account can post one ad a minute, so if you posted one in the last minute, wait and send it again.','الموقع رفض النشر (صلاحية مرفوضة). ماحصلش أي حفظ. الحساب يقدر ينشر إعلان واحد كل دقيقة، فلو نشرت إعلان في آخر دقيقة استنى وجرّب تاني.','Die Seite hat die Anzeige abgelehnt (keine Berechtigung). Es wurde nichts gespeichert. Ein Konto kann eine Anzeige pro Minute aufgeben: Wenn Sie gerade eine aufgegeben haben, warten Sie kurz und senden Sie erneut.','Il sito ha rifiutato la pubblicazione (permesso negato). Non \u00e8 stato salvato nulla. Un account pu\u00f2 pubblicare un annuncio al minuto: se ne hai appena pubblicato uno, attendi e invia di nuovo.');
+    if(left>0) return pick(0,'You can post one ad a minute. Try again in '+left+' seconds. Nothing was saved.','يمكنك نشر إعلان واحد كل دقيقة. حاول مرة أخرى بعد '+left+' ثانية. ماحصلش أي حفظ.','Sie k\u00f6nnen eine Anzeige pro Minute aufgeben. Versuchen Sie es in '+left+' Sekunden erneut. Es wurde nichts gespeichert.','Puoi pubblicare un annuncio al minuto. Riprova tra '+left+' secondi. Non \u00e8 stato salvato nulla.');
+    return pick(0,'The site refused the post (permission denied). Nothing was saved. An account can post one ad a minute, so if you posted one in the last minute, wait and send it again.','رفض الموقع النشر (صلاحية مرفوضة). لم يتم أي حفظ. يستطيع الحساب نشر إعلان واحد كل دقيقة، فإن نشرت إعلاناً في الدقيقة الأخيرة فانتظر وحاول مرة أخرى.','Die Seite hat die Anzeige abgelehnt (keine Berechtigung). Es wurde nichts gespeichert. Ein Konto kann eine Anzeige pro Minute aufgeben: Wenn Sie gerade eine aufgegeben haben, warten Sie kurz und senden Sie erneut.','Il sito ha rifiutato la pubblicazione (permesso negato). Non \u00e8 stato salvato nulla. Un account pu\u00f2 pubblicare un annuncio al minuto: se ne hai appena pubblicato uno, attendi e invia di nuovo.');
   })();
   else msg=pick(0,'The post did not go through ('+code+'). Nothing was saved.','النشر ماحصلش ('+code+'). ماحصلش أي حفظ.','Die Anzeige ging nicht durch ('+code+'). Es wurde nichts gespeichert.','La pubblicazione non \u00e8 andata a buon fine ('+code+'). Non \u00e8 stato salvato nulla.');
   return '<div class="form-err" role="alert">\u26a0 '+esc(msg)+'</div>';
@@ -6690,7 +6690,7 @@ document.getElementById('sl-files').addEventListener('change', async function(){
     if(fl[i].size>MAX_SRC){ var mb=(fl[i].size/1048576).toFixed(1); err.textContent=pick(0,'"'+fl[i].name+'" is '+mb+' MB. The limit is 8 MB per picture. It was not added.','"'+fl[i].name+'" حجمها '+mb+' ميجا. الحد 8 ميجا للصورة. ماااتضافتش.','"'+fl[i].name+'" hat '+mb+' MB. Das Limit ist 8 MB pro Bild. Nicht hinzugef\u00fcgt.','"'+fl[i].name+'" è di '+mb+' MB. Il limite è 8 MB per immagine. Non è stata aggiunta.'); continue; }
     try{ var u=await shrinkImage(fl[i]), uu=u; var tot=slImgs.reduce(function(a,b){return a+b.length;},0)+u.length;
       try{ uu=await uploadToR2(dataUrlToBlob(u),'photo',fl[i].name); tot=0; }catch(x){ pmWarn('uploading a picture',x); }
-      if(tot>MAX_TOT){ err.textContent=pick(0,'"'+fl[i].name+'" was not added: the pictures together would reach '+Math.round(tot/1000)+' KB after shrinking. The limit is '+Math.round(MAX_TOT/1000)+' KB in total. Remove one picture first.','"'+fl[i].name+'" ماااتضافتش: الصور مع بعض هتوصل '+Math.round(tot/1000)+' ك.ب بعد التصغير. الحد '+Math.round(MAX_TOT/1000)+' ك.ب. شيل صورة الأول.','"'+fl[i].name+'" nicht hinzugef\u00fcgt: zusammen '+Math.round(tot/1000)+' KB nach dem Verkleinern, Limit '+Math.round(MAX_TOT/1000)+' KB. Bitte zuerst ein Bild entfernen.','"'+fl[i].name+'" non è stata aggiunta: insieme le immagini arriverebbero a '+Math.round(tot/1000)+' KB dopo la riduzione. Il limite totale è '+Math.round(MAX_TOT/1000)+' KB. Rimuovi prima un\'immagine.'); continue; }
+      if(tot>MAX_TOT){ err.textContent=pick(0,'"'+fl[i].name+'" was not added: the pictures together would reach '+Math.round(tot/1000)+' KB after shrinking. The limit is '+Math.round(MAX_TOT/1000)+' KB in total. Remove one picture first.','"'+fl[i].name+'" ماااتضافتش: الصور مع بعض هتوصل '+Math.round(tot/1000)+' ك.ب بعد التصغير. الحد '+Math.round(MAX_TOT/1000)+' ك.ب. أزل صورة أولاً.','"'+fl[i].name+'" nicht hinzugef\u00fcgt: zusammen '+Math.round(tot/1000)+' KB nach dem Verkleinern, Limit '+Math.round(MAX_TOT/1000)+' KB. Bitte zuerst ein Bild entfernen.','"'+fl[i].name+'" non è stata aggiunta: insieme le immagini arriverebbero a '+Math.round(tot/1000)+' KB dopo la riduzione. Il limite totale è '+Math.round(MAX_TOT/1000)+' KB. Rimuovi prima un\'immagine.'); continue; }
       slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
   slRender();
 });
@@ -6794,10 +6794,10 @@ function openSellerContact(ad){
   var pEl=document.getElementById('buy-p'), s1=document.getElementById('buy-1');
   var ar=LANG==='ar';
   if(pEl){ pEl.removeAttribute('data-i18n'); pEl.textContent=contact
-    ? (ar?'تواصل مع البائع مباشرة بالبيانات اللي حطها في الإعلان:':'Contact the seller directly with the details on the ad:')
-    : (ar?'البائع ما حطش بيانات تواصل في الإعلان ده.':'The seller left no contact details on this ad.'); }
+    ? (ar?'تواصل مع البائع مباشرة عبر البيانات التي وضعها في الإعلان:':'Contact the seller directly with the details on the ad:')
+    : (ar?'لم يضع البائع بيانات تواصل في هذا الإعلان.':'The seller left no contact details on this ad.'); }
   if(s1){ s1.removeAttribute('data-i18n'); s1.textContent=contact
-    ? (ar?'ابعت للبائع واذكر اسم الإعلان.':'Message the seller and mention the ad title.')
+    ? (ar?'راسل البائع واذكر اسم الإعلان.':'Message the seller and mention the ad title.')
     : (ar?'جرّب إعلان تاني أو ارجع بعدين.':'Try another listing, or check back later.'); }
   var link=document.getElementById('buy-link');
   var href='';
@@ -8073,7 +8073,7 @@ function renderAcctPanel(){
               'بروفايلك ماتحفظش. اتأكد من الاتصال واضغط حفظ تاني.',
               'Ihr Profil wurde nicht gespeichert. Prüfen Sie die Verbindung und drücken Sie erneut auf Speichern.',
               'Il tuo profilo non è stato salvato. Controlla la connessione e premi di nuovo Salva.');
-            try{ pmSayErr('saving your profile',e,'مش قادرين نحفظ البروفايل دلوقتي. جرّب تاني.','Could not save your profile just now. Please try again.'); }catch(x){} });
+            try{ pmSayErr('saving your profile',e,'تعذّر حفظ الملف الشخصي حالياً. حاول مرة أخرى.','Could not save your profile just now. Please try again.'); }catch(x){} });
       } else { lsSet('pm_users',U2); lsSet('pm_session',{name:u2.name,email:ACCT.email}); d.style.display='block'; d.textContent=siteMsg||t('saved'); }
       ACCT.name=u2.name;
       document.getElementById('acct-name').textContent=u2.name; document.getElementById('avatar-dot').textContent=u2.name.charAt(0).toUpperCase();
@@ -8425,7 +8425,7 @@ function renderAdminInbox(){
         var uid=esc(String(c.id));
         return '<div class="admin-card" data-claimrow="'+uid+'"><div class="claim-main">'
           + '<h4 style="margin-top:8px">'+esc(c.name||slug)+'</h4>'
-          + '<p class="claim-fact"><span class="lbl">'+L1('البريد اللي سجّل بيه صاحب الطلب','The address the claimant signed up with')+'</span><b dir="ltr">'+esc(String(c.contactEmail||'').toLowerCase()||'-')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('البريد الذي سجّل به صاحب الطلب','The address the claimant signed up with')+'</span><b dir="ltr">'+esc(String(c.contactEmail||'').toLowerCase()||'-')+'</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('بريد الشركة المسجل عندنا','The company&rsquo;s own address on record')+'</span><b dir="ltr" data-coemail="'+uid+'">&hellip;</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('هل هو نفس البريد؟','Are the two the same address?')+'</span><b data-cosame="'+uid+'">&hellip;</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('دومين بريد صاحب الطلب مقابل دومين موقع الشركة','The claimant&rsquo;s domain against the company&rsquo;s website domain')+'</span><b data-codom="'+uid+'">&hellip;</b></p>'
@@ -8446,7 +8446,7 @@ function renderAdminInbox(){
         var coEl=cl.querySelector('[data-coemail="'+uid+'"]');
         var sameEl=cl.querySelector('[data-cosame="'+uid+'"]');
         if(domEl) domEl.innerHTML = !dom
-          ? L1('مفيش موقع مسجل للشركة','No website on record for this company')
+          ? L1('لا يوجد موقع مسجل للشركة','No website on record for this company')
           : ((edom && (edom===dom || edom.slice(-(dom.length+1))==='.'+dom))
               ? L1('مطابق','Matches')
               : L1('مش مطابق','Does not match'))
@@ -8460,9 +8460,9 @@ function renderAdminInbox(){
         }).then(function(d){
           var own=String((d&&(d.email||d.email2))||'').toLowerCase();
           if(!d) own='';
-          if(coEl) coEl.innerHTML = own ? esc(own) : L1('مفيش بريد مسجل','None on record');
+          if(coEl) coEl.innerHTML = own ? esc(own) : L1('لا يوجد بريد مسجل','None on record');
           if(sameEl) sameEl.innerHTML = !own
-            ? L1('مفيش بريد مسجل للمقارنة','Nothing on record to compare')
+            ? L1('لا يوجد بريد مسجل للمقارنة','Nothing on record to compare')
             : (own===em ? L1('نفس البريد','Same address')
                         : L1('مختلف','Different'));
         }).catch(function(){
@@ -9163,12 +9163,12 @@ async function pmBootFB(){
     // PH-33 (10 Dec 2026): the public directory asks for the cards the admin has listed, so an
     // unlisted card is never sent to a visitor. Sorted here rather than in the query, because a
     // where plus an orderBy on another field would need a composite index.
-    listCards:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true))))); }catch(e){ pmSayErr('reading the company directory',e,'مش عارفين نقرا دليل الشركات دلوقتي. جرّب تحديث الصفحة.','Could not read the company directory just now. Try reloading.'); return []; } },
+    listCards:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true))))); }catch(e){ pmSayErr('reading the company directory',e,'تعذّرت قراءة دليل الشركات حالياً. جرّب تحديث الصفحة.','Could not read the company directory just now. Try reloading.'); return []; } },
     // The directory listens instead of asking once, so a cached snapshot is corrected by the server's own answer.
     watchCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true)),function(s){ cb(sortCards(rows(s)), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
     // PH-33: the admin's own list of every card, listed or not, so the panel can show and change the
     // directory state of each company. The rules let an admin list the whole collection.
-    cardsAll:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.collection(db,'companyCards')))); }catch(e){ pmSayErr('reading every company card',e,'مش عارفين نقرا كروت الشركات دلوقتي. جرّب تحديث الصفحة.','Could not read the company cards just now. Try reloading.'); return []; } },
+    cardsAll:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.collection(db,'companyCards')))); }catch(e){ pmSayErr('reading every company card',e,'تعذّرت قراءة بطاقات الشركات حالياً. جرّب تحديث الصفحة.','Could not read the company cards just now. Try reloading.'); return []; } },
     setListed:async function(uid,on){ var b=fs.writeBatch(db);
       b.update(fs.doc(db,'companyCards',String(uid)),{listed:(on===false)?false:true});
       BE.auditAppend(b,'company.list',String(uid),(on===false)?'listed':'unlisted',(on===false)?'unlisted':'listed');
@@ -9225,10 +9225,10 @@ async function pmBootFB(){
       var over=function(v,n){ return String(v==null?'':v).trim().length>n; };
       var say=function(en,ar,de,it){ return pick(0,en,ar,de,it); };
       var email=String(r.email==null?'':r.email).trim(), phone=String(r.phone==null?'':r.phone).trim();
-      if(!email) return Promise.reject(new Error(say('Enter an email address.','اكتب إيميل.','Bitte eine E-Mail-Adresse eingeben.','Inserisci un indirizzo e-mail.')));
+      if(!email) return Promise.reject(new Error(say('Enter an email address.','اكتب بريداً إلكترونياً.','Bitte eine E-Mail-Adresse eingeben.','Inserisci un indirizzo e-mail.')));
       if(over(email,120)) return Promise.reject(new Error(say('The email address is longer than 120 characters. Shorten it and send again.','الإيميل أطول من ١٢٠ حرف. قصّره وابعت تاني.','Die E-Mail-Adresse ist länger als 120 Zeichen. Bitte kürzen und erneut senden.','L\'indirizzo e-mail supera i 120 caratteri. Accorcialo e invia di nuovo.')));
       if(!phone) return Promise.reject(new Error(say('Enter a phone number.','اكتب رقم تليفون.','Bitte eine Telefonnummer eingeben.','Inserisci un numero di telefono.')));
-      if(over(phone,40)) return Promise.reject(new Error(say('The phone number is longer than 40 characters. Shorten it and send again.','رقم التليفون أطول من ٤٠ حرف. قصّره وابعت تاني.','Die Telefonnummer ist länger als 40 Zeichen. Bitte kürzen und erneut senden.','Il numero di telefono supera i 40 caratteri. Accorcialo e invia di nuovo.')));
+      if(over(phone,40)) return Promise.reject(new Error(say('The phone number is longer than 40 characters. Shorten it and send again.','رقم الهاتف أطول من 40 حرفاً. اختصره وأعد الإرسال.','Die Telefonnummer ist länger als 40 Zeichen. Bitte kürzen und erneut senden.','Il numero di telefono supera i 40 caratteri. Accorcialo e invia di nuovo.')));
       r=Object.assign({},r,{
         planName:cut(r.planName,80)||String(r.plan||''),
         name:cut(r.name,80), company:cut(r.company,160),
@@ -10111,7 +10111,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     if(!regUnsub){
       var watcher=(adminNow && BE.watchAllCards)?BE.watchAllCards:BE.watchCards;
       regUnsub=watcher(function(list,fromCache){ regList=list; regFromCache=fromCache; paintReg(); },
-        function(){ if(!regPainted && empty){ empty.style.display=''; empty.textContent=say('مش عارفين نحمّل دليل الشركات دلوقتي. جرّب تحديث الصفحة.','Could not load the directory just now. Try reloading.'); } });
+        function(){ if(!regPainted && empty){ empty.style.display=''; empty.textContent=say('تعذّر تحميل دليل الشركات حالياً. جرّب تحديث الصفحة.','Could not load the directory just now. Try reloading.'); } });
       return;
     }
     paintReg();
