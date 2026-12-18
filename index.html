@@ -2066,7 +2066,13 @@ html[lang="en"] #co-static .t-ar{display:none}
 <div class="co-filter" id="co-filter">
   <div class="co-f">
     <label for="co-q"><span class="t-ar">ابحث باسم الشركة</span><span class="t-en">Search by company name</span></label>
-    <input id="co-q" type="search" autocomplete="off" placeholder="ACG، أجا فارما…" />
+    <!-- 18 Dec 2026, his word at 23:42: the field opened carrying example company names in grey. It is a
+         placeholder attribute, not a value and not a suggestion - and it read like a company had been typed
+         in. It is empty now, with a search mark inside the field, in every language. -->
+    <div class="co-q-wrap">
+      <svg class="co-q-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+      <input id="co-q" type="search" autocomplete="off" />
+    </div>
   </div>
   <div class="co-f">
     <label for="co-country"><span class="t-ar">الدولة</span><span class="t-en">Country</span></label>
@@ -2985,6 +2991,12 @@ html[lang="en"] #co-static .t-ar{display:none}
   .reg-arrow{width:26px;height:26px;top:8px;right:8px;font-size:11px}
   .reg-card.adm:not(.has-logo) h3{padding-right:30px}
 }
+
+/* 18 Dec 2026: the Companies search field opens empty, with the search mark inside it. The icon is a
+   sibling element, so it flips to the right in Arabic with the writing direction and nothing overlaps. */
+.co-q-wrap{position:relative;display:flex;align-items:center}
+.co-q-wrap .co-q-icon{position:absolute;inset-inline-start:12px;color:#6b7280;pointer-events:none}
+.co-q-wrap #co-q{padding-inline-start:36px}
 </style>
 <script src="/js/p14.js" defer></script>
 
