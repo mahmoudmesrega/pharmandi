@@ -77,3 +77,51 @@ test('a listing that silently returns an empty page does not purge the mirror', 
     assert.equal(state.objects[k.slice('mirror/'.length)].missingSince, null, 'no missingSince is recorded from a suspect listing');
   }
 });
+
+test('a small mirror cannot be emptied by one wrong answer, and a real deletion still finishes', async () => {
+  // Below five objects the ratio guard is exempt, because there a real deletion and a broken listing look
+  // the same. The purge cap is what protects that case: no run may purge more than a fifth of what the
+  // mirror knows, so one wrong answer cannot empty it, and a real deletion completes over the next runs.
+  const source = fakeBucket({ 'cv/u1/a.pdf': 'a', 'cv/u2/b.pdf': 'b', 'photo/u1/c.jpg': 'c' });
+  const mirror = fakeBucket({});
+  await worker.scheduled({}, env(source, mirror), {});
+  const empty = { ...source, list: async () => ({ objects: [], truncated: false }) };
+  await worker.scheduled({}, env(empty, mirror), {});   // marks all three missing
+  let state = JSON.parse(mirror.store.get('mirror/state.json').value);
+  for (const e of Object.values(state.objects)) e.missingSince = new Date(Date.now() - 16 * 864e5).toISOString();
+  mirror.store.set('mirror/state.json', { value: JSON.stringify(state), size: 1, etag: 'e', httpMetadata: {} });
+
+  const first = await worker.scheduled({}, env(empty, mirror), {});
+  assert.equal(first.purged.length, 1, 'only one object is purged in a single run');
+  assert.equal(first.deferredPurge.length, 2, 'the other two are deferred, not lost');
+  assert.equal(mirror.keys().filter((k) => k !== 'mirror/state.json').length, 2, 'two copies survive the wrong answer');
+
+  await worker.scheduled({}, env(empty, mirror), {});
+  const last = await worker.scheduled({}, env(empty, mirror), {});
+  assert.equal(mirror.keys().filter((k) => k !== 'mirror/state.json').length, 0, 'and the deletion finishes over the next runs');
+  assert.ok(last.purged?.length >= 1);
+});
+
+test('a paginated listing is compared whole, so a page that stops early is caught', async () => {
+  // listAll follows the cursor. A cursor that stops early returns a complete-looking but short answer, which
+  // is the same danger as an empty one; the ratio guard is what catches it.
+  const seed = {};
+  for (let i = 0; i < 10; i++) seed[`cv/u${i}/f${i}.pdf`] = `f${i}`;
+  const source = fakeBucket(seed);
+  const mirror = fakeBucket({});
+  await worker.scheduled({}, env(source, mirror), {});
+
+  const truncated = {
+    ...source,
+    async list() {
+      const all = await source.list();
+      return { objects: all.objects.slice(0, 3), truncated: false }; // stops early, says it is complete
+    },
+  };
+  const report = await worker.scheduled({}, env(truncated, mirror), {});
+  assert.equal(report.suspectListing?.returned, 3);
+  assert.equal(report.suspectListing?.known, 10);
+  const state = JSON.parse(mirror.store.get('mirror/state.json').value);
+  assert.equal(Object.values(state.objects).some((e) => e.missingSince), false, 'no object is marked missing');
+  assert.equal(mirror.keys().filter((k) => k !== 'mirror/state.json').length, 10, 'all ten copies remain');
+});
