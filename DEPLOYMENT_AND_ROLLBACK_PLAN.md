@@ -35,6 +35,12 @@ PHM-034 and PHM-039 in one step. Merge first, deploy second, never the other way
 
 ## Rollback
 
+> **18 Dec 2026: read `RULES_PROVENANCE.md` before using anything in this section.** The ruleset quoted
+> below (`03ed54f7…`) predates the security fixes and is not known-good: rolling back to it re-opens
+> SEC-03, SEC-05, SEC-09 and SEC-10. The authoritative release is read with
+> `node scripts/deploy-rules.mjs status`.
+
+
 - Rules: `git show <previous-commit>:firebase/firestore.rules > firebase/firestore.rules` and deploy.
   Keep the exported live ruleset (`03ed54f7…`) as the known-good file; it is the one this audit
   tested. Rollback cost is one deploy and no data change.
