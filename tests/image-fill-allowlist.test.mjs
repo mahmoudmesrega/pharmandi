@@ -25,7 +25,20 @@ test('a path outside those folders is refused', () => {
 });
 
 test('the fill writes to the element\'s own src property, never to markup', () => {
-  assert.ok(/imgs\[i\]\.src='\/' \+ m\[1\]/.test(page), 'src is set as a property');
-  assert.ok(!/setAttribute\('src', '\/' \+ m\[1\]/.test(page), 'no attribute string is built from the DOM value');
+  assert.ok(/imgs\[i\]\.src=folder \+ parts\.join\('\/'\)/.test(page), 'src is set as a property');
+  assert.ok(!/setAttribute\('src'/.test(page), 'no attribute string is built from the DOM value');
   assert.ok(/imgs\[i\]\.tagName==='IMG'/.test(page), 'only an IMG element is filled');
+});
+
+// 18 Dec 2026: the folder half of the address is now taken from a fixed table instead of from the text the
+// page happened to match, so the table and the allowlist are two lists that have to agree. If one gains a
+// folder and the other does not, an image silently stops being filled - so the test compares them directly.
+test('the folder table and the allowlist name the same folders', () => {
+  const t = /var FOLDER=Object\.assign\(Object\.create\(null\),\{([^}]*)\}\)/.exec(page);
+  assert.ok(t, 'the folder table is still in the page, and still has no prototype');
+  const pairs = [...t[1].matchAll(/([a-z]+):'(\/[a-z]+\/)'/g)].map((x) => [x[1], x[2]]);
+  const allowlistSource = m[1].slice(1, m[1].lastIndexOf('/'));
+  const allowlisted = /^\^\(([a-z|]+)\)/.exec(allowlistSource)[1].split('|');
+  assert.deepEqual(pairs.map((p) => p[0]).sort(), [...allowlisted].sort(), 'same folders on both sides');
+  for (const [name, path] of pairs) assert.equal(path, '/' + name + '/', name + ' maps to its own folder');
 });

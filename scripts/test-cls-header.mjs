@@ -16,7 +16,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { extname, join, resolve } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import { confinePath } from './lib/confine-path.mjs';
 
 // The page the site actually serves. dist/ is not in the repository, so defaulting to it made a
@@ -47,7 +47,11 @@ const srv = createServer(async (q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]);
   if (p === '/') p = '/index.html';
   try {
-    const b = await readFile(join(DIR, p));
+    // 18 Dec 2026 (CodeQL js/path-injection): the request path is resolved against the site root and must stay
+    // inside it. A '..' segment, encoded or not, is refused before anything is read.
+    const target = resolve(DIR, '.' + p);
+    if (target !== DIR && !target.startsWith(DIR + sep)) { r.writeHead(403); r.end('forbidden'); return; }
+    const b = await readFile(target);
     r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     r.end(b);
   } catch { r.writeHead(404); r.end('not found'); }
