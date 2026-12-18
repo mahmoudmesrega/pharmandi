@@ -23,9 +23,11 @@ const SKIP_PREFIXES = ['usage/', 'quota/']; // counters, not user data
    who removes their CV, or an admin who removes a photo, lost the source and kept the mirror - which is
    the opposite of what the privacy page says. An object that has been missing from the source for
    MISSING_RETENTION_DAYS is now deleted from the mirror too. The window exists so a mistake (a file
-   deleted by accident, a bucket read that failed) can still be undone for a month, and it is the number
-   the privacy page states. */
-const MISSING_RETENTION_DAYS = 30;
+   deleted by accident, a bucket read that failed) can still be undone for a while, and it is the number
+   the privacy page states.
+   18 Dec 2026: the owner set the window at 15 days, not 30 ("خليها 15 يوم لحد ما نشوف الدنيا"). Nothing is deployed, so no
+   copy in any bucket was made under the old number. */
+const MISSING_RETENTION_DAYS = 15;
 const HISTORY = 24;
 
 async function listAll(bucket, prefix) {

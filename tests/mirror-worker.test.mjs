@@ -139,11 +139,27 @@ test('a copy is deleted once it has been missing for longer than the window', as
   await worker.scheduled({}, env(source, mirror), {});
   source.store.delete('cv/uid1/cv-b.pdf');
   const state = JSON.parse(mirror.store.get('mirror/state.json').value);
-  state.objects['cv/uid1/cv-b.pdf'].missingSince = new Date(Date.now() - 31 * 864e5).toISOString();
+  // 18 Dec 2026: the window is 15 days, so 16 is past it and 14 is not. Both edges are pinned below.
+  state.objects['cv/uid1/cv-b.pdf'].missingSince = new Date(Date.now() - 16 * 864e5).toISOString();
   mirror.store.set('mirror/state.json', { value: JSON.stringify(state), size: 1, etag: 'e', httpMetadata: {} });
   await worker.scheduled({}, env(source, mirror), {});
   assert.equal(mirror.keys().includes('mirror/cv/uid1/cv-b.pdf'), false, 'the mirror copy is gone');
   const after = JSON.parse(mirror.store.get('mirror/state.json').value);
   assert.equal('cv/uid1/cv-b.pdf' in after.objects, false, 'and it is out of the state file');
   assert.deepEqual(after.runs[0].purged, ['cv/uid1/cv-b.pdf']);
+});
+
+test('fourteen days is inside the fifteen-day window and sixteen is past it', async () => {
+  const source = fakeBucket({ 'cv/uid1/keep.pdf': 'k', 'cv/uid1/drop.pdf': 'd' });
+  const mirror = fakeBucket({});
+  await worker.scheduled({}, env(source, mirror), {});
+  source.store.delete('cv/uid1/keep.pdf');
+  source.store.delete('cv/uid1/drop.pdf');
+  const state = JSON.parse(mirror.store.get('mirror/state.json').value);
+  state.objects['cv/uid1/keep.pdf'].missingSince = new Date(Date.now() - 14 * 864e5).toISOString();
+  state.objects['cv/uid1/drop.pdf'].missingSince = new Date(Date.now() - 16 * 864e5).toISOString();
+  mirror.store.set('mirror/state.json', { value: JSON.stringify(state), size: 1, etag: 'e', httpMetadata: {} });
+  await worker.scheduled({}, env(source, mirror), {});
+  assert.ok(mirror.keys().includes('mirror/cv/uid1/keep.pdf'), 'fourteen days keeps the copy');
+  assert.equal(mirror.keys().includes('mirror/cv/uid1/drop.pdf'), false, 'sixteen days deletes it');
 });
