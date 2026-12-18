@@ -1414,10 +1414,10 @@
   border:1px solid var(--line);border-radius:16px;background:var(--surface);
   padding:14px 14px 6px;position:sticky;top:10px;
 }
-.prod-panel .prod-side .steps{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:0 0 10px}
-.prod-panel .prod-side .steps .arr{display:none}
-.prod-panel .prod-side .steps .st{justify-content:flex-start;padding:4px 2px}
 .prod-panel .prod-side .step-label{margin:10px 0 6px}
+/* 18 Dec 2026, his word at 23:39: the four headings nearly disappear at .82rem, so they are 1rem here and
+   a touch tighter in letter-spacing. Same colour, same weight, still a label and not a heading. */
+.prod-panel .prod-side .step-label{font-size:1rem;letter-spacing:.05em}
 .prod-panel .prod-side .step-label:first-of-type{margin-top:0}
 .prod-panel .prod-side .part-row{margin-bottom:4px}
 .prod-panel .prod-main{min-width:0}
@@ -1669,16 +1669,9 @@
             <span class="st"><span class="n">4</span><span data-i18n="step_part">Part type</span></span>
           </summary>
           <aside class="prod-side">
-            <div class="steps">
-              <span class="st on" id="st1"><span class="n">1</span><span data-i18n="step_country">Country</span></span>
-              <span class="arr">›</span>
-              <span class="st" id="st2"><span class="n">2</span><span data-i18n="step_process">Process</span></span>
-              <span class="arr">›</span>
-              <span class="st" id="st3"><span class="n">3</span><span data-i18n="step_brand">Brand</span></span>
-              <span class="arr">›</span>
-              <span class="st" id="st4"><span class="n">4</span><span data-i18n="step_model">Model &amp; part</span></span>
-            </div>
-
+            <!-- 18 Dec 2026, his word at 23:38: the numbered step list above the controls was no use to him
+                 ("دى ملهاش لازمه"), so it is gone from the desktop sidebar. The four groups and their own
+                 headings stay exactly as they were, and the phone disclosure is untouched. -->
             <div class="step-label" data-i18n="step_country">Country</div>
             <div class="comp-tools">
               <div class="comp-search"><input id="prod-q" type="search" data-i18n-ph="prod_search" placeholder="Search a brand or machine" autocomplete="off" /></div>
