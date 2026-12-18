@@ -47,7 +47,7 @@ jobs:
           service_account: 'pharmandi-backup-reader@pharmandi.iam.gserviceaccount.com'
           token_format: access_token
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
 
@@ -110,7 +110,7 @@ jobs:
           service_account: 'pharmandi-backup-reader@pharmandi.iam.gserviceaccount.com'
           token_format: access_token
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
 
