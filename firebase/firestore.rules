@@ -169,7 +169,7 @@ service cloud.firestore {
     }
 
     function okAd(d) {
-      return d.keys().hasOnly(['kind','section','cat','cond','company','contact','title','desc','location','price','cur','images','logo','emp','status','owner','ownerUid','companyKey','companyUid','day','dayStart','ts'])
+      return d.keys().hasOnly(['kind','section','cat','cond','company','contact','title','desc','location','price','cur','images','logo','emp','status','owner','ownerUid','companyKey','companyUid','companySlug','day','dayStart','ts'])
         && d.ownerUid == request.auth.uid
         && d.status == 'pending'
         && d.kind in ['job','machine']
@@ -211,8 +211,24 @@ service cloud.firestore {
         /* 13 Dec 2026, the owner's last condition: if the typed name is a company Pharmandi has
            verified, the ad must carry a companyUid of the poster's own. So an ordinary account cannot
            put a verified company's name on a listing at all, with or without the seal. */
-        && (!exists(/databases/$(database)/documents/companies/$(d.companyKey))
-            || d.keys().hasAny(['companyUid']))
+        /* 18 Dec 2026, audit SEC-10: the badge and owner documents are keyed by SLUG, and this looked
+           them up with the lowercased full company name - so for a multi-word company the document it
+           checked did not exist and the guard passed for anybody. The ad now carries companySlug, the
+           card's own slug, and that is what is looked up. A poster with a card must send the card's
+           slug and nothing else; a poster with no card keeps the old key. Residual, stated rather than
+           hidden: an account with no card can still type a verified company's name, because rules
+           cannot derive a slug from a name; what stops that is unchanged - the ad is written pending
+           and only an admin publishes it. */
+        && (!d.keys().hasAny(['companySlug']) || (
+              exists(/databases/$(database)/documents/companyCards/$(request.auth.uid))
+           && d.companySlug is string && d.companySlug.size() <= 120
+           && d.companySlug == get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.get('claimCompany', '')
+        ))
+        && (d.keys().hasAny(['companySlug'])
+            ? (!exists(/databases/$(database)/documents/companies/$(d.companySlug))
+                || d.keys().hasAny(['companyUid']))
+            : (!exists(/databases/$(database)/documents/companies/$(d.companyKey))
+                || d.keys().hasAny(['companyUid'])))
         /* 13 Dec 2026, the owner's rule: only a verified company posts a job. The poster's own card must
            be in the directory (listed) and must carry the seal (the companies document for its name).
            An ordinary account, or a company he has not sealed, is refused at the write itself. */
@@ -220,7 +236,9 @@ service cloud.firestore {
               d.keys().hasAny(['companyUid'])
            && exists(/databases/$(database)/documents/companyCards/$(d.companyUid))
            && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.listed == true
-           && exists(/databases/$(database)/documents/companies/$(d.companyKey))
+           && (d.keys().hasAny(['companySlug'])
+                ? exists(/databases/$(database)/documents/companies/$(d.companySlug))
+                : exists(/databases/$(database)/documents/companies/$(d.companyKey)))
         ))
         // PHM-014: the timestamp is the server's, never the client's.
         && d.ts == request.time;

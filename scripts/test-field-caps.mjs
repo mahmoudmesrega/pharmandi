@@ -49,7 +49,7 @@ async function commit(batch, uid) {
   return { status: r.status, body: r.status === 200 ? '' : (await r.text()).slice(0, 120) };
 }
 const write = (path, fields) => ({ writes: [{ update: { ...doc(path), fields } }] });
-function adBatch(uid, adId, logo) {
+function adBatch(uid, adId, logo, extra = {}) {
   const company = 'Test Pharma Co';
   const ad = {
     kind: str('machine'), section: str('production'), cat: str('Tablet press'), cond: str('used'),
@@ -58,6 +58,7 @@ function adBatch(uid, adId, logo) {
     status: str('pending'), owner: str('P'), ownerUid: str(uid), day: str(new Date(DAY_MS).toISOString().slice(0, 10)), dayStart: stamp(DAY_MS),
   };
   if (logo) ad.logo = str(logo);
+  Object.assign(ad, extra);
   return { writes: [
     { update: { ...doc('ads/' + adId), fields: ad }, updateTransforms: REQ },
     { update: { ...doc('counters/pendingGlobal'), fields: { ad: str(adId) } }, updateMask: { fieldPaths: ['ad'] }, updateTransforms: [{ fieldPath: 'count', increment: int(1) }] },
@@ -102,6 +103,21 @@ try {
   await seed('counters/lastAd_POSTER2', { ts: stamp(Date.now() - 180000) });
   r = await commit(adBatch('POSTER2', 'ADL2', 'https://pharmandi-upload.pharmandi9.workers.dev/file/logo/2026/12/abc.png'), 'POSTER2');
   check('an ad logo from our own upload host is accepted', r.status, 200, r.body);
+
+  /* SEC-10: the badge and the owner row are keyed by slug, so the ad carries the card's slug and the
+     rules look the company up by it. A multi-word company name is the case that used to miss. */
+  await seed('companies/test-pharma-co', { name: str('Test Pharma Co'), verified: bool(true), badge: str('yellow') });
+  await seed('companyCards/POSTER3', { name: str('Test Pharma Co'), claimCompany: str('test-pharma-co'), listed: bool(true), ts: int(1) });
+  await seed('accounts/POSTER3', { plan: str('basic'), verified: bool(true) });
+  await seed('counters/lastAd_POSTER3', { ts: stamp(Date.now() - 180000) });
+  r = await commit(adBatch('POSTER3', 'ADL3', null, { companySlug: str('test-pharma-co') }), 'POSTER3');
+  check('a sealed multi-word company without its own uid is refused', r.status, 403, r.body);
+  await seed('counters/lastAd_POSTER3', { ts: stamp(Date.now() - 180000) });
+  r = await commit(adBatch('POSTER3', 'ADL4', null, { companySlug: str('somebody-else'), companyUid: str('POSTER3') }), 'POSTER3');
+  check("a slug that is not the poster's own card is refused", r.status, 403, r.body);
+  await seed('counters/lastAd_POSTER3', { ts: stamp(Date.now() - 180000) });
+  r = await commit(adBatch('POSTER3', 'ADL5', null, { companySlug: str('test-pharma-co'), companyUid: str('POSTER3') }), 'POSTER3');
+  check('the card owner posting under its own slug is accepted', r.status, 200, r.body);
 } finally { emu.kill('SIGKILL'); }
 
 console.log('');
