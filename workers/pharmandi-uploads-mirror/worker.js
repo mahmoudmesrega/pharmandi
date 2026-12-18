@@ -110,12 +110,28 @@ async function tick(env, now = new Date()) {
     }
   }
 
+  // 18 Dec 2026: a listing that does not throw can still be wrong - a partial page, a hiccup that returns
+  // an empty result, a truncated response. Trusting it would mark every object missing, and fifteen days of
+  // that would delete the only remaining copy of files that still exist. When the source answers with far
+  // fewer objects than the mirror already knows about, this run copies what it was given and touches
+  // nothing else: no missingSince, no purge. Small mirrors are exempt so a real deletion is still recorded.
+  const knownCount = Object.keys(state.objects).length;
+  // The exemption for small mirrors is deliberate: below five objects a real deletion and a broken listing
+  // look the same, and refusing to record deletions there would be its own bug.
+  const suspectListing = knownCount >= 5 && present.size < knownCount / 2;
+  if (suspectListing) {
+    report.failed.push(`source listing returned ${present.size} object(s) but the mirror knows ${knownCount}: `
+      + 'treated as an incomplete answer, nothing marked missing and nothing purged this run');
+    report.suspectListing = { returned: present.size, known: knownCount };
+  }
+
   // Objects that are gone from the source keep their mirror copy: that copy is the recovery - for the
   // retention window, and then it goes too, because the source's deletion is the user's decision.
   const retentionDays = Number(env.MISSING_RETENTION_DAYS || MISSING_RETENTION_DAYS);
   const retentionMs = retentionDays * 864e5;
   const purged = [];
   for (const [key, entry] of Object.entries(state.objects)) {
+    if (suspectListing) break;
     if (present.has(key)) continue;
     if (!entry.missingSince) {
       entry.missingSince = at;
