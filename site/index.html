@@ -2071,7 +2071,7 @@ html[lang="en"] #co-static .t-ar{display:none}
     new MutationObserver(pmFitSoon).observe(document.documentElement,{attributes:true,attributeFilter:['lang','class','dir']});
   }
   // A returning claimant whose address is now confirmed moves her own claim to "verified".
-  window.addEventListener('load', function(){ setTimeout(function(){ try{ if(window.BE&&window.BE.claimSync) window.BE.claimSync(); }catch(e){} }, 1200); });
+  window.addEventListener('load', function(){ setTimeout(function(){ try{ if(window.BE&&window.BE.claimSync) window.BE.claimSync(); }catch(e){ pmWarn('syncing your claim',e); } }, 1200); });
 })();
 </script>
 <dialog class="co-legal-dlg" id="co-legal-dlg" aria-labelledby="co-legal-dlg-t">
@@ -6651,7 +6651,7 @@ document.getElementById('sl-files').addEventListener('change', async function(){
     if(!/^image\/(png|jpeg|webp)$/.test(fl[i].type)){ err.textContent=pick(0,'"'+fl[i].name+'" skipped: only PNG, JPG or WebP.','"'+fl[i].name+'" اتخطى: PNG أو JPG أو WebP بس.','"'+fl[i].name+'" \u00fcbersprungen: nur PNG, JPG oder WebP.','"'+fl[i].name+'" saltata: solo PNG, JPG o WebP.'); continue; }
     if(fl[i].size>MAX_SRC){ var mb=(fl[i].size/1048576).toFixed(1); err.textContent=pick(0,'"'+fl[i].name+'" is '+mb+' MB. The limit is 8 MB per picture. It was not added.','"'+fl[i].name+'" حجمها '+mb+' ميجا. الحد 8 ميجا للصورة. ماااتضافتش.','"'+fl[i].name+'" hat '+mb+' MB. Das Limit ist 8 MB pro Bild. Nicht hinzugef\u00fcgt.','"'+fl[i].name+'" è di '+mb+' MB. Il limite è 8 MB per immagine. Non è stata aggiunta.'); continue; }
     try{ var u=await shrinkImage(fl[i]), uu=u; var tot=slImgs.reduce(function(a,b){return a+b.length;},0)+u.length;
-      try{ uu=await uploadToR2(dataUrlToBlob(u),'photo',fl[i].name); tot=0; }catch(x){}
+      try{ uu=await uploadToR2(dataUrlToBlob(u),'photo',fl[i].name); tot=0; }catch(x){ pmWarn('uploading a picture',x); }
       if(tot>MAX_TOT){ err.textContent=pick(0,'"'+fl[i].name+'" was not added: the pictures together would reach '+Math.round(tot/1000)+' KB after shrinking. The limit is '+Math.round(MAX_TOT/1000)+' KB in total. Remove one picture first.','"'+fl[i].name+'" ماااتضافتش: الصور مع بعض هتوصل '+Math.round(tot/1000)+' ك.ب بعد التصغير. الحد '+Math.round(MAX_TOT/1000)+' ك.ب. شيل صورة الأول.','"'+fl[i].name+'" nicht hinzugef\u00fcgt: zusammen '+Math.round(tot/1000)+' KB nach dem Verkleinern, Limit '+Math.round(MAX_TOT/1000)+' KB. Bitte zuerst ein Bild entfernen.','"'+fl[i].name+'" non è stata aggiunta: insieme le immagini arriverebbero a '+Math.round(tot/1000)+' KB dopo la riduzione. Il limite totale è '+Math.round(MAX_TOT/1000)+' KB. Rimuovi prima un\'immagine.'); continue; }
       slImgs.push(uu); }catch(e){ err.textContent=pick(0,'"'+fl[i].name+'" could not be read.','"'+fl[i].name+'" مش قابلة للقراءة.','"'+fl[i].name+'" konnte nicht gelesen werden.','"'+fl[i].name+'" non può essere letta.'); } }
   slRender();
@@ -6725,7 +6725,7 @@ document.getElementById('sell-form').addEventListener('submit', function(e){
     BE.createAd(ad).then(function(nid){ stopWatch(); pmSendBusy(sendBtn,false); ad.id=nid; userAds.push(ad); m.innerHTML=postResultHtml(true); renderApprovals(); refreshAcct(); self.reset(); slImgs=[]; slRender(); }).catch(function(e){ stopWatch(); pmSendBusy(sendBtn,false); m.style.display='block'; m.innerHTML=postFailHtml(e); });
     return; }
   userAds.push(ad);
-  try{ saveAds(); }catch(x){}
+  try{ saveAds(); }catch(x){ pmWarn('saving your ads on this device',x); }
   if(ad.status==='published'){ m.innerHTML='✓ <b>'+t('published_badge')+'</b> — '+t('published_msg'); renderMarket(); }
   else { m.innerHTML='⏳ <b>'+t('pending_badge')+'</b> — '+t('pending_msg'); }
   m.innerHTML+='<div class="mini" style="margin-top:6px">'+t('sell_photo_note_demo')+'</div>';
@@ -7613,6 +7613,13 @@ function pmSay(msg){
   pmNoticeTimer=setTimeout(function(){ n.hidden=true; n.textContent=''; },9000);
 }
 function pmWarn(where,err){ try{ if(typeof console!=='undefined'&&console.warn) console.warn('pharmandi: '+where+' failed', (err&&(err.code||err.message))||err); }catch(e){} }
+/* 18 Dec 2026, finding E of the deep review: a refused write or read used to disappear into an empty
+   catch, so a button that did nothing looked like a button that worked. This logs the detail and says
+   one plain line to the person, in the page's language. */
+function pmSayErr(where,err,ar,en){
+  pmWarn(where,err);
+  try{ pmSay((document.documentElement.getAttribute('lang')||'ar')==='en' ? (en||'Something went wrong. Please try again.') : (ar||'حصلت مشكلة. جرّب تاني.')); }catch(e){}
+}
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 function acctKey(n){ return (window.PM_FB_CONFIG?'pmfb_':'pm_')+n+'_'+(ACCT?ACCT.email:''); }
@@ -7795,7 +7802,7 @@ async function kindPick(v){
   if(!uid) return;
   var d=document.getElementById('kind-dlg');
   if(v==='individual'){
-    try{ await BE.ensureAccount(uid,''); }catch(e){}
+    try{ await BE.ensureAccount(uid,''); }catch(e){ pmWarn('creating the account row',e); }
     if(d&&d.open) d.close();
     return;
   }
@@ -7816,7 +7823,7 @@ async function kindSaveCompany(){
   var lf=document.getElementById('kd-logo');
   var f=lf&&lf.files&&lf.files[0];
   if(f){ try{ logoUrl=await uploadToR2(f,'logo',f.name||'logo'); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('logo upload failed',e&&e.message); } }
-  try{ await BE.ensureAccount(uid,name); }catch(e){}
+  try{ await BE.ensureAccount(uid,name); }catch(e){ pmWarn('creating the account row',e); }
   try{ await BE.cardFromSignup(uid,{name:name,siteUrl:site,logoUrl:logoUrl}); }
   catch(e){ if(b) b.disabled=false; kindMsg('su_co_card_fail',false); return; }
   var d=document.getElementById('kind-dlg'); if(d&&d.open) d.close();
@@ -7983,7 +7990,7 @@ function renderAcctPanel(){
               'بروفايلك ماتحفظش. اتأكد من الاتصال واضغط حفظ تاني.',
               'Ihr Profil wurde nicht gespeichert. Prüfen Sie die Verbindung und drücken Sie erneut auf Speichern.',
               'Il tuo profilo non è stato salvato. Controlla la connessione e premi di nuovo Salva.');
-            try{ console.warn('profile save failed', (e&&(e.code||e.message))||e); }catch(x){} });
+            try{ pmSayErr('saving your profile',e,'مش قادرين نحفظ البروفايل دلوقتي. جرّب تاني.','Could not save your profile just now. Please try again.'); }catch(x){} });
       } else { lsSet('pm_users',U2); lsSet('pm_session',{name:u2.name,email:ACCT.email}); d.style.display='block'; d.textContent=siteMsg||t('saved'); }
       ACCT.name=u2.name;
       document.getElementById('acct-name').textContent=u2.name; document.getElementById('avatar-dot').textContent=u2.name.charAt(0).toUpperCase();
@@ -9056,12 +9063,12 @@ async function pmBootFB(){
     // PH-33 (10 Dec 2026): the public directory asks for the cards the admin has listed, so an
     // unlisted card is never sent to a visitor. Sorted here rather than in the query, because a
     // where plus an orderBy on another field would need a composite index.
-    listCards:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true))))); }catch(e){ return []; } },
+    listCards:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true))))); }catch(e){ pmSayErr('reading the company directory',e,'مش عارفين نقرا دليل الشركات دلوقتي. جرّب تحديث الصفحة.','Could not read the company directory just now. Try reloading.'); return []; } },
     // The directory listens instead of asking once, so a cached snapshot is corrected by the server's own answer.
     watchCards:function(cb,onErr){ return fs.onSnapshot(fs.query(fs.collection(db,'companyCards'),fs.where('listed','==',true)),function(s){ cb(sortCards(rows(s)), !!(s&&s.metadata&&s.metadata.fromCache)); }, function(e){ if(onErr) onErr(e); }); },
     // PH-33: the admin's own list of every card, listed or not, so the panel can show and change the
     // directory state of each company. The rules let an admin list the whole collection.
-    cardsAll:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.collection(db,'companyCards')))); }catch(e){ return []; } },
+    cardsAll:async function(){ try{ return sortCards(rows(await fs.getDocs(fs.collection(db,'companyCards')))); }catch(e){ pmSayErr('reading every company card',e,'مش عارفين نقرا كروت الشركات دلوقتي. جرّب تحديث الصفحة.','Could not read the company cards just now. Try reloading.'); return []; } },
     setListed:async function(uid,on){ var b=fs.writeBatch(db);
       b.update(fs.doc(db,'companyCards',String(uid)),{listed:(on===false)?false:true});
       BE.auditAppend(b,'company.list',String(uid),(on===false)?'listed':'unlisted',(on===false)?'unlisted':'listed');
@@ -9385,7 +9392,7 @@ async function pmBootFB(){
           }
           if(uid){ patch.approvedUid=String(uid); patch.approvedAt=Date.now(); patch.approvedBy=(auth.currentUser&&auth.currentUser.uid)||''; }
         }
-      }catch(e){}
+      }catch(e){ pmSayErr('finding the account behind the badge',e,'الشارة اتسجلت من غير حساب صاحبها. راجع الشركة.','The badge was saved without the account that owns it. Check the company.'); }
       var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),patch,{merge:true});
       BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit();
     },
@@ -9426,8 +9433,8 @@ async function pmBootFB(){
     },
     loadCompanySections:async function(slug){
       var out={production:[],quality:[]};
-      try{ var p=await fs.getDoc(fs.doc(db,'companyProduction',slug)); if(p.exists()) out.production=p.data().items||[]; }catch(e){}
-      try{ var q=await fs.getDoc(fs.doc(db,'companyQuality',slug)); if(q.exists()) out.quality=q.data().items||[]; }catch(e){}
+      try{ var p=await fs.getDoc(fs.doc(db,'companyProduction',slug)); if(p.exists()) out.production=p.data().items||[]; }catch(e){ pmWarn('reading the production list',e); }
+      try{ var q=await fs.getDoc(fs.doc(db,'companyQuality',slug)); if(q.exists()) out.quality=q.data().items||[]; }catch(e){ pmWarn('reading the quality list',e); }
       return out;
     },
     saveCompanySection:async function(slug,which,items){
