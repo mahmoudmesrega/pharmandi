@@ -14,8 +14,9 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
+import { confinePath } from './lib/confine-path.mjs';
 
-const DIR = resolve(process.env.PM_SITE_DIR || 'dist');
+const DIR = confinePath(process.env.PM_SITE_DIR, 'dist');
 const PORT = Number(process.env.PM_SUB_PORT || 8341);
 const DBG = Number(process.env.PM_SUB_DEBUG || 9671);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };

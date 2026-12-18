@@ -19,8 +19,9 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
+import { confinePath } from './lib/confine-path.mjs';
 
-const DIR = resolve(process.env.PM_SITE_DIR || 'dist');
+const DIR = confinePath(process.env.PM_SITE_DIR, 'dist');
 const PORT = Number(process.env.PM_SUB_PORT || 8371);
 const DBG = Number(process.env.PM_SUB_DEBUG || 9701);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
@@ -41,11 +42,14 @@ const check = (name, got, want, extra = '') => results.push({ name, got, want, o
 
 try {
   let tabs = null;
-  for (let i = 0; i < 40 && !tabs; i++) { await sleep(250); try { tabs = await (await fetch('http://127.0.0.1:' + DBG + '/json')).json(); } catch { } }
+  // the debugger endpoint is the one this script started: refuse anything that is not loopback on the port it chose
+  const dbgUrl = 'http://127.0.0.1:' + Number(DBG) + '/json';
+  const dbgHost = new URL(dbgUrl).hostname;
+  for (let i = 0; i < 40 && !tabs; i++) { await sleep(250); try { tabs = dbgHost === '127.0.0.1' ? await (await fetch(dbgUrl)).json() : null; } catch { } }
   const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   let id = 0; const pend = new Map();
-  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m.result); pend.delete(m.id); } };
+  ws.onmessage = e => { const m = JSON.parse(e.data); const k = Number(m && m.id); if (Number.isInteger(k) && pend.has(k)) { pend.get(k)(m.result); pend.delete(k); } };
   const send = (m, p = {}) => new Promise(res => { const i = ++id; pend.set(i, res); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
   const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); return r.result && r.result.value; };
   await send('Page.enable'); await send('Runtime.enable');

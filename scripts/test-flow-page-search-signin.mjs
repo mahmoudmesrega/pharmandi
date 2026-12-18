@@ -13,10 +13,11 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
+import { confinePath } from './lib/confine-path.mjs';
 
 // The page the site actually serves. Defaulting to dist/ was wrong: dist/ is not in the repo, so a
 // fresh clone served nothing and every check failed for the wrong reason.
-const DIR = resolve(process.env.PM_SITE_DIR || 'dist'); // FE-13: the build of this tree, not a stale snapshot
+const DIR = confinePath(process.env.PM_SITE_DIR, 'dist');
 const PORT = Number(process.env.PM_PAGE_PORT || 8271);
 const DBG = Number(process.env.PM_PAGE_DEBUG || 9601);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',

@@ -17,10 +17,11 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
+import { confinePath } from './lib/confine-path.mjs';
 
 // The page the site actually serves. dist/ is not in the repository, so defaulting to it made a
 // fresh clone serve nothing.
-const DIR = resolve(process.env.PM_SITE_DIR || 'dist'); // FE-13: the build of this tree, not a stale snapshot
+const DIR = confinePath(process.env.PM_SITE_DIR, 'dist');
 const PORT = Number(process.env.PM_CLS_PORT || 8231);
 const DEBUG_PORT = Number(process.env.PM_CLS_DEBUG_PORT || 9561);
 const CLS_LIMIT = 0.1;
