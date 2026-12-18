@@ -1,70 +1,70 @@
 {
- "slug": "saintyco",
- "name_en": "SaintyCo",
- "name_ar": "",
- "legal_en": "",
- "legal_ar": "",
- "one_line_en": "Sainty International Group (SaintyCo), is a leading company which supply process and packaging equipment for pharmaceutical, cosmetic and food industries with high quality, advanced technology.",
- "one_line_ar": "Sainty International Group (SaintyCo) شركة رائدة تورّد معدات العمليات والتغليف لصناعات الأدوية ومستحضرات التجميل والأغذية بجودة عالية وتقنية متقدمة.",
- "lead_en": "",
- "lead_ar": "",
- "country_en": "United States",
- "country_ar": "الولايات المتحدة",
- "country_code": "US",
- "city_en": "Ruian",
- "city_ar": "رويآن",
- "founded": "",
- "sector_en": "Supplier of process and packaging equipment and turn-key cGMP projects for pharmaceutical, cosmetic and food industries",
- "sector_ar": "مورّد معدات معالجة وتعبئة ومشروعات تسليم مفتاح للتصنيع الجيد لصناعات الأدوية ومستحضرات التجميل والأغذية",
- "about_en": [],
- "about_ar": [],
- "facts": [],
- "capability": {},
- "products": [],
- "products_text": "Capsule filler, blister packing machine, cartoner, film coating machine, ampoule/vial production line; clean room and air handling system, water treatment system, herb extract and concentration line, grinding mill, vibration screen/shifter, mass mixer, powder granulator, fluid bed drier, spray/pressure drier, drying oven, final mixer, tablet press machine, sugar/film coating machine, softgel capsule production line, sachet packing machine, shrink packaging machine, strip packaging machine.",
- "photos": [],
- "logo": "",
- "logo_dark": false,
- "hero": {},
- "contact": {
-  "site": "https://www.saintyco.com",
-  "domain_hint": "saintyco.com",
-  "phone": [
-   "+86-577-66612826"
-  ],
-  "email": [
-   "info@saintyco.com"
-  ],
-  "address_en": "Pearl Mansion Block-3, Bund Ave, Ruian City, Zhejiang, China 325200",
-  "address_ar": "",
-  "note_en": "",
-  "note_ar": ""
- },
- "sources": [
-  {
-   "label_en": "Home: company description",
-   "label_ar": "",
-   "url": "https://www.saintyco.com"
+  "slug": "saintyco",
+  "name_en": "SaintyCo",
+  "name_ar": "",
+  "legal_en": "",
+  "legal_ar": "",
+  "one_line_en": "Sainty International Group (SaintyCo), is a leading company which supply process and packaging equipment for pharmaceutical, cosmetic and food industries with high quality, advanced technology.",
+  "one_line_ar": "Sainty International Group (SaintyCo) شركة رائدة تورّد معدات العمليات والتغليف لصناعات الأدوية ومستحضرات التجميل والأغذية بجودة عالية وتقنية متقدمة.",
+  "lead_en": "",
+  "lead_ar": "",
+  "country_en": "China",
+  "country_ar": "الصين",
+  "country_code": "CN",
+  "city_en": "Ruian, Zhejiang",
+  "city_ar": "رويآن، تشجيانغ",
+  "founded": "",
+  "sector_en": "Supplier of process and packaging equipment and turn-key cGMP projects for pharmaceutical, cosmetic and food industries",
+  "sector_ar": "مورّد معدات معالجة وتعبئة ومشروعات تسليم مفتاح للتصنيع الجيد لصناعات الأدوية ومستحضرات التجميل والأغذية",
+  "about_en": [],
+  "about_ar": [],
+  "facts": [],
+  "capability": {},
+  "products": [],
+  "products_text": "Capsule filler, blister packing machine, cartoner, film coating machine, ampoule/vial production line; clean room and air handling system, water treatment system, herb extract and concentration line, grinding mill, vibration screen/shifter, mass mixer, powder granulator, fluid bed drier, spray/pressure drier, drying oven, final mixer, tablet press machine, sugar/film coating machine, softgel capsule production line, sachet packing machine, shrink packaging machine, strip packaging machine.",
+  "photos": [],
+  "logo": "",
+  "logo_dark": false,
+  "hero": {},
+  "contact": {
+    "site": "https://www.saintyco.com",
+    "domain_hint": "saintyco.com",
+    "phone": [
+      "+86-577-66612826"
+    ],
+    "email": [
+      "info@saintyco.com"
+    ],
+    "address_en": "Pearl Mansion Block-3, Bund Ave, Ruian City, Zhejiang, China 325200",
+    "address_ar": "",
+    "note_en": "",
+    "note_ar": ""
   },
-  {
-   "label_en": "About us: scope of supply and machine range",
-   "label_ar": "",
-   "url": "https://www.saintyco.com/about-us/"
-  },
-  {
-   "label_en": "Contact us: headquarter address, telephone, email",
-   "label_ar": "",
-   "url": "https://www.saintyco.com/contact-us/"
-  }
- ],
- "roles": [
-  "equipment brand"
- ],
- "badge": null,
- "claimed": false,
- "public_data": true,
- "batch_notes": "No founding year is stated on the site (it says 'for 20years'), so founded was left empty.",
- "_tier": "page-worth",
- "_has_contact": true,
- "products_text_ar": "ماكينة تعبئة كبسولات، وماكينة تغليف بليستر، وماكينة تعبئة في علب، وماكينة تغليف بالغشاء، وخط إنتاج الأمبولات والقوارير؛ وأنظمة الغرف النظيفة ومعالجة الهواء، وأنظمة معالجة المياه، وخط استخلاص وتركيز الأعشاب."
+  "sources": [
+    {
+      "label_en": "Home: company description",
+      "label_ar": "",
+      "url": "https://www.saintyco.com"
+    },
+    {
+      "label_en": "About us: scope of supply and machine range",
+      "label_ar": "",
+      "url": "https://www.saintyco.com/about-us/"
+    },
+    {
+      "label_en": "Contact us: headquarter address, telephone, email",
+      "label_ar": "",
+      "url": "https://www.saintyco.com/contact-us/"
+    }
+  ],
+  "roles": [
+    "equipment brand"
+  ],
+  "badge": null,
+  "claimed": false,
+  "public_data": true,
+  "batch_notes": "No founding year is stated on the site (it says 'for 20years'), so founded was left empty.",
+  "_tier": "page-worth",
+  "_has_contact": true,
+  "products_text_ar": "ماكينة تعبئة كبسولات، وماكينة تغليف بليستر، وماكينة تعبئة في علب، وماكينة تغليف بالغشاء، وخط إنتاج الأمبولات والقوارير؛ وأنظمة الغرف النظيفة ومعالجة الهواء، وأنظمة معالجة المياه، وخط استخلاص وتركيز الأعشاب."
 }
