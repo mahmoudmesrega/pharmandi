@@ -20,11 +20,15 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(f, 'cvs', 'CV2'), { applicantUid: 'OTHER', status: 'approved', qual: 'bachelor' });
   await setDoc(doc(f, 'cv_stats', 'bachelor'), { n: 2 });
   await setDoc(doc(f, 'cv_stats_private', 'bachelor'), { via: 'CV1' });
+  await setDoc(doc(f, 'admins', 'adm1'), {});
+  await setDoc(doc(f, 'companies', 'acg'), { name: 'ACG', badge: 'yellow', approvedAt: 1 });
+  await setDoc(doc(f, 'companyOwners', 'acg'), { approvedUid: 'uid-owner', approvedBy: 'admin' });
 });
 
 const db = env.authenticatedContext('U1', { email: 'u1@co.test', email_verified: true }).firestore();
 const other = env.authenticatedContext('U2', { email: 'u2@co.test', email_verified: true }).firestore();
 const anon = env.unauthenticatedContext().firestore();
+const adminOwner = env.authenticatedContext('adm1', { email: 'a@pharmandi.test', email_verified: true }).firestore();
 
 // 1. the owner deletes their CV and lowers the counter in one batch
 let b = writeBatch(db);
@@ -51,6 +55,14 @@ try { await b.commit(); ok('another account cannot lower the counter', false, 'i
 // 4. the private half stays unreadable to a visitor
 const priv = await getDoc(doc(anon, 'cv_stats_private', 'bachelor')).then(() => 'read').catch(() => 'refused');
 ok('the private half stays unreadable', priv === 'refused', priv);
+
+// 5. the owner document: the badge write puts it here, and only the admin can read it
+const pubBadge = await getDoc(doc(anon, 'companies', 'acg')).then(d => d.exists() ? JSON.stringify(d.data()) : 'missing').catch(() => 'refused');
+ok('a visitor still reads the public badge', pubBadge.indexOf('yellow') > 0, pubBadge.slice(0, 80));
+const pubOwner = await getDoc(doc(anon, 'companyOwners', 'acg')).then(() => 'read').catch(() => 'refused');
+ok('and cannot read who owns it', pubOwner === 'refused', pubOwner);
+const adminRead = await getDoc(doc(adminOwner, 'companyOwners', 'acg')).then(d => d.exists() ? String(d.data().approvedUid) : 'missing').catch(() => 'refused');
+ok('the admin reads it', adminRead === 'uid-owner', adminRead);
 
 await env.cleanup();
 console.log(fails ? `\n${fails} check(s) failed` : '\nall CV counter checks passed');

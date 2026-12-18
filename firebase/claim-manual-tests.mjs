@@ -68,7 +68,11 @@ await expect('CM-5', 'a waiting claim cannot write the Production record', 'DENY
 // ---- his approval is the only way in --------------------------------------------------------------
 await expect('CM-6', 'the admin approves the claim', 'ALLOW', () =>
   setDoc(doc(admin(), 'companies', SLUG),
-    { name: 'Adwia Pharmaceuticals', approvedAt: Date.now(), approvedBy: ADMIN, approvedUid: CLAIMANT }, { merge: true }));
+    { name: 'Adwia Pharmaceuticals', approvedAt: Date.now(), badge: 'blue' }, { merge: true }));
+// 18 Dec 2026: the owner of the page lives on companyOwners, which only the admin can read.
+await expect('CM-6b', 'and records who owns it on the private document', 'ALLOW', () =>
+  setDoc(doc(admin(), 'companyOwners', SLUG),
+    { approvedUid: CLAIMANT, approvedAt: Date.now(), approvedBy: ADMIN }, { merge: true }));
 
 await expect('CM-7', 'after his approval the claimant edits her page', 'ALLOW', () =>
   setDoc(doc(verified(CLAIMANT, 'sam@adwia.com'), 'companyProfiles', SLUG), {
@@ -104,7 +108,7 @@ await expect('CM-15', 'a second account cannot edit the approved page', 'DENY', 
   setDoc(doc(verified(OTHER, 'other@elsewhere.com'), 'companyProfiles', SLUG), { nameEn: 'Hijacked', updatedAt: Date.now(), updatedBy: OTHER }));
 
 await expect('CM-16', 'an approved company cannot move its approval to another uid', 'DENY', () =>
-  setDoc(doc(verified(CLAIMANT, 'sam@adwia.com'), 'companies', SLUG), { approvedUid: OTHER }, { merge: true }));
+  setDoc(doc(verified(CLAIMANT, 'sam@adwia.com'), 'companyOwners', SLUG), { approvedUid: OTHER }, { merge: true }));
 
 await expect('CM-17', 'the admin keeps his own badge power', 'ALLOW', () =>
   setDoc(doc(admin(), 'companies', SLUG), { badge: 'blue' }, { merge: true }));
@@ -117,7 +121,9 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'companyCards', GOLD), { name: 'Gold Co', claimCompany: 'gold-co', claimState: 'approved', ts: 1 });
   await setDoc(doc(db, 'companyCards', BLUE), { name: 'Blue Co', claimCompany: 'blue-co', claimState: 'approved', ts: 1 });
   await setDoc(doc(db, 'companies', 'gold-co'), { name: 'Gold Co', approvedAt: 1, approvedBy: ADMIN, approvedUid: GOLD, badge: 'yellow' });
+  await setDoc(doc(db, 'companyOwners', 'gold-co'), { approvedUid: GOLD, approvedBy: ADMIN });
   await setDoc(doc(db, 'companies', 'blue-co'), { name: 'Blue Co', approvedAt: 1, approvedBy: ADMIN, approvedUid: BLUE, badge: 'blue' });
+  await setDoc(doc(db, 'companyOwners', 'blue-co'), { approvedUid: BLUE, approvedBy: ADMIN });
   // the candidate record the CVs live in
   await setDoc(doc(db, 'cvs', 'cv-1'), { name: 'Candidate', status: 'approved', qual: 'pharmacist', ts: 1 });
 });
