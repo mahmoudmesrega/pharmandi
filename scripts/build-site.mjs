@@ -22,6 +22,7 @@ cpSync(root + 'public/CNAME', root + 'dist/CNAME');
 const cardStats = renderCards(root);
 console.log('directory cards rendered from the records: ' + cardStats.touched + (cardStats.missing.length ? ', no record for: ' + cardStats.missing.join(', ') : ''));
 
+mkdirSync(root + 'dist/js', { recursive: true });
 const pagePath = root + 'dist/index.html';
 const source = readFileSync(pagePath, 'utf8');
 const parts = [];
@@ -36,8 +37,15 @@ while ((m = inline.exec(source)) !== null) {
   if (/type\s*=\s*["']?application\/(ld\+json|json)/i.test(m[1] || '')) continue;
   const out = await minify(body, { compress: true, mangle: true, format: { ascii_only: false } });
   if (!out.code) throw new Error('terser returned nothing for an inline script at ' + m.index);
+  // 18 Dec 2026: the scripts leave the document. Inline they made the page 1.18 MB, so the browser
+  // could not paint the directory until it had parsed and executed all of them. Each block becomes
+  // its own file under js/, loaded with defer, which keeps document order and lets the markup paint
+  // first. A module keeps its type, which is deferred anyway.
+  const file = 'js/p' + (minified + 1) + '.js';
+  const isModule = /type\s*=\s*["']?module/i.test(m[1] || '');
+  writeFileSync(root + 'dist/' + file, out.code);
   parts.push(source.slice(pos, m.index));
-  parts.push('<script' + m[1] + '>' + out.code + '</script>');
+  parts.push('<script' + (isModule ? ' type="module"' : '') + ' src="/' + file + '"' + (isModule ? '' : ' defer') + '></script>');
   pos = m.index + m[0].length;
   minified++;
 }
