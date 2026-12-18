@@ -3065,13 +3065,13 @@ html[lang="en"] #co-static .t-ar{display:none}
           <h4 data-i18n="priv_cv_h">CVs</h4>
           <p data-i18n="priv_cv_p1">When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.</p>
           <p data-i18n="priv_cv_p2">CVs are not public. Only a company carrying the gold seal can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV. Pharmandi's admin can also open them to run the site and to remove anything wrong.</p>
-          <p data-i18n="priv_cv_p3">We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. When you delete it, it comes off the site. We keep a copy of the file for 15 days; if you deleted it by mistake, write to us within those 15 days and we will try to put it back. Our nightly database backup, which can hold the CV’s details, is deleted after 30 days.</p>
+          <p data-i18n="priv_cv_p3">We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.</p>
         </div>
         <div>
           <h4 data-i18n="priv_acct_h">Your account</h4>
           <p data-i18n="priv_acct_p">We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.</p>
           <h4 data-i18n="priv_files_h">Files</h4>
-          <p data-i18n="priv_files_p">CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV.</p>
+          <p data-i18n="priv_files_p">CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV. We keep our own copy of files uploaded here for about 15 days after they are deleted, then delete that copy too. If a file was deleted by mistake, write to us and Pharmandi can check whether a usable copy still exists. A file deleted before our copy of it was made has no copy to restore. The nightly database backup, which can hold the CV’s details, is deleted after 30 days.</p>
         </div>
         <div>
           <h4 data-i18n="priv_stats_h">Visit counts</h4>
@@ -4190,11 +4190,11 @@ Object.assign(I18N.en,{
   vfy_btn:'Send the link again',
   vfy_sent:'Link sent. Check your inbox, including the spam folder.',
   vfy_err:'That did not go through. Try again in a minute.',
-  priv_cv_p3:'We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. When you delete it, it comes off the site. We keep a copy of the file for 15 days; if you deleted it by mistake, write to us within those 15 days and we will try to put it back. Our nightly database backup, which can hold the CV’s details, is deleted after 30 days.',
+  priv_cv_p3:'We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.',
   priv_acct_h:'Your account',
   priv_acct_p:'We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.',
   priv_files_h:'Files',
-  priv_files_p:'CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV.',
+  priv_files_p:'CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV. We keep our own copy of files uploaded here for about 15 days after they are deleted, then delete that copy too. If a file was deleted by mistake, write to us and Pharmandi can check whether a usable copy still exists. A file deleted before our copy of it was made has no copy to restore. The nightly database backup, which can hold the CV’s details, is deleted after 30 days.',
   priv_stats_h:'Visit counts',
   priv_stats_p:'We count page views per day, without cookies and without personal data. If your browser asks sites not to track you, we do not count the visit.',
   priv_fonts_p:'The page loads its fonts from Google Fonts, so Google receives your IP address when the page opens.',
@@ -4234,11 +4234,11 @@ Object.assign(I18N.ar,{
   vfy_btn:'أعد إرسال الرابط',
   vfy_sent:'تم إرسال الرابط. تحقق من بريدك الإلكتروني، ومن مجلد الرسائل غير المرغوب فيها أيضاً.',
   vfy_err:'تعذّر إرسال الرابط حالياً. حاول مرة أخرى بعد قليل.',
-  priv_cv_p3:'نحتفظ بسيرتك الذاتية حتى تحذفها بنفسك أو تحذفها فارماندي، ولا نحذفها تلقائيًا بعد مدة محددة. يمكنك حذفها من صفحة السير الذاتية في أي وقت، أو أن تطلب منا حذفها. وعندما تحذفها تُزال من الموقع، ونحتفظ بنسخة احتياطية منها 15 يومًا حتى يمكن التراجع عن الحذف إن وقع بالخطأ، وبعد 15 يومًا تُحذف النسخة الاحتياطية.',
+  priv_cv_p3:'نحتفظ بسيرتك الذاتية إلى أن تحذفها بنفسك أو تحذفها فارماندي، ولا يوجد حذف تلقائي بعد مدة معينة. يمكنك حذفها من صفحة السير الذاتية في أي وقت، أو أن تطلب منا حذفها. وعند حذفها تُزال من الموقع. وإن أردت مسح الملف نفسه أيضاً فراسلنا وسنمسحه.',
   priv_acct_h:'حسابك',
   priv_acct_p:'نحفظ اسمك وبريدك الإلكتروني. أما كلمة المرور فتتولى معالجتها خدمة Firebase Authentication ولا نطّلع عليها. وتسجيل الدخول هو ما يتيح للموقع معرفة السيرة الذاتية التي تخصك.',
   priv_files_h:'الملفات',
-  priv_files_p:'ملفات السير الذاتية مخزّنة على Cloudflare R2 وليست على الموقع نفسه. ويتطلب تنزيل أي سيرة ذاتية حساباً مسجّل الدخول ومصرّحاً له بفتح تلك السيرة.',
+  priv_files_p:'ملفات السير الذاتية مخزّنة على Cloudflare R2 وليست على الموقع نفسه. ويتطلب تنزيل أي سيرة ذاتية حساباً مسجّل الدخول ومصرّحاً له بفتح تلك السيرة. ونحتفظ بنسخة خاصة بنا من الملفات المرفوعة إلى الموقع لمدة 15 يوماً تقريباً بعد حذفها، ثم نحذفها هي أيضاً. وإذا حُذف ملف بالخطأ فراسلنا، ويمكن لفارماندي التحقق مما إذا كانت هناك نسخة صالحة للاستعادة. والملف الذي يُحذف قبل أخذ نسختنا منه لا توجد له نسخة للاستعادة. أما النسخة الاحتياطية اليومية لقاعدة البيانات، التي قد تحتوي بيانات السيرة الذاتية، فتُحذف بعد 30 يوماً.',
   priv_stats_h:'عدّ الزيارات',
   priv_stats_p:'نحسب مشاهدات الصفحات يوماً بيوم، دون ملفات تعريف الارتباط (كوكيز) ودون بيانات شخصية. وإذا كان متصفحك يطلب من المواقع عدم التتبع فلا نحتسب الزيارة.',
   priv_fonts_p:'تحمّل الصفحة الخطوط من Google Fonts، لذا ترى Google عنوان IP الخاص بك عند فتح الصفحة.',

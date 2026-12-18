@@ -21,6 +21,10 @@ function fakeBucket(seed = {}) {
         truncated: false,
       };
     },
+    async head(key) {
+      const o = store.get(key);
+      return o ? { key, size: o.size, etag: o.etag } : null;
+    },
     async get(key) {
       const o = store.get(key);
       if (!o) return null;

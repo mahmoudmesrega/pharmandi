@@ -78,6 +78,9 @@ async function tick(env, now = new Date()) {
     report.scanned += 1;
 
     const known = state.objects[obj.key];
+    // 18 Dec 2026: an object that comes back to the source must lose its missing mark, or a file deleted
+    // and restored by hand would still be purged fifteen days after the deletion it recovered from.
+    if (known && known.missingSince) known.missingSince = null;
     if (known && known.size === obj.size && known.etag === obj.etag) {
       report.skipped += 1;
       continue;
@@ -147,6 +150,27 @@ async function tick(env, now = new Date()) {
     const gone = Date.parse(at) - Date.parse(entry.missingSince);
     if (Number.isFinite(gone) && gone >= retentionMs) {
       if (purged.length >= purgeCap) { deferred.push(key); continue; }
+      // 18 Dec 2026: a listing is an opinion; the object itself is the fact. Before the only remaining copy
+      // is deleted, ask the source directly whether that object is still there. Present: keep it and clear
+      // the missing mark. Absent: the deletion is real, purge. Anything else - a head that throws, a binding
+      // that cannot head at all - is inconclusive, and inconclusive means keep: this copy is the recovery,
+      // and losing it to a failed check is worse than keeping it a day longer.
+      let stillThere;
+      try {
+        stillThere = typeof env.SOURCE.head === 'function' ? await env.SOURCE.head(key) : undefined;
+      } catch (err) {
+        stillThere = undefined;
+        report.failed.push(`${key}: source check failed before purge (${String(err).slice(0, 120)}), kept`);
+      }
+      if (stillThere) {
+        entry.missingSince = null;
+        report.restoredToSource = [...(report.restoredToSource || []), key];
+        continue;
+      }
+      if (stillThere === undefined) {
+        report.unverifiedBeforePurge = [...(report.unverifiedBeforePurge || []), key];
+        continue;
+      }
       await env.MIRROR.delete(`mirror/${key}`);
       state.totalBytes -= entry.size || 0;
       delete state.objects[key];
