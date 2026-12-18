@@ -5008,17 +5008,8 @@ function pmFillImgs(root){
     /* 18 Dec 2026: the file name was matched but not captured, so m[2] was always undefined and every
        flag in every menu was set to /flags/undefined.svg - the language menu opened with twelve empty
        slots and each country menu with its own. The path is captured whole now. */
-    /* 18 Dec 2026 (CodeQL js/xss-through-dom): the value comes out of the DOM, so it is read once, must
-       pass the folder-and-safe-characters allowlist, and is then written to the image's own src property
-       with the segments encoded - never to an attribute string, and only on an IMG element. */
-    var raw=String(imgs[i].getAttribute('data-src')||'');
-    /* every segment must start with a letter or digit, so "." and ".." can never be a segment: the
-       previous pattern allowed dots, which let a path climb out of its folder once the browser resolved it. */
-    var m=/^(flags|sections|companies|machines|logos|media|icons)\/([A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)*)$/.exec(raw);
-    if(m && imgs[i].tagName==='IMG'){
-      var parts=m[2].split('/').map(encodeURIComponent);
-      imgs[i].src='/' + m[1] + '/' + parts.join('/');
-    }
+    var m=/^(flags|sections|companies|machines|logos|media|icons)\/([A-Za-z0-9._-]+(?:\/[A-Za-z0-9._-]+)*)$/.exec(String(imgs[i].getAttribute('data-src')||''));
+    if(m){ imgs[i].setAttribute('src', '/' + m[1] + '/' + m[2]); }
   }
 }
 function renderCompDD(){
