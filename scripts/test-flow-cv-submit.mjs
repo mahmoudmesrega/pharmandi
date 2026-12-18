@@ -14,8 +14,11 @@ const JAVA = process.env.PM_JAVA || (existsSync('/usr/bin/java') ? '/usr/bin/jav
 const JAR = process.env.PM_FS_JAR || homedir() + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar';
 const RULES = process.argv.includes('--rules') ? process.argv[process.argv.indexOf('--rules') + 1] : 'firebase/firestore.rules';
 
-const DAY_MS = Date.UTC(2026, 11, 12);
-const DAY = '2026-12-12';
+// 18 Dec 2026: the window used to be a fixed 12 Dec 2026, so every rule that proves the day against
+// the server clock (adDay, cvDay, reqDay, appDay) refused the batch the moment the real date moved
+// past it. The window is today's UTC midnight, which is the only value the rules accept.
+const DAY_MS = (() => { const n = Date.now(); return n - (n % 86400000); })();
+const DAY = new Date(DAY_MS).toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const token = (uid, verified = true) => {

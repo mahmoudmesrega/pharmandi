@@ -35,7 +35,14 @@ await seed('accounts/ANY', { plan: 'basic', verified: true, suspended: false, co
 const day = new Date().toISOString().slice(0, 10);
 const statsDoc = d => ({ day: d, views: 1, visits: 1 });
 // the counter row carries a map of pages, and okShape reads its keys, so the fixture has one
-const raw = (d, dd) => ({ day: { stringValue: dd === undefined ? d : dd }, views: { integerValue: '1' }, visits: { integerValue: '1' }, pages: { mapValue: { fields: {} } } });
+// 18 Dec 2026: okShape requires a dayStart that is an exact UTC midnight, so the fixture carries one.
+const raw = (d, dd) => {
+  const iso = dd === undefined ? d : dd;
+  const ms = Date.parse(iso + 'T00:00:00Z');
+  return { day: { stringValue: iso }, views: { integerValue: '1' }, visits: { integerValue: '1' },
+    pages: { mapValue: { fields: {} } },
+    dayStart: Number.isFinite(ms) ? { timestampValue: new Date(ms).toISOString() } : { timestampValue: new Date(0).toISOString() } };
+};
 async function putRaw(path, fields, uid) { const r = await fetch(`${BASE}/${path}`, { method: 'PATCH', headers: H(token(uid)), body: JSON.stringify({ fields }) }); return r.status; }
 
 const rows = [];
@@ -45,8 +52,12 @@ rec('a signed-in company writes today\'s visit counter', await putRaw('stats/' +
 rec('a signed-in company invents a day in the past', await putRaw('stats/2026-01-01', raw('2026-01-01'), 'ANY'), 'DENY');
 rec('a signed-in company invents a day in the future', await putRaw('stats/2027-01-01', raw('2027-01-01'), 'ANY'), 'DENY');
 rec('a signed-in company reads the counter', await get('stats/' + day, 'ANY'), 'DENY');
-rec('the admin writes a well-formed counter row', await putRaw('stats/2026-12-05', raw('2026-12-05'), 'ADM'), 'ALLOW');
-rec('the admin reads it', await get('stats/2026-12-05', 'ADM'), 'ALLOW');
+// 18 Dec 2026: the rule accepts a row only inside its own UTC day (inItsDay), so a pinned past date
+// can never pass. The window here is today's, which is what the rule actually says.
+const today = new Date().toISOString().slice(0, 10);
+rec('the admin writes a well-formed counter row', await putRaw('stats/' + today, raw(today), 'ADM'), 'ALLOW');
+rec('the admin reads it', await get('stats/' + today, 'ADM'), 'ALLOW');
+rec('the admin cannot backdate a row outside its own day', await putRaw('stats/2026-12-05', raw('2026-12-05'), 'ADM'), 'DENY');
 rec('the admin writes a row whose id is not a date', await putRaw('stats/not-a-day', raw('not-a-day'), 'ADM'), 'DENY');
 rec('the admin writes a row whose day disagrees with its id', await putRaw('stats/2026-02-02', raw('2026-02-02', '2026-02-03'), 'ADM'), 'DENY');
 rec('a signed-in company deletes a counter row', await fetch(`${BASE}/stats/${day}`, { method: 'DELETE', headers: H(token('ANY')) }).then(r => r.status), 'DENY');
