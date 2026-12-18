@@ -9799,6 +9799,30 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     if(s){ s.textContent=t('reg_p'); regDir(s,ar); }
     var e=document.getElementById('reg-empty'); if(e) regDir(e,ar);
   }
+  /* 18 Dec 2026, finding C: one decision, in one place, so it can be tested on its own.
+     A card stands for a record when its claim names that record's slug, or - for a card that predates
+     the claim - when its typed name or website matches the record's. The card is drawn, the record is
+     taken out of the page. Nothing is drawn twice and nothing disappears. */
+  function pmRegMerge(raw, idx){
+    var list=[], hide=[];
+    (raw||[]).forEach(function(c){
+      var sl=String(c.claimCompany||'').trim().toLowerCase();
+      var nm=String(c.name||'').trim().toLowerCase();
+      var si=String(c.siteUrl||'').trim().toLowerCase();
+      var el=(sl&&idx.slugs[sl])||(nm&&idx.names[nm])||(si&&idx.sites[si])||null;
+      if(el) hide.push(el);
+      list.push(c);
+    });
+    return {list:list, hide:hide};
+  }
+  var pmRegHidden=[];
+  function pmRegHide(els){
+    for(var i=0;i<pmRegHidden.length;i++){ pmRegHidden[i].style.display=''; }
+    pmRegHidden=[];
+    for(var j=0;j<els.length;j++){ els[j].style.display='none'; pmRegHidden.push(els[j]); }
+  }
+  window.pmRegMerge=pmRegMerge;
+  window.pmRegApply=function(l){ regList=l||[]; paintReg(); };
   function paintReg(){
       var g=document.getElementById('reg-grid'); if(!g) return;
       var empty=document.getElementById('reg-empty');
@@ -9807,17 +9831,24 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       /* 13 Dec 2026, the owner: there are no subscriptions, so a plan decides nothing here. A company
          he has listed appears, with or without a plan. */
       var list=raw;
-      /* 16 Dec 2026: a card already in the static list is not drawn again. A claimed company's row
-         matches its static twin on the name or on the website, so it replaces it instead of doubling. */
+      /* 18 Dec 2026, finding C of the deep review. This used to drop a card when its typed name matched
+         a record's name, or its website matched a record's website - so a claimed company that typed
+         its name differently was drawn twice, next to itself, and a card whose name collided with a
+         different company's record disappeared altogether. The decision now belongs to one function,
+         it matches on the record's slug (which the claim form stores in claimCompany), and the card
+         always wins: the static record it stands for is the one taken out of the page. */
       var st=document.getElementById('co-static');
       if(st){
-        list=raw.filter(function(c){
-          var n=String(c.name||'').trim().toLowerCase();
-          var su=String(c.siteUrl||'').trim().toLowerCase();
-          if(n && st.querySelector('[data-coname="'+n.replace(/"/g,'')+'"]')) return false;
-          if(su && st.querySelector('[data-cosite="'+su.replace(/"/g,'')+'"]')) return false;
-          return true;
+        var idx={slugs:{},names:{},sites:{}};
+        [].slice.call(st.querySelectorAll('.cocard')).forEach(function(el){
+          var sl=String(el.getAttribute('data-slug')||'').trim().toLowerCase();
+          var nm=String(el.getAttribute('data-coname')||'').trim().toLowerCase();
+          var si=String(el.getAttribute('data-cosite')||'').trim().toLowerCase();
+          if(sl) idx.slugs[sl]=el; if(nm) idx.names[nm]=el; if(si) idx.sites[si]=el;
         });
+        var m=pmRegMerge(raw, idx);
+        list=m.list;
+        pmRegHide(m.hide);
       }
       regPainted=true;
       // A cache snapshot that is empty does not prove the directory is empty: the server may hold
