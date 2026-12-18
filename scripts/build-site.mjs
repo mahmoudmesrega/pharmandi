@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Builds dist/ from site/ (the static Pharmandi page). The news feed was removed with the
 // News page, so this is a plain copy plus the CNAME for GitHub Pages, and one pass that minifies
 // the inline scripts in the built page.
@@ -49,7 +50,12 @@ while ((m = inline.exec(source)) !== null) {
   const isModule = /type\s*=\s*["']?module/i.test(m[1] || '');
   writeFileSync(root + 'dist/' + file, out.code);
   parts.push(source.slice(pos, m.index));
-  parts.push('<script' + (isModule ? ' type="module"' : '') + ' src="/' + file + '"' + (isModule ? '' : ' defer') + '></script>');
+  /* 19 Dec 2026: GitHub Pages serves js/ with cache-control max-age=14400, so a fixed URL kept the old
+     script alive at the CDN for four hours after a deploy - the page was new and its behaviour was not.
+     The address now carries a hash of the file's own bytes, so a changed script is a different URL and
+     a visitor cannot be served yesterday's code under today's page. */
+  const v = createHash('sha256').update(out.code).digest('hex').slice(0, 10);
+  parts.push('<script' + (isModule ? ' type="module"' : '') + ' src="/' + file + '?v=' + v + '"' + (isModule ? '' : ' defer') + '></script>');
   pos = m.index + m[0].length;
   minified++;
 }
