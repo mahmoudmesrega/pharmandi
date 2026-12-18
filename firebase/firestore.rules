@@ -659,6 +659,14 @@ service cloud.firestore {
     // company's slug on its card and read every CV through cvAccess(). The slug is now only a lookup
     // key; the binding is approvedUid on that company, which only the owner writes, and the address
     // has to be verified before any of it counts. Same binding ownsCompanyPage() has always used.
+    // 18 Dec 2026: the owner's rule is that the API and the CVs are for companies he has verified by
+    // hand. The API used to be a public file, so the rule held for the CVs only. Both now ask this one
+    // predicate, so there is a single notion of a verified company in the system.
+    function verifiedAcct() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        && acctDoc(request.auth.uid).get('verified', false) == true;
+    }
     function goldSealed() {
       return ownsCompanyPage(myClaimSlug())
         && get(/databases/$(database)/documents/companies/$(myClaimSlug())).data.get('badge', '') == 'yellow';
@@ -671,12 +679,18 @@ service cloud.firestore {
              // the gold seal, on its own
              goldSealed()
              // the older path, kept as it was: a verified company on a paid plan or with his grant
-             || (exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
-                 && acctDoc(request.auth.uid).get('verified', false) == true
+             || (verifiedAcct()
                  && (acctDoc(request.auth.uid).get('plan', '') == 'premium'
                      || acctDoc(request.auth.uid).get('plan', '') == 'plus'
                      || acctDoc(request.auth.uid).get('cvGrant', false) == true))
            );
+    }
+    // 18 Dec 2026: the API records. Read is the owner's rule and nothing softer: signed in, not
+    // suspended, and verified by hand. There is no client write path - the records are seeded from the
+    // repo by scripts/seed-api-data.mjs with the deployer's own key.
+    match /apiData/{docId} {
+      allow read: if signedIn() && notSuspended() && verifiedAcct();
+      allow write: if false;
     }
     // Public company cards (10 Dec 2026): the Companies section shows the registered companies to
     // visitors, so this collection holds the display copy only - name, country, city and the plan

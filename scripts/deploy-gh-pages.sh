@@ -104,6 +104,9 @@ for f in $(cd "$WT" && ls co/*.html 2>/dev/null || true); do
     *) rm -f "$WT/$f"; git -C "$WT" rm --cached -q -- "$f" 2>/dev/null || true ;;
   esac
 done
+# 18 Dec 2026: the API data moved into Firestore behind a verified-company rule, so the public file
+# must leave gh-pages in the same deploy that stops linking it.
+if [ -f "$WT/data/suppliers.json" ]; then rm -f "$WT/data/suppliers.json"; git -C "$WT" rm --cached -q -- data/suppliers.json 2>/dev/null || true; fi
 git add index.html
 if [ -n "$ASSETS" ]; then git add -- $ASSETS; fi
 if [ -n "$SHIPPED_CO" ]; then git add -- $SHIPPED_CO; fi
