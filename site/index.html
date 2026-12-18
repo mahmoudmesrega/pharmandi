@@ -15,16 +15,6 @@
      keeps its language and a search engine can tell the versions apart. These are the alternates. -->
 <link rel="alternate" hreflang="en" href="https://pharmandi.com/" />
 <link rel="alternate" hreflang="ar" href="https://pharmandi.com/?lang=ar" />
-<link rel="alternate" hreflang="de" href="https://pharmandi.com/?lang=de" />
-<link rel="alternate" hreflang="it" href="https://pharmandi.com/?lang=it" />
-<link rel="alternate" hreflang="zh" href="https://pharmandi.com/?lang=zh" />
-<link rel="alternate" hreflang="hi" href="https://pharmandi.com/?lang=hi" />
-<link rel="alternate" hreflang="fr" href="https://pharmandi.com/?lang=fr" />
-<link rel="alternate" hreflang="es" href="https://pharmandi.com/?lang=es" />
-<link rel="alternate" hreflang="tr" href="https://pharmandi.com/?lang=tr" />
-<link rel="alternate" hreflang="ko" href="https://pharmandi.com/?lang=ko" />
-<link rel="alternate" hreflang="ja" href="https://pharmandi.com/?lang=ja" />
-<link rel="alternate" hreflang="ru" href="https://pharmandi.com/?lang=ru" />
 <link rel="alternate" hreflang="x-default" href="https://pharmandi.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Pharmandi" />
@@ -41,7 +31,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":"https://pharmandi.com/#org","name":"Pharmandi","url":"https://pharmandi.com/","logo":"https://pharmandi.com/mark-gear-p.png"},
-  {"@type":"WebSite","@id":"https://pharmandi.com/#site","name":"Pharmandi","url":"https://pharmandi.com/","inLanguage":["en","ar","de","it","zh","hi","fr","es","tr","ko","ja","ru"],"publisher":{"@id":"https://pharmandi.com/#org"}}
+  {"@type":"WebSite","@id":"https://pharmandi.com/#site","name":"Pharmandi","url":"https://pharmandi.com/","inLanguage":["en","ar"],"publisher":{"@id":"https://pharmandi.com/#org"}}
 ]}
 </script>
 <!-- Fonts are self-hosted: the Google Fonts stylesheet was a render-blocking third-party request
@@ -3495,16 +3485,8 @@ html[lang="en"] #co-static .t-ar{display:none}
 </dialog>
 
 <script>
-/* PH-P1 (12 Dec 2026): if the visitor's remembered language is one of the eight in lang/pack.js, the
-   pack is fetched here, before the page script runs, so the first paint is already in that language.
-   Anyone else - English, Arabic, German, Italian - pays nothing for it. */
-(function(){try{
-  var q=/[?&]lang=([a-z]{2})/.exec(location.search);
-  var c=q?q[1]:'';
-  if(!c){ var v=localStorage.getItem('pm_lang'); if(!v) return; c=String(JSON.parse(v)||''); }
-  if(['zh','hi','fr','es','tr','ko','ja','ru'].indexOf(c)<0) return;
-  document.write('<script src="lang/pack.js?v=20261212"><\/script>');
-}catch(e){}})();
+/* 18 Dec 2026: there is no second language pack to fetch any more. Arabic and English are both in
+   the page itself, so nothing is requested before the first paint. */
 </script>
 <script>
 
@@ -3909,13 +3891,16 @@ var SUPPLIES = [
 /* ================= I18N ================= */
 /* PH-P1 (12 Dec 2026): the language a visitor chose is remembered and applied from the first render.
    A code that is not one of the twelve is ignored rather than trusted. */
-var PM_LANG_CODES=['en','ar','de','it','zh','hi','fr','es','tr','ko','ja','ru'];
+var PM_LANG_CODES=['en','ar'];
 /* PH-S3 (12 Dec 2026): the URL wins over the remembered choice, so ?lang=fr opens in French whatever
    this browser used last, and a link keeps its language when it is shared. */
 var LANG=(function(){
   try{
     var q=/[?&]lang=([a-z]{2})/.exec(location.search);
-    if(q && PM_LANG_CODES.indexOf(q[1])>=0) return q[1];
+    /* 18 Dec 2026: a language we do not offer now resolves to English rather than to whatever this
+       browser used last, so a shared ?lang=fr link opens the English page instead of a machine
+       translation, and a ?lang=ar link still opens Arabic. */
+    if(q) return PM_LANG_CODES.indexOf(q[1])>=0?q[1]:'en';
     var c=lsGet('pm_lang','');
     return PM_LANG_CODES.indexOf(c)>=0?c:'en';
   }catch(e){ return 'en'; }
@@ -4095,12 +4080,11 @@ Object.assign(I18N.ar,{cd_cert:'الشهادة',cd_status:'الحالة',cd_deta
    when the visitor's language needs one, so an English or Arabic visitor never downloads or parses
    them. Each is seeded empty first, so the small patches below still apply, and the merge keeps those
    patches: the pack is the base and anything already in I18N wins. */
-var PM_PACK_LANGS=['zh','hi','fr','es','tr','ko','ja','ru'];
-for(var _pi=0;_pi<PM_PACK_LANGS.length;_pi++){ I18N[PM_PACK_LANGS[_pi]]=I18N[PM_PACK_LANGS[_pi]]||{}; }
-function pmMergePack(){
-  if(!window.PM_LANG_PACK) return;
-  for(var i=0;i<PM_PACK_LANGS.length;i++){ var c=PM_PACK_LANGS[i], pk=window.PM_LANG_PACK[c]; if(pk) I18N[c]=Object.assign({},pk,I18N[c]||{}); }
-}
+/* 18 Dec 2026: the pack languages are gone with the pack, but the small patches further down this file
+   still address their dictionaries, so each is seeded empty to keep those patches harmless. Nothing
+   can select one of them any more: PM_LANG_CODES and the menu are English and Arabic. */
+['de','it','zh','hi','fr','es','tr','ko','ja','ru'].forEach(function(c){ I18N[c]=I18N[c]||{}; });
+function pmMergePack(){ /* 18 Dec 2026: nothing to merge - two languages, both in this file. */ }
 pmMergePack();
 
 
@@ -4330,28 +4314,24 @@ function applyLang(){
   if(typeof paintAudit==='function') paintAudit();
   if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
-var LANGS=[['en','English','gb'],['ar','Arabic','eg'],['zh','Chinese','cn'],['hi','Hindi','in'],['fr','French','fr'],['es','Spanish','es'],['tr','Turkish','tr'],['ko','Korean','kr'],['ja','Japanese','jp'],['ru','Russian','ru'],['de','German','de'],['it','Italian','it']];
+/* 18 Dec 2026, the owner's decision: the site offers Arabic and English. The other ten were machine
+   dictionaries at best, half-translated at worst, and offering them claimed more than the site can
+   stand behind. */
+var LANGS=[['en','English','gb'],['ar','Arabic','eg']];
 var GLOBE='<svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
 function langFlag(l){ return '<img class="lflag" data-src="flags/'+l[2]+'.svg" alt="" width="22" height="16" decoding="async" />'; }
 /* PH-P1: a language whose dictionary is not in the page yet is fetched, then applied. The page stays
    in the language it is already showing while that happens, so a switch never blanks the page. */
-var pmPackLoading=null;
-function pmLoadPack(){
-  if(window.PM_LANG_PACK) return Promise.resolve();
-  if(pmPackLoading) return pmPackLoading;
-  pmPackLoading=new Promise(function(res,rej){
-    var el=document.createElement('script'); el.src='lang/pack.js?v=20261212'; el.async=true;
-    el.onload=function(){ pmMergePack(); res(); };
-    el.onerror=function(){ pmPackLoading=null; rej(new Error('lang-pack')); };
-    document.head.appendChild(el);
-  });
-  return pmPackLoading;
-}
+/* 18 Dec 2026: nothing to load - both dictionaries are in the page. Kept as a resolved promise so the
+   call sites stay one shape. */
+function pmLoadPack(){ return Promise.resolve(); }
 function pmChooseLang(code){
   var box=document.getElementById('lang-dd'); if(box) box.classList.remove('open');
+  /* 18 Dec 2026: only a language the site offers can be chosen. Nothing calls this with anything
+     else now that the menu is two entries, but a stale call must not switch the page. */
+  if(PM_LANG_CODES.indexOf(code)<0) return;
   var go=function(){ LANG=code; try{ lsSet('pm_lang',code); }catch(e){} applyLang(); };
-  if(PM_PACK_LANGS.indexOf(code)<0){ go(); return; }
-  pmLoadPack().then(go, function(e){ pmWarn('loading a language pack',e); go(); });
+  go();
 }
 function renderLangDD(){
   var box=document.getElementById('lang-dd'); if(!box) return;
@@ -8793,12 +8773,9 @@ try{ pmSyncLangUrl(); }catch(e){}
    reading is the page a search engine indexes and the page a copied link reopens. */
 /* 17 Dec 2026, CodeQL: the canonical address is one of four literals rather than a string built at
    run time, so what reaches the canonical and og:url tags is a constant this file wrote. */
-/* 18 Dec 2026: this map held four of the twelve languages, so a French, Spanish, Chinese, Hindi,
-   Turkish, Korean, Japanese or Russian page told a search engine its canonical was the English one -
-   the duplicate the hreflang set says it is not. All twelve, as literals. */
-var PM_LANG_URL={en:'https://pharmandi.com/',ar:'https://pharmandi.com/?lang=ar',de:'https://pharmandi.com/?lang=de',it:'https://pharmandi.com/?lang=it',
-  zh:'https://pharmandi.com/?lang=zh',hi:'https://pharmandi.com/?lang=hi',fr:'https://pharmandi.com/?lang=fr',es:'https://pharmandi.com/?lang=es',
-  tr:'https://pharmandi.com/?lang=tr',ko:'https://pharmandi.com/?lang=ko',ja:'https://pharmandi.com/?lang=ja',ru:'https://pharmandi.com/?lang=ru'};
+/* 18 Dec 2026, the owner's decision: two languages, so two canonical addresses. English is the root,
+   Arabic is ?lang=ar, and anything else resolves to English. */
+var PM_LANG_URL={en:'https://pharmandi.com/',ar:'https://pharmandi.com/?lang=ar'};
 function pmLangUrl(code){ return PM_LANG_URL[code]||PM_LANG_URL.en; }
 function pmSyncLangUrl(){
   var want=pmLangUrl(LANG);
