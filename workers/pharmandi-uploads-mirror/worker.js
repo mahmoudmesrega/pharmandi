@@ -19,6 +19,13 @@
 const STATE_KEY = 'mirror/state.json';
 const MAX_MIRROR_BYTES = 4 * 1024 * 1024 * 1024; // 4 GB: half the free allowance, with headroom
 const SKIP_PREFIXES = ['usage/', 'quota/']; // counters, not user data
+/* 18 Dec 2026, audit SEC-12: a copy kept forever is a copy that never honours a deletion. A candidate
+   who removes their CV, or an admin who removes a photo, lost the source and kept the mirror - which is
+   the opposite of what the privacy page says. An object that has been missing from the source for
+   MISSING_RETENTION_DAYS is now deleted from the mirror too. The window exists so a mistake (a file
+   deleted by accident, a bucket read that failed) can still be undone for a month, and it is the number
+   the privacy page states. */
+const MISSING_RETENTION_DAYS = 30;
 const HISTORY = 24;
 
 async function listAll(bucket, prefix) {
@@ -101,12 +108,29 @@ async function tick(env, now = new Date()) {
     }
   }
 
-  // Objects that are gone from the source keep their mirror copy: that copy is the recovery.
+  // Objects that are gone from the source keep their mirror copy: that copy is the recovery - for the
+  // retention window, and then it goes too, because the source's deletion is the user's decision.
+  const retentionDays = Number(env.MISSING_RETENTION_DAYS || MISSING_RETENTION_DAYS);
+  const retentionMs = retentionDays * 864e5;
+  const purged = [];
   for (const [key, entry] of Object.entries(state.objects)) {
-    if (!present.has(key) && !entry.missingSince) {
+    if (present.has(key)) continue;
+    if (!entry.missingSince) {
       entry.missingSince = at;
       report.kept += 1;
+      continue;
     }
+    const gone = Date.parse(at) - Date.parse(entry.missingSince);
+    if (Number.isFinite(gone) && gone >= retentionMs) {
+      await env.MIRROR.delete(`mirror/${key}`);
+      state.totalBytes -= entry.size || 0;
+      delete state.objects[key];
+      purged.push(key);
+    }
+  }
+  if (purged.length) {
+    report.purged = purged;
+    console.log(`purged ${purged.length} object(s) missing from the source for more than ${retentionDays} days`);
   }
 
   report.totalBytes = state.totalBytes;
