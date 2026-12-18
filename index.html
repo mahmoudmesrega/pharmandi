@@ -387,6 +387,7 @@
   .form-grid .full{grid-column:1/-1}
   .bell{position:relative;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:0}
   .bell:hover{background:rgba(255,255,255,.12)}
+
   .bell-n{position:absolute;top:-5px;inset-inline-end:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d92d20;color:#fff;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #0b3a73}
   .bell.zero .bell-n{display:none}
   .cart-btn{position:relative;display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;min-height:0}
@@ -1403,6 +1404,42 @@
     background:#1b2437;color:#fff;border-radius:14px;padding:13px 18px;font-weight:700;font-size:15px;
     box-shadow:0 12px 30px rgba(0,0,0,.22);text-align:center}
   #pm-notice[hidden]{display:none}
+/* 18 Dec 2026, his choice for the Production page: four filters in a sidebar, the results grid beside it.
+   The sidebar is the first grid column, so in Arabic it lands on the right without a second rule; the
+   results column is minmax(0,1fr) so a wide card can never push the page sideways. */
+.prod-side-sum{display:none}
+.prod-layout-note{display:none}
+.prod-panel .prod-side{
+  display:grid;gap:2px;align-content:start;
+  border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  padding:14px 14px 6px;position:sticky;top:10px;
+}
+.prod-panel .prod-side .steps{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:0 0 10px}
+.prod-panel .prod-side .steps .arr{display:none}
+.prod-panel .prod-side .steps .st{justify-content:flex-start;padding:4px 2px}
+.prod-panel .prod-side .step-label{margin:10px 0 6px}
+.prod-panel .prod-side .step-label:first-of-type{margin-top:0}
+.prod-panel .prod-side .part-row{margin-bottom:4px}
+.prod-panel .prod-main{min-width:0}
+/* the controls were sized for a full-width panel; inside a 296px column they have to fit it */
+.prod-panel .prod-side > *, .prod-panel .prod-side .comp-tools, .prod-panel .prod-side .comp-search{min-width:0;max-width:100%}
+.prod-panel .prod-side input[type=search], .prod-panel .prod-side select, .prod-panel .prod-side .comp-dd{width:100%;box-sizing:border-box}
+.prod-panel .prod-side .part-row{flex-wrap:wrap}
+@media (min-width:901px){
+  .prod-panel{display:grid;grid-template-columns:296px minmax(0,1fr);gap:20px;align-items:start}
+  .prod-panel > }
+@media (max-width:900px){
+  .prod-panel{display:block}
+  .prod-side-wrap{margin-bottom:14px}
+  .prod-side-wrap{display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:14px}
+  .prod-side-sum{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none;font-weight:700}
+  .prod-side-sum::-webkit-details-marker{display:none}
+  .prod-side-sum .st{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;color:var(--muted)}
+  .prod-side-sum .n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#0b3a73;color:#fff;font-size:.72rem;font-weight:800;line-height:1}
+  .prod-side-sum::after{content:'▾';margin-inline-start:auto;color:var(--muted)}
+  .prod-side-wrap[open] .prod-side-sum::after{content:'▴'}
+  .prod-panel .prod-side{position:static;border:0;border-radius:0;padding:0 14px 14px;background:transparent}
+}
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -1619,34 +1656,49 @@
         </div>
         <button class="btn open-item" type="button" data-item="production"><span data-i18n="add_item">Add your item</span> +</button>
       </div>
-      <div class="panel">
-        <div class="steps">
-          <span class="st on" id="st1"><span class="n">1</span><span data-i18n="step_country">Country</span></span>
-          <span class="arr">›</span>
-          <span class="st" id="st2"><span class="n">2</span><span data-i18n="step_process">Process</span></span>
-          <span class="arr">›</span>
-          <span class="st" id="st3"><span class="n">3</span><span data-i18n="step_brand">Brand</span></span>
-          <span class="arr">›</span>
-          <span class="st" id="st4"><span class="n">4</span><span data-i18n="step_model">Model &amp; part</span></span>
+      <div class="panel prod-panel">
+        <!-- 18 Dec 2026, his choice: the four filters sit in a sidebar and the results fill the grid beside it.
+             On a narrow screen the same block folds into a disclosure that names its four steps, so it never
+             eats the phone screen and the filters are one tap away. No new wording: the summary is the four
+             step labels the page already carries in every language. -->
+        <details class="prod-side-wrap" id="prod-side-wrap" open>
+          <summary class="prod-side-sum">
+            <span class="st"><span class="n">1</span><span data-i18n="step_country">Country</span></span>
+            <span class="st"><span class="n">2</span><span data-i18n="step_process">Process</span></span>
+            <span class="st"><span class="n">3</span><span data-i18n="step_brand">Brand</span></span>
+            <span class="st"><span class="n">4</span><span data-i18n="step_part">Part type</span></span>
+          </summary>
+          <aside class="prod-side">
+            <div class="steps">
+              <span class="st on" id="st1"><span class="n">1</span><span data-i18n="step_country">Country</span></span>
+              <span class="arr">›</span>
+              <span class="st" id="st2"><span class="n">2</span><span data-i18n="step_process">Process</span></span>
+              <span class="arr">›</span>
+              <span class="st" id="st3"><span class="n">3</span><span data-i18n="step_brand">Brand</span></span>
+              <span class="arr">›</span>
+              <span class="st" id="st4"><span class="n">4</span><span data-i18n="step_model">Model &amp; part</span></span>
+            </div>
+
+            <div class="step-label" data-i18n="step_country">Country</div>
+            <div class="comp-tools">
+              <div class="comp-search"><input id="prod-q" type="search" data-i18n-ph="prod_search" placeholder="Search a brand or machine" autocomplete="off" /></div>
+              <div class="comp-dd" id="prod-dd"></div>
+            </div>
+
+            <div class="step-label" data-i18n="step_process">Process</div>
+            <div class="part-row" id="proc-row"></div>
+
+            <div class="step-label" data-i18n="step_brand">Brand</div>
+            <div class="part-row" id="brand-row"></div>
+
+            <div class="step-label" data-i18n="step_part">Part type</div>
+            <div class="part-row" id="part-row"></div>
+            <p class="empty-note" id="part-note" style="display:none"></p>
+          </aside>
+        </details>
+        <div class="prod-main">
+          <div id="proc-list"></div>
         </div>
-
-        <div class="step-label" data-i18n="step_country">Country</div>
-        <div class="comp-tools">
-          <div class="comp-search"><input id="prod-q" type="search" data-i18n-ph="prod_search" placeholder="Search a brand or machine" autocomplete="off" /></div>
-          <div class="comp-dd" id="prod-dd"></div>
-        </div>
-
-        <div class="step-label" data-i18n="step_process">Process</div>
-        <div class="part-row" id="proc-row"></div>
-
-        <div class="step-label" data-i18n="step_brand">Brand</div>
-        <div class="part-row" id="brand-row"></div>
-
-        <div class="step-label" data-i18n="step_part">Part type</div>
-        <div class="part-row" id="part-row"></div>
-        <p class="empty-note" id="part-note" style="display:none"></p>
-
-        <div id="proc-list"></div>
       </div>
     </div>
   </section>
@@ -2415,13 +2467,13 @@ html[lang="en"] #co-static .t-ar{display:none}
           <h4 data-i18n="priv_cv_h">CVs</h4>
           <p data-i18n="priv_cv_p1">When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.</p>
           <p data-i18n="priv_cv_p2">CVs are not public. Only a company carrying the gold seal can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV. Pharmandi's admin can also open them to run the site and to remove anything wrong.</p>
-          <p data-i18n="priv_cv_p3">We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.</p>
+          <p data-i18n="priv_cv_p3">We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file deleted as well, write to us and we will delete it; our own copy of the file then follows the schedule under Files.</p>
         </div>
         <div>
           <h4 data-i18n="priv_acct_h">Your account</h4>
           <p data-i18n="priv_acct_p">We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.</p>
           <h4 data-i18n="priv_files_h">Files</h4>
-          <p data-i18n="priv_files_p">CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV.</p>
+          <p data-i18n="priv_files_p">CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV. A deleted CV file does not leave our storage at once. We keep our own copy of the files uploaded here: when a file goes missing, our copy is scheduled for deletion 15 days after we first notice it is gone. We also keep a daily snapshot of CV files, and each snapshot is scheduled for deletion about 15 days after it is taken. A stored copy of a deleted CV file may remain for about two weeks, or longer if a cleanup run is delayed. If a file was deleted by mistake, write to us and Pharmandi can check whether a usable copy still exists. A file deleted before any copy of it was made has no copy to restore. The nightly database backup, which can hold your CV's details, is scheduled for deletion about 15 days after it is taken.</p>
         </div>
         <div>
           <h4 data-i18n="priv_stats_h">Visit counts</h4>
@@ -2832,7 +2884,7 @@ html[lang="en"] #co-static .t-ar{display:none}
         <button class="btn ghost small" type="button" id="cv-file-clear" style="display:none" data-i18n="pj_remove">Remove</button>
         <span class="mini" id="cv-file-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
       </div>
-      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.</p>
+      <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and delete the stored file, and our own copy of it follows the schedule in the Privacy section.</p>
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
     </form>
     <div class="done-msg" id="cv-done" style="margin-top:16px;display:none"></div>
