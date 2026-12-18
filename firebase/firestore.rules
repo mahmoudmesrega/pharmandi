@@ -182,7 +182,11 @@ service cloud.firestore {
         && (!d.keys().hasAny(['cond']) || d.cond == null || d.cond in ['new','used'])
         && (!d.keys().hasAny(['cur']) || d.cur in ['USD','EGP'])
         && (!d.keys().hasAny(['images']) || (d.images is list && d.images.size() <= 6))
-        && (!d.keys().hasAny(['logo']) || d.logo == null || (d.logo is string && d.logo.size() <= 300))
+        /* 18 Dec 2026, audit SEC-09: an ad logo could point anywhere, including a tracking pixel or a
+           scheme the renderer should not have been handed. It is an upload of ours or it is nothing. */
+        && (!d.keys().hasAny(['logo']) || d.logo == null || d.logo == ''
+              || (d.logo is string && d.logo.size() <= 300
+                  && d.logo.matches('https://pharmandi-upload\\.pharmandi9\\.workers\\.dev/file/(logo|photo)/.+')))
         && d.companyKey is string && d.companyKey.size() > 0 && d.companyKey.size() <= 100
         && d.day is string && d.day.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
         // PHM-042: the day the cap is counted in is proved, not parsed. dayStart is the UTC
@@ -604,13 +608,22 @@ service cloud.firestore {
                                'updatedAt','updatedBy'])
         && (!('phone' in d)) && (!('email' in d)) && (!('contactPerson' in d))
         && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
-        && (!('nameAr' in d) || d.nameAr is string) && (!('nameEn' in d) || d.nameEn is string)
-        && (!('oneLineAr' in d) || d.oneLineAr is string) && (!('oneLineEn' in d) || d.oneLineEn is string)
-        && (!('addressAr' in d) || d.addressAr is string) && (!('addressEn' in d) || d.addressEn is string)
+        /* 18 Dec 2026, audit SEC-09: these strings had no ceiling at all, so one save could push a
+           near-1 MiB document onto a public company page. The caps are far above anything the page
+           shows. List ELEMENTS cannot be validated here - Firestore rules cannot walk a list - so the
+           list caps below bound the count and the page truncates what it renders; that limit is
+           recorded rather than hidden. */
+        && (!('nameAr' in d) || (d.nameAr is string && d.nameAr.size() <= 120))
+        && (!('nameEn' in d) || (d.nameEn is string && d.nameEn.size() <= 120))
+        && (!('oneLineAr' in d) || (d.oneLineAr is string && d.oneLineAr.size() <= 200))
+        && (!('oneLineEn' in d) || (d.oneLineEn is string && d.oneLineEn.size() <= 200))
+        && (!('addressAr' in d) || (d.addressAr is string && d.addressAr.size() <= 300))
+        && (!('addressEn' in d) || (d.addressEn is string && d.addressEn.size() <= 300))
         /* 16 Dec 2026: an empty string means "no website", so an owner can clear a mistyped one. The
            https pattern still holds for anything that is not empty. */
         && (!('site' in d) || d.site == '' || (d.site is string && d.site.size() <= 200 && d.site.matches('https://[^ ]+')))
-        && (!('founded' in d) || d.founded is string) && (!('size' in d) || d.size is string)
+        && (!('founded' in d) || (d.founded is string && d.founded.size() <= 20))
+        && (!('size' in d) || (d.size is string && d.size.size() <= 60))
         /* 17 Dec 2026: the logo is the company's own upload, so it may only point at this site's upload
            host, exactly as the card's logoUrl does. An arbitrary https address is not a logo. */
         && (!('logo' in d) || d.logo == '' || (d.logo is string && d.logo.size() <= 300
@@ -626,9 +639,10 @@ service cloud.firestore {
     }
     function okContacts(d) {
       return d.keys().hasOnly(['phone','email','contactPerson','updatedAt','updatedBy'])
-        && (!('phone' in d) || d.phone is list)
-        && (!('email' in d) || d.email is string)
-        && (!('contactPerson' in d) || d.contactPerson is string)
+        /* 18 Dec 2026, audit SEC-09: the phone list had no ceiling and neither had the two strings. */
+        && (!('phone' in d) || (d.phone is list && d.phone.size() <= 10))
+        && (!('email' in d) || (d.email is string && d.email.size() <= 120))
+        && (!('contactPerson' in d) || (d.contactPerson is string && d.contactPerson.size() <= 80))
         && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
         && (!('updatedAt' in d) || d.updatedAt is int)
         && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
@@ -637,7 +651,9 @@ service cloud.firestore {
     // kept out of Companies on purpose - the owner was explicit that the two must not be mixed up.
     function okSection(d) {
       return d.keys().hasOnly(['items','updatedAt','updatedBy'])
-        && (!('items' in d) || d.items is list)
+        /* 18 Dec 2026, audit SEC-09: the items list had no ceiling, so one save could push an unbounded
+           document into a section every visitor reads. */
+        && (!('items' in d) || (d.items is list && d.items.size() <= 200))
         && (!('badge' in d)) && (!('verified' in d)) && (!('claimState' in d))
         && (!('updatedAt' in d) || d.updatedAt is int)
         && (!('updatedBy' in d) || (d.updatedBy is string && d.updatedBy == request.auth.uid));
