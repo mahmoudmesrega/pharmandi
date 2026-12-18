@@ -77,6 +77,24 @@ if [ -d "$DIST_DIR/js" ]; then
     mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
   done
 fi
+# 18 Dec 2026: script file names now carry a content hash, so a page always fetches the exact files it
+# was built with and a deploy cannot pair new HTML with four-hour-old JavaScript. Two consequences for
+# this branch: a page still sitting in a visitor's cache (HTML is max-age 600) references the previous
+# generation's files, so those must stay; and nothing may grow without bound, so anything referenced by
+# neither the page being deployed nor the page it replaces is removed here. The previous page is read
+# from HEAD, which is still the deployed commit at this point.
+if [ -n "$SHIPPED_JS" ]; then
+  CUR_JS="$(grep -oE '/js/p[0-9]+(\.[a-f0-9]+)?\.js' index.html | sed 's|^/||' | sort -u || true)"
+  PREV_JS="$(git -C "$WT" show HEAD:index.html 2>/dev/null | grep -oE '/js/p[0-9]+(\.[a-f0-9]+)?\.js' | sed 's|^/||' | sort -u || true)"
+  KEEP_JS=" $(echo $CUR_JS $PREV_JS | tr '\n' ' ') "
+  for f in $(cd "$WT" && ls js/p*.js 2>/dev/null || true); do
+    case "$KEEP_JS" in
+      *" $f "*) ;;
+      *) rm -f "$WT/$f"; git -C "$WT" rm --cached -q -- "$f" 2>/dev/null || true ;;
+    esac
+  done
+  echo "js: kept $(echo $KEEP_JS | wc -w) file(s) referenced by this page and the one it replaces"
+fi
 MISSING=""
 for ref in $(grep -oE '(src|href)="[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png|svg|ico)"' index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
   case "$ref" in http*|//*) continue ;; esac
