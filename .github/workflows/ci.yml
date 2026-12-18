@@ -30,10 +30,19 @@ jobs:
           echo "checked $checked files"
 
   build-parity:
+    # The name is a required status check in the main-protection ruleset, so it stays byte for byte:
+    # renaming it would leave the required check permanently absent and block every pull request.
     name: Build matches the served artifact
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # FE-13 (18 Dec 2026 audit): the comparison is against the branch that is served, not against a
+      # committed snapshot that had fallen 165 files behind. Without this fetch the job died on
+      # "Not a valid object name origin/gh-pages" instead of comparing anything.
+      - name: Fetch the served branch
+        run: git fetch origin gh-pages:refs/remotes/origin/gh-pages
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -43,8 +52,11 @@ jobs:
         run: npm install --no-save --no-audit --no-fund terser@5.51.4
       # The page GitHub Pages serves is artifacts/gh-pages/index.html. If a rebuild from site/ no
       # longer produces those exact bytes, the source tree has drifted from production and this fails.
-      - name: Build site/ and compare with artifacts/gh-pages
-        run: node scripts/check-build-parity.mjs
+      # On a pull request the comparison reports instead of failing, because a pull request is allowed
+      # to change the page before it is deployed. On main it blocks: main must build exactly what is
+      # served.
+      - name: Build site/ and compare with what is served
+        run: node scripts/check-build-parity.mjs ${{ github.event_name == 'pull_request' && '--report-only' || '' }}
 
   rules:
     name: Firestore rules compile
