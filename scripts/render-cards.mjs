@@ -5,7 +5,7 @@
 //
 // It rewrites only the fields a record owns. Structure, classes and attributes stay exactly as they
 // are in site/index.html, so the page cannot move.
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const esc = (s) => String(s == null ? '' : s)
@@ -37,6 +37,11 @@ export function renderCards(root) {
     const rec = JSON.parse(readFileSync(join(recDir, f), 'utf8'));
     if (rec.slug) records[rec.slug] = rec;
   }
+  // the tile surface is the same measured decision the company pages use, so a card cannot carry a
+  // white logo on a white tile (or dark ink on the navy one) just because the markup said so
+  const surfacePath = join(root, 'company-pages', 'assets-logo-surface.json');
+  const SURFACE = existsSync(surfacePath) ? JSON.parse(readFileSync(surfacePath, 'utf8')) : {};
+
   const pagePath = join(root, 'dist', 'index.html');
   let page = readFileSync(pagePath, 'utf8');
   const start = page.indexOf('<div class="cogrid">');
@@ -94,14 +99,26 @@ export function renderCards(root) {
       }
     }
 
-    // the official site, when the record has one
-    const site = ((rec.contact || {}).site || '').trim();
+    // the official site, when the record has one. Only http(s) reaches an href: a record is data, and
+    // a javascript: or data: URL in it must never become a link the page carries.
+    const rawSite = ((rec.contact || {}).site || '').trim();
+    const site = /^https?:\/\/[^\s"'<>]+$/i.test(rawSite) ? rawSite : '';
     if (site) {
       out = out.replace(/data-cosite="[^"]*"/, 'data-cosite="' + esc(site) + '"');
       out = out.replace(/(<div class="site">[\s\S]*?<a href=")[^"]*(")/, '$1' + esc(site) + '$2');
       out = out.replace(/(<div class="site">[\s\S]*?<a [^>]*>[\s\S]*?<\/a>)/, (seg) =>
         seg.includes(site) ? seg : seg);
     }
+    // the logo tile's surface follows the logo's own pixels
+    out = out.replace(/<div class="(lt[^"]*)">([\s\S]*?)<\/div>/, (m0, cls, inner) => {
+      const im = /<img src="([^"]+)"/.exec(inner);
+      if (!im) return m0;
+      const surf = (SURFACE['/' + im[1]] || {}).surface;
+      if (!surf) return m0;
+      const want = surf === 'dark' ? 'lt dark' : 'lt';
+      return want === cls ? m0 : '<div class="' + want + '">' + inner + '</div>';
+    });
+
     touched++;
     return out;
   });

@@ -74,7 +74,13 @@ const jwk = publicKey.export({ format: 'jwk' });
 const KID = 'test-key-1';
 
 globalThis.fetch = async (url) => {
-  if (String(url) === 'https://token.actions.githubusercontent.com/.well-known/jwks') {
+  const u = String(url);
+  if (u === 'https://token.actions.githubusercontent.com/.well-known/jwks') {
+    return Response.json({ keys: [{ ...jwk, kid: KID, use: 'sig', alg: 'RS256' }] });
+  }
+  /* a Google service account's published keys, faked with the same test key: the point of these
+     cases is which ACCOUNT is allowed in, not how the signature is computed */
+  if (u.startsWith('https://www.googleapis.com/service_accounts/v1/jwk/')) {
     return Response.json({ keys: [{ ...jwk, kid: KID, use: 'sig', alg: 'RS256' }] });
   }
   throw new Error(`unexpected fetch in test: ${url}`);
@@ -82,14 +88,35 @@ globalThis.fetch = async (url) => {
 
 const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 
-function mintToken({ repository = REPO, iss = 'https://token.actions.githubusercontent.com', aud = ORIGIN, expSkew = 300 } = {}) {
+function mintToken({
+  repository = REPO,
+  iss = 'https://token.actions.githubusercontent.com',
+  aud = ORIGIN,
+  expSkew = 300,
+  ref = 'refs/heads/main',
+  eventName = 'schedule',
+  jobWorkflowRef = REPO + '/.github/workflows/firestore-backup.yml@refs/heads/main',
+} = {}) {
   const now = Math.floor(Date.now() / 1000);
   const header = { alg: 'RS256', typ: 'JWT', kid: KID };
-  const payload = { iss, aud, exp: now + expSkew, iat: now, repository, ref: 'refs/heads/main', sha: 'abc123', run_id: '42' };
+  const payload = { iss, aud, exp: now + expSkew, iat: now, repository, ref, sha: 'abc123', run_id: '42', event_name: eventName, job_workflow_ref: jobWorkflowRef };
   const unsigned = `${b64u(JSON.stringify(header))}.${b64u(JSON.stringify(payload))}`;
   const sig = crypto.createSign('RSA-SHA256').update(unsigned).sign(privateKey);
   return `${unsigned}.${b64u(sig)}`;
 }
+
+/* 18 Dec 2026, audit CRITICAL: a Google service-account token. The key here is the test's own, served
+   through the faked JWKS, so the signature verifies exactly as a stranger's would against Google. */
+function mintSaToken(saEmail, { sub = saEmail, aud = ORIGIN } = {}) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = { alg: 'RS256', typ: 'JWT', kid: KID };
+  const payload = { iss: saEmail, sub, aud, iat: now, exp: now + 300 };
+  const unsigned = `${b64u(JSON.stringify(header))}.${b64u(JSON.stringify(payload))}`;
+  const sig = crypto.createSign('RSA-SHA256').update(unsigned).sign(privateKey);
+  return `${unsigned}.${b64u(sig)}`;
+}
+const OUR_SA = 'pharmandi-backup-reader@pharmandi.iam.gserviceaccount.com';
+const FOREIGN_SA = 'someone-else@their-own-project.iam.gserviceaccount.com';
 
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 
@@ -130,6 +157,64 @@ test('a valid GitHub OIDC token is accepted', async () => {
   const env = envWithBucket();
   const res = await call(env, '/list', { token: mintToken() });
   assert.equal(res.status, 200);
+});
+
+/* ---- the CRITICAL the 18 Dec audit found: any Google service account was let in ---------------- */
+test('a service account outside our pipeline is refused even with a valid signature', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintSaToken(FOREIGN_SA) });
+  assert.equal(res.status, 401, 'a stranger signing with their own Google key must not open the bucket');
+});
+
+test('our backup service account is still accepted', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintSaToken(OUR_SA) });
+  assert.equal(res.status, 200);
+});
+
+test('a service-account token whose subject is not the issuer is refused', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintSaToken(OUR_SA, { sub: FOREIGN_SA }) });
+  assert.equal(res.status, 401);
+});
+
+test('a service-account token for another audience is refused', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintSaToken(OUR_SA, { aud: 'https://somewhere.else' }) });
+  assert.equal(res.status, 401);
+});
+
+test('a refusal records the issuer the caller claimed, unverified and labelled', async () => {
+  const env = envWithBucket();
+  await call(env, '/list', { token: mintSaToken(FOREIGN_SA) });
+  const entries = [...env.BUCKET.store.entries()].filter(([k]) => k.startsWith('ops/')).map(([, v]) => JSON.parse(v.body.toString()));
+  const failed = entries.find((e) => e.op === 'auth-failed');
+  assert.ok(failed, 'an auth failure is logged');
+  assert.equal(failed.claimed_iss, FOREIGN_SA);
+});
+
+test('a GitHub token minted for a branch is refused', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintToken({ ref: 'refs/heads/some-feature' }) });
+  assert.equal(res.status, 401);
+});
+
+test('a GitHub token from the wrong kind of event is refused', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintToken({ eventName: 'pull_request' }) });
+  assert.equal(res.status, 401);
+});
+
+test('a GitHub token that carries no event claim is still accepted', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintToken({ eventName: '' }) });
+  assert.equal(res.status, 200);
+});
+
+test('a GitHub token from a workflow outside this repository is refused', async () => {
+  const env = envWithBucket();
+  const res = await call(env, '/list', { token: mintToken({ jobWorkflowRef: 'someone/else/.github/workflows/x.yml@refs/heads/main' }) });
+  assert.equal(res.status, 401);
 });
 
 // ---- upload integrity --------------------------------------------------------------------------

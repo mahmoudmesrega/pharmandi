@@ -46,6 +46,28 @@ const KINDS = {
   },
 };
 
+/* 18 Dec 2026, audit SEC-08: the only check on an uploaded file was the Content-Type header the client
+   sent, and the stored extension was whatever the client put in X-File-Name. So an unverified throwaway
+   account could park arbitrary bytes on a public URL under an image or PDF type, and pick the extension
+   itself. The bytes are now sniffed against the type the caller claims, and the stored extension comes
+   from the type that was proven, never from the file name. */
+const MAGIC = {
+  'image/png': (b) => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47,
+  'image/jpeg': (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  'image/webp': (b) => String.fromCharCode(b[0], b[1], b[2], b[3]) === 'RIFF' && String.fromCharCode(b[8], b[9], b[10], b[11]) === 'WEBP',
+  'application/pdf': (b) => String.fromCharCode(b[0], b[1], b[2], b[3], b[4]) === '%PDF-',
+  'application/msword': (b) => b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0,
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': (b) => b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04,
+};
+const EXT_OF = {
+  'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'application/pdf': 'pdf',
+  'application/msword': 'doc', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx',
+};
+const looksLike = (type, bytes) => {
+  const test = MAGIC[type];
+  return !!test && !!bytes && bytes.byteLength >= 12 && test(bytes);
+};
+
 let jwksCache = { at: 0, keys: [] };
 async function jwks() {
   if (Date.now() - jwksCache.at < 3600e3 && jwksCache.keys.length) return jwksCache.keys;
@@ -157,10 +179,22 @@ async function goldSealed(user) {
     if (!c.ok) return false;
     const slug = fieldStr((await c.json().catch(() => ({}))).fields, 'claimCompany');
     if (!slug || slug.length > 120) return false;
+    /* 18 Dec 2026, PH-74: the rules moved the owner binding off the world-readable companies document
+       and onto companyOwners/{key}, which only an admin can read. This Worker read the old field, so
+       after the rules deployed a gold-sealed company would still see its CVs listed and would get a
+       silent 403 on the file. The badge is read from companies and the owner from companyOwners - the
+       same two sources the rules use, one of each.
+       If the owner row is missing, this fails closed, exactly as the rules do: a badge on its own opens
+       nothing. It never falls back to approvedUid on companies, because that field is gone from the
+       rules and a fallback would quietly keep the hole open. */
     const co = await fetch(base + 'companies/' + encodeURIComponent(slug), { headers: h });
     if (!co.ok) return false;
     const cf = (await co.json().catch(() => ({}))).fields;
-    return fieldStr(cf, 'badge') === 'yellow' && fieldStr(cf, 'approvedUid') === user.uid;
+    if (fieldStr(cf, 'badge') !== 'yellow') return false;
+    const ow = await fetch(base + 'companyOwners/' + encodeURIComponent(slug), { headers: h });
+    if (!ow.ok) return false;
+    const of = (await ow.json().catch(() => ({}))).fields;
+    return fieldStr(of, 'approvedUid') === user.uid;
   } catch (e) {
     return false;
   }
@@ -352,6 +386,9 @@ export default {
       // Suspend (11 Dec 2026): the rules refuse a suspended account's writes, and this is the other
       // door to stored files. A suspended company uploads nothing.
       if (await isSuspended(user)) return json({ ok: false, error: 'account suspended' }, 403);
+      /* 18 Dec 2026, audit SEC-08: the site's own rules ask for a verified address before an account
+         writes anything. This door did not, so an unverified account could store files here. */
+      if (!user.emailVerified) return json({ ok: false, error: 'verify your email address first' }, 403);
       const kind = request.headers.get('X-Kind') || '';
       const type = request.headers.get('Content-Type') || '';
       const name = request.headers.get('X-File-Name') || 'file';
@@ -366,11 +403,12 @@ export default {
       if (read.tooBig) return json({ ok: false, error: 'too big' }, 413);
       const body = read.bytes;
       if (!body || !body.byteLength) return json({ ok: false, error: 'empty' }, 400);
+      if (!looksLike(type, body)) return json({ ok: false, error: 'the file is not the type it claims to be' }, 415);
       if (kind === 'cv' && !SUBS_PAUSED && !(await paidPlan(user))) return json({ ok: false, error: 'subscription required' }, 403);
       const day = new Date().toISOString().slice(0, 10);
       const guard = await reserve(env, user.uid, body.byteLength, day);
       if (guard.error) return json({ ok: false, error: guard.error }, guard.status);
-      const ext = (name.match(/\.([A-Za-z0-9]{1,8})$/) || [])[1] || 'bin';
+      const ext = EXT_OF[type] || 'bin'; // proven type, never the client's file name
       const d = new Date();
       const ym = `${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
       const key = kind === 'cv' ? `cv/${user.uid}/${crypto.randomUUID()}.${ext}` : `${kind}/${ym}/${crypto.randomUUID()}.${ext}`;

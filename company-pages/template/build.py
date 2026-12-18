@@ -250,7 +250,7 @@ dialog::backdrop{background:rgba(10,22,45,.5)}
 
 NAV = [
     ("الرئيسية", "Home", "/#home"),
-    ("الماركت بليس", "Marketplace", "/#marketplace"),
+    ("السوق", "Marketplace", "/#marketplace"),
     ("الإنتاج", "Production", "/#production"),
     ("الجودة", "Quality", "/#quality"),
     ("المستلزمات", "Supplies", "/#supplies"),
@@ -611,7 +611,12 @@ def products(d):
     prose = ""
     ta, te = d.get('prod_text_ar') or '', d.get('prod_text_en') or ''
     if ta or te:
-        prose = f'<div class="card prose"><p>{T(ta, te)}</p></div>'
+        # 18 Dec 2026: the products line is a list of Latin product names with Arabic glue words around
+        # them. Inside an RTL paragraph the browser reverses the order of those Latin runs and glues the
+        # "\u0648" onto the next name, which read on the live page as "AUG Derma Brucareg Aspirin ...
+        # Aciacnt". dir="auto" takes the direction from the first strong character: a Latin-first list keeps
+        # its own order, and an Arabic-first line still reads right to left.
+        prose = f'<div class="card prose"><p dir="auto">{T(ta, te)}</p></div>'
     body = f'<div class="prods">{items}</div>' if items else prose
     return f"""
 <section class="blk"><div class="wrap">
@@ -844,7 +849,16 @@ def page(d, claimed=False):
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{html.escape(d['title'])}</title>
-<meta name="robots" content="noindex,nofollow" />
+<link rel="canonical" href="https://pharmandi.com/co/{d['slug']}.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Pharmandi" />
+<meta property="og:title" content="{html.escape(d['title'])}" />
+<meta property="og:url" content="https://pharmandi.com/co/{d['slug']}.html" />
+<meta property="og:image" content="https://pharmandi.com/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+{"" if SITE else '<meta name="robots" content="noindex,nofollow" />'}
 <style>{CSS}</style>
 </head>
 <body class="ar">

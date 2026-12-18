@@ -20,9 +20,10 @@ await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
-let id = 0; const pend = {};
-ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m.result); delete pend[m.id]; } };
-const send = (m, p = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+let id = 0; const pend = new Map();
+ws.onmessage = e => { const m = JSON.parse(e.data); const k = Number(m && m.id);
+  if (Number.isInteger(k) && pend.has(k)) { pend.get(k)(m.result); pend.delete(k); } };
+const send = (m, p = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
 const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r && r.exceptionDetails) return 'EXC:' + String((r.exceptionDetails.exception || {}).description || '').slice(0, 200); return r.result && r.result.value; };
 await send('Page.enable'); await send('Runtime.enable');
 let fails = 0;
@@ -31,30 +32,33 @@ const U = qs => `http://127.0.0.1:${PORT}/index.html${qs}`;
 
 const src = readFileSync(join(DIR, 'index.html'), 'utf8');
 const alts = [...src.matchAll(/<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)"/g)].map(m => [m[1], m[2]]);
-const LANGS = ['en', 'ar', 'de', 'it', 'zh', 'hi', 'fr', 'es', 'tr', 'ko', 'ja', 'ru'];
-ok('there is an alternate for every language the site offers', LANGS.every(l => alts.some(a => a[0] === l)) && alts.length === 13, alts.length + ' alternates');
+/* 18 Dec 2026, the owner's decision: the site offers Arabic and English. An hreflang set that offers
+   ten more would advertise pages it cannot stand behind. */
+const LANGS = ['en', 'ar'];
+ok('there is an alternate for every language the site offers', LANGS.every(l => alts.some(a => a[0] === l)) && alts.length === 3, alts.length + ' alternates');
+ok('no alternate offers a language the site does not have', alts.every(a => LANGS.indexOf(a[0]) >= 0 || a[0] === 'x-default'), alts.map(a => a[0]).join(','));
 ok('each alternate points at a real address on our domain', alts.every(a => a[1].startsWith('https://pharmandi.com/')), alts[1] ? alts[1][1] : '');
 ok('x-default points at the plain address', alts.some(a => a[0] === 'x-default' && a[1] === 'https://pharmandi.com/'));
 
 await ev("localStorage.setItem('pm_lang', JSON.stringify('en'))");
 await send('Page.navigate', { url: U('?lang=fr') }); await sl(3500);
 const fr = JSON.parse(await ev("JSON.stringify({lang:LANG, canonical:(document.querySelector('link[rel=canonical]')||{}).href, og:(document.querySelector('meta[property=\\\"og:url\\\"]')||{}).content, title:document.title, search:location.search})"));
-ok('?lang=fr opens the page in French', fr.lang === 'fr', JSON.stringify(fr.lang));
-ok('the address, canonical and og:url all say French', fr.canonical === 'https://pharmandi.com/?lang=fr' && fr.og === 'https://pharmandi.com/?lang=fr' && fr.search === '?lang=fr', fr.canonical);
-ok('the page is really in French', /March|Aucune|Pharmandi/.test(fr.title) && fr.lang === 'fr', fr.title);
+ok('?lang=fr falls back to English', fr.lang === 'en', JSON.stringify(fr.lang));
+ok('and its canonical and og:url say English', fr.canonical === 'https://pharmandi.com/' && fr.og === 'https://pharmandi.com/', fr.canonical);
 
 await send('Page.navigate', { url: U('?lang=ar') }); await sl(3000);
 ok('?lang=ar beats a remembered English', (await ev('LANG')) === 'ar', String(await ev('LANG')));
 ok('and Arabic sets the direction', (await ev("document.documentElement.dir")) === 'rtl');
 
+/* 18 Dec 2026: German is not offered any more, so choosing it must not switch the page. */
 await ev("pmChooseLang('de')"); await sl(900);
-ok('switching to German puts it in the address', (await ev('location.search')) === '?lang=de', String(await ev('location.search')));
+ok('choosing a language the site does not offer changes nothing', (await ev('LANG')) === 'ar' && (await ev('location.search')) === '?lang=ar', String(await ev('location.search')));
 await ev("pmChooseLang('en')"); await sl(900);
 ok('switching back to English cleans the address', (await ev('location.search')) === '' && (await ev("(document.querySelector('link[rel=canonical]')||{}).href")) === 'https://pharmandi.com/', String(await ev('location.search')));
 
 await send('Page.navigate', { url: U('?lang=ja') }); await sl(3500);
 const ja = JSON.parse(await ev("JSON.stringify({lang:LANG, pack:!!window.PM_LANG_PACK, text:t('reqs_empty').slice(0,20)})"));
-ok('a language that needs the dictionary loads it from a URL too', ja.lang === 'ja' && ja.pack === true && /[\u3040-\u30FF\u4E00-\u9FFF]/.test(ja.text), JSON.stringify(ja));
+ok('?lang=ja falls back to English too', ja.lang === 'en' && ja.pack === false, JSON.stringify(ja));
 
 // the hash routes a shared link may already carry still work, with a language on them
 for (const h of ['#signin', '#verified', '#marketplace']) {

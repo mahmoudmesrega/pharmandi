@@ -16,7 +16,7 @@
  "founded": "1976",
  "sector_en": "Pharmaceutical manufacturing",
  "sector_ar": "تصنيع الأدوية",
- "about_en": "For 50 years, Sothema has been durably strengthening access to health by developing innovative and accessible health solutions, while supporting industrial capacity and the resilience of health systems in the regions where it operates.\n\nLicensed medicine production is Sothema's main activity. With a portfolio of 50 international licensors, Sothema locally manufactures innovative and essential medicines.\n\nInnovation remains our main driver, not only an industrial or economic issue, but a citizen commitment (Lamia Tazi, CEO of Groupe Sothema). The group holds a stake in the European start-up Ziwig since 2022 and works with ASD (Advanced Scientific Developments), a biopharmacy and biotechnology research centre based in Bouskoura.",
+ "about_en": "For 50 years, Sothema has been steadily widening access to healthcare by developing innovative and accessible health solutions, while supporting industrial capacity and the resilience of health systems in the regions where it operates.\n\nLicensed medicine production is Sothema's main activity. With a portfolio of 50 international licensors, Sothema locally manufactures innovative and essential medicines.\n\nInnovation remains our main driver, not only an industrial or economic matter but a commitment to society (Lamia Tazi, CEO of Groupe Sothema). The group holds a stake in the European start-up Ziwig since 2022 and works with ASD (Advanced Scientific Developments), a biopharmacy and biotechnology research centre based in Bouskoura.",
  "about_ar": [
   "على مدى 50 عامًا، عظّمت سوثيما وصول الناس إلى الصحة بشكل مستدام بتطوير حلول صحية مبتكرة ومتاحة، مع دعم الطاقة الصناعية ومرونة النظم الصحية في المناطق التي تعمل فيها.\n\nإنتاج الأدوية المرخّصة هو النشاط الرئيسي لسوثيما. وبمحفظة تضم 50 مرخِّصًا دوليًا، تصنّع سوثيما محليًا أدوية مبتكرة وأساسية.\n\nالابتكار يبقى محرّكنا الأساسي، وهو ليس مسألة صناعية أو اقتصادية فقط، بل التزام مواطن (لاميا تازي، الرئيسة التنفيذية لمجموعة سوثيما). وتملك المجموعة حصة في الشركة الناشئة الأوروبية Ziwig منذ 2022، وتعمل مع ASD، وهو مركز أبحاث في الصيدلة الحيوية والتكنولوجيا الحيوية مقره بوسكورة."
  ],
@@ -40,7 +40,7 @@
  },
  "sources": [
   {
-   "label_en": "one_line_en, about_en",
+   "label_en": "One-line description and About",
    "url": "https://www.sothema.ma"
   },
   {
@@ -48,11 +48,11 @@
    "url": "https://www.sothema.ma"
   },
   {
-   "label_en": "products_text, sector_en",
+   "label_en": "Products and sector",
    "url": "https://www.sothema.ma"
   },
   {
-   "label_en": "contact.address_en, contact.phone, contact.email, city_en, country_en",
+   "label_en": "Address, phone, email, city and country",
    "url": "https://www.sothema.ma"
   }
  ],

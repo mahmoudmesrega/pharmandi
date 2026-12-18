@@ -6,7 +6,7 @@
 // The renderer is Python, so this step runs it; porting it would mean two renderers to keep in step.
 //
 // A block with no sourced data is left out by the template itself. Nothing here fills a gap.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -29,6 +29,23 @@ const LOGO_SURFACE = existsSync(SURFACE_PATH) ? JSON.parse(readFileSync(SURFACE_
    all and the page falls back to the company's initials, which is honest. */
 const BAD_LOGO = /facebook|twitter|linkedin|instagram|youtube|whatsapp|tiktok|telegram|pinterest|favicon|apple-touch-icon|apple-icon|shareimage|og-image|sprite/i;
 
+/* 18 Dec 2026: a logo file can be the wrong company's mark even when the mirror was faithful - the
+   company's own site served a partner's or a product's logo in its header. Each entry below was read off
+   the shipped image, not guessed from a URL, and the page falls back to the company's initials.
+   aug-pharma: the file reads BIOPLAX LIMITED. romaco: the file is romaco.com's header image, which is the
+   Truking mark (Truking owns Romaco). alfasiqma: the file is the ENTEROLACTIS product logo.
+   aurobindo-pharma: the file is CuraTeQ, Aurobindo's biosimilars arm, not the company mark.
+   ima-iberica: the file is the IMA SAFE line logo. shanghai-pharmaceuticals-sph: the file is a collage of
+   brand logos, not the company's mark. */
+const REJECTED_LOGO = {
+  'aug-pharma': 'file reads BIOPLAX LIMITED',
+  'romaco': 'file is the Truking mark',
+  'alfasigma': 'file is the ENTEROLACTIS product logo',
+  'aurobindo-pharma': 'file is CuraTeQ, not the company mark',
+  'ima-iberica': 'file is the IMA SAFE line logo',
+  'shanghai-pharmaceuticals-sph': 'file is a collage of brand logos',
+};
+
 function pageRecord(rec, bright, manifest, shipped) {
   // The mirrored assets are listed in site/companies/manifest.json, which is what the cards draw from.
   // A record may also carry its own assets block; the manifest wins because it is the file the site
@@ -37,7 +54,8 @@ function pageRecord(rec, bright, manifest, shipped) {
   const a = { logo: m.logo || (rec.assets || {}).logo, photo: m.photo || (rec.assets || {}).photo };
   const out = { ...rec };
   const logoSrc = (a.logo && (a.logo.src || '')) + ' ' + (a.logo && (a.logo.file || ''));
-  out.logo = (a.logo && a.logo.file && !BAD_LOGO.test(logoSrc)) ? '/' + a.logo.file : '';
+  out.logo = (a.logo && a.logo.file && !BAD_LOGO.test(logoSrc) && !REJECTED_LOGO[rec.slug])
+    ? '/' + a.logo.file : '';
   /* 17 Dec 2026: the tile surface is decided from the logo file's own pixels, not from a hand flag.
      company-pages/assets-logo-surface.json holds, per shipped logo, the mean luminance of its artwork and
      the surface that suits it: light artwork (mean above 0.7, no baked background) goes on the dark tile,
@@ -102,7 +120,9 @@ export async function buildCompanyPages(root, outDir) {
   const shipped = new Set(existsSync(companiesDir)
     ? readdirSync(companiesDir).map((x) => 'companies/' + x)
     : []);
-  const work = join(tmpdir(), 'pharmandi-company-pages-' + process.pid);
+  // 18 Dec 2026 (CodeQL insecure-temporary-file): mkdtemp makes a unique directory with mode 0700,
+  // where a name built from the pid could be predicted and pre-created by another process.
+  const work = mkdtempSync(join(tmpdir(), 'pharmandi-company-pages-'));
   const recTmp = join(work, 'records');
   const outTmp = join(work, 'pages');
   rmSync(work, { recursive: true, force: true });

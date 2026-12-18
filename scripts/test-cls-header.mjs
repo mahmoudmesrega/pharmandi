@@ -9,18 +9,19 @@
  *
  * This test fails if either comes back. It needs a built site (dist) and a headless Chrome.
  *
- *   node scripts/test-cls-header.mjs                 # against artifacts/gh-pages
+ *   node scripts/test-cls-header.mjs                 # against dist/, the build of this tree
  *   PM_SITE_DIR=/tmp/dist-before node scripts/test-cls-header.mjs
  */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { extname, join, resolve } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
+import { confinePath } from './lib/confine-path.mjs';
 
 // The page the site actually serves. dist/ is not in the repository, so defaulting to it made a
 // fresh clone serve nothing.
-const DIR = resolve(process.env.PM_SITE_DIR || 'artifacts/gh-pages');
+const DIR = confinePath(process.env.PM_SITE_DIR, 'dist');
 const PORT = Number(process.env.PM_CLS_PORT || 8231);
 const DEBUG_PORT = Number(process.env.PM_CLS_DEBUG_PORT || 9561);
 const CLS_LIMIT = 0.1;
@@ -46,7 +47,11 @@ const srv = createServer(async (q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]);
   if (p === '/') p = '/index.html';
   try {
-    const b = await readFile(join(DIR, p));
+    // 18 Dec 2026 (CodeQL js/path-injection): the request path is resolved against the site root and must stay
+    // inside it. A '..' segment, encoded or not, is refused before anything is read.
+    const target = resolve(DIR, '.' + p);
+    if (target !== DIR && !target.startsWith(DIR + sep)) { r.writeHead(403); r.end('forbidden'); return; }
+    const b = await readFile(target);
     r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     r.end(b);
   } catch { r.writeHead(404); r.end('not found'); }

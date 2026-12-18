@@ -11,8 +11,8 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { readFile as rf } from 'node:fs/promises';
-import { extname, join } from 'node:path';
-import { execSync } from 'node:child_process';
+import { extname, join, resolve, sep } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
 const before = process.argv.includes('--before');
@@ -23,12 +23,17 @@ const PORT = 8195, DBG = 9515;
 let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php1-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  // 18 Dec 2026 (CodeQL js/indirect-command-line-injection): the revision comes from argv, so it is checked
+  // against the shape of a revision and passed as an argument array - no shell, nothing to interpolate.
+  if (!/^[A-Za-z0-9._~^@{}\-]+$/.test(rev) || rev.startsWith('-')) throw new Error('unexpected --rev value: ' + rev);
+  writeFileSync(join(DIR, 'index.html'), execFileSync('git', ['show', `${rev}:site/index.html`], { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = createServer(async (q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html';
-  try { const b = await rf(join(DIR, p)); r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); return; } catch { }
+      const target = resolve(DIR, '.' + p);
+    if (target !== DIR && !target.startsWith(DIR + sep)) { r.writeHead(403); r.end('forbidden'); return; }
+    try { const b = await rf(target); r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); return; } catch { }
   r.writeHead(404); r.end('not found');
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
@@ -38,13 +43,14 @@ await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
-let id = 0; const pend = {}; let reqs = [];
+let id = 0; const pend = new Map(); let reqs = [];
 ws.onmessage = e => {
   const m = JSON.parse(e.data);
-  if (m.id && pend[m.id]) { pend[m.id](m.result); delete pend[m.id]; return; }
+  const k = Number(m && m.id);
+  if (Number.isInteger(k) && pend.has(k)) { pend.get(k)(m.result); pend.delete(k); return; }
   if (m.method === 'Network.requestWillBeSent' && /pack\.js/.test(m.params.request.url)) reqs.push(m.params.request.url.split('/').pop());
 };
-const send = (m, p = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+const send = (m, p = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
 const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r && r.exceptionDetails) return 'EXC:' + String((r.exceptionDetails.exception || {}).description || '').slice(0, 300); return r.result && r.result.value; };
 await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
 const URL = `http://127.0.0.1:${PORT}/index.html`;
@@ -74,20 +80,20 @@ if (before) {
 reqs = [];
 await ev("document.querySelector('#lang-dd .comp-dd-btn').click()");
 await sl(150);
-await ev("document.querySelector('#lang-dd [data-lang=\\\"fr\\\"]').click()");
+await ev("document.querySelector('#lang-dd [data-lang=\\\"ar\\\"]').click()");
 const mid = JSON.parse(await ev("JSON.stringify({lang:LANG, bodyLen:document.body.innerText.length, head:document.body.innerText.slice(0,40).replace(/\\s+/g,' ')})"));
 ok('the page is not blank during the switch', mid.bodyLen > 500, 'bodyLen=' + mid.bodyLen);
-const gotFr = await waitFor("LANG==='fr' && !!(I18N.fr&&I18N.fr.reqs_empty) && document.body.innerText.length>200");
-ok('French renders after the dictionary lands', gotFr === true);
-ok('the dictionary came from lang/pack.js', before ? reqs.length === 0 : reqs.length === 1, 'pack requests=' + reqs.length);
-ok('the choice is remembered', (await ev("localStorage.getItem('pm_lang')")) === '"fr"');
+const gotAr = await waitFor("LANG==='ar' && !!(I18N.ar&&I18N.ar.reqs_empty) && document.body.innerText.length>200");
+ok('Arabic renders with no dictionary to wait for', gotAr === true);
+ok('no dictionary file is requested', reqs.length === 0, 'pack requests=' + reqs.length);
+ok('the choice is remembered', (await ev("localStorage.getItem('pm_lang')")) === '"ar"');
 
 // ---------- 3. a returning French visitor ----------
 await send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__at=[];document.addEventListener('DOMContentLoaded',function(){window.__at.push({when:'DOMContentLoaded',lang:LANG,docLang:document.documentElement.lang,packInPlace:!!(window.I18N&&I18N.fr&&I18N.fr.reqs_empty)});});" });
 await send('Page.reload'); await sl(3500);
 const back = JSON.parse(await ev("JSON.stringify(window.__at[0]||{})"));
-ok('a returning visitor renders in the remembered language', back.lang === 'fr' && back.docLang === 'fr', JSON.stringify(back));
-ok('the dictionary is in place before the page script renders', back.packInPlace === true);
+ok('a returning visitor renders in the remembered language', back.lang === 'ar' && back.docLang === 'ar', JSON.stringify(back));
+ok('and it needs no dictionary file at all', back.packInPlace === false);
 
 // ---------- 4. Arabic switches with no fetch, and every one of the eight renders ----------
 reqs = [];
@@ -96,21 +102,20 @@ const ar = JSON.parse(await ev("JSON.stringify({lang:LANG, dir:document.document
 ok('Arabic switches with no dictionary fetch', reqs.length === 0 && ar.lang === 'ar' && ar.dir === 'rtl' && ar.stored === '"ar"', JSON.stringify(ar));
 ok('Arabic is translated', /[\u0600-\u06FF]/.test(ar.txt), ar.txt.slice(0, 30));
 
+/* 18 Dec 2026: the eight machine dictionaries are gone with the pack. A language the site does not
+   offer cannot be selected, and selecting it fetches nothing. */
 const en = 'No requests yet. Add items to your cart and tap Request a quote.';
-for (const c of ['zh', 'hi', 'fr', 'es', 'tr', 'ko', 'ja', 'ru']) {
-  await ev(`pmChooseLang('${c}')`); await sl(700);
-  const r = JSON.parse(await ev(`JSON.stringify({lang:LANG, tr:t('reqs_empty')!==${JSON.stringify(en)}, bodyLen:document.body.innerText.length, els:document.body.querySelectorAll('*').length})`));
-  ok(`${c} renders translated text`, r.lang === c && r.tr === true && r.bodyLen > 200 && r.els > 5000, 'bodyLen=' + r.bodyLen + ' els=' + r.els);
-}
+const beforePick = await ev('LANG');
+await ev(`pmChooseLang('fr')`); await sl(700);
+const frPick = JSON.parse(await ev(`JSON.stringify({lang:LANG, txt:t('reqs_empty')})`));
+ok('a language the site does not offer cannot be chosen', frPick.lang === beforePick && frPick.txt !== en, frPick.lang);
+ok('and choosing it fetches no dictionary', reqs.length === 0, 'requests=' + reqs.length);
 
-// ---------- 5. the dictionary file itself ----------
+// ---------- 5. the dictionary file is gone ----------
 if (!before) {
-  const src = readFileSync('/tmp/rep/site/lang/pack.js', 'utf8');
-  const stub = {}; (new Function('window', src))(stub);
-  for (const c of ['zh', 'hi', 'fr', 'es', 'tr', 'ko', 'ja', 'ru']) {
-    const keys = Object.keys((stub.PM_LANG_PACK || {})[c] || {}).length;
-    ok(`lang/pack.js carries all 468 ${c} keys`, keys === 468, keys + ' keys');
-  }
+  let gone = true;
+  try { readFileSync(join(DIR, 'lang/pack.js')); gone = false; } catch (e) { }
+  ok('lang/pack.js is not shipped any more', gone);
 }
 
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

@@ -63,11 +63,7 @@
  "_tier": "page-worth",
  "_has_contact": true,
  "assets": {
-  "logo": {
-   "file": "companies/hosokawa-alpine-logo.svg",
-   "src": "https://www.hosokawa-alpine.com/_assets/534015e3ac8713bf89d9847ba03472b5/Images/Frontend/Logo/logo.svg",
-   "fmt": "svg"
-  },
+  "logo": null,
   "note": "Mirrored from the company's own site on 16 Dec 2026 and served from companies/. src is the URL it came from."
  },
  "products_text_ar": "ماكينات وأنظمة لمعالجة المساحيق والحبيبات والمواد السائبة؛ وأنظمة لإنتاج ومعالجة الأفلام المنفوخة؛ وطحن لحساب الغير؛ وماكينات متاحة للإيجار أو مستعملة."

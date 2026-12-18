@@ -29,8 +29,10 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
   // the company the owner approved for OWNER, carrying the gold seal
   await setDoc(doc(db, 'companies', 'yellow-co'), { name: 'Yellow Co', badge: 'yellow', approvedUid: OWNER, approvedBy: 'owner@pharmandi.com' });
+  await setDoc(doc(db, 'companyOwners', 'yellow-co'), { approvedUid: OWNER, approvedBy: 'owner@pharmandi.com'  });
   // a company with a blue seal, so "sealed" is not enough on its own
   await setDoc(doc(db, 'companies', 'blue-co'), { name: 'Blue Co', badge: 'blue', approvedUid: ATTACKER });
+  await setDoc(doc(db, 'companyOwners', 'blue-co'), { approvedUid: ATTACKER  });
   // one approved CV, public half and private half
   await setDoc(doc(db, 'cvs', 'cv1'), { applicantUid: 'uid-candidate', status: 'approved', cvName: 'cv.pdf' });
   await setDoc(doc(db, 'cvs_private', 'cv1'), { applicantUid: 'uid-candidate', email: 'cand@example.com', phone: '0100' });

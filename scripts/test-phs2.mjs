@@ -18,8 +18,9 @@ if (d) {
   ok('it invents no address, phone, hours, rating or social profile', invented.length === 0, invented.join(',') || 'none');
   const site = (d['@graph'] || []).find(n => n['@type'] === 'WebSite');
   const langs = site.inLanguage || [];
-  const uiLangs = ['en', 'ar', 'de', 'it', 'zh', 'hi', 'fr', 'es', 'tr', 'ko', 'ja', 'ru'];
-  ok('it names the twelve languages the site actually offers', uiLangs.every(l => langs.includes(l)) && langs.length === uiLangs.length, langs.join(','));
+  /* 18 Dec 2026: two languages, so the structured data names two. */
+  const uiLangs = ['en', 'ar'];
+  ok('it names exactly the two languages the site offers', uiLangs.every(l => langs.includes(l)) && langs.length === uiLangs.length, langs.join(','));
   const org = (d['@graph'] || []).find(n => n['@type'] === 'Organization');
   ok('the organisation points at the site it is on', org.url === 'https://pharmandi.com/', org.url);
   ok('the site names the organisation as its publisher', site.publisher && site.publisher['@id'] === org['@id'], JSON.stringify(site.publisher || {}));
