@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /preview/
-
-Sitemap: https://pharmandi.com/sitemap.xml

@@ -9,7 +9,7 @@
  *
  * This test fails if either comes back. It needs a built site (dist) and a headless Chrome.
  *
- *   node scripts/test-cls-header.mjs                 # against artifacts/gh-pages
+ *   node scripts/test-cls-header.mjs                 # against dist/, the build of this tree
  *   PM_SITE_DIR=/tmp/dist-before node scripts/test-cls-header.mjs
  */
 import { spawn } from 'node:child_process';
@@ -20,7 +20,7 @@ import { extname, join, resolve } from 'node:path';
 
 // The page the site actually serves. dist/ is not in the repository, so defaulting to it made a
 // fresh clone serve nothing.
-const DIR = resolve(process.env.PM_SITE_DIR || 'artifacts/gh-pages');
+const DIR = resolve(process.env.PM_SITE_DIR || 'dist'); // FE-13: the build of this tree, not a stale snapshot
 const PORT = Number(process.env.PM_CLS_PORT || 8231);
 const DEBUG_PORT = Number(process.env.PM_CLS_DEBUG_PORT || 9561);
 const CLS_LIMIT = 0.1;
