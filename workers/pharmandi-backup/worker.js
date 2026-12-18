@@ -9,10 +9,32 @@
 // operation that changes the bucket is written to an append-only ops log under ops/YYYY-MM-DD/.
 const JWK_URL = (iss) => `https://www.googleapis.com/service_accounts/v1/jwk/${encodeURIComponent(iss)}`;
 const SA_RE = /^[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com$/;
+/* 18 Dec 2026, audit CRITICAL: the Google path verified the signature against the JWKS of whatever
+   issuer the token named, and the only identity test was the shape of the address. Anybody holding
+   any Google service-account key could sign a token with their own service account as issuer, put
+   this Worker's origin in aud, and the Worker would fetch that account's public keys, verify the
+   signature, and hand over the bucket: every nightly dump, cvs_private included, plus the ops log.
+   The identity is now pinned to the accounts that actually run this pipeline, and the issuer and the
+   subject must agree. ALLOWED_SA_EMAILS overrides the list; there is no wildcard and no regex. */
+const DEFAULT_ALLOWED_SA = [
+  'pharmandi-backup-reader@pharmandi.iam.gserviceaccount.com',
+  'pharmandi-restore-writer@pharmandi.iam.gserviceaccount.com',
+];
+const allowedServiceAccounts = (env) => {
+  const raw = String((env && env.ALLOWED_SA_EMAILS) || '');
+  const list = raw ? raw.split(',') : DEFAULT_ALLOWED_SA;
+  return list.map((x) => x.trim().toLowerCase()).filter(Boolean);
+};
 // GitHub Actions can prove who it is with its own OIDC token, so the backup job needs no key at all.
 const GH_ISSUER = 'https://token.actions.githubusercontent.com';
 const GH_JWKS = 'https://token.actions.githubusercontent.com/.well-known/jwks';
 const GH_REPO = 'mahmoudmesrega/pharmandi';
+/* 18 Dec 2026, same finding: the repository was the only claim checked. The scheduled job runs from
+   main and only the two workflow files may call this Worker, so the ref and the event are pinned too.
+   A dispatch from a branch is refused now: run it from main. */
+const GH_REF = 'refs/heads/main';
+const GH_EVENTS = ['schedule', 'workflow_dispatch'];
+const GH_WORKFLOW_PREFIX = 'mahmoudmesrega/pharmandi/.github/workflows/';
 const keyCache = new Map();
 
 function b64uToBytes(s) {
@@ -22,10 +44,10 @@ function b64uToBytes(s) {
   return out;
 }
 
-async function keysFor(jwksUrl) {
+async function keysFor(jwksUrl, fetchImpl = fetch) {
   const hit = keyCache.get(jwksUrl);
   if (hit && Date.now() - hit.at < 6 * 3600e3) return hit.keys;
-  const res = await fetch(jwksUrl);
+  const res = await fetchImpl(jwksUrl);
   if (!res.ok) throw new Error(`jwks ${res.status}`);
   const body = await res.json();
   const keys = (body.keys || []).filter((k) => k && k.kty === 'RSA' && k.n && k.e);
@@ -34,7 +56,7 @@ async function keysFor(jwksUrl) {
 }
 
 // Verifies a JWT signed by the service account's private key. Returns the payload or null.
-export async function verifyGoogleJwt(jwt, expectedAud, now = Date.now()) {
+export async function verifyGoogleJwt(jwt, expectedAud, now = Date.now(), allowedSa = DEFAULT_ALLOWED_SA, fetchImpl = fetch) {
   const parts = String(jwt || '').split('.');
   if (parts.length !== 3) return null;
   const [h, p, s] = parts;
@@ -48,10 +70,26 @@ export async function verifyGoogleJwt(jwt, expectedAud, now = Date.now()) {
   }
   if (!header || header.alg !== 'RS256') return null;
   if (!payload || typeof payload.iss !== 'string') return null;
-  const isGoogle = SA_RE.test(payload.iss);
-  const isGithub = payload.iss === GH_ISSUER;
+  const iss = String(payload.iss);
+  const sub = String(payload.sub || '');
+  const isGoogle = SA_RE.test(iss);
+  const isGithub = iss === GH_ISSUER;
   if (!isGoogle && !isGithub) return null;
   if (payload.aud !== expectedAud) return null;
+  /* the identity, not the shape of the address: an exact service account we run, with the subject
+     agreeing with it, or a GitHub job of ours on main */
+  if (isGoogle) {
+    const sa = iss.toLowerCase();
+    if (sub.toLowerCase() !== sa) return null;
+    if (!allowedSa.map((x) => x.toLowerCase()).includes(sa)) return null;
+  }
+  if (isGithub) {
+    if (payload.repository !== GH_REPO) return null;
+    if (payload.ref !== GH_REF) return null;
+    if (!GH_EVENTS.includes(String(payload.event_name || ''))) return null;
+    const jobWorkflow = String(payload.job_workflow_ref || '');
+    if (jobWorkflow && !jobWorkflow.startsWith(GH_WORKFLOW_PREFIX)) return null;
+  }
   const exp = Number(payload.exp || 0) * 1000;
   if (!exp || exp < now - 60000) return null;
   const iat = Number(payload.iat || 0) * 1000;
@@ -59,7 +97,7 @@ export async function verifyGoogleJwt(jwt, expectedAud, now = Date.now()) {
 
   let keys;
   try {
-    keys = await keysFor(isGoogle ? JWK_URL(payload.iss) : GH_JWKS);
+    keys = await keysFor(isGoogle ? JWK_URL(iss) : GH_JWKS, fetchImpl);
   } catch {
     return null;
   }
@@ -76,7 +114,6 @@ export async function verifyGoogleJwt(jwt, expectedAud, now = Date.now()) {
         ['verify'],
       );
       if (await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, sig, data)) {
-        if (isGithub && payload.repository !== GH_REPO) return null;
         return payload;
       }
     } catch {
@@ -86,13 +123,27 @@ export async function verifyGoogleJwt(jwt, expectedAud, now = Date.now()) {
   return null;
 }
 
+// The issuer a rejected token names, decoded and NOT verified: for the log only, never for a decision.
+function claimedIssuer(request) {
+  try {
+    const auth = request.headers.get('authorization') || '';
+    const token = auth.slice('Bearer '.length).trim();
+    const part = token.split('.')[1];
+    if (!part) return null;
+    const payload = JSON.parse(new TextDecoder().decode(b64uToBytes(part)));
+    return String(payload.iss || '').slice(0, 120) || null;
+  } catch {
+    return null;
+  }
+}
+
 // Returns who the caller proved it is, or null. There is no other way in.
 async function authorize(request, env) {
   const auth = request.headers.get('authorization') || '';
   if (!auth.startsWith('Bearer ')) return null;
   const token = auth.slice('Bearer '.length).trim();
   if (!token.includes('.')) return null;
-  const payload = await verifyGoogleJwt(token, new URL(request.url).origin);
+  const payload = await verifyGoogleJwt(token, new URL(request.url).origin, Date.now(), allowedServiceAccounts(env));
   if (!payload) return null;
   return {
     iss: String(payload.iss || '').slice(0, 120),
@@ -132,7 +183,9 @@ export default {
     const url = new URL(request.url);
     const actor = await authorize(request, env);
     if (!actor) {
-      await logOp(env, { op: 'auth-failed', method: request.method, path: url.pathname });
+      /* 18 Dec 2026: the refusal records who it claimed to be, unverified and clearly labelled, so a
+         stranger's attempt is visible in the ops log instead of only a count of 401s. */
+      await logOp(env, { op: 'auth-failed', method: request.method, path: url.pathname, claimed_iss: claimedIssuer(request) });
       return new Response('unauthorized', { status: 401 });
     }
     const prefix = 'firestore/';
