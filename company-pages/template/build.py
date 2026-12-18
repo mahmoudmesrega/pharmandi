@@ -775,9 +775,23 @@ def footer(d):
       return sNorm(c.a).indexOf(q)>-1 || sNorm(c.e).indexOf(q)>-1 || sNorm(c.s).indexOf(q)>-1;
     }}).slice(0,7);
     if(hits.length){{
-      sr.innerHTML=hits.map(function(c){{
-        return '<a href="/co/'+c.s+'.html"><span class="tag">'+(L==='ar'?'شركة':'Company')+'</span>'+(L==='ar'?c.a:c.e)+'</a>';
-      }}).join('');
+      /* 18 Dec 2026: a result is built as elements, not as an HTML string. A company name is text on the
+         page and never markup, and the link can only point at this site's own company pages: the slug has
+         to look like a slug before it becomes an address. */
+      sr.innerHTML='';
+      hits.forEach(function(c){{
+        var slug=String(c.s||'');
+        if(!/^[a-z0-9][a-z0-9-]*$/.test(slug)) return;
+        var a=document.createElement('a');
+        a.href='/co/'+slug+'.html';
+        var tag=document.createElement('span');
+        tag.className='tag';
+        tag.textContent=(L==='ar'?'شركة':'Company');
+        a.appendChild(tag);
+        a.appendChild(document.createTextNode(String((L==='ar'?c.a:c.e)||'')));
+        sr.appendChild(a);
+      }});
+      if(!sr.firstChild) sr.innerHTML='<div class="no-hit">'+(L==='ar'?'لا نتائج':'No results')+'</div>';
     }} else {{
       sr.innerHTML='<div class="no-hit">'+(L==='ar'?'لا نتائج':'No results')+'</div>';
     }}
