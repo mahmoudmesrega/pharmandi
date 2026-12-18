@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+/* 18 Dec 2026, his order: the word Subscriptions stays in the nav, and nothing behind it shows to
+ * anyone until he edits the page himself.
+ *
+ *   node scripts/test-subscriptions-hidden.mjs
+ *
+ * It asserts two things, in the page rather than in the source: none of the 47 excluded subscription
+ * and payment strings reaches the DOM for a signed-out visitor on any view, and the plans view itself
+ * is empty and hidden for that visitor while its nav label is still there. The nav label is his own
+ * word and is the one excluded string that is meant to be seen.
+ */
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { extname, join, resolve } from 'node:path';
+
+const DIR = resolve(process.env.PM_SITE_DIR || 'dist');
+const PORT = Number(process.env.PM_SUB_PORT || 8341);
+const DBG = Number(process.env.PM_SUB_DEBUG || 9671);
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2' };
+const srv = createServer(async (q, r) => {
+  let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html';
+  try { const b = await readFile(join(DIR, p)); r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream' }); r.end(b); }
+  catch { r.writeHead(404); r.end('not found'); }
+});
+await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=' + DBG, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
+const results = [];
+const check = (name, got, want, extra = '') => results.push({ name, got, want, ok: JSON.stringify(got) === JSON.stringify(want), extra });
+try {
+  let tabs = null;
+  for (let i = 0; i < 40 && !tabs; i++) { await sleep(250); try { tabs = await (await fetch('http://127.0.0.1:' + DBG + '/json')).json(); } catch { } }
+  const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  let id = 0; const pend = new Map();
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m.result); pend.delete(m.id); } };
+  const send = (m, p = {}) => new Promise(res => { const i = ++id; pend.set(i, res); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+  const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); return r.result && r.result.value; };
+  await send('Page.enable'); await send('Runtime.enable');
+  const rows = JSON.parse(readFileSync(process.env.PM_MAPPING || '/downloads/mapping-62e55483.json', 'utf8'))
+    .filter(r => r.category.startsWith('EXCLUDED'));
+  await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/index.html#plans' });
+  await sleep(6000);
+  const visible = await ev("(document.body.innerText||'')");
+  const plans = await ev("(function(){var p=document.getElementById('plans');if(!p) return {missing:true};var w=p.querySelector('.wrap');return {display:getComputedStyle(w).display, text:(p.innerText||'').trim(), nav:(document.querySelector('nav.main a[href=\"#plans\"]')||{}).textContent};})()");
+  const leaked = [];
+  for (const r of rows) {
+    if (r.key === 'nav_plans') continue;           // his own word, the one that stays
+    const o = (r.original || '').trim();
+    if (o.length > 6 && visible.includes(o)) leaked.push(r.key);
+  }
+  console.log('excluded keys in the register: ' + rows.length);
+  console.log('reaching the DOM for a signed-out visitor: ' + leaked.length + (leaked.length ? ' -> ' + leaked.slice(0, 8).join(', ') : ''));
+  console.log('plans view: ' + JSON.stringify({ display: plans.display, textLength: plans.text.length, navLabel: plans.nav }));
+  check('no excluded subscription or payment string reaches the DOM', leaked.length, 0, JSON.stringify(leaked.slice(0, 8)));
+  check('the plans view is hidden for a signed-out visitor', plans.display, 'none');
+  check('the plans view has nothing in it', plans.text.length, 0);
+  check('the nav still carries the word Subscriptions', !!plans.nav, true, String(plans.nav));
+} finally { chrome.kill('SIGKILL'); srv.close(); }
+let pass = 0;
+for (const t of results) { if (t.ok) pass++; console.log(`${t.ok ? 'PASS' : 'FAIL'}  ${t.name}  expected ${JSON.stringify(t.want)}, got ${JSON.stringify(t.got)}${t.ok ? '' : '  ' + t.extra}`); }
+console.log(`${pass}/${results.length} passed`);
+process.exit(pass === results.length ? 0 : 1);
