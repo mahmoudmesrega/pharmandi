@@ -514,7 +514,9 @@ service cloud.firestore {
           && d.ts == request.time;
       }
       allow read: if isSelf(resource.data.requesterUid) || isAdmin();
-      allow create: if verifiedUser() && okPlan(request.resource.data)
+      /* 18 Dec 2026, audit SEC-05: suspension was not checked here, so a suspended company could still
+         file a plan request. */
+      allow create: if verifiedUser() && notSuspended() && okPlan(request.resource.data)
         && dayIncOk('planDay', 3, request.resource.data);
       allow update, delete: if isAdmin();
     }
@@ -834,14 +836,16 @@ service cloud.firestore {
       // 16 Dec 2026: the three claim fields join the self key lists, and okClaim pins them. Nothing
       // that was admin-only before is admitted here: listed, plan, verified and the /companies seal
       // are still refused for the card's own owner.
-      allow create: if isSelf(uid)
+      /* 18 Dec 2026, audit SEC-05: a suspended company could still rewrite the public half of its card -
+         name, city, website, logo, and its claim - while every other write path already refused it. */
+      allow create: if isSelf(uid) && notSuspended()
         && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
         && okCard(request.resource.data)
         && okClaim(request.resource.data)
         && (request.resource.data.get('claimCompany', '') == ''
               ? !('dayStart' in request.resource.data)
               : claimDayOk(request.resource.data));
-      allow update: if isSelf(uid)
+      allow update: if isSelf(uid) && notSuspended()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
         && okCard(request.resource.data)
         && okClaimUpdate(request.resource.data, resource.data)
