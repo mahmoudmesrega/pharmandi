@@ -3890,6 +3890,8 @@ var SUPPLIES = [
   {cat:'part', img:'none', ex:1, name:{en:'Punches, dies, screens & hoppers', de:'Stempel, Matrizen, Siebe & Trichter', ar:'بنش ودايز وشاشات وهوبر'}, note:{en:'Press tooling and wear parts, EU / TSM standard, matched to your machine and tablet shape.', de:'Presswerkzeuge und Verschleißteile, EU- / TSM-Standard, passend zu Ihrer Maschine und Tablettenform.', ar:'أدوات المكابس وقطع التآكل، معيار EU / TSM، مطابقة لماكينتك وشكل أقراصك.'}}
 ];
 
+</script>
+<script>
 /* ================= I18N ================= */
 /* PH-P1 (12 Dec 2026): the language a visitor chose is remembered and applied from the first render.
    A code that is not one of the twelve is ignored rather than trusted. */
@@ -4347,6 +4349,8 @@ function renderLangDD(){
 }
 document.addEventListener('click', function(e){ var d=document.getElementById('lang-dd'); if(d && !d.contains(e.target)) d.classList.remove('open'); });
 
+</script>
+<script>
 /* ================= TICKER ================= */
 function renderTicker(){
   /* 11 Dec 2026: this band carried six identical "Coming soon" labels and nothing else, on every
@@ -4678,6 +4682,8 @@ function renderQCDist(){
 (function(){ var c=document.getElementById('qc-chip'); if(c) c.addEventListener('click',function(){ qcDistOpen=!qcDistOpen; renderQCDist(); }); })();
 { var _rq2=renderQC; renderQC=function(){ _rq2.apply(this,arguments); renderQCDist(); }; }
 
+</script>
+<script>
 /* ================= AD APPROVAL SYSTEM (demo, in-memory only) ================= */
 var MY_CLAIM='';           /* the page slug this signed-in account is approved for */
 var verifiedCompanies={};   /* name key -> display name, any tier */
@@ -5990,6 +5996,8 @@ function showMfrCard(key, variant){
   window.scrollTo(0,0);
 }
 renderApis();
+</script>
+<script>
 /* ================= APPROVALS PANEL ================= */
 // The submitted date comes from the ad's own ts: a Firestore timestamp once the backend is on,
 // a millisecond number on a device-only post. A missing or unreadable value prints nothing
@@ -8208,6 +8216,8 @@ function updateJobGate(){
     else { btns[i].setAttribute('title',t('job_seal_need')); btns[i].classList.add('gated'); }
   }
 }
+</script>
+<script>
 /* ================= OWNER (demo) ================= */
 /* PH-40 (12 Dec 2026): the demo passcode is gone. Owner mode now comes only from BE.isAdmin(uid),
    which asks Firestore for admins/{uid}, so nothing in the page can grant it to itself. */
@@ -8676,6 +8686,8 @@ document.addEventListener('click',function(e){
 })();
 (function(){ if(window.PM_FB_CONFIG) return; var ss=lsGet('pm_session',null); if(ss&&ss.email) showAccount({name:ss.name,email:ss.email},false); })();
 
+</script>
+<script>
 /* ================= VIEWS (one section at a time) ================= */
 var VIEWS=['marketplace','production','quality','supplies','companies','jobs','apis','rnd','cvs','news','about','contact','privacy','plans','owner','dash','claimpage'];
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
