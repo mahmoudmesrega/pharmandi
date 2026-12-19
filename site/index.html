@@ -1421,12 +1421,17 @@
 .prod-panel .prod-side .step-label:first-of-type{margin-top:0}
 .prod-panel .prod-side .part-row{margin-bottom:4px}
 .prod-panel .prod-main{min-width:0}
+/* 19 Dec 2026: the list/grid toggle sits with the results it changes, at the top of the results column,
+   in both sections, so Quality and Production carry the same control in the same place. */
+.prod-res-head{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 10px}
+.prod-res-head:empty{display:none}
 /* the controls were sized for a full-width panel; inside a 296px column they have to fit it */
 .prod-panel .prod-side > *, .prod-panel .prod-side .comp-tools, .prod-panel .prod-side .comp-search{min-width:0;max-width:100%}
 .prod-panel .prod-side input[type=search], .prod-panel .prod-side select, .prod-panel .prod-side .comp-dd{width:100%;box-sizing:border-box}
 .prod-panel .prod-side .part-row{flex-wrap:wrap}
 @media (min-width:901px){
   .prod-panel{display:grid;grid-template-columns:296px minmax(0,1fr);gap:20px;align-items:start}
+}
 @media (max-width:900px){
   .prod-panel{display:block}
   .prod-side-wrap{margin-bottom:14px}
@@ -1550,6 +1555,18 @@
   .reg-card.adm:not(.has-logo) h3{padding-right:30px}
 }
 
+/* 19 Dec 2026: the Marketplace column - same shape, no disclosure, chips stacked. */
+.mkt-panel{display:grid;grid-template-columns:296px minmax(0,1fr);gap:20px;align-items:start}
+.mkt-panel .mkt-side{display:block}
+.mkt-panel .mkt-side #mkt-cat{flex-direction:column;align-items:stretch;gap:8px}
+.mkt-panel .mkt-side #mkt-cat .part{justify-content:center;width:100%}
+.mkt-panel .mkt-side #mkt-cat span[style]{display:none}
+@media (max-width:900px){
+  .mkt-panel{display:block}
+  .mkt-panel .mkt-side{margin-bottom:14px}
+  .mkt-panel .mkt-side #mkt-cat{flex-direction:row;flex-wrap:wrap}
+  .mkt-panel .mkt-side #mkt-cat .part{width:auto}
+}
 /* 18 Dec 2026: the Companies search field opens empty, with the search mark inside it. The icon is a
    sibling element, so it flips to the right in Arabic with the writing direction and nothing overlaps. */
 .co-q-wrap{position:relative;display:flex;align-items:center}
@@ -1999,16 +2016,27 @@ html[lang="en"] #co-static .t-ar{display:none}
         </div>
         <button class="btn open-sell" type="button"><span data-i18n="sell_btn">Post a listing</span> +</button>
       </div>
-      <div class="part-row" id="mkt-cat">
-        <button type="button" class="part on" data-cat="all" data-i18n="mkt_cat_all">All</button>
-        <button type="button" class="part" data-cat="machine" data-i18n="mkt_cat_mach">Machines</button>
-        <button type="button" class="part" data-cat="part" data-i18n="mkt_cat_part">Spare parts</button>
-        <span style="width:14px"></span>
-        <button type="button" class="part on" data-mkt="all" data-i18n="mkt_cond_any">Any condition</button>
-        <button type="button" class="part" data-mkt="used" data-i18n="mkt_used">Used</button>
-        <button type="button" class="part" data-mkt="new" data-i18n="mkt_new">New</button>
+      <!-- 19 Dec 2026, his word ("والماركت بليس"): the Marketplace has two filters of its own - a category
+           and a condition - and they move into the same column shape as Production. There is no third group
+           and no heading is invented for them: the chips keep the words they already carry. The column does
+           not fold on a phone, because two short rows of chips do not need a disclosure to hide behind. -->
+      <div class="prod-panel mkt-panel">
+        <aside class="prod-side mkt-side">
+          <div class="part-row" id="mkt-cat">
+            <button type="button" class="part on" data-cat="all" data-i18n="mkt_cat_all">All</button>
+            <button type="button" class="part" data-cat="machine" data-i18n="mkt_cat_mach">Machines</button>
+            <button type="button" class="part" data-cat="part" data-i18n="mkt_cat_part">Spare parts</button>
+            <span style="width:14px"></span>
+            <button type="button" class="part on" data-mkt="all" data-i18n="mkt_cond_any">Any condition</button>
+            <button type="button" class="part" data-mkt="used" data-i18n="mkt_used">Used</button>
+            <button type="button" class="part" data-mkt="new" data-i18n="mkt_new">New</button>
+          </div>
+        </aside>
+        <div class="prod-main">
+          <div class="grid4" id="mkt-grid"></div>
+        </div>
       </div>
-      <div class="grid4" id="mkt-grid"></div>
+      
       <div class="note-box" style="margin-top:18px" data-i18n="mkt_note"><b>Used has its own home:</b> used machines live only here in the Marketplace — with photos, year, running condition and seller location — so buyers find price and condition fast, without digging through the company directory. Used listings marked Example are placeholders, not real machines for sale.</div>
     </div>
   </section>
@@ -2057,6 +2085,7 @@ html[lang="en"] #co-static .t-ar{display:none}
           </aside>
         </details>
         <div class="prod-main">
+          <div class="prod-res-head"></div>
           <div id="proc-list"></div>
         </div>
       </div>
@@ -2073,38 +2102,42 @@ html[lang="en"] #co-static .t-ar{display:none}
         </div>
         <button class="btn open-item" type="button" data-item="quality"><span data-i18n="add_item">Add your item</span> +</button>
       </div>
-      <div class="panel">
-        <div class="steps">
-          <span class="st on" id="qst1"><span class="n">1</span><span data-i18n="step_country">Country</span></span>
-          <span class="arr">›</span>
-          <span class="st" id="qst2"><span class="n">2</span><span data-i18n="qc_step_proc">Test type</span></span>
-          <span class="arr">›</span>
-          <span class="st" id="qst3"><span class="n">3</span><span data-i18n="step_brand">Brand</span></span>
-          <span class="arr">›</span>
-          <span class="st" id="qst4"><span class="n">4</span><span data-i18n="step_model">Model &amp; part</span></span>
+      <div class="panel prod-panel">
+        <!-- 19 Dec 2026, his word ("خليها فى الكوالتي كمان"): the Quality page gets the same sidebar as Production -
+             filters in one column, results beside it, folded into a disclosure on a phone. Same shape, no new design. -->
+        <details class="prod-side-wrap" id="qc-side-wrap" open>
+          <summary class="prod-side-sum">
+            <span class="st"><span class="n">1</span><span data-i18n="step_country">Country</span></span>
+            <span class="st"><span class="n">2</span><span data-i18n="qc_step_proc">Test type</span></span>
+            <span class="st"><span class="n">3</span><span data-i18n="step_brand">Brand</span></span>
+            <span class="st"><span class="n">4</span><span data-i18n="step_part">Part type</span></span>
+          </summary>
+          <aside class="prod-side">
+            <div class="step-label" data-i18n="step_country">Country</div>
+            <div class="comp-tools">
+              <div class="comp-search"><input id="qc-q" type="search" data-i18n-ph="qc_search" placeholder="Search a brand or instrument" autocomplete="off" /></div>
+              <div class="comp-dd" id="qc-dd"></div>
+            </div>
+            <div class="qc-chip-row" id="qc-chip-row" style="display:none">
+              <button type="button" class="qc-chip" id="qc-chip" aria-expanded="false" data-i18n="qc_dist_chip">Authorized distributors</button>
+            </div>
+
+            <div class="step-label" data-i18n="qc_step_proc">Test type</div>
+            <div class="part-row" id="qc-proc-row"></div>
+
+            <div class="step-label" data-i18n="step_brand">Brand</div>
+            <div class="part-row" id="qc-brand-row"></div>
+
+            <div class="step-label" data-i18n="step_part">Part type</div>
+            <div class="part-row" id="qc-part-row"></div>
+            <p class="empty-note" id="qc-part-note" style="display:none"></p>
+          </aside>
+        </details>
+        <div class="prod-main">
+          <div id="qc-dist" class="qc-dist" style="display:none"></div>
+          <div class="prod-res-head"></div>
+          <div id="qc-list"></div>
         </div>
-
-        <div class="step-label" data-i18n="step_country">Country</div>
-        <div class="comp-tools">
-          <div class="comp-search"><input id="qc-q" type="search" data-i18n-ph="qc_search" placeholder="Search a brand or instrument" autocomplete="off" /></div>
-          <div class="comp-dd" id="qc-dd"></div>
-        </div>
-        <div class="qc-chip-row" id="qc-chip-row" style="display:none">
-          <button type="button" class="qc-chip" id="qc-chip" aria-expanded="false" data-i18n="qc_dist_chip">Authorized distributors</button>
-        </div>
-
-        <div class="step-label" data-i18n="qc_step_proc">Test type</div>
-        <div class="part-row" id="qc-proc-row"></div>
-
-        <div class="step-label" data-i18n="step_brand">Brand</div>
-        <div class="part-row" id="qc-brand-row"></div>
-
-        <div class="step-label" data-i18n="step_part">Part type</div>
-        <div class="part-row" id="qc-part-row"></div>
-        <p class="empty-note" id="qc-part-note" style="display:none"></p>
-
-        <div id="qc-dist" class="qc-dist" style="display:none"></div>
-        <div id="qc-list"></div>
       </div>
     </div>
   </section>
@@ -4709,9 +4742,8 @@ function renderBrands(){
   var buys=box.querySelectorAll('[data-buy]');
   for(var i=0;i<buys.length;i++) buys[i].addEventListener('click', function(){ var parts=this.getAttribute('data-buy').split('|'); openBuy(parts[0], parts[1], parts[2]); });
   var cur=selProc==='all'?0:1;
-  // 19 Dec 2026: the numbered step list is gone from the Production sidebar, so these three markers no
-  // longer exist. An unguarded write threw on every page load and stopped the rest of the first render
-  // with it. A missing marker is skipped; nothing else changes.
+  // 19 Dec 2026: the numbered step list is gone from the sidebar, so these markers may not exist. A
+  // missing marker must not throw - the throw stopped the rest of the page's first render.
   var _s2=document.getElementById('st2'); if(_s2) _s2.classList.toggle('on', selProc!=='all');
   var _s3=document.getElementById('st3'); if(_s3) _s3.classList.add('on');
   var _s4=document.getElementById('st4'); if(_s4) _s4.classList.add('on');
@@ -4790,7 +4822,9 @@ function renderQC(){
   });
   if(searching && !any) html='<p class="empty-note">'+t('qc_none')+'</p>';
   box.innerHTML=html;
-  document.getElementById('qst2').classList.toggle('on', qcProc!=='all'); document.getElementById('qst3').classList.add('on'); document.getElementById('qst4').classList.add('on');
+  var _q2=document.getElementById('qst2'); if(_q2) _q2.classList.toggle('on', qcProc!=='all');
+  var _q3=document.getElementById('qst3'); if(_q3) _q3.classList.add('on');
+  var _q4=document.getElementById('qst4'); if(_q4) _q4.classList.add('on');
 }
 
 var QCDIST=[{"name": "MYMSA", "city": {"en": "New Cairo", "ar": "القاهرة الجديدة"}, "site": "https://www.mymsa-eg.com/", "brand": "Pharma Test", "how": {"en": "Named by Pharma Test as its exclusive partnering distributor for Egypt.", "ar": "ذكرتها Pharma Test كموزّعها الحصري في مصر."}, "src": "https://www.pharma-test.de/en/contact/distributor-contacts/africa/egypt/"}, {"name": "Technoscient", "city": {"en": "Cairo", "ar": "القاهرة"}, "site": "https://www.technoscient.org/", "brand": "Agilent", "how": {"en": "Listed by Agilent as an authorized distributor in Egypt.", "ar": "مدرجة لدى Agilent كموزّع معتمد في مصر."}, "src": "https://www.agilent.com/en/contact-us/egypt"}, {"name": "Medical Solutions (Medsol)", "city": {"en": "Cairo", "ar": "القاهرة"}, "site": "https://www.medicalsolutionme.com/", "brand": "Agilent", "how": {"en": "Listed by Agilent as an authorized distributor in Egypt.", "ar": "مدرجة لدى Agilent كموزّع معتمد في مصر."}, "src": "https://www.agilent.com/en/contact-us/egypt"}, {"name": "Life Trade - Egypt", "city": {"en": "Cairo", "ar": "القاهرة"}, "site": "", "brand": "Agilent", "how": {"en": "Listed by Agilent as an authorized distributor in Egypt. Its own website could not be opened when checked.", "ar": "مدرجة لدى Agilent كموزّع معتمد في مصر. لم يفتح موقعها الخاص وقت الفحص."}, "src": "https://www.agilent.com/en/contact-us/egypt"}, {"name": "HTDS Egypt - OSE", "city": {"en": "Egypt", "ar": "مصر"}, "site": "https://www.htds.fr/", "brand": "SOTAX", "how": {"en": "Listed by SOTAX as its partner for Egypt. The HTDS site shows the SOTAX range.", "ar": "مدرجة لدى SOTAX كشريكها في مصر. موقع HTDS يعرض منتجات SOTAX."}, "src": "https://www.sotax.com/sotax_group/contact/worldwide"}];
@@ -8447,10 +8481,13 @@ setInterval(ownerCount,60000);
 /* 18 Dec 2026: on a wide screen the filters are always shown beside the results; on a phone the same block
    starts folded so it does not eat the screen, and opens with one tap. Nothing here changes the filters. */
 function prodSideFit(){
-  var w=document.getElementById('prod-side-wrap'); if(!w) return;
-  var narrow=window.matchMedia('(max-width:900px)').matches;
-  if(narrow){ if(!w.dataset.userToggled) w.removeAttribute('open'); }
-  else { w.setAttribute('open',''); }
+  var wraps=document.querySelectorAll('.prod-side-wrap');
+  if(!wraps.length) return;
+  [].forEach.call(wraps,function(w){
+    var narrow=window.matchMedia('(max-width:900px)').matches;
+    if(narrow){ if(!w.dataset.userToggled) w.removeAttribute('open'); }
+    else { w.setAttribute('open',''); }
+  });
 }
 window.addEventListener('resize',prodSideFit);
 document.addEventListener('DOMContentLoaded',prodSideFit);
@@ -8755,8 +8792,8 @@ var LAYOUTS=[
   /* 16 Dec 2026: the Companies toggle is gone. It pointed at the HR directory grid and, now that the
      company cards are static markup, it controlled nothing in the section it sits in. */
   {key:'jobs', sel:'#job-grid', head:'#jobs .sec-head', def:'grid'},
-  {key:'production', sel:'#proc-list .model-grid', head:'#production .comp-tools', def:'grid'},
-  {key:'quality', sel:'#qc-list .model-grid', head:'#quality .comp-tools', def:'grid'}
+  {key:'production', sel:'#proc-list .model-grid', head:'#production .prod-res-head', def:'grid'},
+  {key:'quality', sel:'#qc-list .model-grid', head:'#quality .prod-res-head', def:'grid'}
 ];
 function layGet(L){ var v=lsGet('pm_layout_'+L.key,null); return v==='list'||v==='grid' ? v : L.def; }
 function layApply(L){
