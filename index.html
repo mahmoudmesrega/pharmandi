@@ -2593,13 +2593,12 @@ html[lang="en"] #co-static .t-ar{display:none}
     </div>
   </section>
 
+  <!-- 19 Dec 2026, his decision: subscriptions are off, and the page keeps only its name. The plan
+       cards, the comparison table and the button that opened Companies are gone; the copy that
+       promised plans and prices is listed for his word rather than rewritten here. -->
   <section id="plans">
-    <div class="wrap" style="display:none">
-      <div class="sec-head"><div><h2 data-i18n="plans_h">Subscriptions</h2><p data-i18n="plans_p">Anyone can create an account and look around. Everything else needs a subscription.</p></div></div>
-      <div class="pl-grid" id="pl-grid"></div>
-      <h3 class="pl-h3" data-i18n="plans_what_h">What each subscription includes</h3>
-      <div id="pl-tbl"></div>
-      <div class="pl-cta"><a class="btn" href="#companies" data-i18n="plans_cta">Create a company profile</a><span class="mini" data-i18n="plans_cta_note">Subscriptions are chosen after the company profile is created.</span></div>
+    <div class="wrap">
+      <div class="sec-head"><div><h2 data-i18n="plans_h">Subscriptions</h2><p data-i18n="plans_off">Subscriptions are not open yet.</p></div></div>
     </div>
   </section>
 </main>
@@ -2660,25 +2659,9 @@ html[lang="en"] #co-static .t-ar{display:none}
   <div class="admin-list" id="reqs-list"></div>
   <h4 class="od-sub"><span data-i18n="own_planreqs">Subscription requests</span> <span class="status-badge status-pending" id="planreqs-count">0</span></h4>
   <div class="admin-list" id="planreqs-list"></div>
-  <!-- 12 Dec 2026: the trail every admin action leaves, readable. Until now the rows existed in the
-       database and nowhere a person could see them. Read only: no control on this list writes, edits
-       or deletes anything, and the rules already refuse an audit read to anyone but the admin. -->
-  <h4 class="od-sub"><span data-i18n="own_audit">Audit trail</span> <span class="status-badge status-pending" id="audit-count">0</span></h4>
-  <div class="admin-list" id="audit-list"></div>
-  <div class="row" style="margin-top:10px"><button type="button" class="btn small" id="audit-more" style="display:none" data-i18n="audit_more">Show older entries</button></div>
 </div></section>
 
-<dialog id="co-badge-dlg" aria-labelledby="co-badge-title">
-  <div class="dlg-in" style="position:relative">
-    <button class="x" data-close aria-label="Close">×</button>
-    <h3 id="co-badge-title">—</h3>
-    <p class="mini" id="co-badge-p">—</p>
-    <div class="row" style="margin-top:10px">
-      <button type="button" class="btn" id="co-badge-off">—</button>
-      <button type="button" class="btn ghost" id="co-badge-on">—</button>
-    </div>
-  </div>
-</dialog>
+
 <!-- 13 Dec 2026, the owner's shape: straight after any sign-in, one small dialog with two choices
      and nothing else. Dismissing it (Esc) writes nothing, so the person is treated as an individual
      for that session and the dialog comes back at their next sign-in. -->
@@ -3028,12 +3011,12 @@ html[lang="en"] #co-static .t-ar{display:none}
    the page itself, so nothing is requested before the first paint. */
 </script>
 <script src="/js/p5.js?v=b4a62409d3" defer></script>
-<script src="/js/p6.js?v=e7912da5dd" defer></script>
+<script src="/js/p6.js?v=20f11d940d" defer></script>
 <script src="/js/p7.js?v=25d6efc491" defer></script>
 <script src="/js/p8.js?v=da2e1a1aee" defer></script>
-<script src="/js/p9.js?v=611af0cf6c" defer></script>
-<script src="/js/p10.js?v=ceb3ed9dda" defer></script>
-<script src="/js/p11.js?v=9a83801e70" defer></script>
+<script src="/js/p9.js?v=23364c51b1" defer></script>
+<script src="/js/p10.js?v=4c492d2cf8" defer></script>
+<script src="/js/p11.js?v=7ec34b98fe" defer></script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
 <script type="module" src="/js/p12.js?v=b3ea9d1c6e"></script>
 <script src="/js/p13.js?v=ba1b81bbaf" defer></script>
