@@ -1,0 +1,33 @@
+name = "pharmandi-cv-backup"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Two crons, two jobs, one Worker:
+#   37 1 * * *  the daily snapshot: copy every cv/ object from pharmandi-uploads into
+#               cv-snapshots/<day>/ in pharmandi-backups, then prune days past RETENTION_DAYS.
+#   23 5 * * *  the watchdog: read cv-snapshots/_marker.json and fail when it is older than 26 hours.
+#               It runs whether or not the snapshot ran, which is the point of it.
+#
+# The watchdog cron does not exist on the deployed Worker yet: as of 19 Dec 2026 the only trigger is
+# 37 1 * * *, created 2026-12-07T16:45:05Z. See SOURCE.md.
+
+[triggers]
+crons = ["37 1 * * *", "23 5 * * *"]
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "pharmandi-uploads"
+
+[[r2_buckets]]
+binding = "BACKUP"
+bucket_name = "pharmandi-backups"
+
+[vars]
+# Set to 15 on 18 Dec 2026 (deployment b925c083) to match the privacy page's fifteen-day window.
+# A `wrangler deploy` writes this value over whatever is on the Worker, so keep them equal.
+RETENTION_DAYS = "15"
+
+# Secrets, set with `wrangler secret put` and never in this file:
+#   BACKUP_TOKEN   the maintenance token the manual run (?selftest=1, ?verify, ?dry=1) checks.
+#   ALERT_WEBHOOK_URL, or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID   the watchdog's alert transport.
+#                  Neither is set today, so a failed check records "no transport" and reaches nobody.
