@@ -29,11 +29,13 @@ function slice(from, to) {
 
 // --- the viewer gate ---------------------------------------------------------------------------
 const cvViewerSrc = slice('function cvViewer(){', 'function showPlanLock(');
-const cvViewer = new Function('myAcct', 'ownerMode', `${cvViewerSrc}\nreturn cvViewer;`);
+/* 19 Dec 2026: the page's admin test is now the shared isOwner() and the seal test is mySealOk(), so the
+   sandbox supplies both. The rule under test is unchanged: the same three rows, the same expectations. */
+const cvViewer = new Function('myAcct', 'ownerMode', 'isOwner', 'mySealOk', `${cvViewerSrc}\nreturn cvViewer;`);
 
 function viewer(plan, grant, admin = false) {
   const row = { plan, verified: true, company: 'Test Co', cvGrant: grant };
-  return cvViewer(() => row, admin)().ok;
+  return cvViewer(() => row, admin, () => admin, () => false)().ok;
 }
 
 // --- the company directory menu ----------------------------------------------------------------
@@ -92,7 +94,7 @@ test('an admin sees the list regardless of plan', () => {
 // against the real ruleset; these two cases keep the page copies honest on their own.
 test('a plan alone opens nothing for a company the owner has not verified', () => {
   const row = { plan: 'premium', verified: false, company: 'Test Co', cvGrant: false };
-  assert.strictEqual(cvViewer(() => row, false)().ok, false, 'cvViewer().ok for unverified Premium');
+  assert.strictEqual(cvViewer(() => row, false, () => false, () => false)().ok, false, 'cvViewer().ok for unverified Premium');
   assert.strictEqual(menuCvs('premium', { cvGrant: false, verified: false, suspended: false }), false,
     'menu CV access for unverified Premium');
   assert.strictEqual(menuCvs('basic', { cvGrant: true, verified: false, suspended: false }), false,
@@ -101,7 +103,7 @@ test('a plan alone opens nothing for a company the owner has not verified', () =
 
 test('a suspended company opens nothing, whatever its plan or grant', () => {
   const row = { plan: 'premium', verified: true, company: 'Test Co', cvGrant: true, suspended: true };
-  assert.strictEqual(cvViewer(() => row, false)().ok, false, 'cvViewer().ok for suspended Premium');
+  assert.strictEqual(cvViewer(() => row, false, () => false, () => false)().ok, false, 'cvViewer().ok for suspended Premium');
   assert.strictEqual(menuCvs('premium', { cvGrant: true, verified: true, suspended: true }), false,
     'menu CV access for suspended Premium');
 });
