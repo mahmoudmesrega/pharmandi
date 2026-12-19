@@ -2,6 +2,13 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
+<script>
+/* PH-67 (19 Dec 2026): this host serves the same file at / and at /index.html, so the home page arrived
+   twice under two addresses. The duplicate address now collapses to / before the page paints, so the
+   address bar, the history and a copied link all carry one URL. The canonical tag below already tells a
+   search engine which of the two is the page; a server-side 301 is not possible on this host. */
+try{ if(/\/index\.html$/.test(location.pathname)){ history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+location.search+location.hash); } }catch(e){}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="favicon.ico" sizes="any" />
@@ -1357,6 +1364,9 @@
   .cv-lock svg{width:38px;height:38px;color:var(--teal-deep);margin:0 auto 10px;display:block}
   .cv-lock h3{margin:0 0 8px;font-size:1.12rem;font-weight:800}
   .cv-lock p{margin:0 auto;max-width:640px;color:var(--ink-2);font-size:.94rem;line-height:1.6}
+  /* 19 Dec 2026: the lock card's own sentence is the message, not fine print, so it carries the weight
+     the old heading had. */
+  .cv-lock p.cv-lock-line{margin:0 auto;max-width:660px;color:var(--ink);font-size:1.02rem;font-weight:700;line-height:1.65}
   .cv-lock .cv-act{justify-content:center;margin-top:16px}
   .cv-lock .mini{margin-top:12px;max-width:640px}
   .cv-mine{margin:0 0 16px}
@@ -1947,7 +1957,9 @@ html[lang="en"] #co-static .t-ar{display:none}
 
 <main id="top">
   <!-- HERO -->
-  <div class="wrap">
+  <!-- PH-66 (19 Dec 2026): the Home link points at #home and no element carried that id, so the link had
+       no target. The hero wrapper carries it now; showView() already returns to the top on a view change. -->
+  <div class="wrap" id="home">
     <!-- 11 Dec 2026: the Advertising card stood in the hero with an empty list and a "Coming soon"
          pill, on every visit. There is no advertising product yet, so the card is gone rather than
          labelled. The hero is the heading and the line that says what the site actually holds. -->
@@ -4413,7 +4425,7 @@ Object.assign(I18N.en,{
   pubpay_p:'Everything you filled in is still on this form. Subscribe and press Submit listing again, or write to pharmandi9@gmail.com.',
   pubpay_cta:'Subscribe',pubpay_back:'Back to my listing',
   api_lock_h:'APIs are open to verified companies',
-  api_lock_p:'The APIs directory, with supplier contacts and quote requests, is open to verified companies. Sign in with your company account, or ask us to verify your company page.',api_seal_h:'APIs are open to companies that carry the yellow seal. To ask for the seal for your company, write to pharmandi9@gmail.com.',
+  api_lock_p:'The APIs directory, with supplier contacts and quote requests, is open to verified companies. Sign in with your company account, or ask us to verify your company page.',api_seal_p:'APIs are not public. Pharmandi decides which companies can open the APIs directory: a company carrying the yellow seal, or a company whose subscription includes APIs. To ask for the seal for your company, write to pharmandi9@gmail.com.',api_seal_p_member:'APIs are not public. Your account carries no yellow seal, and its subscription does not include APIs, so the directory stays closed to it. To ask for the seal for your company, write to pharmandi9@gmail.com.',cvs_seal_p:'CVs are not public. Pharmandi decides which companies can open an approved CV: a company carrying the yellow seal, a company Pharmandi has opened CVs for, or a company whose subscription includes them. To ask for the seal for your company, write to pharmandi9@gmail.com.',cvs_seal_p_member:'CVs are not public. Your account carries no yellow seal, Pharmandi has not opened CVs for it, and its subscription does not include them, so the list stays closed to it. To ask for the seal for your company, write to pharmandi9@gmail.com.',
   api_lock_signin:'Sign in',
   api_lock_cta:'See subscriptions'
 });
@@ -4432,7 +4444,7 @@ Object.assign(I18N.ar,{
   pubpay_p:'كل ما كتبته ما زال موجودًا في النموذج. اشترك واضغط أرسل الإعلان مرة أخرى، أو راسل pharmandi9@gmail.com',
   pubpay_cta:'اشترك',pubpay_back:'ارجع لإعلاني',
   api_lock_h:'المواد الفعالة متاحة للشركات الموثّقة',
-  api_lock_p:'دليل المواد الفعالة، مع بيانات تواصل الموردين وطلب عروض السعر، متاح للشركات الموثّقة. سجّل الدخول بحساب الشركة، أو اطلب توثيق صفحة شركتك.',api_seal_h:'يقتصر فتح المواد الفعالة على الشركات الحاصلة على الشارة الصفراء. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.',
+  api_lock_p:'دليل المواد الفعالة، مع بيانات تواصل الموردين وطلب عروض السعر، متاح للشركات الموثّقة. سجّل الدخول بحساب الشركة، أو اطلب توثيق صفحة شركتك.',api_seal_p:'المواد الفعالة ليست عامة. فارماندي هي التي تحدد الشركات التي يمكنها فتح دليل المواد الفعالة: شركة تحمل الشارة الصفراء، أو شركة يشمل اشتراكها المواد الفعالة. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.',api_seal_p_member:'المواد الفعالة ليست عامة. حسابك لا يحمل الشارة الصفراء، واشتراكك لا يشمل المواد الفعالة، لذلك يبقى الدليل مغلقا أمامه. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.',cvs_seal_p:'السير الذاتية ليست عامة. فارماندي هي التي تحدد الشركات التي تستطيع فتح السيرة المعتمدة: شركة حاصلة على الشارة الصفراء، أو شركة فتحت لها فارماندي السير الذاتية، أو شركة يشمل اشتراكها السير الذاتية. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.',cvs_seal_p_member:'السير الذاتية ليست عامة. حسابك لا يحمل الشارة الصفراء، ولم تفتح له فارماندي السير الذاتية، واشتراكك لا يشملها، لذلك تبقى القائمة مغلقة أمامه. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.',
   api_lock_signin:'سجّل دخول',
   api_lock_cta:'شوف الاشتراكات'
 });
@@ -4458,7 +4470,29 @@ Object.assign(I18N.en,{reg_h:'Companies',reg_p:'Pharmaceutical companies registe
 Object.assign(I18N.ar,{reg_h:'الشركات المشتركة',reg_p:'الشركات المشتركة معنا على فارماندي',reg_empty_paid:'لا توجد شركات مشتركة بعد.',reg_empty_none:'لا توجد شركات مسجلة بعد.'});
 function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k; }
 
+/* PH-59 (19 Dec 2026): applyLang ran twenty-two renderers in one unwrapped chain, so the first throw
+   took the rest with it - that is what left Quality with a heading and nothing under it at 00:50. Each
+   renderer now runs inside pmRun(): a failure names itself through pmWarn and the others still run, so
+   the boundary reports instead of swallowing. */
+function pmReopenApiDetail(){
+  var ap=document.getElementById('apis');
+  if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); }
+}
+function pmRun(label, fn){
+  try{ fn(); }catch(e){ try{ pmWarn('applyLang: '+label, e); }catch(e2){} }
+}
+/* PH-59 companion: if the language pack did not load, every renderer throws at once and twenty-two
+   warnings are worse than one clear line. Checked once, at the top, because the data-i18n loop below
+   reads I18N before the chain does. */
+function pmI18nReady(){
+  if(typeof I18N==='undefined' || !I18N || !I18N.en || typeof t!=='function'){
+    try{ pmWarn('applyLang: the language pack did not load - I18N/t are missing, so nothing was rendered', new Error('i18n missing')); }catch(e){}
+    return false;
+  }
+  return true;
+}
 function applyLang(){
+  if(!pmI18nReady()) return;
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr'; renderLangDD();
   document.body.classList.toggle('ar', LANG==='ar');
@@ -4469,9 +4503,14 @@ function applyLang(){
     /* 12 Dec 2026: a placeholder is not a label. Every search box now carries an aria-label with the
        same words in the visitor's language, so a screen reader announces what the field is for. */
     if(!ph[j].getAttribute('aria-label')) ph[j].setAttribute('aria-label', v2); } }
-  renderTicker(); renderCountries(); renderBrands(); renderModels(); renderQCCountries(); renderQC();
-  renderCats(); renderClosing(); renderShopCats(); renderMfrs(); renderFeatured(); renderMarket(); renderLabIpc(); renderSupplies();
-  renderCompanies(); renderJobs(); renderApis(); renderApiGate(); renderCvs(); renderCvAdmin(); cvStatsRender(); (function(){ var ap=document.getElementById('apis'); if(ap && ap.classList.contains('api-mode-detail') && apiSel){ apiOpen(apiSel,true); } })(); renderApprovals();
+  pmRun('renderTicker',renderTicker); pmRun('renderCountries',renderCountries); pmRun('renderBrands',renderBrands);
+  pmRun('renderModels',renderModels); pmRun('renderQCCountries',renderQCCountries); pmRun('renderQC',renderQC);
+  pmRun('renderCats',renderCats); pmRun('renderClosing',renderClosing); pmRun('renderShopCats',renderShopCats);
+  pmRun('renderMfrs',renderMfrs); pmRun('renderFeatured',renderFeatured); pmRun('renderMarket',renderMarket);
+  pmRun('renderLabIpc',renderLabIpc); pmRun('renderSupplies',renderSupplies); pmRun('renderCompanies',renderCompanies);
+  pmRun('renderJobs',renderJobs); pmRun('renderApis',renderApis); pmRun('renderApiGate',renderApiGate);
+  pmRun('renderCvs',renderCvs); pmRun('renderCvAdmin',renderCvAdmin); pmRun('cvStatsRender',cvStatsRender);
+  pmRun('reopenApiDetail',pmReopenApiDetail); pmRun('renderApprovals',renderApprovals);
   /* The admin inbox is drawn by script, not by data-i18n, so a language switch left its empty notes
      and its buttons in the previous language. Redraw it with the rest of the page. */
   if(typeof renderAdminInbox==='function') renderAdminInbox();
@@ -7224,7 +7263,7 @@ function renderApiGate(){
   /* 19 Dec 2026: the panel says the seal, and only the visitor who is not signed in is offered a sign-in
      button. A company that is signed in and carries no yellow seal gets the sentence and no button,
      because signing in again would change nothing. */
-  lock.innerHTML='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('api_seal_h'))+'</h3>'+
+  lock.innerHTML='<div class="cv-lock">'+CV_LOCK_SVG+'<p class="cv-lock-line">'+esc(t(st==='anon'?'api_seal_p':'api_seal_p_member'))+'</p>'+
     (st==='anon'?'<div class="cv-act"><button class="btn" type="button" data-cv-signin="1">'+esc(t('api_lock_signin'))+'</button></div>':'')+
     '</div>';
   wrap.insertBefore(lock,wrap.firstChild);
@@ -7233,7 +7272,10 @@ function renderApiGate(){
 var CV_LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg>';
 function cvLockCard(){
   var v=cvViewer();
-  var h='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('cvs_lock_h'))+'</h3><p>'+esc(t('cvs_lock_p'))+'</p>';
+  /* 19 Dec 2026: his approved sentence replaces the seal-only line, which named one door where there are
+     three. The old paragraph under it said a company without the yellow seal never sees a CV, which the
+     same sentence now contradicts, so it is not drawn here any more. */
+  var h='<div class="cv-lock">'+CV_LOCK_SVG+'<p class="cv-lock-line">'+esc(t(ACCT?'cvs_seal_p_member':'cvs_seal_p'))+'</p>';
   if(!ACCT) h+='<div class="cv-act"><button class="btn" type="button" data-cv-signin="1">'+esc(t('cvs_lock_signin'))+'</button></div>';
   // A company that is signed in but not badged is told exactly that, instead of being sold a plan.
   /* 17 Dec 2026, his approved wording: the lock card says the gold seal opens the CVs and how to ask
@@ -9124,7 +9166,21 @@ var lastView=null;
    indistinguishable, a shared link always carried the home page's title, and a search result could
    only ever describe the home page. Each route now titles itself from its own nav label, in the
    language the visitor is reading, and keeps og:title and twitter:title in step. */
-var PM_HOME_TITLE=document.title;
+/* PH-45 (19 Dec 2026): the Arabic home carried the English title, the English description and the
+   English canonical. Each language now carries its own. The Arabic title is his own approved headline
+   ("كل ما تحتاجه صناعة الأدوية في مكان واحد", the home heading and the footer line) behind the brand
+   name; the description is his approved about paragraph, verbatim. No new Arabic was written here. */
+var PM_HOME_TITLE={en:document.title, ar:'فارماندي — كل ما تحتاجه صناعة الأدوية في مكان واحد'};
+var PM_DESC={
+  en:'Pharmandi brings the pharmaceutical industry into one place: used production machines and equipment, supplies, companies, jobs and CVs, with the country named beside every brand.',
+  ar:'فارماندي منصة إلكترونية لصناعة الدواء: سوق للماكينات المستعملة، ودليل لشركات تصنيع حقيقية، ولوحة وظائف.'
+};
+function pmLangMeta(){
+  var L=(LANG==='ar')?'ar':'en';
+  var d=document.querySelector('meta[name="description"]'); if(d) d.setAttribute('content',PM_DESC[L]);
+  var od=document.querySelector('meta[property="og:description"]'); if(od) od.setAttribute('content',PM_DESC[L]);
+  var ot=document.querySelector('meta[property="og:title"]'); if(ot && currentView()==='home') ot.setAttribute('content',PM_HOME_TITLE[L]);
+}
 function pmRouteLabel(v){
   if(!v||v==='home') return '';
   var a=document.querySelector('nav.main a[href="#'+v+'"]');
@@ -9134,10 +9190,16 @@ function pmRouteLabel(v){
   return v.charAt(0).toUpperCase()+v.slice(1);
 }
 function pmSetTitle(){
-  var v=currentView(), lbl=pmRouteLabel(v), title=lbl?(lbl+' — Pharmandi'):PM_HOME_TITLE;
+  var v=currentView(), lbl=pmRouteLabel(v), home=PM_HOME_TITLE[(typeof LANG!=='undefined'&&LANG==='ar')?'ar':'en']||PM_HOME_TITLE.en, title=lbl?(lbl+' — Pharmandi'):home;
   if(document.title!==title) document.title=title;
   var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content',title);
   var tw=document.querySelector('meta[name="twitter:title"]'); if(tw) tw.setAttribute('content',title);
+  /* PH-45 (19 Dec 2026): the title is set on every view change and on every language switch, so the rest
+     of the head that depends on the language is set here too. Before this, a cold load on ?lang=ar kept
+     the English description and the English canonical until the reader touched the language menu. */
+  try{ if(typeof pmLangMeta==='function') pmLangMeta(); }catch(e){}
+  try{ var c=document.querySelector('link[rel="canonical"]'); if(c && typeof pmLangUrl==='function') c.setAttribute('href',pmLangUrl(LANG)); }catch(e){}
+  try{ var ou=document.querySelector('meta[property="og:url"]'); if(ou && typeof pmLangUrl==='function') ou.setAttribute('content',pmLangUrl(LANG)); }catch(e){}
 }
 var pmApplyLang0=applyLang;
 applyLang=function(){ pmApplyLang0.apply(null,arguments); try{ if(window.pmPurgeExcluded) pmPurgeExcluded(); }catch(e){} try{ if(window.pmSettleNav) pmSettleNav(); }catch(e){} try{ pmSetTitle(); }catch(e){} try{ if(window.PM_SYNC_MAIL_LANG) window.PM_SYNC_MAIL_LANG(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){}
@@ -9148,7 +9210,7 @@ try{ if(!window.PM_LANG_URL_LOAD){ window.PM_LANG_URL_LOAD=1; window.addEventLis
    block that comes before the Arabic dictionary is complete, so anything it touched kept the markup's
    English text until the reader switched language. One more pass once everything has loaded costs
    nothing and makes the first paint match the language the address asked for. */
-try{ window.addEventListener('load', function(){ try{ applyLang(); }catch(e){} }); }catch(e){} };
+try{ window.addEventListener('load', function(){ try{ applyLang(); }catch(e){} try{ pmSyncLangUrl(); }catch(e){} }); }catch(e){} };
 /* 18 Dec 2026: the first applyLang() on load runs earlier in this file than the wrapper above, so a
    visitor arriving on ?lang=fr kept the English canonical until they touched the menu. Sync once
    here, where the wrapper and the map both exist. */
@@ -9169,6 +9231,9 @@ function pmSyncLangUrl(){
   }catch(e){}
   var c=document.querySelector('link[rel="canonical"]'); if(c) c.setAttribute('href',want);
   var og=document.querySelector('meta[property="og:url"]'); if(og) og.setAttribute('content',want);
+  /* PH-45: the title and the description follow the language with the canonical. */
+  try{ if(typeof pmLangMeta==='function') pmLangMeta(); }catch(e){}
+  try{ if(typeof pmSetTitle==='function') pmSetTitle(); }catch(e){}
 }
 function showView(){
   var v=currentView();
