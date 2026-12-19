@@ -4413,7 +4413,7 @@ Object.assign(I18N.en,{
   pubpay_p:'Everything you filled in is still on this form. Subscribe and press Submit listing again, or write to pharmandi9@gmail.com.',
   pubpay_cta:'Subscribe',pubpay_back:'Back to my listing',
   api_lock_h:'APIs are open to verified companies',
-  api_lock_p:'The APIs directory, with supplier contacts and quote requests, is open to verified companies. Sign in with your company account, or ask us to verify your company page.',
+  api_lock_p:'The APIs directory, with supplier contacts and quote requests, is open to verified companies. Sign in with your company account, or ask us to verify your company page.',api_seal_h:'APIs are open to companies that carry the yellow seal. To ask for the seal for your company, write to pharmandi9@gmail.com.',
   api_lock_signin:'Sign in',
   api_lock_cta:'See subscriptions'
 });
@@ -4432,7 +4432,7 @@ Object.assign(I18N.ar,{
   pubpay_p:'كل ما كتبته ما زال موجودًا في النموذج. اشترك واضغط أرسل الإعلان مرة أخرى، أو راسل pharmandi9@gmail.com',
   pubpay_cta:'اشترك',pubpay_back:'ارجع لإعلاني',
   api_lock_h:'المواد الفعالة متاحة للشركات الموثّقة',
-  api_lock_p:'دليل المواد الفعالة، مع بيانات تواصل الموردين وطلب عروض السعر، متاح للشركات الموثّقة. سجّل الدخول بحساب الشركة، أو اطلب توثيق صفحة شركتك.',
+  api_lock_p:'دليل المواد الفعالة، مع بيانات تواصل الموردين وطلب عروض السعر، متاح للشركات الموثّقة. سجّل الدخول بحساب الشركة، أو اطلب توثيق صفحة شركتك.',api_seal_h:'يقتصر فتح المواد الفعالة على الشركات الحاصلة على الشارة الصفراء. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.',
   api_lock_signin:'سجّل دخول',
   api_lock_cta:'شوف الاشتراكات'
 });
@@ -6848,7 +6848,7 @@ document.getElementById('sl-files').addEventListener('change', async function(){
    to switch every paywall back on as it was. */
 var SUBS_PAUSED=true;
 var sellNeedsPlan=false;
-function canPublish(){ if(SUBS_PAUSED) return true; var p=myAcct().plan; return p==='premium'||p==='plus'; }
+function canPublish(){ if(isOwner()) return true; if(SUBS_PAUSED) return true; var p=myAcct().plan; return p==='premium'||p==='plus'; }
 function showPublishLock(){
   document.getElementById('plock-title').textContent=t('pub_lock_h');
   document.getElementById('plock-p').textContent=t('pub_lock_p');
@@ -7141,10 +7141,34 @@ function canSeeApis(){
      themselves are readable only by an admin, or by a signed-in, non-suspended, verified company. The
      gate now makes the same test the rule makes, so the page cannot promise what the database refuses,
      and renderApiGate() turns it into one panel instead of an empty list. */
-  if(typeof ownerMode!=='undefined' && ownerMode) return true;
-  if(typeof ACCT==='undefined' || !ACCT) return false;
+  return apiGateState()==='ok';
+}
+/* 19 Dec 2026, his word (third voice note this morning): "الادمن دايما كل حاجه مفتوحه له". The admin is
+   open on every gated section, now and on anything gated later, so the bypass lives in one test that
+   every gate calls instead of being re-written per page. ownerMode is the site's only admin flag and it
+   is set in one place: BE.isAdmin(uid), which asks Firestore for admins/<uid> and a verified email -
+   the same test the rules' isAdmin() makes. Nothing in the page can grant it to itself. */
+function isOwner(){ return (typeof ownerMode!=='undefined') && !!ownerMode; }
+/* The yellow seal on the account's own company page. Read from the badge document, which only the owner
+   writes, so a company cannot give it to itself. The same test as goldSealed() in firestore.rules.
+   MY_CLAIM is the page slug the account is approved for (companyCards/<uid>.claimCompany); the company
+   name is the fallback, because the badge map is filled under both keys. */
+function hasGoldSeal(){
+  try{
+    if(typeof MY_CLAIM!=='undefined' && MY_CLAIM && companyTiers[MY_CLAIM]==='yellow') return true;
+    var a=myAcct();
+    return !!(a.company && badgeTier(a.company)==='yellow');
+  }catch(e){ return false; }
+}
+/* Three states, his rule: not signed in, signed in without the seal, signed in with it. An individual
+   account falls into the middle state on its own, because a yellow seal only ever sits on a company
+   page and only he puts it there. */
+function apiGateState(){
+  if(isOwner()) return 'ok';
+  if(typeof ACCT==='undefined' || !ACCT) return 'anon';
   var a=myAcct();
-  return a.verified===true && a.suspended!==true;
+  if(a.suspended===true) return 'noseal';
+  return (a.verified===true && hasGoldSeal()) ? 'ok' : 'noseal';
 }
 function cvViewer(){
   var a=myAcct();
@@ -7154,7 +7178,7 @@ function cvViewer(){
   // makes, and the admin passcode sign-in. It never reads the account row's verified field, so an
   // admin does not need to be a verified company. The rules still decide every read, so a
   // non-admin who flipped this flag in the console would get a refused query and no records.
-  var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
+  var admin=isOwner();
   // Owner rule (10 Dec 2026, current): CVs follow the plan, plus his per-company grant, which opens
   // any plan including Basic. This gate only decides what to draw; the rules make the same test, so
   // a wrong answer here shows the wrong card but can never return a record the rules refuse.
@@ -7189,11 +7213,15 @@ function showPlanLock(kind){
 function renderApiGate(){
   var wrap=document.getElementById('apis-main'); if(!wrap) return;
   var old=wrap.querySelector('.api-lock'); if(old) old.parentNode.removeChild(old);
-  if(canSeeApis()){ wrap.classList.remove('api-locked'); return; }
+  var st=apiGateState();
+  if(st==='ok'){ wrap.classList.remove('api-locked'); return; }
   var lock=document.createElement('div');
   lock.className='api-lock';
-  lock.innerHTML='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('api_lock_h'))+'</h3><p>'+esc(t('api_lock_p'))+'</p>'+
-    (ACCT?'':'<div class="cv-act"><button class="btn" type="button" data-cv-signin="1">'+esc(t('api_lock_signin'))+'</button></div>')+
+  /* 19 Dec 2026: the panel says the seal, and only the visitor who is not signed in is offered a sign-in
+     button. A company that is signed in and carries no yellow seal gets the sentence and no button,
+     because signing in again would change nothing. */
+  lock.innerHTML='<div class="cv-lock">'+CV_LOCK_SVG+'<h3>'+esc(t('api_seal_h'))+'</h3>'+
+    (st==='anon'?'<div class="cv-act"><button class="btn" type="button" data-cv-signin="1">'+esc(t('api_lock_signin'))+'</button></div>':'')+
     '</div>';
   wrap.insertBefore(lock,wrap.firstChild);
   wrap.classList.add('api-locked');
@@ -7207,7 +7235,7 @@ function cvLockCard(){
   /* 17 Dec 2026, his approved wording: the lock card says the gold seal opens the CVs and how to ask
      for it. The line that told a company it was "not verified" is gone, because a blue-sealed company
      is verified and it still cannot open them. */
-  h+='<p class="mini">'+esc(t('cvs_lock_note'))+'</p></div>';
+  if(!ACCT) h+='<p class="mini">'+esc(t('cvs_lock_note'))+'</p></div>'; else h+='</div>';
   return h;
 }
 function cvMine(){
@@ -7525,7 +7553,7 @@ function cvInit(){
     e.preventDefault();
     var note=document.getElementById('cv-file-note');
     if(!cvFile){ note.textContent=t('cvs_file_need'); note.style.color='#b42318'; document.getElementById('cv-file').scrollIntoView({block:'center'}); return; }
-    if(!SUBS_PAUSED && !hasPaidPlan()){
+    if(!isOwner() && !SUBS_PAUSED && !hasPaidPlan()){
       var dd=document.getElementById('cv-done');
       document.getElementById('cv-form').style.display='none';
       dd.style.display='block';
@@ -8075,7 +8103,7 @@ async function maybeAskKind(){
   if(KIND_BUSY) return;
   /* Owner 13 Dec 2026: the owner never sees this question on his own site. ownerMode is already
      resolved from admins/{uid} plus a verified email before this runs, so no extra read here. */
-  if(typeof ownerMode!=='undefined' && ownerMode) return;
+  if(isOwner()) return;
   var uid=(window.BE&&BE.uid)?BE.uid():'';
   if(!uid) return;
   KIND_BUSY=true;
@@ -8303,6 +8331,9 @@ function beLoadAds(){
     r[1].forEach(function(c){ verifiedCompanies[c.id]=c.name; verifiedCompanies[normCo(c.name)]=c.name;
       if(c.badge){ companyTiers[c.id]=c.badge; companyTiers[normCo(c.name)]=c.badge; } });
     renderMarket(); renderJobs(); renderCompanies(); renderApprovals(); refreshAcct();
+    /* 19 Dec 2026: the yellow seal arrives with this load, after the sign-in render already ran, so the
+       two gated panels are redrawn here - otherwise a badged company saw the lock until it changed view. */
+    renderApiGate(); if(typeof cvLoad==='function') cvLoad();
   }).catch(function(){});
 }
 // Posting needs a confirmed email (rules: verifiedUser). Say so plainly instead of letting the
@@ -8447,6 +8478,7 @@ if(window.BE) beOn();
 /* 13 Dec 2026, his rule: a company without the yellow seal cannot post a job. The button says so
    before the form opens, so nobody writes a job and loses it at the last press. */
 function canPostJob(){
+  if(isOwner()) return true;
   if(!BE) return true;
   var nm=String((MYCO&&MYCO.company)||'');
   /* the seal is the test the rules use for the same press; the directory flag is checked by the write */
@@ -8887,7 +8919,7 @@ var PLANROWS=[
    word is not in this list: that one stays. */
 var PM_EXCLUDED_KEYS=['api_lock_cta','api_lock_h','api_lock_p','api_lock_signin','co_plan_cv','cvpay_back','cvpay_cta','cvpay_h','cvpay_p','cvs_lock_plans','own_ap_q','own_planreqs','plan_demo','plan_done_h','plan_done_p','plan_err','plan_f_co','plan_f_email','plan_f_name','plan_f_note','plan_f_phone','plan_h','plan_nopay','plan_p','plan_send','plans_choose','plans_choose_free','plans_cta','plans_cta_note','plans_feature','plans_h','plans_p','plans_what_h','plock_cta','plock_cv_h','plock_cv_p','plock_h','plock_p','pub_lock_h','pub_lock_p','pubpay_back','pubpay_cta','pubpay_h','pubpay_p','vb_plus','vb_premium'];
 function pmPurgeExcluded(){
-  var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
+  var admin=isOwner();
   var dlg=document.getElementById('plan-dlg');
   if(!admin && dlg && dlg.parentNode) dlg.parentNode.removeChild(dlg);
   if(admin) return;
@@ -8914,7 +8946,7 @@ window.pmPurgeExcluded=pmPurgeExcluded;
 function pmGatePlans(){
   var pl=document.getElementById('plans'); if(!pl) return;
   var w=pl.querySelector('.wrap'); if(!w) return;
-  var admin=(typeof ownerMode!=='undefined') && !!ownerMode;
+  var admin=isOwner();
   w.style.display = admin ? '' : 'none';
   try{ pmPurgeExcluded(); }catch(e){}
   try{ pmSettleNav(); }catch(e){}
@@ -8926,7 +8958,7 @@ function renderPlans(){
   /* 18 Dec 2026: hiding the section was not enough - the plan names and the request form were still
      in the DOM behind display:none, which is not "nothing shows to anyone". For anyone who is not the
      admin the two containers are emptied and nothing is built at all. */
-  if(!((typeof ownerMode!=='undefined') && !!ownerMode)){ grid.innerHTML=''; var tb0=document.getElementById('pl-tbl'); if(tb0) tb0.innerHTML=''; return; }
+  if(!(isOwner())){ grid.innerHTML=''; var tb0=document.getElementById('pl-tbl'); if(tb0) tb0.innerHTML=''; return; }
   var h='';
   PLANS.forEach(function(p){
     h+='<article class="pl-card'+(p.feat?' feat':'')+'">'
