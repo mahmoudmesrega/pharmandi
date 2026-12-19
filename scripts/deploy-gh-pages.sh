@@ -77,6 +77,10 @@ if [ -d "$DIST_DIR/js" ]; then
     mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
   done
 fi
+# 19 Dec 2026: the sitemap was never shipped, so its lastmod said 2026-12-18 through six deploys - two of
+# them made on the 19th - and a new or removed company page never reached it. It travels with the page.
+if [ -f "$DIST_DIR/sitemap.xml" ]; then cp "$DIST_DIR/sitemap.xml" "$WT/sitemap.xml"; fi
+
 MISSING=""
 for ref in $(grep -oE '(src|href)="[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png|svg|ico)"' index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
   case "$ref" in http*|//*) continue ;; esac
@@ -108,6 +112,7 @@ done
 # must leave gh-pages in the same deploy that stops linking it.
 if [ -f "$WT/data/suppliers.json" ]; then rm -f "$WT/data/suppliers.json"; git -C "$WT" rm --cached -q -- data/suppliers.json 2>/dev/null || true; fi
 git add index.html
+if [ -f "$WT/sitemap.xml" ]; then git add sitemap.xml; fi
 if [ -n "$ASSETS" ]; then git add -- $ASSETS; fi
 if [ -n "$SHIPPED_CO" ]; then git add -- $SHIPPED_CO; fi
 if [ -n "$SHIPPED_JS" ]; then git add -- $SHIPPED_JS; fi
@@ -134,3 +139,13 @@ if ! git -C "$REPO_ROOT" merge-base --is-ancestor "$SOURCE_SHA" FETCH_HEAD 2>/de
   exit 6
 fi
 echo "main contains $SOURCE_SHA, the commit gh-pages now serves"
+
+# 19 Dec 2026: release/live-source sat three commits behind main three days running, so a deploy from it
+# would have been a revert. It moves with every deploy now, so the name can never go stale. A failure
+# here does not undo the deploy - the page is already served - but it is loud, and it is the one thing
+# to fix before the next one.
+if git -C "$REPO_ROOT" push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" "$SOURCE_SHA:release/live-source" >/dev/null 2>&1; then
+  echo "release/live-source now holds $SOURCE_SHA"
+else
+  echo "DEPLOY WARNING: the page is served, but release/live-source could not be moved to $SOURCE_SHA" >&2
+fi
