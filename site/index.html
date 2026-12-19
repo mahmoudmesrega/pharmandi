@@ -7153,13 +7153,17 @@ function isOwner(){ return (typeof ownerMode!=='undefined') && !!ownerMode; }
    writes, so a company cannot give it to itself. The same test as goldSealed() in firestore.rules.
    MY_CLAIM is the page slug the account is approved for (companyCards/<uid>.claimCompany); the company
    name is the fallback, because the badge map is filled under both keys. */
-function hasGoldSeal(){
-  try{
-    if(typeof MY_CLAIM!=='undefined' && MY_CLAIM && companyTiers[MY_CLAIM]==='yellow') return true;
-    var a=myAcct();
-    return !!(a.company && badgeTier(a.company)==='yellow');
-  }catch(e){ return false; }
+var MY_OWNED=false;          /* companyOwners/<slug>.approvedUid is this account */
+var MY_OWNED_CHECKED=false;  /* the ownership read has answered, either way */
+function mySealOk(){
+  /* The same two facts goldSealed() in firestore.rules reads: the badge on the page this account's own
+     card claims, and the owner binding on companyOwners/<slug> that only the admin writes. A company
+     NAME is not a binding and is not used here any more (his rule, 19 Dec): before this, a company whose
+     name matched a sealed company read as sealed on the page while the database refused the read. */
+  try{ return !!(MY_OWNED && typeof MY_CLAIM!=='undefined' && MY_CLAIM && companyTiers[MY_CLAIM]==='yellow'); }
+  catch(e){ return false; }
 }
+function hasGoldSeal(){ return mySealOk(); }
 /* Three states, his rule: not signed in, signed in without the seal, signed in with it. An individual
    account falls into the middle state on its own, because a yellow seal only ever sits on a company
    page and only he puts it there. */
@@ -7200,7 +7204,7 @@ function cvViewer(){
      it. The blue seal opens nothing. The seal is read from the company's own badge document, which
      only he writes, so a company cannot give it to itself. This is the same test as cvAccess() in
      firestore.rules. */
-  var gold=(typeof MY_CLAIM!=='undefined') && MY_CLAIM && companyTiers[MY_CLAIM]==='yellow';
+  var gold=mySealOk();
   var mayRead=gold||(verified&&open&&!suspended);
   return {ok:admin||mayRead, plan:a.plan, company:a.company, admin:admin, badged:mayRead, verified:verified, suspended:suspended};
 }
@@ -8324,7 +8328,15 @@ function beLoadAds(){
     if(!uidAtStart && ACCT && ACCT.uid) return;
     userAds=r[0]; verifiedCompanies={}; companyTiers={};
     /* the page slug this account is approved for, so the seal can be read from its own badge document */
-    try{ if(BE.myClaim){ BE.myClaim().then(function(sl){ if(sl){ MY_CLAIM=sl; if(typeof cvLoad==='function') cvLoad(); } }); } }catch(e){}
+    try{ if(BE.myClaim){ BE.myClaim().then(function(sl){
+      MY_CLAIM=sl||'';
+      /* 19 Dec 2026: the seal now needs the owner binding, not just a badge on a page. The rules let only
+         the account whose uid is approvedUid read companyOwners/<slug>, so a successful read IS the
+         binding, and a missing row fails closed exactly as the rules do. */
+      return (sl&&BE.myOwnership)?BE.myOwnership(sl):false;
+    }).then(function(owned){ MY_OWNED=!!owned; MY_OWNED_CHECKED=true;
+      if(typeof cvLoad==='function') cvLoad(); else if(typeof renderApiGate==='function') renderApiGate(); })
+      .catch(function(){ MY_OWNED=false; MY_OWNED_CHECKED=true; }); } }catch(e){}
     /* 17 Dec 2026: the badge document is keyed by the page slug, while the panel lists companies by
        name, so both keys are filled here. Before this, a company whose document was keyed by its slug
        read as carrying no seal even when it did. */
@@ -9719,6 +9731,14 @@ async function pmBootFB(){
       var u=auth.currentUser; if(!u) return '';
       try{ var d=await fs.getDoc(fs.doc(db,'companyCards',String(u.uid))); return d.exists()?String(d.data().claimCompany||''):''; }
       catch(e){ return ''; }
+    },
+    /* 19 Dec 2026: is this account the approved owner of the page it claims? The rules let only that
+       account read the row, so exists() plus the uid compare is the binding - not a name, not a slug. */
+    myOwnership:async function(slug){
+      var u=auth.currentUser; if(!u||!slug) return false;
+      try{ var d=await fs.getDoc(fs.doc(db,'companyOwners',String(slug)));
+        return !!(d.exists() && String(d.data().approvedUid||'')===String(u.uid)); }
+      catch(e){ return false; }
     },
     loadVerified:async function(){ return rows(await fs.getDocs(fs.collection(db,'companies'))).map(function(c){ var t=(c.badge==='yellow'||c.badge==='blue')?c.badge:(c.verified===true?'yellow':''); return {id:c.id,name:c.name,badge:t}; }); },
     loadAccounts:async function(){ return rows(await fs.getDocs(fs.collection(db,'accounts'))); },
