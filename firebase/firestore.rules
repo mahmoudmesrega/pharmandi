@@ -797,8 +797,11 @@ service cloud.firestore {
     // suspended, and verified by hand. There is no client write path - the records are seeded from the
     // repo by scripts/seed-api-data.mjs with the deployer's own key.
     match /apiData/{docId} {
-      // 19 Dec 2026, owner's voice note: the admin reads everything, always. The row had no isAdmin()
-      // clause at all, so the owner's own account could not read the register it manages.
+      // 18 Dec 2026, his word at 23:42 ("أنا الأدمن، دي المفروض تظهر ليا"): the admin reads the records too.
+      // The admin path is the same shape the CV list already uses - isAdmin() first, then the company gate -
+      // so the two sections agree on who may look. A write is still impossible for everyone.
+      // 19 Dec 2026, owner's voice note: the admin reads everything, always - this line is also the record
+      // of that rule for this row.
       // The company path is now his rule of the same morning: signed in, a company page of its own, and
       // the yellow seal on it - the seal only he writes - and not suspended. An individual account has
       // no company page and no seal, so it falls out of the read on its own.
