@@ -1571,7 +1571,10 @@
    sibling element, so it flips to the right in Arabic with the writing direction and nothing overlaps. */
 .co-q-wrap{position:relative;display:flex;align-items:center}
 .co-q-wrap .co-q-icon{position:absolute;inset-inline-start:12px;color:#6b7280;pointer-events:none}
-.co-q-wrap #co-q{padding-inline-start:36px}
+/* 19 Dec 2026, the audit's finding: the filter's own rule (padding:10px 12px) is more specific than
+   .co-q-wrap #co-q, so it won and a typed query started 12px in, under the 16px mark at 12-28px -
+   typing "rameda" read "meda". This selector outranks the filter rule and clears the mark. */
+#co-static .co-filter .co-q-wrap #co-q{padding-inline-start:40px}
 </style>
 <style>
 #co-static .co-filter{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:0 0 16px}
