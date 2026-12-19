@@ -3249,13 +3249,12 @@ html[lang="en"] #co-static .t-ar{display:none}
     </div>
   </section>
 
+  <!-- 19 Dec 2026, his decision: subscriptions are off, and the page keeps only its name. The plan
+       cards, the comparison table and the button that opened Companies are gone; the copy that
+       promised plans and prices is listed for his word rather than rewritten here. -->
   <section id="plans">
-    <div class="wrap" style="display:none">
-      <div class="sec-head"><div><h2 data-i18n="plans_h">Subscriptions</h2><p data-i18n="plans_p">Anyone can create an account and look around. Everything else needs a subscription.</p></div></div>
-      <div class="pl-grid" id="pl-grid"></div>
-      <h3 class="pl-h3" data-i18n="plans_what_h">What each subscription includes</h3>
-      <div id="pl-tbl"></div>
-      <div class="pl-cta"><a class="btn" href="#companies" data-i18n="plans_cta">Create a company profile</a><span class="mini" data-i18n="plans_cta_note">Subscriptions are chosen after the company profile is created.</span></div>
+    <div class="wrap">
+      <div class="sec-head"><div><h2 data-i18n="plans_h">Subscriptions</h2><p data-i18n="plans_off">Subscriptions are not open yet.</p></div></div>
     </div>
   </section>
 </main>
@@ -3316,25 +3315,9 @@ html[lang="en"] #co-static .t-ar{display:none}
   <div class="admin-list" id="reqs-list"></div>
   <h4 class="od-sub"><span data-i18n="own_planreqs">Subscription requests</span> <span class="status-badge status-pending" id="planreqs-count">0</span></h4>
   <div class="admin-list" id="planreqs-list"></div>
-  <!-- 12 Dec 2026: the trail every admin action leaves, readable. Until now the rows existed in the
-       database and nowhere a person could see them. Read only: no control on this list writes, edits
-       or deletes anything, and the rules already refuse an audit read to anyone but the admin. -->
-  <h4 class="od-sub"><span data-i18n="own_audit">Audit trail</span> <span class="status-badge status-pending" id="audit-count">0</span></h4>
-  <div class="admin-list" id="audit-list"></div>
-  <div class="row" style="margin-top:10px"><button type="button" class="btn small" id="audit-more" style="display:none" data-i18n="audit_more">Show older entries</button></div>
 </div></section>
 
-<dialog id="co-badge-dlg" aria-labelledby="co-badge-title">
-  <div class="dlg-in" style="position:relative">
-    <button class="x" data-close aria-label="Close">×</button>
-    <h3 id="co-badge-title">—</h3>
-    <p class="mini" id="co-badge-p">—</p>
-    <div class="row" style="margin-top:10px">
-      <button type="button" class="btn" id="co-badge-off">—</button>
-      <button type="button" class="btn ghost" id="co-badge-on">—</button>
-    </div>
-  </div>
-</dialog>
+
 <!-- 13 Dec 2026, the owner's shape: straight after any sign-in, one small dialog with two choices
      and nothing else. Dismissing it (Esc) writes nothing, so the person is treated as an individual
      for that session and the dialog comes back at their next sign-in. -->
@@ -4425,7 +4408,7 @@ Object.assign(I18N.en,{
   pubpay_p:'Everything you filled in is still on this form. Subscribe and press Submit listing again, or write to pharmandi9@gmail.com.',
   pubpay_cta:'Subscribe',pubpay_back:'Back to my listing',
   api_lock_h:'APIs are open to verified companies',
-  api_lock_p:'The APIs directory, with supplier contacts and quote requests, is open to verified companies. Sign in with your company account, or ask us to verify your company page.',api_seal_p:'The APIs directory is available to approved companies only: a company carrying the yellow seal, or a company whose subscription includes APIs. To request approval for your company, write to pharmandi9@gmail.com.',api_seal_p_member:'The APIs directory is available to approved companies only: a company carrying the yellow seal, or a company whose subscription includes APIs. Your account is not approved yet; to request approval for your company, write to pharmandi9@gmail.com.',cvs_seal_p:'The CVs directory is available to approved companies only: a company carrying the yellow seal, a company Pharmandi has opened CVs for, or a company whose subscription includes CVs. To request approval for your company, write to pharmandi9@gmail.com.',cvs_seal_p_member:'The CVs directory is available to approved companies only: a company carrying the yellow seal, a company Pharmandi has opened CVs for, or a company whose subscription includes CVs. Your account is not approved yet; to request approval for your company, write to pharmandi9@gmail.com.',
+  api_lock_p:'The APIs directory, with supplier contacts and quote requests, is open to verified companies. Sign in with your company account, or ask us to verify your company page.',plans_off:'Subscriptions are not open yet.',api_seal_p:'The APIs directory is available to approved companies only: a company carrying the yellow seal, or a company whose subscription includes APIs. To request approval for your company, write to pharmandi9@gmail.com.',api_seal_p_member:'The APIs directory is available to approved companies only: a company carrying the yellow seal, or a company whose subscription includes APIs. Your account is not approved yet; to request approval for your company, write to pharmandi9@gmail.com.',cvs_seal_p:'The CVs directory is available to approved companies only: a company carrying the yellow seal, a company Pharmandi has opened CVs for, or a company whose subscription includes CVs. To request approval for your company, write to pharmandi9@gmail.com.',cvs_seal_p_member:'The CVs directory is available to approved companies only: a company carrying the yellow seal, a company Pharmandi has opened CVs for, or a company whose subscription includes CVs. Your account is not approved yet; to request approval for your company, write to pharmandi9@gmail.com.',
   api_lock_signin:'Sign in',
   api_lock_cta:'See subscriptions'
 });
@@ -4444,7 +4427,7 @@ Object.assign(I18N.ar,{
   pubpay_p:'كل ما كتبته ما زال موجودًا في النموذج. اشترك واضغط أرسل الإعلان مرة أخرى، أو راسل pharmandi9@gmail.com',
   pubpay_cta:'اشترك',pubpay_back:'ارجع لإعلاني',
   api_lock_h:'المواد الفعالة متاحة للشركات الموثّقة',
-  api_lock_p:'دليل المواد الفعالة، مع بيانات تواصل الموردين وطلب عروض السعر، متاح للشركات الموثّقة. سجّل الدخول بحساب الشركة، أو اطلب توثيق صفحة شركتك.',api_seal_p:'دليل المواد الفعالة متاح للشركات المعتمدة فقط: شركة تحمل الشارة الصفراء، أو شركة اشتراكها يشمل المواد الفعالة. لطلب اعتماد شركتك، راسلنا على pharmandi9@gmail.com.',api_seal_p_member:'دليل المواد الفعالة متاح للشركات المعتمدة فقط: شركة تحمل الشارة الصفراء، أو شركة اشتراكها يشمل المواد الفعالة. حسابك غير معتمد بعد، ولطلب اعتماد شركتك، راسلنا على pharmandi9@gmail.com.',cvs_seal_p:'دليل السير الذاتية متاح للشركات المعتمدة فقط: شركة تحمل الشارة الصفراء، أو شركة فتحت لها فارماندي السير الذاتية، أو شركة اشتراكها يشمل السير الذاتية. لطلب اعتماد شركتك، راسلنا على pharmandi9@gmail.com.',cvs_seal_p_member:'دليل السير الذاتية متاح للشركات المعتمدة فقط: شركة تحمل الشارة الصفراء، أو شركة فتحت لها فارماندي السير الذاتية، أو شركة اشتراكها يشمل السير الذاتية. حسابك غير معتمد بعد، ولطلب اعتماد شركتك، راسلنا على pharmandi9@gmail.com.',
+  api_lock_p:'دليل المواد الفعالة، مع بيانات تواصل الموردين وطلب عروض السعر، متاح للشركات الموثّقة. سجّل الدخول بحساب الشركة، أو اطلب توثيق صفحة شركتك.',plans_off:'الاشتراكات غير متاحة بعد.',api_seal_p:'دليل المواد الفعالة متاح للشركات المعتمدة فقط: شركة تحمل الشارة الصفراء، أو شركة اشتراكها يشمل المواد الفعالة. لطلب اعتماد شركتك، راسلنا على pharmandi9@gmail.com.',api_seal_p_member:'دليل المواد الفعالة متاح للشركات المعتمدة فقط: شركة تحمل الشارة الصفراء، أو شركة اشتراكها يشمل المواد الفعالة. حسابك غير معتمد بعد، ولطلب اعتماد شركتك، راسلنا على pharmandi9@gmail.com.',cvs_seal_p:'دليل السير الذاتية متاح للشركات المعتمدة فقط: شركة تحمل الشارة الصفراء، أو شركة فتحت لها فارماندي السير الذاتية، أو شركة اشتراكها يشمل السير الذاتية. لطلب اعتماد شركتك، راسلنا على pharmandi9@gmail.com.',cvs_seal_p_member:'دليل السير الذاتية متاح للشركات المعتمدة فقط: شركة تحمل الشارة الصفراء، أو شركة فتحت لها فارماندي السير الذاتية، أو شركة اشتراكها يشمل السير الذاتية. حسابك غير معتمد بعد، ولطلب اعتماد شركتك، راسلنا على pharmandi9@gmail.com.',
   api_lock_signin:'سجّل دخول',
   api_lock_cta:'شوف الاشتراكات'
 });
@@ -4514,7 +4497,6 @@ function applyLang(){
   /* The admin inbox is drawn by script, not by data-i18n, so a language switch left its empty notes
      and its buttons in the previous language. Redraw it with the rest of the page. */
   if(typeof renderAdminInbox==='function') renderAdminInbox();
-  if(typeof paintAudit==='function') paintAudit();
   if(window.fillJobSelects) fillJobSelects(); if(window.refreshAcct&&ACCT){ if(ACCT.email==='owner (demo)') document.getElementById('acct-name').textContent=t('own_name'); refreshAcct(); }
 }
 /* 18 Dec 2026, the owner's decision: the site offers Arabic and English. The other ten were machine
@@ -6270,180 +6252,23 @@ function openAdView(id){
   rj.onclick=function(){ var aid=a.id; adViewDlg.close(); rejectAd(aid); };
   adViewDlg.showModal();
 }
-/* ---------- audit trail (12 Dec 2026) ---------- */
-var AUDIT_PAGE=25;
-var AUDIT={rows:[],last:null,more:false,busy:false,loaded:false};
-/* The action names are the ones the writes use; these are the words a person reads. Anything not in
-   this map is shown as it is stored rather than guessed at. */
-(function(){
-  var b=document.getElementById('audit-more');
-  if(b) b.addEventListener('click', function(){ renderAudit(false); });
-})();
-var AUDIT_LABEL={
-  'cv.delete':['CV removed','حذف سيرة ذاتية'],
-  'cv.approve':['CV approved','اعتماد سيرة ذاتية'],
-  'cv.reject':['CV rejected','رفض سيرة ذاتية'],
-  'account.grant':['CVs opened or closed for a company','فتح أو قفل السير الذاتية لشركة'],
-  'account.suspend':['Company suspended or restored','إيقاف أو رجوع شركة'],
-  'company.list':['Directory entry changed','تغيير الظهور في الدليل'],
-  'company.verify':['Company verified','توثيق شركة'],
-  'ad.approve':['Ad approved','اعتماد إعلان'],
-  'ad.reject':['Ad rejected','رفض إعلان'],
-  'ad.delete':['Ad removed','حذف إعلان'],
-  'ad.create':['Ad posted','نشر إعلان'],
-  'application.delete':['Job application removed','حذف تقديم وظيفة'],
-  'request.delete':['Quote request removed','حذف طلب عرض سعر'],
-  'counter.cv_stats':['CV counter corrected','تصحيح عدّاد السير الذاتية']
-};
-function auditLabel(a){ var m=AUDIT_LABEL[a]; return m?pick(0,m[0],m[1]):String(a||''); }
-function auditWhen(v){
-  if(!v) return '';
-  var d=null;
-  try{ d=(typeof v.toDate==='function')?v.toDate():new Date(v); }catch(e){ d=null; }
-  if(!d||!isFinite(d)) return '';
-  try{ return d.toLocaleString(LANG==='ar'?'ar-EG':'en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
-  catch(e){ return d.toISOString().slice(0,16).replace('T',' '); }
-}
-function auditRowHtml(r){
-  var who=String(r.actor||'');
-  var mine=(BE&&BE.uid&&BE.uid()===who);
-  var change=[r.before,r.after].filter(function(x){ return x!==''&&x!=null; }).join(' → ');
-  return '<div class="admin-card"><div style="flex:1;min-width:220px">'+
-    '<p style="margin:0"><b dir="auto">'+esc(auditLabel(r.action))+'</b> <span class="mini" dir="ltr">'+esc(String(r.action||''))+'</span></p>'+
-    '<p class="mini" style="margin:4px 0 0">'+esc(auditWhen(r.at))+(r.target?' · '+esc(String(r.target)).slice(0,60):'')+'</p>'+
-    (change?'<p class="mini" style="margin:2px 0 0" dir="auto">'+esc(change).slice(0,160)+'</p>':'')+
-    '<p class="mini" style="margin:2px 0 0" dir="ltr">'+(mine?pick(0,'by you','بواسطتك'):esc(who).slice(0,28))+'</p>'+
-    '</div></div>';
-}
-function paintAudit(){
-  var box=document.getElementById('audit-list'); if(!box) return;
-  var cnt=document.getElementById('audit-count'), more=document.getElementById('audit-more');
-  if(cnt) cnt.textContent=String(AUDIT.rows.length)+(AUDIT.more?'+':'');
-  box.innerHTML=AUDIT.rows.length?AUDIT.rows.map(auditRowHtml).join('')
-    :'<p class="empty-note">'+esc(pick(0,'Nothing recorded yet.','لا يوجد شيء مسجّل بعد.'))+'</p>';
-  if(more) more.style.display=AUDIT.more?'':'none';
-}
-function renderAudit(reset){
-  var box=document.getElementById('audit-list'); if(!box) return;
-  if(!BE||!ownerMode||!BE.auditPage){ box.innerHTML=''; return; }
-  if(reset){ AUDIT={rows:[],last:null,more:false,busy:false,loaded:false}; box.innerHTML=''; }
-  if(AUDIT.busy) return;
-  AUDIT.busy=true;
-  var cnt=document.getElementById('audit-count'), more=document.getElementById('audit-more');
-  if(!AUDIT.loaded) box.innerHTML='<p class="mini">'+esc(pick(0,'Loading the trail…','بحمّل السجل…'))+'</p>';
-  BE.auditPage(AUDIT.last,AUDIT_PAGE).then(function(res){
-    AUDIT.busy=false; AUDIT.loaded=true;
-    AUDIT.rows=AUDIT.rows.concat(res.rows||[]);
-    AUDIT.last=res.last||AUDIT.last; AUDIT.more=!!res.more;
-    paintAudit();
-  }).catch(function(e){
-    AUDIT.busy=false;
-    box.innerHTML='<p class="empty-note">'+esc(pick(0,'Could not read the trail. ','تعذّرت قراءة السجل. ')+(e&&(e.code||e.message)||''))+'</p>';
-  });
-}
-function coBadgeWords(){
-  return {
-    h: pick(0,'Companies and their badge','الشركات ولوجوها','Unternehmen und ihr Logo','Aziende e il loro logo'),
-    give: pick(0,'Give the blue badge','وضع الشارة الزرقاء','Logo geben','Assegna il logo'),
-    take: pick(0,'Remove the blue badge','إزالة الشارة الزرقاء','Logo entfernen','Togli il logo'),
-    none: pick(0,'No companies yet.','لا توجد شركات بعد.','Noch keine Unternehmen.','Ancora nessuna azienda.'),
-    has: pick(0,'has the blue badge','الشارة الزرقاء موجودة','hat das Logo','ha il logo'),
-    hasnot: pick(0,'no badge','بدون لوجو','kein Logo','nessun logo'),
-    badge: pick(0,'Badge','اللوجو','Logo','Logo'),
-    given: pick(0,'The blue badge is on','تم وضع الشارة الزرقاء على','Das Logo ist an','Il logo è su'),
-    taken: pick(0,'The blue badge is off','تم إزالة الشارة الزرقاء من','Das Logo ist weg von','Il logo è stato tolto a'),
-    ask: pick(0,'Only you see this. The badge shows on every ad and company card for every visitor.','أنت وحدك من يرى هذا. يظهر الشعار على كل إعلان وبطاقة شركة لجميع الزوار.','Nur Sie sehen das. Das Logo erscheint bei jedem Besucher auf jeder Anzeige und jeder Firmenkarte.','Solo tu vedi questo. Il logo appare a ogni visitatore su ogni annuncio e scheda azienda.')
-  };
-}
-function renderCompaniesAdmin(){
-  var box=document.getElementById('co-badge-list'); if(!box) return;
-  var W=coBadgeWords();
-  var h=document.getElementById('co-badge-h'); if(h) h.textContent=W.h;
-  var names={};
-  Object.keys(verifiedCompanies).forEach(function(k){ if(verifiedCompanies[k]) names[verifiedCompanies[k]]=true; });
-  // The list is the companies directory and the companies already verified - never the names
-  // people type on an ad. A poster cannot put a company in front of the admin as a badge candidate.
-  (typeof COMPANIES!=='undefined'?COMPANIES:[]).forEach(function(c){ var n=c&&(c.name||c.en); if(n) names[n]=true; });
-  var list=Object.keys(names).sort(function(a,b){ return a.toLowerCase()<b.toLowerCase()?-1:1; });
-  var cnt=document.getElementById('co-count'); if(cnt) cnt.textContent=list.length;
-  if(!list.length){ box.innerHTML='<p class="empty-note">'+esc(W.none)+'</p>'; return; }
-  box.innerHTML=list.map(function(n){
-    var tier=badgeTier(n);
-    /* 16 Dec 2026, the owner's two tiers. The first control gives or takes the blue badge, which the
-       claim queue's confirm also grants. The second gives or takes the gold one, which is his alone and
-       only exists on top of blue, so it stays dead until the blue is on. Neither is offered to a company:
-       this row lives in the admin panel and the rules refuse every other writer. */
-    var tierTxt = tier==='yellow' ? pick(0,'Gold badge','الشارة الذهبية') : (tier==='blue' ? pick(0,'Blue badge','الشارة الزرقاء') : pick(0,'No badge','بدون شارة'));
-    return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin:0">'+esc(n)+'</h4>'+
-      '<p class="mini">'+esc(tierTxt)+'</p></div>'+
-      '<div class="admin-actions">'+
-        '<button class="btn small" type="button" data-co-approve="'+esc(n)+'">'+pick(0,'Approve the request','اعتماد الطلب')+'</button>'+
-        '<button class="btn small" type="button" data-co-badge="'+esc(n)+'">'+(tier?pick(0,'Remove the blue badge','إزالة الشارة الزرقاء'):pick(0,'Give the blue badge','وضع الشارة الزرقاء'))+'</button>'+
-        '<button class="btn small" type="button" data-co-gold="'+esc(n)+'"'+(tier?'':' disabled')+'>'+(tier==='yellow'?pick(0,'Remove the gold badge','إزالة الشارة الذهبية'):pick(0,'Give the gold badge','منح الشارة الذهبية'))+'</button>'+
-      '</div></div>';
-  }).join('');
-  var bs=box.querySelectorAll('[data-co-badge]');
-  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ openCoBadge(this.getAttribute('data-co-badge')); });
-  var as=box.querySelectorAll('[data-co-approve]');
-  for(var k=0;k<as.length;k++) as[k].addEventListener('click', function(){
-    var nm=this.getAttribute('data-co-approve'); var btn=this; btn.disabled=true;
-    if(!(window.BE&&window.BE.approveClaim)){ btn.disabled=false; return; }
-    var uid=(window.CO_UID&&CO_UID[normCo(nm)])||'';
-    if(!uid){ btn.disabled=false; pmSay(pick(0,'We cannot tell who claimed '+nm+'. The claim has to come from a registered account before it can be approved.','تعذّر تحديد صاحب الطلب لـ '+nm+'. يجب أن يكون الطلب من حساب مسجّل قبل الاعتماد.')); return; }
-    BE.approveClaim(coKey(nm),nm,uid).then(function(){ pmSay(pick(0,'The request for '+nm+' is approved. The badge is its own button beside it.','الطلب اتعمد لـ '+nm+'. الشارة وحدها من الزر المجاور.')); renderCompaniesAdmin(); })
-      .catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
-  });
-  var gs=box.querySelectorAll('[data-co-gold]');
-  for(var j=0;j<gs.length;j++) gs[j].addEventListener('click', function(){ if(this.disabled) return; toggleGold(this.getAttribute('data-co-gold')); });
-}
-function openCoBadge(name){
-  var dlg=document.getElementById('co-badge-dlg'); if(!dlg) return;
-  var W=coBadgeWords();
-  document.getElementById('co-badge-title').textContent=name;
-  document.getElementById('co-badge-p').textContent=W.ask;
-  var off=document.getElementById('co-badge-off'), on=document.getElementById('co-badge-on');
-  off.textContent=W.give; on.textContent=W.take;
-  off.onclick=function(){ grantBadge(name); dlg.close(); };
-  on.onclick=function(){ removeBadge(name); dlg.close(); };
-  dlg.showModal();
-}
-async function grantBadge(name){
-  // The badge is a document in the companies collection, written by the admin only (the rules
-  // refuse anyone else). It is what every visitor's page reads, so this is not a local flag.
-  try{
-    if(BE) await BE.setBadge(coKey(name), name, 'blue');
-    // the badge is the verification (his rule, 12 Dec): the account row says the same thing, because
-    // the CV rules read accounts/<uid>.verified and nothing else.
-    var _u=CO_UID[normCo(name)];
-    if(_u && BE.setAcctVerified){ try{ await BE.setAcctVerified(_u,true); if(CO_ACCT[_u]) CO_ACCT[_u].verified=true; }catch(e){ pmWarn('marking the account verified',e); } }
-    verifiedCompanies[normCo(name)]=name; companyTiers[normCo(name)]='blue';
-    renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
-    if(window.pmPaintSeals) window.pmPaintSeals();
-    pmSay(coBadgeWords().given+' '+name);
-  }catch(e){ pmWarn('granting a company badge',e); pmSay(t('pm_action_failed')); }
-}
-async function removeBadge(name){
-  try{
-    if(BE) await BE.unverify(coKey(name), name);
-    var _u2=CO_UID[normCo(name)];
-    if(_u2 && BE.setAcctVerified){ try{ await BE.setAcctVerified(_u2,false); if(CO_ACCT[_u2]) CO_ACCT[_u2].verified=false; }catch(e){ pmWarn('marking the account unverified',e); } }
-    delete verifiedCompanies[normCo(name)]; delete companyTiers[normCo(name)];
-    renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
-    if(window.pmPaintSeals) window.pmPaintSeals();
-    pmSay(coBadgeWords().taken+' '+name);
-  }catch(e){ pmWarn('removing a company badge',e); pmSay(t('pm_action_failed')); }
-}
 /* 16 Dec 2026, the gold badge: his alone, on top of blue, never part of the claim flow. Giving it and
    taking it write the same single field, so there is one truth and no second flag to drift. */
 async function toggleGold(name){
+  /* 19 Dec 2026, one seal only: one press gives the gold seal from any state, a second press takes the
+     badge off. Giving it also marks the account verified, which is what the removed blue control did, so
+     the verification path is not lost with the button. */
   var k=normCo(name), cur=badgeTier(name);
-  if(!cur){ pmSay(pick(0,'The blue badge first, then the gold one.','الشارة الزرقاء الأول، وبعدها الذهبية.')); return; }
   try{
-    if(cur==='yellow'){ await BE.setBadge(coKey(name),name,'blue'); companyTiers[k]='blue'; }
-    else { await BE.setBadge(coKey(name),name,'yellow'); companyTiers[k]='yellow'; }
+    if(cur==='yellow'){ await BE.setBadge(coKey(name),name,''); delete companyTiers[k]; }
+    else {
+      await BE.setBadge(coKey(name),name,'yellow'); companyTiers[k]='yellow';
+      var _u=CO_UID[normCo(name)];
+      if(_u && BE.setAcctVerified){ try{ await BE.setAcctVerified(_u,true); if(CO_ACCT[_u]) CO_ACCT[_u].verified=true; }catch(e){ pmWarn('marking the account verified',e); } }
+    }
     renderCompaniesAdmin(); renderMarket(); renderJobs(); renderFeatured(); renderApprovals();
     if(window.pmPaintSeals) window.pmPaintSeals();
-    pmSay(cur==='yellow' ? pick(0,'The blue badge is back on '+name,'رجعت الشارة الزرقاء لـ '+name) : pick(0,'The gold badge is on '+name,'الشارة الذهبية بقت على '+name));
+    pmSay(cur==='yellow' ? pick(0,'The gold badge is off '+name,'الشارة الذهبية اتشالت من '+name) : pick(0,'The gold badge is on '+name,'الشارة الذهبية بقت على '+name));
   }catch(e){ pmWarn('setting the gold badge',e); pmSay(t('pm_action_failed')); }
 }
 function renderApprovals(){
@@ -8645,8 +8470,6 @@ function renderNewCompanies(){
       if(typeof renderCompanies==='function') renderCompanies();
     }).catch(function(){ self.disabled=false; });
   });
-  var bg=box.querySelectorAll('[data-co-badge2]');
-  for(var j2=0;j2<bg.length;j2++) bg[j2].addEventListener('click',function(){ openCoBadge(this.getAttribute('data-co-badge2')); });
   var cvb=box.querySelectorAll('[data-co-cv]');
   for(var k=0;k<cvb.length;k++) cvb[k].addEventListener('click',function(){
     var uid=this.getAttribute('data-co-cv'), self2=this, nm='';
@@ -8670,7 +8493,7 @@ function coPanelHtml(c){
   var h='<div class="admin-card" style="margin-top:-4px"><div class="admin-actions" style="flex-wrap:wrap;gap:8px">';
   if(c.listed!==true) h+='<button class="btn small" type="button" data-newlist="'+esc(c.id)+'">'+esc(t('co_dir'))+'</button>';
   h+='<button class="btn small'+(cv?'':' ghost')+'" type="button" data-co-cv="'+esc(c.id)+'"'+(byPlan?(' title="'+esc(t('co_plan_cv'))+'"'):'')+'>'+esc(cv?t('co_cv_close'):t('co_cv_open'))+'</button>';
-  h+='<button class="btn small'+(ver?'':' ghost')+'" type="button" data-co-badge2="'+esc(c.name||'')+'">'+esc(ver?t('co_badge_take'):t('co_badge_give'))+'</button>';
+
   return h+'</div></div>';
 }
 function openOwnerDrawer(open){ if(open){ if(location.hash!=='#owner') location.hash='#owner'; else showView(); } else if(location.hash==='#owner'){ location.hash='#'; } }
@@ -8713,7 +8536,7 @@ function renderAdminInbox(){
           + '<p class="claim-fact"><span class="lbl">'+L1('دومين بريد صاحب الطلب مقابل دومين موقع الشركة','The claimant&rsquo;s domain against the company&rsquo;s website domain')+'</span><b data-codom="'+uid+'">&hellip;</b></p>'
           + '<p class="mini">'+esc(c.city||'')+(c.country?' · '+esc(c.country):'')+(c.siteUrl?' · '+esc(c.siteUrl):'')+'</p>'
           + '<div class="claim-end"><label class="claim-tick"><input type="checkbox" data-claim-tick="'+uid+'" /> <span>'+pick(0,'I confirm the contact address is on the company&rsquo;s own domain','أؤكد أن بريد التواصل على دومين الشركة نفسها')+'</span></label>'
-          + '<button class="btn small" data-claim-ok="'+uid+'" disabled>'+pick(0,'Confirm and set the blue badge','تأكيد ووضع الشارة الزرقاء')+'</button></div>'
+          + '<button class="btn small" data-claim-ok="'+uid+'" disabled>'+pick(0,'Confirm and approve','تأكيد واعتماد')+'</button></div>'
           + '</div></div>';
       }).join('') : '<p class="empty-note">'+pick(0,'No claims waiting.','لا توجد طلبات قيد الانتظار.')+'</p>';
       /* the facts that need the company's own record, filled in per row */
@@ -9244,7 +9067,7 @@ function showView(){
      inbox, the approvals and the audit log against their own account. The view is gated here too and
      the address is put back to the home page. */
   if(v==='owner' && !ownerMode){ try{ location.hash='#home'; }catch(e){} v='home'; }
-  if(v==='owner'){ renderApprovals(); renderAdminInbox(); renderAudit(true); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
+  if(v==='owner'){ renderApprovals(); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
   var kids=document.querySelectorAll('#top > [data-view]');
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
   var links=document.querySelectorAll('nav.main a');
