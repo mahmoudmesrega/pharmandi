@@ -8859,11 +8859,11 @@ function pmSettleNav(){
 }
 window.pmSettleNav=pmSettleNav;
 window.pmPurgeExcluded=pmPurgeExcluded;
+/* 19 Dec 2026: the Subscriptions page is one public line now, so there is nothing on it to hide. The
+   ownerMode gate is gone with the plans - it was hiding a page that holds nothing secret, and on a cold
+   load it ran before the admin's session resolved, so the page drew blank for him and never redrew.
+   What the gate also did, settling the nav labels, is kept. */
 function pmGatePlans(){
-  var pl=document.getElementById('plans'); if(!pl) return;
-  var w=pl.querySelector('.wrap'); if(!w) return;
-  var admin=isOwner();
-  w.style.display = admin ? '' : 'none';
   try{ pmPurgeExcluded(); }catch(e){}
   try{ pmSettleNav(); }catch(e){}
 }
