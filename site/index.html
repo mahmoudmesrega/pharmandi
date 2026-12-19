@@ -7135,7 +7135,17 @@ function myAcct(){
   return {plan:(a&&a.plan)||'free', verified:!!(a&&a.verified===true), company:(a&&a.company)||'', cvGrant:!!(a&&a.cvGrant===true), suspended:!!(a&&a.suspended===true)};
 }
 function hasPaidPlan(){ var p=myAcct().plan; return p==='basic'||p==='premium'||p==='plus'; }
-function canSeeApis(){ if(SUBS_PAUSED) return true; return myAcct().plan==='plus'; }
+function canSeeApis(){
+  /* 19 Dec 2026: this said yes to everyone while subscriptions are paused, and the page then drew the
+     search row, the three selects and four zero counts for a signed-out visitor - while the records
+     themselves are readable only by an admin, or by a signed-in, non-suspended, verified company. The
+     gate now makes the same test the rule makes, so the page cannot promise what the database refuses,
+     and renderApiGate() turns it into one panel instead of an empty list. */
+  if(typeof ownerMode!=='undefined' && ownerMode) return true;
+  if(typeof ACCT==='undefined' || !ACCT) return false;
+  var a=myAcct();
+  return a.verified===true && a.suspended!==true;
+}
 function cvViewer(){
   var a=myAcct();
   // The admin sees the same list a verified company sees, plus the pending and rejected rows.
@@ -9137,6 +9147,7 @@ function showView(){
   /* 19 Dec 2026, his word: a search he typed stayed in the box and stayed applied when he came back to
      the page. Coming back to the section now starts from an empty field and the whole register. */
   if(v==='apis'){
+    if(typeof renderApiGate==='function') renderApiGate();
     if(viewChanged){
       apiQ='';
       var aqi=document.getElementById('api-q'); if(aqi) aqi.value='';

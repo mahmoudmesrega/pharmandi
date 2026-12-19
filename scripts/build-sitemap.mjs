@@ -8,6 +8,7 @@
 // out, because a sitemap is a request to index.
 import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const SITE = 'https://pharmandi.com';
 const ALTERNATES = [
@@ -16,7 +17,20 @@ const ALTERNATES = [
   ['x-default', SITE + '/'],
 ];
 
-export function buildSitemap(distDir, date = new Date()) {
+/* 19 Dec 2026: the stamp used to be the wall clock, so the same commit built a different sitemap before
+   and after UTC midnight - check-build-parity flapped red for nothing, and a gate that goes red for
+   nothing teaches everyone to ignore it. The date is now the commit's own date: the build is a function
+   of the tree, and the stamp only moves when something is actually committed. */
+function commitDate() {
+  try {
+    const iso = execFileSync('git', ['show', '-s', '--format=%cI', 'HEAD'], { encoding: 'utf8' }).trim();
+    const d = new Date(iso);
+    if (!Number.isNaN(d.getTime())) return d;
+  } catch (e) { /* not a git checkout: fall through to the clock */ }
+  return new Date();
+}
+
+export function buildSitemap(distDir, date = commitDate()) {
   const lastmod = date.toISOString().slice(0, 10);
   const alt = ALTERNATES.map(([h, href]) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${href}" />`).join('\n');
   const urls = [];
