@@ -12,8 +12,10 @@
   script compares a field-level fingerprint of every restored document with the dump.
 - **Failure visibility**: a failed nightly run opens a GitHub issue (proven against a real failure on
   7 December). Nobody is emailed; an issue is only seen if the repository is watched.
-- **R2 object storage** (uploaded CVs, photos, logos) has **no separate backup**. Versioning and a
-  lifecycle rule are not configured. Losing a CV object is unrecoverable.
+- **R2 object storage** (uploaded CVs, photos, logos): versioning is not available on this account,
+  so there are two copy paths instead — the uploads mirror (03:17 UTC) and the CV snapshot
+  (01:37 UTC). Both are described under "The R2 copy path, 19 December 2026" at the end of this file.
+  Neither has been used to restore anything yet.
 
 ## RPO and RTO — honest numbers
 
@@ -191,3 +193,45 @@ is the Worker's only clock. Version 8, one dispatch per UTC day at the 02:17Z sl
 Both days also repeated the H6-1 symptom in the run log: `the receiver recorded no hash for <dump>, so
 its bytes were not compared against a recorded value`. Until the receiver stores a hash, a good dump and
 a corrupted one look the same to the verifier.
+
+## The R2 copy path, 19 December 2026
+
+Two Workers copy objects out of `pharmandi-uploads` into the private `pharmandi-backups` bucket. Both
+are daily, both are verified below from the bucket itself rather than from their source code.
+
+**The uploads mirror** (`pharmandi-uploads-mirror`, cron `17 3 * * *` = 03:17 UTC). Copies every
+uploaded object to `mirror/<key>`, skipping `usage/` and `quota/`. When a source object disappears it
+records `missingSince` and deletes the mirror copy fifteen days later. Deployed 18 December (the audit
+log records "Configured 1 schedules on script pharmandi-uploads-mirror" at 20:11:05Z) and running:
+`mirror/state.json` was rewritten by the cron at `2026-12-19T03:17:58Z` with 9 objects and 573,638
+bytes mirrored, all under `photo/`.
+
+**The CV snapshot** (`pharmandi-cv-backup`, cron `37 1 * * *` = 01:37 UTC). Copies every object under
+`cv/` to `cv-snapshots/<YYYY-MM-DD>/<uid>/<uuid>.<ext>` and prunes whole days past `RETENTION_DAYS`,
+which was set to 15 on 18 December. The upload path is `cv/<uid>/<uuid>.<ext>` (`pharmandi-upload`,
+line 414), so a restore means putting the bytes back at that key: the file link a company holds is
+the key, not a copy of the file.
+
+**What a candidate's CV goes through.** It lands in `pharmandi-uploads/cv/<uid>/<uuid>.<ext>` at the
+moment of upload; the next 01:37 run copies it into `cv-snapshots/<that day>/`, and the next 03:17 run
+copies it into `mirror/cv/`. Both runs are daily, so a CV uploaded at any hour is unprotected by
+either for up to about 24 hours. If the candidate deletes it, the uploads copy goes at once, the
+mirror keeps its copy until fifteen days after it noticed the deletion (noticed at the next 03:17
+run), and the dated snapshots keep their copies until their day is fifteen days old. The CV is
+therefore recoverable for at least fifteen days after deletion, and the record of the submission
+itself (the `cvs` collection) is in the nightly Firestore dump.
+
+**The defect this exposed, and the fix that is parked.** On 19 December the CV snapshot's marker
+(`cv-snapshots/_marker.json`) had not moved since `2026-12-09T20:08:14Z`, which read as a dead job.
+It was not dead: twelve cron invocations in thirty days, no exceptions, no 5xx. It had nothing to
+copy — the uploads bucket holds no `cv/` prefix yet — and `lastRun` was written as the newest upload
+it had copied, so an idle run left the marker where it was. A healthy idle job and a stopped job
+wrote the same file, and nothing checked the file either way.
+
+The fix is written, tested and **not deployed**: branch `fix/cv-backup-marker-heartbeat`, commit
+`6890b26`, `workers/pharmandi-cv-backup/` (the source was not in the repository before this). It
+writes `lastRun` on every run with `seen`/`fresh`/`copied`/`removed`/`capped` counts, keeps the
+incremental position in a separate `watermark`, stops a capped run from advancing the watermark, and
+adds a second cron at 05:23 UTC that fails its own invocation, after alerting, when the marker is
+older than 26 hours. 45 checks green (`node test/worker.test.mjs`). Deploying it needs the owner's
+word: it adds a cron trigger and replaces the script.
