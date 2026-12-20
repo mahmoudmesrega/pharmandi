@@ -5018,12 +5018,18 @@ function fmtMoney(n,cur){ var x=String(Math.round(+n)).replace(/\B(?=(\d{3})+(?!
 function renderMarket(){
   var box=document.getElementById('mkt-grid'); if(!box) return;
   var html='';
-  if(!BE && mktCat!=='part') MARKET.forEach(function(m,idx){
+  /* 20 Dec 2026: the example listings were drawn on a cold load because the seed branch runs when the
+     backend object does not exist yet - which is the first paint of every visit, so a visitor saw
+     "EXAMPLE LISTING, Punches, dies, screens & hoppers" for a few seconds before the real ads landed.
+     The seeds are now behind an explicit ?demo=1, so the production page draws the empty state at once
+     and only a preview harness ever sees sample content. */
+  var DEMO_SEEDS=/[?&]demo=1/.test(location.search);
+  if(DEMO_SEEDS && !BE && mktCat!=='part') MARKET.forEach(function(m,idx){
     if(removedSeed['market-'+idx]) return;
     if(mktFilter!=='all' && m.cond!==mktFilter) return;
     html += machineCard(m);
   });
-  if(!BE && mktCat!=='machine' && (mktFilter==='all'||mktFilter==='new')) SUPPLIES.forEach(function(sp,idx){
+  if(DEMO_SEEDS && !BE && mktCat!=='machine' && (mktFilter==='all'||mktFilter==='new')) SUPPLIES.forEach(function(sp,idx){
     if(sp.cat!=='part') return;
     var sid='s-'+idx;
     html += '<article class="card" data-k="p|'+esc(sp.name.en)+'">'+heartBtn(sid)+ph(sp.img,sp.name.en)+
