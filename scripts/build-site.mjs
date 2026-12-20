@@ -26,7 +26,16 @@ console.log('directory cards rendered from the records: ' + cardStats.touched + 
 
 mkdirSync(root + 'dist/js', { recursive: true });
 const pagePath = root + 'dist/index.html';
-const source = readFileSync(pagePath, 'utf8');
+let source = readFileSync(pagePath, 'utf8');
+/* 20 Dec 2026: sample listings belong to a preview build and nowhere else. Everything between the
+   PM-DEMO-ONLY markers is removed from the production page, so no query string, console flag or shared
+   link can make pharmandi.com draw an example listing. Set PM_DEMO=1 to keep the block for a preview. */
+if (!process.env.PM_DEMO) {
+  const before = source.length;
+  source = source.replace(/\/\* PM-DEMO-ONLY-START \*\/[\s\S]*?\/\* PM-DEMO-ONLY-END \*\//g, '');
+  if (source.length === before) console.warn('build: no PM-DEMO-ONLY block found; check the markers');
+  else console.log('preview-only block removed from the production page: ' + (before - source.length) + ' bytes');
+}
 const parts = [];
 let pos = 0;
 let minified = 0;

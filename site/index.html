@@ -5021,21 +5021,23 @@ function renderMarket(){
   /* 20 Dec 2026: the example listings were drawn on a cold load because the seed branch runs when the
      backend object does not exist yet - which is the first paint of every visit, so a visitor saw
      "EXAMPLE LISTING, Punches, dies, screens & hoppers" for a few seconds before the real ads landed.
-     The seeds are now behind an explicit ?demo=1, so the production page draws the empty state at once
-     and only a preview harness ever sees sample content. */
-  var DEMO_SEEDS=/[?&]demo=1/.test(location.search);
-  if(DEMO_SEEDS && !BE && mktCat!=='part') MARKET.forEach(function(m,idx){
+     The block below is a preview-build-only block: scripts/build-site.mjs deletes everything between the
+     markers unless PM_DEMO=1, so the production bundle has no path that can render a sample listing,
+     whatever the query string. */
+  /* PM-DEMO-ONLY-START */
+  if(!BE && mktCat!=='part') MARKET.forEach(function(m,idx){
     if(removedSeed['market-'+idx]) return;
     if(mktFilter!=='all' && m.cond!==mktFilter) return;
     html += machineCard(m);
   });
-  if(DEMO_SEEDS && !BE && mktCat!=='machine' && (mktFilter==='all'||mktFilter==='new')) SUPPLIES.forEach(function(sp,idx){
+  if(!BE && mktCat!=='machine' && (mktFilter==='all'||mktFilter==='new')) SUPPLIES.forEach(function(sp,idx){
     if(sp.cat!=='part') return;
     var sid='s-'+idx;
     html += '<article class="card" data-k="p|'+esc(sp.name.en)+'">'+heartBtn(sid)+ph(sp.img,sp.name.en)+
       '<div class="bd"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="badge spare">'+t('spare_badge')+'</span> '+'<span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige','Inserzione di esempio')+'</span>'+'</div><h3>'+sp.name[LANG]+'</h3><p>'+sp.note[LANG]+'</p>' +
       '<div class="meta"><span class="price">'+t('price_req2')+'</span><span style="display:flex;gap:12px;align-items:center">'+cartBtn(sid)+'<button class="link-btn" data-mktbuy="'+esc(sp.name.en)+'">'+t('quote')+'</button></span></div></div></article>';
   });
+  /* PM-DEMO-ONLY-END */
   userAds.forEach(function(a){
     if(a.status!=='published'||a.kind!=='machine') return;
     var acat=a.cat==='part'?'part':'machine';
@@ -5092,6 +5094,7 @@ function renderLabIpc(){
 function renderSupplies(){
   var box=document.getElementById('supply-grid'); if(!box) return;
   var html='';
+  /* PM-DEMO-ONLY-START */
   if(!BE) SUPPLIES.forEach(function(s){
     if(s.cat==='part') return;
     var sid='s-'+SUPPLIES.indexOf(s);
@@ -5099,6 +5102,7 @@ function renderSupplies(){
       '<div class="bd"><div style="display:flex;gap:8px">'+'<span class="badge sample">'+pick(0,'Example listing','مثال توضيحي','Beispielanzeige','Inserzione di esempio')+'</span>'+'</div><h3>'+s.name[LANG]+'</h3><p>'+s.note[LANG]+'</p>' +
       '<div class="meta"><span class="price">USD</span><span style="display:flex;gap:12px;align-items:center">'+cartBtn(sid)+'<button class="link-btn" data-supply="'+s.name.en+'">'+t('quote')+'</button></span></div></div></article>';
   });
+  /* PM-DEMO-ONLY-END */
   var sec2=box.closest('section');
   // An empty live collection used to hide the whole section, which left the nav link opening a blank
   // page. Keep the section and say plainly that nothing is listed yet.
