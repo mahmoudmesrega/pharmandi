@@ -3651,25 +3651,6 @@ html[lang="en"] #co-static .t-ar{display:none}
   </div>
 </dialog>
 
-<!-- DELETE A COMPANY (20 Dec 2026). The row's Delete button opens this and never deletes on its own:
-     the dialog names every document that goes, everything that stays, and the one thing he chooses -
-     whether the company's ads and job posts go with it. -->
-<dialog id="co-del-dlg" aria-labelledby="co-del-h">
-  <div class="dlg-in" style="position:relative">
-    <button class="x" data-close aria-label="Close">×</button>
-    <h3 id="co-del-h">—</h3>
-    <div id="co-del-body"></div>
-    <label id="co-del-ads-wrap" style="display:none;gap:8px;align-items:flex-start;margin:12px 0 4px;font-size:.85rem;cursor:pointer">
-      <input type="checkbox" id="co-del-ads" style="flex:0 0 auto;width:16px;height:16px;margin:2px 0 0" />
-      <span id="co-del-ads-txt" style="flex:1 1 auto;text-align:start"></span>
-    </label>
-    <div class="row" style="margin-top:12px">
-      <button class="btn danger" type="button" id="co-del-go">—</button>
-      <button class="btn ghost" type="button" data-close id="co-del-cancel">—</button>
-    </div>
-  </div>
-</dialog>
-
 <!-- PLAN LOCK -->
 <dialog id="plan-lock-dlg" aria-labelledby="plock-title">
   <div class="dlg-in" style="position:relative">
@@ -6300,7 +6281,6 @@ function renderCompaniesAdmin(){
       '<div class="admin-actions">'+
         (claim==='pending' ? '<button class="btn small" type="button" data-co-approve="'+esc(uid)+'">'+pick(0,'Approve the request','اعتماد الطلب')+'</button>' : '')+
         '<button class="btn small" type="button" data-co-gold="'+esc(n)+'">'+(tier==='yellow'?pick(0,'Remove the gold badge','إزالة الشارة الذهبية'):pick(0,'Give the gold badge','منح الشارة الذهبية'))+'</button>'+
-        '<button class="btn small danger" type="button" data-co-del="'+esc(uid)+'">'+pick(0,'Delete','حذف')+'</button>'+
       '</div></div>';
   }).join('');
   var as=box.querySelectorAll('[data-co-approve]');
@@ -6316,46 +6296,10 @@ function renderCompaniesAdmin(){
   });
   var gs=box.querySelectorAll('[data-co-gold]');
   for(var j=0;j<gs.length;j++) gs[j].addEventListener('click', function(){ if(this.disabled) return; toggleGold(this.getAttribute('data-co-gold')); });
-  var ds=box.querySelectorAll('[data-co-del]');
-  for(var i2=0;i2<ds.length;i2++) ds[i2].addEventListener('click', function(){ openDeleteCompany(this.getAttribute('data-co-del')); });
 }
 /* 20 Dec 2026: deleting a company is the one action in this panel that cannot be undone, so it never
    fires from the row. The row opens this dialog, the dialog names every document that goes and every
    thing that stays, and only the button inside it deletes. */
-var CO_DEL=null;
-function openDeleteCompany(uid){
-  var c=null;
-  (typeof coAllCards!=='undefined'&&coAllCards?coAllCards:[]).forEach(function(x){ if(String(x.id)===String(uid)) c=x; });
-  if(!c) return;
-  var name=String(c.name||'Company'), slug=String(c.claimCompany||'');
-  var ads=(typeof userAds!=='undefined'&&userAds?userAds:[]).filter(function(a){ return a&&(String(a.companyUid||'')===String(uid)||String(a.ownerUid||'')===String(uid)); });
-  var jobs=ads.filter(function(a){ return a.kind==='job'; }), items=ads.filter(function(a){ return a.kind!=='job'; });
-  CO_DEL={uid:uid,name:name,slug:slug,ads:ads.map(function(a){ return String(a.id); })};
-  var dlg=document.getElementById('co-del-dlg'); if(!dlg) return;
-  document.getElementById('co-del-h').textContent=pick(0,'Delete '+name+'?','حذف '+name+'؟');
-  var gone=[
-    pick(0,'the company record, so it leaves this panel and the directory','سجل الشركة، فبيخرج من البانل ومن الدليل'),
-    pick(0,'its gold seal, if it carries one','الشارة الذهبية لو عليها واحدة'),
-    pick(0,'its claim on the page, so the page goes back to unclaimed','طلب ملكية الصفحة، فالصفحة ترجع غير مملوكة')
-  ];
-  if(slug) gone.push(pick(0,'the page content it saved: profile, production, quality and contacts','محتوى صفحته اللي حفظته: الملف والإنتاج والجودة والتواصل'));
-  var stays=[
-    pick(0,'the person\'s login and account row - the rules refuse that delete from a browser, so the account stays as a personal one','حساب الشخص ودخوله - القواعد بترفض الحذف ده من المتصفح، فالحساب بيفضل حساب فرد'),
-    pick(0,'the files it uploaded (logo, photos) in storage','الملفات اللي رفعها (الشعار والصور) في التخزين')
-  ];
-  if(ads.length) stays.push(pick(0,'its '+ads.length+' ad(s) and job post(s) unless you tick the box below',ads.length+' إعلان/وظيفة ليه، إلا لو علّمت على الخيار تحت'));
-  var li=function(a){ return '<li>'+esc(a)+'</li>'; };
-  document.getElementById('co-del-body').innerHTML =
-    '<p class="mini" style="margin:0 0 8px">'+pick(0,'This cannot be undone.','مش ممكن نرجّعها بعد كده.')+'</p>'+
-    '<h4 style="margin:8px 0 4px">'+pick(0,'Removed','بيتشال')+'</h4><ul class="mini" style="margin:0 0 10px;padding-inline-start:18px">'+gone.map(li).join('')+'</ul>'+
-    '<h4 style="margin:8px 0 4px">'+pick(0,'Stays','بيفضل')+'</h4><ul class="mini" style="margin:0;padding-inline-start:18px">'+stays.map(li).join('')+'</ul>';
-  var wrap=document.getElementById('co-del-ads-wrap'), cb=document.getElementById('co-del-ads');
-  if(ads.length){
-    wrap.style.display='flex'; cb.checked=true;
-    document.getElementById('co-del-ads-txt').textContent=pick(0,'Also remove their '+ads.length+' ad(s) and job post(s) ('+items.length+' ad, '+jobs.length+' job)','كمان نشيل '+ads.length+' إعلان/وظيفة بتاعتهم ('+items.length+' إعلان، '+jobs.length+' وظيفة)');
-  } else { wrap.style.display='none'; cb.checked=false; }
-  dlg.showModal();
-}
 /* 16 Dec 2026, the gold badge: his alone, on top of blue, never part of the claim flow. Giving it and
    taking it write the same single field, so there is one truth and no second flag to drift. */
 async function toggleGold(name){
@@ -6620,40 +6564,7 @@ function wireDialog(id){
   d.addEventListener('click', function(e){ if(e.target===d) d.close(); });
   return d;
 }
-var adViewDlg=wireDialog('ad-view-dlg'), coDelDlg=wireDialog('co-del-dlg'), cvDlg=wireDialog('cv-dlg'), planLockDlg=wireDialog('plan-lock-dlg'), signinDlg=wireDialog('signin-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), sellDlg=wireDialog('sell-dlg');
-/* 20 Dec 2026: the delete confirm is wired once, here. The button inside the dialog is the only place
-   a company record leaves, and it acts on what the dialog was opened with, so the row and the write
-   cannot disagree. Nothing is deleted until that button is pressed. */
-(function(){
-  var go=document.getElementById('co-del-go'), cx=document.getElementById('co-del-cancel');
-  if(!go) return;
-  go.textContent=pick(0,'Delete for good','احذف نهائي');
-  if(cx) cx.textContent=pick(0,'Cancel','إلغاء');
-  go.addEventListener('click', function(){
-    if(!CO_DEL) return;
-    var cb=document.getElementById('co-del-ads');
-    var ads=(cb&&cb.checked)?CO_DEL.ads.slice():[];
-    var nm=CO_DEL.name, uid=CO_DEL.uid;
-    if(!(window.BE&&BE.deleteCompany)){ pmSay(pick(0,'Deleting is not available right now.','الحذف مش متاح دلوقتي.')); return; }
-    go.disabled=true;
-    BE.deleteCompany(uid,{ads:ads}).then(function(){
-      CO_DEL=null; go.disabled=false; if(window.coDelDlg) coDelDlg.close(); else document.getElementById('co-del-dlg').close();
-      pmSay(pick(0,nm+' is deleted.','تم حذف '+nm+'.'));
-      if(typeof refreshNewCompanies==='function') refreshNewCompanies();
-      if(typeof renderAdminInbox==='function') renderAdminInbox();
-      if(typeof renderApprovals==='function') renderApprovals();
-      renderCompaniesAdmin();
-      if(typeof renderCompanies==='function') renderCompanies();
-      if(typeof renderMarket==='function') renderMarket();
-      if(typeof renderJobs==='function') renderJobs();
-      if(window.pmPaintSeals) window.pmPaintSeals();
-    }).catch(function(e){
-      go.disabled=false; pmWarn('deleting a company',e);
-      var code=(e&&(e.code||e.message))||'';
-      pmSayErr('deleting a company',e,'الشركة ماتحذفتش ('+code+').','The company was not deleted ('+code+').');
-    });
-  });
-})();
+var adViewDlg=wireDialog('ad-view-dlg'), cvDlg=wireDialog('cv-dlg'), planLockDlg=wireDialog('plan-lock-dlg'), signinDlg=wireDialog('signin-dlg'), buyDlg=wireDialog('buy-dlg'), applyDlg=wireDialog('apply-dlg'), postadDlg=wireDialog('postad-dlg'), sellDlg=wireDialog('sell-dlg');
 var JOBCATS=[
   {v:'doctor',en:'Doctor / Pharmacist',ar:'طبيب / صيدلي',de:'Arzt / Apotheker'},
   {v:'technician',en:'Technician',ar:'فني',de:'Techniker'},
@@ -9843,40 +9754,6 @@ async function pmBootFB(){
          the bytes stay behind after the record that pointed at them is gone.
        - their ads and job posts, unless the admin ticks the box. A live listing is his call, not a
          side effect of removing a company. */
-    deleteCompany:async function(uid,opts){
-      opts=opts||{};
-      var card=await fs.getDoc(fs.doc(db,'companyCards',String(uid)));
-      if(!card.exists()) throw new Error('no-card');
-      var data=card.data()||{};
-      var name=String(data.name||''), slug=String(data.claimCompany||'');
-      var keys={}; keys[coKey(name)]=1; if(slug) keys[slug]=1;
-      /* The listings go first, one at a time through the path the panel already uses for them, because
-         that path is the one that keeps the pending counter right: the rules allow one decrement per
-         write and only for the ad that is leaving. If one of them is refused the company is not
-         touched, so the admin never ends up with a deleted company and live ads. */
-      var ads=(opts.ads||[]).map(String);
-      for(var i=0;i<ads.length;i++) await BE.deleteAd(ads[i]);
-      var b=fs.writeBatch(db);
-      b.delete(fs.doc(db,'companyCards',String(uid)));
-      Object.keys(keys).forEach(function(k){
-        b.delete(fs.doc(db,'companies',k));
-        b.delete(fs.doc(db,'companyOwners',k));
-      });
-      if(slug){
-        ['companyProfiles','companyProduction','companyQuality','companyContacts'].forEach(function(col){ b.delete(fs.doc(db,col,slug)); });
-      }
-      await b.commit();
-      /* The trail row goes in its own write, after the commit. The rules accept a fixed list of admin
-         actions, and this one is the newest name on it: if the site reaches production before the
-         rules do, the deletion must still work, so a refused row is logged and never takes the delete
-         with it. Once the rules ship, every delete lands on the trail. */
-      BE.auditAppend(null,'company.delete',String(uid),name+(slug?(' · '+slug):' · no page'),'deleted'+(ads.length?(' + '+ads.length+' ads'):''));
-      /* The seal that was just deleted leaves the in-page map too, both of its keys, so the directory
-         stops painting it without a reload. */
-      Object.keys(keys).forEach(function(k){ delete verifiedCompanies[k]; delete companyTiers[k]; });
-      delete verifiedCompanies[normCo(name)]; delete companyTiers[normCo(name)];
-      if(typeof CO_UID!=='undefined') delete CO_UID[normCo(name)];
-    },
     /* 16 Dec 2026: approving a claim is its own admin action, with no badge attached. The owner's
        rule: approve first, then grant the badge separately from the companies page. */
     /* 16 Dec 2026, layer 2: the company's own page documents. companyProfiles is the public display
