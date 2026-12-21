@@ -9106,6 +9106,10 @@ function showView(){
      inbox, the approvals and the audit log against their own account. The view is gated here too and
      the address is put back to the home page. */
   if(v==='owner' && !ownerMode){ try{ location.hash='#home'; }catch(e){} v='home'; }
+  /* 21 Dec 2026, his word: the Subscriptions page is his alone. A visitor who types #plans is left on
+     the view they were already on - no redirect, no message, and the section never becomes the visible
+     one - and the nav link is caught below so a click does not change the address at all. */
+  if(v==='plans' && !ownerMode){ v=(lastView && lastView!=='plans')?lastView:'home'; }
   if(v==='owner'){ renderApprovals(); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
   var kids=document.querySelectorAll('#top > [data-view]');
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
@@ -9127,6 +9131,13 @@ function showView(){
     loadSuppliers();
   }
 }
+/* 21 Dec 2026: the Subscriptions word stays in the nav, and for anyone but the admin it does nothing -
+   the click is stopped before the address changes, so the visitor stays exactly where they were. */
+document.addEventListener('click', function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href="#plans"]'):null;
+  if(!a || ownerMode) return;
+  e.preventDefault();
+}, true);
 window.addEventListener('hashchange', showView);
 showView();
 
