@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # Builds two sample Pharmandi company pages (preview only) from real company data.
 import os, shutil, html
+
+GLYPH_HERO = ('<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg>')
+
 from chip import CHIP_CSS, SPRITE, chip as vchip, both as vchip_both
 
 OUT = "/tmp/build"
@@ -539,7 +542,11 @@ def hero(d):
         logo_tile = (f'<div class="logo-tile{" dark" if d.get("logo_dark") else ""}">'
                      f'<img src="{d["logo"]}" alt="{html.escape(d["name_en_short"])} logo" /></div>')
     else:
-        logo_tile = f'<div class="logo-tile init" aria-hidden="true">{html.escape(d.get("initials") or "")}</div>'
+        # 21 Dec 2026: no Latin name means no letters. The tile draws a neutral company glyph rather
+        # than an Arabic letter or a manufactured transliteration.
+        _ini = html.escape(d.get("initials") or "")
+        logo_tile = (f'<div class="logo-tile init" aria-hidden="true">{_ini}</div>' if _ini
+                     else f'<div class="logo-tile init glyph" aria-hidden="true">{GLYPH_HERO}</div>')
     if d.get('hero_img'):
         card_cls, hero_photo = 'hero-card', (f'<figure class="hero-photo"><img src="{d["hero_img"]}" alt="" />'
                                              f'<figcaption>{T(d["hero_cap_ar"], d["hero_cap_en"])}</figcaption></figure>')
