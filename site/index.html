@@ -7536,7 +7536,9 @@ function renderCvSelects(){
     if(!c.dept){ none++; return; }
     dc[c.dept]=(dc[c.dept]||0)+1;
   });
-  var depts=JOBDEPTS.map(function(d){ return {v:d.k,en:d.en,ar:d.ar}; });
+  /* 21 Dec 2026: the list narrows, it does not just lose its counts. A department with nothing under the
+     chosen qualification is not offered at all. */
+  var depts=JOBDEPTS.filter(function(d){ return dc[d.k]; }).map(function(d){ return {v:d.k,en:d.en,ar:d.ar}; });
   if(none) depts=depts.concat([{v:'__none',en:t('cvs_not_classified'),ar:t('cvs_not_classified')}]);
   cvFillSel('cv-f-dept', depts, t('cvs_all_dept'), cvF.dept, dc);
   var rc={};
