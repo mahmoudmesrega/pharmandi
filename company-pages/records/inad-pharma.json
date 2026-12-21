@@ -1,6 +1,6 @@
 {
  "slug": "inad-pharma",
- "name_en": "Inad Pharma — International Advanced Pharmaceutical Industries",
+ "name_en": "الشركة الدولية المتطورة للصناعات الدوائية (ايناد فارما)",
  "name_ar": "الشركة الدولية المتطورة للصناعات الدوائية (ايناد فارما)",
  "legal_en": "",
  "legal_ar": "",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed from NFSA list FF02 (up to 20 Sep 2026), row 40. No official website found in search; the record is the roster row, not a site reading.",
+ "batch_notes": "Listed from NFSA list FF02 (up to 20 Sep 2026), row 40. No official website found in search; the record is the roster row, not a site reading. | Displayed name is the Arabic name as printed on the roster; the Latin form used only for the URL slug is \"Inad Pharma — International Advanced Pharmaceutical Industries\".",
  "_tier": "page-worth",
  "_has_contact": false
 }
