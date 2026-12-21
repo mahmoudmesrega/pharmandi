@@ -442,7 +442,25 @@ def contact(rec):
                  f'<div class="lb">{T("الموقع الرسمي", "Official website")}</div>'
                  f'<div class="vl"><a href="{c["site"]}" target="_blank" rel="noopener">{esc(url)}</a></div></div></div>')
     if not rows:
-        return ""
+        # 21 Dec 2026: a roster-only company whose only place is the governorate already shown in the
+        # chips has nothing to put in a contact card. Render no card at all, and let the claim box take
+        # the width, rather than leaving a mostly-empty white panel beside it.
+        return f"""
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2>{T("بيانات التواصل", "Contact details")}</h2></div>
+  <div class="contact solo">
+    <div class="claimbox">
+      {claimbox_head}
+      {claimbox_body}
+      <ol>
+        <li>{T("اضغط «استلم الصفحة» وأكد إنك من الشركة.", 'Press "claim this page" and confirm you work there.')}</li>
+        <li>{T("تعدّل الاسم والوصف والتواصل والصور بنفسك.", "Edit the name, description, contact details and photos yourself.")}</li>
+        <li>{T("تضيف منتجاتكم ومعداتكم وإعلانات الوظائف.", "Add your products, equipment and job ads.")}</li>
+      </ol>
+      {claimbox_btn}
+    </div>
+  </div>
+</div></section>"""
     note = ""
     if c.get("note_en") or c.get("note_ar"):
         note = f'<div class="fine">{T(esc(c.get("note_ar")), esc(c.get("note_en")))}</div>'

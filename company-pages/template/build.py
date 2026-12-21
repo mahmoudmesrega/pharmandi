@@ -146,6 +146,7 @@ section.blk{padding:26px 0}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact.solo{grid-template-columns:1fr}
 .kv{display:grid;gap:12px}
 .kv .row{display:flex;gap:11px;align-items:flex-start}
 .kv .ic{flex:none;width:32px;height:32px;border-radius:9px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center}
@@ -663,11 +664,16 @@ def contact(d):
         else:
             val = T(val_ar, val_en)
         rows += f'<div class="row"><div class="ic">{ICON[ic]}</div><div><div class="lb">{T(lab_ar, lab_en)}</div><div class="vl">{val}</div>{note}</div></div>'
+    # 21 Dec 2026: a company with no contact facts of its own (a roster-only plant whose only place is
+    # the governorate already shown in the chips) got an empty white card beside the claim box. No card
+    # when there is nothing to put in it; the claim box takes the width.
+    kv = f'<div class="card kv">{rows}</div>' if rows else ""
+    cls = "contact" if rows else "contact solo"
     return f"""
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2>{T('بيانات التواصل','Contact details')}</h2></div>
-  <div class="contact">
-    <div class="card kv">{rows}</div>
+  <div class="{cls}">
+    {kv}
     <div class="claimbox">
       <h3>{T('هذه شركتي — استلم الصفحة','This is my company — claim this page')}</h3>
       <p>{T('الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.','This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.')}</p>
