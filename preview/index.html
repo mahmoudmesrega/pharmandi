@@ -3087,8 +3087,18 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       return true;
     }catch(e){ return false; }
   }
-  var n=0, t=setInterval(function(){ if(seed()||++n>60) clearInterval(t); }, 250);
-  window.addEventListener('hashchange', function(){ setTimeout(seed, 400); });
+  /* The page loads its own list from Firestore and redraws, which would wipe the review rows, so the
+     seed holds the list itself: whenever the page's list stops being ours, it is put back and the
+     page is redrawn. It never writes anywhere. */
+  var t=setInterval(function(){
+    try{
+      if(typeof CVS==='undefined') return;
+      if(CVS.length!==ROWS.length || (CVS[0]&&CVS[0].ts!==ROWS[0].ts)){
+        CVS.length=0; for(var i=0;i<ROWS.length;i++) CVS.push(ROWS[i]);
+        if(typeof renderCvs==='function') renderCvs();
+      }
+    }catch(e){}
+  }, 400);
 })();
 </script>
 </body>
