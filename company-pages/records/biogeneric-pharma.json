@@ -31,7 +31,7 @@
   "domain_hint": "biogenericpharma.com",
   "phone": [],
   "email": [],
-  "address_en": "",
+  "address_en": "10th of Ramadan Industrial zone A3- Section 22, Egypt",
   "address_ar": "",
   "note_en": "",
   "note_ar": ""
@@ -41,6 +41,11 @@
    "label_en": "Company website — home",
    "label_ar": "Company website — home",
    "url": "https://biogenericpharma.com"
+  },
+  {
+   "label_en": "EDA Inspection Portal — GMP inspection record GMP/17/2025",
+   "label_ar": "EDA Inspection Portal — GMP inspection record GMP/17/2025",
+   "url": "https://eservicesdata.edaegypt.gov.eg/WebData/Inspection"
   }
  ],
  "roles": [
@@ -51,5 +56,5 @@
  "public_data": true,
  "batch_notes": "Site verified 21 Dec 2026; description read off the homepage. City not stated there.",
  "_tier": "page-worth",
- "_has_contact": false
+ "_has_contact": true
 }
