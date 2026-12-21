@@ -3203,7 +3203,7 @@ html[lang="en"] #co-static .t-ar{display:none}
           <label class="cv-f"><span data-i18n="cvs_dept">Department</span><select id="cv-f-dept" aria-label="department"></select></label>
           <label class="cv-f"><span data-i18n="cvs_rolekey">Role</span><select id="cv-f-role" aria-label="role"></select></label>
           <label class="cv-f"><span data-i18n="cvs_level">Level</span><select id="cv-f-lvl" aria-label="level"></select></label>
-          <label class="cv-f"><span data-i18n="cvs_f_gov">Where they are from</span><select id="cv-f-gov" aria-label="governorate"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_f_govf">Governorate</span><select id="cv-f-gov" aria-label="governorate"></select></label>
           <label class="cv-f"><span data-i18n="cvs_f_exp">Experience</span><select id="cv-f-exp" aria-label="experience"></select></label>
         </aside>
         <div>
@@ -4297,7 +4297,7 @@ Object.assign(I18N.en,{
   nav_cvs:'CVs',own_cvs:'CVs from candidates',
   cvs_h:'CVs',cvs_p:'Add your CV once and companies on Pharmandi can find you by governorate, qualification and experience. Open to pharmacy, science and commerce graduates and any other qualification.',cvs_add:'Add your CV',
   cvs_filter_h:'Filter CVs',cvs_clear:'Clear',cvs_f_gov:'Where they are from',cvs_f_qual:'Qualification',cvs_f_exp:'Experience',
-  cvs_all_gov:'All governorates',cvs_all_qual:'All qualifications',cvs_all_dept:'All departments',cvs_all_role:'All roles',cvs_all_lvl:'All levels',cvs_all_exp:'Any experience',
+  cvs_f_govf:'Governorate',cvs_all_gov:'All governorates',cvs_all_qual:'All qualifications',cvs_all_dept:'All departments',cvs_all_role:'All roles',cvs_all_lvl:'All levels',cvs_all_exp:'Any experience',
   cvs_empty:'No CVs match these filters yet.',cvs_empty_all:'No CVs yet. Yours can be the first.',cvs_load_err:'The CV list could not load right now. Please try again later.',
   cvs_form_h:'Add your CV',cvs_form_p:'Companies search this list by governorate, qualification and experience. Fill in the details, then attach your CV file.',
   cvs_pick:'Choose',cvs_name:'Full name',cvs_email:'Email',cvs_phone:'Phone (optional)',cvs_gov:'Governorate',cvs_city:'City or town',cvs_city_ph:'For example: Shebin El-Kom',
@@ -4313,7 +4313,7 @@ Object.assign(I18N.ar,{
   nav_cvs:'السير الذاتية',own_cvs:'سير ذاتية من المتقدمين',
   cvs_h:'السير الذاتية',cvs_p:'ارفع سيرتك الذاتية مرة واحدة والشركات على فارماندي تلاقيك بالمحافظة والمؤهل والخبرة. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',cvs_add:'أضف سيرتك الذاتية',
   cvs_filter_h:'فلترة السير',cvs_clear:'مسح',cvs_f_gov:'المحافظة',cvs_f_qual:'المؤهل',cvs_f_exp:'الخبرة',
-  cvs_all_gov:'كل المحافظات',cvs_all_qual:'كل المؤهلات',cvs_all_dept:'كل الأقسام',cvs_all_role:'كل الوظائف',cvs_all_lvl:'كل المستويات',cvs_all_exp:'أي خبرة',
+  cvs_f_govf:'المحافظة',cvs_all_gov:'كل المحافظات',cvs_all_qual:'كل المؤهلات',cvs_all_dept:'كل الأقسام',cvs_all_role:'كل الوظائف',cvs_all_lvl:'كل المستويات',cvs_all_exp:'أي خبرة',
   cvs_empty:'لا توجد سير ذاتية مطابقة لهذه التصفية.',cvs_empty_all:'لا توجد سير ذاتية بعد. كن أول من يضيف سيرته.',cvs_load_err:'تعذّر فتح قائمة السير الذاتية حالياً. حاول مرة أخرى بعد قليل.',
   cvs_form_h:'أضف سيرتك الذاتية',cvs_form_p:'تبحث الشركات في هذه القائمة بحسب المحافظة والمؤهل والخبرة. اكتب بياناتك ثم ارفع ملف السيرة الذاتية.',
   cvs_pick:'اختر',cvs_name:'الاسم بالكامل',cvs_email:'البريد الإلكتروني',cvs_phone:'الهاتف المحمول (اختياري)',cvs_gov:'المحافظة',cvs_city:'المدينة أو البلد',cvs_city_ph:'مثلاً: شبين الكوم',
@@ -7232,7 +7232,7 @@ function fillCvRoles(dk, keepRole, keepLevel){
   });
 })();
 Object.assign(I18N.en,{cvs_dept:'Department',cvs_rolekey:'Role',cvs_level:'Level',cvs_dept_none:'Choose a department (optional)',cvs_role_none:'Choose a role',cvs_level_none:'Choose a level',cvs_level_from_role:'Level from the role',cvs_not_classified:'Not classified',cvs_tree_none:'No CVs in this qualification yet.'});
-Object.assign(I18N.ar,{cvs_dept:'القسم',cvs_rolekey:'المسمى الوظيفي',cvs_level:'المستوى',cvs_dept_none:'اختر القسم (اختياري)',cvs_role_none:'اختر المسمى',cvs_level_none:'اختر المستوى',cvs_level_from_role:'المستوى حسب المسمى',cvs_not_classified:'غير مصنفة',cvs_tree_none:'لا توجد سير ذاتية في هذا المؤهل بعد.'});
+Object.assign(I18N.ar,{cvs_dept:'القسم',cvs_rolekey:'الوظيفة',cvs_level:'المستوى',cvs_dept_none:'اختر القسم (اختياري)',cvs_role_none:'اختر المسمى',cvs_level_none:'اختر المستوى',cvs_level_from_role:'المستوى حسب المسمى',cvs_not_classified:'غير مصنفة',cvs_tree_none:'لا توجد سير ذاتية في هذا المؤهل بعد.'});
 var CVQUALS=[
   {v:'pharmacy',en:'Pharmacy',ar:'صيدلة'},
   {v:'medicine',en:'Medicine',ar:'طب'},
@@ -7274,12 +7274,16 @@ function cvOpts(sel,arr,all,cur){
 }
 function cvCountTxt(n){ return LANG==='ar' ? (n+' سيرة ذاتية') : (n+(n===1?' CV':' CVs')); }
 function cvCard(c){
-  var tags='<span class="cv-tag">'+esc(cvLab(GOVS,c.gov))+'</span>'+
-    '<span class="cv-tag">'+esc(cvLab(CVQUALS,c.qual)+(c.qual==='other'&&c.qualOther?' - '+c.qualOther:''))+'</span>'+
-    (c.dept?'<span class="cv-tag">'+esc(jobDeptLabel(c.dept))+'</span>':'<span class="cv-tag">'+esc(t('cvs_not_classified'))+'</span>')+
-    (c.roleKey?'<span class="cv-tag">'+esc(jobRoleLabel(c.roleKey))+'</span>':'')+
-    (c.level?'<span class="cv-tag">'+esc(jobLevelLabel(c.level))+'</span>':'')+
-    '<span class="cv-tag exp">'+esc(cvLab(CVEXP,c.exp))+'</span>';
+  /* 21 Dec 2026: a chip is built only when its label resolves. A value the page cannot name - an
+     old record, or a key from another list - drew an empty oval, and an empty chip is worse than no
+     chip: it looks like a fact with its text missing. */
+  var chip=function(lab){ return lab?'<span class="cv-tag">'+esc(lab)+'</span>':''; };
+  var tags=chip(cvLab(GOVS,c.gov))+
+    chip(cvLab(CVQUALS,c.qual)+(c.qual==='other'&&c.qualOther?' - '+c.qualOther:''))+
+    chip(c.dept?jobDeptLabel(c.dept):t('cvs_not_classified'))+
+    chip(c.roleKey?jobRoleLabel(c.roleKey):'')+
+    chip(c.level?jobLevelLabel(c.level):'')+
+    (cvLab(CVEXP,c.exp)?'<span class="cv-tag exp">'+esc(cvLab(CVEXP,c.exp))+'</span>':'');
   var more = (c.expText && String(c.expText).length>150)
     ? '<button class="cv-more" type="button" data-cv-more="'+esc(c.id)+'" aria-expanded="false">'+esc(t('cvs_more'))+'</button>' : '';
   var act = ACCT
