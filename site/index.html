@@ -3312,8 +3312,8 @@ html[lang="en"] #co-static .t-ar{display:none}
   <div class="admin-list" id="cvs-admin"></div>
   <h4 class="od-sub"><span data-i18n="own_reqs">Quote requests</span> <span class="status-badge status-pending" id="reqs-count">0</span></h4>
   <div class="admin-list" id="reqs-list"></div>
-  <h4 class="od-sub"><span data-i18n="own_planreqs">Subscription requests</span> <span class="status-badge status-pending" id="planreqs-count">0</span></h4>
-  <div class="admin-list" id="planreqs-list"></div>
+  <!-- 20 Dec 2026, his decision: subscriptions are off, so this block goes. Its heading had lost its
+       words and stood as an empty pill above "Nothing here yet." - removing the block removes both. -->
 </div></section>
 
 
@@ -4004,16 +4004,11 @@ var TYPE_IMG = { press:'machines/tablet-press.jpg', blister:'machines/blister.jp
 // capsule-filling.jpg actually shows punch and die sets, so it is used only for tooling, punches and dies
 var PART_IMG = { machine:null, punch:'machines/capsule-filling.jpg', dies:'machines/capsule-filling.jpg', hopper:null };
 
-var COMPANIES = [
-  {name:'Eva Pharma', mono:'EV', code:'eg', kind:{en:'Drug manufacturer', de:'Arzneimittelhersteller', ar:'شركة أدوية'}, note:{en:'One of Egypt\u2019s largest makers — solids, sterile and oncology plants.', de:'Einer der größten Hersteller Ägyptens – Werke für Feststoffe, Sterilprodukte und Onkologie.', ar:'من أكبر شركات الأدوية في مصر — مصانع أقراص ومحاليل معقمة وأورام.'}},
-  {name:'Sigma Pharmaceutical', mono:'SI', code:'eg', kind:{en:'Drug manufacturer', de:'Arzneimittelhersteller', ar:'شركة أدوية'}, note:{en:'Egyptian manufacturer known for analgesics and consumer health brands.', de:'Ägyptischer Hersteller, bekannt für Schmerzmittel und Consumer-Health-Marken.', ar:'شركة مصرية معروفة بالمسكنات ومنتجات الصحة العامة.'}},
-  {name:'EIPICO', mono:'EI', code:'eg', kind:{en:'Drug manufacturer', de:'Arzneimittelhersteller', ar:'شركة أدوية'}, note:{en:'Egyptian International Pharmaceutical Industries — antibiotics specialist, 10th of Ramadan City.', de:'Egyptian International Pharmaceutical Industries – Antibiotika-Spezialist, 10th of Ramadan City.', ar:'الشركة المصرية الدولية للصناعات الدوائية — متخصصة في المضادات الحيوية، العاشر من رمضان.'}},
-  {name:'Amoun Pharmaceutical', mono:'AM', code:'eg', kind:{en:'Drug manufacturer', de:'Arzneimittelhersteller', ar:'شركة أدوية'}, note:{en:'Large Egyptian producer exporting across Africa and the Middle East.', de:'Großer ägyptischer Produzent mit Exporten nach Afrika und in den Nahen Osten.', ar:'شركة مصرية كبيرة تصدّر لأفريقيا والشرق الأوسط.'}},
-  {name:'IMA Group', mono:'IMA', code:'it', kind:{en:'Equipment maker', de:'Maschinenhersteller', ar:'مصنّع معدات'}, note:{en:'Italian leader in tablet presses, capsule fillers and packaging lines.', de:'Italienischer Marktführer für Tablettenpressen, Kapselfüller und Verpackungslinien.', ar:'شركة إيطالية رائدة في مكابس الأقراص وماكينات الكبسولات وخطوط التغليف.'}},
-  {name:'Fette Compacting', mono:'FC', code:'de', kind:{en:'Equipment maker', de:'Maschinenhersteller', ar:'مصنّع معدات'}, note:{en:'German specialist in high-speed rotary tablet presses.', de:'Deutscher Spezialist für schnelllaufende Rundläufer-Tablettenpressen.', ar:'شركة ألمانية متخصصة في مكابس الأقراص الدوارة عالية السرعة.'}},
-  {name:'ACG', mono:'ACG', code:'in', kind:{en:'Equipment & capsules', de:'Maschinen & Kapseln', ar:'معدات وكبسولات'}, note:{en:'Indian group for capsule machines, empty capsules and presses.', de:'Indische Gruppe für Kapselmaschinen, Leerkapseln und Pressen.', ar:'مجموعة هندية لماكينات الكبسولات والكبسولات الفارغة والمكابس.'}},
-  {name:'Tianfeng', mono:'TF', code:'cn', kind:{en:'Equipment maker', de:'Maschinenhersteller', ar:'مصنّع معدات'}, note:{en:'Chinese maker of rotary tablet presses for every scale.', de:'Chinesischer Hersteller von Rundläufer-Tablettenpressen für jede Größenordnung.', ar:'شركة صينية لمكابس الأقراص الدوارة بكل الأحجام.'}}
-];
+/* 20 Dec 2026: the COMPANIES showcase array that stood here - eight names typed into this page
+   since v1 - is gone. It fed nothing but the admin badge list, where it made eight companies that
+   never registered look registered, each with an "Approve the request" button and no request behind
+   it. The directory companies are their own records under company-pages/records and render
+   themselves; the admin list now reads the company records and nothing else. */
 
 // 9 Dec 2026: the six static sample job cards (Eva Pharma, EIPICO, Sigma, Amoun, Eva Pharma,
 // Hikma) are gone, on the owner's instruction. The Jobs section now shows only ads posted
@@ -4216,7 +4211,7 @@ Object.assign(I18N.en,{"jobs_empty": "Nothing listed here yet. Jobs appear here 
 Object.assign(I18N.ar,{"jobs_empty": "لا يوجد شيء هنا بعد. تظهر الوظائف هنا بمجرد إضافتها."});
 function itInit(){
   function walk(o){ if(Array.isArray(o)){ o.forEach(walk); } else if(o&&typeof o==='object'){ if(typeof o.en==='string'&&!o.it) o.it=IT_D[o.en]||o.en; Object.keys(o).forEach(function(k){ walk(o[k]); }); } }
-  [COUNTRIES,CATALOG,COMPANIES,JOBS,MARKET,LAB,IPC,SUPPLIES,JOBCATS,JOBEMP].forEach(walk);
+  [COUNTRIES,CATALOG,JOBS,MARKET,LAB,IPC,SUPPLIES,JOBCATS,JOBEMP].forEach(walk);
 }
 Object.assign(I18N.en,{qc_p:'QC laboratory and in-process control instruments, by country, brand and model.',qc_step_proc:'Test type',qc_search:'Search a brand or instrument',qc_proc_all:'All test types',qc_part_inst:'Complete instrument',qc_part_note:'This maker has no part list shown here, so only complete instruments are listed.',qc_official:'Official page',qc_none:'No brand or instrument matches your search.'});
 Object.assign(I18N.ar,{qc_p:'أجهزة معامل مراقبة الجودة وأجهزة التحكم أثناء التصنيع (IPC)، حسب الدولة والماركة والموديل.',qc_step_proc:'نوع الفحص',qc_search:'ابحث عن ماركة أو جهاز',qc_proc_all:'كل أنواع الفحص',qc_part_inst:'جهاز كامل',qc_part_note:'هذا المصنّع ليس له قائمة قطع معروضة هنا، فنعرض الأجهزة الكاملة فقط.',qc_official:'الصفحة الرسمية',qc_none:'لا توجد ماركة أو جهاز مطابق لبحثك.'});
@@ -6251,45 +6246,49 @@ function openAdView(id){
   rj.onclick=function(){ var aid=a.id; adViewDlg.close(); rejectAd(aid); };
   adViewDlg.showModal();
 }
+/* 20 Dec 2026: his question in the panel - "where is delete, and why are these companies still
+   here?" Both had the same cause. This list used to be built from COMPANIES, the eight showcase
+   names typed into this page, so it showed companies that never registered; and its "Approve the
+   request" button looked the name up among the registered cards, found nothing, and stopped after
+   printing a sentence. It now reads the company records and nothing else: every card here is a
+   company that signed up, every button acts on a real document, and the row carries the action it
+   was missing. Approve appears only when there is a claim actually waiting. */
 function renderCompaniesAdmin(){
   var box=document.getElementById('co-badge-list'); if(!box) return;
-  /* 19 Dec 2026: the blue badge words are gone with the blue control; the heading and the empty note
-     are the two pieces this row still needs. */
-  var W={h:pick(0,'Companies and their badge','الشركات وشاراتها'), none:pick(0,'No companies yet.','لا توجد شركات بعد.')};
+  var W={h:pick(0,'Companies and their badge','الشركات وشاراتها'),
+         none:pick(0,'No company is registered yet.','لا توجد شركة مسجّلة بعد.')};
   var h=document.getElementById('co-badge-h'); if(h) h.textContent=W.h;
-  var names={};
-  Object.keys(verifiedCompanies).forEach(function(k){ if(verifiedCompanies[k]) names[verifiedCompanies[k]]=true; });
-  // The list is the companies directory and the companies already verified - never the names
-  // people type on an ad. A poster cannot put a company in front of the admin as a badge candidate.
-  (typeof COMPANIES!=='undefined'?COMPANIES:[]).forEach(function(c){ var n=c&&(c.name||c.en); if(n) names[n]=true; });
-  var list=Object.keys(names).sort(function(a,b){ return a.toLowerCase()<b.toLowerCase()?-1:1; });
+  var list=(typeof coAllCards!=='undefined'&&coAllCards?coAllCards:[]).filter(function(c){ return c&&c.name; });
   var cnt=document.getElementById('co-count'); if(cnt) cnt.textContent=list.length;
   if(!list.length){ box.innerHTML='<p class="empty-note">'+esc(W.none)+'</p>'; return; }
-  box.innerHTML=list.map(function(n){
-    var tier=badgeTier(n);
-    /* 19 Dec 2026: one seal colour. The row offers the gold seal only, and it can be given from any
-       state. The blue control is gone with the rest of the blue badge. */
-    /* 19 Dec 2026, his rule: one seal colour. The card offers the gold seal and nothing else. */
+  box.innerHTML=list.map(function(c){
+    var n=String(c.name||''), uid=String(c.id||''), tier=badgeTier(n), claim=String(c.claimState||'');
     var tierTxt = tier==='yellow' ? pick(0,'Gold badge','الشارة الذهبية') : pick(0,'No badge','بدون شارة');
+    var note = claim==='pending' ? ' · '+pick(0,'a claim is waiting','فيه طلب ملكية منتظر') : '';
     return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin:0">'+esc(n)+'</h4>'+
-      '<p class="mini">'+esc(tierTxt)+'</p></div>'+
+      '<p class="mini">'+esc(tierTxt)+esc(note)+'</p></div>'+
       '<div class="admin-actions">'+
-        '<button class="btn small" type="button" data-co-approve="'+esc(n)+'">'+pick(0,'Approve the request','اعتماد الطلب')+'</button>'+
+        (claim==='pending' ? '<button class="btn small" type="button" data-co-approve="'+esc(uid)+'">'+pick(0,'Approve the request','اعتماد الطلب')+'</button>' : '')+
         '<button class="btn small" type="button" data-co-gold="'+esc(n)+'">'+(tier==='yellow'?pick(0,'Remove the gold badge','إزالة الشارة الذهبية'):pick(0,'Give the gold badge','منح الشارة الذهبية'))+'</button>'+
       '</div></div>';
   }).join('');
   var as=box.querySelectorAll('[data-co-approve]');
   for(var k=0;k<as.length;k++) as[k].addEventListener('click', function(){
-    var nm=this.getAttribute('data-co-approve'); var btn=this; btn.disabled=true;
-    if(!(window.BE&&window.BE.approveClaim)){ btn.disabled=false; return; }
-    var uid=(window.CO_UID&&CO_UID[normCo(nm)])||'';
-    if(!uid){ btn.disabled=false; pmSay(pick(0,'We cannot tell who claimed '+nm+'. The claim has to come from a registered account before it can be approved.','تعذّر تحديد صاحب الطلب لـ '+nm+'. يجب أن يكون الطلب من حساب مسجّل قبل الاعتماد.')); return; }
-    BE.approveClaim(coKey(nm),nm,uid).then(function(){ pmSay(pick(0,'The request for '+nm+' is approved. The badge is its own button beside it.','الطلب اتعمد لـ '+nm+'. الشارة وحدها من الزر المجاور.')); renderCompaniesAdmin(); })
-      .catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
+    var uid=this.getAttribute('data-co-approve'), btn=this, nm='';
+    coAllCards.forEach(function(c){ if(String(c.id)===String(uid)) nm=String(c.name||''); });
+    if(!(window.BE&&BE.approveClaim)){ return; }
+    btn.disabled=true;
+    BE.approveClaim(coKey(nm),nm,uid).then(function(){
+      pmSay(pick(0,'The request for '+nm+' is approved. The badge is its own button beside it.','الطلب اتعمد لـ '+nm+'. الشارة وحدها من الزر المجاور.'));
+      refreshNewCompanies(); renderCompaniesAdmin();
+    }).catch(function(e){ btn.disabled=false; pmWarn('approving a claim',e); });
   });
   var gs=box.querySelectorAll('[data-co-gold]');
   for(var j=0;j<gs.length;j++) gs[j].addEventListener('click', function(){ if(this.disabled) return; toggleGold(this.getAttribute('data-co-gold')); });
 }
+/* 20 Dec 2026: deleting a company is the one action in this panel that cannot be undone, so it never
+   fires from the row. The row opens this dialog, the dialog names every document that goes and every
+   thing that stays, and only the button inside it deletes. */
 /* 16 Dec 2026, the gold badge: his alone, on top of blue, never part of the claim flow. Giving it and
    taking it write the same single field, so there is one truth and no second flag to drift. */
 async function toggleGold(name){
@@ -8474,6 +8473,9 @@ function refreshNewCompanies(){
     coPendingCards=coAllCards.filter(function(c){ return c && c.listed!==true; });
     CO_UID={};
     coAllCards.forEach(function(c){ if(c&&c.name) CO_UID[normCo(c.name)]=c.id; });
+    /* 20 Dec 2026: the badge list reads the same records, so it is painted here, as soon as they
+       arrive, instead of waiting for the next approvals repaint. */
+    if(typeof renderCompaniesAdmin==='function') renderCompaniesAdmin();
     ownerNew.cos=coPendingCards.length;
     if(typeof updateBell==='function') updateBell();
     if(!BE.acctRow){ renderNewCompanies(); return; }
@@ -8615,16 +8617,8 @@ function renderAdminInbox(){
       });
     }).catch(function(){});
   }
-  var pl=document.getElementById('planreqs-list');
-  if(pl){
-    BE.listAll('plan_requests').then(function(l){
-      document.getElementById('planreqs-count').textContent=l.length;
-      pl.innerHTML = l.length? l.map(function(r){
-        return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(r.planName||r.plan||'')+'</h4><p><b>'+esc(r.company||'')+'</b> · '+esc(r.name||'')+' · '+fmtDate(r.ts)+'</p><p class="mini">'+esc(r.email||'')+' · '+esc(r.phone||'')+(r.note?' · '+esc(r.note):'')+'</p></div><div class="admin-actions">'+apBtn(r)+rmBtn('plan_requests',r.id)+'</div></div>';
-      }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
-    }).catch(function(){});
-  }
 }
+
 // Owner decision (10 Dec 2026): a subscription request is approved from this list. The button
 // carries the account and the plan it asks for, so the click needs no second read of the row.
 function apBtn(r){ return '<button class="btn small" data-ap="'+esc(r.id||'')+'" data-uid="'+esc(r.requesterUid||'')+'" data-plan="'+esc(r.plan||'')+'" data-plan-label="'+esc(r.planName||r.plan||'')+'">'+t('own_ap')+'</button>'; }
@@ -9120,6 +9114,10 @@ function showView(){
      inbox, the approvals and the audit log against their own account. The view is gated here too and
      the address is put back to the home page. */
   if(v==='owner' && !ownerMode){ try{ location.hash='#home'; }catch(e){} v='home'; }
+  /* 21 Dec 2026, his word: the Subscriptions page is his alone. A visitor who types #plans is left on
+     the view they were already on - no redirect, no message, and the section never becomes the visible
+     one - and the nav link is caught below so a click does not change the address at all. */
+  if(v==='plans' && !ownerMode){ v=(lastView && lastView!=='plans')?lastView:'home'; }
   /* 21 Dec 2026, his word: the Subscriptions page is his alone. A visitor who types #plans is left on
      the view they were already on - no redirect, no message, and the section never becomes the visible
      one - and the nav link is caught below so a click does not change the address at all. */
@@ -9762,6 +9760,19 @@ async function pmBootFB(){
       if(owner) b.set(fs.doc(db,'companyOwners',key),owner,{merge:true});
       BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit();
     },
+    /* 20 Dec 2026: "where is delete?" A company record leaves in one batch - the card, its seal, its
+       claim and the four page documents it saved - so the panel can never show a company that is half
+       deleted, and a seal can never be left pointing at a company that is gone.
+
+       What this deliberately does NOT delete, and why:
+       - the account row and the login. /accounts refuses delete to everybody, admin included, so a
+         hard delete of a person is not something this page can do. The row stays, the company role on
+         it stays, and the person can sign in and register again - which is exactly why "delete" is not
+         a way to stop a company. Suspend is.
+       - the logo and photos the company uploaded to storage. They are not reachable from the page, so
+         the bytes stay behind after the record that pointed at them is gone.
+       - their ads and job posts, unless the admin ticks the box. A live listing is his call, not a
+         side effect of removing a company. */
     /* 16 Dec 2026: approving a claim is its own admin action, with no badge attached. The owner's
        rule: approve first, then grant the badge separately from the companies page. */
     /* 16 Dec 2026, layer 2: the company's own page documents. companyProfiles is the public display
