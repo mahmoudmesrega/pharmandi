@@ -1,0 +1,61 @@
+{
+ "slug": "biocodex-maroc",
+ "name_en": "BIOCODEX MAROC",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Industrial pharmaceutical establishment in NOUACEUR, on the AMMPS roster of industrial pharmaceutical establishments. Forms listed: Produits non Stériles : Formes liquides : solutions buvables.",
+ "one_line_ar": "مؤسسة صناعية دوائية في NOUACEUR، مُدرجة في قاعدة بيانات الوكالة المغربية للأدوية والمنتجات الصحية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Morocco",
+ "country_ar": "المغرب",
+ "country_code": "MA",
+ "city_en": "NOUACEUR",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [
+   {
+    "label_en": "Phone",
+    "label_ar": "تليفون",
+    "value": "05-22-53-90-64/67 05-22-53-90-21"
+   }
+  ],
+  "email": [],
+  "address_en": "Siège Social : Résidence Le Joyau IV-2, Rue Ibn Al Mouataz-Belvèdère 20300 CASABLANCA Usine : Technopole-Aéroport Mohammed V 20240 NOUACEUR",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "AMMPS — base de données des établissements pharmaceutiques industriels (EPI)",
+   "label_ar": "AMMPS — base de données des établissements pharmaceutiques industriels (EPI)",
+   "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-epi"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed from the AMMPS EPI database (https://www.ammps.gov.ma/basesdedonnes/etablissements-epi), entry \"BIOCODEX MAROC\". Address, phone and dosage forms are the roster's own. No official website confirmed, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

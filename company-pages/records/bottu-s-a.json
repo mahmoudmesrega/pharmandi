@@ -1,0 +1,61 @@
+{
+ "slug": "bottu-s-a",
+ "name_en": "BOTTU S.A",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Industrial pharmaceutical establishment in CASABLANCA, on the AMMPS roster of industrial pharmaceutical establishments. Forms listed: Produits non Stériles : Formes orales sèches : comprimés, gélules et poudres pour suspensions buvables (sachets et flacons). Formes liquides : sirops, solutions buvables et suspensions buvables. Forme semi-solides : crèmes, gels, pommades et suppositoires. Pénicilines : poudre pour suspensions buvab",
+ "one_line_ar": "مؤسسة صناعية دوائية في CASABLANCA، مُدرجة في قاعدة بيانات الوكالة المغربية للأدوية والمنتجات الصحية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Morocco",
+ "country_ar": "المغرب",
+ "country_code": "MA",
+ "city_en": "CASABLANCA",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [
+   {
+    "label_en": "Phone",
+    "label_ar": "تليفون",
+    "value": "05-22-35-53-50 05-22-34-23-83"
+   }
+  ],
+  "email": [],
+  "address_en": "Usine : 82, Allée des Casuarinas Aïn Sebâa CASABLANCA Siège Social, Usine et site de stockage : N°3, Voie N°1, Quartier industriel Aïn-Sebâa CASABLANCA Site de stockage : N°5, Rue Abou Baker Bnou Koutia, Zone industrielle Oukacha, Ain Sebaa CASABLANCA",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "AMMPS — base de données des établissements pharmaceutiques industriels (EPI)",
+   "label_ar": "AMMPS — base de données des établissements pharmaceutiques industriels (EPI)",
+   "url": "https://www.ammps.gov.ma/basesdedonnes/etablissements-epi"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed from the AMMPS EPI database (https://www.ammps.gov.ma/basesdedonnes/etablissements-epi), entry \"BOTTU S.A\". Address, phone and dosage forms are the roster's own. No official website confirmed, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}
