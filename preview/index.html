@@ -3044,7 +3044,7 @@ html[lang="en"] #co-static .t-ar{display:none}
 <script src="js/p6.js?v=f9bc4f7e70" defer></script>
 <script src="js/p7.js?v=25d6efc491" defer></script>
 <script src="js/p8.js?v=da2e1a1aee" defer></script>
-<script src="js/p9.js?v=28b4a72a5e" defer></script>
+<script src="js/p9.js?v=12c90f3ab5" defer></script>
 <script src="js/p10.js?v=4c8ec3b135" defer></script>
 <script src="js/p11.js?v=436f4fc84e" defer></script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
@@ -3059,47 +3059,6 @@ html[lang="en"] #co-static .t-ar{display:none}
 <script data-keep>/* 18 Dec 2026, finding F: if one script file fails to load, the page says so instead of half working in silence. */
 (function(){function say(){var n=document.getElementById('pm-notice');if(!n)return;n.textContent=(document.documentElement.lang==='en'?'Part of the page did not load. Reload to try again.':'لم يُحمَّل جزء من الصفحة. حدّث الصفحة.');n.hidden=false;}
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')say();},true);})();
-</script>
-<script>
-/* 21 Dec 2026: review data for the preview page only. It is written into the page's own list, never
-   to Firestore, and the notice above says so in both languages. The last row carries a qualification
-   and an experience key that do not exist in this build's lists, so its card shows what happens to a
-   value the page cannot name: no chip, rather than an empty oval. */
-(function(){
-  var ROWS=[
- {name:'أحمد سامي / Ahmed Samy',city:'القاهرة',gov:'cairo',qual:'pharmacy',qualOther:'',exp:'3',role:'مشرف أقراص / Tablets Supervisor',dept:'production',roleKey:'tablets-supervisor',level:'supervisor',expText:'',cvUrl:'',ts:1,status:'approved'},
- {name:'منى عبد الله / Mona Abdallah',city:'الجيزة',gov:'giza',qual:'pharmacy',qualOther:'',exp:'1',role:'فني كبسولات / Capsules Technician',dept:'production',roleKey:'capsules-technician',level:'technician',expText:'',cvUrl:'',ts:2,status:'approved'},
- {name:'كريم فتحي / Karim Fathy',city:'الإسكندرية',gov:'alex',qual:'pharmacy',qualOther:'',exp:'5',role:'مدير الإنتاج / Production Manager',dept:'production',roleKey:'production-manager',level:'manager',expText:'',cvUrl:'',ts:3,status:'approved'},
- {name:'نورهان سمير / Nourhan Samir',city:'القاهرة',gov:'cairo',qual:'pharmacy',qualOther:'',exp:'3',role:'مشرف سوائل / Liquids Supervisor',dept:'production',roleKey:'liquids-supervisor',level:'supervisor',expText:'',cvUrl:'',ts:4,status:'approved'},
- {name:'سارة منير / Sara Mounir',city:'القاهرة',gov:'cairo',qual:'pharmacy',qualOther:'',exp:'1',role:'محلل كيميائي / Chemical Analyst',dept:'qc',roleKey:'chemical-analyst',level:'specialist',expText:'',cvUrl:'',ts:5,status:'approved'},
- {name:'هشام عادل / Hesham Adel',city:'المنوفية',gov:'monufia',qual:'science',qualOther:'',exp:'3',role:'محلل أجهزة / Instrument Analyst',dept:'qc',roleKey:'instrument-analyst',level:'specialist',expText:'',cvUrl:'',ts:6,status:'approved'},
- {name:'دينا رشاد / Dina Rashad',city:'القاهرة',gov:'cairo',qual:'pharmacy',qualOther:'',exp:'1',role:'أخصائي ميكروبيولوجي / Microbiologist',dept:'microbiology',roleKey:'microbiologist',level:'specialist',expText:'',cvUrl:'',ts:7,status:'approved'},
- {name:'طارق يوسف / Tarek Youssef',city:'طنطا',gov:'gharbia',qual:'pharmacy',qualOther:'',exp:'1',role:'',dept:'',roleKey:'',level:'',expText:'',cvUrl:'',ts:8,status:'approved'},
- {name:'مصطفى كامل / Mostafa Kamel',city:'القاهرة',gov:'cairo',qual:'engineering',qualOther:'',exp:'5',role:'مهندس صيانة / Maintenance Engineer',dept:'production',roleKey:'packing-packaging-supervisor',level:'supervisor',expText:'',cvUrl:'',ts:9,status:'approved'},
- {name:'هدى فؤاد / Hoda Fouad',city:'القاهرة',gov:'cairo',qual:'pharm',qualOther:'',exp:'2',role:'قيمة من نسخة قديمة / value from an older list',dept:'qc',roleKey:'chemical-analyst',level:'specialist',expText:'',cvUrl:'',ts:10,status:'approved'}
-];
-  function seed(){
-    try{
-      if(typeof CVS==='undefined') return false;
-      CVS.length=0;
-      for(var i=0;i<ROWS.length;i++) CVS.push(ROWS[i]);
-      if(typeof renderCvs==='function') renderCvs();
-      return true;
-    }catch(e){ return false; }
-  }
-  /* The page loads its own list from Firestore and redraws, which would wipe the review rows, so the
-     seed holds the list itself: whenever the page's list stops being ours, it is put back and the
-     page is redrawn. It never writes anywhere. */
-  var t=setInterval(function(){
-    try{
-      if(typeof CVS==='undefined') return;
-      if(CVS.length!==ROWS.length || (CVS[0]&&CVS[0].ts!==ROWS[0].ts)){
-        CVS.length=0; for(var i=0;i<ROWS.length;i++) CVS.push(ROWS[i]);
-        if(typeof renderCvs==='function') renderCvs();
-      }
-    }catch(e){}
-  }, 400);
-})();
 </script>
 </body>
 
