@@ -7,7 +7,8 @@
   JSON file, and PUTs it to the private R2 bucket through `pharmandi-backup-receiver`.
 - **Hourly heal**: the `pharmandi-backup-cron` Worker runs at minute 17 and re-runs the backup if the
   night was skipped. Its source is **not** in the repository (NEW-3).
-- **Retention**: 30 days, pruned by the receiver on every successful PUT.
+- **Retention**: 15 days (the receiver's `RETENTION_DAYS` was set to 15 on 18 December 2026, down
+  from 30), pruned by the receiver on every successful PUT. Dumps older than 15 days are deleted.
 - **Integrity**: the receiver stores the client's `x-content-sha256` in object metadata; the restore
   script compares a field-level fingerprint of every restored document with the dump.
 - **Failure visibility**: a failed nightly run opens a GitHub issue (proven against a real failure on
