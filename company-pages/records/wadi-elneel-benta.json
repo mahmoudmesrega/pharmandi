@@ -1,0 +1,60 @@
+{
+ "slug": "wadi-elneel-benta",
+ "name_en": "Wadi Elneel Benta for Pharmaceutical and Medical",
+ "name_ar": "",
+ "legal_en": "Wadi Elneel Benta for Pharmaceutical and Medical",
+ "legal_ar": "",
+ "one_line_en": "Egyptian pharmaceutical manufacturer inspected by the Egyptian Drug Authority, plant in the 10th of Ramadan City industrial zone.",
+ "one_line_ar": "شركة مصرية لتصنيع المستحضرات الصيدلانية، خضع مصنعها في المنطقة الصناعية العاشرة من رمضان لتفتيش الهيئة المصرية للدواء.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "Industrial Zone 5A, part No. 64, 10th of Ramadan City, Egypt",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "EDA Inspection Portal — GMP inspection record GMP/11/2025",
+   "label_ar": "EDA Inspection Portal — GMP inspection record GMP/11/2025",
+   "url": "https://eservicesdata.edaegypt.gov.eg/WebData/Inspection"
+  },
+  {
+   "label_en": "EDA Inspection Portal — GMP inspection record GMP/11/2026",
+   "label_ar": "EDA Inspection Portal — GMP inspection record GMP/11/2026",
+   "url": "https://eservicesdata.edaegypt.gov.eg/WebData/Inspection"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed from the Egyptian Drug Authority inspection portal, which records GMP inspections of this plant in 2025 and 2026. The name and address are as the authority prints them; the portal gives no website, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}
