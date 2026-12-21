@@ -51,7 +51,7 @@ cp "$PAGE" index.html
 SITE_DIR="$REPO_ROOT/site"
 ASSETS=""
 if [ -d "$SITE_DIR" ]; then
-  ASSETS="$(cd "$SITE_DIR" && find . -type f ! -name 'index.html' ! -path './logos-review/*' ! -name '.*' | sed 's|^\./||')"
+  ASSETS="$(cd "$SITE_DIR" && find . -type f ! -name 'index.html' ! -path './logos-review/*' ! -path './sup/*' ! -name '.*' | sed 's|^\./||')"
   for f in $ASSETS; do
     mkdir -p "$WT/$(dirname "$f")"
     cp "$SITE_DIR/$f" "$WT/$f"
@@ -111,6 +111,10 @@ done
 # 18 Dec 2026: the API data moved into Firestore behind a verified-company rule, so the public file
 # must leave gh-pages in the same deploy that stops linking it.
 if [ -f "$WT/data/suppliers.json" ]; then rm -f "$WT/data/suppliers.json"; git -C "$WT" rm --cached -q -- data/suppliers.json 2>/dev/null || true; fi
+# 21 Dec 2026, his word: the supplier contact files must not be on the public host. They are out of the
+# source tree in this commit, and the copies a previous deploy already put on gh-pages leave with it,
+# because the page ships by adding files and never by deleting what the build no longer has.
+if [ -d "$WT/sup" ]; then rm -rf "$WT/sup"; git -C "$WT" rm -r -q --cached -- sup 2>/dev/null || true; fi
 git add index.html
 if [ -f "$WT/sitemap.xml" ]; then git add sitemap.xml; fi
 if [ -n "$ASSETS" ]; then git add -- $ASSETS; fi
