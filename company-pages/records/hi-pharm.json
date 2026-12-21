@@ -1,0 +1,60 @@
+{
+ "slug": "hi-pharm",
+ "name_en": "Hi Pharm",
+ "name_ar": "هاي فارم",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Egyptian pharmaceutical manufacturer of antimicrobial, anti-inflammatory, antidiabetic and cardiovascular medicines.",
+ "one_line_ar": "شركة أدوية مصرية تنتج مضادات الميكروبات ومضادات الالتهاب وأدوية السكري وأدوية القلب والأوعية الدموية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://hipharm-eg.com",
+  "domain_hint": "hipharm-eg.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website — product focus",
+   "label_ar": "Company website — product focus",
+   "url": "https://hipharm-eg.com"
+  },
+  {
+   "label_en": "Company website — overview",
+   "label_ar": "Company website — overview",
+   "url": "https://hipharm-eg.com/hi-pharm/overview/"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site verified 21 Dec 2026; product areas read off the homepage. City not stated on the pages read.",
+ "_tier": "page-worth",
+ "_has_contact": false
+}

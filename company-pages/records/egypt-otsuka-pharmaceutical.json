@@ -1,0 +1,55 @@
+{
+ "slug": "egypt-otsuka-pharmaceutical",
+ "name_en": "Egypt Otsuka Pharmaceutical",
+ "name_ar": "مصر أوتسوكا للصناعات الدوائية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Founded in 1992; its factory in 10th of Ramadan City makes infusions and injections, amino acids, enteral nutrition and ethical drugs.",
+ "one_line_ar": "تأسست عام 1992، ومصنعها في مدينة العاشر من رمضان ينتج محاليل الحقن والأحماض الأمينية والتغذية المعوية والأدوية الموصوفة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "10th of Ramadan City",
+ "city_ar": "العاشر من رمضان",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.egyptotsuka.com",
+  "domain_hint": "egyptotsuka.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website — about us",
+   "label_ar": "Company website — about us",
+   "url": "https://www.egyptotsuka.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site verified 21 Dec 2026. Note: the homepage carries injected spam text (replica-watch links), so the site looks compromised; facts taken only from the company text. Worth telling the company.",
+ "_tier": "page-worth",
+ "_has_contact": false
+}
