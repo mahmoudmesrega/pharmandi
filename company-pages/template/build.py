@@ -582,7 +582,7 @@ def about(d):
     mini = "".join(f'<div class="mini"><span class="k">{T(k[0],k[1])}</span><span class="v">{T(v[0],v[1])}</span></div>' for k, v in d["mini"])
     return f"""
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2>{T('نبذة عن الشركة','About the company')}</h2><span class="sub">{T('كل ما هنا منقول من مصادر الشركة نفسها',"Everything here comes from the company's own sources")}</span></div>
+  <div class="sec-h"><h2>{T('نبذة عن الشركة','About the company')}</h2><span class="sub">{T('كل ما هنا منقول من مصادر الشركة نفسها',"Everything here comes from the company's own sources") if d.get('site') else T('كل ما هنا منقول من القائمة الرسمية المذكورة تحت',"Everything here comes from the official roster cited below")}</span></div>
   <div class="two">
     <div class="card prose">{paras}</div>
     <div class="card aside-facts">{mini}</div>
@@ -669,6 +669,14 @@ def contact(d):
     # when there is nothing to put in it; the claim box takes the width.
     kv = f'<div class="card kv">{rows}</div>' if rows else ""
     cls = "contact" if rows else "contact solo"
+    # 21 Dec 2026: a roster-only page was telling the company "this page was built from the data your
+    # company publishes on its own website" when the record came from a ministry or league roster and
+    # the company may have no website at all. The line now says where the data really came from.
+    built_from = (T('الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.',
+                    'This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.')
+                  if d.get('site') else
+                  T('الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.',
+                    'This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.'))
     return f"""
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2>{T('بيانات التواصل','Contact details')}</h2></div>
@@ -676,7 +684,7 @@ def contact(d):
     {kv}
     <div class="claimbox">
       <h3>{T('هذه شركتي — استلم الصفحة','This is my company — claim this page')}</h3>
-      <p>{T('الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.','This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.')}</p>
+      <p>{built_from}</p>
       <ol>
         <li>{T('اضغط «استلم الصفحة» وأكد إنك من الشركة.','Press "claim this page" and confirm you work there.')}</li>
         <li>{T('تعدّل الاسم والوصف والتواصل والصور بنفسك.','Edit the name, description, contact details and photos yourself.')}</li>
@@ -703,7 +711,7 @@ def footer(d):
     return f"""
 <footer class="site"><div class="wrap">
   <div><b>Pharmandi</b><br/><small>{T('كل ما يخص صناعة الأدوية في مكان واحد.','Everything the pharma industry needs, in one place.')}</small></div>
-  <small>{T('صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي.','Preview page — company data taken from its official website.')}</small>
+  <small>{T('صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي.','Preview page — company data taken from its official website.') if d.get('site') else T('صفحة معاينة — بيانات الشركة مأخوذة من قائمة رسمية منشورة.','Preview page — company data taken from a published official roster.')}</small>
 </div></footer>
 <dialog id="claimdlg"><div class="dlg">
   <h3>{T('استلم الصفحة','Claim this page')}</h3>

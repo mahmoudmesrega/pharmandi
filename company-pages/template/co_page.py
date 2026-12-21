@@ -416,9 +416,12 @@ def contact(rec):
                                                    "Every edit is saved with the account that made it and when.") + '</div>')
     else:
         claimbox_head = '<h3>' + T("هذه شركتي — استلم الصفحة", "This is my company — claim this page") + '</h3>'
-        claimbox_body = '<p>' + T(
+        claimbox_body = '<p>' + (T(
             "الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.",
-            "This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.") + '</p>'
+            "This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.")
+            if (c.get("contact") or {}).get("site") else T(
+            "الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.",
+            "This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.")) + '</p>'
         # 16 Dec 2026: one claim control per page, in the header. The contact block keeps the words and
         # the fine print but not a second button.
         claimbox_btn = ('<div class="fine">' + T("الاستلام من الزرار اللي فوق. الاستلام مجاني، والصفحة تفضل ظاهرة للجميع قبل الاستلام وبعده.",
