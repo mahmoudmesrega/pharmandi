@@ -1,0 +1,65 @@
+{
+ "slug": "delta-grand-pharma",
+ "name_en": "Delta Grand Pharma",
+ "name_ar": "دلتا جراند فارما",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Pharmaceutical company in 10th of Ramadan City, part of Delta Group and a sister company of Delta University for Science and Technology.",
+ "one_line_ar": "شركة أدوية في العاشر من رمضان، ضمن مجموعة دلتا وشقيقة لجامعة دلتا للعلوم والتكنولوجيا.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "10th of Ramadan City",
+ "city_ar": "العاشر من رمضان",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://deltagrandpharma.com",
+  "domain_hint": "deltagrandpharma.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website — home",
+   "label_ar": "Company website — home",
+   "url": "https://deltagrandpharma.com"
+  },
+  {
+   "label_en": "Company website — about",
+   "label_ar": "Company website — about",
+   "url": "https://deltagrandpharma.com/about"
+  },
+  {
+   "label_en": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026",
+   "label_ar": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026",
+   "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/7/L1.pdf"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site verified 21 Dec 2026; group relationship from the chairman message. City and supplement registration from NFSA list FF02 (row 4).",
+ "_tier": "page-worth",
+ "_has_contact": false
+}

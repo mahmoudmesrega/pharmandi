@@ -1,0 +1,60 @@
+{
+ "slug": "medizen-pharmaceutical-industries",
+ "name_en": "Medizen Pharmaceutical Industries",
+ "name_ar": "ميدزين للصناعات الدوائية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Branded-generic pharmaceutical company that began production in 2007, focused on neuropsychiatry, cardiology, orthopaedics and related areas.",
+ "one_line_ar": "شركة أدوية جنيسة ذات علامات تجارية بدأت الإنتاج عام 2007، وتركز على الطب النفسي والعصبي والقلب والعظام والمجالات المرتبطة بها.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Alexandria",
+ "city_ar": "الإسكندرية",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://medizenegypt.net",
+  "domain_hint": "medizenegypt.net",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website — history and mission",
+   "label_ar": "Company website — history and mission",
+   "url": "https://medizenegypt.net"
+  },
+  {
+   "label_en": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026",
+   "label_ar": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026",
+   "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/7/L1.pdf"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site verified 21 Dec 2026; start year and therapy areas from the site. City from NFSA list FF02 (row 67).",
+ "_tier": "page-worth",
+ "_has_contact": false
+}
