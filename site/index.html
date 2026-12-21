@@ -1942,7 +1942,6 @@ html[lang="en"] #co-static .t-ar{display:none}
       <a href="#jobs" data-i18n="nav_jobs">Jobs</a>
       <a href="#apis" data-i18n="nav_apis">APIs</a>
       <a href="#cvs" data-i18n="nav_cvs">CVs</a>
-      <a href="#plans" data-i18n="nav_plans">Subscriptions</a>
       <a href="#owner" id="nav-owner" data-i18n="nav_owner" style="display:none">Admin</a>
     </nav>
   </div>
@@ -8863,6 +8862,17 @@ window.pmPurgeExcluded=pmPurgeExcluded;
    ownerMode gate is gone with the plans - it was hiding a page that holds nothing secret, and on a cold
    load it ran before the admin's session resolved, so the page drew blank for him and never redrew.
    What the gate also did, settling the nav labels, is kept. */
+function pmPlansNav(){
+  var owner=document.getElementById('nav-owner'); if(!owner||!owner.parentNode) return;
+  var have=document.getElementById('nav-plans');
+  if(!ownerMode){ if(have&&have.parentNode) have.parentNode.removeChild(have); return; }
+  if(have) return;
+  var a=document.createElement('a');
+  a.href='#plans'; a.id='nav-plans'; a.setAttribute('data-i18n','nav_plans'); a.textContent='Subscriptions';
+  owner.parentNode.insertBefore(a, owner);
+  try{ pmSettleNav(); }catch(e){}
+}
+window.pmPlansNav=pmPlansNav;
 function pmGatePlans(){
   try{ pmPurgeExcluded(); }catch(e){}
   try{ pmSettleNav(); }catch(e){}
@@ -9101,6 +9111,10 @@ function showView(){
   var v=currentView();
   vfyRoute();
   var no=document.getElementById('nav-owner'); if(no) no.style.display=ownerMode?'':'none';
+  /* 21 Dec 2026, his word: the Subscriptions word is his alone now. The page carries no such link at
+     all, and this builds it, in its old place before Admin, only for the admin. A visitor's nav has no
+     word to click, so there is nothing to hide and nothing to reach. */
+  pmPlansNav();
   /* PH-31 (12 Dec 2026): the Admin link was hidden from a non-admin but the route was not, so anyone
      who typed #owner had the panel rendered for them - empty, but on screen, and it ran the admin
      inbox, the approvals and the audit log against their own account. The view is gated here too and
