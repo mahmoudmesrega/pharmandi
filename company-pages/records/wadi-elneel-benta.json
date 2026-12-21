@@ -1,7 +1,7 @@
 {
  "slug": "wadi-elneel-benta",
  "name_en": "Wadi Elneel Benta for Pharmaceutical and Medical",
- "name_ar": "",
+ "name_ar": "وادي النيل بنتا للأدوية والمستلزمات الطبية",
  "legal_en": "Wadi Elneel Benta for Pharmaceutical and Medical",
  "legal_ar": "",
  "one_line_en": "Egyptian pharmaceutical manufacturer inspected by the Egyptian Drug Authority, plant in the 10th of Ramadan City industrial zone.",
@@ -46,6 +46,11 @@
    "label_en": "EDA Inspection Portal — GMP inspection record GMP/11/2026",
    "label_ar": "EDA Inspection Portal — GMP inspection record GMP/11/2026",
    "url": "https://eservicesdata.edaegypt.gov.eg/WebData/Inspection"
+  },
+  {
+   "label_en": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 53",
+   "label_ar": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 53",
+   "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/7/L1.pdf"
   }
  ],
  "roles": [
@@ -54,7 +59,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed from the Egyptian Drug Authority inspection portal, which records GMP inspections of this plant in 2025 and 2026. The name and address are as the authority prints them; the portal gives no website, so none is claimed.",
+ "batch_notes": "Listed from the Egyptian Drug Authority inspection portal, which records GMP inspections of this plant in 2025 and 2026. The name and address are as the authority prints them; the portal gives no website, so none is claimed. | merged 21 Dec 2026: the same plant appeared twice, once from the NFSA roster and once from the EDA inspection portal; the Arabic name and the roster source are kept here and the duplicate card was removed.",
  "_tier": "page-worth",
  "_has_contact": true
 }

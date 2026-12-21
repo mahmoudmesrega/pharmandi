@@ -73,6 +73,11 @@
   {
    "label_en": "Website",
    "url": "https://mepaco-pharma.net/"
+  },
+  {
+   "label_en": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 27",
+   "label_ar": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 27",
+   "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/7/L1.pdf"
   }
  ],
  "roles": [
@@ -81,7 +86,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Site gives the plant at Enshas El Raml, Sharqia and offices in Cairo and Alexandria; the Cairo office address is the one used. The site prints the email with an en dash (Mepaco@mepaco-pharma.net) which was normalised to the domain's hyphen. | source check: the product wording is not on mepaco-pharma.net",
+ "batch_notes": "Site gives the plant at Enshas El Raml, Sharqia and offices in Cairo and Alexandria; the Cairo office address is the one used. The site prints the email with an en dash (Mepaco@mepaco-pharma.net) which was normalised to the domain's hyphen. | source check: the product wording is not on mepaco-pharma.net | merged 21 Dec 2026: the same company appeared twice, once read from its own site and once from the NFSA roster; the roster is kept as a second source and the duplicate card was removed.",
  "_tier": "page-worth",
  "_has_contact": true,
  "assets": {
