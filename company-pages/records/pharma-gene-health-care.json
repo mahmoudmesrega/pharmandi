@@ -1,0 +1,55 @@
+{
+ "slug": "pharma-gene-health-care",
+ "name_en": "Pharma Gene Health Care",
+ "name_ar": "فارما جين هيلث كير",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Approved supplement factory in El Obour City, on NFSA's list of supplement factories that meet the authority's food-safety requirements. No official website found; listed from the roster.",
+ "one_line_ar": "مصنع مكملات غذائية معتمد في مدينة العبور، مُدرج في قائمة هيئة سلامة الغذاء للمصانع المستوفية لاشتراطاتها. لا يوجد موقع رسمي.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "El Obour City",
+ "city_ar": "مدينة العبور",
+ "founded": "",
+ "sector_en": "Dietary supplements",
+ "sector_ar": "المكملات الغذائية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "NFSA — approved supplement factories list (FF01), 1 Jan 2026 edition — row 26",
+   "label_ar": "NFSA — approved supplement factories list (FF01), 1 Jan 2026 edition — صف 26",
+   "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/FF01.pdf"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed from NFSA list FF01 (approved supplement factories, 1 Jan 2026 edition), row 26. No official website found in search; the record is the roster row only.",
+ "_tier": "page-worth",
+ "_has_contact": false
+}
