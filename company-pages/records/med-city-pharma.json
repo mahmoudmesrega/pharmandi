@@ -1,0 +1,56 @@
+{
+ "slug": "med-city-pharma",
+ "name_en": "Med City Pharma",
+ "name_ar": "",
+ "legal_en": "Med City Pharma",
+ "legal_ar": "",
+ "one_line_en": "Pharmaceutical manufacturer registered with the Gulf Health Council for the Gulf market.",
+ "one_line_ar": "شركة مصنعة للأدوية مسجلة لدى مجلس الصحة الخليجي لسوق دول الخليج.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Saudi Arabia",
+ "country_ar": "السعودية",
+ "country_code": "SA",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "1st Industrial City, Phase 5, Jeddah- KSA.. Box 42512 Jeddah 21551, Saudi Arabia.",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Gulf Health Council — register of registered pharmaceutical manufacturers, August 2026 — registration GRC/606/19",
+   "label_ar": "مجلس الصحة الخليجي — سجل المصنعين المسجلين، أغسطس 2026 — تسجيل GRC/606/19",
+   "url": "https://www.ghc.sa/wp-content/uploads/2026/09/Registered-Pharmaceutical-manufacturer-Aug-2026.pdf"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed in the Gulf Health Council register of registered pharmaceutical manufacturers (August 2026 edition), registration GRC/606/19, with the plant address and the registration expiry date the register prints (Tuesday, 16 June, 2026). The register gives no website, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en"
+}
