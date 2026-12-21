@@ -964,7 +964,12 @@ service cloud.firestore {
     // only the admin can move it to 'approved' or 'rejected'.
     function okCv(d) {
       return d.applicantUid == request.auth.uid
-        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day','dayStart'])
+        /* 21 Dec 2026: a CV now records the department, the role and the level the column on the CVs
+           page drills into. They are optional, so every CV written before this still validates. */
+        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day','dayStart','dept','roleKey','level'])
+        && (!d.keys().hasAny(['dept']) || (d.dept is string && d.dept.size() <= 60))
+        && (!d.keys().hasAny(['roleKey']) || (d.roleKey is string && d.roleKey.size() <= 60))
+        && (!d.keys().hasAny(['level']) || d.level in ['plant-manager','manager','head','supervisor','specialist','senior-technician','technician','operator'])
         && cvFileOk(d.cvUrl, request.auth.uid)
         && d.hasCv is bool
         && d.qualOther is string && d.qualOther.size() <= 40
