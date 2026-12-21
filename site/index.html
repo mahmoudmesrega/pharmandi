@@ -1292,6 +1292,23 @@ try{ if(/\/index\.html$/.test(location.pathname)){ history.replaceState(null,'',
   nav.main{margin-inline-start:0}
   /* ---------- CVs ---------- */
   .cv-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start;margin-top:4px}
+  /* 21 Dec 2026, his layout: the filter column sits on the LEFT in Arabic, and it drills down
+     inside that one column - qualification, then its departments, then the roles with their level. */
+  [dir="rtl"] .cv-layout{direction:ltr}
+  [dir="rtl"] .cv-side,[dir="rtl"] .cv-layout>div{direction:rtl}
+  .cv-tree{margin:6px 0 4px}
+  .cv-tr{display:flex;align-items:center;gap:8px;width:100%;text-align:start;border:0;background:transparent;
+    color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;padding:8px 10px;border-radius:9px}
+  .cv-tr:hover{background:var(--teal-soft)}
+  .cv-tr .n{margin-inline-start:auto;font-size:.74rem;font-weight:800;color:var(--ink-2)}
+  .cv-tr .lv{font-size:.72rem;font-weight:800;color:var(--ink-2);background:var(--teal-soft);border-radius:999px;padding:1px 7px}
+  .cv-tr[aria-current="true"]{background:var(--teal);color:#fff}
+  .cv-tr[aria-current="true"] .n,.cv-tr[aria-current="true"] .lv{color:#fff}
+  .cv-tr[aria-current="true"] .lv{background:rgba(255,255,255,.22)}
+  .cv-sub{margin-inline-start:12px;padding-inline-start:8px;border-inline-start:2px solid var(--line)}
+  .cv-tq{font-weight:800}
+  .cv-tq[aria-expanded="true"]{color:var(--teal-deep)}
+  .cv-tq[aria-expanded="true"]:before{content:"\2039";font-weight:800;color:var(--teal);transform:rotate(-90deg)}
   .cv-side{position:sticky;top:16px}
   .cv-f{display:block;margin-top:14px}
   .cv-f>span{display:block;font-size:.72rem;font-weight:800;color:#93a3b6;letter-spacing:.03em;margin-bottom:5px}
@@ -3182,8 +3199,11 @@ html[lang="en"] #co-static .t-ar{display:none}
       <div class="cv-layout">
         <aside class="api-filters cv-side" id="cv-side">
           <div class="fl-h"><span data-i18n="cvs_filter_h">Filter CVs</span><button type="button" class="fl-clear" id="cv-clear" data-i18n="cvs_clear">Clear</button></div>
-          <label class="cv-f"><span data-i18n="cvs_f_gov">Where they are from</span><select id="cv-f-gov" aria-label="governorate"></select></label>
           <label class="cv-f"><span data-i18n="cvs_f_qual">Qualification</span><select id="cv-f-qual" aria-label="qualification"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_dept">Department</span><select id="cv-f-dept" aria-label="department"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_rolekey">Role</span><select id="cv-f-role" aria-label="role"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_level">Level</span><select id="cv-f-lvl" aria-label="level"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_f_gov">Where they are from</span><select id="cv-f-gov" aria-label="governorate"></select></label>
           <label class="cv-f"><span data-i18n="cvs_f_exp">Experience</span><select id="cv-f-exp" aria-label="experience"></select></label>
         </aside>
         <div>
@@ -3614,6 +3634,13 @@ html[lang="en"] #co-static .t-ar{display:none}
         <div><label for="cv-qual" data-i18n="cvs_qual">Qualification</label><select id="cv-qual" required></select></div>
         <div><label for="cv-qual-other" id="cv-qual-other-lab" style="display:none" data-i18n="cvs_qual_other">Which qualification?</label><input id="cv-qual-other" style="display:none" maxlength="40" /></div>
       </div>
+      <div class="cv-2col">
+        <div><label for="cv-dept" data-i18n="cvs_dept">Department</label><select id="cv-dept" required></select></div>
+        <div><label for="cv-rolekey" data-i18n="cvs_rolekey">Role</label><select id="cv-rolekey" disabled required></select></div>
+      </div>
+      <label for="cv-level" data-i18n="cvs_level">Level</label>
+      <select id="cv-level" disabled required></select>
+      <div class="mini" id="cv-level-note" style="margin:-6px 0 10px"></div>
       <label for="cv-years" data-i18n="cvs_years">Years of experience</label>
       <select id="cv-years" required></select>
       <label for="cv-role" data-i18n="cvs_role">Current or last job title</label>
@@ -4270,7 +4297,7 @@ Object.assign(I18N.en,{
   nav_cvs:'CVs',own_cvs:'CVs from candidates',
   cvs_h:'CVs',cvs_p:'Add your CV once and companies on Pharmandi can find you by governorate, qualification and experience. Open to pharmacy, science and commerce graduates and any other qualification.',cvs_add:'Add your CV',
   cvs_filter_h:'Filter CVs',cvs_clear:'Clear',cvs_f_gov:'Where they are from',cvs_f_qual:'Qualification',cvs_f_exp:'Experience',
-  cvs_all_gov:'All governorates',cvs_all_qual:'Any qualification',cvs_all_exp:'Any experience',
+  cvs_all_gov:'All governorates',cvs_all_qual:'All qualifications',cvs_all_dept:'All departments',cvs_all_role:'All roles',cvs_all_lvl:'All levels',cvs_all_exp:'Any experience',
   cvs_empty:'No CVs match these filters yet.',cvs_empty_all:'No CVs yet. Yours can be the first.',cvs_load_err:'The CV list could not load right now. Please try again later.',
   cvs_form_h:'Add your CV',cvs_form_p:'Companies search this list by governorate, qualification and experience. Fill in the details, then attach your CV file.',
   cvs_pick:'Choose',cvs_name:'Full name',cvs_email:'Email',cvs_phone:'Phone (optional)',cvs_gov:'Governorate',cvs_city:'City or town',cvs_city_ph:'For example: Shebin El-Kom',
@@ -4286,7 +4313,7 @@ Object.assign(I18N.ar,{
   nav_cvs:'السير الذاتية',own_cvs:'سير ذاتية من المتقدمين',
   cvs_h:'السير الذاتية',cvs_p:'ارفع سيرتك الذاتية مرة واحدة والشركات على فارماندي تلاقيك بالمحافظة والمؤهل والخبرة. مفتوح لخريجي الصيدلة والعلوم والتجارة وأي مؤهل تاني.',cvs_add:'أضف سيرتك الذاتية',
   cvs_filter_h:'فلترة السير',cvs_clear:'مسح',cvs_f_gov:'المحافظة',cvs_f_qual:'المؤهل',cvs_f_exp:'الخبرة',
-  cvs_all_gov:'كل المحافظات',cvs_all_qual:'أي مؤهل',cvs_all_exp:'أي خبرة',
+  cvs_all_gov:'كل المحافظات',cvs_all_qual:'كل المؤهلات',cvs_all_dept:'كل الأقسام',cvs_all_role:'كل الوظائف',cvs_all_lvl:'كل المستويات',cvs_all_exp:'أي خبرة',
   cvs_empty:'لا توجد سير ذاتية مطابقة لهذه التصفية.',cvs_empty_all:'لا توجد سير ذاتية بعد. كن أول من يضيف سيرته.',cvs_load_err:'تعذّر فتح قائمة السير الذاتية حالياً. حاول مرة أخرى بعد قليل.',
   cvs_form_h:'أضف سيرتك الذاتية',cvs_form_p:'تبحث الشركات في هذه القائمة بحسب المحافظة والمؤهل والخبرة. اكتب بياناتك ثم ارفع ملف السيرة الذاتية.',
   cvs_pick:'اختر',cvs_name:'الاسم بالكامل',cvs_email:'البريد الإلكتروني',cvs_phone:'الهاتف المحمول (اختياري)',cvs_gov:'المحافظة',cvs_city:'المدينة أو البلد',cvs_city_ph:'مثلاً: شبين الكوم',
@@ -6968,6 +6995,244 @@ var GOVS=[
   {v:'qena',en:'Qena',ar:'قنا'},{v:'luxor',en:'Luxor',ar:'الأقصر'},{v:'aswan',en:'Aswan',ar:'أسوان'},
   {v:'redsea',en:'Red Sea',ar:'البحر الأحمر'},{v:'newvalley',en:'New Valley',ar:'الوادي الجديد'},{v:'matrouh',en:'Matrouh',ar:'مطروح'}
 ];
+var JOBLVLS=[
+  {k:'plant-manager',en:'Plant manager',ar:'رئيس المصنع'},
+  {k:'manager',en:'Manager',ar:'مدير'},
+  {k:'head',en:'Section head',ar:'رئيس قسم'},
+  {k:'supervisor',en:'Supervisor',ar:'مشرف'},
+  {k:'specialist',en:'Specialist',ar:'أخصائي'},
+  {k:'senior-technician',en:'Senior technician',ar:'فني أول'},
+  {k:'technician',en:'Technician',ar:'فني'},
+  {k:'operator',en:'Operator',ar:'عامل تشغيل'}
+];
+var JOBEMP=[
+  {v:'full',en:'Full-time',ar:'دوام كامل'},
+  {v:'part',en:'Part-time',ar:'دوام جزئي'},
+  {v:'contract',en:'Contract',ar:'عقد'},
+  {v:'intern',en:'Internship / Trainee',ar:'تدريب'}
+];
+var JOBDEPTS=[
+  /* 21 Dec 2026, the owner's correction: the plant manager sits above the production manager;
+     there is no such thing as a shift supervisor; supervisors, section heads and technicians are
+     named after the dosage form or the line; and technicians come in two grades, senior and not.
+     "Production Operator" is the one name left generic, because he did not correct it. */
+  {k:'production',en:'Production',ar:'الإنتاج',roles:[
+    {k:'plant-manager',en:'Plant Manager',ar:'رئيس المصنع',lvl:'plant-manager'},
+    {k:'production-manager',en:'Production Manager',ar:'مدير الإنتاج',lvl:'manager'},
+    {k:'tablets-capsules-section-head',en:'Tablets and Capsules Section Head',ar:'رئيس قسم الأقراص والكبسولات',lvl:'head'},
+    {k:'liquids-section-head',en:'Liquids Section Head',ar:'رئيس قسم السوائل',lvl:'head'},
+    {k:'ointments-creams-section-head',en:'Ointments and Creams Section Head',ar:'رئيس قسم المراهم والكريمات',lvl:'head'},
+    {k:'suppositories-section-head',en:'Suppositories Section Head',ar:'رئيس قسم اللبوس',lvl:'head'},
+    {k:'sterile-section-head',en:'Sterile Section Head',ar:'رئيس قسم المستحضرات المعقمة',lvl:'head'},
+    {k:'tablets-supervisor',en:'Tablets Supervisor',ar:'مشرف أقراص',lvl:'supervisor'},
+    {k:'capsules-supervisor',en:'Capsules Supervisor',ar:'مشرف كبسولات',lvl:'supervisor'},
+    {k:'liquids-supervisor',en:'Liquids Supervisor',ar:'مشرف سوائل',lvl:'supervisor'},
+    {k:'ointments-creams-supervisor',en:'Ointments and Creams Supervisor',ar:'مشرف مراهم وكريمات',lvl:'supervisor'},
+    {k:'suppositories-supervisor',en:'Suppositories Supervisor',ar:'مشرف لبوس',lvl:'supervisor'},
+    {k:'ampoules-supervisor',en:'Ampoules Supervisor',ar:'مشرف أمبولات',lvl:'supervisor'},
+    {k:'packing-packaging-supervisor',en:'Packing and Packaging Supervisor',ar:'مشرف تعبئة وتغليف',lvl:'supervisor'},
+    {k:'production-stores-supervisor',en:'Production Stores Supervisor',ar:'مشرف مخازن الإنتاج',lvl:'supervisor'},
+    {k:'senior-tablets-technician',en:'Senior Tablets Technician',ar:'فني أقراص أول',lvl:'senior-technician'},
+    {k:'tablets-technician',en:'Tablets Technician',ar:'فني أقراص',lvl:'technician'},
+    {k:'senior-capsules-technician',en:'Senior Capsules Technician',ar:'فني كبسولات أول',lvl:'senior-technician'},
+    {k:'capsules-technician',en:'Capsules Technician',ar:'فني كبسولات',lvl:'technician'},
+    {k:'senior-liquids-technician',en:'Senior Liquids Technician',ar:'فني سوائل أول',lvl:'senior-technician'},
+    {k:'liquids-technician',en:'Liquids Technician',ar:'فني سوائل',lvl:'technician'},
+    {k:'senior-ointments-creams-technician',en:'Senior Ointments and Creams Technician',ar:'فني مراهم وكريمات أول',lvl:'senior-technician'},
+    {k:'ointments-creams-technician',en:'Ointments and Creams Technician',ar:'فني مراهم وكريمات',lvl:'technician'},
+    {k:'senior-packing-packaging-technician',en:'Senior Packing and Packaging Technician',ar:'فني تعبئة وتغليف أول',lvl:'senior-technician'},
+    {k:'packing-packaging-technician',en:'Packing and Packaging Technician',ar:'فني تعبئة وتغليف',lvl:'technician'},
+    {k:'production-operator',en:'Production Operator',ar:'عامل إنتاج',lvl:'operator'}
+  ]},
+  {k:'qc',en:'Quality Control (QC)',ar:'مراقبة الجودة',roles:[
+    {k:'qc-manager',en:'QC Manager',ar:'مدير مراقبة الجودة',lvl:'manager'},
+    {k:'analysis-section-head',en:'Analysis Section Head',ar:'رئيس قسم التحليل',lvl:'head'},
+    {k:'chemical-analyst',en:'Chemical Analyst',ar:'محلل كيميائي',lvl:'specialist'},
+    {k:'instrument-analyst',en:'Instrument Analyst (HPLC/GC)',ar:'محلل أجهزة (HPLC/GC)',lvl:'specialist'},
+    {k:'raw-material-analyst',en:'Raw Material Analyst',ar:'محلل مواد خام',lvl:'specialist'},
+    {k:'finished-product-analyst',en:'Finished Product Analyst',ar:'محلل منتج نهائي',lvl:'specialist'},
+    {k:'stability-analyst',en:'Stability Analyst',ar:'محلل ثبات',lvl:'specialist'},
+    {k:'lab-supervisor',en:'Lab Supervisor',ar:'مشرف معمل',lvl:'supervisor'}
+  ]},
+  {k:'microbiology',en:'Microbiology',ar:'الميكروبيولوجي',roles:[
+    {k:'microbiology-section-head',en:'Microbiology Section Head',ar:'رئيس قسم الميكروبيولوجي',lvl:'head'},
+    {k:'microbiologist',en:'Microbiologist',ar:'أخصائي ميكروبيولوجي',lvl:'specialist'},
+    {k:'environmental-monitoring-specialist',en:'Environmental Monitoring Specialist',ar:'أخصائي مراقبة بيئية',lvl:'specialist'},
+    {k:'water-system-specialist',en:'Water System Specialist',ar:'أخصائي نظام المياه',lvl:'specialist'}
+  ]},
+  {k:'qa',en:'Quality Assurance (QA)',ar:'ضمان الجودة',roles:[
+    {k:'quality-manager',en:'Quality Manager',ar:'مدير الجودة',lvl:'manager'},
+    {k:'compliance-section-head',en:'Compliance Section Head',ar:'رئيس قسم الالتزام',lvl:'head'},
+    {k:'qa-section-head',en:'QA Section Head',ar:'رئيس قسم ضمان الجودة',lvl:'head'},
+    {k:'qa-specialist',en:'QA Specialist',ar:'أخصائي ضمان جودة',lvl:'specialist'},
+    {k:'documentation-officer',en:'Documentation Officer',ar:'مسؤول التوثيق',lvl:'specialist'},
+    {k:'internal-audit-officer',en:'Internal Audit Officer',ar:'مسؤول التدقيق الداخلي',lvl:'specialist'},
+    {k:'deviation-capa-officer',en:'Deviation and CAPA Officer',ar:'مسؤول الانحرافات وإجراءات التصحيح',lvl:'specialist'},
+    {k:'complaints-recalls-officer',en:'Complaints and Recalls Officer',ar:'مسؤول الشكاوى والاستدعاءات',lvl:'specialist'},
+    {k:'supplier-qualification-officer',en:'Supplier Qualification Officer',ar:'مسؤول تأهيل الموردين',lvl:'specialist'}
+  ]},
+  {k:'validation',en:'Validation',ar:'التحقق (الفالديشن)',roles:[
+    {k:'validation-unit-head',en:'Validation Unit Head',ar:'رئيس وحدة التحقق',lvl:'head'},
+    {k:'validation-section-head',en:'Validation Section Head',ar:'رئيس قسم التحقق',lvl:'head'},
+    {k:'process-validation-specialist',en:'Process Validation Specialist',ar:'أخصائي تحقق العمليات',lvl:'specialist'},
+    {k:'cleaning-validation-specialist',en:'Cleaning Validation Specialist',ar:'أخصائي تحقق التنظيف',lvl:'specialist'},
+    {k:'equipment-qualification-specialist',en:'Equipment Qualification Specialist (IQ/OQ/PQ)',ar:'أخصائي تأهيل المعدات (IQ/OQ/PQ)',lvl:'specialist'}
+  ]},
+  {k:'regulatory-affairs',en:'Regulatory affairs',ar:'الشؤون التنظيمية',roles:[
+    {k:'registration-manager',en:'Registration Manager',ar:'مدير التسجيل',lvl:'manager'},
+    {k:'registration-section-head',en:'Registration Section Head',ar:'رئيس قسم التسجيل',lvl:'head'},
+    {k:'egypt-registration-specialist',en:'Egypt Registration Specialist',ar:'أخصائي تسجيل مصر',lvl:'specialist'},
+    {k:'gulf-registration-specialist',en:'Gulf Registration Specialist',ar:'أخصائي تسجيل الخليج',lvl:'specialist'},
+    {k:'dossier-officer',en:'Dossier Officer',ar:'مسؤول الملفات (Dossiers)',lvl:'specialist'}
+  ]},
+  {k:'rnd',en:'R&D',ar:'البحث والتطوير (R&D)',roles:[
+    {k:'rnd-manager',en:'R&D Manager',ar:'مدير البحث والتطوير',lvl:'manager'},
+    {k:'formulation-section-head',en:'Formulation Section Head',ar:'رئيس قسم التركيبات',lvl:'head'},
+    {k:'formulation-specialist',en:'Formulation Specialist',ar:'أخصائي تركيبات',lvl:'specialist'},
+    {k:'development-analyst',en:'Development Analyst',ar:'محلل تطوير',lvl:'specialist'}
+  ]},
+  {k:'engineering-maintenance',en:'Engineering and maintenance',ar:'الهندسة والصيانة',roles:[
+    {k:'engineering-manager',en:'Engineering Manager',ar:'مدير الهندسة',lvl:'manager'},
+    {k:'maintenance-section-head',en:'Maintenance Section Head',ar:'رئيس قسم الصيانة',lvl:'head'},
+    {k:'mechanical-maintenance-engineer',en:'Mechanical Maintenance Engineer',ar:'مهندس صيانة ميكانيكية',lvl:'specialist'},
+    {k:'electrical-maintenance-engineer',en:'Electrical Maintenance Engineer',ar:'مهندس صيانة كهربائية',lvl:'specialist'},
+    {k:'instrumentation-engineer',en:'Instrumentation Engineer',ar:'مهندس أجهزة قياس',lvl:'specialist'},
+    {k:'utilities-engineer',en:'Utilities Engineer',ar:'مهندس مرافق',lvl:'specialist'},
+    {k:'project-engineer',en:'Project Engineer',ar:'مهندس مشاريع',lvl:'specialist'},
+    {k:'maintenance-technician',en:'Maintenance Technician',ar:'فني صيانة',lvl:'technician'},
+    {k:'electrical-technician',en:'Electrical Technician',ar:'فني كهرباء',lvl:'technician'},
+    {k:'hvac-technician',en:'HVAC Technician',ar:'فني تكييف',lvl:'technician'},
+    {k:'water-treatment-officer',en:'Water Treatment Officer',ar:'مسؤول معالجة المياه',lvl:'specialist'}
+  ]},
+  {k:'warehouse-supply-chain',en:'Warehouse and supply chain',ar:'المخازن وسلاسل الإمداد',roles:[
+    {k:'warehouse-manager',en:'Warehouse Manager',ar:'مدير المخازن',lvl:'manager'},
+    {k:'raw-material-storekeeper',en:'Raw Material Storekeeper',ar:'أمين مخزن مواد خام',lvl:'specialist'},
+    {k:'packaging-storekeeper',en:'Packaging Storekeeper',ar:'أمين مخزن مستلزمات تعبئة',lvl:'specialist'},
+    {k:'finished-goods-storekeeper',en:'Finished Goods Storekeeper',ar:'أمين مخزن منتج نهائي',lvl:'specialist'},
+    {k:'production-planning-officer',en:'Production Planning Officer',ar:'مسؤول تخطيط الإنتاج',lvl:'specialist'},
+    {k:'procurement-officer',en:'Procurement Officer',ar:'مسؤول مشتريات',lvl:'specialist'},
+    {k:'logistics-distribution-officer',en:'Logistics and Distribution Officer',ar:'مسؤول لوجستيات وتوزيع',lvl:'specialist'}
+  ]},
+  {k:'hse',en:'HSE',ar:'الصحة والسلامة والبيئة (HSE)',roles:[
+    {k:'safety-manager',en:'Safety Manager',ar:'مدير السلامة',lvl:'manager'},
+    {k:'safety-specialist',en:'Safety Specialist',ar:'أخصائي سلامة',lvl:'specialist'},
+    {k:'environment-officer',en:'Environment Officer',ar:'مسؤول البيئة',lvl:'specialist'}
+  ]},
+  {k:'training',en:'Training',ar:'التدريب',roles:[
+    {k:'gmp-training-officer',en:'GMP Training Officer',ar:'مسؤول تدريب GMP',lvl:'specialist'},
+    {k:'training-officer',en:'Training Officer',ar:'مسؤول تدريب',lvl:'specialist'}
+  ]},
+  {k:'pharmacovigilance',en:'Pharmacovigilance',ar:'التيقظ الدوائي',roles:[
+    {k:'pharmacovigilance-officer',en:'Pharmacovigilance Officer',ar:'مسؤول التيقظ الدوائي',lvl:'specialist'}
+  ]},
+  {k:'medical-affairs',en:'Medical affairs',ar:'الشؤون الطبية',roles:[
+    {k:'medical-advisor',en:'Medical Advisor',ar:'مستشار طبي',lvl:'specialist'},
+    {k:'scientific-marketing-officer',en:'Scientific Marketing Officer',ar:'مسؤول تسويق علمي',lvl:'specialist'}
+  ]},
+  {k:'sales-marketing',en:'Sales and marketing',ar:'المبيعات والتسويق',roles:[
+    {k:'sales-manager',en:'Sales Manager',ar:'مدير المبيعات',lvl:'manager'},
+    {k:'medical-representative',en:'Medical Representative',ar:'مندوب طبي',lvl:'specialist'},
+    {k:'marketing-officer',en:'Marketing Officer',ar:'مسؤول تسويق',lvl:'specialist'}
+  ]},
+  {k:'hr-admin',en:'HR and admin',ar:'الموارد البشرية والإدارة',roles:[
+    {k:'hr-manager',en:'HR Manager',ar:'مدير الموارد البشرية',lvl:'manager'},
+    {k:'recruiter',en:'Recruiter',ar:'مسؤول توظيف',lvl:'specialist'},
+    {k:'admin-officer',en:'Admin Officer',ar:'مسؤول إداري',lvl:'specialist'}
+  ]},
+  {k:'finance',en:'Finance',ar:'المالية',roles:[
+    {k:'finance-manager',en:'Finance Manager',ar:'مدير المالية',lvl:'manager'},
+    {k:'accountant',en:'Accountant',ar:'محاسب',lvl:'specialist'},
+    {k:'cost-accountant',en:'Cost Accountant',ar:'محاسب تكاليف',lvl:'specialist'}
+  ]},
+  {k:'it',en:'IT',ar:'تقنية المعلومات (IT)',roles:[
+    {k:'it-officer',en:'IT Officer',ar:'مسؤول تقنية معلومات',lvl:'specialist'},
+    {k:'systems-administrator',en:'Systems Administrator',ar:'مسؤول أنظمة',lvl:'specialist'}
+  ]},
+  {k:'total-quality-certifications',en:'Total quality and certifications',ar:'الجودة الشاملة والاعتمادات',roles:[
+    {k:'iso-gmp-certification-officer',en:'ISO and GMP Certification Officer',ar:'مسؤول اعتمادات ISO وGMP',lvl:'specialist'},
+    {k:'quality-documentation-officer',en:'Quality Documentation Officer',ar:'مسؤول توثيق الجودة',lvl:'specialist'}
+  ]}
+];
+var JOBROLES={}, JOBDEPTS_BY_KEY={};
+JOBDEPTS.forEach(function(d){ JOBDEPTS_BY_KEY[d.k]=d; d.roles.forEach(function(r){ r.dk=d.k; JOBROLES[r.k]=r; }); });
+/* The old flat categories, mapped onto the new tree. A category that named a qualification, or
+   spanned two departments, is deliberately NOT mapped: it keeps its old label, stays visible, and
+   is listed under "Old categories" until someone picks its department and role. */
+var JOBLEGACY={
+  worker:{d:'production',r:'production-operator'},
+  rnd:{d:'rnd'},
+  engineer:{d:'engineering-maintenance'},
+  regulatory:{d:'regulatory-affairs'},
+  sales:{d:'sales-marketing'},
+  supply:{d:'warehouse-supply-chain'},
+  admin:{d:'hr-admin'}
+};
+var JOBLEGACY_LABEL={
+  doctor:{en:'Doctor / Pharmacist',ar:'طبيب / صيدلي'},
+  technician:{en:'Technician',ar:'فني'},
+  qc:{en:'Quality (QC / QA)',ar:'الجودة (مراقبة / ضمان)'},
+  other:{en:'Other',ar:'أخرى'}
+};
+function jobDept(k){ return JOBDEPTS_BY_KEY[k]||null; }
+function jobRole(k){ return JOBROLES[k]||null; }
+function jobDeptLabel(k){ var d=jobDept(k); return d?(d[LANG]||d.en):''; }
+function jobRoleLabel(k){ var r=jobRole(k); return r?(r[LANG]||r.en):''; }
+function jobLevelLabel(k){ for(var i=0;i<JOBLVLS.length;i++) if(JOBLVLS[i].k===k) return JOBLVLS[i][LANG]||JOBLVLS[i].en; return ''; }
+function jobParseCat(cat){
+  var c=String(cat||'').trim();
+  if(!c) return {d:'',r:'',legacy:false,old:''};
+  var i=c.indexOf('/');
+  if(i>0) return {d:c.slice(0,i),r:c.slice(i+1),legacy:false,old:''};
+  var m=JOBLEGACY[c];
+  if(m) return {d:m.d,r:m.r||'',legacy:false,old:''};
+  return {d:'',r:'',legacy:true,old:c};
+}
+function jobCatLabel(v){
+  var p=jobParseCat(v);
+  if(p.legacy){ var o=JOBLEGACY_LABEL[p.old]; return o?(o[LANG]||o.en):t('job_label'); }
+  var d=jobDeptLabel(p.d), r=jobRoleLabel(p.r);
+  return r?(d+' \u00b7 '+r):(d||t('job_label'));
+}
+function jobEmpLabel(v){ for(var i=0;i<JOBEMP.length;i++) if(JOBEMP[i].v===v) return JOBEMP[i][LANG]||JOBEMP[i].en; return ''; }
+
+/* 21 Dec 2026: the CV form asks for the department, the role and the level, in that order, so the
+   column on the CVs page has something to drill into. The free-text job title stays as well. */
+function fillCvTaxo(keepDept, keepRole, keepLevel){
+  var d=document.getElementById('cv-dept'); if(!d) return;
+  d.innerHTML='<option value="">'+esc(t('cvs_dept_none'))+'</option>'+JOBDEPTS.map(function(o){ return '<option value="'+o.k+'">'+esc(o[LANG]||o.en)+'</option>'; }).join('');
+  d.value=keepDept||'';
+  fillCvRoles(d.value, keepRole, keepLevel);
+}
+function fillCvRoles(dk, keepRole, keepLevel){
+  var r=document.getElementById('cv-rolekey'), l=document.getElementById('cv-level'), n=document.getElementById('cv-level-note');
+  if(!r||!l) return;
+  var dep=jobDept(dk);
+  if(!dep){
+    r.innerHTML='<option value="">'+esc(t('cvs_role_none'))+'</option>'; r.disabled=true; r.value='';
+    l.innerHTML='<option value="">'+esc(t('cvs_level_none'))+'</option>'; l.disabled=true; l.value='';
+    if(n) n.textContent='';
+    return;
+  }
+  r.disabled=false;
+  r.innerHTML='<option value="">'+esc(t('cvs_role_none'))+'</option>'+dep.roles.map(function(o){ return '<option value="'+o.k+'">'+esc(o[LANG]||o.en)+'</option>'; }).join('');
+  r.value=keepRole||'';
+  l.disabled=false;
+  l.innerHTML='<option value="">'+esc(t('cvs_level_none'))+'</option>'+JOBLVLS.map(function(o){ return '<option value="'+o.k+'">'+esc(o[LANG]||o.en)+'</option>'; }).join('');
+  var role=jobRole(r.value);
+  l.value=keepLevel||(role?role.lvl:'');
+  if(n) n.textContent = role ? (t('cvs_level_from_role')+': '+jobLevelLabel(role.lvl)) : '';
+}
+(function(){
+  var d=document.getElementById('cv-dept'), r=document.getElementById('cv-rolekey');
+  if(d) d.addEventListener('change', function(){ fillCvRoles(this.value,'',''); });
+  if(r) r.addEventListener('change', function(){
+    var role=jobRole(this.value), l=document.getElementById('cv-level'), n=document.getElementById('cv-level-note');
+    if(role && l) l.value=role.lvl;
+    if(n) n.textContent = role ? (t('cvs_level_from_role')+': '+jobLevelLabel(role.lvl)) : '';
+  });
+})();
+Object.assign(I18N.en,{cvs_dept:'Department',cvs_rolekey:'Role',cvs_level:'Level',cvs_dept_none:'Choose a department (optional)',cvs_role_none:'Choose a role',cvs_level_none:'Choose a level',cvs_level_from_role:'Level from the role',cvs_not_classified:'Not classified',cvs_tree_none:'No CVs in this qualification yet.'});
+Object.assign(I18N.ar,{cvs_dept:'القسم',cvs_rolekey:'المسمى الوظيفي',cvs_level:'المستوى',cvs_dept_none:'اختر القسم (اختياري)',cvs_role_none:'اختر المسمى',cvs_level_none:'اختر المستوى',cvs_level_from_role:'المستوى حسب المسمى',cvs_not_classified:'غير مصنفة',cvs_tree_none:'لا توجد سير ذاتية في هذا المؤهل بعد.'});
 var CVQUALS=[
   {v:'pharmacy',en:'Pharmacy',ar:'صيدلة'},
   {v:'medicine',en:'Medicine',ar:'طب'},
@@ -6996,11 +7261,11 @@ var CVEXP=[
   {v:'10',en:'More than 10 years',ar:'أكتر من 10 سنين'}
 ];
 var CVVIEWS=['list','2','3','4'];
-var CVS=[], cvF={gov:'',qual:'',exp:''}, cvErr=false, cvFile=null, cvView=(function(){ try{ var v=lsGet('pm_cvview','list'); return CVVIEWS.indexOf(v)>=0?v:'list'; }catch(e){ return 'list'; } })();
+var CVS=[], cvF={gov:'',qual:'',exp:'',dept:'',role:'',level:''}, cvErr=false, cvFile=null, cvView=(function(){ try{ var v=lsGet('pm_cvview','list'); return CVVIEWS.indexOf(v)>=0?v:'list'; }catch(e){ return 'list'; } })();
 function cvLab(arr,v){ for(var i=0;i<arr.length;i++) if(arr[i].v===v) return arr[i][LANG]||arr[i].en; return ''; }
 function cvStore(){ return lsGet('pm_cvs',[]); }
 function cvInitials(n){ var p=String(n||'').trim().split(/\s+/); return ((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase(); }
-function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,expText:c.expText,hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
+function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,dept:c.dept||'',roleKey:c.roleKey||'',level:c.level||'',expText:c.expText,hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
 function cvOpts(sel,arr,all,cur){
   if(!sel) return;
   var h='<option value="">'+esc(all)+'</option>';
@@ -7011,6 +7276,9 @@ function cvCountTxt(n){ return LANG==='ar' ? (n+' سيرة ذاتية') : (n+(n=
 function cvCard(c){
   var tags='<span class="cv-tag">'+esc(cvLab(GOVS,c.gov))+'</span>'+
     '<span class="cv-tag">'+esc(cvLab(CVQUALS,c.qual)+(c.qual==='other'&&c.qualOther?' - '+c.qualOther:''))+'</span>'+
+    (c.dept?'<span class="cv-tag">'+esc(jobDeptLabel(c.dept))+'</span>':'<span class="cv-tag">'+esc(t('cvs_not_classified'))+'</span>')+
+    (c.roleKey?'<span class="cv-tag">'+esc(jobRoleLabel(c.roleKey))+'</span>':'')+
+    (c.level?'<span class="cv-tag">'+esc(jobLevelLabel(c.level))+'</span>':'')+
     '<span class="cv-tag exp">'+esc(cvLab(CVEXP,c.exp))+'</span>';
   var more = (c.expText && String(c.expText).length>150)
     ? '<button class="cv-more" type="button" data-cv-more="'+esc(c.id)+'" aria-expanded="false">'+esc(t('cvs_more'))+'</button>' : '';
@@ -7228,6 +7496,67 @@ function cvRemoveById(id, btn){
     pmSay(t('cv_remove_failed').replace('{name}',who));
   });
 }
+/* 21 Dec 2026, his layout: one column on the left, three steps down inside it - the qualification
+   he picks first, then the department under it, then the roles of that department with their level.
+   Only what has CVs is offered, so the column never sends a company to an empty page. */
+/* 21 Dec 2026, his correction: the filter column is plain dropdowns, the same control as "كل المحافظات"
+   and "أي خبرة" right below them - a word with an arrow, open it, pick, and it filters. No tree, no
+   expandable rows. Each one carries the count of what it would leave, and a choice upstream empties the
+   ones under it. */
+function cvBaseRows(){
+  if(!CVS) return [];
+  return CVS.filter(function(c){
+    if(cvF.gov && c.gov!==cvF.gov) return false;
+    if(cvF.exp && c.exp!==cvF.exp) return false;
+    return true;
+  });
+}
+function cvFillSel(id, arr, allLabel, cur, counts){
+  var sel=document.getElementById(id); if(!sel) return;
+  var h='<option value="">'+esc(allLabel)+'</option>';
+  for(var i=0;i<arr.length;i++){
+    var o=arr[i], n=counts?(counts[o.v]||0):null;
+    var lab=(o[LANG]||o.en||o.v)+(n?' ('+n+')':'');
+    h+='<option value="'+o.v+'"'+(o.v===cur?' selected':'')+'>'+esc(lab)+'</option>';
+  }
+  sel.innerHTML=h;
+}
+function renderCvSelects(){
+  if(!CVS) return;
+  var base=cvBaseRows();
+  var qc={}; base.forEach(function(c){ qc[c.qual]=(qc[c.qual]||0)+1; });
+  cvFillSel('cv-f-qual', CVQUALS.map(function(q){ return {v:q.v,en:q.en,ar:q.ar}; }), t('cvs_all_qual'), cvF.qual, qc);
+  var dc={}, none=0;
+  base.forEach(function(c){
+    if(cvF.qual && c.qual!==cvF.qual) return;
+    if(!c.dept){ none++; return; }
+    dc[c.dept]=(dc[c.dept]||0)+1;
+  });
+  var depts=JOBDEPTS.map(function(d){ return {v:d.k,en:d.en,ar:d.ar}; });
+  if(none) depts=depts.concat([{v:'__none',en:t('cvs_not_classified'),ar:t('cvs_not_classified')}]);
+  cvFillSel('cv-f-dept', depts, t('cvs_all_dept'), cvF.dept, dc);
+  var rc={};
+  base.forEach(function(c){
+    if(cvF.qual && c.qual!==cvF.qual) return;
+    if(cvF.dept && c.dept!==cvF.dept) return;
+    if(c.roleKey) rc[c.roleKey]=(rc[c.roleKey]||0)+1;
+  });
+  var roles=[];
+  JOBDEPTS.forEach(function(d){
+    if(cvF.dept && cvF.dept!=='__none' && d.k!==cvF.dept) return;
+    d.roles.forEach(function(r){ if(rc[r.k]) roles.push({v:r.k,en:r.en,ar:r.ar}); });
+  });
+  cvFillSel('cv-f-role', roles, t('cvs_all_role'), cvF.role, rc);
+  var lc={};
+  base.forEach(function(c){
+    if(cvF.qual && c.qual!==cvF.qual) return;
+    if(cvF.dept && c.dept!==cvF.dept) return;
+    if(cvF.role && c.roleKey!==cvF.role) return;
+    if(c.level) lc[c.level]=(lc[c.level]||0)+1;
+  });
+  var lvls=JOBLVLS.filter(function(l){ return lc[l.k]; }).map(function(l){ return {v:l.k,en:l.en,ar:l.ar}; });
+  cvFillSel('cv-f-lvl', lvls, t('cvs_all_lvl'), cvF.level, lc);
+}
 function renderCvs(){
   var fg=document.getElementById('cv-f-gov'); if(!fg) return;
   if(!CVS) CVS=[];
@@ -7243,7 +7572,7 @@ function renderCvs(){
     vb.setAttribute('aria-label', t('cvs_view_'+cvView));
   }
   cvOpts(fg,GOVS,t('cvs_all_gov'),cvF.gov);
-  cvOpts(document.getElementById('cv-f-qual'),CVQUALS,t('cvs_all_qual'),cvF.qual);
+  renderCvSelects();
   cvOpts(document.getElementById('cv-f-exp'),CVEXP,t('cvs_all_exp'),cvF.exp);
   renderCvMine();
   if(!v.ok){ if(side) side.style.display='none'; if(box.parentNode&&box.parentNode.parentNode) box.parentNode.parentNode.classList.add('cv-one'); cnt.textContent=''; box.innerHTML=cvLockCard(); return; }
@@ -7254,6 +7583,11 @@ function renderCvs(){
     if(cvF.gov && c.gov!==cvF.gov) return false;
     if(cvF.qual && c.qual!==cvF.qual) return false;
     if(cvF.exp && c.exp!==cvF.exp) return false;
+    /* 21 Dec 2026: the two steps under the qualification. A CV written before this has no
+       department, so it is shown under "not classified" instead of being guessed at. */
+    if(cvF.dept){ if(cvF.dept==='__none'){ if(c.dept) return false; } else if(c.dept!==cvF.dept) return false; }
+    if(cvF.role && c.roleKey!==cvF.role) return false;
+    if(cvF.level && c.level!==cvF.level) return false;
     return true;
   });
   if(v.admin){
@@ -7430,7 +7764,7 @@ function openCvForm(){
   var f=document.getElementById('cv-form'); if(!f) return;
   f.reset(); f.style.display='block';
   var d=document.getElementById('cv-done'); d.style.display='none'; d.innerHTML='';
-  clearCvFile(); fillCvSelects(); cvQualToggle();
+  clearCvFile(); fillCvSelects(); fillCvTaxo(); cvQualToggle();
   var n=document.getElementById('cv-file-note'); n.textContent=t('ap_cv_hint'); n.style.color='';
   if(ACCT){
     document.getElementById('cv-email').value=ACCT.email||'';
@@ -7440,10 +7774,16 @@ function openCvForm(){
 }
 function cvInit(){
   var o=document.getElementById('cv-open'); if(o) o.addEventListener('click', function(){ if(!ACCT){ openSignin('signin'); return; } openCvForm(); });
-  var map={'cv-f-gov':'gov','cv-f-qual':'qual','cv-f-exp':'exp'};
-  for(var id in map){ (function(k){ var s=document.getElementById(id); if(s) s.addEventListener('change', function(){ cvF[k]=this.value; renderCvs(); }); })(map[id]); }
+  var map={'cv-f-gov':'gov','cv-f-qual':'qual','cv-f-exp':'exp','cv-f-dept':'dept','cv-f-role':'role','cv-f-lvl':'level'};
+  for(var id in map){ (function(k){ var s=document.getElementById(id); if(!s) return; s.addEventListener('change', function(){
+    cvF[k]=this.value;
+    if(k==='qual'){ cvF.dept=''; cvF.role=''; cvF.level=''; }
+    if(k==='dept'){ cvF.role=''; cvF.level=''; }
+    if(k==='role'){ cvF.level=''; }
+    renderCvs();
+  }); })(map[id]); }
   var clr=document.getElementById('cv-clear');
-  if(clr) clr.addEventListener('click', function(){ cvF={gov:'',qual:'',exp:''}; renderCvs(); });
+  if(clr) clr.addEventListener('click', function(){ cvF={gov:'',qual:'',exp:'',dept:'',role:'',level:''}; renderCvs(); });
   var qs=document.getElementById('cv-qual'); if(qs) qs.addEventListener('change', cvQualToggle);
   var fi=document.getElementById('cv-file');
   if(fi) fi.addEventListener('change', function(){
@@ -7483,6 +7823,10 @@ function cvInit(){
       qualOther:qv==='other'?document.getElementById('cv-qual-other').value.trim():'',
       exp:document.getElementById('cv-years').value,
       role:document.getElementById('cv-role').value.trim(),
+      /* 21 Dec 2026: the column on the CVs page reads these three, not the free-text title above. */
+      dept:document.getElementById('cv-dept').value||'',
+      roleKey:document.getElementById('cv-rolekey').value||'',
+      level:document.getElementById('cv-level').value||'',
       expText:document.getElementById('cv-exp').value.trim(),
       cvName:cvFile.name, cvUrl:'', hasCv:true, applicantUid:(ACCT&&ACCT.uid)||(ACCT?ACCT.email:''), status:'pending' };
     var btn=this.querySelector('button[type=submit]'); btn.disabled=true;
