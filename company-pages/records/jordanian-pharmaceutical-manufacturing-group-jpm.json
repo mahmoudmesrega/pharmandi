@@ -31,7 +31,7 @@
   "domain_hint": "jpm.com.jo",
   "phone": [],
   "email": [],
-  "address_en": "",
+  "address_en": "P.O.BOX 94-11710 NAOR,TEL:5727207",
   "address_ar": "",
   "note_en": "",
   "note_ar": ""
@@ -41,6 +41,11 @@
    "label_en": "Company mission and vision",
    "label_ar": "Company mission and vision",
    "url": "https://www.jpm.com.jo"
+  },
+  {
+   "label_en": "JFDA — list of approved manufacturing sites",
+   "label_ar": "المؤسسة العامة للغذاء والدواء — قائمة مواقع التصنيع المعتمدة",
+   "url": "http://services.jfda.jo/JFDA/registration/maufacturerlocations.aspx"
   }
  ],
  "roles": [
@@ -51,5 +56,5 @@
  "public_data": true,
  "batch_notes": "",
  "_tier": "page-worth",
- "_has_contact": false
+ "_has_contact": true
 }

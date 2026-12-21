@@ -31,7 +31,7 @@
   "domain_hint": "",
   "phone": [],
   "email": [],
-  "address_en": "",
+  "address_en": "ZABBOOD LAND-JERUSALEM STREET-NA'UR-JORDAN",
   "address_ar": "",
   "note_en": "",
   "note_ar": ""
@@ -41,6 +41,11 @@
    "label_en": "Jordanian Association of Pharmaceutical Manufacturers (JAPM) — members list",
    "label_ar": "الجمعية الأردنية لمصنعي الأدوية — قائمة الأعضاء",
    "url": "https://japm.com/node/40"
+  },
+  {
+   "label_en": "JFDA — list of approved manufacturing sites",
+   "label_ar": "المؤسسة العامة للغذاء والدواء — قائمة مواقع التصنيع المعتمدة",
+   "url": "http://services.jfda.jo/JFDA/registration/maufacturerlocations.aspx"
   }
  ],
  "roles": [
@@ -51,5 +56,5 @@
  "public_data": true,
  "batch_notes": "Listed on the Jordanian Association of Pharmaceutical Manufacturers members page. The association gives no address or website per member, so neither is claimed here.",
  "_tier": "page-worth",
- "_has_contact": false
+ "_has_contact": true
 }

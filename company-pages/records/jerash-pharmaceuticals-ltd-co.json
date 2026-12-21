@@ -1,0 +1,55 @@
+{
+ "slug": "jerash-pharmaceuticals-ltd-co",
+ "name_en": "JERASH PHARMACEUTICALS LTD.CO",
+ "name_ar": "",
+ "legal_en": "JERASH PHARMACEUTICALS LTD.CO",
+ "legal_ar": "",
+ "one_line_en": "Jordanian pharmaceutical manufacturer with a production site approved by the JFDA.",
+ "one_line_ar": "شركة أدوية أردنية لديها موقع تصنيع معتمد لدى المؤسسة العامة للغذاء والدواء.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Jordan",
+ "country_ar": "الأردن",
+ "country_code": "JO",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "MARKA INDUSTRIAL ZONE ,MIDDLE OF AMMAN , JORDAN P.O.BOX 4284 AMMAN 1113 , TEL :4899395/6/7",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "JFDA — list of approved manufacturing sites",
+   "label_ar": "المؤسسة العامة للغذاء والدواء — قائمة مواقع التصنيع المعتمدة",
+   "url": "http://services.jfda.jo/JFDA/registration/maufacturerlocations.aspx"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed on the JFDA table of approved manufacturing sites, which records the plant address and the production lines approved there. The name and address are as the authority prints them; the table gives no website, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}
