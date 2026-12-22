@@ -22,6 +22,11 @@ const git = (args) => execFileSync('git', args, { encoding: 'buffer' });
 let served;
 try {
   served = git(['ls-tree', '-r', '--name-only', BRANCH]).toString('utf8').split('\n').filter(Boolean);
+  /* 22 Dec 2026: preview/ is a deliberate, temporary preview path published on gh-pages on purpose, so
+     the owner can click through a change before it ships. The build does not produce it and never
+     should, so the gate ignores that one directory on the served side. Every other file is still
+     compared byte for byte, in both directions. */
+  served = served.filter((rel) => !rel.startsWith('preview/'));
 } catch (e) {
   console.error('cannot read ' + BRANCH + ': run `git fetch origin gh-pages:refs/remotes/origin/gh-pages` first');
   process.exit(2);
