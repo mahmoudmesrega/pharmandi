@@ -519,6 +519,9 @@
   .api-index{border:1px solid var(--line);border-radius:16px;padding:14px 6px 14px 14px;background:var(--surface);position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto}
   .api-index h4{display:none}
   .api-index .ix-l{display:flex;align-items:center;justify-content:center;width:22px;height:18px;border-radius:4px;background:#e8f0fb;color:#1d5fa8;font-weight:700;font-size:.72rem;margin:9px 8px 3px;letter-spacing:0;line-height:1}
+  /* 21 Dec 2026: a letter with no ingredient behind it stays in the strip, faded and not clickable,
+     so the alphabet always reads A to Z and a gap looks like a gap, not like the end of the list. */
+  .api-index .ix-l.ix-empty{background:none;color:#c6cfda;box-shadow:inset 0 0 0 1px #e6ebf1;cursor:default}
   .api-index button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:.86rem;padding:4px 6px;border-radius:8px;color:var(--ink)}
   .api-index button:hover{background:var(--teal-soft)}
   .api-index button small{display:block;color:var(--ink-2);font-size:.74rem}
@@ -3036,10 +3039,10 @@ html[lang="en"] #co-static .t-ar{display:none}
 /* 18 Dec 2026: there is no second language pack to fetch any more. Arabic and English are both in
    the page itself, so nothing is requested before the first paint. */
 </script>
-<script src="/js/p5.js?v=7751bbbb54" defer></script>
+<script src="/js/p5.js?v=be69288604" defer></script>
 <script src="/js/p6.js?v=f9bc4f7e70" defer></script>
 <script src="/js/p7.js?v=25d6efc491" defer></script>
-<script src="/js/p8.js?v=da2e1a1aee" defer></script>
+<script src="/js/p8.js?v=da4a517924" defer></script>
 <script src="/js/p9.js?v=264fc889e8" defer></script>
 <script src="/js/p10.js?v=4c8ec3b135" defer></script>
 <script src="/js/p11.js?v=436f4fc84e" defer></script>
