@@ -525,6 +525,9 @@ try{ if(/\/index\.html$/.test(location.pathname)){ history.replaceState(null,'',
   .api-index{border:1px solid var(--line);border-radius:16px;padding:14px 6px 14px 14px;background:var(--surface);position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto}
   .api-index h4{display:none}
   .api-index .ix-l{display:flex;align-items:center;justify-content:center;width:22px;height:18px;border-radius:4px;background:#e8f0fb;color:#1d5fa8;font-weight:700;font-size:.72rem;margin:9px 8px 3px;letter-spacing:0;line-height:1}
+  /* 21 Dec 2026: a letter with no ingredient behind it stays in the strip, faded and not clickable,
+     so the alphabet always reads A to Z and a gap looks like a gap, not like the end of the list. */
+  .api-index .ix-l.ix-empty{background:none;color:#c6cfda;box-shadow:inset 0 0 0 1px #e6ebf1;cursor:default}
   .api-index button{display:block;width:100%;text-align:start;border:0;background:none;font:inherit;font-size:.86rem;padding:4px 6px;border-radius:8px;color:var(--ink)}
   .api-index button:hover{background:var(--teal-soft)}
   .api-index button small{display:block;color:var(--ink-2);font-size:.74rem}
@@ -3733,6 +3736,7 @@ var COUNTRIES = [
   {code:'ir', en:'Iran', de:'Iran', ar:'إيران'},
   {code:'hu', en:'Hungary', de:'Ungarn', ar:'المجر'},
   {code:'cz', en:'Czech Republic', de:'Tschechien', ar:'التشيك'},
+  {code:'lv', en:'Latvia', de:'Lettland', ar:'لاتفيا'},
   {code:'xx', en:'Country not stated', de:'Land nicht angegeben', ar:'البلد غير معلن'},
   {code:'be', en:'Belgium', de:'Belgien', ar:'بلجيكا'},
   {code:'br', en:'Brazil', de:'Brasilien', ar:'البرازيل'},
@@ -5380,8 +5384,18 @@ var APIX=[
  {id:'sertraline',en:'Sertraline',ar:'سيرترالين',line:{en:'SSRI antidepressant',ar:'مضاد للاكتئاب (SSRI)'},mf:[['in',1]]},
  {id:'fluoxetine',en:'Fluoxetine',ar:'فلوكسيتين',line:{en:'SSRI antidepressant',ar:'مضاد للاكتئاب (SSRI)'},mf:[['in',2],['it',1]]},
  {id:'carbamazepine',en:'Carbamazepine',ar:'كاربامازيبين',line:{en:'Antiepileptic',ar:'مضاد للصرع'},mf:[['in',1],['cn',1],['pl',1]]},
- {id:'levetiracetam',en:'Levetiracetam',ar:'ليفيتيراسيتام',line:{en:'Antiepileptic',ar:'مضاد للصرع'},mf:[['in',3],['cn',1]]}
+ {id:'levetiracetam',en:'Levetiracetam',ar:'ليفيتيراسيتام',line:{en:'Antiepileptic',ar:'مضاد للصرع'},mf:[['in',3],['cn',1]]},
+ /* 21 Dec 2026: the letters the register was missing. Every one is a real active ingredient, and its
+    suppliers are checked against the EDQM CEP register and the supplier's own site. The counts shown
+    on a card come from the rows themselves, never from the mf list here. */
+ {id:'ursodeoxycholic-acid',en:'Ursodeoxycholic acid',ar:'حمض أورسوديوكسيكوليك',line:{en:'Bile acid for liver and gallstones',ar:'حمض صفراوي للكبد وحصوات المرارة'},mf:[['it',2],['in',1],['de',1],['cn',1]]},
+ {id:'xylometazoline',en:'Xylometazoline',ar:'زيلوميتازولين',line:{en:'Nasal decongestant',ar:'مزيل لاحتقان الأنف'},mf:[['de',2],['pl',1],['in',1]]},
+ {id:'yohimbine',en:'Yohimbine',ar:'يوهيمبين',line:{en:'Alpha-2 blocker from yohimbe bark',ar:'حاصر ألفا-2 من قشر اليوهيمبي'},mf:[['in',2]]},
+ {id:'zinc-oxide',en:'Zinc oxide',ar:'أكسيد الزنك',line:{en:'Zinc API for topical and mineral use',ar:'أكسيد الزنك للاستخدام الموضعي والمكملات'},mf:[['nl',1],['de',1],['us',1],['cn',1]]},
+ {id:'zolpidem',en:'Zolpidem',ar:'زولبيديم',line:{en:'Hypnotic, supplied as tartrate',ar:'منوم، يُباع في صورة تارتارات'},mf:[['cz',1],['in',3]]},
+ {id:'zopiclone',en:'Zopiclone',ar:'زوبيكلون',line:{en:'Hypnotic (Z-drug)',ar:'منوم (زد-درج)'},mf:[['cz',1],['in',3],['lv',1]]}
 ];
+var ALPHA='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 var SUPPLIERS=[];   /* loaded from data/suppliers.json on demand (see loadSuppliers) */
 var SUP_UNV=[];     /* loaded from data/suppliers.json on demand */
 var CERT_GMP={"Dr. Reddy's Laboratories (API business)|atorvastatin":["p"],"Dr. Reddy's Laboratories (API business)|esomeprazole":["p"],"Dr. Reddy's Laboratories (API business)|levetiracetam":["o"],"Dr. Reddy's Laboratories (API business)|clopidogrel":["p"],"Dr. Reddy's Laboratories (API business)|ondansetron":["p"],"Dr. Reddy's Laboratories (API business)|cetirizine":["p"],"Dr. Reddy's Laboratories (API business)|fluoxetine":["p"],"Dr. Reddy's Laboratories (API business)|montelukast":["v","BE/GMP/2025/113","2025-05-09"],"IOL Chemicals and Pharmaceuticals Ltd|paracetamol":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|ibuprofen":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|metformin":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|pantoprazole":["v","NNGYK/56288-6/2025","2025-11-08"],"Iol Chemicals And Pharmaceuticals Limited|pantoprazole":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|losartan":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|levetiracetam":["v","NNGYK/56288-6/2025","2025-11-08"],"IOL Chemicals and Pharmaceuticals Ltd|clopidogrel":["v","NNGYK/56288-6/2025","2025-11-08"],"Farmson Basic Drugs Pvt Ltd|paracetamol":["v","NNGYK/15247-4/2025","2025-02-06"],"Aarti Drugs Ltd|diclofenac":["v","FIMEA/2025/005986","2025-11-12"],"Aarti Drugs Ltd|ciprofloxacin":["p"],"Aarti Drugs Ltd|metformin":["p"],"Aarti Drugs Ltd|clopidogrel":["p"],"Divi's Laboratories Ltd|losartan":["p"],"Divi's Laboratories Ltd|valsartan":["v","409-8/2024-7","2024-12-14"],"Divi's Laboratories Ltd|gabapentin":["v","409-8/2024-7","2024-12-14"],"Divi's Laboratories Ltd|pregabalin":["v","409-8/2024-7","2024-12-14"],"Divi's Laboratories Ltd|levetiracetam":["v","409-7/2024-7","2025-05-22"],"Neuland Laboratories Ltd|ciprofloxacin":["p"],"Neuland Laboratories Ltd|salbutamol":["p"],"Granules India Ltd|esomeprazole":["v","NNGYK/7634-2/2025","2024-11-14"],"Granules India Ltd|cetirizine":["p"],"Reine Lifescience|metoprolol":["n"],"Reine Lifescience|rosuvastatin":["n"],"CTX Lifesciences Pvt Ltd|carbamazepine":["p"],"CTX Lifesciences Pvt Ltd|hydrochlorothiazide":["o"],"CTX Lifesciences Pvt Ltd|metoprolol":["p"],"CTX Lifesciences Pvt Ltd|pregabalin":["p"],"CTX Lifesciences Pvt Ltd|rosuvastatin":["p"],"The Andhra Sugars Ltd|aspirin":["n"],"Ningxia Hengkang Technology Co., Ltd|metformin":["p"],"Zhejiang Huahai Pharmaceutical Co., Ltd|losartan":["p"],"Zhejiang Huahai Pharmaceutical Co., Ltd|valsartan":["v","IT/E/GMP/API/07/2024","2024-04-12"],"Zhejiang Huahai Pharmaceutical Co., Ltd|enalapril":["v","IT/E/API/05/2026","2026-05-15"],"Zhejiang Huahai Pharmaceutical Co., Ltd|sitagliptin":["p"],"Zhejiang Huahai Pharmaceutical Co., Ltd|tadalafil":["p"],"Zhejiang Huahai Pharmaceutical Co., Ltd|pregabalin":["v","IT/E/GMP/API/07/2024","2024-04-12"],"Zhejiang Huahai Pharmaceutical Co., Ltd|levetiracetam":["v","IT/E/GMP/API/07/2024","2024-04-12"],"Zhejiang Jiuzhou Pharmaceutical Co., Ltd|carbamazepine":["v","IT/E/API/02/2025","2024-09-11"],"Zhejiang Jiuzhou Pharmaceutical Co., Ltd|sitagliptin":["v","NNGYK/12575-3/2026","2025-11-07"],"Zhejiang Jiuzhou Pharmaceutical Co., Ltd|sildenafil":["p"],"Olon S.p.A.|aciclovir":["v","IT-API/100/H/2026","2026-01-23"],"Olon S.p.A.|salbutamol":["p"],"Olon S.p.A.|diclofenac":["v","IT-API/93/H/2025","2025-01-24"],"Olon S.p.A.|fluoxetine":["v","IT-API/85/H/2026","2026-01-16"],"F.I.S. Fabbrica Italiana Sintetici S.p.A.|furosemide":["v","IT-API/71/H/2026","2025-12-16"],"ACS Dobfar S.p.A.|amoxicillin":["o"],"Axplora (Farmabios site)|dexamethasone":["v","IT-API/120/H/2026","2025-03-14"],"Axplora (Farmabios site)|prednisolone":["v","NBF/33/2026/V","2025-03-14"],"EUROAPI|dexamethasone":["v","25MPP044HFR01","2025-07-24"],"EUROAPI|hydrocortisone":["v","25MPP044HFR01","2025-07-24"],"EUROAPI|prednisolone":["v","25MPP044HFR01","2024-03-19"],"EUROAPI|furosemide":["v","DE_HE_01_GMP_2024_0170","2024-03-19"],"EUROAPI|glimepiride":["v","DE_HE_01_GMP_2024_0170","2024-03-08"],"Polpharma Pharmaceutical Works (API)|carbamazepine":["v","ISF.405.135.2025.IP.1","2025-10-17"],"Polpharma Pharmaceutical Works (API)|hydrochlorothiazide":["v","ISF.405.102.2026.IP.1.1","2023-12-15"],"Polpharma Pharmaceutical Works (API)|sildenafil":["v","ISF.405.135.2025.IP.1","2025-10-17"],"Polpharma Pharmaceutical Works (API)|tadalafil":["v","ISF.405.135.2025.IP.1","2025-10-17"],"Hovione|ivermectin":["p"],"Minakem|esomeprazole":["v","25MPP042HVFR01","2025-07-11"],"BASF (pharma solutions)|ibuprofen":["p"],"Alembic Pharmaceuticals Ltd|azithromycin":["p"],"Alembic Pharmaceuticals Ltd|losartan":["p"],"Alembic Pharmaceuticals Ltd|valsartan":["p"],"Alembic Pharmaceuticals Ltd|metoprolol":["p"],"Alembic Pharmaceuticals Ltd|hydrochlorothiazide":["p"],"Alembic Pharmaceuticals Ltd|warfarin":["p"],"Alembic Pharmaceuticals Ltd|tadalafil":["v","25MPP002HPT01","2025-01-22"],"Alembic Pharmaceuticals Ltd|pregabalin":["p"],"Alembic Pharmaceuticals Ltd|fluoxetine":["p"],"Unichem Laboratories Ltd|amlodipine":["p"],"Unichem Laboratories Ltd|bisoprolol":["p"],"Unichem Laboratories Ltd|cetirizine":["p"],"Unichem Laboratories Ltd|montelukast":["p"],"Unichem Laboratories Ltd|tadalafil":["p"],"Unichem Laboratories Ltd|metoprolol":["p"],"Unichem Laboratories Ltd|hydrochlorothiazide":["v","530-10/24-05/03;","2024-09-04"],"Sun Pharmaceutical Industries Ltd|metformin":["p"],"Sun Pharmaceutical Industries Ltd|atorvastatin":["p"],"Sun Pharmaceutical Industries Ltd|omeprazole":["p"],"Sun Pharmaceutical Industries Ltd|pantoprazole":["p"],"Sun Pharmaceutical Industries Ltd|esomeprazole":["p"],"Sun Pharmaceutical Industries Ltd|levothyroxine":["p"],"Sun Pharmaceutical Industries Ltd|sertraline":["p"],"Sun Pharmaceutical Industries Ltd|tramadol":["p"],"Sun Pharmaceutical Industries Ltd|simvastatin":["p"],"Sun Pharmaceutical Industries Ltd|loratadine":["p"],"Sun Pharmaceutical Industries Ltd|ondansetron":["p"],"Sun Pharmaceutical Industries Ltd|rosuvastatin":["p"],"Aarti Pharmalabs Ltd|sitagliptin":["n"],"Shodhana Laboratories Ltd|ondansetron":["n"]};
@@ -5491,7 +5505,7 @@ function certChips(sp,L){
 }
 function apiRegion(code){
   if(['in','cn','jp','ir','kr','tw','my','sg'].indexOf(code)>=0) return {ar:'آسيا',en:'Asia'};
-  if(['it','fr','pl','pt','de','es','tr','se','si','hr','dk','ch','nl','hu','cz','be','no','sk','gb','fi','at','ie'].indexOf(code)>=0) return {ar:'أوروبا',en:'Europe'};
+  if(['it','fr','pl','pt','de','es','tr','se','si','hr','dk','ch','nl','hu','cz','be','no','sk','gb','fi','at','ie','lv'].indexOf(code)>=0) return {ar:'أوروبا',en:'Europe'};
   if(['us','ca','mx'].indexOf(code)>=0) return {ar:'أمريكا الشمالية',en:'North America'};
   return {ar:'أخرى',en:'Other'};
 }
@@ -5592,9 +5606,9 @@ function mfrCardSup(sp,L){
     '<div class="ev-src"><span>'+esc(ar?'آخر تحقق: '+sp.chk:X('Checked: ')+chkTxt(sp.chk))+'</span>'+srcs+'</div>'+(sp.merged&&sp.merged.length?'<div class="ev-src"><span>'+esc(ar?('أسماء متقاربة في السجلات اتجمعت في بند واحد: '+sp.merged.join('، ')):(X('Register spellings merged into this entry: ')+sp.merged.join(', ')))+'</span></div>':'')+'</div>'+
     '</div>';
   var reg=apiRegion(sp.c);
-  return '<div class="sup-row sup-simple" data-c="'+esc(sp.c)+'" data-region="'+esc(reg.en)+'" data-cep="'+(sp.cep?1:0)+'" data-dmf="'+(sp.dmf?1:0)+'" data-gmp="'+esc(gv)+'" data-role="'+(sp.unv?'unv':(sp.role==='hold'?'hold':(sp.cep?'mfr':'sup')))+'">'+
+  return '<div class="sup-row sup-simple" data-c="'+esc(sp.c)+'" data-region="'+esc(reg.en)+'" data-cep="'+(sp.cep?1:0)+'" data-dmf="'+(sp.dmf?1:0)+'" data-gmp="'+esc(gv)+'" data-role="'+(sp.unv?'unv':(sp.role==='hold'?'hold':((sp.cep||sp.made)?'mfr':'sup')))+'">'+
     '<div class="ss-wrap"><div class="sr-sq'+(REVIEW_LOGOS[sp.n]?' sr-sq-lg':'')+'" aria-hidden="true">'+(REVIEW_LOGOS[sp.n]?'<img class="sr-lg'+(/^(atabay|arshine|chr-olesen)/.test(REVIEW_LOGOS[sp.n])?' sr-lg-dk':'')+'" src="logos-review/'+REVIEW_LOGOS[sp.n]+'" alt="'+esc(sp.n)+'" loading="lazy">':'<span class="sq-t">'+esc(sqIni(sp.n))+'</span>')+'</div><div class="ss-body"><div class="ss-top"><h3 class="sr-name">'+esc(sp.n)+'</h3><button type="button" class="ss-det" onclick="supToggle(this)">'+esc(t('det_show'))+'</button></div>'+
-    '<div class="sr-sub"><span class="sr-role'+(sp.unv?' sr-unv':'')+'"'+(sp.role==='hold'?' title="'+esc(ar?'حامل DMF أو CEP رسمي لهذه المادة. وهذا لا يعني أنه صاحب المصنع.':X('Holds an official DMF or CEP for this material. This does not prove it owns the plant.'))+'"':'')+'>'+esc(sp.unv?(sp.badge?(ar?sp.badge:dTxt(sp.badge)):(ar?'غير متحقق':X('Unverified'))):(sp.role==='hold'?(ar?'حامل تسجيل':X('Registration holder')):t(sp.cep?'role_mfr':'role_sup')))+'</span><span class="cdL-dot">\u00b7</span>'+((sp.made||sp.dist||sp.unv||sp.based)?apiFlag(sp.c):'')+'<span'+(sp.cs?' title="'+esc(sp.cs==='web'?(ar?'البلد من موقع الشركة الرسمي':X('Country taken from the company\'s own website')):(sp.cs==='co'?(ar?'البلد مأخوذ من بند آخر لنفس الشركة (مادة أخرى). غير متحقَّق منه لهذه المادة تحديداً.':X('Country taken from another entry of the same company (a different material). Not checked separately for this material.')):(ar?'البلد من عنوان حامل الشهادة في سجل EDQM':X('Country taken from the certificate holder address in the EDQM register'))))+'"':'')+'>'+esc(ar?(sp.made?'صنع في '+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?'بلد الشركة غير معلن':'مقر الشركة: '+cnName):'بلد الإنتاج غير معلن')):(sp.made?X('Made in: ')+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?X('Company country not stated'):X('Based in: ')+cnName):X('Made in: not stated'))))+'</span></div>'+formsLine(sp,ar)+
+    '<div class="sr-sub"><span class="sr-role'+(sp.unv?' sr-unv':'')+'"'+(sp.role==='hold'?' title="'+esc(ar?'حامل DMF أو CEP رسمي لهذه المادة. وهذا لا يعني أنه صاحب المصنع.':X('Holds an official DMF or CEP for this material. This does not prove it owns the plant.'))+'"':'')+'>'+esc(sp.unv?(sp.badge?(ar?sp.badge:dTxt(sp.badge)):(ar?'غير متحقق':X('Unverified'))):(sp.role==='hold'?(ar?'حامل تسجيل':X('Registration holder')):t((sp.cep||sp.made)?'role_mfr':'role_sup')))+'</span><span class="cdL-dot">\u00b7</span>'+((sp.made||sp.dist||sp.unv||sp.based)?apiFlag(sp.c):'')+'<span'+(sp.cs?' title="'+esc(sp.cs==='web'?(ar?'البلد من موقع الشركة الرسمي':X('Country taken from the company\'s own website')):(sp.cs==='co'?(ar?'البلد مأخوذ من بند آخر لنفس الشركة (مادة أخرى). غير متحقَّق منه لهذه المادة تحديداً.':X('Country taken from another entry of the same company (a different material). Not checked separately for this material.')):(ar?'البلد من عنوان حامل الشهادة في سجل EDQM':X('Country taken from the certificate holder address in the EDQM register'))))+'"':'')+'>'+esc(ar?(sp.made?'صنع في '+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?'بلد الشركة غير معلن':'مقر الشركة: '+cnName):'بلد الإنتاج غير معلن')):(sp.made?X('Made in: ')+cnName:((sp.dist||sp.unv||sp.based)?(sp.c==='xx'?X('Company country not stated'):X('Based in: ')+cnName):X('Made in: not stated'))))+'</span></div>'+formsLine(sp,ar)+
     (sp.unv?'<div class="sr-unvnote">'+esc(sp.unvnote?dTxt(sp.unvnote):(ar?'ادعاء ذاتي بأنها منتجة، لم يُتحقق منه بعد من سجل رسمي.':X('Self-declared producer, not yet verified in an official register.')))+'</div>':'<div class="sr-certs">'+chips+'</div>'+
     '<div class="sr-stats">'+supStats(L)+'</div>'+
     '<button type="button" class="ss-act" data-api="'+esc(sp.api)+'" data-i="'+((SUP_BY_API[sp.api]||[]).indexOf(sp))+'" onclick="apiRfqOpenFrom(this)">'+esc(t('api_rfq'))+'</button>')+
@@ -5646,7 +5660,7 @@ function flFilters(a){
   list.forEach(function(sp){ if(!rc[sp.c]){ rc[sp.c]=0; order.push(sp.c); } rc[sp.c]++;
     var r=apiRegion(sp.c).en; if(!regs[r]){ regs[r]=0; rorder.push(r); } regs[r]++; });
   var nCep=0,nDmf=0,nGmp=0,nMfr=0,nHold=0;
-  list.forEach(function(sp){ if(sp.cep){nCep++;} if(sp.role==='hold') nHold++; else if(sp.cep) nMfr++; if(sp.dmf)nDmf++; if((CERT_GMP[sp.n+'|'+sp.api]||['n'])[0]==='v')nGmp++; });
+  list.forEach(function(sp){ if(sp.cep){nCep++;} if(sp.role==='hold') nHold++; else if(sp.cep||sp.made) nMfr++; if(sp.dmf)nDmf++; if((CERT_GMP[sp.n+'|'+sp.api]||['n'])[0]==='v')nGmp++; });
   function grp(title,body){ return '<div class="fl-g"><h5>'+esc(title)+'</h5>'+body+'</div>'; }
   function item(cls,val,label,count,flag,keep){
     if(!count && !keep) return '';
@@ -5708,7 +5722,7 @@ function apiSub(a){ return LANG==='ar'?a.en:a.ar; }
 function apiLine(a){ return a.line[LANG]||a.line.en; }
 function apiTotal(a){ return (SUP_BY_API[a.id]||[]).length; }
 function apiCountFor(a){ var l=SUP_BY_API[a.id]||[]; if(apiC==='all') return l.length; return l.filter(function(sp){ return sp.c===apiC; }).length; }
-var FLAG_SET=["ae", "at", "be", "bh", "ca", "ch", "cn", "cz", "de", "dk", "dz", "eg", "es", "fi", "fr", "gb", "hu", "ie", "in", "it", "jo", "jp", "kr", "kw", "lu", "ma", "mx", "nl", "no", "om", "pl", "pt", "qa", "sa", "se", "sg", "tn", "tr", "us"];
+var FLAG_SET=["ae", "at", "be", "bh", "ca", "ch", "cn", "cz", "de", "dk", "dz", "eg", "es", "fi", "fr", "gb", "hu", "ie", "in", "it", "jo", "jp", "kr", "kw", "lu", "lv", "ma", "mx", "nl", "no", "om", "pl", "pt", "qa", "sa", "se", "sg", "tn", "tr", "us"];
 function apiFlag(code){ if(FLAG_SET.indexOf(code)<0) return ''; return '<img src="flags/'+code+'.svg" alt="" loading="lazy" decoding="async" />'; }
 function apiCountTxt(n){ return LANG==='ar' ? (n+(n===1?' مورد':' موردين')) : (n+X(n===1?' supplier':' suppliers')); }
 function apiCname(code){ var c=findCountry(code); return c?countryName(c):code; }
@@ -5723,7 +5737,10 @@ var API_CLS=[
  ['gi','Stomach and digestion','المعدة والهضم',['omeprazole','pantoprazole','esomeprazole','ondansetron','metoclopramide']],
  ['hor','Hormones and corticosteroids','الهرمونات والكورتيزونات',['levothyroxine','prednisolone','dexamethasone','hydrocortisone']],
  ['all','Allergy and respiratory','الحساسية والجهاز التنفسي',['cetirizine','loratadine','montelukast','salbutamol']],
- ['ed','Erectile dysfunction (PDE5)','ضعف الانتصاب (PDE5)',['sildenafil','tadalafil']],
+ ['ed','Erectile dysfunction','ضعف الانتصاب',['sildenafil','tadalafil','yohimbine']],
+ ['hyp','Sedatives and hypnotics','المهدئات والمنومات',['zolpidem','zopiclone']],
+ ['derm','Dermatology and topical','الجلدية والاستخدام الموضعي',['zinc-oxide']],
+ ['hep','Liver and bile','الكبد والمرارة',['ursodeoxycholic-acid']],
  ['inf','Antifungal, antiviral and antiparasitic','مضادات الفطريات والفيروسات والطفيليات',['fluconazole','aciclovir','albendazole','ivermectin']],
  ['cns','Nervous system (epilepsy, pain, depression)','الجهاز العصبي (الصرع والألم والاكتئاب)',['gabapentin','pregabalin','sertraline','fluoxetine','carbamazepine','levetiracetam']]
 ];
@@ -5821,16 +5838,19 @@ function renderApis(){
   }
   var ix=document.getElementById('api-index-list');
   if(ix){
-    var groups={}, order=[];
+    var groups={};
     /* 19 Dec 2026, his word: the panel is the index, so it lists every ingredient that matches, not the
        six the grid shows before "Show all". The grid's cap is a screen-length choice; the index must not
        repeat it, or the panel reads as if the rest of the register was deleted. */
-    full.forEach(function(a){ var L=a.en.charAt(0).toUpperCase(); if(!groups[L]){ groups[L]=[]; order.push(L); } groups[L].push(a); });
-    order.sort();
+    full.forEach(function(a){ var L=a.en.charAt(0).toUpperCase(); (groups[L]=groups[L]||[]).push(a); });
     var g='<button type="button" class="ix-all" onclick="apiBack()">'+esc(t('api_cat_all'))+' ('+full.length+')</button>';
-    order.forEach(function(L){
-      g+='<div class="ix-l">'+L+'</div>';
-      groups[L].forEach(function(a){ g+='<button type="button" onclick="apiOpen(\''+a.id+'\')">'+esc(apiName(a))+'<small>'+esc(apiSub(a))+'</small></button>'; });
+    /* 21 Dec 2026, his word: the strip is the alphabet, not a list of what the register happens to hold
+       today. All 26 letters are always drawn in order, and a letter with nothing behind it is faded and
+       not clickable, so the panel reads as complete and a real gap shows as a gap instead of the list
+       simply stopping at W. */
+    ALPHA.forEach(function(L){
+      g+='<div class="ix-l'+(groups[L]?'':' ix-empty')+'"'+(groups[L]?'':' aria-disabled="true"')+'>'+L+'</div>';
+      (groups[L]||[]).forEach(function(a){ g+='<button type="button" onclick="apiOpen(\''+a.id+'\')">'+esc(apiName(a))+'<small>'+esc(apiSub(a))+'</small></button>'; });
     });
     ix.innerHTML=g;
   }
