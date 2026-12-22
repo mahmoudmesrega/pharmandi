@@ -117,6 +117,7 @@ const basicPlain = env.authenticatedContext('BASIC', { email_verified: true }).f
    the directory and carries the seal. */
 const ownless = env.authenticatedContext('OWNLESS', { email_verified: true }).firestore();
 const sealed = env.authenticatedContext('SEALED', { email_verified: true }).firestore();
+const listedonly = env.authenticatedContext('LISTEDONLY', { email_verified: true }).firestore();
 const admin = env.authenticatedContext('ADMIN', { email_verified: true }).firestore();
 const adminNoMail = env.authenticatedContext('ADMIN', { email_verified: false }).firestore();
 
@@ -401,9 +402,21 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
   await setDoc(doc(db, 'companyCards/SEALED'), { name: 'Sealed Pharma', listed: true, ts: 1 });
   await setDoc(doc(db, 'companies/sealed pharma'), { name: 'Sealed Pharma', verified: true });
+  // 22 Dec 2026: a job now needs the owner record, not just a listed company. This is the admin's
+  // approval for Sealed Pharma, and it is what lets the case below post.
+  await setDoc(doc(db, 'companyOwners/sealed pharma'), { approvedUid: 'SEALED', approvedAt: 1 });
 });
-await expectAllow('OWN', 'a sealed company with its card in the directory can post a job', () =>
+await expectAllow('OWN', 'a sealed company whose owner record names it can post a job', () =>
   adBatch(sealed, 'n-job-ok', ad({ ownerUid: 'SEALED', kind: 'job', company: 'Sealed Pharma', companyKey: 'sealed pharma', companyUid: 'SEALED' }), 1, 1));
+// 22 Dec 2026, the review's finding, now closed: a listed company with no owner record cannot post a
+// job, so it cannot post one under another company's name either.
+await env.withSecurityRulesDisabled(async (ctx) => {
+  const db = ctx.firestore();
+  await setDoc(doc(db, 'companyCards/LISTEDONLY'), { name: 'Listed Only Ltd', listed: true, ts: 1 });
+  await setDoc(doc(db, 'companies/listed only ltd'), { name: 'Listed Only Ltd', verified: true });
+});
+await expectDeny('OWN', 'a listed company with no owner record cannot post a job', () =>
+  adBatch(listedonly, 'n-job-listed', ad({ ownerUid: 'LISTEDONLY', kind: 'job', company: 'Listed Only Ltd', companyKey: 'listed only ltd', companyUid: 'LISTEDONLY' }), 1, 1));
 await expectDeny('OWN', 'a job from a card that is not in the directory is refused', async () => {
   await env.withSecurityRulesDisabled(async (ctx) => {
     await setDoc(doc(ctx.firestore(), 'companyCards/OWNLESS'), { name: 'Hidden Pharma', listed: false, ts: 1 });
