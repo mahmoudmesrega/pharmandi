@@ -236,9 +236,15 @@ service cloud.firestore {
               d.keys().hasAny(['companyUid'])
            && exists(/databases/$(database)/documents/companyCards/$(d.companyUid))
            && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.listed == true
+           /* 22 Dec 2026, the review's finding: this trusted the existence of companies/{slug}, which
+              only says the company is listed - so a company that is merely listed could post a job ad
+              against another company's slug. The binding is the owner record, the same one
+              ownsCompanyPage() uses: the poster must be the account the admin approved for that company.
+              One get(), not exists() plus get(): the rule already sits at the ten-document-access
+              ceiling, and a missing owner record errors into a denial, which is the answer we want. */
            && (d.keys().hasAny(['companySlug'])
-                ? exists(/databases/$(database)/documents/companies/$(d.companySlug))
-                : exists(/databases/$(database)/documents/companies/$(d.companyKey)))
+                ? get(/databases/$(database)/documents/companyOwners/$(d.companySlug)).data.get('approvedUid', '') == request.auth.uid
+                : get(/databases/$(database)/documents/companyOwners/$(d.companyKey)).data.get('approvedUid', '') == request.auth.uid)
         ))
         // PHM-014: the timestamp is the server's, never the client's.
         && d.ts == request.time;
