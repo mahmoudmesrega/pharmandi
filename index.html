@@ -1286,6 +1286,23 @@
   nav.main{margin-inline-start:0}
   /* ---------- CVs ---------- */
   .cv-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start;margin-top:4px}
+  /* 21 Dec 2026, his layout: the filter column sits on the LEFT in Arabic, and it drills down
+     inside that one column - qualification, then its departments, then the roles with their level. */
+  [dir="rtl"] .cv-layout{direction:ltr}
+  [dir="rtl"] .cv-side,[dir="rtl"] .cv-layout>div{direction:rtl}
+  .cv-tree{margin:6px 0 4px}
+  .cv-tr{display:flex;align-items:center;gap:8px;width:100%;text-align:start;border:0;background:transparent;
+    color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;padding:8px 10px;border-radius:9px}
+  .cv-tr:hover{background:var(--teal-soft)}
+  .cv-tr .n{margin-inline-start:auto;font-size:.74rem;font-weight:800;color:var(--ink-2)}
+  .cv-tr .lv{font-size:.72rem;font-weight:800;color:var(--ink-2);background:var(--teal-soft);border-radius:999px;padding:1px 7px}
+  .cv-tr[aria-current="true"]{background:var(--teal);color:#fff}
+  .cv-tr[aria-current="true"] .n,.cv-tr[aria-current="true"] .lv{color:#fff}
+  .cv-tr[aria-current="true"] .lv{background:rgba(255,255,255,.22)}
+  .cv-sub{margin-inline-start:12px;padding-inline-start:8px;border-inline-start:2px solid var(--line)}
+  .cv-tq{font-weight:800}
+  .cv-tq[aria-expanded="true"]{color:var(--teal-deep)}
+  .cv-tq[aria-expanded="true"]:before{content:"\2039";font-weight:800;color:var(--teal);transform:rotate(-90deg)}
   .cv-side{position:sticky;top:16px}
   .cv-f{display:block;margin-top:14px}
   .cv-f>span{display:block;font-size:.72rem;font-weight:800;color:#93a3b6;letter-spacing:.03em;margin-bottom:5px}
@@ -2526,8 +2543,11 @@ html[lang="en"] #co-static .t-ar{display:none}
       <div class="cv-layout">
         <aside class="api-filters cv-side" id="cv-side">
           <div class="fl-h"><span data-i18n="cvs_filter_h">Filter CVs</span><button type="button" class="fl-clear" id="cv-clear" data-i18n="cvs_clear">Clear</button></div>
-          <label class="cv-f"><span data-i18n="cvs_f_gov">Where they are from</span><select id="cv-f-gov" aria-label="governorate"></select></label>
           <label class="cv-f"><span data-i18n="cvs_f_qual">Qualification</span><select id="cv-f-qual" aria-label="qualification"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_dept">Department</span><select id="cv-f-dept" aria-label="department"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_rolekey">Role</span><select id="cv-f-role" aria-label="role"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_level">Level</span><select id="cv-f-lvl" aria-label="level"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_f_govf">Governorate</span><select id="cv-f-gov" aria-label="governorate"></select></label>
           <label class="cv-f"><span data-i18n="cvs_f_exp">Experience</span><select id="cv-f-exp" aria-label="experience"></select></label>
         </aside>
         <div>
@@ -2958,6 +2978,13 @@ html[lang="en"] #co-static .t-ar{display:none}
         <div><label for="cv-qual" data-i18n="cvs_qual">Qualification</label><select id="cv-qual" required></select></div>
         <div><label for="cv-qual-other" id="cv-qual-other-lab" style="display:none" data-i18n="cvs_qual_other">Which qualification?</label><input id="cv-qual-other" style="display:none" maxlength="40" /></div>
       </div>
+      <div class="cv-2col">
+        <div><label for="cv-dept" data-i18n="cvs_dept">Department</label><select id="cv-dept" required></select></div>
+        <div><label for="cv-rolekey" data-i18n="cvs_rolekey">Role</label><select id="cv-rolekey" disabled required></select></div>
+      </div>
+      <label for="cv-level" data-i18n="cvs_level">Level</label>
+      <select id="cv-level" disabled required></select>
+      <div class="mini" id="cv-level-note" style="margin:-6px 0 10px"></div>
       <label for="cv-years" data-i18n="cvs_years">Years of experience</label>
       <select id="cv-years" required></select>
       <label for="cv-role" data-i18n="cvs_role">Current or last job title</label>
@@ -3010,10 +3037,10 @@ html[lang="en"] #co-static .t-ar{display:none}
    the page itself, so nothing is requested before the first paint. */
 </script>
 <script src="/js/p5.js?v=7751bbbb54" defer></script>
-<script src="/js/p6.js?v=5dc2cbecae" defer></script>
+<script src="/js/p6.js?v=f9bc4f7e70" defer></script>
 <script src="/js/p7.js?v=25d6efc491" defer></script>
 <script src="/js/p8.js?v=da2e1a1aee" defer></script>
-<script src="/js/p9.js?v=dd0817cd9b" defer></script>
+<script src="/js/p9.js?v=264fc889e8" defer></script>
 <script src="/js/p10.js?v=4c8ec3b135" defer></script>
 <script src="/js/p11.js?v=436f4fc84e" defer></script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
