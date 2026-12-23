@@ -7309,7 +7309,12 @@ function cvCard(c){
     : more+'<button class="btn ghost small" type="button" data-cv-signin="1">'+t('cvs_signin')+'</button>';
   return '<article class="cv-card"><div class="cv-av">'+esc(cvInitials(c.name))+'</div><div class="cv-body">'+
     '<h3 class="cv-name" dir="auto">'+esc(c.name||'')+'</h3>'+
-    '<div class="cv-role" dir="auto">'+esc(c.role||'')+(c.city?' \u00b7 '+esc(c.city):'')+'</div>'+
+    /* 23 Dec 2026, the defect in the English render: this line printed the words the candidate typed,
+       so an Arabic CV read Arabic on the English page while the chips beside it were English. The role
+       and the governorate are ours: when the record carries their keys, the line reads them through the
+       page language, and the typed text is the fallback for a record that has no key. A person's name is
+       always left as they wrote it. */
+    '<div class="cv-role" dir="auto">'+esc((c.roleKey?jobRoleLabel(c.roleKey):'')||c.role||'')+((cvLab(GOVS,c.gov)||c.city)?' \u00b7 '+esc(cvLab(GOVS,c.gov)||c.city):'')+'</div>'+
     '<div class="cv-tags">'+tags+'</div>'+
     (c.expText?'<p class="cv-exp" dir="auto">'+esc(c.expText)+'</p>':'')+
     '<div class="cv-act">'+act+'</div>'+
