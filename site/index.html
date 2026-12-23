@@ -3203,11 +3203,9 @@ html[lang="en"] #co-static .t-ar{display:none}
         <aside class="api-filters cv-side" id="cv-side">
           <div class="fl-h"><span data-i18n="cvs_filter_h">Filter CVs</span><button type="button" class="fl-clear" id="cv-clear" data-i18n="cvs_clear">Clear</button></div>
           <label class="cv-f"><span data-i18n="cvs_f_qual">Qualification</span><select id="cv-f-qual" aria-label="qualification"></select></label>
-          <label class="cv-f"><span data-i18n="cvs_dept">Department</span><select id="cv-f-dept" aria-label="department"></select></label>
-          <label class="cv-f"><span data-i18n="cvs_rolekey">Role</span><select id="cv-f-role" aria-label="role"></select></label>
-          <label class="cv-f"><span data-i18n="cvs_level">Level</span><select id="cv-f-lvl" aria-label="level"></select></label>
           <label class="cv-f"><span data-i18n="cvs_f_govf">Governorate</span><select id="cv-f-gov" aria-label="governorate"></select></label>
           <label class="cv-f"><span data-i18n="cvs_f_exp">Experience</span><select id="cv-f-exp" aria-label="experience"></select></label>
+          <label class="cv-f"><span data-i18n="cvs_rolekey">Role</span><select id="cv-f-role" aria-label="role"></select></label>
         </aside>
         <div>
           <div class="cv-bar">
@@ -7550,38 +7548,15 @@ function renderCvSelects(){
   var base=cvBaseRows();
   var qc={}; base.forEach(function(c){ qc[c.qual]=(qc[c.qual]||0)+1; });
   cvFillSel('cv-f-qual', CVQUALS.map(function(q){ return {v:q.v,en:q.en,ar:q.ar}; }), t('cvs_all_qual'), cvF.qual, qc);
-  var dc={}, none=0;
-  base.forEach(function(c){
-    if(cvF.qual && c.qual!==cvF.qual) return;
-    if(!c.dept){ none++; return; }
-    dc[c.dept]=(dc[c.dept]||0)+1;
-  });
-  /* 21 Dec 2026: the list narrows, it does not just lose its counts. A department with nothing under the
-     chosen qualification is not offered at all. */
-  var depts=JOBDEPTS.filter(function(d){ return dc[d.k]; }).map(function(d){ return {v:d.k,en:d.en,ar:d.ar}; });
-  if(none) depts=depts.concat([{v:'__none',en:t('cvs_not_classified'),ar:t('cvs_not_classified')}]);
-  cvFillSel('cv-f-dept', depts, t('cvs_all_dept'), cvF.dept, dc);
-  var rc={};
-  base.forEach(function(c){
-    if(cvF.qual && c.qual!==cvF.qual) return;
-    if(cvF.dept && c.dept!==cvF.dept) return;
-    if(c.roleKey) rc[c.roleKey]=(rc[c.roleKey]||0)+1;
-  });
+  /* 23 Dec 2026, his word: one arrow that opens to the roles, all of them together. No department step
+     and no level step, so the list is flat and holds every role from the taxonomy - the technicians and
+     the supervisors too, not only the manager titles - each in his language and in English, with the
+     count of the CVs behind it. A role with no CVs yet is still offered, because the list is the roles
+     he sent, not the ones that happen to be filled today. */
+  var rc={}; base.forEach(function(c){ if(c.roleKey) rc[c.roleKey]=(rc[c.roleKey]||0)+1; });
   var roles=[];
-  JOBDEPTS.forEach(function(d){
-    if(cvF.dept && cvF.dept!=='__none' && d.k!==cvF.dept) return;
-    d.roles.forEach(function(r){ if(rc[r.k]) roles.push({v:r.k,en:r.en,ar:r.ar}); });
-  });
+  JOBDEPTS.forEach(function(d){ d.roles.forEach(function(r){ roles.push({v:r.k,en:r.en,ar:r.ar}); }); });
   cvFillSel('cv-f-role', roles, t('cvs_all_role'), cvF.role, rc);
-  var lc={};
-  base.forEach(function(c){
-    if(cvF.qual && c.qual!==cvF.qual) return;
-    if(cvF.dept && c.dept!==cvF.dept) return;
-    if(cvF.role && c.roleKey!==cvF.role) return;
-    if(c.level) lc[c.level]=(lc[c.level]||0)+1;
-  });
-  var lvls=JOBLVLS.filter(function(l){ return lc[l.k]; }).map(function(l){ return {v:l.k,en:l.en,ar:l.ar}; });
-  cvFillSel('cv-f-lvl', lvls, t('cvs_all_lvl'), cvF.level, lc);
 }
 function renderCvs(){
   var fg=document.getElementById('cv-f-gov'); if(!fg) return;
@@ -7611,9 +7586,7 @@ function renderCvs(){
     if(cvF.exp && c.exp!==cvF.exp) return false;
     /* 21 Dec 2026: the two steps under the qualification. A CV written before this has no
        department, so it is shown under "not classified" instead of being guessed at. */
-    if(cvF.dept){ if(cvF.dept==='__none'){ if(c.dept) return false; } else if(c.dept!==cvF.dept) return false; }
     if(cvF.role && c.roleKey!==cvF.role) return false;
-    if(cvF.level && c.level!==cvF.level) return false;
     return true;
   });
   if(v.admin){
@@ -7800,12 +7773,9 @@ function openCvForm(){
 }
 function cvInit(){
   var o=document.getElementById('cv-open'); if(o) o.addEventListener('click', function(){ if(!ACCT){ openSignin('signin'); return; } openCvForm(); });
-  var map={'cv-f-gov':'gov','cv-f-qual':'qual','cv-f-exp':'exp','cv-f-dept':'dept','cv-f-role':'role','cv-f-lvl':'level'};
+  var map={'cv-f-gov':'gov','cv-f-qual':'qual','cv-f-exp':'exp','cv-f-role':'role'};
   for(var id in map){ (function(k){ var s=document.getElementById(id); if(!s) return; s.addEventListener('change', function(){
     cvF[k]=this.value;
-    if(k==='qual'){ cvF.dept=''; cvF.role=''; cvF.level=''; }
-    if(k==='dept'){ cvF.role=''; cvF.level=''; }
-    if(k==='role'){ cvF.level=''; }
     renderCvs();
   }); })(map[id]); }
   var clr=document.getElementById('cv-clear');
