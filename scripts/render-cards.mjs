@@ -61,6 +61,9 @@ export function renderCards(root) {
   // white logo on a white tile (or dark ink on the navy one) just because the markup said so
   const surfacePath = join(root, 'company-pages', 'assets-logo-surface.json');
   const SURFACE = existsSync(surfacePath) ? JSON.parse(readFileSync(surfacePath, 'utf8')) : {};
+  // the same manifest the company page draws its logo from, so a card and its page cannot disagree
+  const manifestPath = join(root, 'site', 'companies', 'manifest.json');
+  const MANIFEST = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
 
   const pagePath = join(root, 'dist', 'index.html');
   let page = readFileSync(pagePath, 'utf8');
@@ -131,9 +134,24 @@ export function renderCards(root) {
     if (site) {
       out = out.replace(/data-cosite="[^"]*"/, 'data-cosite="' + esc(site) + '"');
       out = out.replace(/(<div class="site">[\s\S]*?<a href=")[^"]*(")/, '$1' + esc(site) + '$2');
+      /* 24 Dec 2026: the card's site row names the domain beside the link, as it did before the grid
+         rebuild; the span was left empty, so 67 cards read "official site ·" with nothing after it. */
+      const host = (() => { try { return new URL(site).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
+      if (host) out = out.replace(/(<span class="dom"[^>]*>)([\s\S]*?)(<\/span>)/, (m0, a, b, c) => a + esc(host) + c);
       out = out.replace(/(<div class="site">[\s\S]*?<a [^>]*>[\s\S]*?<\/a>)/, (seg) =>
         seg.includes(site) ? seg : seg);
     }
+    /* 24 Dec 2026: the card tile carries the company's logo again - the same img the old grid used,
+       with the same attributes. The initials stay underneath it, and the img removes itself if the
+       file does not load, so a missing or broken logo falls back to the initials rather than an empty
+       tile. The surface map holds exactly the logos that shipped, so the card and the company page
+       agree about who has one. */
+    const logoFile = ((MANIFEST[slug] || {}).logo || {}).file || '';
+    if (logoFile && SURFACE['/' + logoFile]) {
+      out = out.replace(/(<div class="lt[^"]*">)([\s\S]*?)<\/div>/, (m0, open, inner) =>
+        open + inner + '<img src="' + esc(logoFile) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />' + '</div>');
+    }
+
     // the logo tile's surface follows the logo's own pixels
     out = out.replace(/<div class="(lt[^"]*)">([\s\S]*?)<\/div>/, (m0, cls, inner) => {
       const im = /<img src="([^"]+)"/.exec(inner);
