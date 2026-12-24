@@ -68,8 +68,13 @@ test('the rules accept the three fields and nothing else new', () => {
   assert.ok(rules.includes("d.level in ['plant-manager','manager','head','supervisor','specialist','senior-technician','technician','operator']"));
 });
 
-test('a CV with no department falls into the not-classified bucket instead of being guessed', () => {
-  assert.ok(page.includes("if(cvF.dept==='__none'){ if(c.dept) return false; }"));
+test('a CV with no department is marked, not guessed, and the filter no longer asks for one', () => {
+  /* 24 Dec 2026, his word: the filter column is four selects and the department step is gone. What
+     still has to hold is the older rule this test was written for - a CV with no department is named
+     as unclassified on its card rather than being given a department it never claimed. */
+  assert.ok(page.includes("chip(c.dept?jobDeptLabel(c.dept):t('cvs_not_classified'))"));
+  assert.ok(!page.includes('id="cv-f-dept"'), 'the department filter is gone');
+  assert.ok(!page.includes('id="cv-f-lvl"'), 'the level filter is gone');
 });
 
 test('the column sits on the left in Arabic', () => {
