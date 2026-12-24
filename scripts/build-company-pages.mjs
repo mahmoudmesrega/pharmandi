@@ -155,6 +155,13 @@ export async function buildCompanyPages(root, outDir) {
        data-claim-link, which the page's own fixClaimLang() rewrites to the reader's language. */
     html = html.replace(/class="btn claim" href="\/#companies"/g,
       'class="btn claim" href="/?lang=ar#claim-' + row.slug + '" data-claim-link="' + row.slug + '"');
+    /* 21 Dec 2026: a record with no official site still rendered the hero's ghost button, with an
+       empty href - a link to nowhere on every roster-only page. The match must not cross into the
+       next anchor, or it swallows the claim button that follows it in the same cta row. */
+    html = html.replace(/<a class="btn ghost" href=""[^>]*>(?:(?!<a\s)[\s\S])*?<\/a>/g, '');
+    // an empty strip is a blank band on the page; a record with no facts gets none
+    html = html.replace(/<div class="facts">\s*<\/div>/g, '');
+    html = html.replace(/<div class="cta">\s*<\/div>/g, '');
     if (/\bassets\//.test(html)) {
       const left = html.match(/assets\/[a-z0-9./_-]*/gi).slice(0, 3);
       throw new Error('company page ' + row.slug + ' still points at preview assets: ' + left.join(', '));

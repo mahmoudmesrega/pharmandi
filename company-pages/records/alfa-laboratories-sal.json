@@ -1,0 +1,55 @@
+{
+ "slug": "alfa-laboratories-sal",
+ "name_en": "ALFA LABORATORIES S.A.L.",
+ "name_ar": "",
+ "legal_en": "ALFA LABORATORIES S.A.L.",
+ "legal_ar": "",
+ "one_line_en": "Lebanese manufacturer of intravenous solutions, listed by the Ministry of Public Health among the country’s local pharmaceutical industries.",
+ "one_line_ar": "شركة لبنانية لتصنيع محاليل الحقن الوريدي، مدرجة لدى وزارة الصحة العامة ضمن الصناعات الدوائية المحلية.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Lebanon",
+ "country_ar": "لبنان",
+ "country_code": "LB",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "1973",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Lebanese Ministry of Public Health — Local Manufacturing Industries",
+   "label_ar": "وزارة الصحة العامة اللبنانية — الصناعات الدوائية المحلية",
+   "url": "https://www.moph.gov.lb/en/Pages/3/1460/local-manufacturing-industries"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed on the Ministry of Public Health’s Local Manufacturing Industries page, which describes the company as established in 1973 to manufacture intravenous solutions and as the largest Lebanese IV-solutions producer. The ministry page gives no website and no address, so neither is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": false
+}

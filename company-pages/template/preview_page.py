@@ -56,8 +56,12 @@ def _two_names(rec):
 
 
 def _initials(name):
-    words = [w for w in re.split(r'\s+', (name or '').strip()) if w[:1].isalnum()]
-    return ''.join(w[0] for w in words[:2]).upper() or (name or '')[:2].upper()
+    # 21 Dec 2026: the owner objected to Arabic letters standing in for initials (رو, را, دو) on cards
+    # and page tiles. A company with a Latin name gets its Latin initials; a company with no Latin name
+    # gets no letters at all, and the template draws a neutral company glyph instead. Nothing is
+    # transliterated to manufacture initials.
+    words = [w for w in re.split(r'\s+', (name or '').strip()) if re.match(r'[A-Za-z]', w or '')]
+    return ''.join(w[0] for w in words[:2]).upper()
 
 
 def _paras(v):

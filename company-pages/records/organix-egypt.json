@@ -1,0 +1,60 @@
+{
+ "slug": "organix-egypt",
+ "name_en": "Organix",
+ "name_ar": "أورجانيكس",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Egyptian private-label and contract manufacturer of supplements; 13 dosage forms, GMP, ISO and FSSC 22000 certified.",
+ "one_line_ar": "شركة مصرية للتصنيع لحساب الغير والعلامات الخاصة في المكملات الغذائية، بـ13 شكلًا صيدلانيًا وشهادات GMP وISO وFSSC 22000.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Dietary supplements",
+ "sector_ar": "المكملات الغذائية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://organix-eg.com",
+  "domain_hint": "organix-eg.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website — home",
+   "label_ar": "Company website — home",
+   "url": "https://organix-eg.com"
+  },
+  {
+   "label_en": "Company website — about",
+   "label_ar": "Company website — about",
+   "url": "https://organix-eg.com/about.html"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site verified 21 Dec 2026; certifications and scale from the homepage.",
+ "_tier": "page-worth",
+ "_has_contact": false
+}

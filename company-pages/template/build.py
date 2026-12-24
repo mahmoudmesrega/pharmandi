@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # Builds two sample Pharmandi company pages (preview only) from real company data.
 import os, shutil, html
+
+GLYPH_HERO = ('<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg>')
+
 from chip import CHIP_CSS, SPRITE, chip as vchip, both as vchip_both
 
 OUT = "/tmp/build"
@@ -146,6 +149,7 @@ section.blk{padding:26px 0}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact.solo{grid-template-columns:1fr}
 .kv{display:grid;gap:12px}
 .kv .row{display:flex;gap:11px;align-items:flex-start}
 .kv .ic{flex:none;width:32px;height:32px;border-radius:9px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center}
@@ -538,7 +542,11 @@ def hero(d):
         logo_tile = (f'<div class="logo-tile{" dark" if d.get("logo_dark") else ""}">'
                      f'<img src="{d["logo"]}" alt="{html.escape(d["name_en_short"])} logo" /></div>')
     else:
-        logo_tile = f'<div class="logo-tile init" aria-hidden="true">{html.escape(d.get("initials") or "")}</div>'
+        # 21 Dec 2026: no Latin name means no letters. The tile draws a neutral company glyph rather
+        # than an Arabic letter or a manufactured transliteration.
+        _ini = html.escape(d.get("initials") or "")
+        logo_tile = (f'<div class="logo-tile init" aria-hidden="true">{_ini}</div>' if _ini
+                     else f'<div class="logo-tile init glyph" aria-hidden="true">{GLYPH_HERO}</div>')
     if d.get('hero_img'):
         card_cls, hero_photo = 'hero-card', (f'<figure class="hero-photo"><img src="{d["hero_img"]}" alt="" />'
                                              f'<figcaption>{T(d["hero_cap_ar"], d["hero_cap_en"])}</figcaption></figure>')
@@ -581,7 +589,7 @@ def about(d):
     mini = "".join(f'<div class="mini"><span class="k">{T(k[0],k[1])}</span><span class="v">{T(v[0],v[1])}</span></div>' for k, v in d["mini"])
     return f"""
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2>{T('نبذة عن الشركة','About the company')}</h2><span class="sub">{T('كل ما هنا منقول من مصادر الشركة نفسها',"Everything here comes from the company's own sources")}</span></div>
+  <div class="sec-h"><h2>{T('نبذة عن الشركة','About the company')}</h2><span class="sub">{T('كل ما هنا منقول من مصادر الشركة نفسها',"Everything here comes from the company's own sources") if d.get('site') else T('كل ما هنا منقول من القائمة الرسمية المذكورة تحت',"Everything here comes from the official roster cited below")}</span></div>
   <div class="two">
     <div class="card prose">{paras}</div>
     <div class="card aside-facts">{mini}</div>
@@ -663,14 +671,27 @@ def contact(d):
         else:
             val = T(val_ar, val_en)
         rows += f'<div class="row"><div class="ic">{ICON[ic]}</div><div><div class="lb">{T(lab_ar, lab_en)}</div><div class="vl">{val}</div>{note}</div></div>'
+    # 21 Dec 2026: a company with no contact facts of its own (a roster-only plant whose only place is
+    # the governorate already shown in the chips) got an empty white card beside the claim box. No card
+    # when there is nothing to put in it; the claim box takes the width.
+    kv = f'<div class="card kv">{rows}</div>' if rows else ""
+    cls = "contact" if rows else "contact solo"
+    # 21 Dec 2026: a roster-only page was telling the company "this page was built from the data your
+    # company publishes on its own website" when the record came from a ministry or league roster and
+    # the company may have no website at all. The line now says where the data really came from.
+    built_from = (T('الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.',
+                    'This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.')
+                  if d.get('site') else
+                  T('الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.',
+                    'This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.'))
     return f"""
 <section class="blk"><div class="wrap">
   <div class="sec-h"><h2>{T('بيانات التواصل','Contact details')}</h2></div>
-  <div class="contact">
-    <div class="card kv">{rows}</div>
+  <div class="{cls}">
+    {kv}
     <div class="claimbox">
       <h3>{T('هذه شركتي — استلم الصفحة','This is my company — claim this page')}</h3>
-      <p>{T('الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.','This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.')}</p>
+      <p>{built_from}</p>
       <ol>
         <li>{T('اضغط «استلم الصفحة» وأكد إنك من الشركة.','Press "claim this page" and confirm you work there.')}</li>
         <li>{T('تعدّل الاسم والوصف والتواصل والصور بنفسك.','Edit the name, description, contact details and photos yourself.')}</li>
@@ -697,7 +718,7 @@ def footer(d):
     return f"""
 <footer class="site"><div class="wrap">
   <div><b>Pharmandi</b><br/><small>{T('كل ما يخص صناعة الأدوية في مكان واحد.','Everything the pharma industry needs, in one place.')}</small></div>
-  <small>{T('صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي.','Preview page — company data taken from its official website.')}</small>
+  <small>{T('صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي.','Preview page — company data taken from its official website.') if d.get('site') else T('صفحة معاينة — بيانات الشركة مأخوذة من قائمة رسمية منشورة.','Preview page — company data taken from a published official roster.')}</small>
 </div></footer>
 <dialog id="claimdlg"><div class="dlg">
   <h3>{T('استلم الصفحة','Claim this page')}</h3>

@@ -1,0 +1,55 @@
+{
+ "slug": "egy-vac-vacsera",
+ "name_en": "EGY VAC (VACSERA)",
+ "name_ar": "إيجي فاك (فاكسيرا)",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Egyptian producer of vaccines and biological products, including tetanus and diphtheria toxoid vaccines.",
+ "one_line_ar": "شركة مصرية لإنتاج اللقاحات والمنتجات البيولوجية، منها لقاحات التيتانوس والدفتيريا.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Vaccines and biologicals",
+ "sector_ar": "اللقاحات والمنتجات البيولوجية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://egyvac.vacsera.com",
+  "domain_hint": "egyvac.vacsera.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website — home",
+   "label_ar": "Company website — home",
+   "url": "https://egyvac.vacsera.com"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Site verified 21 Dec 2026; product range read off the homepage. VACSERA is the state vaccine and sera producer; Egy Vac is its commercial site.",
+ "_tier": "page-worth",
+ "_has_contact": false
+}

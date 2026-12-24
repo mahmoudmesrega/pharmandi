@@ -1,0 +1,56 @@
+{
+ "slug": "veterinary-investment-group-vig",
+ "name_en": "Veterinary Investment group VIG",
+ "name_ar": "",
+ "legal_en": "Veterinary Investment group VIG",
+ "legal_ar": "",
+ "one_line_en": "Egyptian factory licensed by the Egyptian Drug Authority for veterinary pharmaceutical product.",
+ "one_line_ar": "مصنع مصري مرخّص من الهيئة المصرية للدواء، والنشاط المرخّص له مذكور كما ورد في السجل.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Veterinary pharmaceutical product",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "part no 4,5,6,41,42,43- block 5 - south 3rd industrial zone - Borg Elarab",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Egyptian Drug Authority — public register of licensed factories — Veterinary Investment group VIG",
+   "label_ar": "الهيئة المصرية للدواء — السجل العام للمصانع المرخصة — Veterinary Investment group VIG",
+   "url": "https://eservices.edaegypt.gov.eg/EDASearch/SearchLicences.aspx"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed in the Egyptian Drug Authority’s public register of licensed factories, with the name, the licensed activity, the plant address and the licence status exactly as the register prints them. Licence status: Approved since 9/21/2022. Production lines: All Production lines are working. The register gives no website, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en"
+}

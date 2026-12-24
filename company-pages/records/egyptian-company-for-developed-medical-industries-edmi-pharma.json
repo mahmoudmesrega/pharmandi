@@ -1,0 +1,56 @@
+{
+ "slug": "egyptian-company-for-developed-medical-industries-edmi-pharma",
+ "name_en": "Egyptian Company For Developed Medical Industries -EDMI pharma-",
+ "name_ar": "",
+ "legal_en": "Egyptian Company For Developed Medical Industries -EDMI pharma-",
+ "legal_ar": "",
+ "one_line_en": "Egyptian factory licensed by the Egyptian Drug Authority for human, veterinary pharmaceutical product.",
+ "one_line_ar": "مصنع مصري مرخّص من الهيئة المصرية للدواء، والنشاط المرخّص له مذكور كما ورد في السجل.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Human, veterinary pharmaceutical product",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "Part No. 111 – Extension of 6th Industrial Zone– 6th of October City -Giza",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Egyptian Drug Authority — public register of licensed factories — Egyptian Company For Developed Medical Industries -EDMI pharma-",
+   "label_ar": "الهيئة المصرية للدواء — السجل العام للمصانع المرخصة — Egyptian Company For Developed Medical Industries -EDMI pharma-",
+   "url": "https://eservices.edaegypt.gov.eg/EDASearch/SearchLicences.aspx"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed in the Egyptian Drug Authority’s public register of licensed factories, with the name, the licensed activity, the plant address and the licence status exactly as the register prints them. Licence status: Approved since 3/19/2017. Production lines: All Production lines are working. The register gives no website, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en"
+}

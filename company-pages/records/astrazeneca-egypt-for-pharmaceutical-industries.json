@@ -1,0 +1,61 @@
+{
+ "slug": "astrazeneca-egypt-for-pharmaceutical-industries",
+ "name_en": "AstraZeneca Egypt for Pharmaceutical Industries",
+ "name_ar": "",
+ "legal_en": "AstraZeneca Egypt for Pharmaceutical Industries",
+ "legal_ar": "",
+ "one_line_en": "Egyptian factory licensed by the Egyptian Drug Authority for human medicines.",
+ "one_line_ar": "مصنع مصري مرخّص من الهيئة المصرية للدواء، والنشاط المرخّص له مذكور كما ورد في السجل.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Human medicines",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.astrazeneca.com/country-sites/egypt.html",
+  "domain_hint": "astrazeneca.com",
+  "phone": [],
+  "email": [],
+  "address_en": "Part no. 2/A- 6th Industrial zone -6th October city - Giza",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Egyptian Drug Authority — public register of licensed factories — AstraZeneca Egypt for Pharmaceutical Industries",
+   "label_ar": "الهيئة المصرية للدواء — السجل العام للمصانع المرخصة — AstraZeneca Egypt for Pharmaceutical Industries",
+   "url": "https://eservices.edaegypt.gov.eg/EDASearch/SearchLicences.aspx"
+  },
+  {
+   "label_en": "AstraZeneca Egypt country page — the company describes its Egyptian presence",
+   "label_ar": "صفحة أسترا زينيكا مصر — وصف الشركة لحضورها في مصر",
+   "url": "https://www.astrazeneca.com/country-sites/egypt.html"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed in the Egyptian Drug Authority’s public register of licensed factories, with the name, the licensed activity, the plant address and the licence status exactly as the register prints them. Licence status: Approved since 10/8/2006. Production lines: All Production lines are working. The register gives no website, so none is claimed. | 21 Dec 2026: the company’s own Egyptian country page was found and linked; the plant address and licence facts stay as the EDA register prints them.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en"
+}

@@ -8,6 +8,26 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+/* 24 Dec 2026: a card now says what the record's roles say. The five words are the same ones the
+   company page prints, so a reader meets one vocabulary in both places; only the size of the chip is
+   the card's. A record can hold several roles and the card has room for one, so the primary role is
+   the first match in this fixed order: the makers first, then the ingredient makers and suppliers,
+   then the machine brands, then the distributors. The order is the directory's own question - who
+   makes medicines - and it does not depend on how the array happens to be written in the record. */
+const ROLE_AR = {
+  'manufacturer': 'مُصنّع',
+  'equipment brand': 'علامة معدات',
+  'API supplier': 'مورّد مواد فعالة',
+  'API manufacturer': 'مُصنّع مواد فعالة',
+  'distributor / service provider': 'موزّع / مقدّم خدمات'
+};
+const ROLE_ORDER = ['manufacturer', 'API manufacturer', 'API supplier', 'equipment brand', 'distributor / service provider'];
+function primaryRole(roles) {
+  const have = (roles || []).filter((r) => ROLE_AR[r]);
+  for (const r of ROLE_ORDER) if (have.includes(r)) return r;
+  return '';
+}
+
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -56,15 +76,20 @@ export function renderCards(root) {
     let out = card;
     const nameEn = (rec.name_en || '').trim();
     const nameAr = (rec.name_ar || rec.name_en || '').trim();
+    /* 24 Dec 2026: a record whose English name is empty is one whose source lists it in Arabic only -
+       the NFSA roster rows for the Egyptian supplement plants, for instance. The English slot then
+       carries the Arabic name rather than nothing: an empty heading reads as a broken card, and an
+       Arabic name printed there is a fact, not an invented English one. */
+    const nameEnOut = nameEn || nameAr;
     const lineEn = (rec.one_line_en || '').trim();
     const lineAr = (rec.one_line_ar || rec.one_line_en || '').trim();
 
     // the two names in the heading
     out = out.replace(/(<span class="nm t-ar">)[\s\S]*?(<\/span>)/, '$1' + esc(nameAr) + '$2');
-    out = out.replace(/(<span class="nm t-en">)[\s\S]*?(<\/span>)/, '$1' + esc(nameEn) + '$2');
+    out = out.replace(/(<span class="nm t-en">)[\s\S]*?(<\/span>)/, '$1' + esc(nameEnOut) + '$2');
     // the other-language line under the name: .t-ar there holds the English name, .t-en the Arabic one
     out = out.replace(/(<div class="en en-ar-page">)([\s\S]*?)(<\/div>)/, (m0, open, inner, close) =>
-      open + '<span class="t-ar">' + esc(nameEn) + '</span><span class="t-en">' + esc(nameAr) + '</span>' + close);
+      open + '<span class="t-ar">' + esc(nameEnOut) + '</span><span class="t-en">' + esc(nameAr) + '</span>' + close);
 
     // the description, in both languages; a record with no line leaves the card without one
     const hasAr = /<p class="t-ar"/.test(out), hasEn = /<p class="t-en"/.test(out);
@@ -118,6 +143,16 @@ export function renderCards(root) {
       const want = surf === 'dark' ? 'lt dark' : 'lt';
       return want === cls ? m0 : '<div class="' + want + '">' + inner + '</div>';
     });
+
+    // the type chip, in the card's foot beside the place chip
+    const role = primaryRole(rec.roles);
+    if (role) {
+      const chip = '<span class="chip role" data-role="' + esc(role) + '">' +
+        '<span class="t-ar">' + esc(ROLE_AR[role]) + '</span>' +
+        '<span class="t-en">' + esc(role) + '</span></span>';
+      const at = out.indexOf('<a class="claim"');
+      if (at > -1) out = out.slice(0, at) + chip + out.slice(at);
+    }
 
     touched++;
     return out;

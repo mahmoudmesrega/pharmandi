@@ -1,0 +1,70 @@
+{
+ "slug": "qlife-pharma",
+ "name_en": "QLife Pharma",
+ "name_ar": "قطر الحياة للصناعات الدوائية",
+ "legal_en": "QLife Pharma",
+ "legal_ar": "شركة مصنع قطر الحياة",
+ "one_line_en": "Qatari manufacturer of oral solids and liquids, semi-solids, solutions and eye and ear drops, holder of manufacturing licence number 1 in Qatar.",
+ "one_line_ar": "شركة قطرية لتصنيع الأشكال الصلبة والسائلة الفموية وشبه الصلبة والمحاليل وقطرات العين والأذن، وصاحبة رخصة التصنيع رقم 1 في قطر.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Qatar",
+ "country_ar": "قطر",
+ "country_code": "QA",
+ "city_en": "Doha",
+ "city_ar": "الدوحة",
+ "founded": "2014",
+ "sector_en": "Pharmaceutical manufacturing (oral solid and liquid, semi-solid, solutions, eye and ear drops)",
+ "sector_ar": "تصنيع الأدوية (أشكال صلبة وسائلة فموية، شبه صلبة، محاليل، قطرات عين وأذن)",
+ "about_en": "QLife Pharma began in 2014 as a distribution company and set up its manufacturing plant in 2016, when Qatar’s Ministry of Public Health granted it a GMP certificate. The company says its plant holds manufacturing licence number 1 in Qatar and covers semi-solid and oral liquid dosage forms, and is moving into oral solids. Its facility stands on about 8,000 square metres in the new industrial area of Doha, and the company develops, manufactures, markets and exports oral solids, oral liquids, semi-solids, solutions, oral hygiene products and eye and ear drops for Qatar and the MENA region.",
+ "about_ar": [
+  "بدأت شركة قطر الحياة عملها في عام 2014 كشركة توزيع، وأنشأت مصنعها في عام 2016 عندما منحتها وزارة الصحة العامة القطرية شهادة الممارسة الجيدة للتصنيع. ويحمل مصنعها، بحسب الشركة، رخصة التصنيع رقم 1 في قطر، ويغطي الأشكال الصيدلانية شبه الصلبة والسائلة الفموية، وهي داخلة الآن في تصنيع الأشكال الصلبة الفموية. ويقع المصنع على مساحة تقارب 8,000 متر مربع في المنطقة الصناعية الجديدة بالدوحة، وتطوّر الشركة وتصنّع وتتاجر وتصدّر الأشكال الصلبة والسائلة الفموية وشبه الصلبة والمحاليل ومنتجات نظافة الفم وقطرات العين والأذن لقطر ومنطقة الشرق الأوسط وشمال أفريقيا."
+ ],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "Oral solids, oral liquids, semi-solids, solutions, oral hygiene products, eye and ear drops.",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://qlifepharma.com",
+  "domain_hint": "qlifepharma.com",
+  "phone": [
+   "+974 44179617"
+  ],
+  "email": [
+   "info@qlifepharma.com"
+  ],
+  "address_en": "Building No. 39, Street 29, Zone 81, Small & Medium New Industrial Area, P.O. Box 40241, Doha, Qatar",
+  "address_ar": "مبنى رقم 39، شارع 29، المنطقة 81، المنطقة الصناعية الجديدة للصناعات الصغيرة والمتوسطة، ص.ب 40241، الدوحة، قطر"
+ },
+ "sources": [
+  {
+   "label_en": "one_line_en, about_en, founded, licence number",
+   "label_ar": "الوصف وسنة البدء ورقم الرخصة",
+   "url": "https://qlifepharma.com/TheCompany.aspx"
+  },
+  {
+   "label_en": "products_text, facility size",
+   "label_ar": "المنتجات ومساحة المصنع",
+   "url": "https://www.qlifepharma.com/AboutUs.aspx"
+  },
+  {
+   "label_en": "contact.address_en, contact.phone, contact.email",
+   "label_ar": "العنوان والهاتف والبريد",
+   "url": "https://qlifepharma.com/ContactUs.aspx"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Read from the company’s own site on 21 Dec 2026: The Company, About Us and Contact Us pages. The site prints 2014 as the year it began trading and 2016 as the year the plant was built and licensed; 2014 is used as the start year. Fax +974 44683615 also printed.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en"
+}

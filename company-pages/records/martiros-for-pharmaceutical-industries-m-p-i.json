@@ -1,0 +1,56 @@
+{
+ "slug": "martiros-for-pharmaceutical-industries-m-p-i",
+ "name_en": "Martiros For Pharmaceutical Industries -M.P.I-",
+ "name_ar": "",
+ "legal_en": "Martiros For Pharmaceutical Industries -M.P.I-",
+ "legal_ar": "",
+ "one_line_en": "Egyptian factory licensed by the Egyptian Drug Authority for veterinary pharmaceutical product.",
+ "one_line_ar": "مصنع مصري مرخّص من الهيئة المصرية للدواء، والنشاط المرخّص له مذكور كما ورد في السجل.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "veterinary pharmaceutical product",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "Part no. 111- Industrial area – The First Stage – Kom Osheem –El-Fayoum.",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Egyptian Drug Authority — public register of licensed factories — Martiros For Pharmaceutical Industries -M.P.I-",
+   "label_ar": "الهيئة المصرية للدواء — السجل العام للمصانع المرخصة — Martiros For Pharmaceutical Industries -M.P.I-",
+   "url": "https://eservices.edaegypt.gov.eg/EDASearch/SearchLicences.aspx"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed in the Egyptian Drug Authority’s public register of licensed factories, with the name, the licensed activity, the plant address and the licence status exactly as the register prints them. Licence status: Approved since 8/10/2017. Production lines: All Production lines are working. The register gives no website, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en"
+}

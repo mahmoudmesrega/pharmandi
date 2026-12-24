@@ -1,0 +1,56 @@
+{
+ "slug": "shifa-medical-products-simco",
+ "name_en": "Shifa Medical Products -Simco-",
+ "name_ar": "",
+ "legal_en": "Shifa Medical Products -Simco-",
+ "legal_ar": "",
+ "one_line_en": "Egyptian factory licensed by the Egyptian Drug Authority for human pharmaceutical product.",
+ "one_line_ar": "مصنع مصري مرخّص من الهيئة المصرية للدواء، والنشاط المرخّص له مذكور كما ورد في السجل.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Human pharmaceutical product",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "Part no. 6B - 4th industrial area - 6th October city - Giza",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Egyptian Drug Authority — public register of licensed factories — Shifa Medical Products -Simco-",
+   "label_ar": "الهيئة المصرية للدواء — السجل العام للمصانع المرخصة — Shifa Medical Products -Simco-",
+   "url": "https://eservices.edaegypt.gov.eg/EDASearch/SearchLicences.aspx"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed in the Egyptian Drug Authority’s public register of licensed factories, with the name, the licensed activity, the plant address and the licence status exactly as the register prints them. Licence status: Approved since 10/4/2000. Production lines: All Production lines are suspended. The register gives no website, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en"
+}

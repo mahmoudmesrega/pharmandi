@@ -1,0 +1,56 @@
+{
+ "slug": "taha-pharma-laboratorie-pharmaceutique",
+ "name_en": "Taha Pharma Laboratorie Pharmaceuticqe",
+ "name_ar": "",
+ "legal_en": "Taha Pharma Laboratorie Pharmaceuticqe",
+ "legal_ar": "",
+ "one_line_en": "Pharmaceutical manufacturer registered with the Gulf Health Council for the Gulf market.",
+ "one_line_ar": "شركة مصنعة للأدوية مسجلة لدى مجلس الصحة الخليجي لسوق دول الخليج.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Tunisia",
+ "country_ar": "تونس",
+ "country_code": "TN",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "Industrial Zone of Medjez Al BAB, Tunis",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Gulf Health Council — register of registered pharmaceutical manufacturers, August 2026 — registration GRC/583/18",
+   "label_ar": "مجلس الصحة الخليجي — سجل المصنعين المسجلين، أغسطس 2026 — تسجيل GRC/583/18",
+   "url": "https://www.ghc.sa/wp-content/uploads/2026/09/Registered-Pharmaceutical-manufacturer-Aug-2026.pdf"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed in the Gulf Health Council register of registered pharmaceutical manufacturers (August 2026 edition), registration GRC/583/18, with the plant address the register prints. The register gives no website, so none is claimed.",
+ "_tier": "page-worth",
+ "_has_contact": true,
+ "source_language": "en"
+}

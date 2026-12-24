@@ -416,9 +416,12 @@ def contact(rec):
                                                    "Every edit is saved with the account that made it and when.") + '</div>')
     else:
         claimbox_head = '<h3>' + T("هذه شركتي — استلم الصفحة", "This is my company — claim this page") + '</h3>'
-        claimbox_body = '<p>' + T(
+        claimbox_body = '<p>' + (T(
             "الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.",
-            "This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.") + '</p>'
+            "This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.")
+            if (c.get("contact") or {}).get("site") else T(
+            "الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.",
+            "This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.")) + '</p>'
         # 16 Dec 2026: one claim control per page, in the header. The contact block keeps the words and
         # the fine print but not a second button.
         claimbox_btn = ('<div class="fine">' + T("الاستلام من الزرار اللي فوق. الاستلام مجاني، والصفحة تفضل ظاهرة للجميع قبل الاستلام وبعده.",
@@ -442,7 +445,25 @@ def contact(rec):
                  f'<div class="lb">{T("الموقع الرسمي", "Official website")}</div>'
                  f'<div class="vl"><a href="{c["site"]}" target="_blank" rel="noopener">{esc(url)}</a></div></div></div>')
     if not rows:
-        return ""
+        # 21 Dec 2026: a roster-only company whose only place is the governorate already shown in the
+        # chips has nothing to put in a contact card. Render no card at all, and let the claim box take
+        # the width, rather than leaving a mostly-empty white panel beside it.
+        return f"""
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2>{T("بيانات التواصل", "Contact details")}</h2></div>
+  <div class="contact solo">
+    <div class="claimbox">
+      {claimbox_head}
+      {claimbox_body}
+      <ol>
+        <li>{T("اضغط «استلم الصفحة» وأكد إنك من الشركة.", 'Press "claim this page" and confirm you work there.')}</li>
+        <li>{T("تعدّل الاسم والوصف والتواصل والصور بنفسك.", "Edit the name, description, contact details and photos yourself.")}</li>
+        <li>{T("تضيف منتجاتكم ومعداتكم وإعلانات الوظائف.", "Add your products, equipment and job ads.")}</li>
+      </ol>
+      {claimbox_btn}
+    </div>
+  </div>
+</div></section>"""
     note = ""
     if c.get("note_en") or c.get("note_ar"):
         note = f'<div class="fine">{T(esc(c.get("note_ar")), esc(c.get("note_en")))}</div>'
