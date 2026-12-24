@@ -1910,6 +1910,128 @@ html[lang="en"] #co-static .t-ar{display:none}
 @media (max-width:860px){#co-static .cogrid{grid-template-columns:repeat(2,1fr)}#co-static .cocard{--ph-h:120px}}
 @media (max-width:540px){#co-static .cogrid{grid-template-columns:1fr}#co-static .cocard{--ph-h:150px}}
 </style>
+<style>
+/* ===== homepage redesign, 25 Dec 2026: the approved preview, scoped under .hp-root ===== */
+/* one language at a time */
+html[lang="ar"] .hp-root .t-en{display:none}
+html[lang="en"] .hp-root .t-ar{display:none}
+
+.hp-root{display:block;background:#fff}
+.hp-root a{text-decoration:none}
+
+/* hero */
+.hp-root .hp-hero{position:relative;min-height:78vh;background:url('assets/home/hero-12-light-wide-v2.webp') center/cover no-repeat;color:#fff;overflow:hidden;padding-top:96px}
+.hp-root .hp-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,60,.55),rgba(10,20,60,.18) 55%,rgba(10,20,60,.02))}
+[dir="rtl"] .hp-root .hp-hero:before{background:linear-gradient(-90deg,rgba(10,20,60,.55),rgba(10,20,60,.18) 55%,rgba(10,20,60,.02))}
+.hp-root .hp-content{position:relative;z-index:2;width:94%;max-width:1240px;margin:0 auto;padding:9vh 0 64px}
+.hp-root .hp-hero h1{font-size:clamp(34px,4.6vw,64px);line-height:1.06;letter-spacing:-1.6px;font-weight:800;max-width:780px;margin:0 0 18px;color:#fff;text-shadow:0 3px 30px rgba(0,0,0,.35)}
+.hp-root .hp-sub{font-size:19px;line-height:1.55;max-width:640px;color:#eef2ff}
+[dir="rtl"] .hp-root .hp-content{text-align:right}
+
+/* search row */
+.hp-root .hp-searchrow{margin:32px 0 0;max-width:860px;background:#fff;border-radius:14px;padding:6px;display:flex;gap:6px;box-shadow:0 20px 50px rgba(5,15,45,.4)}
+.hp-root .hp-sel{background:#f2f3fb;border-radius:10px;display:flex;align-items:center;white-space:nowrap}
+.hp-root .hp-sel select{border:0;background:transparent;font:inherit;font-weight:700;color:#212263;padding:14px 16px;cursor:pointer;outline-offset:2px}
+.hp-root .hp-inp{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:14px 12px;color:#0a1e3c;background:transparent}
+.hp-root .hp-sbtn{background:#2c3190;color:#fff;border:0;border-radius:10px;padding:14px 34px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.hp-root .hp-sbtn:hover{background:#212263}
+
+/* hero buttons */
+.hp-root .hp-ctas{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.hp-root .hp-btn-white,.hp-root .hp-btn-ghost{border-radius:999px;padding:13px 26px;font-weight:700;display:inline-block;line-height:1.3}
+.hp-root .hp-btn-white{background:#fff;color:#212263}
+.hp-root .hp-btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.75)}
+
+/* the eight-tile strip */
+.hp-root .hp-strip{background:#fff;padding:34px 0 40px}
+.hp-root .hp-strip-in{width:94%;max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.hp-root .hp-cat{display:block;text-align:center;padding:8px 6px;color:inherit}
+.hp-root .hp-ic{display:grid;place-items:center}
+.hp-root .hp-ic img{width:100%;max-width:132px;height:74px;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px rgba(10,30,60,.16)}
+.hp-root .hp-cat h3{font-size:16.5px;color:#212263;margin:8px 0 4px;font-weight:800}
+.hp-root .hp-cat p{font-size:13px;color:#66748e;line-height:1.45;margin:0}
+
+/* the eight sections */
+.hp-root .hp-sec{padding:64px 0;background:#fff}
+.hp-root .hp-sec.hp-alt{background:#f2f3fb}
+.hp-root .hp-sec-in{width:94%;max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1.15fr;gap:38px;align-items:center}
+.hp-root .hp-sec-img{width:100%;height:340px;object-fit:cover;border-radius:22px;box-shadow:0 18px 45px rgba(10,30,60,.18);display:block}
+.hp-root .hp-sec-txt h2{font-size:clamp(30px,3.4vw,44px);color:#212263;letter-spacing:-1px;margin:0 0 12px;font-weight:800}
+.hp-root .hp-sec-txt>p{color:#44597a;font-size:17px;line-height:1.65;margin:0 0 22px}
+.hp-root .hp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hp-root .hp-card{background:#fff;border:1px solid #d7e0ec;border-radius:16px;padding:18px 16px;box-shadow:0 6px 18px rgba(10,30,60,.06)}
+.hp-root .hp-card h3{font-size:16px;color:#212263;margin:0 0 7px;font-weight:800}
+.hp-root .hp-card p{font-size:13.5px;color:#66748e;line-height:1.55;margin:0}
+.hp-root .hp-sec-cta{display:inline-block;margin-top:22px;background:#2c3190;color:#fff;border-radius:999px;padding:13px 26px;font-weight:800}
+.hp-root .hp-sec-cta:hover{background:#212263}
+
+/* the preview's alternation: the image swaps sides every other section */
+.hp-root .hp-sec.hp-rev .hp-sec-in{direction:ltr}
+.hp-root .hp-sec.hp-rev .hp-sec-txt{direction:rtl;text-align:right}
+[dir="ltr"] .hp-root .hp-sec.hp-rev .hp-sec-in{direction:rtl}
+[dir="ltr"] .hp-root .hp-sec.hp-rev .hp-sec-txt{direction:ltr;text-align:left}
+
+@media (max-width:1100px){
+  .hp-root .hp-strip-in{grid-template-columns:repeat(8,1fr);gap:6px}
+  .hp-root .hp-cat h3{font-size:14px}
+  .hp-root .hp-cat p{font-size:12px}
+}
+@media (max-width:760px){
+  .hp-root .hp-hero{min-height:0;padding-top:84px;background-position:68% center}
+  .hp-root .hp-content{padding:6vh 0 44px}
+  .hp-root .hp-hero h1{font-size:32px;letter-spacing:-1px}
+  .hp-root .hp-sub{font-size:16px}
+  .hp-root .hp-searchrow{flex-wrap:wrap}
+  .hp-root .hp-sel{width:100%;justify-content:center}
+  .hp-root .hp-inp{flex:1 1 40%}
+  .hp-root .hp-sbtn{flex:1 1 100%}
+  .hp-root .hp-strip-in{grid-template-columns:repeat(4,1fr);gap:22px 4px}
+  .hp-root .hp-cat h3{font-size:13.5px}
+  .hp-root .hp-cat p{display:none}
+  .hp-root .hp-ic img{height:56px;border-radius:11px}
+  .hp-root .hp-sec{padding:42px 0}
+  .hp-root .hp-sec-in{grid-template-columns:1fr;gap:20px}
+  .hp-root .hp-sec-img{height:220px}
+  .hp-root .hp-cards{grid-template-columns:1fr}
+}
+
+/* Homepage redesign (25 Dec 2026): the approved preview, scoped under .hp-root so no other pane moves. */
+.hp-root{display:block}
+.hp-root .hero{min-height:74vh}
+.hp-root .hero .content{padding-top:16vh}
+.hp-root .search select{border:0;background:transparent;font:inherit;font-weight:700;color:#212263;appearance:none;padding:0 18px 0 0;cursor:pointer}
+[dir=rtl] .hp-root .search select{padding:0 0 0 18px}
+.hp-root .search .inp{border:0;outline:0;background:transparent;min-width:0}
+.hp-root .cat{display:block;color:inherit;text-decoration:none}
+.hp-root .page-sec{padding:64px 0}
+.hp-root .sec-cta{text-decoration:none}
+/* the header becomes the floating capsule on the home view only */
+html.hp-home header.top{background:transparent;box-shadow:none;border:0;position:absolute;top:0;inset-inline:0;z-index:40}
+html.hp-home header.top .wrap{width:94%;max-width:1240px;margin:22px auto 0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-radius:999px;padding:10px 14px 10px 22px;display:flex;align-items:center;gap:22px;box-shadow:0 12px 40px rgba(10,30,60,.25);border:0}
+[dir=rtl] html.hp-home header.top .wrap{padding:10px 22px 10px 14px}
+html.hp-home header.top .topbar{display:flex;align-items:center;gap:22px;width:100%;background:transparent;border:0;box-shadow:none;padding:0}
+html.hp-home header.top .topbar .wordmark{order:1}
+html.hp-home header.top nav.main{order:2;display:flex;gap:17px;margin-inline:auto;font-size:14.5px;font-weight:600;white-space:nowrap;background:transparent;border:0;box-shadow:none;padding:0}
+html.hp-home header.top nav.main a{color:#33415e;padding:0;border:0}
+html.hp-home header.top nav.main a:hover,html.hp-home header.top nav.main a.on{color:#212263;background:transparent}
+html.hp-home header.top .top-actions{order:3;display:flex;align-items:center;gap:10px}
+html.hp-home header.top .searchbox{order:0;display:none}
+html.hp-home header.top .burger{display:none}
+html.hp-home header.top .wordmark .wm{color:#212263}
+html.hp-home header.top .wordmark .wm-mark{height:38px;width:auto}
+html.hp-home header.top #signin-btn{background:#2c3190;color:#fff;border-radius:999px;padding:12px 24px;font-weight:700;border:0}
+html.hp-home main#top{padding-top:0}
+html.hp-home .skip-link{position:absolute}
+@media (max-width:1100px){
+  html.hp-home header.top nav.main{gap:11px;font-size:13px}
+}
+@media (max-width:760px){
+  html.hp-home header.top .wrap{margin-top:12px;gap:10px;padding:8px 10px}
+  html.hp-home header.top nav.main{display:none}
+  html.hp-home header.top .burger{display:inline-flex;order:0}
+}
+
+</style>
 </head></head>
 <body>
 
@@ -1981,20 +2103,34 @@ html[lang="en"] #co-static .t-ar{display:none}
   <!-- HERO -->
   <!-- PH-66 (19 Dec 2026): the Home link points at #home and no element carried that id, so the link had
        no target. The hero wrapper carries it now; showView() already returns to the top on a view change. -->
-  <div class="wrap" id="home">
-    <!-- 11 Dec 2026: the Advertising card stood in the hero with an empty list and a "Coming soon"
-         pill, on every visit. There is no advertising product yet, so the card is gone rather than
-         labelled. The hero is the heading and the line that says what the site actually holds. -->
-    <div class="hero">
-      <div>
-        <h1 data-i18n="hero_h">Everything the pharma industry needs, <em>in one place</em></h1>
-        <p class="lead" data-i18n="hero_p">A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.</p>
-      </div>
+  <div class="wrap" id="home"><div class="hp-root">
+<section class="hp-hero">
+  <div class="hp-content">
+    <h1><span class="t-ar">كل ما تحتاجه صناعة الدواء، في مكان واحد.</span><span class="t-en">Everything the pharma industry needs, in one place.</span></h1>
+    <div class="hp-sub"><span class="t-ar">ماكينات إنتاج جديدة ومستعملة، أجهزة معامل، قطع غيار، مواد فعالة، شركات ووظائف، بالدولار ومباشرة من موردين موثّقين.</span><span class="t-en">New and used production machines, lab equipment, spare parts, APIs, companies and jobs, priced in USD and direct from verified suppliers.</span></div>
+    <form class="hp-searchrow" id="hp-search" role="search">
+      <div class="hp-sel"><select id="hp-sec" aria-label="Section"><option value="marketplace" data-ar="السوق" data-en="Marketplace">Marketplace</option><option value="production" data-ar="الإنتاج" data-en="Production">Production</option><option value="quality" data-ar="الجودة" data-en="Quality">Quality</option><option value="supplies" data-ar="المستلزمات" data-en="Supplies">Supplies</option><option value="companies" data-ar="الشركات" data-en="Companies">Companies</option><option value="jobs" data-ar="الوظائف" data-en="Jobs">Jobs</option><option value="apis" data-ar="المواد الفعالة" data-en="APIs">APIs</option><option value="cvs" data-ar="السير الذاتية" data-en="CVs">CVs</option></select></div>
+      <input class="hp-inp" id="hp-q" type="search" autocomplete="off" placeholder="Search machines, APIs, companies…" />
+      <button class="hp-sbtn" id="hp-go" type="submit"><span class="t-ar">ابحث</span><span class="t-en">Search</span></button>
+    </form>
+    <div class="hp-ctas">
+      <a class="btn btn-white" href="#register-company" id="hp-register"><span class="t-ar">سجّل شركتك →</span><span class="t-en">Register your company →</span></a>
+      <a class="btn btn-ghost" href="#marketplace"><span class="t-ar">تصفح السوق</span><span class="t-en">Explore marketplace</span></a>
     </div>
   </div>
-
-  <!-- FEATURED MACHINES -->
-  <section id="featured" style="padding-top:6px">
+</section>
+<section class="hp-strip"><div class="hp-strip-in"><a class="hp-cat" href="#marketplace"><div class="hp-ic"><img src="assets/home/tile-marketplace.jpg" alt=""></div><h3><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h3><p><span class="t-ar">ماكينات جديدة ومستعملة</span><span class="t-en">New &amp; used machines</span></p></a><a class="hp-cat" href="#production"><div class="hp-ic"><img src="assets/home/tile-production.jpg" alt=""></div><h3><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h3><p><span class="t-ar">خطوط ومعدات</span><span class="t-en">Lines &amp; equipment</span></p></a><a class="hp-cat" href="#quality"><div class="hp-ic"><img src="assets/home/tile-quality.jpg" alt=""></div><h3><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h3><p><span class="t-ar">معامل وIPC</span><span class="t-en">Lab &amp; IPC</span></p></a><a class="hp-cat" href="#supplies"><div class="hp-ic"><img src="assets/home/tile-supplies.jpg" alt=""></div><h3><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></h3><p><span class="t-ar">مستهلكات وقطع غيار</span><span class="t-en">Consumables &amp; spares</span></p></a><a class="hp-cat" href="#companies"><div class="hp-ic"><img src="assets/home/tile-companies.jpg" alt=""></div><h3><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h3><p><span class="t-ar">دليل حسب البلد</span><span class="t-en">Directory by country</span></p></a><a class="hp-cat" href="#jobs"><div class="hp-ic"><img src="assets/home/tile-jobs.jpg" alt=""></div><h3><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h3><p><span class="t-ar">وظائف الفارما</span><span class="t-en">Pharma careers</span></p></a><a class="hp-cat" href="#apis"><div class="hp-ic"><img src="assets/home/tile-apis.jpg" alt=""></div><h3><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></h3><p><span class="t-ar">موردون موثّقون</span><span class="t-en">Verified suppliers</span></p></a><a class="hp-cat" href="#cvs"><div class="hp-ic"><img src="assets/home/tile-cvs.jpg" alt=""></div><h3><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h3><p><span class="t-ar">كفاءات الفارما</span><span class="t-en">Pharma talent</span></p></a></div></section>
+<section class="hp-sec" id="hp-marketplace"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-marketplace.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h2><p><span class="t-ar">ماكينات فارما جديدة ومستعملة في مكان واحد، مباشرة من الشركات اللي بتبيعها.</span><span class="t-en">New and used pharma machines in one place, direct from the companies that sell them.</span></p><div class="hp-cards"><div class="hp-card"><h3><span class="t-ar">ماكينات جديدة</span><span class="t-en">New machines</span></h3><p><span class="t-ar">معدات إنتاج وتعبئة من المصنعين والموزعين.</span><span class="t-en">Production and packaging equipment from manufacturers and distributors.</span></p></div><div class="hp-card"><h3><span class="t-ar">ماكينات مستعملة</span><span class="t-en">Used machines</span></h3><p><span class="t-ar">معدات مستعملة من مصانع فارما، بالحالة والمكان.</span><span class="t-en">Pre-owned equipment from pharma factories, with condition and location.</span></p></div><div class="hp-card"><h3><span class="t-ar">اطلب عرض سعر</span><span class="t-en">Request a quote</span></h3><p><span class="t-ar">ابعت طلبك للبائع وقارن الردود.</span><span class="t-en">Send your request to the seller and compare replies.</span></p></div></div><a class="hp-sec-cta" href="#marketplace"><span class="t-ar">تصفح السوق →</span><span class="t-en">Explore marketplace →</span></a></div></div></section>
+<section class="hp-sec alt rev" id="hp-production"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-production.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h2><p><span class="t-ar">دور على المعدات بالبلد والماركة والموديل لكل مرحلة في تصنيع الدواء.</span><span class="t-en">Find equipment by country, brand and model for every stage of making medicine.</span></p><div class="hp-cards"><div class="hp-card"><h3><span class="t-ar">مكابس أقراص</span><span class="t-en">Tablet presses</span></h3><p><span class="t-ar">مكابس وبانشات ودايز للأشكال الصلبة.</span><span class="t-en">Presses, punches and dies for solid dosage forms.</span></p></div><div class="hp-card"><h3><span class="t-ar">تعبئة كبسولات</span><span class="t-en">Capsule filling</span></h3><p><span class="t-ar">معدات تعبئة وتلميع وفحص.</span><span class="t-en">Filling, polishing and inspection equipment.</span></p></div><div class="hp-card"><h3><span class="t-ar">كوتنج وتحبيب</span><span class="t-en">Coating &amp; granulation</span></h3><p><span class="t-ar">محببات ومجففات وخلاطات وأحواض كوتنج.</span><span class="t-en">Granulators, dryers, mixers and coating pans.</span></p></div></div><a class="hp-sec-cta" href="#production"><span class="t-ar">تصفح الإنتاج →</span><span class="t-en">Browse production →</span></a></div></div></section>
+<section class="hp-sec" id="hp-quality"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-quality.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h2><p><span class="t-ar">أجهزة معامل وأجهزة رقابة أثناء التشغيل لفرق الجودة.</span><span class="t-en">Lab equipment and in-process control instruments for QC and QA teams.</span></p><div class="hp-cards"><div class="hp-card"><h3><span class="t-ar">أجهزة معمل</span><span class="t-en">Lab instruments</span></h3><p><span class="t-ar">HPLC وذوبان وموازين وأجهزة اختبار.</span><span class="t-en">HPLC, dissolution, balances and testing equipment.</span></p></div><div class="hp-card"><h3><span class="t-ar">أجهزة IPC</span><span class="t-en">IPC instruments</span></h3><p><span class="t-ar">فحص الصلابة والتفتت والسمك والوزن.</span><span class="t-en">Hardness, friability, thickness and weight checks.</span></p></div><div class="hp-card"><h3><span class="t-ar">معايرة</span><span class="t-en">Calibration</span></h3><p><span class="t-ar">خدمات وأدوات تخلي النتائج موثوقة.</span><span class="t-en">Services and tools that keep results trustworthy.</span></p></div></div><a class="hp-sec-cta" href="#quality"><span class="t-ar">تصفح الجودة →</span><span class="t-en">Browse quality →</span></a></div></div></section>
+<section class="hp-sec alt rev" id="hp-supplies"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-supplies.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></h2><p><span class="t-ar">المستهلكات وقطع الغيار اللي المصنع محتاجها كل يوم.</span><span class="t-en">The consumables and spare parts a factory needs every day.</span></p><div class="hp-cards"><div class="hp-card"><h3><span class="t-ar">مستهلكات</span><span class="t-en">Consumables</span></h3><p><span class="t-ar">أكياس ومناديل وفلاتر ومواد تنظيف.</span><span class="t-en">Bags, wipes, filters and cleaning materials.</span></p></div><div class="hp-card"><h3><span class="t-ar">قطع غيار</span><span class="t-en">Spare parts</span></h3><p><span class="t-ar">غرابيل وهوبرات وجوانات وقطع ماكينات.</span><span class="t-en">Screens, hoppers, seals and machine parts.</span></p></div><div class="hp-card"><h3><span class="t-ar">بانشات ودايز</span><span class="t-en">Punches &amp; dies</span></h3><p><span class="t-ar">عدد مطابقة للمكبس وشكل القرص.</span><span class="t-en">Tooling matched to your press and tablet shape.</span></p></div></div><a class="hp-sec-cta" href="#supplies"><span class="t-ar">تصفح المستلزمات →</span><span class="t-en">Browse supplies →</span></a></div></div></section>
+<section class="hp-sec" id="hp-companies"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-companies.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h2><p><span class="t-ar">دليل شركات صناعة الدواء، منظم بالبلد والنشاط.</span><span class="t-en">A directory of pharma industry companies, organised by country and activity.</span></p><div class="hp-cards"><div class="hp-card"><h3><span class="t-ar">حسب البلد</span><span class="t-en">By country</span></h3><p><span class="t-ar">ابدأ بالبلد، وبعدين الماركة والموديل.</span><span class="t-en">Start with the country, then the brand and model.</span></p></div><div class="hp-card"><h3><span class="t-ar">صفحات الشركات</span><span class="t-en">Company profiles</span></h3><p><span class="t-ar">معلومات وصور رسمية وطرق تواصل.</span><span class="t-en">Official information, photos and contact routes.</span></p></div><div class="hp-card"><h3><span class="t-ar">شركات موثقة</span><span class="t-en">Verified companies</span></h3><p><span class="t-ar">شارة للشركات اللي هويتها مؤكدة.</span><span class="t-en">A badge for companies whose identity is confirmed.</span></p></div></div><a class="hp-sec-cta" href="#companies"><span class="t-ar">تصفح الشركات →</span><span class="t-en">Browse companies →</span></a></div></div></section>
+<section class="hp-sec alt rev" id="hp-jobs"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-jobs.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h2><p><span class="t-ar">وظائف فارما على لوحة وظائف فارماندي نفسها.</span><span class="t-en">Pharma careers on Pharmandi&#x27;s own job board.</span></p><div class="hp-cards"><div class="hp-card"><h3><span class="t-ar">وظائف إنتاج</span><span class="t-en">Production roles</span></h3><p><span class="t-ar">مشغلين ومشرفين ومديري إنتاج.</span><span class="t-en">Operators, supervisors and production managers.</span></p></div><div class="hp-card"><h3><span class="t-ar">وظائف جودة</span><span class="t-en">Quality roles</span></h3><p><span class="t-ar">محللي QC ومتخصصي QA وفاليديشن.</span><span class="t-en">QC analysts, QA specialists and validation.</span></p></div><div class="hp-card"><h3><span class="t-ar">وظائف هندسة</span><span class="t-en">Engineering roles</span></h3><p><span class="t-ar">مهندسي صيانة ومرافق ومشروعات.</span><span class="t-en">Maintenance, utilities and project engineers.</span></p></div></div><a class="hp-sec-cta" href="#jobs"><span class="t-ar">تصفح الوظائف →</span><span class="t-en">Browse jobs →</span></a></div></div></section>
+<section class="hp-sec" id="hp-apis"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-apis.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></h2><p><span class="t-ar">مواد فعالة من موردين موثقين. اطلب عرض سعر لمعرفة السعر.</span><span class="t-en">Active pharmaceutical ingredients from verified suppliers. Request a quote for pricing.</span></p><div class="hp-cards"><div class="hp-card"><h3><span class="t-ar">ابحث بالاسم</span><span class="t-en">Search by name</span></h3><p><span class="t-ar">لاقي المادة الفعالة اللي تركيبتك محتاجاها.</span><span class="t-en">Find the API your formulation needs.</span></p></div><div class="hp-card"><h3><span class="t-ar">ابحث برقم CAS</span><span class="t-en">Search by CAS</span></h3><p><span class="t-ar">طابق المادة بالظبط برقم CAS.</span><span class="t-en">Match the exact substance by CAS number.</span></p></div><div class="hp-card"><h3><span class="t-ar">الشهادات</span><span class="t-en">Certificates</span></h3><p><span class="t-ar">راجع شهادات المورد قبل ما تستفسر.</span><span class="t-en">Check supplier certificates before you enquire.</span></p></div></div><a class="hp-sec-cta" href="#apis"><span class="t-ar">اطلب عرض سعر →</span><span class="t-en">Request a quote →</span></a></div></div></section>
+<section class="hp-sec alt rev" id="hp-cvs"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-cvs.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h2><p><span class="t-ar">كفاءات فارما تقدر الشركات تكتشفها وقت التوظيف.</span><span class="t-en">Pharma talent that companies can discover when they are hiring.</span></p><div class="hp-cards"><div class="hp-card"><h3><span class="t-ar">صيادلة</span><span class="t-en">Pharmacists</span></h3><p><span class="t-ar">ملفات إنتاج وجودة ورقابة وتسجيل.</span><span class="t-en">Production, QA, QC and regulatory profiles.</span></p></div><div class="hp-card"><h3><span class="t-ar">مهندسون</span><span class="t-en">Engineers</span></h3><p><span class="t-ar">خبرة صيانة وهندسة.</span><span class="t-en">Maintenance and engineering experience.</span></p></div><div class="hp-card"><h3><span class="t-ar">متخصصون</span><span class="t-en">Specialists</span></h3><p><span class="t-ar">فاليديشن وميكروبيولوجي وسلاسل إمداد.</span><span class="t-en">Validation, microbiology and supply chain.</span></p></div></div><a class="hp-sec-cta" href="#cvs"><span class="t-ar">تصفح السير الذاتية →</span><span class="t-en">Browse CVs →</span></a></div></div></section>
+</div></div>
+<!-- FEATURED MACHINES -->
+  <section id="featured" hidden style="display:none">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -10757,6 +10893,61 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
 <script data-keep>/* 18 Dec 2026, finding F: if one script file fails to load, the page says so instead of half working in silence. */
 (function(){function say(){var n=document.getElementById('pm-notice');if(!n)return;n.textContent=(document.documentElement.lang==='en'?'Part of the page did not load. Reload to try again.':'لم يُحمَّل جزء من الصفحة. حدّث الصفحة.');n.hidden=false;}
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')say();},true);})();
+</script>
+<script>
+/* Homepage redesign (25 Dec 2026): the capsule header on the home view, the section select in the
+   reader's language, and the hero search running the site's own search. Nothing else is touched. */
+(function(){
+  var NAV_HOME = true;
+  function lang(){ return (document.documentElement.getAttribute('lang')||'ar')==='en' ? 'en' : 'ar'; }
+  function paintOptions(){
+    var sel=document.getElementById('hp-sec'); if(!sel) return;
+    var L=lang();
+    [].forEach.call(sel.options, function(o){
+      var t=o.getAttribute(L==='en'?'data-en':'data-ar'); if(t) o.textContent=t;
+    });
+  }
+  function moveNav(){
+    var nav=document.getElementById('mainnav'), bar=document.querySelector('header.top .topbar');
+    if(!nav||!bar) return;
+    var home=document.documentElement.classList.contains('hp-home');
+    if(home && nav.parentElement!==bar){ bar.appendChild(nav); }
+    else if(!home && nav.parentElement===bar){ var hdr=document.querySelector('header.top'); var wrap=hdr.querySelector('.wrap'); wrap.parentNode.insertBefore(nav, wrap.nextSibling); }
+  }
+  function route(){
+    var v=(location.hash||'#home').replace('#','').split('?')[0] || 'home';
+    var isHome = (v==='home' || v==='top' || v==='');
+    document.documentElement.classList.toggle('hp-home', isHome);
+    moveNav();
+    paintOptions();
+  }
+  window.addEventListener('hashchange', route);
+  document.addEventListener('DOMContentLoaded', function(){
+    route();
+    var form=document.getElementById('hp-search');
+    if(form){
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var q=document.getElementById('hp-q'), sec=document.getElementById('hp-sec');
+        var box=document.getElementById('search'), btn=document.getElementById('search-btn');
+        if(!box||!btn) return;
+        var target='#'+((sec&&sec.value)||'marketplace');
+        if(location.hash!==target){ location.hash=target; }
+        box.value=(q&&q.value)||'';
+        setTimeout(function(){ try{ if(typeof doSearch==='function'){ doSearch(); } else { btn.click(); } }catch(err){} }, 60);
+      });
+    }
+    var reg=document.getElementById('hp-register');
+    if(reg) reg.setAttribute('href','#claimpage');
+    var lsw=document.querySelectorAll('.langsw [data-lang], #lang-dd [data-lang], [data-lang]');
+    [].forEach.call(lsw, function(b){ b.addEventListener('click', function(){ setTimeout(paintOptions, 60); }); });
+  });
+  // the site repaints its own language from its own control; keep the select in step with it
+  var mo=new MutationObserver(function(){ paintOptions(); });
+  document.addEventListener('DOMContentLoaded', function(){ mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); });
+  setTimeout(route, 400);
+})();
+
 </script>
 </body>
 
