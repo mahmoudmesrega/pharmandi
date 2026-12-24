@@ -43,6 +43,24 @@ jobs:
       # "Not a valid object name origin/gh-pages" instead of comparing anything.
       - name: Fetch the served branch
         run: git fetch origin gh-pages:refs/remotes/origin/gh-pages
+      # 24 Dec 2026, the owner's instruction: this job compared a build against origin/gh-pages, which
+      # by definition lags on any commit that has not been deployed yet - so it was red on every commit
+      # that needed deploying and could never be green for one. That made it a lock, not a check. The
+      # comparison now runs only when the served branch claims to serve this commit: release/live-source
+      # is moved to the deployed source by scripts/deploy-gh-pages.sh on every deploy. A commit that is
+      # ahead of it has not been deployed, so there is nothing to compare and the job says so. After a
+      # deploy the check still runs, and still fails if what is served differs from what main builds.
+      - name: Decide whether this commit is the served one
+        id: served
+        run: |
+          if git fetch origin release/live-source:refs/remotes/origin/release/live-source 2>/dev/null \
+             && git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/release/live-source; then
+            echo "check=yes" >> "$GITHUB_OUTPUT"
+            echo "release/live-source holds this commit: the served page must be its build, comparing."
+          else
+            echo "check=no" >> "$GITHUB_OUTPUT"
+            echo "This commit is ahead of release/live-source, so nothing has been deployed from it yet: skipping the comparison."
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -56,6 +74,7 @@ jobs:
       # to change the page before it is deployed. On main it blocks: main must build exactly what is
       # served.
       - name: Build site/ and compare with what is served
+        if: steps.served.outputs.check == 'yes'
         run: node scripts/check-build-parity.mjs ${{ github.event_name == 'pull_request' && '--report-only' || '' }}
 
   rules:
