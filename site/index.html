@@ -1593,6 +1593,9 @@ try{ if(/\/index\.html$/.test(location.pathname)){ history.replaceState(null,'',
 #co-static .co-filter input,#co-static .co-filter select{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #dbe1ee;border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
 #co-static .co-filter select{max-width:340px}
 #co-static .co-count{margin:0;font-size:12.6px;color:var(--ink-3);flex:0 0 100%}
+/* 24 Dec 2026: the type chip on a company card. Same five words and the same colours as the chip on
+   the company page; only its size is the card's, because the card foot is 11px. */
+#co-static .cocard .chip.role{display:inline-flex;align-items:center;border:1px solid #dfe0f4;background:#f2f3fb;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600;color:#3d3f8f;white-space:nowrap;margin-inline-end:auto}
 #co-static .cocard[hidden]{display:none}
 /* 17 Dec 2026: alignment is set here once, from the page language, on every element in the card
    that can hold text. Nothing inside a card carries an inline text-align any more (133 cards used
@@ -2191,6 +2194,10 @@ html[lang="en"] #co-static .t-ar{display:none}
   <div class="co-f">
     <label for="co-country"><span class="t-ar">الدولة</span><span class="t-en">Country</span></label>
     <select id="co-country"></select>
+  </div>
+  <div class="co-f">
+    <label for="co-role"><span class="t-ar">النشاط</span><span class="t-en">Activity</span></label>
+    <select id="co-role"></select>
   </div>
   <p class="co-count" id="co-found" aria-live="polite"></p>
 </div>
@@ -10217,7 +10224,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
      so typing never fetches the directory again. */
   (function(){
     var grid=document.querySelector('#co-static .cogrid'); if(!grid) return;
-    var q=document.getElementById('co-q'), sel=document.getElementById('co-country'), count=document.getElementById('co-found');
+    var q=document.getElementById('co-q'), sel=document.getElementById('co-country'), rsel=document.getElementById('co-role'), count=document.getElementById('co-found');
     if(!q||!sel) return;
     var cards=[].slice.call(grid.querySelectorAll('.cocard'));
     function txt(e){ return e?String(e.textContent||'').trim():''; }
@@ -10227,10 +10234,18 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       function name(t){ var p=String(t||'').split(/[،,]/); return p.length>1?p[p.length-1].trim():String(t||'').trim(); }
       return {code:code||'', ar:name(ar)||code, en:name(en)||code};
     }
+    /* 24 Dec 2026: the card now carries what the record's roles say, so the filter can read the same
+       word the reader sees on the card instead of a second copy of the data. */
+    function roleOf(c){
+      var chip=c.querySelector('.chip.role'); if(!chip) return null;
+      var key=chip.getAttribute('data-role')||'';
+      var ar=txt(chip.querySelector('.t-ar')), en=txt(chip.querySelector('.t-en'));
+      return key?{key:key, ar:ar||key, en:en||key}:null;
+    }
     var meta=cards.map(function(c,i){
       var nm=txt(c.querySelector('.nm')), en=txt(c.querySelector('.en'));
       return {el:c, i:i, name:[c.getAttribute('data-coname')||'', nm, en].join(' ').toLowerCase(),
-              co:country(c)};
+              co:country(c), role:roleOf(c)};
     });
     /* Egypt is the default, not a filter: the list opens with Egypt first and the rest after it. */
     meta.sort(function(a,b){
@@ -10240,7 +10255,30 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     meta.forEach(function(m){ grid.appendChild(m.el); });
     var byCode={};
     meta.forEach(function(m){ var k=m.co.code||'zz'; (byCode[k]=byCode[k]||{n:0,ar:m.co.ar,en:m.co.en}).n++; });
+    var byRole={};
+    meta.forEach(function(m){ if(!m.role) return; var k=m.role.key; (byRole[k]=byRole[k]||{n:0,ar:m.role.ar,en:m.role.en}).n++; });
+    /* the order the five words are listed in: the makers first, then the machine brands, then the
+       distributors, which is also the order the record vocabulary is written in */
+    var ROLE_ORDER=['manufacturer','API manufacturer','API supplier','equipment brand','distributor / service provider'];
     function lang(){ return (document.documentElement.getAttribute('lang')||'ar')==='en'?'en':'ar'; }
+    function paintRoles(){
+      if(!rsel) return;
+      var keep=rsel.value||'';
+      var L=lang();
+      var keys=Object.keys(byRole).sort(function(a,b){
+        var ia=ROLE_ORDER.indexOf(a), ib=ROLE_ORDER.indexOf(b);
+        if(ia<0) ia=99; if(ib<0) ib=99;
+        if(ia!==ib) return ia-ib;
+        return (L==='en'?byRole[a].en:byRole[a].ar).localeCompare(L==='en'?byRole[b].en:byRole[b].ar,'ar');
+      });
+      var all=L==='en'?'All':'الكل';
+      rsel.innerHTML='<option value="">'+all+' ('+cards.length+')</option>'+
+        keys.map(function(k){
+          var nm=(L==='en'?byRole[k].en:byRole[k].ar);
+          return '<option value="'+k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'">'+nm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' ('+byRole[k].n+')</option>';
+        }).join('');
+      rsel.value=keep;
+    }
     function paintCountries(){
       var keep=sel.value||'';
       var L=lang();
@@ -10258,9 +10296,9 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       sel.value=keep;
     }
     function apply(){
-      var term=(q.value||'').trim().toLowerCase(), cc=sel.value||'', shown=0;
+      var term=(q.value||'').trim().toLowerCase(), cc=sel.value||'', rc=(rsel&&rsel.value)||'', shown=0;
       meta.forEach(function(m){
-        var ok=(!cc||m.co.code===cc)&&(!term||m.name.indexOf(term)>-1);
+        var ok=(!cc||m.co.code===cc)&&(!rc||(m.role&&m.role.key===rc))&&(!term||m.name.indexOf(term)>-1);
         m.el.hidden=!ok; if(ok) shown++;
       });
       var L=lang();
@@ -10270,7 +10308,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     q.addEventListener('input', apply);
     sel.addEventListener('change', apply);
     [].slice.call(document.querySelectorAll('.langsw [data-lang]')).forEach(function(b){
-      b.addEventListener('click', function(){ setTimeout(function(){ paintCountries(); apply(); fixClaimLinks(); }, 30); });
+      b.addEventListener('click', function(){ setTimeout(function(){ paintCountries(); paintRoles(); apply(); fixClaimLinks(); }, 30); });
     });
     /* 16 Dec 2026: the card link used to drop ?lang=, so a reader on the Arabic page landed on the
        English claim page. The href carries the language the page is in now. */
@@ -10305,8 +10343,8 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     /* PH-80 (18 Dec 2026): a search result for a company clears this filter first, or the card it
        points at can be hidden by a term the reader typed earlier. One hook, no second copy of the
        filter's own state. */
-    window.pmCoReset=function(){ q.value=''; sel.value=''; apply(); };
-    paintCountries(); apply(); fixClaimLinks();
+    window.pmCoReset=function(){ q.value=''; sel.value=''; if(rsel) rsel.value=''; apply(); };
+    paintCountries(); paintRoles(); apply(); fixClaimLinks();
     setTimeout(pruneBlankLogos, 900);
   })();
   </script>
