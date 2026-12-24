@@ -56,15 +56,20 @@ export function renderCards(root) {
     let out = card;
     const nameEn = (rec.name_en || '').trim();
     const nameAr = (rec.name_ar || rec.name_en || '').trim();
+    /* 24 Dec 2026: a record whose English name is empty is one whose source lists it in Arabic only -
+       the NFSA roster rows for the Egyptian supplement plants, for instance. The English slot then
+       carries the Arabic name rather than nothing: an empty heading reads as a broken card, and an
+       Arabic name printed there is a fact, not an invented English one. */
+    const nameEnOut = nameEn || nameAr;
     const lineEn = (rec.one_line_en || '').trim();
     const lineAr = (rec.one_line_ar || rec.one_line_en || '').trim();
 
     // the two names in the heading
     out = out.replace(/(<span class="nm t-ar">)[\s\S]*?(<\/span>)/, '$1' + esc(nameAr) + '$2');
-    out = out.replace(/(<span class="nm t-en">)[\s\S]*?(<\/span>)/, '$1' + esc(nameEn) + '$2');
+    out = out.replace(/(<span class="nm t-en">)[\s\S]*?(<\/span>)/, '$1' + esc(nameEnOut) + '$2');
     // the other-language line under the name: .t-ar there holds the English name, .t-en the Arabic one
     out = out.replace(/(<div class="en en-ar-page">)([\s\S]*?)(<\/div>)/, (m0, open, inner, close) =>
-      open + '<span class="t-ar">' + esc(nameEn) + '</span><span class="t-en">' + esc(nameAr) + '</span>' + close);
+      open + '<span class="t-ar">' + esc(nameEnOut) + '</span><span class="t-en">' + esc(nameAr) + '</span>' + close);
 
     // the description, in both languages; a record with no line leaves the card without one
     const hasAr = /<p class="t-ar"/.test(out), hasEn = /<p class="t-en"/.test(out);
