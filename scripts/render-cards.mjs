@@ -134,6 +134,10 @@ export function renderCards(root) {
     if (site) {
       out = out.replace(/data-cosite="[^"]*"/, 'data-cosite="' + esc(site) + '"');
       out = out.replace(/(<div class="site">[\s\S]*?<a href=")[^"]*(")/, '$1' + esc(site) + '$2');
+      /* 24 Dec 2026: the card's site row names the domain beside the link, as it did before the grid
+         rebuild; the span was left empty, so 67 cards read "official site ·" with nothing after it. */
+      const host = (() => { try { return new URL(site).hostname.replace(/^www\./, ''); } catch (e) { return ''; } })();
+      if (host) out = out.replace(/(<span class="dom"[^>]*>)([\s\S]*?)(<\/span>)/, (m0, a, b, c) => a + esc(host) + c);
       out = out.replace(/(<div class="site">[\s\S]*?<a [^>]*>[\s\S]*?<\/a>)/, (seg) =>
         seg.includes(site) ? seg : seg);
     }
