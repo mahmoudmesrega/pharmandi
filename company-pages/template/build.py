@@ -483,6 +483,14 @@ header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0
 header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
 body{padding-top:56px}
 html{scroll-padding-top:56px}
+@media (min-width:761px){
+  header.top .topbar{display:contents}
+  header.top .wordmark{order:1}
+  header.top .searchbox{display:none}
+  header.top nav.main{order:2;margin-inline:auto;padding:0;background:transparent;border:0;display:flex;gap:17px;font-size:14.5px}
+  header.top .top-actions{order:3;display:flex;align-items:center;gap:10px;margin-inline-start:0}
+  header.top .burger{display:none}
+}
 """
 CSS = CSS + HOME_HEADER_CSS
 
