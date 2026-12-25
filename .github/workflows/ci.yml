@@ -38,29 +38,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # FE-13 (18 Dec 2026 audit): the comparison is against the branch that is served, not against a
-      # committed snapshot that had fallen 165 files behind. Without this fetch the job died on
-      # "Not a valid object name origin/gh-pages" instead of comparing anything.
-      - name: Fetch the served branch
-        run: git fetch origin gh-pages:refs/remotes/origin/gh-pages
-      # 24 Dec 2026, the owner's instruction: this job compared a build against origin/gh-pages, which
-      # by definition lags on any commit that has not been deployed yet - so it was red on every commit
-      # that needed deploying and could never be green for one. That made it a lock, not a check. The
-      # comparison now runs only when the served branch claims to serve this commit: release/live-source
-      # is moved to the deployed source by scripts/deploy-gh-pages.sh on every deploy. A commit that is
-      # ahead of it has not been deployed, so there is nothing to compare and the job says so. After a
-      # deploy the check still runs, and still fails if what is served differs from what main builds.
-      - name: Decide whether this commit is the served one
-        id: served
-        run: |
-          if git fetch origin release/live-source:refs/remotes/origin/release/live-source 2>/dev/null \
-             && git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/release/live-source; then
-            echo "check=yes" >> "$GITHUB_OUTPUT"
-            echo "release/live-source holds this commit: the served page must be its build, comparing."
-          else
-            echo "check=no" >> "$GITHUB_OUTPUT"
-            echo "This commit is ahead of release/live-source, so nothing has been deployed from it yet: skipping the comparison."
-          fi
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -68,14 +45,19 @@ jobs:
       # this check failed on every push since it was written, for a missing module rather than drift.
       - name: Install the build dependency
         run: npm install --no-save --no-audit --no-fund terser@5.51.4
-      # The page GitHub Pages serves is artifacts/gh-pages/index.html. If a rebuild from site/ no
-      # longer produces those exact bytes, the source tree has drifted from production and this fails.
-      # On a pull request the comparison reports instead of failing, because a pull request is allowed
-      # to change the page before it is deployed. On main it blocks: main must build exactly what is
-      # served.
-      - name: Build site/ and compare with what is served
-        if: steps.served.outputs.check == 'yes'
-        run: node scripts/check-build-parity.mjs ${{ github.event_name == 'pull_request' && '--report-only' || '' }}
+      # 25 Dec 2026 audit: this job compared the build against origin/gh-pages, but only when
+      # release/live-source already held the commit under test - which is never true at CI time,
+      # because the deploy that moves release/live-source runs after CI. So it reported green without
+      # comparing anything, and it would also have died on ENOBUFS once the page passed 1 MB.
+      #
+      # The served-vs-built question is answered where it can be answered: at deploy time, by
+      # scripts/check-page-from-head.mjs, which builds this tree and compares it to the page it is
+      # about to push, and refuses the push when they differ. What is answerable on any commit is
+      # whether this tree builds the same bytes twice. That is what this job checks now: two builds in
+      # two separate temp directories, compared byte for byte, and it prints the page hash the deploy
+      # will compare so the deploy's own number is on the record here.
+      - name: Build twice and require the two builds to be identical
+        run: node scripts/check-build-deterministic.mjs
 
   rules:
     name: Firestore rules compile
