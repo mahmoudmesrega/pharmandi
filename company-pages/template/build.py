@@ -472,6 +472,17 @@ nav.main{margin-inline-start:0}
    header to the pixel rather than with the narrower company-page column below it. */
 header.top .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
 header.top{line-height:1.55}
+/* 25 Dec 2026, his word: the bar takes the whole page and is the same on every page of the site.
+   The company profiles carry the same full-width slim bar as the main site, fixed at the top. */
+header.top{position:fixed;top:0;inset-inline:0;z-index:80;height:56px;background:#fff;border-bottom:1px solid rgba(10,30,60,.10);box-shadow:none}
+header.top .wrap{max-width:none;width:100%;margin:0;padding:0 28px;height:56px;display:flex;align-items:center;gap:24px}
+header.top .topbar{height:56px;padding:0}
+header.top .wordmark .wm-mark{height:28px;width:auto}
+header.top .wordmark{font-size:1.12rem}
+header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
+body{padding-top:56px}
+html{scroll-padding-top:56px}
 """
 CSS = CSS + HOME_HEADER_CSS
 

@@ -2014,37 +2014,37 @@ html[lang="ar"] .hp-root .hp-sub{line-height:1.8}
 .hp-root .page-sec{padding:64px 0}
 .hp-root .sec-cta{text-decoration:none}
 /* the header becomes the floating capsule on the home view only */
-html.hp-home header.top{background:transparent;box-shadow:none;border:0;position:absolute;top:0;inset-inline:0;z-index:40}
-html.hp-home header.top .wrap{width:94%;max-width:1240px;margin:22px auto 0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-radius:999px;padding:10px 14px 10px 22px;display:flex;align-items:center;gap:22px;box-shadow:0 12px 40px rgba(10,30,60,.25);border:0}
-[dir=rtl] html.hp-home header.top .wrap{padding:10px 22px 10px 14px}
-html.hp-home header.top .topbar{display:flex;align-items:center;gap:22px;width:100%;background:transparent;border:0;box-shadow:none;padding:0}
-html.hp-home header.top .topbar .wordmark{order:1}
-html.hp-home header.top nav.main{order:2;display:flex;gap:17px;margin-inline:auto;font-size:14.5px;font-weight:600;white-space:nowrap;background:transparent;border:0;box-shadow:none;padding:0}
-html.hp-home header.top nav.main a{color:var(--ink-2);padding:0;border:0}
-html.hp-home header.top nav.main a:hover,html.hp-home header.top nav.main a.on{color:var(--teal-deep);background:transparent}
+html header.top{background:transparent;box-shadow:none;border:0;position:absolute;top:0;inset-inline:0;z-index:40}
+html header.top .wrap{width:94%;max-width:1240px;margin:22px auto 0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-radius:999px;padding:10px 14px 10px 22px;display:flex;align-items:center;gap:22px;box-shadow:0 12px 40px rgba(10,30,60,.25);border:0}
+[dir=rtl] html header.top .wrap{padding:10px 22px 10px 14px}
+html header.top .topbar{display:flex;align-items:center;gap:22px;width:100%;background:transparent;border:0;box-shadow:none;padding:0}
+html header.top .topbar .wordmark{order:1}
+html header.top nav.main{order:2;display:flex;gap:17px;margin-inline:auto;font-size:14.5px;font-weight:600;white-space:nowrap;background:transparent;border:0;box-shadow:none;padding:0}
+html header.top nav.main a{color:var(--ink-2);padding:0;border:0}
+html header.top nav.main a:hover,html header.top nav.main a.on{color:var(--teal-deep);background:transparent}
 /* the approved navigation is the eight sections; the logo is the way home */
-html.hp-home header.top nav.main a[href="#home"]{display:none}
-html.hp-home header.top .top-actions{order:3;display:flex;align-items:center;gap:10px}
-html.hp-home header.top .searchbox{order:0;display:none}
-html.hp-home header.top .burger{display:none}
+html header.top nav.main a[href="#home"]{display:none}
+html header.top .top-actions{order:3;display:flex;align-items:center;gap:10px}
+html header.top .searchbox{order:0;display:none}
+html header.top .burger{display:none}
 /* the capsule is a white surface, so the wordmark takes the treatment the site already uses on
    white (ink letters, brand-navy "ndi") and the navy mark file the footer uses. The mark is never
    redrawn: extra.js swaps the header image to mark-gear-p-navy.png while the capsule is on screen
    and puts the light one back on every other view. */
-html.hp-home header.top .wordmark{color:var(--ink)}
-html.hp-home header.top .wordmark .wm{color:var(--ink)}
-html.hp-home header.top .wordmark .wm span{color:var(--teal)}
-html.hp-home header.top .wordmark .wm-mark{height:38px;width:auto}
+html header.top .wordmark{color:var(--ink)}
+html header.top .wordmark .wm{color:var(--ink)}
+html header.top .wordmark .wm span{color:var(--teal)}
+html header.top .wordmark .wm-mark{height:38px;width:auto}
 /* controls that are white for the navy header are unreadable on the capsule: same ink, same shape */
-html.hp-home header.top .comp-dd-btn{color:var(--ink);border-color:var(--line);background:#fff}
-html.hp-home header.top .comp-dd-btn .arr{color:var(--ink-2)}
-html.hp-home header.top .bell,html.hp-home header.top .cart-btn{color:var(--ink);border-color:var(--line)}
-html.hp-home header.top .burger{color:var(--ink);border-color:var(--line)}
-html.hp-home header.top .avatar-chip .dot{border-color:var(--line)}
+html header.top .comp-dd-btn{color:var(--ink);border-color:var(--line);background:#fff}
+html header.top .comp-dd-btn .arr{color:var(--ink-2)}
+html header.top .bell,html header.top .cart-btn{color:var(--ink);border-color:var(--line)}
+html header.top .burger{color:var(--ink);border-color:var(--line)}
+html header.top .avatar-chip .dot{border-color:var(--line)}
 /* Subscriptions in the account menu, as an address the site's own plans gate already governs */
 .acct-menu a.acct-sub{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;border-radius:9px;padding:10px 12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start;text-decoration:none}
 .acct-menu a.acct-sub:hover{background:var(--teal-soft)}
-html.hp-home header.top #signin-btn{background:#2c3190;color:#fff;border-radius:999px;padding:12px 24px;font-weight:700;border:0}
+html header.top #signin-btn{background:#2c3190;color:#fff;border-radius:999px;padding:12px 24px;font-weight:700;border:0}
 html.hp-home main#top{padding-top:0}
 /* the approved hero runs edge to edge; every block inside keeps its own 94% / 1240 column */
 /* 25 Dec 2026: .wrap caps at 1440px, so on any screen wider than 1440 the hero stopped 80 or 240 px
@@ -2053,23 +2053,23 @@ html.hp-home main#top{padding-top:0}
 html.hp-home #home.wrap{padding-inline:0;max-width:none;width:100%}
 html.hp-home .skip-link{position:absolute}
 @media (max-width:1100px){
-  html.hp-home header.top nav.main{gap:11px;font-size:13px}
+  html header.top nav.main{gap:11px;font-size:13px}
 }
 @media (max-width:760px){
   /* one row on a phone: the logo at the start, then the burger, the language and the account button,
      all inside the capsule. The preview shows a logo, a search icon and the blue button; the burger
      stays because it is the only way to the sections on a phone, and the search sits in the hero. */
-  html.hp-home header.top .wrap{margin-top:12px;padding:7px 10px;gap:8px;border-radius:999px}
-  html.hp-home header.top .topbar{flex-wrap:nowrap;gap:8px}
-  html.hp-home header.top nav.main{display:none}
-  html.hp-home header.top .wordmark{order:1;font-size:1.12rem;margin-inline-end:auto}
-  html.hp-home header.top .wordmark .wm-mark{height:28px}
-  html.hp-home header.top .top-actions{order:2;gap:6px;flex:0 0 auto}
-  html.hp-home header.top .burger{order:3;display:inline-flex;width:38px;height:38px;min-height:0;padding:0;align-items:center;justify-content:center;border-radius:50%}
-  html.hp-home header.top #lang-dd .comp-dd-btn{min-width:0;padding:9px 10px;gap:6px}
-  html.hp-home header.top #lang-dd .lbl span,html.hp-home header.top #lang-dd .arr{display:none}
-  html.hp-home header.top #signin-btn{padding:9px 14px;font-size:14px;min-height:0;flex:0 0 auto;white-space:nowrap;gap:6px}
-  html.hp-home header.top .avatar-chip .dot{width:32px;height:32px}
+  html header.top .wrap{margin-top:12px;padding:7px 10px;gap:8px;border-radius:999px}
+  html header.top .topbar{flex-wrap:nowrap;gap:8px}
+  html header.top nav.main{display:none}
+  html header.top .wordmark{order:1;font-size:1.12rem;margin-inline-end:auto}
+  html header.top .wordmark .wm-mark{height:28px}
+  html header.top .top-actions{order:2;gap:6px;flex:0 0 auto}
+  html header.top .burger{order:3;display:inline-flex;width:38px;height:38px;min-height:0;padding:0;align-items:center;justify-content:center;border-radius:50%}
+  html header.top #lang-dd .comp-dd-btn{min-width:0;padding:9px 10px;gap:6px}
+  html header.top #lang-dd .lbl span,html header.top #lang-dd .arr{display:none}
+  html header.top #signin-btn{padding:9px 14px;font-size:14px;min-height:0;flex:0 0 auto;white-space:nowrap;gap:6px}
+  html header.top .avatar-chip .dot{width:32px;height:32px}
   html.hp-home .hp-hero{padding-top:76px}
 }
 
@@ -2079,18 +2079,20 @@ html.hp-home .skip-link{position:absolute}
      neither one the default: ?hdr=1 a solid white bar fixed at the top with the hero starting below
      it, ?hdr=2 a bar that sits transparent over the hero photo and turns solid white once the hero
      has gone by. Everything else on the page is untouched by both. */
-  html.hp-home.hdr-solid header.top,html.hp-home.hdr-fade header.top{position:fixed;top:0;inset-inline:0;z-index:80;border:0;background:#fff;box-shadow:0 1px 0 rgba(10,30,60,.10)}
+  html.hdr-solid header.top,html.hp-home.hdr-fade header.top{position:fixed;top:0;inset-inline:0;z-index:80;border:0;background:#fff;box-shadow:0 1px 0 rgba(10,30,60,.10)}
   /* 25 Dec 2026, his word: the bar read heavy. A thin strip: 56px tall, tighter padding, a smaller
      mark and smaller controls, in both languages. */
-  html.hp-home.hdr-solid header.top .wrap,html.hp-home.hdr-fade header.top .wrap{width:100%;max-width:none;margin:0;padding:0 28px;height:56px;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;border:0;display:flex;align-items:center;gap:24px}
-  html.hp-home.hdr-solid header.top .topbar,html.hp-home.hdr-fade header.top .topbar{height:56px;padding:0}
-  html.hp-home.hdr-solid header.top .wordmark .wm-mark,html.hp-home.hdr-fade header.top .wordmark .wm-mark{height:28px;width:auto}
-  html.hp-home.hdr-solid header.top .wordmark,html.hp-home.hdr-fade header.top .wordmark{font-size:1.12rem}
-  html.hp-home.hdr-solid header.top #lang-dd .comp-dd-btn,html.hp-home.hdr-fade header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px}
-  html.hp-home.hdr-solid header.top #signin-btn,html.hp-home.hdr-fade header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
-  html.hp-home.hdr-solid header.top .topbar,html.hp-home.hdr-fade header.top .topbar{padding:0}
-  html.hp-home.hdr-solid body{padding-top:56px}
-  html.hp-home.hdr-solid header.top nav.main a[href="#home"],html.hp-home.hdr-fade header.top nav.main a[href="#home"]{display:none}
+  html.hdr-solid header.top .wrap,html.hp-home.hdr-fade header.top .wrap{width:100%;max-width:none;margin:0;padding:0 28px;height:56px;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;border:0;display:flex;align-items:center;gap:24px}
+  html.hdr-solid header.top .topbar,html.hp-home.hdr-fade header.top .topbar{height:56px;padding:0}
+  html.hdr-solid header.top .wordmark .wm-mark,html.hp-home.hdr-fade header.top .wordmark .wm-mark{height:28px;width:auto}
+  html.hdr-solid header.top .wordmark,html.hp-home.hdr-fade header.top .wordmark{font-size:1.12rem}
+  html.hdr-solid header.top #lang-dd .comp-dd-btn,html.hp-home.hdr-fade header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px}
+  html.hdr-solid header.top #signin-btn,html.hp-home.hdr-fade header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
+  html.hdr-solid header.top .topbar,html.hp-home.hdr-fade header.top .topbar{padding:0}
+  html.hdr-solid body{padding-top:56px}
+  /* 25 Dec 2026: the bar is fixed, so a hash target must stop clear of it instead of under it. */
+  html.hdr-solid{scroll-padding-top:56px}
+  html.hdr-solid header.top nav.main a[href="#home"],html.hp-home.hdr-fade header.top nav.main a[href="#home"]{display:none}
   /* variant 2, before the hero has gone by: white wordmark, white menu, a light globe, over the photo */
   html.hp-home.hdr-fade header.top{background:transparent;box-shadow:none;transition:background .25s ease,box-shadow .25s ease}
   html.hp-home.hdr-fade:not(.hdr-scrolled) header.top .wordmark,html.hp-home.hdr-fade:not(.hdr-scrolled) header.top .wordmark .wm,html.hp-home.hdr-fade:not(.hdr-scrolled) header.top .wordmark .wm span{color:#fff}
