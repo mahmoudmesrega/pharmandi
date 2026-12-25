@@ -2101,17 +2101,26 @@ html.hp-home .skip-link{position:absolute}
      scrolling sideways with a round arrow at the edge. Our own photos and our own words from the
      strip he had me remove - nothing invented, and the heading is left out rather than written. */
   .hp-cards-row{padding:54px 0 6px}
-  .hp-cards-in{position:relative;max-width:1240px;margin:0 auto;padding:0 24px}
-  .hp-cards-scroll{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;padding:6px 56px 16px 2px;scrollbar-width:thin}
-  .hp-cc{flex:0 0 calc((100% - 72px)/5);min-width:210px;background:#fff;border:1px solid #e4e9f3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(10,30,60,.07)}
+  /* 25 Dec 2026, his word: the card row had a white gutter down each side and he does not want it.
+     The row now runs edge to edge like the hero, and the cards keep the size he approved. */
+  .hp-cards-in{position:relative;max-width:none;margin:0;padding:0}
+  /* 25 Dec 2026, his word: the bar under the row is not wanted. The row still scrolls - with the wheel,
+     a trackpad, a finger, the arrow at its edge and the keyboard once it has focus - but it draws no
+     scrollbar of its own. */
+  .hp-cards-scroll{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;padding:6px 0 16px 0;scrollbar-width:none;-ms-overflow-style:none}
+  .hp-cards-scroll::-webkit-scrollbar{display:none;width:0;height:0}
+  .hp-cards-scroll:focus-visible{outline:2px solid #2c3190;outline-offset:4px}
+  .hp-cc{flex:0 0 224px;min-width:210px;background:#fff;border:1px solid #e4e9f3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(10,30,60,.07)}
   .hp-cc img{width:100%;height:148px;object-fit:cover;display:block}
   .hp-cc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
   .hp-cc h3{font-size:17px;font-weight:700;color:#212263;margin:0}
   .hp-cc p{font-size:13.5px;color:#66748e;margin:0;line-height:1.45}
-  .hp-cc-go{margin-top:auto;color:#2c3190;font-weight:700;font-size:15px}
+  /* 25 Dec 2026, his word: the arrow on each card was too small. Same arrow, drawn wider and heavier. */
+  .hp-cc-go{margin-top:auto;color:#2c3190;display:block;line-height:0}
+  .hp-cc-go svg{display:block;width:34px;height:12px}
   .hp-cc.primary{border:2px solid #2c3190}
   .hp-cc.primary h3{font-weight:800}
-  .hp-cc-next{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:1px solid #dfe5f0;background:#fff;color:#212263;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(10,30,60,.14);display:none}
+  .hp-cc-next{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:1px solid #dfe5f0;background:#fff;color:#212263;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(10,30,60,.14);display:none}
   .hp-cc-next.on{display:block}
 </style>
 </head>
@@ -2202,7 +2211,7 @@ html.hp-home .skip-link{position:absolute}
     </div>
   </div>
 </section>
-<section class="hp-cards-row" aria-label="Sections"><div class="hp-cards-in"><div class="hp-cards-scroll" id="hp-cards-scroll"><a class="hp-cc primary" href="#marketplace"><img src="assets/home/tile-marketplace.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h3><p><span class="t-ar">ماكينات جديدة ومستعملة</span><span class="t-en">New &amp; used machines</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#production"><img src="assets/home/tile-production.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h3><p><span class="t-ar">خطوط ومعدات</span><span class="t-en">Lines &amp; equipment</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#quality"><img src="assets/home/tile-quality.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h3><p><span class="t-ar">معامل وIPC</span><span class="t-en">Lab &amp; IPC</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#supplies"><img src="assets/home/tile-supplies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></h3><p><span class="t-ar">مستهلكات وقطع غيار</span><span class="t-en">Consumables &amp; spares</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#companies"><img src="assets/home/tile-companies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h3><p><span class="t-ar">دليل حسب البلد</span><span class="t-en">Directory by country</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#jobs"><img src="assets/home/tile-jobs.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h3><p><span class="t-ar">وظائف الفارما</span><span class="t-en">Pharma careers</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#apis"><img src="assets/home/tile-apis.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></h3><p><span class="t-ar">موردون موثّقون</span><span class="t-en">Verified suppliers</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#cvs"><img src="assets/home/cvs-banner-en.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h3><p><span class="t-ar">كفاءات الفارما</span><span class="t-en">Pharma talent</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a></div><button type="button" class="hp-cc-next" id="hp-cc-next" aria-label="More sections">→</button></div></section>
+<section class="hp-cards-row" aria-label="Sections"><div class="hp-cards-in"><div class="hp-cards-scroll" id="hp-cards-scroll" tabindex="0" role="region" aria-label="Sections"><a class="hp-cc primary" href="#marketplace"><img src="assets/home/tile-marketplace.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h3><p><span class="t-ar">ماكينات جديدة ومستعملة</span><span class="t-en">New &amp; used machines</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 34 12" width="34" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h29"/><path d="M25.5 1.5 31 6l-5.5 4.5"/></svg></span></div></a><a class="hp-cc" href="#production"><img src="assets/home/tile-production.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h3><p><span class="t-ar">خطوط ومعدات</span><span class="t-en">Lines &amp; equipment</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 34 12" width="34" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h29"/><path d="M25.5 1.5 31 6l-5.5 4.5"/></svg></span></div></a><a class="hp-cc" href="#quality"><img src="assets/home/tile-quality.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h3><p><span class="t-ar">معامل وIPC</span><span class="t-en">Lab &amp; IPC</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 34 12" width="34" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h29"/><path d="M25.5 1.5 31 6l-5.5 4.5"/></svg></span></div></a><a class="hp-cc" href="#supplies"><img src="assets/home/tile-supplies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></h3><p><span class="t-ar">مستهلكات وقطع غيار</span><span class="t-en">Consumables &amp; spares</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 34 12" width="34" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h29"/><path d="M25.5 1.5 31 6l-5.5 4.5"/></svg></span></div></a><a class="hp-cc" href="#companies"><img src="assets/home/tile-companies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h3><p><span class="t-ar">دليل حسب البلد</span><span class="t-en">Directory by country</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 34 12" width="34" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h29"/><path d="M25.5 1.5 31 6l-5.5 4.5"/></svg></span></div></a><a class="hp-cc" href="#jobs"><img src="assets/home/tile-jobs.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h3><p><span class="t-ar">وظائف الفارما</span><span class="t-en">Pharma careers</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 34 12" width="34" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h29"/><path d="M25.5 1.5 31 6l-5.5 4.5"/></svg></span></div></a><a class="hp-cc" href="#apis"><img src="assets/home/tile-apis.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></h3><p><span class="t-ar">موردون موثّقون</span><span class="t-en">Verified suppliers</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 34 12" width="34" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h29"/><path d="M25.5 1.5 31 6l-5.5 4.5"/></svg></span></div></a><a class="hp-cc" href="#cvs"><img src="assets/home/cvs-banner-en.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h3><p><span class="t-ar">كفاءات الفارما</span><span class="t-en">Pharma talent</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 34 12" width="34" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6h29"/><path d="M25.5 1.5 31 6l-5.5 4.5"/></svg></span></div></a></div><button type="button" class="hp-cc-next" id="hp-cc-next" aria-label="More sections">→</button></div></section>
 
 
 <section class="hp-sec" id="hp-marketplace"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-marketplace.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h2><p><span class="t-ar">ماكينات فارما جديدة ومستعملة في مكان واحد، مباشرة من الشركات اللي بتبيعها.</span><span class="t-en">New and used pharma machines in one place, direct from the companies that sell them.</span></p><div class="hp-cards"><a class="hp-card" href="#marketplace"><h3><span class="t-ar">ماكينات جديدة</span><span class="t-en">New machines</span></h3><p><span class="t-ar">معدات إنتاج وتعبئة من المصنعين والموزعين.</span><span class="t-en">Production and packaging equipment from manufacturers and distributors.</span></p></a><a class="hp-card" href="#marketplace"><h3><span class="t-ar">ماكينات مستعملة</span><span class="t-en">Used machines</span></h3><p><span class="t-ar">معدات مستعملة من مصانع فارما، بالحالة والمكان.</span><span class="t-en">Pre-owned equipment from pharma factories, with condition and location.</span></p></a><a class="hp-card" href="#marketplace"><h3><span class="t-ar">اطلب عرض سعر</span><span class="t-en">Request a quote</span></h3><p><span class="t-ar">ابعت طلبك للبائع وقارن الردود.</span><span class="t-en">Send your request to the seller and compare replies.</span></p></a></div><a class="hp-sec-cta" href="#marketplace"><span class="t-ar">تصفح السوق →</span><span class="t-en">Explore marketplace →</span></a></div></div></section>
@@ -9639,6 +9648,22 @@ function showView(){
     }
     loadSuppliers();
   }
+
+  /* 25 Dec 2026: a link saved from an older build, or any address whose hash is not a page on this
+     site, used to leave the reader on a stretch of the document with nothing in it. After the view is
+     chosen, a hash that is not a route is dropped and the reader lands on the page itself, at the top.
+     Routes, the admin and claim addresses, and #top are untouched. */
+  var hv=(location.hash||'').replace('#','');
+  if(hv && hv!=='top' && VIEWS.indexOf(hv)<0 && !/^(dash|edit)-/.test(hv) && !/^claim-/.test(hv)){
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ try{ location.hash=''; }catch(e2){} }
+    window.scrollTo(0,0);
+  }
+  /* and if, for any reason, no section ended up showing, the home page shows rather than nothing. */
+  var visN=0; for(var k=0;k<kids.length;k++) if(!kids[k].classList.contains('view-hidden')) visN++;
+  if(!visN && v!=='home'){
+    for(var k2=0;k2<kids.length;k2++) kids[k2].classList.toggle('view-hidden', kids[k2].getAttribute('data-view')!=='home');
+    window.scrollTo(0,0);
+  }
 }
 /* 21 Dec 2026: the Subscriptions word stays in the nav, and for anyone but the admin it does nothing -
    the click is stopped before the address changes, so the visitor stays exactly where they were. */
@@ -10401,6 +10426,25 @@ var DDMETA={
     extra:null,
     link:null}
 };
+/* 25 Dec 2026: a stale or unknown hash - a section id that is not a route, a link saved from an older
+   build - could leave the visitor scrolled into a stretch of the document that is not the view being
+   shown, with nothing under it and a blank page on screen. After the view is chosen, if the anchor is
+   not inside the view that is now visible, the address goes back to the bare page and the visitor
+   lands at the top. Known routes are untouched. */
+(function(){
+  var inner = showView;
+  showView = function(){
+    inner.apply(null, arguments);
+    var h = (location.hash || '').replace('#', '');
+    if (!h || VIEWS.indexOf(h) > -1 || /^(dash|edit)-/.test(h) || /^claim-/.test(h)) return;
+    var v = currentView();
+    var t = document.getElementById(h);
+    var shown = document.querySelector('#top > [data-view="' + v + '"]');
+    if (t && shown && shown.contains(t)) return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    window.scrollTo(0, 0);
+  };
+})();
 function ddSrc(){
   var el=document.getElementById('dd-src'); if(!el) return;
   el.textContent=t(DD.tab==='fda'?'dd_src_fda':DDMETA[DD.tab].src);
