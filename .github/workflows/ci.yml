@@ -78,7 +78,7 @@ jobs:
       - name: Check out the source that claims to be served
         run: |
           set -e
-          SRC=refs/remotes/origin/release/live-source
+          SRC="$GITHUB_SHA"  # SELF-TEST ONLY: build this branch, whose page really does differ from the served one
           if ! git rev-parse --verify -q "$SRC" >/dev/null; then
             echo "release/live-source is missing: no source claims to be served, so there is nothing to compare the served tree with. Refusing to report green." >&2
             exit 1
