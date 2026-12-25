@@ -18,7 +18,11 @@ const DIST = 'dist';
 
 execFileSync('node', ['scripts/build-site.mjs'], { stdio: 'inherit' });
 
-const git = (args) => execFileSync('git', args, { encoding: 'buffer' });
+/* 25 Dec 2026 audit: Node's default maxBuffer is 1 MB, and index.html passed 1.4 MB, so
+   `git show` threw ENOBUFS and this check died instead of comparing. The buffer is now sized
+   for the whole served tree with room to grow; the page is not going to shrink back. */
+const GIT_MAX_BUFFER = 256 * 1024 * 1024;
+const git = (args) => execFileSync('git', args, { encoding: 'buffer', maxBuffer: GIT_MAX_BUFFER });
 let served;
 try {
   served = git(['ls-tree', '-r', '--name-only', BRANCH]).toString('utf8').split('\n').filter(Boolean);
