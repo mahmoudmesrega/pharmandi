@@ -1,0 +1,484 @@
+{
+ "filled": [
+  {
+   "slug": "al-razi-pharma",
+   "name_en": "El Razy Pharma",
+   "source": "https://elrazypharma.net/"
+  },
+  {
+   "slug": "arabicomed",
+   "name_en": "ARABCOMED",
+   "source": "https://arabcomed.com/contact-us/"
+  },
+  {
+   "slug": "atacopharma",
+   "name_en": "ATCO Pharma",
+   "source": "https://atcopharma.com/home/about-us/"
+  },
+  {
+   "slug": "badr-pharma",
+   "name_en": "Badr Pharma for Pharmaceutical Industries",
+   "source": "https://www.badrpharma.net/contact-us/"
+  },
+  {
+   "slug": "copad-egypt",
+   "name_en": "COPAD Pharma",
+   "source": "https://copadpharma.com/"
+  },
+  {
+   "slug": "granti-food-industries",
+   "name_en": "Granty Food Industry",
+   "source": "https://granty-eg.com/"
+  },
+  {
+   "slug": "inad-pharma",
+   "name_en": "INAD Pharma",
+   "source": "https://inad-pharma.com/contact"
+  },
+  {
+   "slug": "life-saver-egypt",
+   "name_en": "Life Saver Egypt",
+   "source": "https://www.lifesaveregypt.com/contact.html"
+  },
+  {
+   "slug": "life-saver-international",
+   "name_en": "Life Saver International",
+   "source": "https://lifesaver-eg.com/"
+  },
+  {
+   "slug": "mash-premiere",
+   "name_en": "Mash Premiere",
+   "source": "https://mashpremiere.net/contact-us/"
+  },
+  {
+   "slug": "mina-pharm",
+   "name_en": "Minapharm Pharmaceuticals",
+   "source": "https://minapharm.com/Company"
+  },
+  {
+   "slug": "organo-pharmaceutical-industries",
+   "name_en": "Organo Pharma",
+   "source": "https://organopharma.net/about-us/"
+  },
+  {
+   "slug": "uniswab",
+   "name_en": "Uniswab",
+   "source": "https://uniswab-eg.com/contact/"
+  },
+  {
+   "slug": "zad-industrial",
+   "name_en": "ZAD Industrial Pharma",
+   "source": "https://www.zadpharma.com/about.php"
+  }
+ ],
+ "empty": [
+  {
+   "slug": "abg-pharma",
+   "name_ar": "ايه بي جي فارما",
+   "city": "6th of October City",
+   "reason": "the only ABG Pharma site found is Turkish (+90) or Singaporean, not the Egyptian company"
+  },
+  {
+   "slug": "abm-pharma",
+   "name_ar": "اي بي إم فارما",
+   "city": "العاشر من رمضان",
+   "reason": "the ABM Pharma site found is French"
+  },
+  {
+   "slug": "al-israa-pharmaceutical-optima",
+   "name_ar": "الإسراء فارماسيوتيكال أوبتيما",
+   "city": "Badr City",
+   "reason": "no own site found; results were an EDA certificate PDF and directories"
+  },
+  {
+   "slug": "al-mostakbal-pharmaceutical",
+   "name_ar": "المستقبل للصناعات الدوائية",
+   "city": "Badr City",
+   "reason": "no own site found; results were a news article and a directory"
+  },
+  {
+   "slug": "al-rowad-pharmaceutical",
+   "name_ar": "الرواد للصناعات الدوائية",
+   "city": "العاشر من رمضان/الشرقية",
+   "reason": "no own site found; results were directories"
+  },
+  {
+   "slug": "anous-herbal-production",
+   "name_ar": "انوس لإنتاج الأعشاب الطبية",
+   "city": "Sharqia",
+   "reason": "the site found is Aous Herbs, a different name from انوس"
+  },
+  {
+   "slug": "avros-pharma",
+   "name_ar": "افروس فارما للصناعات الدوائية",
+   "city": "Sadat City",
+   "reason": "only Averroes Pharma found; Averroes is not افروس and the company does not write افروس anywhere I could see"
+  },
+  {
+   "slug": "b-and-c-pharma",
+   "name_ar": "مصنع بي اند سي للأدوية",
+   "city": "Sharqia",
+   "reason": "no own site found; results were an Indian and a Peruvian company"
+  },
+  {
+   "slug": "bgc-pharma-trading",
+   "name_ar": "بي جي سي للتجارة وتصنيع الأدوية والمواد الخام",
+   "city": "مدينة بدر",
+   "reason": "BG Pharma site found is in Obour and the record is Badr City; identity not confirmed"
+  },
+  {
+   "slug": "biologen-pharma",
+   "name_ar": "بيولوجن فارما",
+   "city": "مدينة السادس من أكتوبر",
+   "reason": "no own site found"
+  },
+  {
+   "slug": "cairo-chemical-industries",
+   "name_ar": "شركة القاهرة للصناعات الكيماوية",
+   "city": "القاهرة",
+   "reason": "no own site found; results were a chamber listing and papers"
+  },
+  {
+   "slug": "cure-pharma-egypt",
+   "name_ar": "كيور فارما للصناعات الدوائية",
+   "city": "مدينة السادات",
+   "reason": "no own site found; only a directory profile in Tanta"
+  },
+  {
+   "slug": "curefast-pharma",
+   "name_ar": "كيروفست للأدوية",
+   "city": "El Obour City",
+   "reason": "no own site found; results were Indian pharmacies"
+  },
+  {
+   "slug": "dulox-lab",
+   "name_ar": "دولكس لاب للأدوية",
+   "city": "10th of Ramadan City",
+   "reason": "Dulex Lab found, but its factory address given is Jeddah, and دولكس is not Dulex"
+  },
+  {
+   "slug": "ecovac",
+   "name_ar": "ايكوفاك للصناعات الدوائية والكيماوية",
+   "city": "Giza",
+   "reason": "the Ecovacs found is the robot vacuum brand"
+  },
+  {
+   "slug": "egyptian-dutch-pharma",
+   "name_ar": "المصرية الهولندية للصناعات الدوائية",
+   "city": "Dakahlia",
+   "reason": "no own site found; only directories"
+  },
+  {
+   "slug": "el-obour-modern-pharmaceutical",
+   "name_ar": "العبور للصناعات الدوائية الحديثة",
+   "city": "El Obour City",
+   "reason": "no own site found; only financial databases"
+  },
+  {
+   "slug": "european-egyptian-pharma",
+   "name_ar": "الاوربية المصرية للصناعات الدوائية",
+   "city": "Alexandria",
+   "reason": "no own site found; only a WHO inspection PDF and directories"
+  },
+  {
+   "slug": "facphor",
+   "name_ar": "شركة الفاكبور للأدوية",
+   "city": "Badr City",
+   "reason": "the site found is Fact Pharma, a different name from الفاكبور"
+  },
+  {
+   "slug": "global-advanced-pharma",
+   "name_ar": "جلوبال ادفانسيد للصناعات الدوائية",
+   "city": "6th of October City",
+   "reason": "the site found is Global Napi, a different company"
+  },
+  {
+   "slug": "gloria-pharma",
+   "name_ar": "جلوريا فارما",
+   "city": "Banha, Qalyubia",
+   "reason": "no own site found; only a directory page"
+  },
+  {
+   "slug": "green-field-pharma",
+   "name_ar": "جرين فيلد",
+   "city": "Alexandria (Bitash)",
+   "reason": "no own site found; results were news and consultants"
+  },
+  {
+   "slug": "hekma-pharma",
+   "name_ar": "حكمة فارما",
+   "city": "6th of October City",
+   "reason": "no own site found; only product databases"
+  },
+  {
+   "slug": "hi-performance-pharma",
+   "name_ar": "هاي بيرفورمانس فارما",
+   "city": "Beni Suef",
+   "reason": "HP Pharma site gives New Cairo; the record is Beni Suef"
+  },
+  {
+   "slug": "hi-pharm-chemicals",
+   "name_ar": "هاي فارم لتصنيع الأدوية والكيماويات",
+   "city": "مدينة العبور/القليوبية",
+   "reason": "Hi Pharm site found, but no address on its pages to confirm the El Obour record"
+  },
+  {
+   "slug": "horus-pharmaceutical-industries",
+   "name_ar": "حورس للصناعات الدوائية",
+   "city": "Giza",
+   "reason": "no own site found; only data vendors"
+  },
+  {
+   "slug": "hoxtor",
+   "name_ar": "هوكستر للصناعات الدوائية",
+   "city": "Badr City",
+   "reason": "the Hoxtor found is a Swedish hospitality start-up"
+  },
+  {
+   "slug": "igephar",
+   "name_ar": "ايجيفار",
+   "city": "El Obour City, Qalyubia",
+   "reason": "the site found writes Egyphar only; ايجيفار not confirmed on it"
+  },
+  {
+   "slug": "imkomid",
+   "name_ar": "إمكو ميد للصناعات الدوائية والكيماويات",
+   "city": "Menoufia",
+   "reason": "no own site found"
+  },
+  {
+   "slug": "inra-egypt-international",
+   "name_ar": "انرا ايجيبت انترناشيونال",
+   "city": "New Cairo",
+   "reason": "no own site found; results were unrelated research bodies"
+  },
+  {
+   "slug": "international-drug-agency",
+   "name_ar": "انترناشيونال درج انجسني للأدوية",
+   "city": "Port Said",
+   "reason": "no own site found; only directories"
+  },
+  {
+   "slug": "ipex-pharma",
+   "name_ar": "ايبكس فارما",
+   "city": "Badr City",
+   "reason": "the IPEX found is an Indonesian exhibition"
+  },
+  {
+   "slug": "ipi-international-pharma",
+   "name_ar": "الدولية للصناعات الدوائية (IPI)",
+   "city": "مدينة السادس من أكتوبر",
+   "reason": "no own site found; results were EIPICO and a directory"
+  },
+  {
+   "slug": "islamic-pharma-alexandria",
+   "name_ar": "الإسلامية للأدوية والكيماويات والمستلزمات الطبية",
+   "city": "الإسكندرية",
+   "reason": "no own site found; only a government export portal and a database"
+  },
+  {
+   "slug": "jedco",
+   "name_ar": "جدكو الدولية للأدوية",
+   "city": "Cairo",
+   "reason": "jedcopharma.com found, but it writes its name only in Arabic and gives no address to confirm Cairo"
+  },
+  {
+   "slug": "kamena-products-egypt",
+   "name_ar": "كامينا برودككس كوربوريشن ايجيبت",
+   "city": "Giza",
+   "reason": "Kamena site found is a cosmetics brand; identity not confirmed"
+  },
+  {
+   "slug": "karman-pharmaceuticals",
+   "name_ar": "كرمان للصناعات الدوائية",
+   "city": "Beni Suef",
+   "reason": "the site found writes KPI Pharma, not Karman"
+  },
+  {
+   "slug": "kemetzo-pharma",
+   "name_ar": "كيميتزو للصناعات الدوائية ومستحضرات التجميل",
+   "city": "Alexandria",
+   "reason": "no own site found"
+  },
+  {
+   "slug": "lavopharma",
+   "name_ar": "لافوفارما",
+   "city": "مدينة السادات",
+   "reason": "no own site found"
+  },
+  {
+   "slug": "limits-pharmaceuticals",
+   "name_ar": "ليمنتس للمستحضرات الصيدلانية",
+   "city": "6th of October City",
+   "reason": "no own site found"
+  },
+  {
+   "slug": "liptis",
+   "name_ar": "ليبتس للأدوية والمستحضرات الطبية",
+   "city": "6th of October City",
+   "reason": "Liptis site found but it carries no address to confirm 6th of October"
+  },
+  {
+   "slug": "marvel-pharma-group",
+   "name_ar": "مارفل فارما جروب",
+   "city": "Badr City",
+   "reason": "Marvel site gives El-Roubiki Road; the record is Badr City"
+  },
+  {
+   "slug": "medicare-food-manufacturing",
+   "name_ar": "ميديكر (1) لتصنيع وتعبئة المواد الغذائية",
+   "city": "El Obour City",
+   "reason": "no own site found; only directories"
+  },
+  {
+   "slug": "misr-medical-preparations",
+   "name_ar": "شركة مصر للمستحضرات الطبية",
+   "city": "Qalyubia",
+   "reason": "no own site found; only directories"
+  },
+  {
+   "slug": "natural-pure-group",
+   "name_ar": "ناتشورال بيور جروب",
+   "city": "الشرقية (الصالحية الجديدة)",
+   "reason": "no own site found"
+  },
+  {
+   "slug": "natures-roll",
+   "name_ar": "ناتشورز رول",
+   "city": "مدينة بدر",
+   "reason": "the site found writes Nature's Rule; ناتشورز رول not confirmed"
+  },
+  {
+   "slug": "neugen-pharma",
+   "name_ar": "نيوچين فارما",
+   "city": "مدينة السادس من أكتوبر",
+   "reason": "the Neugen found is a Japanese/US CDMO"
+  },
+  {
+   "slug": "nutrition-hub-ecc",
+   "name_ar": "نيوتريشن هب ECC",
+   "city": "الدقهلية",
+   "reason": "ECC site found is the Egyptian Company for Cosmetics; the record is Nutrition Hub ECC, not confirmed"
+  },
+  {
+   "slug": "nutrition-science",
+   "name_ar": "نيوتريشن ساينس",
+   "city": "القاهرة الجديدة (التجمع الثالث)",
+   "reason": "no own site found; results were journal papers"
+  },
+  {
+   "slug": "ottoman-royal-herbal",
+   "name_ar": "اوتومان للتجارة والتصنيع (رويال للأعشاب الطبية)",
+   "city": "Giza",
+   "reason": "no own site found; only directories"
+  },
+  {
+   "slug": "pharma-gene-health-care",
+   "name_ar": "فارما جين هيلث كير",
+   "city": "El Obour City",
+   "reason": "no own site found"
+  },
+  {
+   "slug": "pharma-zad-group",
+   "name_ar": "فارما زاد جروب",
+   "city": "Banha, Qalyubia",
+   "reason": "its site confirms the Banha factory but writes no Latin name of its own, only the domain"
+  },
+  {
+   "slug": "pharmacia-pharmaceutical",
+   "name_ar": "فارماسيا فارماسيوتيكال",
+   "city": "El Obour City",
+   "reason": "Pharmacia site gives New Cairo; the record is El Obour"
+  },
+  {
+   "slug": "pharmacure-pharmaceuticals",
+   "name_ar": "فارماكيور للصناعات الدوائية",
+   "city": "El Obour City",
+   "reason": "no own site found; only directories"
+  },
+  {
+   "slug": "pharmed-healthcare",
+   "name_ar": "فارميد هيلث كير",
+   "city": "Sadat City",
+   "reason": "no own site found; only an interview site"
+  },
+  {
+   "slug": "ropada-tawazun",
+   "name_ar": "رقادة توازن للصناعات الدوائية",
+   "city": "Badr City",
+   "reason": "no own site found"
+  },
+  {
+   "slug": "ropal-link-pharma",
+   "name_ar": "روبال لينك فارما",
+   "city": "Dakahlia",
+   "reason": "no own site found; only directories"
+  },
+  {
+   "slug": "saba-international",
+   "name_ar": "سبأ الدولية للأدوية والصناعات الكيماوية",
+   "city": "Kafr El-Sheikh",
+   "reason": "the Saba found is a garments company"
+  },
+  {
+   "slug": "saif-pharmaceuticals",
+   "name_ar": "سيف للمستحضرات الدوائية",
+   "city": "الإسكندرية",
+   "reason": "no address on the Seif site to confirm Alexandria"
+  },
+  {
+   "slug": "saja-pharmaceuticals-egypt",
+   "name_ar": "ساجا فارما سوتيكالز ايجيبت",
+   "city": "6th of October City",
+   "reason": "the Saja site found is the Saudi group; the Egyptian entity's own name not confirmed"
+  },
+  {
+   "slug": "sid-chemical-industries",
+   "name_ar": "شركة تنمية الصناعات الكيماوية (سيد)",
+   "city": "Giza",
+   "reason": "CID Pharma site found, but no address to confirm Giza and no Latin form of سيد written"
+  },
+  {
+   "slug": "smak-tech",
+   "name_ar": "سماك تك للاستثمار الغذائي",
+   "city": "Badr City",
+   "reason": "the Smak Tech found is an Indian software company"
+  },
+  {
+   "slug": "sofil-nutraceuticals",
+   "name_ar": "سويفل نيوتراتس",
+   "city": "Badr City",
+   "reason": "only SofiLife product pages found; identity not confirmed"
+  },
+  {
+   "slug": "spimaco-egypt",
+   "name_ar": "سبيمكو للصناعات الدوائية",
+   "city": "Alexandria",
+   "reason": "the SPIMACO found is the Saudi company"
+  },
+  {
+   "slug": "ubm-pharma",
+   "name_ar": "يو.بي.ام للصناعات الدوائية",
+   "city": "Sharqia",
+   "reason": "UBM site gives Sheraton Almatar, Cairo; the record is Sharqia"
+  },
+  {
+   "slug": "unimec-international-group",
+   "name_ar": "يونيمك انترناشيونال جروب",
+   "city": "مدينة بدر",
+   "reason": "the Unimec found is Lebanese/UAE"
+  },
+  {
+   "slug": "upper-egypt-ub-pharma",
+   "name_ar": "مصر العليا للصناعات الدوائية (يو.بي.فارما)",
+   "city": "Assiut",
+   "reason": "UPE site found, but no address on the page to confirm Assiut"
+  },
+  {
+   "slug": "western-pharmaceutical-industries",
+   "name_ar": "وسترن للصناعات الدوائية",
+   "city": "El Obour City",
+   "reason": "the address on its contact page is Heliopolis, Cairo; the record is El Obour"
+  }
+ ]
+}
