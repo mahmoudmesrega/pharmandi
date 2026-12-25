@@ -483,14 +483,15 @@ header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0
 header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
 body{padding-top:56px}
 html{scroll-padding-top:56px}
-header.top .wordmark{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;overflow:visible;color:var(--ink)}
-header.top .wordmark .wm{color:var(--ink)}
-header.top .wordmark .wm span{color:var(--teal)}
+header.top{z-index:900 !important;background:#fff !important;color:#0a1e3c}
+header.top .wordmark{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;overflow:visible;color:#0a1e3c}
+header.top .wordmark .wm{color:#0a1e3c}
+header.top .wordmark .wm span{color:#2c3190}
 header.top nav.main{flex:0 0 auto}
-header.top nav.main a{color:var(--ink-2)}
-header.top nav.main a:hover,header.top nav.main a.cur{color:var(--teal-deep)}
-header.top .top-actions{flex:0 0 auto;color:var(--ink)}
-header.top #lang-dd .comp-dd-btn{color:var(--ink);border-color:var(--line)}
+header.top nav.main a{color:#44597a}
+header.top nav.main a:hover,header.top nav.main a.cur{color:#212263}
+header.top .top-actions{flex:0 0 auto;color:#0a1e3c}
+header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
 @media (min-width:761px){
   header.top .topbar{display:contents}
   header.top .wordmark{order:1}
