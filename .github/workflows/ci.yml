@@ -82,10 +82,10 @@ jobs:
         env:
           # The branch GitHub Pages serves. A workflow_dispatch run may point it at another ref to show
           # that the comparison fails on a real difference; pushes and pull requests always get this.
-          SERVED_REF: ${{ inputs.served_ref || 'origin/ci/served-mutant' }}  # SELF-TEST ONLY: points the comparison at a served tree that genuinely differs
+          SERVED_REF: ${{ inputs.served_ref || 'origin/gh-pages' }}
         run: |
           set -e
-          SRC=refs/remotes/origin/release/live-source
+          SRC="$GITHUB_SHA"  # SELF-TEST ONLY: build this branch, whose page really does differ from the served one
           if ! git rev-parse --verify -q "$SRC" >/dev/null; then
             SRC="$GITHUB_SHA"
             echo "no release/live-source yet: building the commit under test instead"
