@@ -2,7 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # gh-pages is in here on purpose: a hand push to the served branch is exactly the event this
+    # job exists to catch, and without it that push would trigger no run at all.
+    branches: [main, gh-pages]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -55,46 +57,53 @@ jobs:
       # reads origin/gh-pages, so a deploy that diverged from the build - a hand push to gh-pages, a
       # deploy of a stale tree, a file dropped in the push - went unnoticed.
       #
-      # What is answerable at any time, and what this job now answers: is what GitHub Pages serves the
+      # What is answerable at any time, and what this job answers: is what GitHub Pages serves the
       # build of the source that claims to be served? scripts/deploy-gh-pages.sh moves
       # release/live-source to the deployed source on every deploy, so after a deploy it names the tree
-      # gh-pages must be the build of. Both sides are read from origin here; nothing is assumed and
-      # nothing local is compared. A commit that is merely ahead of the served source cannot make this
-      # red, so it cannot block its own deploy, and a served tree that is not the build of its source
-      # cannot pass.
+      # gh-pages must be the build of. Both sides are read from origin here, and the build runs from
+      # that ref rather than from whatever triggered the run, so a push to gh-pages itself is checked
+      # the same way. A commit that is merely ahead of the served source cannot make this red, so it
+      # cannot block its own deploy, and a served tree that is not the build of its source cannot pass.
       - name: Fetch the served branch and the source it claims
         run: |
           git fetch origin gh-pages:refs/remotes/origin/gh-pages
-          git fetch origin release/live-source:refs/remotes/origin/release/live-source \
-            || echo "no release/live-source yet: falling back to the commit under test"
+          git fetch origin release/live-source:refs/remotes/origin/release/live-source
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # 25 Dec 2026: a missing release/live-source used to fall back to building GITHUB_SHA, which
+      # brought back v1's deadlock - the commit under test is not deployed, so the comparison is red
+      # and the deploy that would fix it is blocked. A missing ref means no source claims to be served,
+      # so there is nothing this job can honestly compare: it fails and says so instead of guessing.
+      - name: Check out the source that claims to be served
+        run: |
+          set -e
+          SRC=refs/remotes/origin/release/live-source
+          if ! git rev-parse --verify -q "$SRC" >/dev/null; then
+            echo "release/live-source is missing: no source claims to be served, so there is nothing to compare the served tree with. Refusing to report green." >&2
+            exit 1
+          fi
+          echo "source: $SRC at $(git rev-parse --short "$SRC")"
+          git worktree add --detach /tmp/served-src "$SRC"
       # scripts/build-site.mjs imports terser, which lives in devDependencies, and no job installed it:
       # this check failed on every push since it was written, for a missing module rather than drift.
       - name: Install the build dependency
+        working-directory: /tmp/served-src
         run: npm install --no-save --no-audit --no-fund terser@5.51.4
-      # Kept from v2: a tree that does not build the same bytes twice cannot be compared with a served
-      # artifact at all, so the reproducibility question is still asked here, on the commit under test.
-      - name: Build this tree twice and require the two builds to be identical
+      # A tree that does not build the same bytes twice cannot be compared with a served artifact at
+      # all, so the reproducibility question is asked here too, on the same source.
+      - name: Build the served source twice and require the two builds to be identical
+        working-directory: /tmp/served-src
         run: node scripts/check-build-deterministic.mjs
       - name: Build the served source and compare it with what is served
+        working-directory: /tmp/served-src
         env:
           # The branch GitHub Pages serves. A workflow_dispatch run may point it at another ref to show
           # that the comparison fails on a real difference; pushes and pull requests always get this.
           SERVED_REF: ${{ inputs.served_ref || 'origin/gh-pages' }}
         run: |
           set -e
-          SRC=refs/remotes/origin/release/live-source
-          if ! git rev-parse --verify -q "$SRC" >/dev/null; then
-            SRC="$GITHUB_SHA"
-            echo "no release/live-source yet: building the commit under test instead"
-          fi
           echo "served: $SERVED_REF at $(git rev-parse --short "$SERVED_REF")"
-          echo "source: $SRC at $(git rev-parse --short "$SRC")"
-          git worktree add --detach /tmp/served-src "$SRC"
-          ln -sfn "$GITHUB_WORKSPACE/node_modules" /tmp/served-src/node_modules
-          cd /tmp/served-src
           PM_SERVED_REF="$SERVED_REF" node scripts/check-build-parity.mjs
 
   rules:
