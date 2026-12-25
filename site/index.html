@@ -2092,6 +2092,18 @@ html.hp-home .skip-link{position:absolute}
   html.hdr-solid body{padding-top:56px}
   /* 25 Dec 2026: the bar is fixed, so a hash target must stop clear of it instead of under it. */
   html.hdr-solid{scroll-padding-top:56px}
+  /* 25 Dec 2026: on the views other than the home page the menu is a sibling of the topbar rather than
+     a child of it, so the bar read logo, then the language and sign-in, then the menu. On a wide screen
+     the topbar dissolves into the bar itself, so every page orders the same way: mark, menu, controls. */
+  @media (min-width:761px){
+    html header.top .topbar{display:contents}
+    html header.top .wordmark{order:1}
+    html header.top .searchbox{display:none}
+    html header.top nav.main{order:2;margin-inline:auto;padding:0;background:transparent;border:0;display:flex;gap:17px;font-size:14.5px}
+    html header.top nav.main a{color:var(--ink-2);padding:0;border:0}
+    html header.top .top-actions{order:3;display:flex;align-items:center;gap:10px;margin-inline-start:0}
+    html header.top .burger{display:none}
+  }
   html.hdr-solid header.top nav.main a[href="#home"],html.hp-home.hdr-fade header.top nav.main a[href="#home"]{display:none}
   /* variant 2, before the hero has gone by: white wordmark, white menu, a light globe, over the photo */
   html.hp-home.hdr-fade header.top{background:transparent;box-shadow:none;transition:background .25s ease,box-shadow .25s ease}
