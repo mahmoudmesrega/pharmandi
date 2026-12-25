@@ -1,0 +1,1 @@
+!function(){var e=document.getElementById("hp-cards-scroll"),t=document.getElementById("hp-cc-next");function n(){t.classList.toggle("on",e.scrollWidth-e.clientWidth>8)}e&&t&&(t.addEventListener("click",function(){e.scrollBy({left:.8*e.clientWidth,behavior:"smooth"})}),e.addEventListener("scroll",n),window.addEventListener("resize",n),setTimeout(n,300))}();
