@@ -2103,7 +2103,10 @@ html.hp-home .skip-link{position:absolute}
   /* 25 Dec 2026, his reference: the row carries a heading block above the cards - a bold title and
      one grey line under it, aligned with the first card - and each card closes with a thin rule
      under the arrow. Our words, our navy, our type. */
-  .hp-row-head{padding:0 0 24px}
+  /* 25 Dec 2026, his word: the heading sits on the page's content column, the cards bleed past it.
+     Same box as the hero headline (.hp-content): 94% wide, capped at 1240 and centred, so it lines up
+     with the headline at every width rather than only at 1440. */
+  .hp-row-head{width:94%;max-width:1240px;margin:0 auto;padding:0 0 24px}
   .hp-row-head h2{margin:0 0 9px;font-size:27px;line-height:1.2;color:#212263;font-weight:800;letter-spacing:-.2px}
   .hp-row-head p{margin:0;font-size:16px;color:#66748e;line-height:1.5}
   .hp-cards-row{padding:54px 0 6px}
