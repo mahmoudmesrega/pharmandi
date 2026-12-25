@@ -2089,6 +2089,30 @@ html.hp-home .skip-link{position:absolute}
   #lang-dd .comp-dd-btn>.lbl>span{display:none}
   #lang-dd .comp-dd-btn>.arr{display:none}
   #lang-dd .comp-dd-btn{width:40px;min-width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+  /* 25 Dec 2026: the globe sat up and to the left inside its circle. The label span is hidden but
+     still laid out, and the svg sat on the text baseline; both are pinned to the centre now. */
+  #lang-dd .comp-dd-btn>.lbl{display:flex;align-items:center;justify-content:center;line-height:0;margin:0}
+  #lang-dd .comp-dd-btn svg{display:block;margin:0}
+  #lang-dd .comp-dd-btn>.lbl>span{display:none}
+
+  /* 25 Dec 2026, his reference for what sits under the hero: a row of equal-height cards, photo on
+     top with rounded top corners, white body, bold title, short grey line, arrow on its own baseline
+     so the arrows line up across the row, the first card marked as the primary one, and the row
+     scrolling sideways with a round arrow at the edge. Our own photos and our own words from the
+     strip he had me remove - nothing invented, and the heading is left out rather than written. */
+  .hp-cards-row{padding:54px 0 6px}
+  .hp-cards-in{position:relative;max-width:1240px;margin:0 auto;padding:0 24px}
+  .hp-cards-scroll{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;padding:6px 56px 16px 2px;scrollbar-width:thin}
+  .hp-cc{flex:0 0 calc((100% - 72px)/5);min-width:210px;background:#fff;border:1px solid #e4e9f3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(10,30,60,.07)}
+  .hp-cc img{width:100%;height:148px;object-fit:cover;display:block}
+  .hp-cc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .hp-cc h3{font-size:17px;font-weight:700;color:#212263;margin:0}
+  .hp-cc p{font-size:13.5px;color:#66748e;margin:0;line-height:1.45}
+  .hp-cc-go{margin-top:auto;color:#2c3190;font-weight:700;font-size:15px}
+  .hp-cc.primary{border:2px solid #2c3190}
+  .hp-cc.primary h3{font-weight:800}
+  .hp-cc-next{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:1px solid #dfe5f0;background:#fff;color:#212263;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(10,30,60,.14);display:none}
+  .hp-cc-next.on{display:block}
 </style>
 </head>
 <body>
@@ -2162,7 +2186,7 @@ html.hp-home .skip-link{position:absolute}
   <!-- HERO -->
   <!-- PH-66 (19 Dec 2026): the Home link points at #home and no element carried that id, so the link had
        no target. The hero wrapper carries it now; showView() already returns to the top on a view change. -->
-  <div class="wrap" id="home"><div class="hp-root">
+  <div class="wrap" id="home" data-view="home"><div class="hp-root">
 <section class="hp-hero">
   <div class="hp-content">
     <h1><span class="t-ar">كل ما تحتاجه صناعة الدواء، في مكان واحد.</span><span class="t-en">Everything the pharma industry needs, in one place.</span></h1>
@@ -2178,6 +2202,8 @@ html.hp-home .skip-link{position:absolute}
     </div>
   </div>
 </section>
+<section class="hp-cards-row" aria-label="Sections"><div class="hp-cards-in"><div class="hp-cards-scroll" id="hp-cards-scroll"><a class="hp-cc primary" href="#marketplace"><img src="assets/home/tile-marketplace.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h3><p><span class="t-ar">ماكينات جديدة ومستعملة</span><span class="t-en">New &amp; used machines</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#production"><img src="assets/home/tile-production.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h3><p><span class="t-ar">خطوط ومعدات</span><span class="t-en">Lines &amp; equipment</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#quality"><img src="assets/home/tile-quality.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h3><p><span class="t-ar">معامل وIPC</span><span class="t-en">Lab &amp; IPC</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#supplies"><img src="assets/home/tile-supplies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></h3><p><span class="t-ar">مستهلكات وقطع غيار</span><span class="t-en">Consumables &amp; spares</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#companies"><img src="assets/home/tile-companies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h3><p><span class="t-ar">دليل حسب البلد</span><span class="t-en">Directory by country</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#jobs"><img src="assets/home/tile-jobs.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h3><p><span class="t-ar">وظائف الفارما</span><span class="t-en">Pharma careers</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#apis"><img src="assets/home/tile-apis.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></h3><p><span class="t-ar">موردون موثّقون</span><span class="t-en">Verified suppliers</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a><a class="hp-cc" href="#cvs"><img src="assets/home/cvs-banner-en.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h3><p><span class="t-ar">كفاءات الفارما</span><span class="t-en">Pharma talent</span></p><span class="hp-cc-go" aria-hidden="true">→</span></div></a></div><button type="button" class="hp-cc-next" id="hp-cc-next" aria-label="More sections">→</button></div></section>
+
 
 <section class="hp-sec" id="hp-marketplace"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-marketplace.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h2><p><span class="t-ar">ماكينات فارما جديدة ومستعملة في مكان واحد، مباشرة من الشركات اللي بتبيعها.</span><span class="t-en">New and used pharma machines in one place, direct from the companies that sell them.</span></p><div class="hp-cards"><a class="hp-card" href="#marketplace"><h3><span class="t-ar">ماكينات جديدة</span><span class="t-en">New machines</span></h3><p><span class="t-ar">معدات إنتاج وتعبئة من المصنعين والموزعين.</span><span class="t-en">Production and packaging equipment from manufacturers and distributors.</span></p></a><a class="hp-card" href="#marketplace"><h3><span class="t-ar">ماكينات مستعملة</span><span class="t-en">Used machines</span></h3><p><span class="t-ar">معدات مستعملة من مصانع فارما، بالحالة والمكان.</span><span class="t-en">Pre-owned equipment from pharma factories, with condition and location.</span></p></a><a class="hp-card" href="#marketplace"><h3><span class="t-ar">اطلب عرض سعر</span><span class="t-en">Request a quote</span></h3><p><span class="t-ar">ابعت طلبك للبائع وقارن الردود.</span><span class="t-en">Send your request to the seller and compare replies.</span></p></a></div><a class="hp-sec-cta" href="#marketplace"><span class="t-ar">تصفح السوق →</span><span class="t-en">Explore marketplace →</span></a></div></div></section>
 <section class="hp-sec alt rev" id="hp-production"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-production.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h2><p><span class="t-ar">دور على المعدات بالبلد والماركة والموديل لكل مرحلة في تصنيع الدواء.</span><span class="t-en">Find equipment by country, brand and model for every stage of making medicine.</span></p><div class="hp-cards"><a class="hp-card" href="#production"><h3><span class="t-ar">مكابس أقراص</span><span class="t-en">Tablet presses</span></h3><p><span class="t-ar">مكابس وبانشات ودايز للأشكال الصلبة.</span><span class="t-en">Presses, punches and dies for solid dosage forms.</span></p></a><a class="hp-card" href="#production"><h3><span class="t-ar">تعبئة كبسولات</span><span class="t-en">Capsule filling</span></h3><p><span class="t-ar">معدات تعبئة وتلميع وفحص.</span><span class="t-en">Filling, polishing and inspection equipment.</span></p></a><a class="hp-card" href="#production"><h3><span class="t-ar">كوتنج وتحبيب</span><span class="t-en">Coating &amp; granulation</span></h3><p><span class="t-ar">محببات ومجففات وخلاطات وأحواض كوتنج.</span><span class="t-en">Granulators, dryers, mixers and coating pans.</span></p></a></div><a class="hp-sec-cta" href="#production"><span class="t-ar">تصفح الإنتاج →</span><span class="t-en">Browse production →</span></a></div></div></section>
@@ -2189,7 +2215,7 @@ html.hp-home .skip-link{position:absolute}
 <section class="hp-sec alt rev" id="hp-cvs"><div class="hp-sec-in"><img class="hp-sec-img" id="hp-cvs-img" data-src-en="assets/home/cvs-banner-en.jpg" data-src-ar="assets/home/cvs-banner-ar.jpg" width="1600" height="846" alt=""><script>/* 25 Dec 2026: the picture is chosen before the browser asks for it. With a static src an Arabic visitor downloaded the English file and then the Arabic one; here there is no src to fetch until the language is known, and this runs at the image, not at the end of the page. */(function(){var i=document.getElementById("hp-cvs-img");if(!i)return;var l="",q=/[?&]lang=([a-z]{2})/.exec(location.search);if(q)l=q[1];if(l!=="ar"&&l!=="en"){try{var v=localStorage.getItem("pm_lang");l=v?JSON.parse(v):"en";}catch(e){l="en";}}if(l!=="ar"&&l!=="en")l="en";i.src=i.getAttribute(l==="ar"?"data-src-ar":"data-src-en");})();</script><div class="hp-sec-txt"><h2><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h2><p><span class="t-ar">كفاءات فارما تقدر الشركات تكتشفها وقت التوظيف.</span><span class="t-en">Pharma talent that companies can discover when they are hiring.</span></p><div class="hp-cards"><a class="hp-card" href="#cvs"><h3><span class="t-ar">صيادلة</span><span class="t-en">Pharmacists</span></h3><p><span class="t-ar">ملفات إنتاج وجودة ورقابة وتسجيل.</span><span class="t-en">Production, QA, QC and regulatory profiles.</span></p></a><a class="hp-card" href="#cvs"><h3><span class="t-ar">مهندسون</span><span class="t-en">Engineers</span></h3><p><span class="t-ar">خبرة صيانة وهندسة.</span><span class="t-en">Maintenance and engineering experience.</span></p></a><a class="hp-card" href="#cvs"><h3><span class="t-ar">متخصصون</span><span class="t-en">Specialists</span></h3><p><span class="t-ar">فاليديشن وميكروبيولوجي وسلاسل إمداد.</span><span class="t-en">Validation, microbiology and supply chain.</span></p></a></div><a class="hp-sec-cta" href="#cvs"><span class="t-ar">تصفح السير الذاتية →</span><span class="t-en">Browse CVs →</span></a></div></div></section>
 </div></div>
 <!-- FEATURED MACHINES -->
-  <section id="featured" hidden style="display:none">
+  <section id="featured" hidden style="display:none" data-view="featured">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -2239,7 +2265,7 @@ html.hp-home .skip-link{position:absolute}
   </section>
 
   <!-- MARKETPLACE -->
-  <section id="marketplace">
+  <section id="marketplace" data-view="marketplace">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -2274,7 +2300,7 @@ html.hp-home .skip-link{position:absolute}
   </section>
 
   <!-- PRODUCTION EXPLORER -->
-  <section id="production">
+  <section id="production" data-view="production">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -2325,7 +2351,7 @@ html.hp-home .skip-link{position:absolute}
   </section>
 
   <!-- QUALITY -->
-  <section id="quality">
+  <section id="quality" data-view="quality">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -2375,7 +2401,7 @@ html.hp-home .skip-link{position:absolute}
   </section>
 
   <!-- SUPPLIES & SPARE PARTS -->
-  <section id="supplies">
+  <section id="supplies" data-view="supplies">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -2389,7 +2415,7 @@ html.hp-home .skip-link{position:absolute}
   </section>
 
   <!-- COMPANIES -->
-  <section id="companies">
+  <section id="companies" data-view="companies">
     <div class="wrap">
 <div id="co-static">
 <div class="sec-head"><div><h2><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h2></div></div>
@@ -2422,7 +2448,7 @@ html.hp-home .skip-link{position:absolute}
      the selected one first. Every field on it is one that already saves through BE.saveCompanyProfile,
      BE.saveCompanyContacts and BE.uploadCompanyPhoto, under the same rules. The two sections with no
      records behind them yet (الوظائف، السيرة الذاتية) say so plainly instead of showing dead controls. -->
-<section id="dash" aria-labelledby="dash-h1">
+<section id="dash" aria-labelledby="dash-h1" data-view="dash">
  <div class="dash-wrap">
   <div class="dash-head">
     <h1 id="dash-h1"><span class="t-ar">لوحة الشركة</span><span class="t-en">Company dashboard</span></h1>
@@ -2956,7 +2982,7 @@ html.hp-home .skip-link{position:absolute}
 </script>
 
   <!-- JOBS -->
-  <section id="claimpage">
+  <section id="claimpage" data-view="claimpage">
    <div class="cp-wrap">
     <div class="cp-head">
       <h1><span class="t-ar">طلب ملكية الصفحة<span id="cp-name-slot-ar" style="display:none"> – <span id="cp-co-name"></span></span></span><span class="t-en">Claim this page<span id="cp-name-slot-en" style="display:none"> – <span id="cp-co-name-en"></span></span></span></h1>
@@ -3207,7 +3233,7 @@ html.hp-home .skip-link{position:absolute}
   })();
   </script>
 
-  <section id="jobs">
+  <section id="jobs" data-view="jobs">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -3223,7 +3249,7 @@ html.hp-home .skip-link{position:absolute}
   <!-- MEDICINE DATA (preview: free official sources) -->
 
   <!-- APIS (draft preview, sample manufacturer data) -->
-  <section id="apis">
+  <section id="apis" data-view="apis">
     <div class="wrap" id="apis-main">
       <div class="sec-head">
         <div>
@@ -3258,7 +3284,7 @@ html.hp-home .skip-link{position:absolute}
   </section>
 
   <!-- R&D -->
-  <section id="rnd">
+  <section id="rnd" data-view="rnd">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -3280,7 +3306,7 @@ html.hp-home .skip-link{position:absolute}
   </section>
 
   <!-- CVs: candidates add a CV; verified Premium companies open the list -->
-  <section id="cvs">
+  <section id="cvs" data-view="cvs">
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -3341,7 +3367,7 @@ html.hp-home .skip-link{position:absolute}
     </div>
   </section>
 
-  <section id="about">
+  <section id="about" data-view="about">
     <div class="wrap">
       <a class="wordmark has-mark foot-logo" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="sec-head" style="margin-top:14px"><div><h2 data-i18n="about_h">About us</h2></div></div>
@@ -3352,14 +3378,14 @@ html.hp-home .skip-link{position:absolute}
       </div>
     </div>
   </section>
-  <section id="contact">
+  <section id="contact" data-view="contact">
     <div class="wrap">
       <div class="sec-head"><div><h2 data-i18n="contact_h">Contact us</h2><p data-i18n="contact_p">Questions, partnerships or listing your company? Email us:</p></div></div>
       <p><a class="foot-mail" href="mailto:pharmandi9@gmail.com" dir="ltr">pharmandi9@gmail.com</a></p>
     </div>
   </section>
   <!-- PRIVACY -->
-  <section id="privacy">
+  <section id="privacy" data-view="privacy">
     <div class="wrap">
       <div class="sec-head"><div><h2 data-i18n="priv_h">Privacy</h2><p data-i18n="priv_p">What we hold, who can see it, and how to have it removed. Plain words, no legal code.</p></div></div>
       <div class="about-grid">
@@ -3389,7 +3415,7 @@ html.hp-home .skip-link{position:absolute}
   <!-- 19 Dec 2026, his decision: subscriptions are off, and the page keeps only its name. The plan
        cards, the comparison table and the button that opened Companies are gone; the copy that
        promised plans and prices is listed for his word rather than rewritten here. -->
-  <section id="plans">
+  <section id="plans" data-view="plans">
     <div class="wrap">
       <div class="sec-head"><div><h2 data-i18n="plans_h">Subscriptions</h2><p data-i18n="plans_off">Subscriptions are not open yet.</p></div></div>
     </div>
@@ -3421,7 +3447,7 @@ html.hp-home .skip-link{position:absolute}
   <div id="ud-body"></div>
 </aside>
 
-<section id="owner" class="owner-page" aria-labelledby="owner-title"><div class="wrap owner-wrap">
+<section id="owner" class="owner-page" aria-labelledby="owner-title" data-view="owner"><div class="wrap owner-wrap">
   <div class="od-head"><h2 id="owner-title" data-i18n="own_h">Admin notifications</h2></div>
   <p class="mini" data-i18n="own_p">Only you see this. Someone wants to post. Approve to publish and verify the company, or reject.</p>
   <h4 class="od-sub"><span data-i18n="pending_h">Pending approval</span> <span class="status-badge status-pending" id="pending-count">0</span></h4>
@@ -9441,7 +9467,11 @@ var VIEWS=['marketplace','production','quality','supplies','companies','jobs','a
 (function(){ var o=document.getElementById('owner'); if(o) document.getElementById('top').appendChild(o); })();
 (function(){
   var main=document.getElementById('top'); var kids=[].slice.call(main.children);
-  kids.forEach(function(k){ k.setAttribute('data-view', (k.id && VIEWS.indexOf(k.id)>-1) ? k.id : 'home'); });
+  /* 25 Dec 2026: a child of #top whose id is not a route used to be tagged 'home', so every legacy
+     block that is not a route - the old featured-machines strip above all - was treated as part of
+     the home view and shown on it. The new home page is the home view now. A child that is neither
+     a route nor #home keeps a view name no route can match, so it is never the visible one. */
+  kids.forEach(function(k){ k.setAttribute('data-view', !k.id ? 'x-anon' : ((VIEWS.indexOf(k.id)>-1 || k.id==='home') ? k.id : 'x-'+k.id)); });
 })();
 /* 16 Dec 2026: the company dashboard is one view with the company in the hash (#dash-<slug>), and
    #edit-<slug> still lands on it, so the claimed page's link did not have to change. */
@@ -11028,6 +11058,11 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
 })();
 
 </script>
+
+<script>(function(){var row=document.getElementById('hp-cards-scroll'),btn=document.getElementById('hp-cc-next');if(!row||!btn)return;
+function upd(){btn.classList.toggle('on', row.scrollWidth-row.clientWidth>8);}
+btn.addEventListener('click',function(){row.scrollBy({left:row.clientWidth*0.8,behavior:'smooth'});});
+row.addEventListener('scroll',upd);window.addEventListener('resize',upd);setTimeout(upd,300);})();</script>
 </body>
 
 </html>
