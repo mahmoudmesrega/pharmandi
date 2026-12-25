@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>الصفحة غير موجودة | Pharmandi</title>
+<!-- 18 Dec 2026, finding PH-65. This file used to be the React preview's shell: a navy body with an
+     empty #root and a script tag pointing at ./assets/index-*.js, which this site does not ship. A
+     visitor who mistyped an address, or followed a card with no page behind it, got a blank dark
+     screen with no way out. It is now a real page: the site's own header, a sentence, and a way home.
+     It carries noindex because a 404 has nothing to index. -->
+<meta name="robots" content="noindex,follow" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" />
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:'Manrope';src:url('/fonts/manrope-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{color-scheme:light;--ink:#0a1e3c;--ink-2:#44597a;--line:#d7e0ec;--teal:#2c3190;--teal-deep:#212263;--teal-soft:#f2f3fb}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f6f8fc;color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  min-height:100vh;display:flex;flex-direction:column;line-height:1.55}
+html[lang="ar"] body{font-family:'PlexAr','Manrope',system-ui,sans-serif}
+/* the site's own header: the same teal bar and the same wordmark markup, nothing redrawn */
+header.top{background:var(--teal)}
+header.top .wrap{max-width:1180px;margin:0 auto;padding:16px 20px;display:flex;align-items:center}
+.wordmark{color:#fff;text-decoration:none;font-weight:800;font-size:1.35rem;letter-spacing:.2px}
+.wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
+.wordmark span{color:#9ec2ec}
+.wm-mark{height:38px;width:auto;flex:none;transform:translateY(1px)}
+.wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px}
+.box{max-width:640px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:44px 28px;box-shadow:0 10px 30px rgba(33,34,99,.08)}
+.code{font-size:clamp(56px,12vw,88px);font-weight:800;line-height:1;color:var(--teal);letter-spacing:2px;margin:0}
+h1{font-size:clamp(20px,3.6vw,26px);margin:14px 0 8px;color:var(--ink)}
+p{margin:0 0 24px;color:var(--ink-2);font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;
+  background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:1rem}
+.btn:hover{background:var(--teal-deep)}
+.btn:focus-visible{outline:3px solid #7a5cff;outline-offset:3px}
+footer{padding:18px 20px 26px;text-align:center;color:var(--ink-2);font-size:.82rem}
+/* one language at a time: both are in the markup, one is shown, exactly as the main page does it */
+html[lang="ar"] .t-en{display:none}
+html[lang="en"] .t-ar{display:none}
+html[lang="en"] body{font-family:'Manrope',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark has-mark" href="/" aria-label="Pharmandi"><img class="wm-mark" src="/mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+  </div>
+</header>
+<main>
+  <div class="box">
+    <p class="code" aria-hidden="true">404</p>
+    <h1><span class="t-ar">الصفحة غير موجودة</span><span class="t-en">Page not found</span></h1>
+    <p><span class="t-ar">ربما نُقلت هذه الصفحة أو لم تعد متاحة.</span><span class="t-en">This page may have moved or is no longer available.</span></p>
+    <a class="btn" href="/"><span class="t-ar">العودة إلى الرئيسية</span><span class="t-en">Back to Home</span></a>
+  </div>
+</main>
+<footer><span class="t-ar">&copy; 2026 فارماندي</span><span class="t-en">&copy; 2026 Pharmandi</span></footer>
+<script>
+/* The 404 is served by the host, so it has to work out the language itself: ?lang= first, then the
+   language the visitor last chose on the site, then Arabic. No other behaviour, and nothing here
+   touches the site's own state. */
+(function(){
+  var code = 'ar';
+  try{
+    var q = /[?&]lang=(en|ar)\b/.exec(location.search);
+    if(q) code = q[1];
+    else { var s = localStorage.getItem('pm_lang'); if(s==='en'||s==='ar') code = s; }
+  }catch(e){}
+  document.documentElement.lang = code;
+  document.documentElement.dir = code==='ar' ? 'rtl' : 'ltr';
+  document.title = code==='ar' ? 'الصفحة غير موجودة | Pharmandi' : 'Page not found | Pharmandi';
+})();
+</script>
+</body>
+</html>
