@@ -1474,6 +1474,7 @@ try{ if(/\/index\.html$/.test(location.pathname)){ history.replaceState(null,'',
   .prod-side-wrap[open] .prod-side-sum::after{content:'▴'}
   .prod-panel .prod-side{position:static;border:0;border-radius:0;padding:0 14px 14px;background:transparent}
 }
+
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -2069,6 +2070,25 @@ html.hp-home .skip-link{position:absolute}
   html.hp-home .hp-hero{padding-top:76px}
 }
 
+  /* 25 Dec 2026, his instruction on the home page type: one light neo-grotesque family across the
+     page, the headline large and light with tight leading, the subtitle small and light beneath it,
+     and the Arabic set in an Arabic face at a matching optical weight rather than left as it was.
+     Layout, spacing, the search row, the buttons and the tiles are untouched: this block restates
+     the type of the headline, the subtitle and the section headings only. */
+  .hp-root .hp-hero h1{font-weight:400;font-size:clamp(30px,5.6vw,78px);line-height:1.03;letter-spacing:-.03em;max-width:880px}
+  .hp-root .hp-sub{font-weight:400;font-size:clamp(14px,1.15vw,17px);line-height:1.6;max-width:640px}
+  .hp-root .hp-sec-txt h2{font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.05;letter-spacing:-.025em}
+  .sec-head h2{font-weight:400;letter-spacing:-.015em}
+  [dir="rtl"] .hp-root .hp-hero h1{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:400;font-size:clamp(28px,4.4vw,62px);line-height:1.34;letter-spacing:0}
+  [dir="rtl"] .hp-root .hp-sub{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:400;font-size:clamp(14px,1.15vw,18px);line-height:1.8}
+  [dir="rtl"] .hp-root .hp-sec-txt h2{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:400;font-size:clamp(24px,3.4vw,46px);line-height:1.4;letter-spacing:0}
+  [dir="rtl"] .sec-head h2{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:400}
+  /* 25 Dec 2026, his word: the language control is the globe alone - no word, no chevron - in the
+     same place and the same size, still opening the language list on click. The label stays on the
+     button as its accessible name, so a screen reader still hears what it is. */
+  #lang-dd .comp-dd-btn>.lbl>span{display:none}
+  #lang-dd .comp-dd-btn>.arr{display:none}
+  #lang-dd .comp-dd-btn{width:40px;min-width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
 </style>
 </head>
 <body>
@@ -2158,7 +2178,7 @@ html.hp-home .skip-link{position:absolute}
     </div>
   </div>
 </section>
-<section class="hp-strip"><div class="hp-strip-in"><a class="hp-cat" href="#marketplace"><div class="hp-ic"><img src="assets/home/tile-marketplace.jpg" alt=""></div><h3><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h3><p><span class="t-ar">ماكينات جديدة ومستعملة</span><span class="t-en">New &amp; used machines</span></p></a><a class="hp-cat" href="#production"><div class="hp-ic"><img src="assets/home/tile-production.jpg" alt=""></div><h3><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h3><p><span class="t-ar">خطوط ومعدات</span><span class="t-en">Lines &amp; equipment</span></p></a><a class="hp-cat" href="#quality"><div class="hp-ic"><img src="assets/home/tile-quality.jpg" alt=""></div><h3><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h3><p><span class="t-ar">معامل وIPC</span><span class="t-en">Lab &amp; IPC</span></p></a><a class="hp-cat" href="#supplies"><div class="hp-ic"><img src="assets/home/tile-supplies.jpg" alt=""></div><h3><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></h3><p><span class="t-ar">مستهلكات وقطع غيار</span><span class="t-en">Consumables &amp; spares</span></p></a><a class="hp-cat" href="#companies"><div class="hp-ic"><img src="assets/home/tile-companies.jpg" alt=""></div><h3><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h3><p><span class="t-ar">دليل حسب البلد</span><span class="t-en">Directory by country</span></p></a><a class="hp-cat" href="#jobs"><div class="hp-ic"><img src="assets/home/tile-jobs.jpg" alt=""></div><h3><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h3><p><span class="t-ar">وظائف الفارما</span><span class="t-en">Pharma careers</span></p></a><a class="hp-cat" href="#apis"><div class="hp-ic"><img src="assets/home/tile-apis.jpg" alt=""></div><h3><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></h3><p><span class="t-ar">موردون موثّقون</span><span class="t-en">Verified suppliers</span></p></a><a class="hp-cat" href="#cvs"><div class="hp-ic"><img src="assets/home/tile-jobs.jpg" alt=""></div><h3><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h3><p><span class="t-ar">كفاءات الفارما</span><span class="t-en">Pharma talent</span></p></a></div></section>
+
 <section class="hp-sec" id="hp-marketplace"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-marketplace.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h2><p><span class="t-ar">ماكينات فارما جديدة ومستعملة في مكان واحد، مباشرة من الشركات اللي بتبيعها.</span><span class="t-en">New and used pharma machines in one place, direct from the companies that sell them.</span></p><div class="hp-cards"><a class="hp-card" href="#marketplace"><h3><span class="t-ar">ماكينات جديدة</span><span class="t-en">New machines</span></h3><p><span class="t-ar">معدات إنتاج وتعبئة من المصنعين والموزعين.</span><span class="t-en">Production and packaging equipment from manufacturers and distributors.</span></p></a><a class="hp-card" href="#marketplace"><h3><span class="t-ar">ماكينات مستعملة</span><span class="t-en">Used machines</span></h3><p><span class="t-ar">معدات مستعملة من مصانع فارما، بالحالة والمكان.</span><span class="t-en">Pre-owned equipment from pharma factories, with condition and location.</span></p></a><a class="hp-card" href="#marketplace"><h3><span class="t-ar">اطلب عرض سعر</span><span class="t-en">Request a quote</span></h3><p><span class="t-ar">ابعت طلبك للبائع وقارن الردود.</span><span class="t-en">Send your request to the seller and compare replies.</span></p></a></div><a class="hp-sec-cta" href="#marketplace"><span class="t-ar">تصفح السوق →</span><span class="t-en">Explore marketplace →</span></a></div></div></section>
 <section class="hp-sec alt rev" id="hp-production"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-production.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h2><p><span class="t-ar">دور على المعدات بالبلد والماركة والموديل لكل مرحلة في تصنيع الدواء.</span><span class="t-en">Find equipment by country, brand and model for every stage of making medicine.</span></p><div class="hp-cards"><a class="hp-card" href="#production"><h3><span class="t-ar">مكابس أقراص</span><span class="t-en">Tablet presses</span></h3><p><span class="t-ar">مكابس وبانشات ودايز للأشكال الصلبة.</span><span class="t-en">Presses, punches and dies for solid dosage forms.</span></p></a><a class="hp-card" href="#production"><h3><span class="t-ar">تعبئة كبسولات</span><span class="t-en">Capsule filling</span></h3><p><span class="t-ar">معدات تعبئة وتلميع وفحص.</span><span class="t-en">Filling, polishing and inspection equipment.</span></p></a><a class="hp-card" href="#production"><h3><span class="t-ar">كوتنج وتحبيب</span><span class="t-en">Coating &amp; granulation</span></h3><p><span class="t-ar">محببات ومجففات وخلاطات وأحواض كوتنج.</span><span class="t-en">Granulators, dryers, mixers and coating pans.</span></p></a></div><a class="hp-sec-cta" href="#production"><span class="t-ar">تصفح الإنتاج →</span><span class="t-en">Browse production →</span></a></div></div></section>
 <section class="hp-sec" id="hp-quality"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-quality.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h2><p><span class="t-ar">أجهزة معامل وأجهزة رقابة أثناء التشغيل لفرق الجودة.</span><span class="t-en">Lab equipment and in-process control instruments for QC and QA teams.</span></p><div class="hp-cards"><a class="hp-card" href="#quality"><h3><span class="t-ar">أجهزة معمل</span><span class="t-en">Lab instruments</span></h3><p><span class="t-ar">HPLC وذوبان وموازين وأجهزة اختبار.</span><span class="t-en">HPLC, dissolution, balances and testing equipment.</span></p></a><a class="hp-card" href="#quality"><h3><span class="t-ar">أجهزة IPC</span><span class="t-en">IPC instruments</span></h3><p><span class="t-ar">فحص الصلابة والتفتت والسمك والوزن.</span><span class="t-en">Hardness, friability, thickness and weight checks.</span></p></a><a class="hp-card" href="#quality"><h3><span class="t-ar">معايرة</span><span class="t-en">Calibration</span></h3><p><span class="t-ar">خدمات وأدوات تخلي النتائج موثوقة.</span><span class="t-en">Services and tools that keep results trustworthy.</span></p></a></div><a class="hp-sec-cta" href="#quality"><span class="t-ar">تصفح الجودة →</span><span class="t-en">Browse quality →</span></a></div></div></section>
@@ -2935,7 +2955,6 @@ html.hp-home .skip-link{position:absolute}
 })();
 </script>
 
-
   <!-- JOBS -->
   <section id="claimpage">
    <div class="cp-wrap">
@@ -3434,7 +3453,6 @@ html.hp-home .skip-link{position:absolute}
   <!-- 20 Dec 2026, his decision: subscriptions are off, so this block goes. Its heading had lost its
        words and stood as an empty pill above "Nothing here yet." - removing the block removes both. -->
 </div></section>
-
 
 <!-- 13 Dec 2026, the owner's shape: straight after any sign-in, one small dialog with two choices
      and nothing else. Dismissing it (Esc) writes nothing, so the person is treated as an individual
@@ -4376,9 +4394,6 @@ Object.assign(I18N.ar,{cd_cert:'الشهادة',cd_status:'الحالة',cd_deta
    can select one of them any more: PM_LANG_CODES and the menu are English and Arabic. */
 function pmMergePack(){ /* 18 Dec 2026: nothing to merge - two languages, both in this file. */ }
 pmMergePack();
-
-
-
 
 
 
