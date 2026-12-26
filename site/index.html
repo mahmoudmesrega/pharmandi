@@ -5322,8 +5322,40 @@ function verifiedBadge(name){
   var tier=badgeTier(name); if(!tier) return '';
   var isAr=document.documentElement.lang==='ar';
   var tip=t('verified')+' \u00b7 '+(isAr?(tier==='yellow'?'شارة ذهبية':'شارة زرقاء'):(tier==='yellow'?'Gold badge':'Blue badge'));
-  return ' <span class="vseal '+(tier==='yellow'?'vb':'vbl')+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg></span>';
+  var more=' <button class="vseal-more" type="button" data-bdg-more="'+tier+'" aria-label="'+esc(tip)+'">\u25be</button>';
+  return ' <span class="vseal '+(tier==='yellow'?'vb':'vbl')+'" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg></span>'+more;
 }
+/* 26 Dec 2026, his badge spec: the marker on the card follows the badge he already has, with a small
+   arrow beside it that opens one sentence saying what that badge means. The sentence is his, in both
+   languages, and nothing else is drawn. */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.vseal-more{background:none;border:0;padding:0 2px;margin:0 0 0 1px;cursor:pointer;font-size:11px;line-height:1;color:#2c3190;vertical-align:middle}'
+    +'.bdg-pop{position:absolute;z-index:9999;max-width:290px;background:#fff;color:#1b2540;border:1px solid #d8e0ef;border-radius:10px;box-shadow:0 10px 26px rgba(20,30,60,.16);padding:10px 12px;font-size:13px;line-height:1.6}';
+  document.head.appendChild(st);
+  var BDG_TEXT={
+    yellow:{ar:'الشركة دي شايلة الشارة الصفراء. بتشوف كل حاجة على فارماندي، بما فيها السير الذاتية.',
+            en:'This company carries the yellow badge. It can see everything on Pharmandi, including CVs.'},
+    blue:{ar:'الشركة دي شايلة الشارة الزرقاء. بتشوف كل حاجة على فارماندي ما عدا السير الذاتية.',
+          en:'This company carries the blue badge. It can see everything on Pharmandi except CVs.'}
+  };
+  function closePop(){ var p=document.querySelector('.bdg-pop'); if(p&&p.parentNode) p.parentNode.removeChild(p); }
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-bdg-more]'):null;
+    if(!b){ closePop(); return; }
+    e.preventDefault(); e.stopPropagation();
+    var was=b.nextElementSibling&&b.nextElementSibling.classList&&b.nextElementSibling.classList.contains('bdg-pop');
+    closePop(); if(was) return;
+    var tier=b.getAttribute('data-bdg-more')||'blue', txt=BDG_TEXT[tier]||BDG_TEXT.blue;
+    var isAr=document.documentElement.lang==='ar';
+    var d=document.createElement('div'); d.className='bdg-pop'; d.setAttribute('dir',isAr?'rtl':'ltr');
+    d.textContent=isAr?txt.ar:txt.en;
+    b.parentNode.insertBefore(d,b.nextSibling);
+    var r=b.getBoundingClientRect();
+    d.style.top=(window.scrollY+r.bottom+6)+'px';
+    d.style.left=Math.max(8,Math.min(window.scrollX+r.left-10,window.scrollX+document.documentElement.clientWidth-300))+'px';
+  });
+})();
 function monoFrom(name){ var p=(name||'?').trim().split(/\s+/); var m=''; for(var i=0;i<p.length&&i<2;i++) m+=p[i].charAt(0).toUpperCase(); return m||'?'; }
 // 10 Dec 2026: esc is called on whatever a record holds, and a quote request holds its items as a
 // list, so (s||'').replace threw a TypeError and the whole My requests panel died. Coerce first.
