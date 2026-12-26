@@ -3447,7 +3447,10 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
         if(t<100) setTimeout(function(){ waitMe(t+1); },200);
       })(0);
     }
-    document.addEventListener('DOMContentLoaded', start);
+    /* 27 Dec 2026, found on the live preview: the built page loads its scripts deferred, so DOMContentLoaded
+       has already fired by the time this runs and the listener never fires - the page sat with no company.
+       Run at once unless the document is still parsing. */
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
     window.addEventListener('hashchange', function(){ if(/^#claim-/.test(location.hash||'')){ slug=''; coName=''; knownSlug=false; openClaim(); } });
     window.pmClaimStep=step;
   })();
