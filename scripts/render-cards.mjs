@@ -77,6 +77,9 @@ export function renderCards(root) {
     const rec = records[slug];
     if (!rec) { missing.push(slug); return card; }
     let out = card;
+    /* 26 Dec 2026: the kind chips filter on the record's sector as well as its role, so the card
+       carries the sector as an attribute rather than the page guessing it from the card's text. */
+    out = out.replace('<article class="cocard"', '<article class="cocard" data-sector="' + esc((rec.sector_en || '').toLowerCase()) + '"');
     const nameEn = (rec.name_en || '').trim();
     const nameAr = (rec.name_ar || rec.name_en || '').trim();
     /* 24 Dec 2026: a record whose English name is empty is one whose source lists it in Arabic only -
