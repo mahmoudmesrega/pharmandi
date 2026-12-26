@@ -889,13 +889,12 @@ service cloud.firestore {
       allow get: if isSelf(uid) || isAdmin();
       allow list: if isAdmin();
       allow create: if isSelf(uid) && verifiedUser() && notSuspended()
-        && request.resource.data.keys().hasOnly(['pending','cap','ts'])
-        && request.resource.data.pending == 1
-        && request.resource.data.cap == 20;
+        && request.resource.data.keys().hasOnly(['pending','ts'])
+        && request.resource.data.pending == 1;
       allow update: if isSelf(uid) && notSuspended()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','ts']);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cap']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','cap','ts']);
       allow delete: if isAdmin();
     }
     /* 26 Dec 2026, his own spec: when a company is at its cap and asks for more, the request carries the

@@ -6927,6 +6927,8 @@ function postFailHtml(err){
   var code=String((err&&(err.code||err.message))||'error');
   var msg;
   if(/need-company/.test(code)) msg=pick(0,'Type the company name on the ad, then send it again. Nothing was saved.','اكتب اسم الشركة على الإعلان وأرسله مرة أخرى. لم يتم أي حفظ.','Bitte den Firmennamen in die Anzeige eintragen und erneut senden. Es wurde nichts gespeichert.','Scrivi il nome dell\'azienda nell\'annuncio e invia di nuovo. Non \u00e8 stato salvato nulla.');
+  else if(/trial-cap/.test(code)) msg=pick(0,'You have reached the limit allowed for the trial period.','وصلت للحد المسموح في الفترة التجريبية.','Sie haben das im Testzeitraum erlaubte Limit erreicht.','Hai raggiunto il limite consentito nel periodo di prova.')
+    + ' <button class="btn small" type="button" onclick="BE.requestCapIncrease()">'+pick(0,'Request an increase','اطلب زيادة الحد','Erhoehung anfragen','Richiedi un aumento')+'</button>';
   else if(/day-cap/.test(code)) msg=pick(0,'This account has reached the daily limit for ads. Nothing was saved. Try again tomorrow.','وصل هذا الحساب إلى الحد اليومي للإعلانات. لم يتم أي حفظ. جرّب غداً.','Dieses Konto hat das Tageslimit f\u00fcr Anzeigen erreicht. Es wurde nichts gespeichert.','Questo account ha raggiunto il limite giornaliero di annunci. Non \u00e8 stato salvato nulla.');
   else if(/permission-denied|insufficient/i.test(code)) msg=(function(){
       /* PH-29b: if this account has not confirmed its address, that is the refusal, not a limit.
@@ -10273,7 +10275,7 @@ async function pmBootFB(){
       var b=fs.writeBatch(db);
       if(republish){
         o.status='pending';
-        b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(1),ad:String(id)},{merge:true});
+        b.set(fs.doc(db,'adCaps',String((cur&&cur.ownerUid)||'')),{pending:fs.increment(1),ts:fs.serverTimestamp()},{merge:true});
       }
       b.update(fs.doc(db,'ads',String(id)),o);
       BE.auditAppend(b,'ad.edit',String(id),'','edited');
@@ -10314,9 +10316,15 @@ async function pmBootFB(){
       var sameWindow=!!(dayPrev&&dayPrev.dayStart&&dayPrev.dayStart.toMillis&&dayPrev.dayStart.toMillis()===dayStart.toMillis());
       var dayCount=sameWindow?(((dayPrev&&dayPrev.count)||0)+1):1;
       if(dayCount>20) throw new Error('day-cap');
+      /* 26 Dec 2026, his spec: the cap is 20 pending ads per company account, and the check is made
+         before the write so the person is told plainly and offered the increase instead of a refusal. */
+      var capSnap=null; try{ capSnap=await fs.getDoc(fs.doc(db,'adCaps',uid)); }catch(e){ capSnap=null; }
+      var capNow=capSnap&&capSnap.exists()?((capSnap.data()||{}).cap||20):20;
+      var pendNow=capSnap&&capSnap.exists()?((capSnap.data()||{}).pending||0):0;
+      if(pendNow>=capNow) throw new Error('trial-cap');
       var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'ads'));
       b.set(ref,ad);
-      b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(1),ad:ref.id},{merge:true});
+      b.set(fs.doc(db,'adCaps',uid),{pending:fs.increment(1),ts:fs.serverTimestamp()},{merge:true});
       b.set(dayRef,{count:dayCount,dayStart:dayStart},{merge:true});
       b.set(fs.doc(db,'adCounters',ref.id),{uid:uid,day:day});
       b.set(fs.doc(db,'counters','lastAd_'+uid),{ts:fs.serverTimestamp()},{merge:true});
@@ -10354,12 +10362,24 @@ async function pmBootFB(){
       var ref=fs.doc(fs.collection(db,'audit'));
       if(batch) batch.set(ref,data); else fs.setDoc(ref,data).catch(function(e){ pmWarn('writing an audit row',e); });
     },
+    /* 26 Dec 2026, his spec: the button beside the limit message files one request that carries the
+       company name, the account and how many ads it wants to publish. It lands in the admin page; no
+       email is sent anywhere in this path. */
+    requestCapIncrease:async function(want){
+      var uid=auth.currentUser&&auth.currentUser.uid; if(!uid) throw new Error('signed-out');
+      var company=(ACCT&&(ACCT.company||ACCT.name))||'';
+      var n=parseInt(want,10); if(!(n>0)) n=50;
+      await fs.setDoc(fs.doc(db,'capRequests',uid),{company:String(company),uid:String(uid),want:n,ts:fs.serverTimestamp(),status:'new'});
+      try{ pmWarn('cap-request',null); }catch(e){}
+      alert(pick(0,'Request sent. You will hear back soon.','تم إرسال الطلب، وهيظهر لك رد قريب.','Anfrage gesendet. Sie erhalten bald eine Antwort.','Richiesta inviata. Riceverai presto una risposta.'));
+      return true;
+    },
     setAdStatus:async function(id,st){
       // PHM-029: read the ad first. The pending counter moves only when the ad actually leaves
       // pending, so re-saving an ad that is already published no longer decrements it again.
       var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:'';
       var b=fs.writeBatch(db); b.update(fs.doc(db,'ads',id),{status:st});
-      if(was==='pending' && st!=='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true});
+      if(was==='pending' && st!=='pending') b.set(fs.doc(db,'adCaps',String((d.data()||{}).ownerUid||'')),{pending:fs.increment(-1),ts:fs.serverTimestamp()},{merge:true});
       BE.auditAppend(b,st==='published'?'ad.approve':'ad.reject',id,was,st);
       await b.commit(); },
     // D3 (10 Dec 2026): one tap puts the listing back on the board for another 90 days. Only the
@@ -10369,7 +10389,7 @@ async function pmBootFB(){
       var uid=auth.currentUser&&auth.currentUser.uid; if(!uid) throw new Error('signed-out');
       await fs.updateDoc(fs.doc(db,'ads',String(id)),{ts:fs.serverTimestamp(),day:pmDayUTC()});
     },
-    deleteAd:async function(id){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(was==='pending') b.set(fs.doc(db,'counters','pendingGlobal'),{count:fs.increment(-1),ad:id},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
+    deleteAd:async function(id){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(was==='pending') b.set(fs.doc(db,'adCaps',String((d.data()||{}).ownerUid||'')),{pending:fs.increment(-1),ts:fs.serverTimestamp()},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
     deleteRecord:async function(col,id){ if(col!=='applications'&&col!=='requests'&&col!=='plan_requests') return Promise.reject();
       var d=await fs.getDoc(fs.doc(db,col,id)); var b=fs.writeBatch(db); b.delete(fs.doc(db,col,id));
       BE.auditAppend(b,col==='applications'?'application.delete':'request.delete',id,d.exists()?JSON.stringify(d.data()).slice(0,200):'','deleted');
