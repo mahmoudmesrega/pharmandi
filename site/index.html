@@ -3679,6 +3679,10 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
        on this row, and no bulk action. -->
   <h4 class="od-sub"><span class="t-ar">الصفحات المستلمة</span><span class="t-en">Claimed pages</span> <span class="status-badge status-pending" id="co-claim-count">0</span></h4>
   <div class="admin-list" id="co-claim-list"></div>
+  <!-- 26 Dec 2026, his spec: a company at its cap asks for more, and the request lands here. The count
+       beside the title is the number of new ones; nothing is sent by email. -->
+  <h4 class="od-sub"><span class="t-ar">طلبات زيادة الحد</span><span class="t-en">Requests to raise the limit</span> <span class="t-ar">طلبات جديدة</span><span class="t-en">New</span> <span class="status-badge status-pending" id="cap-count">0</span></h4>
+  <div class="admin-list" id="cap-req-list"></div>
   <h4 class="od-sub"><span data-i18n="own_apps">Job applications</span> <span class="status-badge status-pending" id="apps-count">0</span></h4>
   <div class="admin-list" id="apps-list"></div>
   <h4 class="od-sub cv-open-row"><span data-i18n="own_cvs">CVs from candidates</span> <span class="status-badge status-pending" id="cvs-count">0</span> <a class="btn ghost small" href="#cvs" data-i18n="cvs_open_admin">Open the CVs page</a></h4>
@@ -9245,6 +9249,35 @@ function renderAdminInbox(){
   renderCvAdmin();
   var al=document.getElementById('apps-list'), rl=document.getElementById('reqs-list');
   if(!al||!rl||!ownerMode||!BE) return;
+  /* 26 Dec 2026, his spec: the cap requests list, with the new ones counted in the badge beside the
+     title and one approve and one reject on each row. */
+  (function(){
+    var el=document.getElementById('cap-req-list'); if(!el) return;
+    BE.listAll('capRequests').then(function(l){
+      l=l||[];
+      var fresh=l.filter(function(r){ return String(r.status||'')==='new'; });
+      var cc=document.getElementById('cap-count'); if(cc) cc.textContent=fresh.length;
+      el.innerHTML = l.length ? l.map(function(r){
+        var open=String(r.status||'')==='new';
+        return '<div class="admin-card"><div style="flex:1;min-width:220px">'
+          +'<h4 style="margin-top:8px">'+esc(r.company||'')+'</h4>'
+          +'<p><bdi dir="ltr">'+esc(String(r.uid||''))+'</bdi> · '+esc(String(r.want||''))+' · '+fmtDate(r.ts)+'</p></div>'
+          +'<div class="admin-actions">'+(open
+            ? '<button class="btn small" data-cap-ok="'+esc(r.uid||'')+'" data-cap-want="'+esc(String(r.want||20))+'">موافقة</button>'
+              +'<button class="btn small ghost" data-cap-no="'+esc(r.uid||'')+'">رفض</button>'
+            : '<span class="pill">'+esc(String(r.status||''))+'</span>')
+          +'</div></div>';
+      }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
+      [].forEach.call(el.querySelectorAll('[data-cap-ok]'),function(b){ b.addEventListener('click',function(){
+        var u=this.getAttribute('data-cap-ok'), w=this.getAttribute('data-cap-want');
+        BE.approveCap(u,w).then(function(){ b.textContent='✓'; }).catch(function(){ pmWarn('raising the cap',null); });
+      }); });
+      [].forEach.call(el.querySelectorAll('[data-cap-no]'),function(b){ b.addEventListener('click',function(){
+        var u=this.getAttribute('data-cap-no');
+        BE.rejectCap(u).then(function(){ b.textContent='✓'; }).catch(function(){ pmWarn('rejecting the request',null); });
+      }); });
+    }).catch(function(){});
+  })();
   BE.listAll('applications').then(function(l){
     document.getElementById('apps-count').textContent=l.length;
     al.innerHTML = l.length? l.map(function(a){
@@ -10373,6 +10406,19 @@ async function pmBootFB(){
       try{ pmWarn('cap-request',null); }catch(e){}
       alert(pick(0,'Request sent. You will hear back soon.','تم إرسال الطلب، وهيظهر لك رد قريب.','Anfrage gesendet. Sie erhalten bald eine Antwort.','Richiesta inviata. Riceverai presto una risposta.'));
       return true;
+    },
+    /* 26 Dec 2026, his spec: approving raises the cap for that one company, rejecting leaves it where
+       it is. Both only mark the request; the company's own cap lives on adCaps/<uid>. */
+    approveCap:async function(uid,want){
+      var me=(auth.currentUser&&auth.currentUser.uid)||'';
+      var b=fs.writeBatch(db);
+      b.set(fs.doc(db,'capRequests',String(uid)),{status:'approved',decidedAt:fs.serverTimestamp(),decidedBy:me},{merge:true});
+      b.set(fs.doc(db,'adCaps',String(uid)),{cap:Math.max(1,parseInt(want,10)||20)},{merge:true});
+      await b.commit();
+    },
+    rejectCap:async function(uid){
+      var me=(auth.currentUser&&auth.currentUser.uid)||'';
+      await fs.setDoc(fs.doc(db,'capRequests',String(uid)),{status:'rejected',decidedAt:fs.serverTimestamp(),decidedBy:me},{merge:true});
     },
     setAdStatus:async function(id,st){
       // PHM-029: read the ad first. The pending counter moves only when the ad actually leaves
