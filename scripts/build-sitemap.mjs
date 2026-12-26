@@ -40,8 +40,13 @@ export function buildSitemap(distDir, date = commitDate()) {
 
   const coDir = join(distDir, 'co');
   const pages = readdirSync(coDir).filter((f) => f.endsWith('.html')).sort();
+  /* 26 Dec 2026, the deep audit's sitemap finding: every one of the 1001 company pages carried the same
+     lastmod, the build's own date, so the stamp said "all of these changed today" on every deploy and told
+     a crawler nothing. The build cannot know when a record changed without asking git for each file, so a
+     company page carries no lastmod at all: the field is optional, and a missing one is honest where a
+     wrong one is not. The home pair keeps it, because the home page really is rebuilt on every deploy. */
   for (const f of pages) {
-    urls.push(`  <url>\n    <loc>${SITE}/co/${f}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`);
+    urls.push(`  <url>\n    <loc>${SITE}/co/${f}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`);
   }
   urls.push(`  <url>\n    <loc>${SITE}/disclaimer.html</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>`);
 
