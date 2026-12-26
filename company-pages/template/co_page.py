@@ -223,7 +223,7 @@ def facts(rec):
         claimline = ('<div class="claimline">'
                      + f'<span>{T("هل دي شركتك؟", "Is this your company?")}</span>'
                      + f'<a href="claim-ask.html">{T("استلم الصفحة وعدّلها", "Claim this page and edit it")} {T("←", "→")}</a>'
-                     + f'<small>{T("الدخول بإيميل على دومين الشركة الرسمي، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.", "Sign in with an email on the company official domain; the claim is reviewed before any editing right opens.")}</small>'
+                     + f'<small>{T("الدخول بإيميل شغل، مش إيميل مجاني، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.", "Sign in with a work email, not a free one; the claim is reviewed before any editing right opens.")}</small>'
                      + '</div>')
     return f"""
 <div class="wrap"><div class="facts">{items}</div>

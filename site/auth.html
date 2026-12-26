@@ -91,8 +91,17 @@
   var lang = 'en';
   try {
     var fromLink = (params.get('lang') || '').toLowerCase();
-    if (fromLink.indexOf('ar') === 0) lang = 'ar';
-    else if (!fromLink) { var stored = localStorage.getItem('pm_lang'); if (stored === 'ar') lang = 'ar'; }
+    /* 27 Dec 2026, the review's finding: this page answered in Arabic to a visitor who came from the
+       English claim page, because the only fallbacks were the mail's own lang and a stored choice that
+       may never have been written. The page the mail returns to carries the visitor's language, so it
+       is read next, before the stored choice. */
+    var fromReturn = '';
+    try {
+      var cu = new URL(params.get('continueUrl') || '', location.origin);
+      fromReturn = (cu.searchParams.get('lang') || '').toLowerCase();
+    } catch (e2) { }
+    if (fromLink.indexOf('ar') === 0 || (!fromLink && fromReturn.indexOf('ar') === 0)) lang = 'ar';
+    else if (!fromLink && !fromReturn) { var stored = localStorage.getItem('pm_lang'); if (stored === 'ar' || stored === '"ar"') lang = 'ar'; }
   } catch (e) { /* a blocked localStorage must not stop the link from working */ }
 
   var t = T[lang] || T.en;

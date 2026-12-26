@@ -3312,6 +3312,10 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       }
     }
     function setMsg(id,txt,cls){ var e=$(id); if(!e) return; e.className='cp-msg '+(cls||''); e.textContent=txt||''; }
+    /* 27 Dec 2026, the review's finding: every message on this form was a literal Arabic string, so the
+       English page answered its visitor in Arabic. One helper now carries both languages, and the page's
+       own language picks. */
+    function T2(en,ar){ return (typeof LANG!=='undefined' && LANG==='ar') ? ar : en; }
     /* 17 Dec 2026, his word: a free address is refused with his sentence, and the refusal follows the
        page language. It used to be a literal Arabic string, so the English page showed Arabic, and it
        told the reader to use the company domain, which is no longer the rule. */
@@ -3359,12 +3363,18 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
         ['cp-name-slot-ar','cp-name-slot-en'].forEach(function(id){ var e=$(id); if(e) e.style.display='none'; });
         var ro2=$('cp-ro-line'); if(ro2&&ro2.parentNode) ro2.parentNode.style.display='none';
         var dom2=$('cp-dom-inline'); if(dom2) dom2.textContent='—';
-        setMsg('cp-s1-msg','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.','bad'); }
-      else if(sendBtn){ sendBtn.disabled=false; }
+        setMsg('cp-s1-msg',T2('This company is not on Pharmandi. Go back to the companies directory and choose it there.','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.'),'bad');
+        /* 27 Dec 2026, the review's finding: the form stayed open for a company that does not exist, and
+           the visitor filled it before being told. The fields are gone and the reason is in the page's
+           own language. */
+        var flds=document.querySelectorAll('#cp-s1 .fld'); for(var fi=0;fi<flds.length;fi++) flds[fi].style.display='none'; }
+      else if(sendBtn){ sendBtn.disabled=false;
+        var flds3=document.querySelectorAll('#cp-s1 .fld'); for(var fk=0;fk<flds3.length;fk++) flds3[fk].style.display=''; }
       if(window.BE&&BE.companyDomains){
         BE.companyDomains(s).then(function(list){
           if(list&&list.length){ domains=list.map(function(x){ return String(x).toLowerCase(); }); paint(); }
-          else if(!card){ setMsg('cp-s1-msg','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.','bad'); }
+          else if(!card){ setMsg('cp-s1-msg',T2('This company is not on Pharmandi. Go back to the companies directory and choose it there.','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.'),'bad');
+            var flds2=document.querySelectorAll('#cp-s1 .fld'); for(var fj=0;fj<flds2.length;fj++) flds2[fj].style.display='none'; }
         }).catch(function(){});
       }
     }
@@ -3374,7 +3384,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       if(ok) ok.setAttribute('data-on', (a && matches(d)) ? '1' : '0');
       if(!a){ setMsg('cp-s1-msg',''); return; }
       if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); }
-      else if(d && !matches(d)){ setMsg('cp-s1-msg','هذا النطاق ليس نطاق الشركة. سيُحال الطلب إلى مراجعة يدوية من فارماندي.','hint'); }
+      else if(d && !matches(d)){ setMsg('cp-s1-msg',T2('This domain is not the company\'s domain. The request will go to manual review by Pharmandi.','هذا النطاق ليس نطاق الشركة. سيُحال الطلب إلى مراجعة يدوية من فارماندي.'),'hint'); }
       else { setMsg('cp-s1-msg',''); }
     }
     /* 16 Dec 2026: the mail carries a link, not a code. The page waits for the account's address to be
@@ -3426,12 +3436,12 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
     $('cp-mail').addEventListener('input', checkMail);
     $('cp-send').addEventListener('click', function(){
       var name=($('cp-name').value||'').trim(), role=($('cp-role').value||'').trim(), a=($('cp-mail').value||'').trim().toLowerCase();
-      if(!name){ setMsg('cp-s1-msg','اكتب اسمك.','bad'); return; }
-      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){ setMsg('cp-s1-msg','اكتب بريد إلكتروني صحيح.','bad'); return; }
+      if(!name){ setMsg('cp-s1-msg',T2('Type your name.','اكتب اسمك.'),'bad'); return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){ setMsg('cp-s1-msg',T2('Type a valid email address.','اكتب بريد إلكتروني صحيح.'),'bad'); return; }
       var d=domainOf(a);
       if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); return; }
-      if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg','لم يُربط الإرسال بعد. حاول مرة أخرى بعد قليل.','bad'); return; }
-      var btn=this; btn.disabled=true; setMsg('cp-s1-msg','بنبعت الرسالة...','hint');
+      if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg',T2('Sending is not connected yet. Try again in a moment.','لم يُربط الإرسال بعد. حاول مرة أخرى بعد قليل.'),'bad'); return; }
+      var btn=this; btn.disabled=true; setMsg('cp-s1-msg',T2('Sending the message...','بنبعت الرسالة...'),'hint');
       var payload={slug:slug,name:name,role:role,email:a,domainMatch:matches(d),lang:(document.documentElement.getAttribute('lang')||'ar')};
       var send=(window.BE&&BE.claimSendSignInLink)
         ? BE.claimSendSignInLink(payload).catch(function(e){
@@ -3449,10 +3459,11 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           btn.disabled=false;
           var c=(err&&(err.code||err.message))||'';
           if(c==='free-domain'){ setMsg('cp-s1-msg',freeMsg(),'bad'); }
-          else if(c==='rate-limited'){ setMsg('cp-s1-msg','بعتنالك رسالة قريب. استنى دقيقة وجرّب تاني.','bad'); }
-          else if(c==='exists'){ setMsg('cp-s1-msg','يوجد حساب على هذا البريد الإلكتروني بالفعل. سجّل الدخول به ثم عد إلى الرابط نفسه.','bad'); }
-          else if(c==='send-failed-account-left'){ setMsg('cp-s1-msg','لم تُرسل الرسالة، والحساب الذي أُنشئ ما زال موجوداً. لا تحاولوا مرة أخرى بالبريد الإلكتروني نفسه، وتواصلوا مع فارماندي.','bad'); }
-          else { setMsg('cp-s1-msg','لم تُرسل الرسالة. حاولوا مرة أخرى.','bad'); }
+          else if(c==='rate-limited'){ setMsg('cp-s1-msg',T2('A message went to you recently. Wait a minute and try again.','بعتنالك رسالة قريب. استنى دقيقة وجرّب تاني.'),'bad'); }
+          else if(c==='exists'){ setMsg('cp-s1-msg',T2('There is already an account with this email address. Sign in with it, then come back to this page.','يوجد حساب على هذا البريد الإلكتروني بالفعل. سجّل الدخول به ثم عد إلى الرابط نفسه.'),'bad'); }
+          else if(/quota-exceeded|quota/i.test(c)){ setMsg('cp-s1-msg',T2('No more sign-in links can be sent today. Try again tomorrow, or open the link in the message you already have.','مش بنقدر نبعت روابط دخول تانية النهاردة. جرّب بكرة، أو افتح اللينك اللي في الرسالة اللي عندك.'),'bad'); }
+          else if(c==='send-failed-account-left'){ setMsg('cp-s1-msg',T2('The message was not sent, and the account that was created is still there. Do not try again with the same address; contact Pharmandi.','لم تُرسل الرسالة، والحساب الذي أُنشئ ما زال موجوداً. لا تحاولوا مرة أخرى بالبريد الإلكتروني نفسه، وتواصلوا مع فارماندي.'),'bad'); }
+          else { setMsg('cp-s1-msg',T2('The message was not sent. Try again.','لم تُرسل الرسالة. حاولوا مرة أخرى.'),'bad'); }
           if(window.console&&console.warn) console.warn('claim send failed',err);
         });
     });
@@ -3471,20 +3482,20 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
         .catch(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'تعذّر إرسال الرابط. حاول مرة أخرى بعد قليل.':'The link could not be sent. Try again in a moment.','bad'); });
     });
     $('cp-verify').addEventListener('click', function(){
-      if(!(window.BE&&BE.claimConfirm)){ setMsg('cp-s2-msg','لم يُربط التأكيد بعد.','bad'); return; }
-      var btn=this; btn.disabled=true; setMsg('cp-s2-msg','بنتأكد...','hint');
+      if(!(window.BE&&BE.claimConfirm)){ setMsg('cp-s2-msg',T2('Confirming is not connected yet.','لم يُربط التأكيد بعد.'),'bad'); return; }
+      var btn=this; btn.disabled=true; setMsg('cp-s2-msg',T2('Checking...','بنتأكد...'),'hint');
       BE.claimConfirm({slug:slug,email:mail,name:($('cp-name').value||'').trim()})
         .then(function(r){
           btn.disabled=false; setMsg('cp-s2-msg','');
           if(r&&r.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state||'pending'); toStep3(); return; }
-          setMsg('cp-s2-msg','لم يتم تأكيد البريد الإلكتروني بعد. افتح الرسالة واضغط على الرابط، ثم اضغط هنا مرة أخرى.','bad');
+          setMsg('cp-s2-msg',T2('The address is not confirmed yet. Open the message and press its link, then press here again.','لم يتم تأكيد البريد الإلكتروني بعد. افتح الرسالة واضغط على الرابط، ثم اضغط هنا مرة أخرى.'),'bad');
         })
         .catch(function(err){
           btn.disabled=false;
           var c2=(err&&(err.code||err.message))||'';
-          if(c2==='not-signed-in'){ setMsg('cp-s2-msg','افتح رابط الرسالة أولاً في المتصفح نفسه، ثم اضغط هنا.','bad'); }
-          else if(c2==='claim-not-recorded'){ setMsg('cp-s2-msg','تم تأكيد البريد، لكن الطلب لم يُسجَّل. حاولوا مرة أخرى بعد قليل، وإن استمر ذلك فتواصلوا مع فارماندي.','bad'); }
-          else { setMsg('cp-s2-msg','لم يتم التأكيد. حاول مرة أخرى.','bad'); }
+          if(c2==='not-signed-in'){ setMsg('cp-s2-msg',T2('Open the link from the email first in this browser, then press here.','افتح رابط الرسالة أولاً في المتصفح نفسه، ثم اضغط هنا.'),'bad'); }
+          else if(c2==='claim-not-recorded'){ setMsg('cp-s2-msg',T2('The address is confirmed, but the claim was not recorded. Try again in a moment, and if it keeps happening contact Pharmandi.','تم تأكيد البريد، لكن الطلب لم يُسجَّل. حاولوا مرة أخرى بعد قليل، وإن استمر ذلك فتواصلوا مع فارماندي.'),'bad'); }
+          else { setMsg('cp-s2-msg',T2('It was not confirmed. Try again.','لم يتم التأكيد. حاول مرة أخرى.'),'bad'); }
         });
     });
     /* 26 Dec 2026, his decision: the mailed link signs the person in when they click it. This runs once
@@ -9486,6 +9497,9 @@ function renderAdminInbox(){
         return '<div class="admin-card" data-claimrow="'+uid+'"><div class="claim-main">'
           + '<h4 style="margin-top:8px">'+esc(c.name||slug)+'</h4>'
           + '<p class="claim-fact"><span class="lbl">'+L1('البريد الذي سجّل به صاحب الطلب','The address the claimant signed up with')+'</span><b dir="ltr">'+esc(String(c.contactEmail||'').toLowerCase()||'-')+'</b></p>'
+          /* 27 Dec 2026, the review's finding: the queue could not show whether the address behind a
+             claim had been proven. The claim record carries that flag now, and the row prints it. */
+          + '<p class="claim-fact"><span class="lbl">'+L1('هل اتأكد البريد فعلاً؟','Was the address actually confirmed?')+'</span><b data-coverified="'+uid+'">'+(c.contactVerified===true?L1('نعم، اتأكد من رابط في الإيميل','Yes, confirmed from the link in the email'):L1('لا، غير مؤكد','No, not confirmed'))+'</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('بريد الشركة المسجل عندنا','The company&rsquo;s own address on record')+'</span><b dir="ltr" data-coemail="'+uid+'">&hellip;</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('هل هو نفس البريد؟','Are the two the same address?')+'</span><b data-cosame="'+uid+'">&hellip;</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('دومين بريد صاحب الطلب مقابل دومين موقع الشركة','The claimant&rsquo;s domain against the company&rsquo;s website domain')+'</span><b data-codom="'+uid+'">&hellip;</b></p>'
