@@ -261,7 +261,10 @@ function adBatchLit(db, id, data, pendingCount, dayCount) {
 // Both forms the page can send. The daily counter carries a literal count, so the window is seeded
 // and the batch sends previous + 1, which is what createAd() computes after reading it.
 await env.withSecurityRulesDisabled(async (ctx) => {
-  await setDoc(doc(ctx.firestore(), 'counters/adDay_CAROL'), { count: 5, dayStart: DAY_START });
+  /* 26 Dec 2026: the daily allowance is 5 now (it was 20), so this fixture seeds one below the cap and
+     posts at the cap. It used to seed 5 and post 6, which the new ceiling refuses - the fixture was
+     pinned to the old number, not to the rule. */
+  await setDoc(doc(ctx.firestore(), 'counters/adDay_CAROL'), { count: 4, dayStart: DAY_START });
 });
 // The literal pending count is previous + 1, which is what createAd() computes after reading the
 // counter. Hardcoding it made the fixture depend on how many ads earlier cases had posted.
@@ -270,7 +273,7 @@ const pendingBefore = await (async () => {
   return d.exists() ? Number(d.data().count || 0) : 0;
 })();
 await expectAllow('PHM-041', 'posting an ad with literal counters still works', () =>
-  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL', company: 'Acme Works', companyKey: 'acme works' }), pendingBefore + 1, 6));
+  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL', company: 'Acme Works', companyKey: 'acme works' }), pendingBefore + 1, 5));
 await expectAllow('PHM-041', 'posting an ad with increment counters still works', () =>
   adBatch(alice, 'n-ok', ad({ company: 'Acme Works', companyKey: 'acme works' }), 1, 1));
 await expectAllow('PHM-041', 'approving a pending ad moves the counter with that ad', async () => {
