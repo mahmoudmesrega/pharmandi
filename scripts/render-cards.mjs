@@ -143,6 +143,15 @@ export function renderCards(root) {
     // a javascript: or data: URL in it must never become a link the page carries.
     const rawSite = ((rec.contact || {}).site || '').trim();
     const site = /^https?:\/\/[^\s"'<>]+$/i.test(rawSite) ? rawSite : '';
+    /* 26 Dec 2026, the deep audit's wrong-source finding: a card with no site kept the committed line
+       "No official website found - listed from the NFSA roster", Egypt's food-safety list, so 326
+       companies in Algeria, Morocco, the Gulf and India were credited to a list they are not on. The
+       card now says only what is true of every record without a site, and the record's own sources are
+       named on its page, where they belong. */
+    if (!site) {
+      out = out.replace(/(<div class="site">)([\s\S]*?)(<\/div>)/, (m0, open, inner, close) =>
+        open + '<span class="t-ar">لا يوجد موقع رسمي</span><span class="t-en">No official website found</span>' + close);
+    }
     if (site) {
       out = out.replace(/data-cosite="[^"]*"/, 'data-cosite="' + esc(site) + '"');
       out = out.replace(/(<div class="site">[\s\S]*?<a href=")[^"]*(")/, '$1' + esc(site) + '$2');
