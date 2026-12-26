@@ -9356,71 +9356,52 @@ function renderAdminInbox(){
   }).catch(function(){});
   var cl=document.getElementById('co-claim-list');
   if(cl){
-    BE.cardsAll().then(function(l){
-      var claims=(l||[]).filter(function(c){ return String(c.claimState||'')==='pending'; });
+    BE.claimsPending().then(function(claims){
       var cc=document.getElementById('co-claim-count'); if(cc) cc.textContent=claims.length;
-      /* 17 Dec 2026, the owner's ask: before he approves, the row tells him the four things he reads
-         on - the claimant's own address, the company's address already on record, whether the two are
-         the same, and whether the claimant's domain is the company's website domain. Information for
-         his decision; nothing here approves anything. Both languages, always. */
-      /* the row is written in the reader's language only: L1 picks one of the two strings */
       var L1=function(ar,en){ return (document.documentElement.getAttribute('lang')||'ar')==='en'?en:ar; };
+      var fd=function(v){ try{ return v&&v.toDate?v.toDate().toLocaleString():''; }catch(e){ return ''; } };
       cl.innerHTML = claims.length ? claims.map(function(c){
-        var slug=String(c.claimCompany||'');
-        var uid=esc(String(c.id));
-        return '<div class="admin-card" data-claimrow="'+uid+'"><div class="claim-main">'
-          + '<h4 style="margin-top:8px">'+esc(c.name||slug)+'</h4>'
-          + '<p class="claim-fact"><span class="lbl">'+L1('البريد الذي سجّل به صاحب الطلب','The address the claimant signed up with')+'</span><b dir="ltr">'+esc(String(c.contactEmail||'').toLowerCase()||'-')+'</b></p>'
-          /* 27 Dec 2026, the review's finding: the queue could not show whether the address behind a
-             claim had been proven. The claim record carries that flag now, and the row prints it. */
-          + '<p class="claim-fact"><span class="lbl">'+L1('هل اتأكد البريد فعلاً؟','Was the address actually confirmed?')+'</span><b data-coverified="'+uid+'">'+(c.contactVerified===true?L1('نعم، اتأكد من رابط في الإيميل','Yes, confirmed from the link in the email'):L1('لا، غير مؤكد','No, not confirmed'))+'</b></p>'
-          + '<p class="claim-fact"><span class="lbl">'+L1('بريد الشركة المسجل عندنا','The company&rsquo;s own address on record')+'</span><b dir="ltr" data-coemail="'+uid+'">&hellip;</b></p>'
-          + '<p class="claim-fact"><span class="lbl">'+L1('هل هو نفس البريد؟','Are the two the same address?')+'</span><b data-cosame="'+uid+'">&hellip;</b></p>'
-          + '<p class="claim-fact"><span class="lbl">'+L1('دومين بريد صاحب الطلب مقابل دومين موقع الشركة','The claimant&rsquo;s domain against the company&rsquo;s website domain')+'</span><b data-codom="'+uid+'">&hellip;</b></p>'
-          + '<p class="mini">'+esc(c.city||'')+(c.country?' · '+esc(c.country):'')+(c.siteUrl?' · '+esc(c.siteUrl):'')+'</p>'
-          + '<div class="claim-end"><label class="claim-tick"><input type="checkbox" data-claim-tick="'+uid+'" /> <span>'+pick(0,'I confirm the contact address is on the company&rsquo;s own domain','أؤكد أن بريد التواصل على دومين الشركة نفسها')+'</span></label>'
-          + '<button class="btn small" data-claim-ok="'+uid+'" disabled>'+pick(0,'Confirm and approve','تأكيد واعتماد')+'</button></div>'
-          + '</div></div>';
+        var id=esc(String(c.id||''));
+        return '<div class="admin-card" data-claimrow="'+id+'"><div class="claim-main">'
+          + '<h4 style="margin-top:8px">'+esc(c.companyName||c.slug||'')+'</h4>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('الشركة','Company')+'</span><b dir="ltr">'+esc(c.slug||'')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('الاسم','Name')+'</span><b>'+esc(c.name||'')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('الدور','Role')+'</span><b>'+esc(c.role||'')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('إيميل جوجل','Google address')+'</span><b dir="ltr">'+esc(String(c.googleEmail||'').toLowerCase()||'-')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('إيميل العمل','Work address')+'</span><b dir="ltr">'+esc(String(c.workEmail||'').toLowerCase()||'-')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('دومين العمل','Work domain')+'</span><b dir="ltr">'+esc(String(c.workEmailDomain||'')||'-')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('وقت الطلب','Requested')+'</span><b>'+esc(fd(c.createdAt))+'</b></p>'
+          + '<div class="claim-end">'
+          + '<button class="btn small" data-claim-approve="'+id+'">'+L1('اعتماد','Approve')+'</button>'
+          + '<button class="btn small danger" data-claim-reject="'+id+'">'+L1('رفض','Reject')+'</button>'
+          + '</div></div></div>';
       }).join('') : '<p class="empty-note">'+pick(0,'No claims waiting.','لا توجد طلبات قيد الانتظار.')+'</p>';
-      /* the facts that need the company's own record, filled in per row */
-      claims.forEach(function(c){
-        var slug=String(c.claimCompany||''), uid=String(c.id);
-        var em=String(c.contactEmail||'').toLowerCase();
-        var edom=em.indexOf('@')>0?em.split('@')[1]:'';
-        var card=document.querySelector('#co-static .cocard[data-slug="'+slug.replace(/"/g,'')+'"]');
-        var site=card?String(card.getAttribute('data-cosite')||''):'';
-        var dom=site.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/.*$/,'').toLowerCase();
-        var domEl=cl.querySelector('[data-codom="'+uid+'"]');
-        var coEl=cl.querySelector('[data-coemail="'+uid+'"]');
-        var sameEl=cl.querySelector('[data-cosame="'+uid+'"]');
-        if(domEl) domEl.innerHTML = !dom
-          ? L1('لا يوجد موقع مسجل للشركة','No website on record for this company')
-          : ((edom && (edom===dom || edom.slice(-(dom.length+1))==='.'+dom))
-              ? L1('مطابق','Matches')
-              : L1('غير مطابق','Does not match'))
-            + ' <span dir="ltr">('+esc(edom||'-')+' / '+esc(dom)+')</span>';
-        /* a company with no address on record has no co/<slug>.json at all: that is "none on record",
-           not a failure. Only a real error in the request or the file is reported as unreadable. */
-        fetch('co/'+encodeURIComponent(slug)+'.json').then(function(r){
-          if(r.status===404) return null;
-          if(!r.ok) throw 0;
-          return r.json();
-        }).then(function(d){
-          var own=String((d&&(d.email||d.email2))||'').toLowerCase();
-          if(!d) own='';
-          if(coEl) coEl.innerHTML = own ? esc(own) : L1('لا يوجد بريد مسجل','None on record');
-          if(sameEl) sameEl.innerHTML = !own
-            ? L1('لا يوجد بريد مسجل للمقارنة','Nothing on record to compare')
-            : (own===em ? L1('نفس البريد','Same address')
-                        : L1('مختلف','Different'));
-        }).catch(function(){
-          if(coEl) coEl.innerHTML=L1('تعذر قراءة السجل','Could not read the record');
-          if(sameEl) sameEl.innerHTML=L1('تعذرت المقارنة','Cannot compare');
-        });
-      });
     }).catch(function(){});
   }
 }
+
+/* 27 Dec 2026, his brief: Approve and Reject, admin only, each behind a confirmation. Approve is one
+   batch; Reject touches the claim only. */
+document.addEventListener('click',function(e){
+  var ap=e.target.closest&&e.target.closest('[data-claim-approve]');
+  if(ap&&ownerMode){
+    var id=ap.getAttribute('data-claim-approve');
+    if(!window.confirm(pick(0,'Approve this claim? The page and the yellow badge go to this account.','اعتماد الطلب؟ الصفحة والبادج الأصفر هيتمنحوا للحساب ده.'))) return;
+    ap.disabled=true;
+    BE.claimApprove(id).then(function(){ renderAdminInbox(); if(BE.loadVerified) return BE.loadVerified(); })
+      .catch(function(err){ ap.disabled=false; pmWarn('approving a claim',err); });
+    return;
+  }
+  var rj=e.target.closest&&e.target.closest('[data-claim-reject]');
+  if(rj&&ownerMode){
+    var id2=rj.getAttribute('data-claim-reject');
+    if(!window.confirm(pick(0,'Reject this claim? Nothing on the company changes.','رفض الطلب؟ مفيش حاجة في الشركة هتتغير.'))) return;
+    rj.disabled=true;
+    BE.claimReject(id2).then(function(){ renderAdminInbox(); })
+      .catch(function(err){ rj.disabled=false; pmWarn('rejecting a claim',err); });
+    return;
+  }
+});
 
 // Owner decision (10 Dec 2026): a subscription request is approved from this list. The button
 // carries the account and the plan it asks for, so the click needs no second read of the row.
@@ -10264,6 +10245,36 @@ async function pmBootFB(){
       var back=await fs.getDoc(ref);
       if(!back.exists()) throw Object.assign(new Error('claim-not-recorded'),{code:'claim-not-recorded'});
       return {existing:false,status:String((back.data()||{}).status||'pending'),claim:back.data()};
+    },
+    /* 27 Dec 2026, his brief: the admin queue reads companyClaims and its two buttons act on one record.
+       Approve is one batch - the claim, the company record with the yellow badge, the owner binding and
+       the card - so a company is never approved without its badge or the other way round. Reject touches
+       the claim only. */
+    claimsPending: async function(){
+      var q=await fs.getDocs(fs.query(fs.collection(db,'companyClaims'),fs.where('status','==','pending'),fs.limit(100)));
+      return q.docs.map(function(d){ var v=d.data()||{}; v.id=d.id; return v; });
+    },
+    claimApprove: async function(id){
+      var d=await fs.getDoc(fs.doc(db,'companyClaims',String(id)));
+      if(!d.exists()) throw Object.assign(new Error('no-claim'),{code:'no-claim'});
+      var c=d.data()||{};
+      var slug=String(c.slug||''), uid=String(c.uid||'');
+      if(!slug||!uid) throw Object.assign(new Error('bad-claim'),{code:'bad-claim'});
+      var me=String((auth.currentUser&&auth.currentUser.uid)||'');
+      var b=fs.writeBatch(db);
+      b.set(fs.doc(db,'companyClaims',String(id)),{status:'approved',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
+      b.set(fs.doc(db,'companies',slug),{name:String(c.companyName||slug),approvedAt:Date.now(),badge:'yellow'},{merge:true});
+      b.set(fs.doc(db,'companyOwners',slug),{approvedUid:uid,approvedAt:Date.now(),approvedBy:me},{merge:true});
+      b.set(fs.doc(db,'companyCards',uid),{claimState:'approved'},{merge:true});
+      await b.commit();
+      var back=await fs.getDoc(fs.doc(db,'companyClaims',String(id)));
+      if(!back.exists()||String((back.data()||{}).status)!=='approved') throw Object.assign(new Error('not-approved'),{code:'not-approved'});
+      return {approved:true};
+    },
+    claimReject: async function(id){
+      var me=String((auth.currentUser&&auth.currentUser.uid)||'');
+      await fs.setDoc(fs.doc(db,'companyClaims',String(id)),{status:'rejected',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
+      return {rejected:true};
     },
     claimMine: async function(slug){
       var u=auth.currentUser; if(!u||!slug) return null;
