@@ -3491,12 +3491,19 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
        on arrival, completes the sign-in, then writes the claim exactly as the confirm button does and
        reads it back, so a claim is never reported as saved unless the document is there. */
     (function(){
-      if(!(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink())) return;
+      /* 26 Dec 2026: the mail's link is completed on /signin.html, because the custom action URL sends
+         every Firebase mail through auth.html and a sign-in link has to be spent by a page that can
+         finish it. That page comes back here with pmclaim=1 in the query and the person already signed
+         in. Both arrivals - the raw link, and the return - end in the same write and the same read-back,
+         so neither can draw the recorded panel without the document. */
+      var pmCarry=/(?:^|[?&])pmclaim=1(?:&|$)/.test(location.search);
+      var pmByLink=!!(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink());
+      if(!pmByLink&&!pmCarry) return;
       /* 26 Dec 2026, security review: on a cold arrival the name field is empty, and an empty name must
          never be written over the card's own name. The card in the page carries the company name. */
       var nm=''; try{ nm=($('cp-name')&&$('cp-name').value||'').trim(); }catch(e){}
       if(!nm){ try{ var cel=document.querySelector('.claim[data-claim="'+String(slug).replace(/"/g,'')+'"]'); if(cel) nm=String(cel.getAttribute('data-co')||'').trim(); }catch(e){} }
-      BE.claimCompleteSignInLink(location.href).then(function(r){
+      (pmByLink?BE.claimCompleteSignInLink(location.href):Promise.resolve({email:''})).then(function(r){
         setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
           ? 'تم تسجيل دخولك من الرابط. بنسجّل الطلب دلوقتي...'
           : 'You are signed in from the link. Saving the claim now...','hint');
@@ -3508,9 +3515,11 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           : 'The link did not confirm the address. Ask for a new link below.','bad');
       }).catch(function(e){
         var c=String((e&&(e.code||e.message))||'');
+        /* a failure here used to write into step 2 while step 1 was showing, so the visitor saw nothing */
+        step(2);
         setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
-          ? (c==='no-stored-email'?'افتح الرابط في المتصفح نفسه الذي طلبت منه.':'لم يكتمل تسجيل الدخول. جرّب الرابط مرة أخرى.')
-          : (c==='no-stored-email'?'Open the link in the same browser you asked from.':'The sign-in did not complete. Try the link again.'),'bad');
+          ? (c==='not-signed-in'?'افتح رابط الرسالة أولاً في المتصفح ده، ثم ارجع للصفحة دي.':(c==='no-stored-email'?'افتح الرابط في المتصفح نفسه الذي طلبت منه.':'لم يكتمل تسجيل الدخول. جرّب الرابط مرة أخرى.'))
+          : (c==='not-signed-in'?'Open the link from the email first in this browser, then come back to this page.':(c==='no-stored-email'?'Open the link in the same browser you asked from.':'The sign-in did not complete. Try the link again.')),'bad');
       });
     })();
     window.addEventListener('hashchange', route);

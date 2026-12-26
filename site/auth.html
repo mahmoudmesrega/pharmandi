@@ -109,6 +109,10 @@
 
   var target = '';
   if (mode === 'verifyEmail') target = '/verify.html';
+  /* 26 Dec 2026: a sign-in link (mode=signIn) is the fourth kind of mail. It goes to /signin.html, which
+     completes the sign-in with the code and then sends the visitor on to the page the mail came from.
+     That page is the one that spends the code; this one still never touches it. */
+  else if (mode === 'signIn') target = '/signin.html';
   else if (mode === '' || mode === 'resetPassword') target = '/reset.html';
 
   if (!target) {
