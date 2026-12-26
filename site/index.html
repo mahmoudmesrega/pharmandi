@@ -3085,7 +3085,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
   function uploadLogo(file){
     if(!checkFile(file)) return;
     msg('d-msg-photos', T('بنرفع الشعار...','Uploading the logo...'),'hint');
-    BE.uploadCompanyPhoto(slug,file).then(function(url){
+    BE.uploadCompanyPhoto(slug,file,'logo').then(function(url){
       LOGO=url; renderPhotos(); paintId();
       msg('d-msg-photos', T('تم رفع الشعار. اضغط «حفظ الصور» ليُسجَّل.','The logo is uploaded. Press save photos so it is recorded.'),'hint');
     }).catch(function(){
@@ -10628,13 +10628,15 @@ async function pmBootFB(){
       await fs.setDoc(fs.doc(db,'companyProfiles',slug),body,{merge:true});
       return body;
     },
-    uploadCompanyPhoto:async function(slug,file){
+    /* 26 Dec 2026, his decision: uploads live on Cloudflare R2, and nothing goes to Firebase Storage.
+       This used to call Firebase Storage and always failed, because the project has no bucket - the
+       person saw "the upload did not go through, try again" and trying again could never work. It now
+       goes through the same worker and the same function the claim form's logo already uses, so the
+       dashboard logo, the dashboard photos and the claim-form logo all behave the same way. */
+    uploadCompanyPhoto:async function(slug,file,kind){
       var u=auth.currentUser; if(!u) throw new Error('not-signed-in');
-      var box=sg.getStorage(a);
       var name=Date.now()+'-'+String(file.name||'photo').replace(/[^A-Za-z0-9._-]/g,'_');
-      var ref=sg.ref(box,'company-photos/'+slug+'/'+name);
-      await sg.uploadBytes(ref,file,{contentType:file.type});
-      return await sg.getDownloadURL(ref);
+      return await uploadToR2(file, kind==='logo'?'logo':'photo', name);
     },
     loadCompanySections:async function(slug){
       var out={production:[],quality:[]};
