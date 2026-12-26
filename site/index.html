@@ -3349,13 +3349,41 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       if(ro) ro.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>'+(dom?' · <bdi dir="ltr">'+esc(dom)+'</bdi>':'');
       ['cp-dom-inline','cp-dom-inline-en'].forEach(function(id){ var e=$(id); if(e) e.innerHTML='<bdi dir="ltr">'+esc(dom||'—')+'</bdi>'; });
     }
+    /* 27 Dec 2026, his brief: a saved draft is what stops a refresh from wiping the name, role and
+       address the visitor already typed, and it is the state the claim resumes from. */
+    function draftKey(){ return 'pmClaimDraft_'+slug; }
+    function saveDraft(){
+      try{ localStorage.setItem(draftKey(),JSON.stringify({
+        name:($('cp-name')&&$('cp-name').value||''),
+        role:($('cp-role')&&$('cp-role').value||''),
+        mail:($('cp-mail')&&$('cp-mail').value||'')
+      })); }catch(e){}
+    }
+    function loadDraft(){
+      try{
+        var d=JSON.parse(localStorage.getItem(draftKey())||'null'); if(!d) return;
+        if(d.name&&$('cp-name')&&!$('cp-name').value) $('cp-name').value=d.name;
+        if(d.role&&$('cp-role')&&!$('cp-role').value) $('cp-role').value=d.role;
+        if(d.mail&&$('cp-mail')&&!$('cp-mail').value){ $('cp-mail').value=d.mail; mail=String(d.mail).toLowerCase();
+          var m2=$('cp-s2-mail'); if(m2) m2.textContent=mail; }
+      }catch(e){}
+    }
+    /* the company comes back in the query when the mail returns; the hash is set from it so the claim
+       route opens even if the hash was lost on the way */
+    (function(){
+      var qslug='';
+      try{ qslug=(new URLSearchParams(location.search).get('claim')||'').trim(); }catch(e){}
+      if(qslug&&/^[A-Za-z0-9._-]+$/.test(qslug)&&!/(^|#)claim-/.test(location.hash||'')){
+        try{ location.replace(location.pathname+location.search+'#claim-'+encodeURIComponent(qslug)); }catch(e){}
+      }
+    })();
     function route(){
       var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/); if(!m) return;
       var s=m[1]; if(s===slug) return;
       slug=s; coName=''; domains=[];
       var card=document.querySelector('.claim[data-claim="'+s.replace(/"/g,'')+'"]');
       if(card){ coName=card.getAttribute('data-co')||''; var d=(card.getAttribute('data-domain')||'').toLowerCase(); if(d) domains=[d]; }
-      paint(); step(1); setMsg('cp-s1-msg','');
+      paint(); step(1); setMsg('cp-s1-msg',''); loadDraft();
       /* 16 Dec 2026: a slug that resolves to no company must say so in Arabic, never sit there blank. */
       var sendBtn=$('cp-send');
       if(!card){ if(sendBtn) sendBtn.disabled=true;
@@ -3370,6 +3398,19 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
         var flds=document.querySelectorAll('#cp-s1 .fld'); for(var fi=0;fi<flds.length;fi++) flds[fi].style.display='none'; }
       else if(sendBtn){ sendBtn.disabled=false;
         var flds3=document.querySelectorAll('#cp-s1 .fld'); for(var fk=0;fk<flds3.length;fk++) flds3[fk].style.display=''; }
+      /* 27 Dec 2026, his brief: a visitor who already claimed this company must not be sent back to step
+         one. If the record exists the page shows the saved state; if the address is confirmed but the
+         claim is not written, it writes it and reads it back. */
+      (function resume(){
+        var tries=0;
+        (function wait(){
+          if(!(window.BE&&BE.claimSync)){ if(++tries<100) setTimeout(wait,200); return; }
+          BE.claimSync().then(function(r){
+            if(r&&r.verified&&r.state){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state); toStep3(); return; }
+            if(r&&r.verified){ step(2); pollVerified(1); }
+          }).catch(function(){});
+        })();
+      })();
       if(window.BE&&BE.companyDomains){
         BE.companyDomains(s).then(function(list){
           if(list&&list.length){ domains=list.map(function(x){ return String(x).toLowerCase(); }); paint(); }
@@ -3441,6 +3482,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       var d=domainOf(a);
       if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); return; }
       if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg',T2('Sending is not connected yet. Try again in a moment.','لم يُربط الإرسال بعد. حاول مرة أخرى بعد قليل.'),'bad'); return; }
+      saveDraft();
       var btn=this; btn.disabled=true; setMsg('cp-s1-msg',T2('Sending the message...','بنبعت الرسالة...'),'hint');
       var payload={slug:slug,name:name,role:role,email:a,domainMatch:matches(d),lang:(document.documentElement.getAttribute('lang')||'ar')};
       var send=(window.BE&&BE.claimSendSignInLink)
@@ -3494,6 +3536,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           btn.disabled=false;
           var c2=(err&&(err.code||err.message))||'';
           if(c2==='not-signed-in'){ setMsg('cp-s2-msg',T2('Open the link from the email first in this browser, then press here.','افتح رابط الرسالة أولاً في المتصفح نفسه، ثم اضغط هنا.'),'bad'); }
+          else if(/permission-denied|unauthenticated/i.test(c2)){ setMsg('cp-s2-msg',T2('The server refused the claim. Your address is confirmed, but this account could not write the claim. Contact Pharmandi and quote the company name.','السيرفر رفض تسجيل الطلب. بريدك متأكد، لكن الحساب مش قادر يسجّل الطلب. تواصل مع فارماندي واذكر اسم الشركة.'),'bad'); }
           else if(c2==='claim-not-recorded'){ setMsg('cp-s2-msg',T2('The address is confirmed, but the claim was not recorded. Try again in a moment, and if it keeps happening contact Pharmandi.','تم تأكيد البريد، لكن الطلب لم يُسجَّل. حاولوا مرة أخرى بعد قليل، وإن استمر ذلك فتواصلوا مع فارماندي.'),'bad'); }
           else { setMsg('cp-s2-msg',T2('It was not confirmed. Try again.','لم يتم التأكيد. حاول مرة أخرى.'),'bad'); }
         });
@@ -10247,7 +10290,9 @@ async function pmBootFB(){
       if(!email) throw Object.assign(new Error('no-email'),{code:'no-email'});
       var lang=String((o&&o.lang)||'ar').slice(0,2);
       var slug=String((o&&o.slug)||'').slice(0,120);
-      var url='https://pharmandi.com/?lang='+encodeURIComponent(lang)+'#claim-'+encodeURIComponent(slug);
+      /* 27 Dec 2026, his brief: the company travels in the query as well as the hash, because a hash can
+         be dropped on the way back from the mail. The page turns it into the claim route on load. */
+      var url='https://pharmandi.com/?lang='+encodeURIComponent(lang)+'&claim='+encodeURIComponent(slug)+'#claim-'+encodeURIComponent(slug);
       await au.sendSignInLinkToEmail(auth,email,{url:url,handleCodeInApp:true});
       /* 26 Dec 2026: pmClaimEmail is the flow's own key and is cleared once a sign-in succeeds. pmLastEmail
          is the address this browser last asked from, kept so the next link opened here can be finished
@@ -10317,6 +10362,12 @@ async function pmBootFB(){
       if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
       await u.reload();
       if(!u.emailVerified) return {verified:false};
+      /* 27 Dec 2026, his brief: "I pressed it - carry on" failed with a generic error right after the
+         address was confirmed. reload() refreshes the user record, but the Firestore request can still
+         carry an ID token minted before the confirmation, and the rules read email_verified from the
+         token - so the write was refused as if the address were unproven. The token is refreshed here,
+         before the write, and once more if the server refuses anyway. */
+      try{ await u.getIdToken(true); }catch(e){}
       var email=String(u.email||'').toLowerCase();
       var nm=String((o&&o.name)||'').trim().slice(0,120);
       var data={claimCompany:String((o&&o.slug)||'').slice(0,120),
@@ -10325,7 +10376,14 @@ async function pmBootFB(){
       if(nm) data.name=nm;
       var ref=fs.doc(db,'companyCards',String(u.uid));
  var cur=await fs.getDoc(ref);
- await pmClaimWrite(ref,data,u.uid);
+      try{
+        await pmClaimWrite(ref,data,u.uid);
+      }catch(writeErr){
+        var wc=String((writeErr&&(writeErr.code||writeErr.message))||'');
+        if(!/permission-denied|unauthenticated/i.test(wc)) throw writeErr;
+        try{ await u.getIdToken(true); }catch(e2){}
+        await pmClaimWrite(ref,data,u.uid);
+      }
       var back=await fs.getDoc(ref);
       var d=back.exists()?back.data():{};
       if(String(d.claimCompany||'')!==data.claimCompany) throw new Error('claim-not-recorded');
