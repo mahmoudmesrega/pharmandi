@@ -9902,8 +9902,19 @@ function pmLangUrl(code){ return PM_LANG_URL[code]||PM_LANG_URL.en; }
 function pmSyncLangUrl(){
   var want=pmLangUrl(LANG);
   try{
-    if(LANG==='en'){ if(/[?&]lang=/.test(location.search)) history.replaceState(null,'',location.pathname+location.hash); }
-    else if(location.search!=='?lang='+LANG){ history.replaceState(null,'','?lang='+LANG+location.hash); }
+    /* 27 Dec 2026, found on the live preview: this used to drop the WHOLE query on an English page to keep
+       the address clean, so ?claim=<slug> vanished before the claim page could read it and the page had
+       nothing to resolve. Only the lang parameter is removed now; every other parameter is kept. */
+    if(LANG==='en'){ if(/[?&]lang=/.test(location.search)){
+      var keep=location.search.replace(/^\?/,'').split('&').filter(function(pp){ return pp && !/^lang=/.test(pp); }).join('&');
+      try{ history.replaceState(null,'',location.pathname+(keep?'?'+keep:'')+location.hash); }catch(e){}
+    } }
+    else if(!new RegExp('[?&]lang='+LANG+'(?:&|$)').test(location.search)){
+      /* the Arabic side rewrote the whole query the same way; it now keeps every other parameter too */
+      var keep2=location.search.replace(/^\?/,'').split('&').filter(function(pp){ return pp && !/^lang=/.test(pp); });
+      keep2.unshift('lang='+LANG);
+      try{ history.replaceState(null,'','?'+keep2.join('&')+location.hash); }catch(e){}
+    }
   }catch(e){}
   var c=document.querySelector('link[rel="canonical"]'); if(c) c.setAttribute('href',want);
   var og=document.querySelector('meta[property="og:url"]'); if(og) og.setAttribute('content',want);
