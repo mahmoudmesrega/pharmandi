@@ -18,6 +18,11 @@ const root = new URL('../', import.meta.url).pathname;
 rmSync(root + 'dist', { recursive: true, force: true });
 mkdirSync(root + 'dist');
 cpSync(root + 'site', root + 'dist', { recursive: true });
+/* 26 Dec 2026, his decision: the working preview page does not ship. The source file stays where it is
+   in site/, and only the built copy is dropped, so nothing of his is deleted - the deployed tree simply
+   does not carry it. Checked before removing: no page, script or build step links to it. */
+rmSync(root + 'dist/preview.html', { force: true });
+rmSync(root + 'dist/preview', { recursive: true, force: true });
 cpSync(root + 'public/CNAME', root + 'dist/CNAME');
 
 // 17 Dec 2026: the directory cards are rendered from the records here, before minification.
