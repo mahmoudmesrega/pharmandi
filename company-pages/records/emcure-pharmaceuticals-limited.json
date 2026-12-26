@@ -1,0 +1,85 @@
+{
+ "slug": "emcure-pharmaceuticals-limited",
+ "name_en": "Emcure Pharmaceuticals Limited",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Active pharmaceutical ingredients (APIs)",
+ "sector_ar": "المواد الفعالة (APIs)",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Active ingredients listed",
+   "label_ar": "مواد فعالة مدرجة",
+   "value": "1"
+  },
+  {
+   "label_en": "US DMF registrations",
+   "label_ar": "ملفات DMF أمريكية",
+   "value": "1"
+  },
+  {
+   "label_en": "Register checked",
+   "label_ar": "تاريخ فحص السجل",
+   "value": "2026-12-03"
+  }
+ ],
+ "capability": {
+  "title_en": "Registrations and evidence",
+  "title_ar": "التسجيلات والمستندات",
+  "items": [],
+  "tags_en": [
+   "DMF 26949 · pantoprazole"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "Active ingredients: Pantoprazole",
+ "products_text_ar": "مواد فعالة: بانتوبرازول",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "FDA list of drug master files",
+   "label_ar": "قائمة ملفات DMF الأمريكية",
+   "url": "https://www.fda.gov/drugs/drug-master-files-dmfs/list-drug-master-files-dmfs"
+  },
+  {
+   "label_en": "Pharmatek directory: pantoprazole-sodium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/pantoprazole-sodium"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the API supplier register the APIs section is served from (data/suppliers.json): 1 material row, register checked 3 December 2026. Every material, CEP and DMF number is copied from that register, which sources each row to the EDQM CEP register, the FDA DMF list, Pharmatek and Pharmaoffer. The register holds no website, email, phone or city for this company, so those fields are left empty rather than guessed. The name is kept as the register prints it.",
+ "_tier": "thin-needs-fill",
+ "_has_contact": false
+}

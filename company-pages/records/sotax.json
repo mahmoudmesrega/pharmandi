@@ -1,0 +1,73 @@
+{
+ "slug": "sotax",
+ "name_en": "SOTAX",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Pioneering high-quality solutions for testing the physical properties of pharmaceutical tablets, including dissolution, disintegration, hardness and more.",
+ "one_line_ar": "حلول متقدمة لاختبار الخصائص الفيزيائية للأقراص الدوائية، ومنها الذوبان والتفتت والصلابة وغيرها.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Switzerland",
+ "country_ar": "سويسرا",
+ "country_code": "CH",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical testing instruments",
+ "sector_ar": "أجهزة اختبار دوائية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Models on Pharmandi",
+   "label_ar": "موديلات على فارماندي",
+   "value": "1"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "CE 7smart UV On-/Offline (Flow-through cell dissolution (USP 4))",
+ "products_text_ar": "CE 7smart UV On-/Offline (Flow-through cell dissolution (USP 4))",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.sotax.com",
+  "domain_hint": "sotax.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website",
+   "label_ar": "الموقع الرسمي",
+   "url": "https://www.sotax.com/"
+  },
+  {
+   "label_en": "Product page: CE 7smart UV On-/Offline",
+   "label_ar": "",
+   "url": "https://www.sotax.com/dissolution_testing/usp4_dissolution_testing/tester/uv_on_offlinedissolution_tester/flow_through_cell_dissolution_tester_usp4_online_offline"
+  },
+  {
+   "label_en": "Company description: its own site",
+   "label_ar": "وصف الشركة: موقعها الرسمي",
+   "url": "https://www.sotax.com/"
+  }
+ ],
+ "roles": [
+  "equipment brand",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the Quality section of the site: the brand name, country and website are that section's own entry, and the models are the ones it lists. The description is the company's own wording on its website (read 26 Dec 2026).",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "chem-tech",
+ "name_en": "Chem Tech",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Chem-tech was established in 2015, integrating laboratory equipment, laboratory furniture, maintenance, chemicals and glassware; it manufactures scientific and laboratory devices in Egypt and is also a distributor of some imported equipment.",
+ "one_line_ar": "تأسست Chem-tech عام 2015، وتجمع بين تجهيزات المعامل وأثاثها والصيانة والكيماويات والزجاجيات؛ وهي تصنّع الأجهزة العلمية والمعملية في مصر، كما توزّع بعض المعدات المستوردة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "2015",
+ "sector_en": "Laboratory equipment, furniture, chemicals and supplies",
+ "sector_ar": "تجهيزات معملية وأثاث وكيماويات ومستلزمات",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Models on Pharmandi",
+   "label_ar": "موديلات على فارماندي",
+   "value": "1"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "Plant Growth and Stability Test Chambers",
+ "products_text_ar": "Plant Growth and Stability Test Chambers",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://chemtech-eg.com",
+  "domain_hint": "chemtech-eg.com",
+  "phone": [
+   "+20 12 0078 6950"
+  ],
+  "email": [
+   "info@chemtech-eg.com"
+  ],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website",
+   "label_ar": "الموقع الرسمي",
+   "url": "https://chemtech-eg.com/"
+  },
+  {
+   "label_en": "Product page: Plant Growth and Stability Test Chambers",
+   "label_ar": "",
+   "url": "https://chemtech-eg.com/"
+  },
+  {
+   "label_en": "Company description: its own site",
+   "label_ar": "وصف الشركة: موقعها الرسمي",
+   "url": "https://chemtech-eg.com/"
+  }
+ ],
+ "roles": [
+  "equipment brand",
+  "manufacturer",
+  "distributor / service provider"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the Quality section of the site: the brand name, country and website are that section's own entry, and the models are the ones it lists. The description is the company's own wording on its website (read 26 Dec 2026). Contact details are printed on the company's own site. Its site prints the phone as +20 01200786950; the trunk zero after the country code is dropped here so the number dials internationally. Role follows what the company says it does: it manufactures in Egypt and also distributes some imported equipment",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

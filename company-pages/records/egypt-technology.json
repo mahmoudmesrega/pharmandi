@@ -1,0 +1,77 @@
+{
+ "slug": "egypt-technology",
+ "name_en": "Egypt Technology (Egypt Tech)",
+ "name_ar": "إيجيبت تكنولوجي لتصنيع الأجهزة العلمية والمعملية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Egypt Technology manufactures and supplies scientific and laboratory equipment, including biosafety cabinets, fume hoods, stability chambers and laboratory incubators.",
+ "one_line_ar": "إيجيبت تكنولوجي تصنّع وتورّد الأجهزة العلمية والمعملية، ومنها كابينات الأمان الحيوي وكابينات شفط الأبخرة وغرف الثبات وحاضنات المعامل.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Scientific and laboratory equipment manufacturing",
+ "sector_ar": "تصنيع الأجهزة العلمية والمعملية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Models on Pharmandi",
+   "label_ar": "موديلات على فارماندي",
+   "value": "1"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "Stability Chambers",
+ "products_text_ar": "Stability Chambers",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://egyptech.net",
+  "domain_hint": "egyptech.net",
+  "phone": [
+   "+20 111 204 3338"
+  ],
+  "email": [
+   "info@egyptech.net"
+  ],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website",
+   "label_ar": "الموقع الرسمي",
+   "url": "https://egyptech.net/"
+  },
+  {
+   "label_en": "Product page: Stability Chambers",
+   "label_ar": "",
+   "url": "https://egyptech.net/products/stability-chambers/stability-chambers/"
+  },
+  {
+   "label_en": "Company description: its own site",
+   "label_ar": "وصف الشركة: موقعها الرسمي",
+   "url": "https://egyptech.net/"
+  }
+ ],
+ "roles": [
+  "equipment brand",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the Quality section of the site: the brand name, country and website are that section's own entry, and the models are the ones it lists. The description is the company's own wording on its website (read 26 Dec 2026). Contact details are printed on the company's own site.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

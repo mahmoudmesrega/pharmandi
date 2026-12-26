@@ -1,0 +1,73 @@
+{
+ "slug": "mettler-toledo",
+ "name_en": "METTLER TOLEDO",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Switzerland",
+ "country_ar": "سويسرا",
+ "country_code": "CH",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Laboratory balances, titration and analytical instruments",
+ "sector_ar": "موازين معملية وأجهزة معايرة وتحليل",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Models on Pharmandi",
+   "label_ar": "موديلات على فارماندي",
+   "value": "2"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "XPR105DR Analytical Balance (41/120 g capacity, 0.01/0.1 mg readability); Karl Fischer Titrators (Water content titration)",
+ "products_text_ar": "XPR105DR Analytical Balance (41/120 g capacity, 0.01/0.1 mg readability)؛ Karl Fischer Titrators (Water content titration)",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.mt.com",
+  "domain_hint": "mt.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website",
+   "label_ar": "الموقع الرسمي",
+   "url": "https://www.mt.com/"
+  },
+  {
+   "label_en": "Product page: XPR105DR Analytical Balance",
+   "label_ar": "",
+   "url": "https://www.mt.com/shop/us/en/product/30355342/balance-xpr105dr"
+  },
+  {
+   "label_en": "Product page: Karl Fischer Titrators",
+   "label_ar": "",
+   "url": "https://www.mt.com/gb/en/home/products/Laboratory_Analytics_Browse/Product_Family_Browse_titrators_main/karl-fischer-titrators.html"
+  }
+ ],
+ "roles": [
+  "equipment brand",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the Quality section of the site: the brand name, country and website are that section's own entry, and the models are the ones it lists. Its site could not be read for a description, so the description is left empty rather than written for it.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

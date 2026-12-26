@@ -1,0 +1,123 @@
+{
+ "slug": "krka",
+ "name_en": "Krka",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Slovenia",
+ "country_ar": "سلوفينيا",
+ "country_code": "SI",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Active pharmaceutical ingredients (APIs)",
+ "sector_ar": "المواد الفعالة (APIs)",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Active ingredients listed",
+   "label_ar": "مواد فعالة مدرجة",
+   "value": "9"
+  },
+  {
+   "label_en": "CEP registrations",
+   "label_ar": "شهادات CEP",
+   "value": "9"
+  },
+  {
+   "label_en": "Register checked",
+   "label_ar": "تاريخ فحص السجل",
+   "value": "2026-12-03"
+  }
+ ],
+ "capability": {
+  "title_en": "Registrations and evidence",
+  "title_ar": "التسجيلات والمستندات",
+  "items": [],
+  "tags_en": [
+   "CEP 2014-027 · clopidogrel",
+   "CEP 2018-035 · esomeprazole",
+   "CEP 2021-105 · atorvastatin",
+   "CEP 2025-290 · rosuvastatin",
+   "R0-CEP 2019-275 · losartan",
+   "R1-CEP 2000-212 · enalapril",
+   "R1-CEP 2011-148 · valsartan",
+   "R1-CEP 2013-227 · pantoprazole",
+   "R1-CEP 2014-243 · amlodipine"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "Active ingredients: Amlodipine, Atorvastatin, Clopidogrel, Enalapril, Esomeprazole, Losartan, Pantoprazole, Rosuvastatin and Valsartan",
+ "products_text_ar": "مواد فعالة: أملوديبين، أتورفاستاتين، كلوبيدوغريل، إنالابريل، إيزوميبرازول، لوسارتان، بانتوبرازول، رسيوفاستاتين، فالسارتان",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "EDQM CEP register",
+   "label_ar": "سجل شهادات CEP في EDQM",
+   "url": "https://extranet.edqm.eu/publications/recherches_CEP.shtml"
+  },
+  {
+   "label_en": "Pharmatek directory: enalapril-maleate",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/enalapril-maleate"
+  },
+  {
+   "label_en": "Pharmatek directory: rosuvastatin-calcium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/rosuvastatin-calcium"
+  },
+  {
+   "label_en": "Pharmatek directory: pantoprazole-sodium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/pantoprazole-sodium"
+  },
+  {
+   "label_en": "Pharmatek directory: valsartan",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/valsartan"
+  },
+  {
+   "label_en": "Pharmatek directory: atorvastatin-calcium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/atorvastatin-calcium"
+  },
+  {
+   "label_en": "Pharmatek directory: esomeprazole",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/esomeprazole"
+  },
+  {
+   "label_en": "Pharmatek directory: clopidogrel-bisulfate",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/clopidogrel-bisulfate"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the API supplier register the APIs section is served from (data/suppliers.json): 9 material rows, register checked 3 December 2026. Every material, CEP and DMF number is copied from that register, which sources each row to the EDQM CEP register, the FDA DMF list, Pharmatek and Pharmaoffer. The register holds no website, email, phone or city for this company, so those fields are left empty rather than guessed. The name is kept as the register prints it; other spellings of the same company in the register: KRKA DD NOVO MESTO Also filed as Krka; KRKA TOVARNA ZDRAVIL D.D.; KRKA, d.d..",
+ "_tier": "thin-needs-fill",
+ "_has_contact": false
+}
