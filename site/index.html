@@ -11285,6 +11285,9 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     var v=(location.hash||'#home').replace('#','').split('?')[0] || 'home';
     var isHome = (v==='home' || v==='top' || v==='');
     document.documentElement.classList.toggle('hp-home', isHome);
+    /* 26 Dec 2026: the head script hides the views the address did not ask for, so the first paint is
+       the page he clicked. The moment this router has applied the view itself, that rule is dropped. */
+    document.documentElement.classList.remove('deep');
     moveNav();
     markFor(isHome);
     paintOptions();
