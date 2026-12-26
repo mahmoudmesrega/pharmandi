@@ -10235,7 +10235,10 @@ async function pmBootFB(){
       var slug=String((o&&o.slug)||'').slice(0,120);
       var url='https://pharmandi.com/?lang='+encodeURIComponent(lang)+'#claim-'+encodeURIComponent(slug);
       await au.sendSignInLinkToEmail(auth,email,{url:url,handleCodeInApp:true});
-      try{ localStorage.setItem('pmClaimEmail',email); localStorage.setItem('pmClaimSlug',slug); }catch(e){}
+      /* 26 Dec 2026: pmClaimEmail is the flow's own key and is cleared once a sign-in succeeds. pmLastEmail
+         is the address this browser last asked from, kept so the next link opened here can be finished
+         without typing it again - the case his own test hit on the second link. */
+      try{ localStorage.setItem('pmClaimEmail',email); localStorage.setItem('pmClaimSlug',slug); localStorage.setItem('pmLastEmail',email); }catch(e){}
       return {sent:true};
     },
     isClaimSignInLink: function(href){
@@ -10245,7 +10248,7 @@ async function pmBootFB(){
       var email=''; try{ email=String(localStorage.getItem('pmClaimEmail')||''); }catch(e){}
       if(!email) throw Object.assign(new Error('no-stored-email'),{code:'no-stored-email'});
       var r=await au.signInWithEmailLink(auth,email,String(href||location.href));
-      try{ localStorage.removeItem('pmClaimEmail'); }catch(e){}
+      try{ localStorage.setItem('pmLastEmail',email); localStorage.removeItem('pmClaimEmail'); }catch(e){}
       return {uid:r.user.uid,email:String(r.user.email||'')};
     },
     claimSendLink: async function(o){

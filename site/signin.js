@@ -130,7 +130,7 @@
     }).then(function () {
       return au.signInWithEmailLink(auth, email, location.href);
     }).then(function () {
-      try { localStorage.removeItem('pmClaimEmail'); } catch (e) { }
+      try { localStorage.setItem('pmLastEmail', email); localStorage.removeItem('pmClaimEmail'); } catch (e) { }
       var t = target();
       var link = document.getElementById('ok-go');
       if (link) link.setAttribute('href', t);
@@ -154,6 +154,9 @@
     });
   }
 
+  /* exposed so the return address can be checked on the live site without signing in */
+  window.pmSignInTarget = target;
+
   function start() {
     lang = pickLang();
     applyLang();
@@ -170,9 +173,20 @@
 
     if (mode !== 'signIn' || !code) { show('s-nolink'); return; }
 
+    /* 26 Dec 2026, his own test: the address used to be kept under one key that was deleted as soon as a
+       sign-in succeeded, so a second link in the same browser - the normal case when the first one is
+       tried twice - arrived with nothing saved and asked him to type his own address again. The address
+       he last asked from is kept separately and never cleared, so this browser can always finish. */
     var stored = '';
-    try { stored = (localStorage.getItem('pmClaimEmail') || localStorage.getItem('pmSignInEmail') || '').trim().toLowerCase(); } catch (e) { }
-    if (stored) { complete(stored); return; }
+    try {
+      stored = (localStorage.getItem('pmClaimEmail') || localStorage.getItem('pmLastEmail') || localStorage.getItem('pmSignInEmail') || '').trim().toLowerCase();
+    } catch (e) { }
+    if (stored) {
+      var pre = document.getElementById('ask-mail');
+      if (pre) pre.value = stored;
+      complete(stored);
+      return;
+    }
     show('s-ask');
     var box = document.getElementById('ask-mail');
     if (box) box.focus();
