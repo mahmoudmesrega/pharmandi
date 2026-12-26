@@ -13,6 +13,27 @@ import { minify } from 'terser';
 import { buildCompanyPages } from './build-company-pages.mjs';
 import { renderCards } from './render-cards.mjs';
 import { buildSitemap } from './build-sitemap.mjs';
+/* 27 Dec 2026, his brief: a claim must work for a company that exists in the data, not only for the ones
+   whose card happens to be in the directory. The records are the source of truth for every company, so
+   the build publishes the slug-to-name index the claim page reads when the page carries no card. */
+import { readdirSync as pmReaddir, readFileSync as pmRead } from 'node:fs';
+function writeCompanyIndex(root) {
+  const dir = root + 'company-pages/records';
+  const rows = [];
+  for (const f of pmReaddir(dir)) {
+    if (!f.endsWith('.json')) continue;
+    try {
+      const r = JSON.parse(pmRead(dir + '/' + f, 'utf8'));
+      const slug = String(r.slug || f.replace(/\.json$/, '')).trim();
+      const name = String(r.name_en || r.name_ar || '').trim();
+      if (slug && name) rows.push({ s: slug, n: name, d: String(r.website || r.site || '').trim() });
+    } catch (e) { /* a broken record must not stop the build */ }
+  }
+  rows.sort((a, b) => a.s.localeCompare(b.s));
+  mkdirSync(root + 'dist/data', { recursive: true });
+  writeFileSync(root + 'dist/data/companies-index.json', JSON.stringify(rows));
+  return rows.length;
+}
 
 const root = new URL('../', import.meta.url).pathname;
 rmSync(root + 'dist', { recursive: true, force: true });
@@ -93,3 +114,4 @@ const builtPages = await buildCompanyPages(root, root + 'dist/co');
 // 18 Dec 2026: the sitemap is written from what the build just produced, so it lists the real pages.
 const sm = buildSitemap(root + 'dist');
 console.log('sitemap: ' + sm.urls + ' addresses, ' + sm.companyPages + ' company pages');
+console.log('company index: ' + writeCompanyIndex(root) + ' names');

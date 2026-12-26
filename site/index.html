@@ -3223,7 +3223,10 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
             <p class="ok-domain" id="cp-dom-ok">✓ <span class="t-ar">دومين الشركة</span><span class="t-en">Company domain</span></p>
             <p class="cp-msg" id="cp-s1-msg"></p>
           </div>
-          <div class="cp-acts"><button type="button" class="btn" id="cp-send"><span class="t-ar">إرسال رابط التحقق</span><span class="t-en">Send the verification link</span></button></div>
+          <div class="cp-acts"><button type="button" class="btn" id="cp-send"><span class="t-ar">إرسال رابط التحقق</span><span class="t-en">Send the verification link</span></button>
+            <!-- 27 Dec 2026, his brief's second option: a claimant signs in with Google, and the address
+                 Google has already confirmed is what the claim records. The mail path stays beside it. -->
+            <button type="button" class="btn ghost" id="cp-google"><span class="t-ar">المتابعة بجوجل</span><span class="t-en">Continue with Google</span></button></div>
         </div>
         <aside class="cp-side">
           <h3><span class="t-ar">قاعدة التحقق</span><span class="t-en">The verification rule</span></h3>
@@ -3377,6 +3380,12 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
         try{ location.replace(location.pathname+location.search+'#claim-'+encodeURIComponent(qslug)); }catch(e){}
       }
     })();
+    /* a company resolved from the index behaves exactly like one found on the page */
+    function pmClaimResolve(name){
+      coName=String(name||''); paint(); setMsg('cp-s1-msg','');
+      var f=document.querySelectorAll('#cp-s1 .fld'); for(var i=0;i<f.length;i++) f[i].style.display='';
+      var sb=$('cp-send'); if(sb) sb.disabled=false;
+    }
     function route(){
       var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/); if(!m) return;
       var s=m[1]; if(s===slug) return;
@@ -3398,6 +3407,23 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
         var flds=document.querySelectorAll('#cp-s1 .fld'); for(var fi=0;fi<flds.length;fi++) flds[fi].style.display='none'; }
       else if(sendBtn){ sendBtn.disabled=false;
         var flds3=document.querySelectorAll('#cp-s1 .fld'); for(var fk=0;fk<flds3.length;fk++) flds3[fk].style.display=''; }
+      /* the company may exist in the data with no card in this page: ask the published index before
+         refusing, and only then the database record */
+      if(!card){
+        (function lookUp(){
+          fetch('/data/companies-index.json').then(function(r){ return r.json(); }).then(function(rows){
+            var hit=(rows||[]).filter(function(x){ return String(x.s)===String(s); })[0];
+            if(hit&&hit.n){ pmClaimResolve(hit.n); return; }
+            if(window.BE&&BE.companyBySlug){
+              BE.companyBySlug(s).then(function(c){ if(c&&c.name) pmClaimResolve(c.name); }).catch(function(){});
+            }
+          }).catch(function(){
+            if(window.BE&&BE.companyBySlug){
+              BE.companyBySlug(s).then(function(c){ if(c&&c.name) pmClaimResolve(c.name); }).catch(function(){});
+            }
+          });
+        })();
+      }
       /* 27 Dec 2026, his brief: a visitor who already claimed this company must not be sent back to step
          one. If the record exists the page shows the saved state; if the address is confirmed but the
          claim is not written, it writes it and reads it back. */
@@ -3522,6 +3548,30 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       setMsg('cp-s2-msg', ar?'جارٍ إعادة إرسال الرابط...':'Sending the link again...', 'hint');
       again.then(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'أعدنا إرسال الرابط إلى البريد الإلكتروني.':'The link has been sent again.','hint'); })
         .catch(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'تعذّر إرسال الرابط. حاول مرة أخرى بعد قليل.':'The link could not be sent. Try again in a moment.','bad'); });
+    });
+    /* 27 Dec 2026, his brief: the Google path. One press signs the claimant in, and the claim is written
+       and read back exactly as the mail path does it - same record, same queue, same approval. */
+    var cpGoogle=$('cp-google');
+    if(cpGoogle) cpGoogle.addEventListener('click', function(){
+      if(!(window.BE&&BE.google)){ setMsg('cp-s1-msg',T2('Google sign-in is not connected yet. Try again in a moment.','الدخول بجوجل مش متوصل بعد. جرّب بعد قليل.'),'bad'); return; }
+      var b=this; b.disabled=true;
+      setMsg('cp-s1-msg',T2('Opening Google...','بنجهّز جوجل...'),'hint');
+      saveDraft();
+      BE.google().then(function(){
+        setMsg('cp-s1-msg',T2('You are signed in. Saving the claim...','تم تسجيل دخولك. بنسجّل الطلب...'),'hint');
+        return BE.claimConfirm({slug:slug,name:($('cp-name')&&$('cp-name').value||'').trim()});
+      }).then(function(r){
+        b.disabled=false; setMsg('cp-s1-msg','');
+        if(r&&r.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state||'pending'); toStep3(); return; }
+        step(2); setMsg('cp-s2-msg',T2('The address is not confirmed yet.','البريد لسه ما اتأكدش.'),'bad');
+      }).catch(function(e){
+        b.disabled=false;
+        var c=String((e&&(e.code||e.message))||'');
+        if(/popup-closed|popup-blocked|cancel/i.test(c)){ setMsg('cp-s1-msg',T2('The Google window was closed. Try again.','نافذة جوجل اتقفلت. جرّب تاني.'),'bad'); return; }
+        if(/permission-denied|unauthenticated/i.test(c)){ setMsg('cp-s1-msg',T2('The server refused the claim. Contact Pharmandi and quote the company name.','السيرفر رفض الطلب. تواصل مع فارماندي واذكر اسم الشركة.'),'bad'); return; }
+        setMsg('cp-s1-msg',T2('The claim was not saved. Try again.','الطلب ما اتسجّلش. جرّب تاني.'),'bad');
+        if(window.console&&console.warn) console.warn('claim google failed',e);
+      });
     });
     $('cp-verify').addEventListener('click', function(){
       if(!(window.BE&&BE.claimConfirm)){ setMsg('cp-s2-msg',T2('Confirming is not connected yet.','لم يُربط التأكيد بعد.'),'bad'); return; }
@@ -10388,6 +10438,17 @@ async function pmBootFB(){
       var d=back.exists()?back.data():{};
       if(String(d.claimCompany||'')!==data.claimCompany) throw new Error('claim-not-recorded');
       return {verified:true, state:String(d.claimState||'')};
+    },
+    /* 27 Dec 2026, his brief: a claim must work for a company that exists in Pharmandi's data, not only
+       for the ones that happen to have a card in the static directory. companies/{key} is world-readable
+       and carries the name, so the page can resolve the company itself. */
+    companyBySlug:async function(slug){
+      try{
+        var d=await fs.getDoc(fs.doc(db,'companies',String(slug||'')));
+        if(!d.exists()) return null;
+        var v=d.data()||{};
+        return {name:String(v.name||''),badge:String(v.badge||'')};
+      }catch(e){ return null; }
     },
     claimSync: async function(){
       var u=auth.currentUser; if(!u) return null;
