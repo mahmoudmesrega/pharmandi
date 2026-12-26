@@ -1,7 +1,7 @@
 {
  "slug": "al-ram-pharma-indus-co-ltd",
  "name_en": "AL-RAM PHARMA.INDUS.CO.LTD",
- "name_ar": "",
+ "name_ar": "شركة الرام للصناعات الدوائية",
  "legal_en": "AL-RAM PHARMA.INDUS.CO.LTD",
  "legal_ar": "",
  "one_line_en": "Jordanian pharmaceutical manufacturer with a production site approved by the JFDA.",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed on the JFDA table of approved manufacturing sites, which records the plant address and the production lines approved there. The name and address are as the authority prints them; the table gives no website, so none is claimed.",
+ "batch_notes": "Listed on the JFDA table of approved manufacturing sites, which records the plant address and the production lines approved there. The name and address are as the authority prints them; the table gives no website, so none is claimed. | 26 Dec 2026 (audit batch 6, Jordan): name_ar set to \"شركة الرام للصناعات الدوائية\" from https://pharmacia1.com/ram-pharma/ — The page heads the company \"الأردن: شركة الرام للصناعات الدوائية- رام فارما\" and carries the Latin \"Ram Pharma\" in its caption; the article describes the same company (Sahab, founded 1992) as the record.",
  "_tier": "page-worth",
  "_has_contact": true
 }

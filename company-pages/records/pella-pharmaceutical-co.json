@@ -1,7 +1,7 @@
 {
  "slug": "pella-pharmaceutical-co",
  "name_en": "Pella Pharmaceutical Co.",
- "name_ar": "",
+ "name_ar": "بيلا للصناعات الدوائية",
  "legal_en": "Pella Pharmaceutical Co.",
  "legal_ar": "",
  "one_line_en": "Jordanian pharmaceutical manufacturer, listed as a member of the Jordanian Association of Pharmaceutical Manufacturers.",
@@ -54,7 +54,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed on the Jordanian Association of Pharmaceutical Manufacturers members page. The association gives no address or website per member, so neither is claimed here.",
+ "batch_notes": "Listed on the Jordanian Association of Pharmaceutical Manufacturers members page. The association gives no address or website per member, so neither is claimed here. | 26 Dec 2026 (audit batch 6, Jordan): name_ar set to \"بيلا للصناعات الدوائية\" from https://pharmacia1.com/pella-pharmaceuticals/ — The page heads it \"الأردن- بيلا للصناعات الدوائية\" and carries \"Pella Pharmaceuticals\" in its caption.",
  "_tier": "page-worth",
  "_has_contact": true
 }

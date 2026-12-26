@@ -1,7 +1,7 @@
 {
  "slug": "united-pharmaceutical-manufacturing-co-united",
  "name_en": "United Pharmaceutical Manufacturing Co. (United)",
- "name_ar": "",
+ "name_ar": "الشركة المتحدة للأدوية",
  "legal_en": "United Pharmaceutical Manufacturing Co. (United)",
  "legal_ar": "",
  "one_line_en": "Jordanian pharmaceutical manufacturer, listed as a member of the Jordanian Association of Pharmaceutical Manufacturers.",
@@ -54,7 +54,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed on the Jordanian Association of Pharmaceutical Manufacturers members page. The association gives no address or website per member, so neither is claimed here.",
+ "batch_notes": "Listed on the Jordanian Association of Pharmaceutical Manufacturers members page. The association gives no address or website per member, so neither is claimed here. | 26 Dec 2026 (audit batch 6, Jordan): name_ar set to \"الشركة المتحدة للأدوية\" from https://pharmacia1.com/united-pharmaceuticals-mspharma/ — The page heads it \"الأردن: الشركة المتحدة للأدوية - إم إس فارما\" and carries \"united pharmaceuticals- mspharma\" in its caption; it is the Jordanian company founded 1989, the record's United Pharmaceutical Manufacturing Co.",
  "_tier": "page-worth",
  "_has_contact": true
 }
