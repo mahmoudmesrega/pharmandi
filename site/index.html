@@ -8870,6 +8870,11 @@ function pmClaimArrival(){
   try{
     if(/(?:^|[?&])pmclaim=1(?:&|$)/.test(location.search)) return true;
     if(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink()) return true;
+    /* 26 Dec 2026, his own test again: the flag only rides on the mail's return, so a claimant who was
+       already signed in - or who signed in from the claim page itself - reached this with a plain
+       #claim-<slug> address and still got the question. The claim route itself is the signal now, so
+       no account state can bring the question back on this page. */
+    if(/#claim-[^&?\/\s]+/.test(location.hash||'')) return true;
   }catch(e){}
   return false;
 }
