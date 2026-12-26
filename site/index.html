@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <link rel="preload" as="image" href="assets/home/hero-12-light-wide-v2.webp" type="image/webp" fetchpriority="high"
-      imagesrcset="assets/home/hero-800.webp 800w, assets/home/hero-1280.webp 1280w, assets/home/hero-1600.webp 1600w, assets/home/hero-12-light-wide-v2.webp 2048w" imagesizes="100vw" />
+      imagesrcset="assets/home/hero-800.webp 800w, assets/home/hero-1280.webp 1280w, assets/home/hero-1600.webp 1600w, assets/home/hero-12-light-wide-v2.webp 2048w" imagesizes="(max-width:1600px) 100vw, 1600px" />
 <script data-keep>
 /* 26 Dec 2026, his report: on a refresh the page appeared small with the navigation overlapping, then
    grew and settled. The language was decided by a deferred script long after the first paint, so an
@@ -1988,7 +1988,7 @@ html[lang="en"] .hp-root .t-ar{display:none}
 .hp-root a{text-decoration:none}
 
 /* hero */
-.hp-root .hp-hero{position:relative;min-height:78vh;color:#fff;overflow:hidden;padding-top:96px}
+.hp-root .hp-hero{position:relative;min-height:78vh;color:#fff;overflow:hidden;padding-top:96px;background:#395b7f url(data:image/webp;base64,UklGRpIBAABXRUJQVlA4IIYBAAAwCwCdASpAACQAPu1gpE2ppSMiNVQMATAdiUAVUe/hBFcdf0VZeq1kpGWmWd7t0kj/6VQ7KX/4R+4mHGMqPIWaf3vn84Tw0/jkJnppt4BCH+EIpKGGYOscHd1lX40n07StgAD+8Wzw5LzxZOlbibRHa5RTb5W6AE8zPF1kyl4/Njuc+rPot6400uuzTq/+KLkun7ywA5fNo9xov1GVO2P4NJrAd4jCxpF9gLakcjdoEgj8wbHfBRn9ZQYjrOChPQ49YbONdT9Hax2ispiiHhhQurGn4zq6284qrZQPqC8z1L9eTN7B/ATyf+c7Dvc9mH9dwROXegqag4xHuv4ZndadpSgR3vjDh2FpJ8A2AjdqH98JLT0SMUTRwg5vVNr0YUjOhaXWtUSKSXCN5GOT7XoThYoMzodA/QiK79Tj3agKQZyu/e3+oGohvlQtWKUhM7yE/Qy54UyK+Dmsi5+WRSDa9WkUtWQBjw1L0Y25fFSmcGwF91Vmn19D134yvK4YtY4Kf8SiYAA=) center/cover no-repeat}
 /* 26 Dec 2026, his recording: the hero photo was a CSS background, so the browser discovered it late and
    painted a flat grey block first. It is a real image now, with its own size and a high fetch priority,
    preloaded in the head. The overlay and the text sit above it. */
@@ -2382,7 +2382,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
   <div class="wrap" id="home" data-view="home"><div class="hp-root">
 <section class="hp-hero">
   <img class="hp-hero-img" src="assets/home/hero-12-light-wide-v2.webp"
-       srcset="assets/home/hero-800.webp 800w, assets/home/hero-1280.webp 1280w, assets/home/hero-1600.webp 1600w, assets/home/hero-12-light-wide-v2.webp 2048w" sizes="100vw"
+       srcset="assets/home/hero-800.webp 800w, assets/home/hero-1280.webp 1280w, assets/home/hero-1600.webp 1600w, assets/home/hero-12-light-wide-v2.webp 2048w" sizes="(max-width:1600px) 100vw, 1600px"
        width="2048" height="1152" alt="" fetchpriority="high" decoding="async" />
   <div class="hp-content">
     <h1><span class="t-ar">كل ما تحتاجه صناعة الدواء، في مكان واحد.</span><span class="t-en">Everything the pharma industry needs, in one place.</span></h1>
