@@ -3339,6 +3339,22 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       if(card){ coName=card.getAttribute('data-co')||''; knownSlug=true; }
       paint(); draftApply(draftRead()); gate();
       if(!knownSlug){
+        /* 27 Dec 2026, found on the live preview: the directory cards can be drawn after this runs, so a
+           cold load could resolve nothing even though the company is right there. It waits a moment for
+           the card before it reaches for the published index. */
+        var waits=0;
+        (function waitCard(){
+          var c2=document.querySelector('.claim[data-claim="'+slug.replace(/"/g,'')+'"]');
+          if(c2){ coName=c2.getAttribute('data-co')||''; knownSlug=true; paint(); gate(); setMsg('cp-s1-msg',''); return; }
+          if(++waits<25){ setTimeout(waitCard,200); return; }
+          lookup();
+        })();
+        return;
+      }
+      if(!knownSlug){ lookup(); }
+    }
+    function lookup(){
+      {
         fetch('/data/companies-index.json').then(function(r){ return r.json(); }).then(function(rows){
           var hit=(rows||[]).filter(function(x){ return String(x.s)===String(slug); })[0];
           if(hit&&hit.n){ coName=hit.n; knownSlug=true; paint(); gate(); setMsg('cp-s1-msg',''); }
