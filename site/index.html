@@ -25,6 +25,11 @@
      1920 - a 280px sideways move two and a half seconds after the page had painted. The class is decided
      here now, with the same rule the page already used: the view named by the hash, home when there is none. */
   var view=(location.hash||'#home').replace('#','').split('?')[0]||'home';
+  /* 26 Dec 2026, his recording of the Claim path: a claim link is /#claim-<slug>, which is the claimpage
+     view, but this script took the hash literally, so the deep rule matched no view at all and the claim
+     page waited for the router while the home page painted. The hash is mapped to its view here, the same
+     way the router maps it, so the first paint is the claim page. */
+  if(/^claim-/.test(view)) view='claimpage';
   if(view==='home'||view==='top'||view===''){ h.className=(h.className?h.className+' ':'')+'hp-home'; }
   /* 26 Dec 2026, his voice note: clicking through to a section opened the home page first and then
      the page he asked for. Every view lives in one document, so the browser painted the top of it -
