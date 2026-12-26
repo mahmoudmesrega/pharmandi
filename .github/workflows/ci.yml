@@ -148,6 +148,12 @@ jobs:
       - name: Run the security suite
         working-directory: firebase
         run: npx firebase emulators:exec --only firestore --project demo-pharmandi --config firebase.json "node security-tests.mjs"
+      # 26 Dec 2026: api-gate-test.mjs proves the API and CV gate in both directions, and nothing ran it -
+      # its fixtures had drifted a release behind the gold seal. The fixtures are rebuilt in the change that
+      # adds this step, so the suite runs against the rules that ship.
+      - name: Run the API gate suite
+        working-directory: firebase
+        run: npx firebase emulators:exec --only firestore --project demo-pharmandi --config firebase.json "node api-gate-test.mjs"
 
   backup-tooling:
     name: Backup and restore tooling
