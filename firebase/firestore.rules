@@ -892,7 +892,11 @@ service cloud.firestore {
       // are still refused for the card's own owner.
       /* 18 Dec 2026, audit SEC-05: a suspended company could still rewrite the public half of its card -
          name, city, website, logo, and its claim - while every other write path already refused it. */
-      allow create: if isSelf(uid) && notSuspended()
+      /* 26 Dec 2026, the deep audit's finding 15: every other self-serve create in this file asks for a
+         proven email and this one did not, so a throwaway address could put a card in the directory and open
+         a claim on a company. An account that has not clicked the link now gets permission-denied here until
+         it does, and the page has to say so rather than showing a bare error. */
+      allow create: if isSelf(uid) && verifiedUser() && notSuspended()
         && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
         && okCard(request.resource.data)
         && okClaim(request.resource.data)
