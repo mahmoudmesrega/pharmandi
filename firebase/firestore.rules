@@ -873,7 +873,10 @@ service cloud.firestore {
       return d.get('claimCompany', '') == '' && d.get('claimState', '') == '';
     }
     function okClaim(d) {
-      return claimShapeOk(d)
+      /* 26 Dec 2026, security review: a claim row now says on its face that the address behind it was
+         verified, so the admin queue can tell a proved claim from a guessed one. */
+      return (!('claimState' in d) || d.get('contactVerified', false) == true)
+        && claimShapeOk(d)
         && (!('claimCompany' in d) || !freeMailDomain())
         && (!('claimState' in d) || !freeMailDomain());
     }
@@ -932,7 +935,7 @@ service cloud.firestore {
          a claim on a company. An account that has not clicked the link now gets permission-denied here until
          it does, and the page has to say so rather than showing a bare error. */
       allow create: if isSelf(uid) && verifiedUser() && notSuspended()
-        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
+        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','contactVerified','dayStart'])
         && okCard(request.resource.data)
         && okClaim(request.resource.data)
         && (request.resource.data.get('claimCompany', '') == ''
@@ -941,7 +944,7 @@ service cloud.firestore {
       /* 26 Dec 2026, his brief item 12: writing a company card now needs a proven email on every path,
          the same condition create already carries, so an unverified account cannot edit a card either. */
       allow update: if isSelf(uid) && verifiedUser() && notSuspended()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','contactVerified','dayStart'])
         && okCard(request.resource.data)
         && okClaimUpdate(request.resource.data, resource.data)
         && ((request.resource.data.get('claimCompany', '') == resource.data.get('claimCompany', '')
