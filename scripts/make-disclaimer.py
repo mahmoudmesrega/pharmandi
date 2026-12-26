@@ -35,8 +35,6 @@ EXTRA_CSS = """
 .pglegal .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(33,34,99,.08);padding:34px 34px 30px}
 .pglegal h1{font-size:1.5rem;line-height:1.35;margin:0 0 16px;letter-spacing:-.01em}
 .pglegal p{color:var(--ink-2);font-size:1.02rem;line-height:1.95;margin:0}
-.pglegal .back{margin:22px 2px 0;font-size:.94rem}
-.pglegal .back a{color:var(--teal-deep);font-weight:700}
 footer.site a{color:#c9d3ea;text-decoration:underline;text-underline-offset:2px}
 footer.site a:hover{color:#fff}
 body{min-height:100vh;display:flex;flex-direction:column}
@@ -86,12 +84,12 @@ out = f"""<!doctype html>
 <body class="ar">
 {B.SPRITE}
 {B.header(d)}
+<div class="wrap"><div class="crumbs"><a href="/"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><span>/</span><a href="/#companies"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><span>/</span><span class="t-ar">{AR_H}</span><span class="t-en">Disclaimer</span></div></div>
 <main class="pglegal">
   <div class="card">
     <h1><span class="t-ar">{AR_H}</span><span class="t-en">{EN_H}</span></h1>
     <p><span class="t-ar" lang="ar">{AR_P}</span><span class="t-en" lang="en">{EN_P}</span></p>
   </div>
-  <p class="back"><a href="/#companies"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a></p>
 </main>
 {FOOTER}
 </body>
