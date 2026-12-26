@@ -1,0 +1,16 @@
+# 26 Dec 2026: this Worker had no wrangler.toml, so its route, bindings and compatibility settings could
+# not be reviewed from the repository. Only what the code states is written here; what can only be read
+# from the deployed Worker is listed as unread rather than guessed.
+name = "pharmandi-backup"
+main = "worker.js"
+
+# worker.js writes into the private backups bucket; the uploads-mirror worker names it pharmandi-backups.
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "pharmandi-backups"
+
+# NOT READ FROM THE DEPLOYED WORKER - fill these in from the dashboard before any deploy from this file:
+#   compatibility_date (and compatibility_flags)
+#   [[routes]] pattern (the nightly job calls it; the hostname is in the dashboard)
+#   [vars]: ALLOWED_SA_EMAILS and any retention windows set as plain vars
+#   secrets: none should exist here by design (RES-8 removed the static token); set with `wrangler secret put`
