@@ -9,6 +9,9 @@ service firebase.storage {
       return !firestore.exists(/databases/(default)/documents/accounts/$(request.auth.uid))
         || firestore.get(/databases/(default)/documents/accounts/$(request.auth.uid)).data.suspended != true;
     }
+    /* 26 Dec 2026: the owning account moved to companyOwners/{slug} on 18 Dec, when companies/{key} was found to
+       be world-readable and was handing the owner out. Firestore moved and this file did not, so the rule asked a
+       document that no longer carries the field and every company upload and delete was refused. */
     match /company-photos/{slug}/{file} {
       allow read: if true;
       // 17 Dec 2026: a company the owner suspended keeps its photos but cannot add or replace one.
@@ -17,10 +20,10 @@ service firebase.storage {
         && notSuspended()
         && request.resource.size < 5 * 1024 * 1024
         && request.resource.contentType in ['image/png','image/jpeg','image/webp']
-        && firestore.get(/databases/(default)/documents/companies/$(slug)).data.approvedUid == request.auth.uid;
+        && firestore.get(/databases/(default)/documents/companyOwners/$(slug)).data.approvedUid == request.auth.uid;
       allow delete: if request.auth != null
         && notSuspended()
-        && firestore.get(/databases/(default)/documents/companies/$(slug)).data.approvedUid == request.auth.uid;
+        && firestore.get(/databases/(default)/documents/companyOwners/$(slug)).data.approvedUid == request.auth.uid;
     }
     match /{allPaths=**} { allow read, write: if false; }
   }
