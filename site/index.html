@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
+<link rel="preload" as="image" href="assets/home/hero-12-light-wide-v2.webp" type="image/webp" fetchpriority="high" />
 <script data-keep>
 /* 26 Dec 2026, his report: on a refresh the page appeared small with the navigation overlapping, then
    grew and settled. The language was decided by a deferred script long after the first paint, so an
@@ -1958,7 +1959,13 @@ html[lang="en"] .hp-root .t-ar{display:none}
 .hp-root a{text-decoration:none}
 
 /* hero */
-.hp-root .hp-hero{position:relative;min-height:78vh;background:url('assets/home/hero-12-light-wide-v2.webp') center/cover no-repeat;color:#fff;overflow:hidden;padding-top:96px}
+.hp-root .hp-hero{position:relative;min-height:78vh;color:#fff;overflow:hidden;padding-top:96px}
+/* 26 Dec 2026, his recording: the hero photo was a CSS background, so the browser discovered it late and
+   painted a flat grey block first. It is a real image now, with its own size and a high fetch priority,
+   preloaded in the head. The overlay and the text sit above it. */
+.hp-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.hp-hero:before{z-index:1}
+.hp-hero>.hp-content{position:relative;z-index:2}
 .hp-root .hp-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,60,.55),rgba(10,20,60,.18) 55%,rgba(10,20,60,.02))}
 [dir="rtl"] .hp-root .hp-hero:before{background:linear-gradient(-90deg,rgba(10,20,60,.55),rgba(10,20,60,.18) 55%,rgba(10,20,60,.02))}
 .hp-root .hp-content{position:relative;z-index:2;width:94%;max-width:1240px;margin:0 auto;padding:9vh 0 64px}
@@ -2020,7 +2027,8 @@ html[lang="ar"] .hp-root .hp-sub{line-height:1.8}
   .hp-root .hp-cat p{font-size:12px}
 }
 @media (max-width:760px){
-  .hp-root .hp-hero{min-height:0;padding-top:84px;background-position:68% center}
+  .hp-root .hp-hero{min-height:0;padding-top:84px}
+.hp-hero-img{object-position:68% center}
   .hp-root .hp-content{padding:6vh 0 44px}
   .hp-root .hp-hero h1{font-size:32px;letter-spacing:-1px}
   .hp-root .hp-sub{font-size:16px}
@@ -2344,6 +2352,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
        no target. The hero wrapper carries it now; showView() already returns to the top on a view change. -->
   <div class="wrap" id="home" data-view="home"><div class="hp-root">
 <section class="hp-hero">
+  <img class="hp-hero-img" src="assets/home/hero-12-light-wide-v2.webp" width="2048" height="1152" alt="" fetchpriority="high" decoding="async" />
   <div class="hp-content">
     <h1><span class="t-ar">كل ما تحتاجه صناعة الدواء، في مكان واحد.</span><span class="t-en">Everything the pharma industry needs, in one place.</span></h1>
     <div class="hp-sub"><span class="t-ar">ماكينات إنتاج جديدة ومستعملة، أجهزة معامل، قطع غيار، مواد فعالة، شركات ووظائف، مع مصدر معلن لكل إدراج، والسعر بالدولار عندما ينشره البائع.</span><span class="t-en">New and used production machines, lab equipment, spare parts, APIs, companies and jobs, each with its source named, and a price in USD only where a seller publishes one.</span></div>
