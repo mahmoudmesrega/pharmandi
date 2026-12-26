@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Builds two sample Pharmandi company pages (preview only) from real company data.
-import os, shutil, html
+import os, shutil, html, json, re
 
 GLYPH_HERO = ('<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg>')
 
@@ -915,6 +915,37 @@ def aside(d):
   <a class="siball" href="companies.html">{T('كل الشركات ←','All companies →')}</a>
 </aside>'''
 
+def _page_description(d):
+    """The page's own line, in the record's words, cut to the length a search result shows.
+
+    26 Dec 2026, the deep audit's SEO finding: every company page went out with a title and nothing a
+    search result or a shared link can show. The sentence is the record's own one-liner, the same one the
+    card and the page's lead carry; a record with none falls back to its name, which is all the page can
+    honestly claim. Nothing is composed here.
+    """
+    line = (d.get('lead_en') or '').strip()
+    if not line:
+        line = (d.get('name_en_short') or d.get('name_ar') or '').strip()
+    line = re.sub(r'\s+', ' ', line)
+    if len(line) > 155:
+        line = line[:155].rsplit(' ', 1)[0].rstrip(' ,;:.') + '\u2026'
+    return line
+
+
+def _page_jsonld(d, url):
+    """What the page is, in the one form a machine reads. Every field comes from the record; a field the
+    record does not hold is left out rather than guessed."""
+    org = {'@context': 'https://schema.org', '@type': 'Organization',
+           'name': d.get('name_en_short') or d.get('name_ar') or '', 'url': url}
+    if d.get('name_ar') and d.get('name_en_short'):
+        org['alternateName'] = d['name_ar']
+    if d.get('site'):
+        org['sameAs'] = [d['site']]
+    if d.get('logo'):
+        org['logo'] = 'https://pharmandi.com' + d['logo']
+    return json.dumps(org, ensure_ascii=False)
+
+
 def page(d, claimed=False):
     badge = ''
     if claimed:
@@ -927,21 +958,30 @@ def page(d, claimed=False):
                  f'<a class="rb" href="dashboard.html">{T("سجل التعديلات","Edit history")}</a>'
                  f'<button class="rb" type="button">{T("رجوع للإصدار السابق","Roll back")}</button>'
                  '</div>')
+    desc = _page_description(d)
+    page_url = 'https://pharmandi.com/co/' + str(d.get('slug') or '') + '.html'
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{html.escape(d['title'])}</title>
+<meta name="description" content="{html.escape(desc)}" />
 <link rel="canonical" href="https://pharmandi.com/co/{d['slug']}.html" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Pharmandi" />
 <meta property="og:title" content="{html.escape(d['title'])}" />
+<meta property="og:description" content="{html.escape(desc)}" />
 <meta property="og:url" content="https://pharmandi.com/co/{d['slug']}.html" />
 <meta property="og:image" content="https://pharmandi.com/og-cover.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{_page_jsonld(d, page_url)}</script>
 {"" if SITE else '<meta name="robots" content="noindex,nofollow" />'}
 <style>{CSS}</style>
 </head>
@@ -955,14 +995,14 @@ def page(d, claimed=False):
 {hero(d)}
 {facts(d)}
 </main>
-<main class="pgmain2">
+<div class="pgmain2">
 {about(d)}
 {capability(d)}
 {products(d)}
 {gallery(d)}
 {contact(d)}
 {sources(d)}
-</main>
+</div>
 </div>
 {footer(d)}
 </body>
