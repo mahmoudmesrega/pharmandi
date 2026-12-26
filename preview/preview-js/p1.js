@@ -1,1 +1,0 @@
-try{/\/index\.html$/.test(location.pathname)&&history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash)}catch(t){}
