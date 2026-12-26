@@ -33,7 +33,7 @@
      it has applied the view itself, so this rule stops mattering the moment the page is running. */
   if(view && view!=='home' && view!=='top'){
     var st=document.createElement('style');
-    st.textContent='html.deep [data-view]{display:none}html.deep [data-view="'+view.replace(/[^a-z0-9_-]/gi,'')+'"]{display:block}';
+    st.textContent='html.deep [data-view]{display:none}html.deep #top>section:not([data-view]){display:none}html.deep [data-view="'+view.replace(/[^a-z0-9_-]/gi,'')+'"]{display:block}';
     document.head.appendChild(st);
     h.className=(h.className?h.className+' ':'')+'deep';
   }
