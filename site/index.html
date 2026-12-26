@@ -9826,6 +9826,10 @@ function showView(){
   if(v==='owner'){ renderApprovals(); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
   var kids=document.querySelectorAll('#top > [data-view]');
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
+  /* 26 Dec 2026: the head script hides the views the address did not ask for so that the first paint is
+     the page he clicked, not the home page. Here - the moment this code has shown the view itself - that
+     rule has done its job and is dropped, so switching views afterwards behaves exactly as before. */
+  document.documentElement.classList.remove('deep');
   var links=document.querySelectorAll('nav.main a');
   for(var j=0;j<links.length;j++) links[j].classList.toggle('cur', links[j].getAttribute('href')==='#'+v);
   var viewChanged = lastView!==v;
@@ -11285,9 +11289,6 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     var v=(location.hash||'#home').replace('#','').split('?')[0] || 'home';
     var isHome = (v==='home' || v==='top' || v==='');
     document.documentElement.classList.toggle('hp-home', isHome);
-    /* 26 Dec 2026: the head script hides the views the address did not ask for, so the first paint is
-       the page he clicked. The moment this router has applied the view itself, that rule is dropped. */
-    document.documentElement.classList.remove('deep');
     moveNav();
     markFor(isHome);
     paintOptions();
