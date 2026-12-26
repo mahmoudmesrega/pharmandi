@@ -1,0 +1,487 @@
+{
+ "al-razi-pharma": {
+  "status": "solid",
+  "site": "https://elrazypharma.net/",
+  "city_en": "Ismailia",
+  "name_en": null,
+  "note": "Site address: 'Public Free Zone, Ismailia, Egypt'. Current value is the zone type, not a city."
+ },
+ "hi-pharm-chemicals": {
+  "status": "solid",
+  "site": "https://hipharm-eg.com/hi-pharm/hi-pharm-facility/company-profile/",
+  "city_en": "El-Obour City, Qalyubia",
+  "name_en": null,
+  "note": "Profile page: 'The Pharmaceutical manufacturing entity \"Hi Pharm\" is located in El-Obour City.'"
+ },
+ "mash-premiere": {
+  "status": "solid",
+  "site": "https://mashpremiere.net/contact-us/",
+  "city_en": "Badr City",
+  "name_en": null,
+  "note": "Contact page: 'Pharmaceutical Factory - Plot 2/54, 3rd Industrial Zone, Badr City, Cairo Governorate.'"
+ },
+ "copad-egypt": {
+  "status": "doubtful",
+  "site": "https://copadpharma.com/",
+  "city_en": null,
+  "name_en": null,
+  "note": "Site is a 'Site Under Construction' page listing only the head office (Sheraton Heliopolis, Cairo); no factory city."
+ },
+ "natures-roll": {
+  "status": "doubtful",
+  "site": "http://naturesrule.com/",
+  "city_en": null,
+  "name_en": null,
+  "note": "Home page carries no address; no city shown on the pages read."
+ },
+ "natural-pure-group": {
+  "status": "doubtful",
+  "site": "https://npg-supplement.com/",
+  "city_en": null,
+  "name_en": null,
+  "note": "Site returned no readable text (client-side rendered)."
+ },
+ "nutrition-hub-ecc": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "ECC site is 'Egyptian Company For Cosmetics'; factories page shows no Dakahlia entry. Site checked: https://www.ecc-hub.com/factories belongs to a different company, so it is not a source for this record."
+ },
+ "aug-pharma": {
+  "status": "no source",
+  "site": "https://augpharma.com",
+  "city_en": null,
+  "name_en": null,
+  "note": "Site prints 'AUG Pharma'; the one-line and its Arabic are both empty, so this needs new approved copy, not a lookup."
+ },
+ "egyptian-dutch-pharma": {
+  "status": "doubtful",
+  "site": "https://edpharma.com.eg/",
+  "city_en": null,
+  "name_en": "ED Pharma",
+  "note": "Site prints 'ED Pharma' in Latin only; factory at Gamasa, Dakahlia matches the record's Dakahlia, but the site never prints the Arabic name or 'Egyptian Dutch'."
+ },
+ "jedco": {
+  "status": "solid",
+  "site": "https://jedcopharma.com/",
+  "city_en": null,
+  "name_en": "Jedco International Pharmaceuticals",
+  "note": "Own site is Arabic only and uses the record's exact spelling 'جدكو'; it never prints a Latin name. 'JEDCO' appears only on LinkedIn/directories.",
+  "decision": {
+   "name_en": "Jedco International Pharmaceuticals",
+   "site": "https://greendol.com/company/%d8%ac%d8%af%d9%83%d9%88-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a%d8%a9-%d9%84%d9%84%d8%a3%d8%af%d9%88%d9%8a%d8%a9/",
+   "status": "solid",
+   "reasoning": "Decided: fill. Greendol heads the page 'جدكو الدولية للأدوية | Jedco International Pharmaceuticals', the record's Arabic word for word."
+  }
+ },
+ "liptis": {
+  "status": "doubtful",
+  "site": "https://www.liptis.com/",
+  "city_en": null,
+  "name_en": "Liptis",
+  "note": "Site prints 'Liptis'; no Arabic name and no Egypt address found on the pages read."
+ },
+ "neugen-pharma": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "neugen.co is an Indian healthcare consultancy, not this company. No Egyptian site found. Site checked: https://www.neugen.co/ belongs to a different company, so it is not a source for this record."
+ },
+ "spimaco-egypt": {
+  "status": "doubtful",
+  "site": "https://www.spimaco.com.sa/manufacturing-site/",
+  "city_en": null,
+  "name_en": null,
+  "note": "spimaco.com.sa is the Saudi parent; its manufacturing page lists Saudi sites and no Egypt entity name.",
+  "decision": {
+   "name_en": null,
+   "site": null,
+   "status": "doubtful",
+   "reasoning": "Decided: leave on the Arabic fallback. The only Latin form found is 'Spimaco Misr', and it is tied to 'سبيماكو مصر', while the record says 'سبيمكو للصناعات الدوائية': the spelling differs and the record carries no مصر. Two deviations, so the fallback wins rather than putting a name on the page that may belong to a different entity."
+  }
+ },
+ "al-rowad-pharmaceutical": {
+  "status": "solid",
+  "site": "https://alrowadpharma.com/",
+  "city_en": null,
+  "name_en": "RPIC",
+  "note": "Site title is the record's Arabic name plus the acronym 'RPIC'; it never prints the full Latin name.",
+  "decision": {
+   "name_en": "RPIC",
+   "site": "https://alrowadpharma.com/",
+   "status": "solid",
+   "reasoning": "Decided: fill. The company's own site prints its name as 'الرواد للصناعات الدوائية - RPIC', so RPIC is the Latin form the company itself uses. No full Latin spelling is printed by the company, so the acronym is what goes in rather than a transliteration."
+  }
+ },
+ "abg-pharma": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "Search returns 'AB Pharma' (vet) and 'A.B.Pharma' (hygiene); neither carries the record's Arabic name."
+ },
+ "abm-pharma": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "Only 'AB Pharma' surfaces; no site carries 'اي بي إم فارما'.",
+  "pass2": {
+   "name_en": "IBM Pharma",
+   "site": "https://ibmpharmaegypt.com/",
+   "status": "solid",
+   "evidence": "The company's own site is titled 'الرئيسية - IBM Pharma', and its product pages print 'توسى - اى بي ام - IBM Pharma'. The record's Arabic 'اي بي إم فارما' is the same name."
+  }
+ },
+ "anous-herbal-production": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "Search returns Aous Herbs and Egypt Herbal; neither prints 'انوس لإنتاج الأعشاب الطبية'."
+ },
+ "avros-pharma": {
+  "status": "solid",
+  "site": null,
+  "city_en": null,
+  "name_en": "Averroes Pharma",
+  "note": "'Averroes Pharma' is a different name from 'افروس فارما'; not the same company on the evidence. Site checked: https://www.averroes-eg.com/ belongs to a different company, so it is not a source for this record.",
+  "pass2": {
+   "name_en": "Averroes Pharma",
+   "site": "https://greendol.com/company/%d8%a3%d9%81%d9%8a%d8%b1%d9%88%d8%b3-%d9%81%d8%a7%d8%b1%d9%85%d8%a7/",
+   "status": "doubtful",
+   "evidence": "Page headed 'أفيروس فارما | Averroes Pharma'; the record says افروس فارما, one letter short of the page's spelling."
+  },
+  "decision": {
+   "name_en": "Averroes Pharma",
+   "site": "https://www.averroes-eg.com/ar/",
+   "status": "solid",
+   "reasoning": "Decided: fill. The company's own Arabic page prints 'أفيروس فارما' beside the Latin 'Averroes Pharma'. The record writes افروس, missing the medial ي. No other Egyptian manufacturer with the spelling افروس appears in any registry or pharmacy source searched, so this is the same company with a transcription slip, not a lookalike."
+  }
+ },
+ "bgc-pharma-trading": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "Results are 'BG Pharma' (cosmetics) and 'BGL Pharma'; neither matches the record's Arabic name."
+ },
+ "biologen-pharma": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "'Biogen Pharmaceutical Industry' is a different name from 'بيولوجن فارما'; not the same company on the evidence. Site checked: https://bpi-egypt.com/ belongs to a different company, so it is not a source for this record."
+ },
+ "cairo-chemical-industries": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "cairochem.com is 'Cairochem for Agricultural Services'; no site found carrying 'شركة القاهرة للصناعات الكيماوية'. Site checked: https://www.cairochem.com/en belongs to a different company, so it is not a source for this record.",
+  "pass2": {
+   "name_en": "",
+   "site": "https://greendol.com/company/%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d9%82%d8%a7%d9%87%d8%b1%d8%a9-%d9%84%d9%84%d8%a3%d8%af%d9%88%d9%8a%d8%a9/",
+   "status": "doubtful",
+   "evidence": "The only match is 'شركة القاهرة للأدوية والصناعات الكيماوية | Kahira Pharmaceuticals and Chemical Industries', which carries the extra word للأدوية; the record says شركة القاهرة للصناعات الكيماوية, so they may be two different companies and no name is claimed."
+  }
+ },
+ "ubm-pharma": {
+  "status": "solid",
+  "site": "https://ubm-corporate.com/ubm-pharma-2/",
+  "city_en": null,
+  "name_en": "UBM Pharma",
+  "note": "Group site (UBM Egypt, Cairo) has a subsidiary page titled 'UBM Pharma' and describes pharmaceutical and biological industries; the Arabic name is not printed on the English site."
+ },
+ "upper-egypt-ub-pharma": {
+  "status": "solid",
+  "site": "https://upperegypt-pharma.com/",
+  "city_en": null,
+  "name_en": "UP Pharma",
+  "note": "Site prints 'Upper Egypt Pharmaceutical Industries (UPE)'; the record says (يو.بي.فارما) i.e. UB Pharma, so the acronym does not line up.",
+  "decision": {
+   "name_en": "UP Pharma",
+   "site": "https://greendol.com/company/%d9%85%d8%b5%d8%b1-%d8%a7%d9%84%d8%b9%d9%84%d9%8a%d8%a7/",
+   "status": "solid",
+   "reasoning": "Decided: fill. Greendol heads the page 'مصر العليا | UP Pharma' and PharOnline prints 'شركة أدوية مصر العليا - يو بي فارما', which matches the record's bracket (يو.بي.فارما)."
+  }
+ },
+ "unimec-international-group": {
+  "status": "solid",
+  "site": null,
+  "city_en": null,
+  "name_en": "Unimack International Group",
+  "note": "unimec.com.lb is a Lebanese building-industry trading group, not a pharmaceutical manufacturer. Site checked: https://www.unimec.com.lb/ belongs to a different company, so it is not a source for this record.",
+  "pass2": {
+   "name_en": "Unimack International Group",
+   "site": "https://www.dawaagate.com/company/unimack-international-group",
+   "status": "doubtful",
+   "evidence": "Dawaagate prints the manufacturer as 'Unimack International Group' for the Egyptian market; the page does not print the Arabic 'يونيمك', so the tie rests on transliteration."
+  },
+  "decision": {
+   "name_en": "Unimack International Group",
+   "site": "https://eunimack.com/ar",
+   "status": "solid",
+   "reasoning": "Decided: fill. The company's own site is headed 'يونيمك – Unimack'; the manufacturer records print 'Unimack International Group' for the same Arabic name, which is the record's name word for word."
+  }
+ },
+ "global-advanced-pharma": {
+  "status": "solid",
+  "site": null,
+  "city_en": null,
+  "name_en": "Global Advanced Pharmaceuticals (GAP)",
+  "note": "globalnapi.com is Global NAPI Pharmaceuticals; 'GAP' there is a plant name, not this company. Site checked: https://www.globalnapi.com/gpg/Plants/GAP belongs to a different company, so it is not a source for this record.",
+  "pass2": {
+   "name_en": "Global Advanced Pharmaceuticals (GAP)",
+   "site": "https://greendol.com/company/%d8%ac%d9%84%d9%88%d8%a8%d8%a7%d9%84-%d8%a3%d8%af%d9%81%d8%a7%d9%86%d8%b3%d8%af-%d9%84%d9%84%d8%a3%d8%af%d9%88%d9%8a%d8%a9/",
+   "status": "doubtful",
+   "evidence": "Page headed 'جلوبال أدفانسد للأدوية | Global Advanced Pharmaceuticals (GAP)'; the record says ادفانسيد ... للصناعات الدوائية, so the wording differs."
+  },
+  "decision": {
+   "name_en": "Global Advanced Pharmaceuticals (GAP)",
+   "site": "https://greendol.com/company/%d8%ac%d9%84%d9%88%d8%a8%d8%a7%d9%84-%d8%a3%d8%af%d9%81%d8%a7%d9%86%d8%b3%d8%af-%d9%84%d9%84%d8%a3%d8%af%d9%88%d9%8a%d8%a9/",
+   "status": "solid",
+   "reasoning": "Decided: fill. Rosheta prints the record's exact spelling 'جلوبال ادفانسيد للأدوية'; Greendol and PharOnline print the same company as 'جلوبال أدفانسد للأدوية | Global Advanced Pharmaceuticals (GAP)'. Two sources, one of them matching the record's spelling exactly."
+  }
+ },
+ "international-drug-agency": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "No own site found; only LinkedIn and directory profiles.",
+  "pass2": {
+   "name_en": "International Drug Agency For Pharmaceutical Industry (IDI)",
+   "site": "https://greendol.com/company/%d8%a7%d9%86%d8%aa%d8%b1%d9%86%d8%a7%d8%b4%d9%88%d9%86%d8%a7%d9%84-%d8%af%d8%b1%d8%a7%d8%ac-%d8%a7%d8%ac%d9%86%d8%b3%d9%89/",
+   "status": "solid",
+   "evidence": "Page headed 'انترناشونال دراج اجنسى | International Drug Agency For Pharmaceutical Industry (IDI)'."
+  }
+ },
+ "ipi-international-pharma": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "No own site found; only social and directory listings."
+ },
+ "islamic-pharma-alexandria": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "Only Pharco/directory entries; no site carrying 'الإسلامية للأدوية والكيماويات'.",
+  "pass2": {
+   "name_en": "",
+   "site": "https://pharonline.com/company/islamic-company-for-pharmaceuticalschemicals-and-medical-appliances-pharco-pharm-199",
+   "status": "doubtful",
+   "evidence": "The page's Arabic is 'الشركة الإسلامية للأدوية والكيماويات والمستلزمات الطبية (فاركو للأدوية)'; a Latin name appears only in the URL, which is our own slug-making, not the company's printing, so no name is claimed."
+  }
+ },
+ "saif-pharmaceuticals": {
+  "status": "no source",
+  "site": null,
+  "city_en": null,
+  "name_en": null,
+  "note": "Results are Seif Healthcare and a Saif pharmacy; no site carrying 'سيف للمستحضرات الدوائية'.",
+  "pass2": {
+   "name_en": "",
+   "site": "https://pharonline.com/company/safe-for-pharmaceuticals-safe-pharma-423",
+   "status": "doubtful",
+   "evidence": "The page prints 'سيف فارما' in Arabic only; 'Safe Pharma' appears only in the URL slug, so no name is claimed."
+  }
+ },
+ "dulox-lab": {
+  "status": "doubtful",
+  "site": "https://dulexlab.com/",
+  "name_en": "Dulex Lab",
+  "note": "Closest own site spells itself 'دوليكس لاب' / 'Dulex Lab' and makes nutritional supplements; the record says 'دولكس لاب للأدوية', so neither the spelling nor the activity lines up exactly."
+ },
+ "el-obour-modern-pharmaceutical": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Only directory entries (ihubeg, decypha); the sites that surface (Opi Pharma) are different companies.",
+  "pass2": {
+   "name_en": "El Obour Modern Pharmaceutical Industries",
+   "site": "https://greendol.com/company/%d8%a7%d9%84%d8%b9%d8%a8%d9%88%d8%b1-%d9%84%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d8%a7%d8%a6%d9%8a%d8%a9-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9/",
+   "status": "solid",
+   "evidence": "Page headed 'العبور للصناعات الدوائية الحديثة | El Obour Modern Pharmaceutical Industries'; pharonline carries the same pairing."
+  }
+ },
+ "european-egyptian-pharma": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "EEPI belongs to the Pharco group; pharco.com is the group site and prints no EEPI name. Other hits are directories.",
+  "pass2": {
+   "name_en": "European Egyptian Pharmaceutical Industries",
+   "site": "https://greendol.com/company/%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9/",
+   "status": "solid",
+   "evidence": "Page headed 'الشركة الأوروبية المصرية للصناعات الدوائية | European Egyptian Pharmaceutical Industries'. The record spells it الاوربية, the page الأوروبية: same company, one spelling variant."
+  }
+ },
+ "facphor": {
+  "status": "solid",
+  "site": null,
+  "name_en": "AlfaCure Pharmaceuticals",
+  "note": "Search returns 'Alfacure / الفاكيور', a different name from 'الفاكبور'.",
+  "pass2": {
+   "name_en": "Alfacure Pharmaceuticals",
+   "site": "https://greendol.com/company/%d8%a3%d9%84%d9%81%d8%a7%d9%83%d9%8a%d9%88%d8%b1-%d9%84%d9%84%d8%a3%d8%af%d9%88%d9%8a%d8%a9/",
+   "status": "doubtful",
+   "evidence": "Page headed 'ألفاكيور للأدوية | Alfacure Pharmaceuticals'; the record says الفاكبور, a different letter, so the tie is probable but not exact."
+  },
+  "decision": {
+   "name_en": "AlfaCure Pharmaceuticals",
+   "site": "https://www.alfacure.com/Pages/En/AboutUs",
+   "status": "solid",
+   "reasoning": "Decided: fill. The company's own site states 'AlfaCure Pharmaceuticals is one of the leading pharmaceutical manufacturing companies in Egypt'. The pharmacy records print 'ألفاكيور للأدوية | Alfacure Pharmaceuticals'. The record writes الفاكبور, one letter off, and no company with that spelling exists in any source searched."
+  }
+ },
+ "gloria-pharma": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Only directories and press; a 2026 article says a Gloria Pharma factory in Saudi starts in 2027. No own site."
+ },
+ "green-field-pharma": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "greenfieldseg.com is an inspection and packaging equipment company, not this record."
+ },
+ "horus-pharmaceutical-industries": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Only directories; horus-pharma.com is a French ophthalmology lab."
+ },
+ "hoxtor": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Directories print 'Hochster' for 'هوكستر'; no own site found.",
+  "pass2": {
+   "name_en": "Hochster",
+   "site": "https://greendol.com/company/%d9%87%d9%88%d9%83%d8%b3%d8%aa%d8%b1/",
+   "status": "solid",
+   "evidence": "Greendol's company page is headed 'هوكستر | Hochster' and lists the 7 products registered under that Arabic name."
+  }
+ },
+ "imkomid": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Results are 'إيمكو فارما' and 'أمكو ميد', different names from 'إمكو ميد'."
+ },
+ "inra-egypt-international": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Nothing found that matches 'انرا ايجيبت انترناشيونال'."
+ },
+ "kemetzo-pharma": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "kimi-pharma.com is 'كيمي للصناعات الدوائية' and dawaagate lists 'Kemit'; neither carries 'كيميتزو'."
+ },
+ "lavopharma": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Results are Lanova Pharma ('لانوفا') and Lava Pharma, different names from 'لافوفارما'."
+ },
+ "limits-pharmaceuticals": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Results are Limitless Naturals, a different company."
+ },
+ "pharma-gene-health-care": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Only job board and yellow pages entries; no own site."
+ },
+ "pharmacia-pharmaceutical": {
+  "status": "doubtful",
+  "site": "https://pharmaciagroup.com/",
+  "name_en": "Pharmacia",
+  "note": "Site prints 'Pharmacia group'; it never prints the Arabic name or 'Pharmaceuticals', so the match rests on the Latin stem alone.",
+  "pass2": {
+   "name_en": "Pharmacia",
+   "site": "https://www.dawaagate.com/company/pharmacia",
+   "status": "doubtful",
+   "evidence": "Dawaagate's manufacturer page is 'Pharmacia'; rosheta's page for فارماسيا prints no Latin name, so the tie is not printed in both scripts."
+  }
+ },
+ "pharmacure-pharmaceuticals": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Only directories (pharmatop1, egydir, pharonline); no own site.",
+  "pass2": {
+   "name_en": "Pharma Cure Pharmaceutical Industries",
+   "site": "https://greendol.com/company/%d9%81%d8%a7%d8%b1%d9%85%d8%a7-%d9%83%d9%8a%d9%88%d8%b1-%d9%84%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%af%d9%88%d8%a7%d8%a6%d9%8a%d8%a9/",
+   "status": "solid",
+   "evidence": "Page headed 'فارما كيور للصناعات الدوائية | Pharma Cure Pharmaceutical Industries', 17 registered products. The record writes the name joined, فارماكيور; same company."
+  }
+ },
+ "pharmed-healthcare": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Only directories and pharmacy listings; no own site.",
+  "pass2": {
+   "name_en": "Pharmed Healthcare",
+   "site": "https://greendol.com/company/%d9%81%d8%a7%d8%b1%d9%85%d9%8a%d8%af-%d9%87%d9%8a%d9%84%d8%ab-%d9%83%d9%8a%d8%b1/",
+   "status": "solid",
+   "evidence": "Page headed 'فارميد هيلث كير | Pharmed Healthcare', 8 registered products under it."
+  }
+ },
+ "ropada-tawazun": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Nothing found for 'رقادة توازن'."
+ },
+ "sid-chemical-industries": {
+  "status": "solid",
+  "site": "https://www.cid-pharma.com/",
+  "name_en": "Chemical Industries Development (CID)",
+  "note": "Own site's welcome line carries the record's exact Arabic name, 'شركة تنمية الصناعات الكيماوية سيد للأدوية', so the identity is confirmed, but the site is Arabic only and prints no Latin name; 'CID' appears only in the domain.",
+  "decision": {
+   "name_en": "Chemical Industries Development (CID)",
+   "site": "https://greendol.com/company/%d8%aa%d9%86%d9%85%d9%8a%d8%a9-%d8%a7%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d9%83%d9%8a%d9%85%d8%a7%d9%88%d9%8a%d8%a9-%d8%b3%d9%8a%d8%af/",
+   "status": "solid",
+   "reasoning": "Decided: fill. Greendol heads the page 'تنمية الصناعات الكيماوية (سيد) | Chemical Industries Development (CID)' and PharOnline prints 'شركة تنمية الصناعات الكيماوية (CID)'. The record's Arabic is identical."
+  }
+ },
+ "smak-tech": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Only LinkedIn and unrelated companies of a similar name."
+ },
+ "cure-pharma-egypt": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Directories list 'Pharma Cure / فارما كيور', a different word order and spelling from 'كيور فارما'. No own site found."
+ },
+ "nutrition-science": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "Only a directory entry and product listings; no own site found."
+ },
+ "life-trade-egypt": {
+  "status": "no source",
+  "site": null,
+  "name_en": null,
+  "note": "The record has no Arabic text at all and no page was built for it; kompass lists a Life Trade-Egypt dealing in laboratory chemicals, which is not enough to name a pharma company."
+ }
+}

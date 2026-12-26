@@ -499,6 +499,17 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
   header.top nav.main{order:2;margin-inline:auto;padding:0;background:transparent;border:0;display:flex;gap:17px;font-size:14.5px}
   header.top .top-actions{order:3;display:flex;align-items:center;gap:10px;margin-inline-start:0}
   header.top .burger{display:none}
+  /* 25 Dec 2026: the menu sits on the bar's own centre line, as it does on the site, and never wraps onto
+     a second row in any state. */
+  header.top nav.main{flex-wrap:nowrap;white-space:nowrap}
+  header.top nav.main a{padding:0}
+  /* the site bar's language control is the globe on its own inside a 34px circle; the word beside it was
+     overflowing the circle here and reading as a second, wider control. */
+  header.top #lang-dd .lbl span,header.top #lang-dd .arr{display:none}
+  /* the old navy bar painted this button white, which on the white bar made it invisible; it takes the
+     site bar's navy pill instead. */
+  header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
+  header.top .top-actions{flex-wrap:nowrap}
 }
 """
 CSS = CSS + HOME_HEADER_CSS
@@ -513,12 +524,22 @@ def header(d):
     # 17 Dec 2026: the header is the site header, lifted from the claim page (the home page's own header),
     # because a company page is part of the site and must not look like a different site. Same lockup,
     # same search field, same nav, same language control; the page's own script makes them work.
+    # 25 Dec 2026, his word: the bar is the same on every page of the site, so the company pages carry the
+    # site bar's own menu, in the site bar's own order. Home is the wordmark's job and is hidden by the same
+    # rule the site uses; Subscriptions is not in the site bar's menu; Admin is present but hidden until an
+    # admin session says otherwise, exactly as on the site.
     nav = ""
     for ar, en, href in NAV:
         sec = href.split('#')[-1]
+        if sec == 'plans':
+            continue
         cur = ' class="cur"' if sec == 'companies' else ''
-        nav += f'<a href="/?lang=ar#{sec}" data-sec="{sec}"{cur}>{T(ar, en)}</a>'
-    banner = "" if SITE else """
+        hidden = ' style="display:none"' if sec == 'home' else ''
+        nav += f'<a href="/#{sec}" data-sec="{sec}"{cur}{hidden}>{T(ar, en)}</a>'
+    nav += f'<a href="/#owner" id="nav-owner" data-sec="owner" style="display:none">{T("الإدارة","Admin")}</a>'
+    # 26 Dec 2026: this banner was a plain string holding {T(...)}, so any page that is not the published
+    # site (the company dashboard) printed the Python expression itself across the top of the page.
+    banner = "" if SITE else f"""
 <div class="pv"><div class="wrap">
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
   <span>{T('<b>معاينة</b> — صفحة شركة تجريبية أُنشئت من بيانات الشركة الرسمية. لم تُنشر على الموقع ولم تُرسل لأي شركة.', PV_EN)}</span>
@@ -528,7 +549,7 @@ def header(d):
   <div class="wrap">
     <div class="topbar">
       <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mainnav" aria-expanded="false">☰</button>
-      <a class="wordmark has-mark" href="/?lang=ar" data-home aria-label="Pharmandi"><img class="wm-mark" src="/mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark" href="/" data-home aria-label="Pharmandi"><img class="wm-mark" src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="searchbox">
         <input id="search" type="search" data-ph-ar="ابحث عن شركة…" data-ph-en="Search a company…" placeholder="ابحث عن شركة…" autocomplete="off" />
         <button class="btn" id="search-btn" type="button">{T('بحث','Search')}</button>
@@ -540,7 +561,7 @@ def header(d):
           <div class="comp-dd-menu" role="listbox"><button type="button" role="option" data-lang="ar">العربية</button><button type="button" role="option" data-lang="en">English</button></div>
         </div>
         <div class="acct" id="acct" data-v="a" aria-hidden="true"></div>
-        <a class="btn" id="signin-btn" href="/?lang=ar" data-home><span class="signin-txt">{T('تسجيل الدخول','Sign in')}</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;vertical-align:-2px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <a class="btn" id="signin-btn" href="/" data-home><span class="signin-txt">{T('تسجيل الدخول','Sign in')}</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;vertical-align:-2px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
       </div>
     </div>
     <nav class="main" id="mainnav">
@@ -784,7 +805,21 @@ def footer(d):
     }});
   }}
   fixClaimLang();
-  btns.forEach(function(x){{ x.addEventListener('click', fixClaimLang); }});
+  /* 26 Dec 2026, his word: every link on a company page carries the language the reader is in. The menu,
+     the wordmark and Sign in used to point at /?lang=ar, so an English company page dropped the reader
+     into the Arabic site. Each link now names the page's own language, and it is rewritten the moment
+     the reader switches language. */
+  function fixNavLang(){{
+    var L=document.documentElement.lang||'ar';
+    document.querySelectorAll('header.top nav.main a[data-sec]').forEach(function(a){{
+      a.setAttribute('href','/?lang='+L+'#'+a.getAttribute('data-sec'));
+    }});
+    document.querySelectorAll('header.top a[data-home]').forEach(function(a){{
+      a.setAttribute('href','/?lang='+L);
+    }});
+  }}
+  fixNavLang();
+  btns.forEach(function(x){{ x.addEventListener('click', fixNavLang); }});
   /* 17 Dec 2026: the header is the site header, so its controls have to work here too. The language
      control, the menu button and the search field are wired to this page's own data; nothing is
      loaded from the home page's script stack. */

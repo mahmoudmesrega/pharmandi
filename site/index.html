@@ -2086,12 +2086,23 @@ html.hp-home .skip-link{position:absolute}
   html.hdr-solid header.top .topbar,html.hp-home.hdr-fade header.top .topbar{height:56px;padding:0}
   html.hdr-solid header.top .wordmark .wm-mark,html.hp-home.hdr-fade header.top .wordmark .wm-mark{height:28px;width:auto}
   html.hdr-solid header.top .wordmark,html.hp-home.hdr-fade header.top .wordmark{font-size:1.12rem}
-  html.hdr-solid header.top #lang-dd .comp-dd-btn,html.hp-home.hdr-fade header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px}
+  html.hdr-solid header.top #lang-dd .comp-dd-btn,html.hp-home.hdr-fade header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
   html.hdr-solid header.top #signin-btn,html.hp-home.hdr-fade header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
   html.hdr-solid header.top .topbar,html.hp-home.hdr-fade header.top .topbar{padding:0}
   html.hdr-solid body{padding-top:56px}
   /* 25 Dec 2026: the bar is fixed, so a hash target must stop clear of it instead of under it. */
   html.hdr-solid{scroll-padding-top:56px}
+  /* 25 Dec 2026, his word: the bar must be the same in every state. Signing in adds the Admin item and
+     the bell, cart and account controls, and the menu wrapped onto a second line under the bar. The
+     menu and the controls are one row in every state now, and the signed-in controls take the same
+     34px size as the language control. */
+  html.hdr-solid header.top nav.main,html.hp-home.hdr-fade header.top nav.main{flex-wrap:nowrap;white-space:nowrap}
+  html.hdr-solid header.top .top-actions,html.hp-home.hdr-fade header.top .top-actions{flex-wrap:nowrap}
+  html.hdr-solid header.top .bell,html.hdr-solid header.top .cart-btn,html.hp-home.hdr-fade header.top .bell,html.hp-home.hdr-fade header.top .cart-btn{width:34px;height:34px;min-height:0;border:1px solid var(--line);color:var(--ink);background:#fff}
+  html.hdr-solid header.top .avatar-chip .dot,html.hp-home.hdr-fade header.top .avatar-chip .dot{width:34px;height:34px;font-size:.9rem}
+  html.hdr-solid header.top .bell-n,html.hp-home.hdr-fade header.top .bell-n{top:-3px;inset-inline-end:-3px;border-color:#fff}
+  @media (min-width:761px) and (max-width:1240px){html.hdr-solid header.top nav.main,html.hp-home.hdr-fade header.top nav.main{gap:12px;font-size:13.5px}}
+  @media (min-width:761px) and (max-width:1080px){html.hdr-solid header.top nav.main,html.hp-home.hdr-fade header.top nav.main{gap:9px;font-size:12.5px}}
   /* 25 Dec 2026: on the views other than the home page the menu is a sibling of the topbar rather than
      a child of it, so the bar read logo, then the language and sign-in, then the menu. On a wide screen
      the topbar dissolves into the bar itself, so every page orders the same way: mark, menu, controls. */
@@ -2158,14 +2169,37 @@ html.hp-home .skip-link{position:absolute}
   /* 25 Dec 2026, his word: the bar under the row is not wanted. The row still scrolls - with the wheel,
      a trackpad, a finger, the arrow at its edge and the keyboard once it has focus - but it draws no
      scrollbar of its own. */
-  .hp-cards-scroll{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;padding:6px 0 16px 0;scrollbar-width:none;-ms-overflow-style:none}
+  /* 25 Dec 2026, his word: the row ran edge to edge and cut the first and last card in half. It starts
+     inset by the same side margin as the page's content column (94%, max 1240px, centred), so the first
+     card is whole on load and both ends keep breathing room, while the row still scrolls. The hero stays
+     full-bleed; only this row is inset. padding-inline mirrors itself in Arabic. */
+  .hp-cards-scroll{--cc-img:196px;display:flex;gap:20px;overflow-x:auto;scroll-behavior:smooth;padding:6px max(3vw,calc((100vw - 1240px)/2)) 16px;scrollbar-width:none;-ms-overflow-style:none}
+  /* 25 Dec 2026, two variants for him to choose between, each on its own address, neither one hidden:
+     ?row=a a fixed 32px gutter, ?row=b (the default) the row starting on the content column's own edge. */
+  html.row-a .hp-cards-scroll{padding-inline:32px}
   .hp-cards-scroll::-webkit-scrollbar{display:none;width:0;height:0}
   .hp-cards-scroll:focus-visible{outline:2px solid #2c3190;outline-offset:4px}
-  .hp-cc{flex:0 0 224px;min-width:210px;background:#fff;border:1px solid #e4e9f3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(10,30,60,.07)}
-  .hp-cc img{width:100%;height:148px;object-fit:cover;display:block}
+  .hp-cc{flex:0 0 295px;min-width:260px;background:#fff;border:1px solid #e4e9f3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(10,30,60,.07)}
+  /* 25 Dec 2026, his reference: the card photos are a mix of colour temperatures and he wants the row to
+     read as one set - bright, high-key, cool white and pale blue, warm tones held back, one brightness and
+     one contrast across every card. The grade is a filter on the photograph itself, so the file is never
+     rewritten and the original stays as it is. It is switched on by address (?grade=1) so he can see it
+     against the row he has today; nothing changes for a visitor unless he keeps it. The CVs card is a
+     designed graphic rather than a photograph, so it takes a lighter touch in the same family: same
+     brightness, navy kept as its one strong accent, wording untouched. */
+  .hp-cc{position:relative}
+  html.grade-1 .hp-cc img{filter:saturate(.45) brightness(1.15) contrast(.93)}
+  html.grade-1 .hp-cc::before{content:"";position:absolute;inset:0 0 auto 0;height:var(--cc-img);background:rgba(216,234,250,.30);mix-blend-mode:screen;pointer-events:none;z-index:1}
+  html.grade-1 .hp-cc[href="#cvs"] img{filter:saturate(.80) brightness(1.06) contrast(.97)}
+  html.grade-1 .hp-cc[href="#cvs"]::before{background:rgba(226,238,252,.14)}
+  .hp-cc img{width:100%;height:var(--cc-img);object-fit:cover;display:block}
+  /* 25 Dec 2026: the CVs card is a designed graphic whose own wording sits at its right edge, and the
+     card's 3:2 window was cutting it off. That one image is shown whole, centred, on white, so the
+     section name it carries is readable; every photographic card still fills the window. */
+  .hp-cc[href="#cvs"] img{object-fit:contain;background:#fff}
   .hp-cc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .hp-cc h3{font-size:17px;font-weight:700;color:#212263;margin:0}
-  .hp-cc p{font-size:13.5px;color:#66748e;margin:0;line-height:1.45}
+  .hp-cc h3{font-size:18px;font-weight:700;color:#212263;margin:0}
+  .hp-cc p{font-size:14px;color:#66748e;margin:0;line-height:1.45}
   /* 25 Dec 2026, his word: the arrow on each card was too small. Same arrow, drawn wider and heavier. */
   .hp-cc-go{margin-top:auto;color:#2c3190;display:block;line-height:0}
   .hp-cc-go svg{display:block;width:28px;height:12px}
@@ -2190,6 +2224,11 @@ html.hp-home .skip-link{position:absolute}
    shows the old pill first and then swaps. ?hdr=2 still brings up the transparent-over-the-hero
    variant for him to look at, and it turns solid once the hero has gone by. Other views are untouched:
    the rules are scoped to the home page. */
+(function(){var t=/[?&]treat=(a|b|c)(?:&|$)/.exec(location.search);
+if(t)document.documentElement.classList.add('treat-'+t[1]);})();
+(function(){if(/[?&]grade=1(?:&|$)/.test(location.search))document.documentElement.classList.add('grade-1');})();
+(function(){var r=/[?&]row=(a|b)(?:&|$)/.exec(location.search);
+document.documentElement.classList.add(r&&r[1]==='a'?'row-a':'row-b');})();
 (function(){var d=document.documentElement,m=/[?&]hdr=(1|2)(?:&|$)/.exec(location.search);var c=(m&&m[1]==='2')?'hdr-fade':'hdr-solid';d.classList.add(c);
 if(c!=='hdr-fade')return;
 function u(){var h=document.querySelector('.hp-hero');var b=h?h.getBoundingClientRect().bottom:0;d.classList.toggle('hdr-scrolled',b<=64);}
@@ -2207,7 +2246,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
   <div class="wrap">
     <div class="topbar">
       <button class="burger" id="burger" aria-label="Menu">☰</button>
-      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="searchbox">
         <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
         <button class="btn" id="search-btn" data-i18n="search">Search</button>
@@ -2276,13 +2315,9 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       <input class="hp-inp" id="hp-q" type="search" autocomplete="off" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" />
       <button class="hp-sbtn" id="hp-go" type="submit"><span class="t-ar">ابحث</span><span class="t-en">Search</span></button>
     </form>
-    <div class="hp-ctas">
-      <a class="btn btn-white" href="#register-company" id="hp-register"><span class="t-ar">سجّل شركتك →</span><span class="t-en">Register your company →</span></a>
-      <a class="btn btn-ghost" href="#marketplace"><span class="t-ar">تصفح السوق</span><span class="t-en">Explore marketplace</span></a>
-    </div>
   </div>
 </section>
-<section class="hp-cards-row" aria-label="Sections"><div class="hp-row-head"><h2><span class="t-ar">اكتشف فارماندي</span><span class="t-en">Explore Pharmandi</span></h2><p><span class="t-ar">اكتشف الفرص في منظومة صناعة الدواء</span><span class="t-en">Discover opportunities across the pharmaceutical ecosystem</span></p></div><div class="hp-cards-in"><div class="hp-cards-scroll" id="hp-cards-scroll" tabindex="0" role="region" aria-label="Sections"><a class="hp-cc primary" href="#marketplace"><img src="assets/home/tile-marketplace.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h3><p><span class="t-ar">ماكينات جديدة ومستعملة</span><span class="t-en">New &amp; used machines</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22.5"/><path d="M18.5 1 23.5 6l-5 5"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#production"><img src="assets/home/tile-production.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h3><p><span class="t-ar">خطوط ومعدات</span><span class="t-en">Lines &amp; equipment</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22.5"/><path d="M18.5 1 23.5 6l-5 5"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#quality"><img src="assets/home/tile-quality.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h3><p><span class="t-ar">معامل وIPC</span><span class="t-en">Lab &amp; IPC</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22.5"/><path d="M18.5 1 23.5 6l-5 5"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#supplies"><img src="assets/home/tile-supplies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></h3><p><span class="t-ar">مستهلكات وقطع غيار</span><span class="t-en">Consumables &amp; spares</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22.5"/><path d="M18.5 1 23.5 6l-5 5"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#companies"><img src="assets/home/tile-companies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h3><p><span class="t-ar">دليل حسب البلد</span><span class="t-en">Directory by country</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22.5"/><path d="M18.5 1 23.5 6l-5 5"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#jobs"><img src="assets/home/tile-jobs.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h3><p><span class="t-ar">وظائف الفارما</span><span class="t-en">Pharma careers</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22.5"/><path d="M18.5 1 23.5 6l-5 5"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#apis"><img src="assets/home/tile-apis.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></h3><p><span class="t-ar">موردون موثّقون</span><span class="t-en">Verified suppliers</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22.5"/><path d="M18.5 1 23.5 6l-5 5"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#cvs"><img src="assets/home/cvs-banner-en.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h3><p><span class="t-ar">كفاءات الفارما</span><span class="t-en">Pharma talent</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h22.5"/><path d="M18.5 1 23.5 6l-5 5"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a></div><button type="button" class="hp-cc-nav hp-cc-prev" id="hp-cc-prev" aria-label="Previous sections"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1 2 9l6 8"/></svg></button><button type="button" class="hp-cc-nav hp-cc-next" id="hp-cc-next" aria-label="More sections"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 1l6 8-6 8"/></svg></button></div></section>
+<section class="hp-cards-row" aria-label="Sections"><div class="hp-row-head"><h2><span class="t-ar">اكتشف فارماندي</span><span class="t-en">Explore Pharmandi</span></h2><p><span class="t-ar">اكتشف الفرص في منظومة صناعة الدواء</span><span class="t-en">Discover opportunities across the pharmaceutical ecosystem</span></p></div><div class="hp-cards-in"><div class="hp-cards-scroll" id="hp-cards-scroll" tabindex="0" role="region" aria-label="Sections"><a class="hp-cc primary" href="#marketplace"><img src="assets/home/tile-marketplace.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h3><p><span class="t-ar">ماكينات وخطوط إنتاج مستعملة، يعرضها المصنعون أنفسهم مباشرة.</span><span class="t-en">Used production machines and lines, listed directly by the factories.</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="5.1"/><path d="M4.2 3.9 6.6 6l-2.4 2.1"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#production"><img src="assets/home/tile-production.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></h3><p><span class="t-ar">ماكينات وخطوط للإنتاج، مع تصفية حسب البلد والعملية والعلامة التجارية.</span><span class="t-en">Production machines and lines, filtered by country, process and brand.</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="5.1"/><path d="M4.2 3.9 6.6 6l-2.4 2.1"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#quality"><img src="assets/home/tile-quality.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الجودة</span><span class="t-en">Quality</span></h3><p><span class="t-ar">أجهزة معامل مراقبة الجودة وأدوات التحكم أثناء التصنيع، حسب البلد والعلامة والطراز.</span><span class="t-en">QC laboratory and in-process control instruments, by country, brand and model.</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="5.1"/><path d="M4.2 3.9 6.6 6l-2.4 2.1"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#supplies"><img src="assets/home/tile-supplies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></h3><p><span class="t-ar">مستهلكات يعيد المصنع طلبها باستمرار، وقطع غيار تبلى مع تشغيل الماكينات.</span><span class="t-en">Consumables a factory keeps reordering, and the spare parts machines wear out.</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="5.1"/><path d="M4.2 3.9 6.6 6l-2.4 2.1"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#companies"><img src="assets/home/tile-companies.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h3><p><span class="t-ar">أسماء الشركات وعلاماتها التجارية وشعاراتها، حسب البلد، للتعريف فقط.</span><span class="t-en">Company names, trademarks and logos, by country, for identification only.</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="5.1"/><path d="M4.2 3.9 6.6 6l-2.4 2.1"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#jobs"><img src="assets/home/tile-jobs.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></h3><p><span class="t-ar">وظائف تنشرها الشركات بنفسها على فارماندي، والتقديم من هنا.</span><span class="t-en">Jobs posted on Pharmandi by the companies themselves, applied for here.</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="5.1"/><path d="M4.2 3.9 6.6 6l-2.4 2.1"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#apis"><img src="assets/home/tile-apis.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></h3><p><span class="t-ar">ابحث عن المادة الخام بالاسم وبلد التصنيع، ثم اطلب عرض سعر.</span><span class="t-en">Search raw materials by name and country, then request a quote.</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="5.1"/><path d="M4.2 3.9 6.6 6l-2.4 2.1"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a><a class="hp-cc" href="#cvs"><img src="assets/home/cvs-banner-en.jpg" alt="" loading="lazy"><div class="hp-cc-b"><h3><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></h3><p><span class="t-ar">أضف سيرتك الذاتية مرة واحدة، وتجدها شركات بريميوم الموثّقة.</span><span class="t-en">Add your CV once, and verified companies on Premium plans can find you.</span></p><span class="hp-cc-go" aria-hidden="true"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="5.1"/><path d="M4.2 3.9 6.6 6l-2.4 2.1"/></svg></span><span class="hp-cc-rule" aria-hidden="true"></span></div></a></div><button type="button" class="hp-cc-nav hp-cc-prev" id="hp-cc-prev" aria-label="Previous sections"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1 2 9l6 8"/></svg></button><button type="button" class="hp-cc-nav hp-cc-next" id="hp-cc-next" aria-label="More sections"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 1l6 8-6 8"/></svg></button></div></section>
 
 
 <section class="hp-sec" id="hp-marketplace"><div class="hp-sec-in"><img class="hp-sec-img" src="assets/home/tile-marketplace.jpg" alt=""><div class="hp-sec-txt"><h2><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></h2><p><span class="t-ar">ماكينات فارما جديدة ومستعملة في مكان واحد، مباشرة من الشركات اللي بتبيعها.</span><span class="t-en">New and used pharma machines in one place, direct from the companies that sell them.</span></p><div class="hp-cards"><a class="hp-card" href="#marketplace"><h3><span class="t-ar">ماكينات جديدة</span><span class="t-en">New machines</span></h3><p><span class="t-ar">معدات إنتاج وتعبئة من المصنعين والموزعين.</span><span class="t-en">Production and packaging equipment from manufacturers and distributors.</span></p></a><a class="hp-card" href="#marketplace"><h3><span class="t-ar">ماكينات مستعملة</span><span class="t-en">Used machines</span></h3><p><span class="t-ar">معدات مستعملة من مصانع فارما، بالحالة والمكان.</span><span class="t-en">Pre-owned equipment from pharma factories, with condition and location.</span></p></a><a class="hp-card" href="#marketplace"><h3><span class="t-ar">اطلب عرض سعر</span><span class="t-en">Request a quote</span></h3><p><span class="t-ar">ابعت طلبك للبائع وقارن الردود.</span><span class="t-en">Send your request to the seller and compare replies.</span></p></a></div><a class="hp-sec-cta" href="#marketplace"><span class="t-ar">تصفح السوق →</span><span class="t-en">Explore marketplace →</span></a></div></div></section>
@@ -11115,19 +11150,23 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       var t=o.getAttribute(L==='en'?'data-en':'data-ar'); if(t) o.textContent=t;
     });
   }
+  /* 25 Dec 2026, his word: the bar is the same on every page, so the menu never leaves the bar again.
+     It used to be lifted out of the topbar on every view except the home page, which put a second row
+     under the bar on the admin, subscriptions, CVs and company pages (the header measured 78px there
+     and 56px on the home page). The menu stays where it is; the stylesheet orders it on the one line. */
   function moveNav(){
     var nav=document.getElementById('mainnav'), bar=document.querySelector('header.top .topbar');
     if(!nav||!bar) return;
-    var home=document.documentElement.classList.contains('hp-home');
-    if(home && nav.parentElement!==bar){ bar.appendChild(nav); }
-    else if(!home && nav.parentElement===bar){ var hdr=document.querySelector('header.top'); var wrap=hdr.querySelector('.wrap'); wrap.parentNode.insertBefore(nav, wrap.nextSibling); }
+    if(nav.parentElement!==bar){ bar.appendChild(nav); }
   }
   /* the capsule is white, so the header takes the navy mark the footer already uses; every other view
      puts the light mark back. The same two files the site ships - no new artwork, no recolouring. */
   function markFor(isHome){
     var m=document.querySelector('header.top .wordmark .wm-mark'); if(!m) return;
     if(!m.getAttribute('data-light-src')) m.setAttribute('data-light-src', m.getAttribute('src'));
-    var want = isHome ? 'mark-gear-p-navy.png' : m.getAttribute('data-light-src');
+    /* 25 Dec 2026: the bar is white on every view now, so the mark is the navy one on every view too.
+       The light file was being put back on every other page, which left a pale mark on a white bar. */
+    var want = 'mark-gear-p-navy.png';
     if(m.getAttribute('src')!==want) m.setAttribute('src', want);
   }
   function route(){
@@ -11154,8 +11193,8 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
         setTimeout(function(){ try{ if(typeof doSearch==='function'){ doSearch(); } else { btn.click(); } }catch(err){} }, 60);
       });
     }
-    var reg=document.getElementById('hp-register');
-    if(reg) reg.setAttribute('href','#claimpage');
+    /* 25 Dec 2026, his word: the two hero buttons are gone from the page, so the line that pointed the
+       register button at the claim page goes with them. Nothing else used either button. */
     /* Subscriptions lives in the account menu now. It stays an ordinary #plans link, so the site's own
        gate decides who reaches the page - nothing new opens or closes here. */
     var subs=document.getElementById('acct-subs');
@@ -11177,6 +11216,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
 <script>/* 25 Dec 2026: a button at each end of the row. Forward and back move one screenful at a time, in the
    direction the reader is going: in Arabic that means the forward button scrolls left. A button with
    nothing left to scroll fades out rather than vanishing, so the pair never jumps about. */
+/* 26 Dec 2026: his pick, the circled chevron, is the card arrow in the markup itself. */
 (function(){var row=document.getElementById('hp-cards-scroll'),prev=document.getElementById('hp-cc-prev'),next=document.getElementById('hp-cc-next');
 if(!row||!prev||!next)return;
 function rtl(){return getComputedStyle(row).direction==='rtl';}

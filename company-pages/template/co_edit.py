@@ -70,6 +70,18 @@ def listing(rec, kind):
     return out
 
 
+def first(v):
+    """26 Dec 2026: contact phone and email are stored as plain strings in the records; the dashboard
+    template still expected a list of {value: ...} objects and crashed on five of twelve sampled pages.
+    Both shapes are accepted here so no record has to be rewritten for the screen to open."""
+    if not v:
+        return ""
+    it = v[0] if isinstance(v, (list, tuple)) else v
+    if isinstance(it, dict):
+        return it.get("value", "")
+    return str(it)
+
+
 def render(rec):
     name = esc(rec.get("name_en"))
     c = rec.get("contact") or {}
@@ -93,7 +105,7 @@ def render(rec):
                         "This is what we collected from your own site. Correct anything; saving updates the page straight away.")}</p>
       <div class="frow">{f("الاسم بالعربي", "Name in Arabic", rec.get("name_ar"))}{f("الاسم بالإنجليزي", "Name in English", rec.get("name_en"))}</div>
       <div class="frow">{f("سطر التعريف", "One-line description", rec.get("one_line_en"), "One line about the company", True)}{f("العنوان", "Address", c.get("address_en"), "", True)}</div>
-      <div class="frow">{f("تليفون", "Phone", (c.get("phone") or [{}])[0].get("value", ""))}{f("إيميل", "Email", (c.get("email") or [{}])[0].get("value", ""))}</div>
+      <div class="frow">{f("تليفون", "Phone", first(c.get("phone")))}{f("إيميل", "Email", first(c.get("email")))}</div>
       <div class="frow">{f("الموقع الرسمي", "Official website", c.get("site"))}{f("سنة التأسيس", "Founded", rec.get("founded"), "YYYY")}</div>
     </div>"""
 
@@ -135,9 +147,16 @@ def render(rec):
       <div class="addtile">+ {T("أضف إدخال جودة", "Add a quality listing")}</div>
     </div>"""
 
+    # 26 Dec 2026: the heading printed a dash with nothing after it whenever name_ar was empty. The
+    # company's own name follows the dash in the reader's language, and a record with no name at all
+    # gets no dash.
+    _n_ar = rec.get("name_ar") or rec.get("name_en_short") or rec.get("name_en") or ""
+    _n_en = rec.get("name_en_short") or rec.get("name_en") or rec.get("name_ar") or ""
+    dash_name = (" — " + T(_n_ar, _n_en)) if (_n_ar or _n_en) else ""
+
     body = f"""<div class="wrap">
 <div class="pagehead">
-  <h1>{T("لوحة الشركة", "Company dashboard")} — {esc(rec.get("name_ar"))}</h1>
+  <h1>{T("لوحة الشركة", "Company dashboard")}{dash_name}</h1>
   <p>{T("استلمتوا الصفحة، وبقت تحت إيدكم: عدّلوا البيانات، ضيفوا منتجات وصور، وأضيفوا إدخالات الإنتاج والجودة.",
         "You have claimed the page and it is yours: correct the details, add products and photos, and add your production and quality listings.")}</p>
 </div>
@@ -170,7 +189,7 @@ def render(rec):
     return f"""<!doctype html>
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{T("لوحة الشركة", "Company dashboard")} — {name} | Pharmandi</title>
+<title>Company dashboard — {name} | Pharmandi</title>
 <meta name="robots" content="noindex,nofollow" />
 <style>{CSS}</style></head>
 <body class="ar">
