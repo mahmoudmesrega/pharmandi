@@ -3209,7 +3209,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
    <div class="cp-wrap">
     <div class="cp-head">
       <h1><span class="t-ar">طلب ملكية الصفحة<span id="cp-name-slot-ar" style="display:none"> – <span id="cp-co-name"></span></span></span><span class="t-en">Claim this page<span id="cp-name-slot-en" style="display:none"> – <span id="cp-co-name-en"></span></span></span></h1>
-      <p><span class="t-ar">ثلاث خطوات: التأكيد، ثم التحقق من البريد الإلكتروني، ثم يُرسل طلبكم إلى فارماندي.</span><span class="t-en">Three steps: confirm, verify the email, and then your claim goes to Pharmandi.</span></p>
+      <p><span class="t-ar">تسجيل الدخول بجوجل، ثم اسمك ووظيفتك وبريد عملك. الطلب يوصل لفارماندي للمراجعة، والبادج يظهر بعد موافقتها فقط.</span><span class="t-en">Sign in with Google, then give your name, your role and your work email. The claim goes to Pharmandi for review, and the badge appears only after its approval.</span></p>
     </div>
 
     <div class="cp-card cp-step" id="cp-s1">
@@ -3220,66 +3220,41 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           <div class="fld"><label for="cp-name"><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label><input id="cp-name" type="text" autocomplete="name" /></div>
           <div class="fld"><label for="cp-role"><span class="t-ar">وظيفتك في الشركة</span><span class="t-en">Your role at the company</span></label><input id="cp-role" type="text" /></div>
           <div class="fld"><label for="cp-mail"><span class="t-ar">بريد العمل</span><span class="t-en">Work email</span></label><input id="cp-mail" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
-            <p class="ok-domain" id="cp-dom-ok">✓ <span class="t-ar">دومين الشركة</span><span class="t-en">Company domain</span></p>
-            <p class="cp-msg" id="cp-s1-msg"></p>
+            <p class="mini" id="cp-mail-note"><span class="t-ar">بريد العمل يُسجَّل للمراجعة وللتواصل معك، ولا نرسل إليه رابط تأكيد ولا نعتبره مؤكدًا.</span><span class="t-en">Your work address is recorded for review and for reaching you. No confirmation link is sent to it, and it is not treated as confirmed.</span></p>
           </div>
-          <div class="cp-acts"><button type="button" class="btn" id="cp-send"><span class="t-ar">إرسال رابط التحقق</span><span class="t-en">Send the verification link</span></button>
-            <!-- 27 Dec 2026, his brief's second option: a claimant signs in with Google, and the address
-                 Google has already confirmed is what the claim records. The mail path stays beside it. -->
-            <button type="button" class="btn ghost" id="cp-google"><span class="t-ar">المتابعة بجوجل</span><span class="t-en">Continue with Google</span></button></div>
+          <p class="mini" id="cp-who"><span class="t-ar">سجّل الدخول بجوجل لتُرسل الطلب.</span><span class="t-en">Sign in with Google to send the claim.</span></p>
+          <p class="cp-msg" id="cp-s1-msg"></p>
+          <div class="cp-acts">
+            <button type="button" class="btn ghost" id="cp-google"><span class="t-ar">المتابعة بجوجل</span><span class="t-en">Continue with Google</span></button>
+            <button type="button" class="btn" id="cp-send" disabled><span class="t-ar">إرسال طلب الملكية</span><span class="t-en">Send the claim</span></button>
+          </div>
         </div>
         <aside class="cp-side">
-          <h3><span class="t-ar">قاعدة التحقق</span><span class="t-en">The verification rule</span></h3>
-          <p class="rule"><span class="t-ar">يجب أن يكون البريد الإلكتروني بريد عمل، وليس بريداً مجانياً مثل Yahoo أو Gmail. ولا يُشترط أن يكون على نطاق الشركة نفسها.</span><span class="t-en">The address has to be a work address, not a free one such as Yahoo or Gmail. It does not have to be on the company's own domain.</span></p>
+          <h3><span class="t-ar">كيف يُراجع الطلب</span><span class="t-en">How the claim is reviewed</span></h3>
+          <p class="rule"><span class="t-ar">نطلب بريد عمل، وليس بريدًا مجانيًا مثل Gmail أو Yahoo. ولا يُشترط أن يكون على نطاق الشركة نفسها.</span><span class="t-en">We ask for a work address, not a free one such as Gmail or Yahoo. It does not have to be on the company's own domain.</span></p>
           <ul>
-            
-            <li><span class="t-ar">كل طلب ينتظر موافقة فارماندي</span><span class="t-en">Every claim waits for Pharmandi's approval</span></li>
-            
+            <li><span class="t-ar">فارماندي تراجع كل طلب بنفسها</span><span class="t-en">Pharmandi reviews every claim itself</span></li>
+            <li><span class="t-ar">البادج الأصفر يظهر بعد الموافقة فقط</span><span class="t-en">The yellow badge appears only after the approval</span></li>
           </ul>
         </aside>
       </div>
     </div>
 
-    <div class="cp-card cp-step" id="cp-s2" hidden>
-      <div class="hd"><span class="n">2</span><span class="t-ar">التحقق من البريد الإلكتروني</span><span class="t-en">Verify the email</span></div>
-      <div class="cp-body">
-        <div>
-          <p style="margin:0 0 4px;font-size:14px;color:var(--ink)"><span class="t-ar">أرسلنا إليك رابط تأكيد على </span><span class="t-en">We sent a confirmation link to </span><b id="cp-s2-mail" dir="ltr"></b></p>
-          <p style="margin:8px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">افتح الرسالة واضغط على الرابط، ثم عد إلى هذه الصفحة وأكمل.</span><span class="t-en">Open it and press the link, then come back to this page and carry on.</span></p>
-          <p style="margin:6px 0 0;font-size:12.4px;color:var(--ink-3)"><span class="t-ar">الرابط صالح لمدة ساعة. إن لم تصلك الرسالة فتفقّد مجلد الرسائل غير المرغوب فيها أو انتظر دقيقتين.</span><span class="t-en">The link is valid for an hour. If nothing arrives, check spam or give it a couple of minutes.</span></p>
-          <!-- 26 Dec 2026, his requirement: say plainly what the link does, because the old flow signed
-               the person in silently and nothing on the screen explained it. -->
-          <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الضغط على الرابط بيسجّل دخولك بحساب الشركة وبيكمّل الطلب، وبعدها يظهر الطلب عند إدارة فارماندي للمراجعة. مفيش كلمة سر في أي خطوة.</span><span class="t-en">Pressing the link signs you in to the company account and carries the claim on; after that the request waits for Pharmandi's review. There is no password at any step.</span></p>
-          <p class="cp-msg" id="cp-s2-msg"></p>
-          <!-- 18 Dec 2026: a claim is recorded only after the address is confirmed, and the counter it
-               raises is refused for an unverified account. Saying so here, with the resend beside it,
-               is what stops the claim button from failing with nothing on screen. -->
-          <p style="margin:10px 0 0;font-size:13px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الطلب بيتسجل بعد ما تتأكد من الإيميل. إن لم تصل الرسالة، فأرسل الرابط مرة أخرى..</span><span class="t-en">The claim is recorded once you confirm the address. If the message has not arrived, send the link again.</span></p>
-          <div class="cp-acts"><button type="button" class="btn" id="cp-verify"><span class="t-ar">بعد الضغط على الرابط، أكمل</span><span class="t-en">I pressed it — carry on</span></button><button type="button" class="btn ghost" id="cp-resend"><span class="t-ar">أعد إرسال رابط التحقق</span><span class="t-en">Send the verification link again</span></button></div>
-        </div>
-        <aside class="cp-side">
-          <h3><span class="t-ar">لماذا يلزم التأكيد على بريد الشركة الإلكتروني</span><span class="t-en">Why the confirmation goes to the company address</span></h3>
-          <p><span class="t-ar">يُرسل الرابط إلى البريد الإلكتروني الذي كتبته تماماً، ولا يستطيع أحد طلب ملكية الصفحة دون فتح الرسالة.</span><span class="t-en">The link goes to the exact address you typed, and nobody can claim the page without opening that message.</span></p>
-        </aside>
-      </div>
-    </div>
-
     <div class="cp-card cp-step" id="cp-s3" hidden>
-      <div class="hd"><span class="n">3</span><span class="t-ar">طلبك اتسجل</span><span class="t-en">Your claim is recorded</span></div>
+      <div class="hd"><span class="n">2</span><span class="t-ar">طلبك وصل</span><span class="t-en">Your claim was received</span></div>
       <div class="cp-body">
         <div>
           <div class="done-ic">✓</div>
-          <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">تأكدنا إنك من </span><span class="t-en">We confirmed you are from </span><span id="cp-s3-co">—</span></p>
-          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">طلبكم محفوظ، وتُفتح الصفحة للتعديل بعد موافقة فارماندي.</span><span class="t-en">Your claim is saved, and the page opens for editing once Pharmandi approves it.</span></p>
-          <div class="seal">✓ <span class="t-ar">شركة موثقة</span><span class="t-en">Verified company</span></div>
-          <p id="cp-s3-pending" style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">وصلنا طلبكم وتم حفظه، وهو بانتظار موافقة فارماندي قبل أن تُفتح الصفحة للتعديل. سنبلغكم على البريد الإلكتروني نفسه.</span><span class="t-en">Your claim is in and saved. It waits for Pharmandi's approval before the page opens for editing, and we will tell you on the same address.</span></p>
-          <div class="cp-acts"><a class="btn" id="cp-open-dash" href="#"><span class="t-ar">افتح لوحة الشركة →</span><span class="t-en">Open the company dashboard →</span></a></div>
+          <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">طلبك وصل عن </span><span class="t-en">Your claim was received for </span><span id="cp-s3-co">—</span></p>
+          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9" id="cp-s3-state"><span class="t-ar">وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.</span><span class="t-en">It is waiting for Pharmandi's review. No claim is approved automatically.</span></p>
+          <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">البادج الأصفر والصفحة للتعديل يظهران بعد الموافقة فقط، وهنبلغك على بريد العمل اللي كتبته.</span><span class="t-en">The yellow badge and the right to edit appear only after the approval, and we tell you on the work address you gave us.</span></p>
+          <p class="cp-msg" id="cp-s3-msg"></p>
         </div>
         <aside class="cp-side">
           <h3><span class="t-ar">ما سيحدث بعد الموافقة</span><span class="t-en">What happens after approval</span></h3>
           <ul>
             <li><span class="t-ar">تظهر العلامة الصفراء بجانب اسم الشركة في الدليل وفي صفحتها</span><span class="t-en">The yellow mark appears beside the company name in the directory and on its page</span></li>
-            <li><span class="t-ar">يظهر أي تعديل تجريه الشركة فوراً، ولا يستطيع التعديل غيرها</span><span class="t-en">Any change the company makes shows immediately, and nobody else can edit</span></li>
+            <li><span class="t-ar">تُفتح لك صفحة الشركة للتعديل بحسابك</span><span class="t-en">The company page opens for editing on your own account</span></li>
           </ul>
         </aside>
       </div>
@@ -3288,370 +3263,176 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
   </section>
 
   <script>
-  /* 16 Dec 2026: the claim page, built to his drawing of 16 Dec. Three steps, one page, and the rule
-     that the address has to be on the company's own domain. Nothing here approves a claim by itself:
-     the code is checked by the Worker, and the Worker writes the record. */
+  /* 27 Dec 2026, his brief: the claim path no longer uses an email link at all. Google says who is
+     asking; the work address is recorded for his review and is never presented as proved; the claim is
+     written as pending the moment it is sent; and his approval in the admin panel is the only thing that
+     grants the page and the badge. The company travels in ?claim=<slug>, the draft lives in one local
+     key, and the old #claim-<slug> address still works. */
   (function(){
-    var S=document.getElementById('claimpage'); if(!S) return;
-    function $(id){ return document.getElementById(id); }
-    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-    var FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','outlook.com','live.com','msn.com','icloud.com','me.com','aol.com','proton.me','protonmail.com','gmx.com','mail.com','yandex.com','zoho.com'];
-    var slug='', coName='', domains=[], mail='', code='';
-    /* 17 Dec 2026: step 3 is the waiting step for every claimant, whoever opened it and whichever
-       path got here (the button, the returning-claimant check or a re-render after sign-in). So the
-       seal and the dashboard button are hidden here, where the step is shown, and not only in the one
-       function that used to reach it. */
-    function step(n){
-      ['cp-s1','cp-s2','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!=='cp-s'+n); });
-      if(n===3){
-        var s3=$('cp-s3'); if(s3){
-          var seal=s3.querySelector('.seal'), dash=$('cp-open-dash'), pend=$('cp-s3-pending');
-          /* the class rules on .seal and .btn set a display of their own, so the hidden attribute
-             alone leaves them on screen; the display is what has to go */
-          if(seal){ seal.hidden=true; seal.style.display='none'; }
-          if(dash){ dash.hidden=true; dash.style.display='none'; }
-          if(pend){ pend.hidden=false; pend.style.display='block'; }
-        }
-      }
-    }
+    'use strict';
+    if(!document.getElementById('claimpage')) return;
+    var $=function(id){ return document.getElementById(id); };
+    function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    function LANGv(){ return (document.documentElement.getAttribute('lang')||'ar')==='ar'?'ar':'en'; }
+    function T2(en,ar){ return LANGv()==='ar'?ar:en; }
     function setMsg(id,txt,cls){ var e=$(id); if(!e) return; e.className='cp-msg '+(cls||''); e.textContent=txt||''; }
-    /* 27 Dec 2026, the review's finding: every message on this form was a literal Arabic string, so the
-       English page answered its visitor in Arabic. One helper now carries both languages, and the page's
-       own language picks. */
-    function T2(en,ar){ return (typeof LANG!=='undefined' && LANG==='ar') ? ar : en; }
-    /* 17 Dec 2026, his word: a free address is refused with his sentence, and the refusal follows the
-       page language. It used to be a literal Arabic string, so the English page showed Arabic, and it
-       told the reader to use the company domain, which is no longer the rule. */
-    function freeMsg(){
-      return (typeof LANG!=='undefined' && LANG==='ar')
-        ? 'الإيميل المجاني مرفوض. اكتب إيميل شغل.'
-        : 'Free addresses are not accepted. Use your work address.';
-    }
+    var FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','outlook.com','live.com','msn.com','icloud.com','me.com','aol.com','proton.me','protonmail.com','gmx.com','mail.com','yandex.com','zoho.com'];
+    var DKEY='pm_claim_draft';
+    var slug='', coName='', signedEmail='', knownSlug=false;
+
     function domainOf(a){ return String(a||'').split('@')[1]||''; }
-    function matches(d){ d=String(d||'').toLowerCase(); if(!d) return false; return domains.some(function(x){ return d===x || d.slice(-(x.length+1))==='.'+x; }); }
-    /* 16 Dec 2026, his correction: a long Latin run inside an Arabic sentence scrambles the order and
-       swallows the heading. The heading carries the short name only, and every Latin token sits in its
-       own isolated run so it cannot reorder the Arabic around it. */
-    function shortName(){
-      var n=coName||slug||'';
-      n=String(n).replace(/\s*\([^)]*\)\s*/g,' ').trim();
-      if(n.length>28) n=n.slice(0,28).trim();
-      return n;
+    function step(n){
+      ['cp-s1','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!=='cp-s'+n); });
     }
-    function paint(){
-      var nm=shortName(), dom=domains[0]||'';
-      ['cp-co-name','cp-co-name-en'].forEach(function(id){ var e=$(id); if(e) e.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>'; });
-      /* 16 Dec 2026, his correction: the name slot is dropped entirely for an unknown slug, and the
-         read-only box goes with it, so nothing renders as an empty box ending in a colon. */
-      /* 17 Dec 2026: the name slot is shown only when a company is actually resolved, so the heading
-         never reads "Claim this page - -" on a link that names no company. */
-      var hasName=!!(coName||slug);
-      ['cp-name-slot-ar','cp-name-slot-en'].forEach(function(id){ var e=$(id); if(e) e.style.display=hasName?'':'none'; });
-      var rob=$('cp-ro-line'); if(rob&&rob.parentNode) rob.parentNode.style.display='';
-      var ro=$('cp-ro-line');
-      if(ro) ro.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>'+(dom?' · <bdi dir="ltr">'+esc(dom)+'</bdi>':'');
-      ['cp-dom-inline','cp-dom-inline-en'].forEach(function(id){ var e=$(id); if(e) e.innerHTML='<bdi dir="ltr">'+esc(dom||'—')+'</bdi>'; });
-    }
-    /* 27 Dec 2026, his brief: a saved draft is what stops a refresh from wiping the name, role and
-       address the visitor already typed, and it is the state the claim resumes from. */
-    function draftKey(){ return 'pmClaimDraft_'+slug; }
-    function saveDraft(){
-      try{ localStorage.setItem(draftKey(),JSON.stringify({
+    function draftRead(){ try{ return JSON.parse(localStorage.getItem(DKEY)||'null'); }catch(e){ return null; } }
+    function draftWrite(){
+      try{ localStorage.setItem(DKEY,JSON.stringify({
+        slug:slug,
         name:($('cp-name')&&$('cp-name').value||''),
         role:($('cp-role')&&$('cp-role').value||''),
-        mail:($('cp-mail')&&$('cp-mail').value||'')
+        workEmail:($('cp-mail')&&$('cp-mail').value||''),
+        savedAt:Date.now()
       })); }catch(e){}
     }
-    function loadDraft(){
-      try{
-        var d=JSON.parse(localStorage.getItem(draftKey())||'null'); if(!d) return;
-        if(d.name&&$('cp-name')&&!$('cp-name').value) $('cp-name').value=d.name;
-        if(d.role&&$('cp-role')&&!$('cp-role').value) $('cp-role').value=d.role;
-        if(d.mail&&$('cp-mail')&&!$('cp-mail').value){ $('cp-mail').value=d.mail; mail=String(d.mail).toLowerCase();
-          var m2=$('cp-s2-mail'); if(m2) m2.textContent=mail; }
-      }catch(e){}
+    function draftApply(d){
+      if(!d) return;
+      if(d.name&&$('cp-name')&&!$('cp-name').value) $('cp-name').value=d.name;
+      if(d.role&&$('cp-role')&&!$('cp-role').value) $('cp-role').value=d.role;
+      if(d.workEmail&&$('cp-mail')&&!$('cp-mail').value) $('cp-mail').value=d.workEmail;
     }
-    /* the company comes back in the query when the mail returns; the hash is set from it so the claim
-       route opens even if the hash was lost on the way */
-    (function(){
-      var qslug='';
-      try{ qslug=(new URLSearchParams(location.search).get('claim')||'').trim(); }catch(e){}
-      if(qslug&&/^[A-Za-z0-9._-]+$/.test(qslug)&&!/(^|#)claim-/.test(location.hash||'')){
-        try{ location.replace(location.pathname+location.search+'#claim-'+encodeURIComponent(qslug)); }catch(e){}
+    function paint(){
+      var nm=coName||'';
+      ['cp-co-name','cp-co-name-en'].forEach(function(id){ var e=$(id); if(e) e.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>'; });
+      var has=!!(coName||slug);
+      ['cp-name-slot-ar','cp-name-slot-en'].forEach(function(id){ var e=$(id); if(e) e.style.display=has?'':'none'; });
+      var ro=$('cp-ro-line');
+      if(ro) ro.innerHTML='<bdi dir="ltr">'+esc(nm||'—')+'</bdi>';
+    }
+    function gate(){
+      /* the send button works only when Google has signed the person in and the three fields are there */
+      var ok=!!signedEmail
+        && !!($('cp-name')&&$('cp-name').value.trim())
+        && !!($('cp-role')&&$('cp-role').value.trim())
+        && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(($('cp-mail')&&$('cp-mail').value||'').trim())
+        && FREE.indexOf(domainOf(($('cp-mail')&&$('cp-mail').value||'').trim().toLowerCase()))<0
+        && knownSlug;
+      var b=$('cp-send'); if(b) b.disabled=!ok;
+      var w=$('cp-who');
+      if(w) w.textContent = signedEmail
+        ? T2('Signed in as '+signedEmail,'مسجّل الدخول بصفة '+signedEmail)
+        : T2('Sign in with Google to send the claim.','سجّل الدخول بجوجل لتُرسل الطلب.');
+    }
+    function resolveSlug(){
+      var q='';
+      try{ q=(new URLSearchParams(location.search).get('claim')||'').trim(); }catch(e){}
+      if(q) return q;
+      var d=draftRead();
+      if(d&&d.slug) return String(d.slug);
+      var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/);
+      return m?m[1]:'';
+    }
+    function openClaim(){
+      slug=resolveSlug();
+      if(!slug){ return; }
+      /* the company may be on the page, in the published index, or nowhere: resolve before drawing */
+      var card=document.querySelector('.claim[data-claim="'+slug.replace(/"/g,'')+'"]');
+      if(card){ coName=card.getAttribute('data-co')||''; knownSlug=true; }
+      paint(); draftApply(draftRead()); gate();
+      if(!knownSlug){
+        fetch('/data/companies-index.json').then(function(r){ return r.json(); }).then(function(rows){
+          var hit=(rows||[]).filter(function(x){ return String(x.s)===String(slug); })[0];
+          if(hit&&hit.n){ coName=hit.n; knownSlug=true; paint(); gate(); setMsg('cp-s1-msg',''); }
+          else { notFound(); }
+        }).catch(notFound);
       }
-    })();
-    /* a company resolved from the index behaves exactly like one found on the page */
-    function pmClaimResolve(name){
-      coName=String(name||''); paint(); setMsg('cp-s1-msg','');
-      var f=document.querySelectorAll('#cp-s1 .fld'); for(var i=0;i<f.length;i++) f[i].style.display='';
-      var sb=$('cp-send'); if(sb) sb.disabled=false;
+      resume();
     }
-    function route(){
-      var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/); if(!m) return;
-      var s=m[1]; if(s===slug) return;
-      slug=s; coName=''; domains=[];
-      var card=document.querySelector('.claim[data-claim="'+s.replace(/"/g,'')+'"]');
-      if(card){ coName=card.getAttribute('data-co')||''; var d=(card.getAttribute('data-domain')||'').toLowerCase(); if(d) domains=[d]; }
-      paint(); step(1); setMsg('cp-s1-msg',''); loadDraft();
-      /* 16 Dec 2026: a slug that resolves to no company must say so in Arabic, never sit there blank. */
-      var sendBtn=$('cp-send');
-      if(!card){ if(sendBtn) sendBtn.disabled=true;
-        /* 16 Dec 2026, his note: a slug that resolves to nothing must not print itself in the heading. */
-        ['cp-name-slot-ar','cp-name-slot-en'].forEach(function(id){ var e=$(id); if(e) e.style.display='none'; });
-        var ro2=$('cp-ro-line'); if(ro2&&ro2.parentNode) ro2.parentNode.style.display='none';
-        var dom2=$('cp-dom-inline'); if(dom2) dom2.textContent='—';
-        setMsg('cp-s1-msg',T2('This company is not on Pharmandi. Go back to the companies directory and choose it there.','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.'),'bad');
-        /* 27 Dec 2026, the review's finding: the form stayed open for a company that does not exist, and
-           the visitor filled it before being told. The fields are gone and the reason is in the page's
-           own language. */
-        var flds=document.querySelectorAll('#cp-s1 .fld'); for(var fi=0;fi<flds.length;fi++) flds[fi].style.display='none'; }
-      else if(sendBtn){ sendBtn.disabled=false;
-        var flds3=document.querySelectorAll('#cp-s1 .fld'); for(var fk=0;fk<flds3.length;fk++) flds3[fk].style.display=''; }
-      /* the company may exist in the data with no card in this page: ask the published index before
-         refusing, and only then the database record */
-      if(!card){
-        (function lookUp(){
-          fetch('/data/companies-index.json').then(function(r){ return r.json(); }).then(function(rows){
-            var hit=(rows||[]).filter(function(x){ return String(x.s)===String(s); })[0];
-            if(hit&&hit.n){ pmClaimResolve(hit.n); return; }
-            if(window.BE&&BE.companyBySlug){
-              BE.companyBySlug(s).then(function(c){ if(c&&c.name) pmClaimResolve(c.name); }).catch(function(){});
-            }
-          }).catch(function(){
-            if(window.BE&&BE.companyBySlug){
-              BE.companyBySlug(s).then(function(c){ if(c&&c.name) pmClaimResolve(c.name); }).catch(function(){});
-            }
-          });
-        })();
+    function notFound(){
+      knownSlug=false; paint();
+      var f=document.querySelectorAll('#cp-s1 .fld'); for(var i=0;i<f.length;i++) f[i].style.display='none';
+      var b=$('cp-send'); if(b) b.disabled=true;
+      setMsg('cp-s1-msg',T2('This company is not on Pharmandi. Go back to the companies directory and choose it there.','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.'),'bad');
+    }
+    function showStatus(st){
+      var co=$('cp-s3-co'); if(co) co.innerHTML='<bdi dir="ltr">'+esc(coName||slug)+'</bdi>';
+      var line=$('cp-s3-state');
+      if(line){
+        if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
+        else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. Write to us if you think that is wrong.','فارماندي راجعت الطلب وماوافقتش عليه. لو شايف إن ده غلط، كلّمنا.');
+        else line.textContent=T2('It is waiting for Pharmandi\'s review. No claim is approved automatically.','وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.');
       }
-      /* 27 Dec 2026, his brief: a visitor who already claimed this company must not be sent back to step
-         one. If the record exists the page shows the saved state; if the address is confirmed but the
-         claim is not written, it writes it and reads it back. */
-      (function resume(){
-        var tries=0;
-        (function wait(){
-          if(!(window.BE&&BE.claimSync)){ if(++tries<100) setTimeout(wait,200); return; }
-          BE.claimSync().then(function(r){
-            if(r&&r.verified&&r.state){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state); toStep3(); return; }
-            if(r&&r.verified){ step(2); pollVerified(1); }
-          }).catch(function(){});
-        })();
-      })();
-      if(window.BE&&BE.companyDomains){
-        BE.companyDomains(s).then(function(list){
-          if(list&&list.length){ domains=list.map(function(x){ return String(x).toLowerCase(); }); paint(); }
-          else if(!card){ setMsg('cp-s1-msg',T2('This company is not on Pharmandi. Go back to the companies directory and choose it there.','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.'),'bad');
-            var flds2=document.querySelectorAll('#cp-s1 .fld'); for(var fj=0;fj<flds2.length;fj++) flds2[fj].style.display='none'; }
-        }).catch(function(){});
-      }
-    }
-    function checkMail(){
-      var a=($('cp-mail')&&$('cp-mail').value||'').trim().toLowerCase();
-      var d=domainOf(a), ok=$('cp-dom-ok');
-      if(ok) ok.setAttribute('data-on', (a && matches(d)) ? '1' : '0');
-      if(!a){ setMsg('cp-s1-msg',''); return; }
-      if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); }
-      else if(d && !matches(d)){ setMsg('cp-s1-msg',T2('This domain is not the company\'s domain. The request will go to manual review by Pharmandi.','هذا النطاق ليس نطاق الشركة. سيُحال الطلب إلى مراجعة يدوية من فارماندي.'),'hint'); }
-      else { setMsg('cp-s1-msg',''); }
-    }
-    /* 16 Dec 2026: the mail carries a link, not a code. The page waits for the account's address to be
-       confirmed, then moves on by itself. Nothing here pretends a code was sent. */
-    /* 26 Dec 2026, the worst failure this flow had: the "recorded" panel was reachable from a check of
-       the account's verified flag, with no document behind it. The panel is now gated on a write that
-       was read back. CLAIM_WRITTEN is set only by claimConfirm's success branch, and toStep3 refuses
-       to draw without it. */
-    var CLAIM_WRITTEN=false, CLAIM_WRITTEN_STATE='';
-    function toStep3(){
-      if(!CLAIM_WRITTEN){ setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
-        ? 'لم يُسجَّل الطلب بعد. اضغط زر التأكيد ليُسجَّل.'
-        : 'The claim is not recorded yet. Press the confirm button so it is saved.','bad'); return; }
-      var e=$('cp-s3-co'); if(e) e.innerHTML='<bdi dir="ltr">'+esc(shortName())+'</bdi>';
-      var d=$('cp-open-dash'); if(d) d.setAttribute('href','#dash-'+slug);
       step(3);
-      /* 17 Dec 2026, the owner's word: nothing verifies automatically and every claim comes to him,
-         whatever it is. So step 3 says one thing, that the claim is saved and waiting, and the seal
-         and the dashboard button stay hidden until he approves in the admin panel. */
-      var pend=$('cp-s3-pending'), seal=document.querySelector('#cp-s3 .seal'), dash=$('cp-open-dash');
-      if(pend){ pend.hidden=false; pend.style.display='block'; }
-      if(seal){ seal.hidden=true; seal.style.display='none'; }
-      if(dash){ dash.hidden=true; dash.style.display='none'; }
     }
-    function pollVerified(tries){
-      if(!(window.BE&&BE.claimVerified)) return;
-      BE.claimVerified().then(function(ok){
-        if(ok){
-          /* verified is not the same as recorded: the claim is written here, and read back, before the
-             panel is allowed to appear. */
-          return BE.claimConfirm({slug:slug,email:mail,name:($('cp-name')&&$('cp-name').value||'').trim()})
-            .then(function(r){
-              if(r&&r.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state||'pending'); toStep3(); return; }
-              setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
-                ? 'البريد متأكد، لكن الطلب لم يُسجَّل. اضغط زر التأكيد ليُسجَّل.'
-                : 'The address is confirmed, but the claim was not recorded. Press the confirm button so it is saved.','bad');
-            })
-            .catch(function(){
-              setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
-                ? 'تعذّر تسجيل الطلب. اضغط زر التأكيد ليُسجَّل.'
-                : 'The claim could not be recorded. Press the confirm button so it is saved.','bad');
-            });
-        }
-        if(tries>0) setTimeout(function(){ pollVerified(tries-1); }, 4000);
-      }).catch(function(){});
-    }
-    window.addEventListener('focus', function(){ if(!$('cp-s2').hidden) pollVerified(1); });
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden && !$('cp-s2').hidden) pollVerified(1); });
-    $('cp-mail').addEventListener('input', checkMail);
-    $('cp-send').addEventListener('click', function(){
-      var name=($('cp-name').value||'').trim(), role=($('cp-role').value||'').trim(), a=($('cp-mail').value||'').trim().toLowerCase();
-      if(!name){ setMsg('cp-s1-msg',T2('Type your name.','اكتب اسمك.'),'bad'); return; }
-      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){ setMsg('cp-s1-msg',T2('Type a valid email address.','اكتب بريد إلكتروني صحيح.'),'bad'); return; }
-      var d=domainOf(a);
-      if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); return; }
-      if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg',T2('Sending is not connected yet. Try again in a moment.','لم يُربط الإرسال بعد. حاول مرة أخرى بعد قليل.'),'bad'); return; }
-      saveDraft();
-      var btn=this; btn.disabled=true; setMsg('cp-s1-msg',T2('Sending the message...','بنبعت الرسالة...'),'hint');
-      var payload={slug:slug,name:name,role:role,email:a,domainMatch:matches(d),lang:(document.documentElement.getAttribute('lang')||'ar')};
-      var send=(window.BE&&BE.claimSendSignInLink)
-        ? BE.claimSendSignInLink(payload).catch(function(e){
-            var c=String((e&&(e.code||e.message))||'');
-            if(/operation-not-allowed|not-enabled|admin-restricted|unauthorized-continue-uri/i.test(c)) return BE.claimSendLink(payload);
-            throw e;
-          })
-        : BE.claimSendLink(payload);
-      send
-        .then(function(){ btn.disabled=false; mail=a; $('cp-s2-mail').textContent=a;
-          if(matches(d)) setMsg('cp-s2-msg','');
-          else setMsg('cp-s2-msg','بريدك الإلكتروني ليس على نطاق الشركة المسجّل، فسيُحال طلبكم إلى مراجعة يدوية من فارماندي بعد تأكيد البريد.','hint');
-          step(2); pollVerified(30); })
-        .catch(function(err){
-          btn.disabled=false;
-          var c=(err&&(err.code||err.message))||'';
-          if(c==='free-domain'){ setMsg('cp-s1-msg',freeMsg(),'bad'); }
-          else if(c==='rate-limited'){ setMsg('cp-s1-msg',T2('A message went to you recently. Wait a minute and try again.','بعتنالك رسالة قريب. استنى دقيقة وجرّب تاني.'),'bad'); }
-          else if(c==='exists'){ setMsg('cp-s1-msg',T2('There is already an account with this email address. Sign in with it, then come back to this page.','يوجد حساب على هذا البريد الإلكتروني بالفعل. سجّل الدخول به ثم عد إلى الرابط نفسه.'),'bad'); }
-          else if(/quota-exceeded|quota/i.test(c)){ setMsg('cp-s1-msg',T2('No more sign-in links can be sent today. Try again tomorrow, or open the link in the message you already have.','مش بنقدر نبعت روابط دخول تانية النهاردة. جرّب بكرة، أو افتح اللينك اللي في الرسالة اللي عندك.'),'bad'); }
-          else if(c==='send-failed-account-left'){ setMsg('cp-s1-msg',T2('The message was not sent, and the account that was created is still there. Do not try again with the same address; contact Pharmandi.','لم تُرسل الرسالة، والحساب الذي أُنشئ ما زال موجوداً. لا تحاولوا مرة أخرى بالبريد الإلكتروني نفسه، وتواصلوا مع فارماندي.'),'bad'); }
-          else { setMsg('cp-s1-msg',T2('The message was not sent. Try again.','لم تُرسل الرسالة. حاولوا مرة أخرى.'),'bad'); }
-          if(window.console&&console.warn) console.warn('claim send failed',err);
-        });
-    });
-    /* 18 Dec 2026: the resend beside the verify button. It uses the page's own sender, so it goes out
-       from the same address and with the same link as the first message. */
-    var cpResend=$('cp-resend');
-    if(cpResend) cpResend.addEventListener('click', function(){
-      var ar=(typeof LANG!=='undefined' && LANG==='ar');
-      var payload={slug:slug,name:($('cp-name')&&$('cp-name').value||'').trim(),email:mail,lang:(document.documentElement.getAttribute('lang')||'ar')};
-      /* 26 Dec 2026, security review: the resend sent the address-verification mail, which is the wrong
-         mail for a passwordless claim and errors. It sends a fresh sign-in link now. */
-      var again=(window.BE&&BE.claimSendSignInLink)?BE.claimSendSignInLink(payload):Promise.reject(new Error('no-sender'));
-      var btn=this; btn.disabled=true;
-      setMsg('cp-s2-msg', ar?'جارٍ إعادة إرسال الرابط...':'Sending the link again...', 'hint');
-      again.then(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'أعدنا إرسال الرابط إلى البريد الإلكتروني.':'The link has been sent again.','hint'); })
-        .catch(function(){ btn.disabled=false; setMsg('cp-s2-msg', ar?'تعذّر إرسال الرابط. حاول مرة أخرى بعد قليل.':'The link could not be sent. Try again in a moment.','bad'); });
-    });
-    /* 27 Dec 2026, his brief: the Google path. One press signs the claimant in, and the claim is written
-       and read back exactly as the mail path does it - same record, same queue, same approval. */
-    var cpGoogle=$('cp-google');
-    if(cpGoogle) cpGoogle.addEventListener('click', function(){
-      if(!(window.BE&&BE.google)){ setMsg('cp-s1-msg',T2('Google sign-in is not connected yet. Try again in a moment.','الدخول بجوجل مش متوصل بعد. جرّب بعد قليل.'),'bad'); return; }
-      var b=this; b.disabled=true;
-      setMsg('cp-s1-msg',T2('Opening Google...','بنجهّز جوجل...'),'hint');
-      saveDraft();
-      BE.google().then(function(){
-        setMsg('cp-s1-msg',T2('You are signed in. Saving the claim...','تم تسجيل دخولك. بنسجّل الطلب...'),'hint');
-        return BE.claimConfirm({slug:slug,name:($('cp-name')&&$('cp-name').value||'').trim()});
-      }).then(function(r){
-        b.disabled=false; setMsg('cp-s1-msg','');
-        if(r&&r.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state||'pending'); toStep3(); return; }
-        step(2); setMsg('cp-s2-msg',T2('The address is not confirmed yet.','البريد لسه ما اتأكدش.'),'bad');
-      }).catch(function(e){
-        b.disabled=false;
-        var c=String((e&&(e.code||e.message))||'');
-        if(/popup-closed|popup-blocked|cancel/i.test(c)){ setMsg('cp-s1-msg',T2('The Google window was closed. Try again.','نافذة جوجل اتقفلت. جرّب تاني.'),'bad'); return; }
-        if(/permission-denied|unauthenticated/i.test(c)){ setMsg('cp-s1-msg',T2('The server refused the claim. Contact Pharmandi and quote the company name.','السيرفر رفض الطلب. تواصل مع فارماندي واذكر اسم الشركة.'),'bad'); return; }
-        setMsg('cp-s1-msg',T2('The claim was not saved. Try again.','الطلب ما اتسجّلش. جرّب تاني.'),'bad');
-        if(window.console&&console.warn) console.warn('claim google failed',e);
-      });
-    });
-    $('cp-verify').addEventListener('click', function(){
-      if(!(window.BE&&BE.claimConfirm)){ setMsg('cp-s2-msg',T2('Confirming is not connected yet.','لم يُربط التأكيد بعد.'),'bad'); return; }
-      var btn=this; btn.disabled=true; setMsg('cp-s2-msg',T2('Checking...','بنتأكد...'),'hint');
-      BE.claimConfirm({slug:slug,email:mail,name:($('cp-name').value||'').trim()})
-        .then(function(r){
-          btn.disabled=false; setMsg('cp-s2-msg','');
-          if(r&&r.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state||'pending'); toStep3(); return; }
-          setMsg('cp-s2-msg',T2('The address is not confirmed yet. Open the message and press its link, then press here again.','لم يتم تأكيد البريد الإلكتروني بعد. افتح الرسالة واضغط على الرابط، ثم اضغط هنا مرة أخرى.'),'bad');
-        })
-        .catch(function(err){
-          btn.disabled=false;
-          var c2=(err&&(err.code||err.message))||'';
-          if(c2==='not-signed-in'){ setMsg('cp-s2-msg',T2('Open the link from the email first in this browser, then press here.','افتح رابط الرسالة أولاً في المتصفح نفسه، ثم اضغط هنا.'),'bad'); }
-          else if(/permission-denied|unauthenticated/i.test(c2)){ setMsg('cp-s2-msg',T2('The server refused the claim. Your address is confirmed, but this account could not write the claim. Contact Pharmandi and quote the company name.','السيرفر رفض تسجيل الطلب. بريدك متأكد، لكن الحساب مش قادر يسجّل الطلب. تواصل مع فارماندي واذكر اسم الشركة.'),'bad'); }
-          else if(c2==='claim-not-recorded'){ setMsg('cp-s2-msg',T2('The address is confirmed, but the claim was not recorded. Try again in a moment, and if it keeps happening contact Pharmandi.','تم تأكيد البريد، لكن الطلب لم يُسجَّل. حاولوا مرة أخرى بعد قليل، وإن استمر ذلك فتواصلوا مع فارماندي.'),'bad'); }
-          else { setMsg('cp-s2-msg',T2('It was not confirmed. Try again.','لم يتم التأكيد. حاول مرة أخرى.'),'bad'); }
-        });
-    });
-    /* 26 Dec 2026, his decision: the mailed link signs the person in when they click it. This runs once
-       on arrival, completes the sign-in, then writes the claim exactly as the confirm button does and
-       reads it back, so a claim is never reported as saved unless the document is there. */
-    (function(){
-      /* 26 Dec 2026: the mail's link is completed on /signin.html, because the custom action URL sends
-         every Firebase mail through auth.html and a sign-in link has to be spent by a page that can
-         finish it. That page comes back here with pmclaim=1 in the query and the person already signed
-         in. Both arrivals - the raw link, and the return - end in the same write and the same read-back,
-         so neither can draw the recorded panel without the document. */
-      var pmCarry=/(?:^|[?&])pmclaim=1(?:&|$)/.test(location.search);
-      var pmLinkNow=!!(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink());
-      if(!pmCarry&&!pmLinkNow) return;
-      /* 26 Dec 2026, his own test: this block runs while the document is still being parsed, and the
-         Firebase SDK it needs is imported after the load event - so on a cold arrival window.BE did not
-         exist yet, the claim was never attempted, and the person was left on step 2 being told the
-         sign-in did not complete. It waits for BE now, and says so plainly if it never arrives. */
-      var pmWaits=0;
-      (function waitBE(){
-        if(window.BE&&BE.claimConfirm) return pmRunArrival();
-        if(++pmWaits>100){
-          step(2);
-          setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
-            ? 'الصفحة لم تكتمل في التحميل. اضغط زر التأكيد ليُسجَّل الطلب.'
-            : 'The page did not finish loading. Press the confirm button so the claim is saved.','bad');
-          return;
-        }
-        setTimeout(waitBE,200);
+    function resume(){
+      /* the state comes from the record, not from the browser: a refresh or a new tab lands here */
+      var tries=0;
+      (function wait(){
+        if(!(window.BE&&BE.claimMine)){ if(++tries<100) setTimeout(wait,200); return; }
+        BE.claimMine(slug).then(function(d){
+          if(d&&d.status){ showStatus(String(d.status)); }
+        }).catch(function(){});
       })();
-      function pmRunArrival(){
-      var pmByLink=!!(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink());
-      /* 26 Dec 2026, security review: on a cold arrival the name field is empty, and an empty name must
-         never be written over the card's own name. The card in the page carries the company name. */
-      var nm=''; try{ nm=($('cp-name')&&$('cp-name').value||'').trim(); }catch(e){}
-      if(!nm){ try{ var cel=document.querySelector('.claim[data-claim="'+String(slug).replace(/"/g,'')+'"]'); if(cel) nm=String(cel.getAttribute('data-co')||'').trim(); }catch(e){} }
-      (pmByLink?BE.claimCompleteSignInLink(location.href):Promise.resolve({email:''})).then(function(r){
-        setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
-          ? 'تم تسجيل دخولك من الرابط. بنسجّل الطلب دلوقتي...'
-          : 'You are signed in from the link. Saving the claim now...','hint');
-        return BE.claimConfirm({slug:slug,name:nm,email:(r&&r.email)||''});
-      }).then(function(res){
-        if(res&&res.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(res.state||'pending'); setMsg('cp-s2-msg',''); toStep3(); return; }
-        setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
-          ? 'الرابط لم يؤكد البريد. اطلب رابطاً جديداً من الأسفل.'
-          : 'The link did not confirm the address. Ask for a new link below.','bad');
-      }).catch(function(e){
-        var c=String((e&&(e.code||e.message))||'');
-        /* a failure here used to write into step 2 while step 1 was showing, so the visitor saw nothing */
-        step(2);
-        setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
-          ? (c==='not-signed-in'?'افتح رابط الرسالة أولاً في المتصفح ده، ثم ارجع للصفحة دي.':(c==='no-stored-email'?'افتح الرابط في المتصفح نفسه الذي طلبت منه.':'لم يكتمل تسجيل الدخول. جرّب الرابط مرة أخرى.'))
-          : (c==='not-signed-in'?'Open the link from the email first in this browser, then come back to this page.':(c==='no-stored-email'?'Open the link in the same browser you asked from.':'The sign-in did not complete. Try the link again.')),'bad');
+    }
+    function signedIn(email){
+      signedEmail=String(email||'');
+      var m=$('cp-mail');
+      /* a Google address on a work domain fills the work field; a free one leaves it to the person */
+      if(m&&!m.value&&signedEmail&&FREE.indexOf(domainOf(signedEmail.toLowerCase()))<0) m.value=signedEmail;
+      gate();
+    }
+    function start(){
+      var g=$('cp-google');
+      if(g) g.addEventListener('click', function(){
+        if(!(window.BE&&BE.google)){ setMsg('cp-s1-msg',T2('Google sign-in is not connected yet. Try again in a moment.','الدخول بجوجل مش متوصل بعد. جرّب بعد قليل.'),'bad'); return; }
+        var b=this; b.disabled=true;
+        setMsg('cp-s1-msg',T2('Opening Google...','بنجهّز جوجل...'),'hint');
+        BE.google().then(function(r){
+          b.disabled=false; setMsg('cp-s1-msg','');
+          signedIn(r&&r.user&&r.user.email);
+        }).catch(function(e){
+          b.disabled=false;
+          var c=String((e&&(e.code||e.message))||'');
+          setMsg('cp-s1-msg',/popup/i.test(c)
+            ? T2('The Google window was closed. Try again.','نافذة جوجل اتقفلت. جرّب تاني.')
+            : T2('Google sign-in did not complete. Try again.','تسجيل الدخول بجوجل مكتملش. جرّب تاني.'),'bad');
+        });
       });
-      }
-    })();
-    window.addEventListener('hashchange', route);
-    /* 26 Dec 2026, his claim test: the line "the page you are claiming" showed a bare dash until this
-       route ran, and it ran 700 ms after the load event - on a cold load of a two-megabyte page that is
-       seconds of a dash. It runs as soon as the document is parsed now, and the delayed call stays as a
-       safety net for a hash that arrives late. */
-    document.addEventListener('DOMContentLoaded', route);
-    window.addEventListener('load', function(){ setTimeout(route, 700); });
+      var s=$('cp-send');
+      if(s) s.addEventListener('click', function(){
+        var name=($('cp-name')&&$('cp-name').value||'').trim();
+        var role=($('cp-role')&&$('cp-role').value||'').trim();
+        var work=($('cp-mail')&&$('cp-mail').value||'').trim().toLowerCase();
+        if(!signedEmail){ setMsg('cp-s1-msg',T2('Sign in with Google first.','سجّل الدخول بجوجل الأول.'),'bad'); return; }
+        if(!name){ setMsg('cp-s1-msg',T2('Type your name.','اكتب اسمك.'),'bad'); return; }
+        if(!role){ setMsg('cp-s1-msg',T2('Type your role at the company.','اكتب وظيفتك في الشركة.'),'bad'); return; }
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(work)){ setMsg('cp-s1-msg',T2('Type a valid work email address.','اكتب بريد عمل صحيح.'),'bad'); return; }
+        if(FREE.indexOf(domainOf(work))>-1){ setMsg('cp-s1-msg',T2('Free addresses are not accepted. Use your work address.','الإيميل المجاني مرفوض. اكتب إيميل شغل.'),'bad'); return; }
+        draftWrite();
+        var b=this; b.disabled=true;
+        setMsg('cp-s1-msg',T2('Sending your claim...','بنبعت طلبك...'),'hint');
+        BE.claimSubmit({slug:slug,companyName:coName,name:name,role:role,workEmail:work}).then(function(r){
+          b.disabled=false; setMsg('cp-s1-msg','');
+          showStatus(String((r&&r.status)||'pending'));
+        }).catch(function(e){
+          b.disabled=false;
+          var c=String((e&&(e.code||e.message))||'');
+          if(c==='not-signed-in'){ setMsg('cp-s1-msg',T2('Sign in with Google first.','سجّل الدخول بجوجل الأول.'),'bad'); return; }
+          if(/permission-denied/i.test(c)){ setMsg('cp-s1-msg',T2('The claim could not be saved. Pharmandi has to allow this on the server first.','الطلب ما اتسجّلش. لازم فارماندي تسمح بيه على السيرفر الأول.'),'bad'); return; }
+          setMsg('cp-s1-msg',T2('The claim was not saved. Try again.','الطلب ما اتسجّلش. جرّب تاني.'),'bad');
+          if(window.console&&console.warn) console.warn('claim submit failed',e);
+        });
+      });
+      ['cp-name','cp-role','cp-mail'].forEach(function(id){
+        var e=$(id); if(e) e.addEventListener('input', function(){ draftWrite(); gate(); });
+      });
+      openClaim();
+      (function waitMe(t){
+        if(window.BE&&BE.me){ var u=BE.me(); if(u&&u.email) signedIn(u.email); return; }
+        if(t<100) setTimeout(function(){ waitMe(t+1); },200);
+      })(0);
+    }
+    document.addEventListener('DOMContentLoaded', start);
+    window.addEventListener('hashchange', function(){ if(/^#claim-/.test(location.hash||'')){ slug=''; coName=''; knownSlug=false; openClaim(); } });
     window.pmClaimStep=step;
   })();
   </script>
@@ -10250,6 +10031,7 @@ async function pmBootFB(){
   window.BE={
     onAuth:function(cb){ return au.onAuthStateChanged(auth,cb); },
     uid:function(){ return auth.currentUser&&auth.currentUser.uid; },
+    me:function(){ var u=auth.currentUser; return u?{uid:u.uid,email:String(u.email||'')}:null; },
     token:function(){ return auth.currentUser?auth.currentUser.getIdToken():Promise.resolve(null); },
     /* PH-32 (12 Dec 2026): the profile write is the step that could strand an account. It is one
        idempotent step now: it creates the profile only when there is none, so a retry, a second
@@ -10449,6 +10231,44 @@ async function pmBootFB(){
         var v=d.data()||{};
         return {name:String(v.name||''),badge:String(v.badge||'')};
       }catch(e){ return null; }
+    },
+    /* 27 Dec 2026, his brief: the claim is a record of its own in companyClaims, with a deterministic id
+       so a second press or a refresh cannot make a second request. Google says who is asking; the work
+       address is what he reads and judges; nothing here claims the address was proved. */
+    claimSubmit: async function(o){
+      var u=auth.currentUser;
+      if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
+      var slug=String((o&&o.slug)||'').trim().slice(0,120);
+      if(!slug) throw Object.assign(new Error('no-company'),{code:'no-company'});
+      var work=String((o&&o.workEmail)||'').trim().toLowerCase().slice(0,160);
+      var ref=fs.doc(db,'companyClaims',String(u.uid)+'__'+slug);
+      var cur=await fs.getDoc(ref);
+      if(cur.exists()){ var d0=cur.data()||{}; return {existing:true,status:String(d0.status||'pending'),claim:d0}; }
+      var data={
+        slug:slug,
+        companyName:String((o&&o.companyName)||'').slice(0,160),
+        uid:String(u.uid),
+        googleEmail:String(u.email||'').toLowerCase(),
+        workEmail:work,
+        workEmailDomain:String(work.split('@')[1]||''),
+        name:String((o&&o.name)||'').trim().slice(0,120),
+        role:String((o&&o.role)||'').trim().slice(0,120),
+        status:'pending',
+        createdAt:fs.serverTimestamp(),
+        updatedAt:fs.serverTimestamp(),
+        reviewedAt:null,
+        reviewedBy:'',
+        reviewNote:''
+      };
+      await fs.setDoc(ref,data);
+      var back=await fs.getDoc(ref);
+      if(!back.exists()) throw Object.assign(new Error('claim-not-recorded'),{code:'claim-not-recorded'});
+      return {existing:false,status:String((back.data()||{}).status||'pending'),claim:back.data()};
+    },
+    claimMine: async function(slug){
+      var u=auth.currentUser; if(!u||!slug) return null;
+      try{ var d=await fs.getDoc(fs.doc(db,'companyClaims',String(u.uid)+'__'+String(slug)));
+        return d.exists()?d.data():null; }catch(e){ return null; }
     },
     claimSync: async function(){
       var u=auth.currentUser; if(!u) return null;
