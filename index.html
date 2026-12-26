@@ -2184,6 +2184,19 @@ html.hp-home .skip-link{position:absolute}
     html header.top .top-actions{order:3;display:flex;align-items:center;gap:10px;margin-inline-start:0}
     html header.top .burger{display:none}
   }
+  /* 26 Dec 2026, the narrow-window defect: the newer header rules below set the menu visible with a
+     heavier selector (html header.top nav.main) for every width from 761 up, so between 761 and 1100 the
+     older band that hides it and shows it from the burger lost, and the eight labels wrapped into a
+     column over the page. This restates that band with the same weight, after it, so the menu is hidden
+     until the burger opens it, and the burger is shown again at these widths. */
+  @media (min-width:761px) and (max-width:1100px){
+    html header.top nav.main{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;
+      gap:2px;padding:57px 16px 16px;background:#2c3190;border-bottom:1px solid rgba(255,255,255,.18);
+      max-height:calc(100vh - 64px);overflow-y:auto;box-shadow:0 14px 28px rgba(6,14,36,.3)}
+    html header.top nav.main.open{display:flex}
+    html header.top nav.main a{color:#fff;padding:12px 10px;font-size:.95rem}
+    html header.top .burger{display:grid}
+  }
   html.hdr-solid header.top nav.main a[href="#home"],html.hp-home.hdr-fade header.top nav.main a[href="#home"]{display:none}
   /* variant 2, before the hero has gone by: white wordmark, white menu, a light globe, over the photo */
   html.hp-home.hdr-fade header.top{background:transparent;box-shadow:none;transition:background .25s ease,box-shadow .25s ease}
@@ -2786,7 +2799,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       <div class="hd"><span class="n">1</span><span class="t-ar">أكد أنك من الشركة</span><span class="t-en">Confirm you are from the company</span></div>
       <div class="cp-body">
         <div>
-          <div class="cp-ro"><span class="t-ar">الصفحة التي تطلب ملكيتها: </span><span class="t-en">The page you are claiming: </span><b id="cp-ro-line">—</b></div>
+          <div class="cp-ro" style="display:none"><span class="t-ar">الصفحة التي تطلب ملكيتها: </span><span class="t-en">The page you are claiming: </span><b id="cp-ro-line">—</b></div>
           <div class="fld"><label for="cp-name"><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label><input id="cp-name" type="text" autocomplete="name" /></div>
           <div class="fld"><label for="cp-role"><span class="t-ar">وظيفتك في الشركة</span><span class="t-en">Your role at the company</span></label><input id="cp-role" type="text" /></div>
           <div class="fld"><label for="cp-mail"><span class="t-ar">بريد العمل</span><span class="t-en">Work email</span></label><input id="cp-mail" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
@@ -2814,6 +2827,9 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           <p style="margin:0 0 4px;font-size:14px;color:var(--ink)"><span class="t-ar">أرسلنا إليك رابط تأكيد على </span><span class="t-en">We sent a confirmation link to </span><b id="cp-s2-mail" dir="ltr"></b></p>
           <p style="margin:8px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">افتح الرسالة واضغط على الرابط، ثم عد إلى هذه الصفحة وأكمل.</span><span class="t-en">Open it and press the link, then come back to this page and carry on.</span></p>
           <p style="margin:6px 0 0;font-size:12.4px;color:var(--ink-3)"><span class="t-ar">الرابط صالح لمدة ساعة. إن لم تصلك الرسالة فتفقّد مجلد الرسائل غير المرغوب فيها أو انتظر دقيقتين.</span><span class="t-en">The link is valid for an hour. If nothing arrives, check spam or give it a couple of minutes.</span></p>
+          <!-- 26 Dec 2026, his requirement: say plainly what the link does, because the old flow signed
+               the person in silently and nothing on the screen explained it. -->
+          <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الضغط على الرابط بيسجّل دخولك بحساب الشركة وبيكمّل الطلب، وبعدها يظهر الطلب عند إدارة فارماندي للمراجعة. مفيش كلمة سر في أي خطوة.</span><span class="t-en">Pressing the link signs you in to the company account and carries the claim on; after that the request waits for Pharmandi's review. There is no password at any step.</span></p>
           <p class="cp-msg" id="cp-s2-msg"></p>
           <!-- 18 Dec 2026: a claim is recorded only after the address is confirmed, and the counter it
                raises is refused for an unverified account. Saying so here, with the resend beside it,
@@ -2851,7 +2867,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
    </div>
   </section>
 
-  <script src="/js/p4.js?v=ff609f8ee6" defer></script>
+  <script src="/js/p4.js?v=f61016a067" defer></script>
 
   <section id="jobs" data-view="jobs">
     <div class="wrap">
@@ -3460,14 +3476,14 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
    the page itself, so nothing is requested before the first paint. */
 </script>
 <script src="/js/p5.js?v=be69288604" defer></script>
-<script src="/js/p6.js?v=e8c5bc63c2" defer></script>
+<script src="/js/p6.js?v=483e257943" defer></script>
 <script src="/js/p7.js?v=25d6efc491" defer></script>
 <script src="/js/p8.js?v=d990214dad" defer></script>
 <script src="/js/p9.js?v=b544789785" defer></script>
 <script src="/js/p10.js?v=cf3e1665f2" defer></script>
 <script src="/js/p11.js?v=7a7ed96980" defer></script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
-<script type="module" src="/js/p12.js?v=01c5abcf7e"></script>
+<script type="module" src="/js/p12.js?v=37448b0347"></script>
 <script src="/js/p13.js?v=e8f6f38746" defer></script>
 <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
 <script src="/js/p14.js?v=b8a3eaefec" defer></script>
