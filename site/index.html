@@ -2312,6 +2312,10 @@ html.hp-home .skip-link{position:absolute}
    shows the old pill first and then swaps. ?hdr=2 still brings up the transparent-over-the-hero
    variant for him to look at, and it turns solid once the hero has gone by. Other views are untouched:
    the rules are scoped to the home page. */
+/* 27 Dec 2026: the build moves this page's scripts into deferred files, so DOMContentLoaded has already
+   fired when they run and a plain listener never fires. Every start-up that used that event goes through
+   this helper instead: run now unless the document is still parsing. */
+window.pmReady=window.pmReady||function(fn){ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fn); } else { fn(); } };
 (function(){var t=/[?&]treat=(a|b|c)(?:&|$)/.exec(location.search);
 if(t)document.documentElement.classList.add('treat-'+t[1]);})();
 (function(){if(/[?&]grade=1(?:&|$)/.test(location.search))document.documentElement.classList.add('grade-1');})();
@@ -2320,7 +2324,7 @@ document.documentElement.classList.add(r&&r[1]==='a'?'row-a':'row-b');})();
 (function(){var d=document.documentElement,m=/[?&]hdr=(1|2)(?:&|$)/.exec(location.search);var c=(m&&m[1]==='2')?'hdr-fade':'hdr-solid';d.classList.add(c);
 if(c!=='hdr-fade')return;
 function u(){var h=document.querySelector('.hp-hero');var b=h?h.getBoundingClientRect().bottom:0;d.classList.toggle('hdr-scrolled',b<=64);}
-document.addEventListener('DOMContentLoaded',function(){u();window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);});})();</script>
+window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);});})();</script>
 </head>
 <body>
 
@@ -9241,7 +9245,7 @@ function prodSideFit(){
   });
 }
 window.addEventListener('resize',prodSideFit);
-document.addEventListener('DOMContentLoaded',prodSideFit);
+window.pmReady(prodSideFit);
 try{ prodSideFit(); }catch(e){}
 document.addEventListener('click',function(e){
   var w=document.getElementById('prod-side-wrap');
@@ -11571,7 +11575,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
     paintOptions();
   }
   window.addEventListener('hashchange', route);
-  document.addEventListener('DOMContentLoaded', function(){
+  window.pmReady(function(){
     route();
     var form=document.getElementById('hp-search');
     if(form){
@@ -11600,7 +11604,7 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
   });
   // the site repaints its own language from its own control; keep the select in step with it
   var mo=new MutationObserver(function(){ paintOptions(); });
-  document.addEventListener('DOMContentLoaded', function(){ mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); });
+  window.pmReady(function(){ mo.observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); });
   setTimeout(route, 400);
 })();
 
