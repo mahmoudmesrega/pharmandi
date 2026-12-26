@@ -266,22 +266,27 @@ service cloud.firestore {
        filling the queue takes one account twelve days of posting instead of one afternoon. A per-account
        ceiling on the queue itself needs a counter per account that the posting batch moves; that is a client
        change and is not pretended here. */
+    /* 26 Dec 2026, his own spec: the pending cap stops being one number for the whole site and becomes
+       one per company account, 20 pending ads, and the admin can raise it for a single company when it
+       asks. The counter therefore moves from counters/pendingGlobal to adCaps/<uid>, which holds the
+       account's pending count and its own cap; a missing document means no ads yet and the trial cap. */
+    function adCapDoc() {
+      return /databases/$(database)/documents/adCaps/$(request.auth.uid);
+    }
     function pendIncOk() {
-      /* PH-24 (12 Dec 2026): this required counters/pendingGlobal to exist before the batch, but the
-         same batch is what creates it. On a database where that counter had never been written - a
-         fresh project, a restored backup, the CI suite's own empty database - the very first ad was
-         refused by the rule whose only job is to count it. The count is now read from the state
-         before the batch, zero when the document does not exist yet, and the cap is unchanged. */
-      let p = /databases/$(database)/documents/counters/pendingGlobal;
-      let before = exists(p) ? get(p).data.get('count', 0) : 0;
-      return getAfter(p).data.get('count', 0) == before + 1
-        && getAfter(p).data.get('count', 0) <= 60;
+      let p = adCapDoc();
+      let before = exists(p) ? get(p).data.get('pending', 0) : 0;
+      let cap = exists(p) ? get(p).data.get('cap', 20) : 20;
+      return getAfter(p).data.get('pending', 0) == before + 1
+        && getAfter(p).data.get('pending', 0) <= cap
+        && getAfter(p).data.get('cap', 20) == cap;
     }
     function pendDecOk() {
-      let p = /databases/$(database)/documents/counters/pendingGlobal;
+      let p = adCapDoc();
       return exists(p)
-        && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) - 1
-        && getAfter(p).data.get('count', 0) >= 0;
+        && getAfter(p).data.get('pending', 0) == get(p).data.get('pending', 0) - 1
+        && getAfter(p).data.get('pending', 0) >= 0
+        && getAfter(p).data.get('cap', 20) == get(p).data.get('cap', 20);
     }
     // PHM-041 (9 Dec 2026): a pending-counter move must name the ad it belongs to and prove it in
     // the same batch. +1 only with an ad created here, by this account, still pending. -1 only with
@@ -877,6 +882,37 @@ service cloud.firestore {
         || d.get('claimState', '') != prev.get('claimState', '');
       return claimShapeOk(d) && (!changed || !freeMailDomain() || claimCleared(d));
     }
+    /* 26 Dec 2026, his own spec: the per-company pending cap and the request to raise it.
+       adCaps/<uid> is written only inside the same batch as the ad whose counter it moves: the account
+       may move its own pending count, never its own cap, and only the admin may raise the cap. */
+    match /adCaps/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSelf(uid) && verifiedUser() && notSuspended()
+        && request.resource.data.keys().hasOnly(['pending','cap','ts'])
+        && request.resource.data.pending == 1
+        && request.resource.data.cap == 20;
+      allow update: if isSelf(uid) && notSuspended()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','ts']);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cap']);
+      allow delete: if isAdmin();
+    }
+    /* 26 Dec 2026, his own spec: when a company is at its cap and asks for more, the request carries the
+       company name, the account and how many ads it wants, and it lands in the admin page. No email. */
+    match /capRequests/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSelf(uid) && verifiedUser() && notSuspended()
+        && request.resource.data.keys().hasOnly(['company','uid','want','ts','status'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.want is int && request.resource.data.want > 0 && request.resource.data.want <= 1000;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','decidedAt','decidedBy'])
+        && request.resource.data.status in ['approved','rejected'];
+      allow delete: if isAdmin();
+    }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the
       // moment a company creates one, before anybody has looked at it, so a world read let anyone
@@ -903,7 +939,9 @@ service cloud.firestore {
         && (request.resource.data.get('claimCompany', '') == ''
               ? !('dayStart' in request.resource.data)
               : claimDayOk(request.resource.data));
-      allow update: if isSelf(uid) && notSuspended()
+      /* 26 Dec 2026, his brief item 12: writing a company card now needs a proven email on every path,
+         the same condition create already carries, so an unverified account cannot edit a card either. */
+      allow update: if isSelf(uid) && verifiedUser() && notSuspended()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
         && okCard(request.resource.data)
         && okClaimUpdate(request.resource.data, resource.data)
