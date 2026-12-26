@@ -260,6 +260,12 @@ service cloud.firestore {
         && (!d.keys().hasAny(['cur']) || d.cur in ['USD','EGP'])
         && (!d.keys().hasAny(['images']) || (d.images is list && d.images.size() <= 6));
     }
+    /* 26 Dec 2026, the deep audit's queue finding: the queue is a site-wide counter with a ceiling of 20 and
+       one account's daily allowance was also 20, so a single account could fill the whole queue in an hour and
+       nobody else's ad would reach the board. The daily allowance is now 5 per account and the ceiling 60, so
+       filling the queue takes one account twelve days of posting instead of one afternoon. A per-account
+       ceiling on the queue itself needs a counter per account that the posting batch moves; that is a client
+       change and is not pretended here. */
     function pendIncOk() {
       /* PH-24 (12 Dec 2026): this required counters/pendingGlobal to exist before the batch, but the
          same batch is what creates it. On a database where that counter had never been written - a
@@ -269,7 +275,7 @@ service cloud.firestore {
       let p = /databases/$(database)/documents/counters/pendingGlobal;
       let before = exists(p) ? get(p).data.get('count', 0) : 0;
       return getAfter(p).data.get('count', 0) == before + 1
-        && getAfter(p).data.get('count', 0) <= 20;
+        && getAfter(p).data.get('count', 0) <= 60;
     }
     function pendDecOk() {
       let p = /databases/$(database)/documents/counters/pendingGlobal;
@@ -390,7 +396,7 @@ service cloud.firestore {
         && d.dayStart.toMillis() % 86400000 == 0
         && ((same && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1)
             || (!same && getAfter(p).data.get('count', 0) == 1))
-        && getAfter(p).data.get('count', 0) <= 20;
+        && getAfter(p).data.get('count', 0) <= 5;
     }
     // PHM-015 (9 Dec 2026): the daily ad cap is per account, not per company text: the counter is
     // keyed on the uid, so renaming the company cannot buy a fresh allowance.
