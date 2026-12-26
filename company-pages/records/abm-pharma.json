@@ -1,6 +1,6 @@
 {
  "slug": "abm-pharma",
- "name_en": "",
+ "name_en": "IBM Pharma",
  "name_ar": "اي بي إم فارما",
  "legal_en": "",
  "legal_ar": "",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed from NFSA list FF01 (approved supplement factories, 1 Jan 2026 edition), row 50. No official website confirmed for this company; the record is the roster row only. Displayed name is the Arabic name as printed on the roster. | 24 Dec 2026: the English name field is empty on purpose. The source prints this name in Arabic only, so no English name is claimed here; the card shows the Arabic name in both languages until one is sourced. | 26 Dec 2026 (audit batch 2): city_en set from http://sharkia.gov.eg/English/Entities/Center/10thofRamadan/default.aspx — The roster row prints the place in Arabic (العاشر من رمضان); the English form is the place's official English name as printed by Sharkia Governorate. | 26 Dec 2026 (audit batch 2): one_line_en set from http://sharkia.gov.eg/English/Entities/Center/10thofRamadan/default.aspx — The roster row prints the place in Arabic (العاشر من رمضان); the English form is the place's official English name as printed by Sharkia Governorate.",
+ "batch_notes": "Listed from NFSA list FF01 (approved supplement factories, 1 Jan 2026 edition), row 50. No official website confirmed for this company; the record is the roster row only. Displayed name is the Arabic name as printed on the roster. | 24 Dec 2026: the English name field is empty on purpose. The source prints this name in Arabic only, so no English name is claimed here; the card shows the Arabic name in both languages until one is sourced. | 26 Dec 2026 (audit batch 2): city_en set from http://sharkia.gov.eg/English/Entities/Center/10thofRamadan/default.aspx — The roster row prints the place in Arabic (العاشر من رمضان); the English form is the place's official English name as printed by Sharkia Governorate. | 26 Dec 2026 (audit batch 2): one_line_en set from http://sharkia.gov.eg/English/Entities/Center/10thofRamadan/default.aspx — The roster row prints the place in Arabic (العاشر من رمضان); the English form is the place's official English name as printed by Sharkia Governorate. | 26 Dec 2026: name_en set to \"IBM Pharma\" from https://ibmpharmaegypt.com/ — The company's own site is titled 'الرئيسية - IBM Pharma', and its product pages print 'توسى - اى بي ام - IBM Pharma'. The record's Arabic 'اي بي إم فارما' is the same name.. Confirmed under the owner's instruction to fill any name that is confirmed.",
  "_tier": "page-worth",
  "_has_contact": false
 }

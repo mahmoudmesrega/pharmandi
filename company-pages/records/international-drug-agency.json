@@ -1,55 +1,55 @@
 {
-  "slug": "international-drug-agency",
-  "name_en": "",
-  "name_ar": "انترناشيونال درج انجسني للأدوية",
-  "legal_en": "",
-  "legal_ar": "",
-  "one_line_en": "EDA-licensed drug plant in Port Said, registered with NFSA to produce food supplements. No official website found; listed from the NFSA roster.",
-  "one_line_ar": "مصنع أدوية مرخّص من هيئة الدواء في بورسعيد، ومسجّل لدى هيئة سلامة الغذاء لإنتاج مكملات غذائية. لا يوجد موقع رسمي.",
-  "lead_en": "",
-  "lead_ar": "",
-  "country_en": "Egypt",
-  "country_ar": "مصر",
-  "country_code": "EG",
-  "city_en": "Port Said",
-  "city_ar": "بورسعيد",
-  "founded": "",
-  "sector_en": "Pharmaceutical manufacturing",
-  "sector_ar": "تصنيع الأدوية",
-  "about_en": [],
-  "about_ar": [],
-  "facts": [],
-  "capability": {},
-  "products": [],
-  "products_text": "",
-  "photos": [],
-  "logo": "",
-  "logo_dark": false,
-  "hero": {},
-  "contact": {
-    "site": "",
-    "domain_hint": "",
-    "phone": [],
-    "email": [],
-    "address_en": "",
-    "address_ar": "",
-    "note_en": "",
-    "note_ar": ""
-  },
-  "sources": [
-    {
-      "label_en": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 13",
-      "label_ar": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 13",
-      "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/7/L1.pdf"
-    }
-  ],
-  "roles": [
-    "manufacturer"
-  ],
-  "badge": null,
-  "claimed": false,
-  "public_data": true,
-  "batch_notes": "Listed from NFSA list FF02 (up to 20 Sep 2026), row 13. No official website found in search; the record is the roster row, not a site reading. | Displayed name is the Arabic name as printed on the roster; the Latin form used only for the URL slug is \"International Drug Agency\". | 24 Dec 2026: the English name field is empty on purpose. The source prints this name in Arabic only, so no English name is claimed here; the card shows the Arabic name in both languages until one is sourced.",
-  "_tier": "page-worth",
-  "_has_contact": false
+ "slug": "international-drug-agency",
+ "name_en": "International Drug Agency For Pharmaceutical Industry (IDI)",
+ "name_ar": "انترناشيونال درج انجسني للأدوية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "EDA-licensed drug plant in Port Said, registered with NFSA to produce food supplements. No official website found; listed from the NFSA roster.",
+ "one_line_ar": "مصنع أدوية مرخّص من هيئة الدواء في بورسعيد، ومسجّل لدى هيئة سلامة الغذاء لإنتاج مكملات غذائية. لا يوجد موقع رسمي.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "Port Said",
+ "city_ar": "بورسعيد",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 13",
+   "label_ar": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 13",
+   "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/7/L1.pdf"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed from NFSA list FF02 (up to 20 Sep 2026), row 13. No official website found in search; the record is the roster row, not a site reading. | Displayed name is the Arabic name as printed on the roster; the Latin form used only for the URL slug is \"International Drug Agency\". | 24 Dec 2026: the English name field is empty on purpose. The source prints this name in Arabic only, so no English name is claimed here; the card shows the Arabic name in both languages until one is sourced. | 26 Dec 2026: name_en set to \"International Drug Agency For Pharmaceutical Industry (IDI)\" from https://greendol.com/company/%d8%a7%d9%86%d8%aa%d8%b1%d9%86%d8%a7%d8%b4%d9%88%d9%86%d8%a7%d9%84-%d8%af%d8%b1%d8%a7%d8%ac-%d8%a7%d8%ac%d9%86%d8%b3%d9%89/ — Page headed 'انترناشونال دراج اجنسى | International Drug Agency For Pharmaceutical Industry (IDI)'.. Confirmed under the owner's instruction to fill any name that is confirmed.",
+ "_tier": "page-worth",
+ "_has_contact": false
 }
