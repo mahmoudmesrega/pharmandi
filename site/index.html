@@ -3,6 +3,30 @@
 <head>
 <meta charset="utf-8" />
 <script>
+/* 26 Dec 2026, his report: on a refresh the page appeared small with the navigation overlapping, then
+   grew and settled. The language was decided by a deferred script long after the first paint, so an
+   Arabic reader was shown an English left-to-right page, laid out and then flipped: every block moved.
+   The language is now decided here, before the first paint, from the same two places the site already
+   reads - ?lang= and the saved choice - and the font the page needs is asked for at the same moment.
+   This adds no rule of its own; it moves the existing one earlier. */
+(function(){try{
+  var codes=['en','ar'], m=/[?&]lang=([a-z]{2})/.exec(location.search), l=null;
+  if(m&&codes.indexOf(m[1])>=0){ l=m[1]; }
+  else { try{ var s=JSON.parse(localStorage.getItem('pm_lang')||'null'); if(codes.indexOf(s)>=0) l=s; }catch(e){} }
+  if(!l) l='en';
+  var h=document.documentElement;
+  h.lang=l; h.dir=(l==='ar')?'rtl':'ltr';
+  if(l==='ar'){ h.className=(h.className?h.className+' ':'')+'ar'; }
+  var want=(l==='ar')?['plex-arabic-400-arabic','plex-arabic-700-arabic']:['manrope-latin'];
+  for(var i=0;i<want.length;i++){
+    var pre=document.createElement('link');
+    pre.rel='preload'; pre.as='font'; pre.type='font/woff2'; pre.crossOrigin='anonymous';
+    pre.href='/fonts/'+want[i]+'.woff2';
+    document.head.appendChild(pre);
+  }
+}catch(e){}})();
+</script>
+<script>
 /* PH-67 (19 Dec 2026): this host serves the same file at / and at /index.html, so the home page arrived
    twice under two addresses. The duplicate address now collapses to / before the page paints, so the
    address bar, the history and a copied link all carry one URL. The canonical tag below already tells a
@@ -84,6 +108,12 @@ try{ if(/\/index\.html$/.test(location.pathname)){ history.replaceState(null,'',
   html{scroll-padding-top:var(--hdr-h,170px)}
   section[id]{scroll-margin-top:8px}
   .topbar{display:flex;align-items:center;gap:18px;padding:12px 0}
+/* 26 Dec 2026, the same report: the bar's height was set by whatever the text inside it happened to
+   measure, so a font arriving late, or a longer Arabic label, made it grow and pushed the page down.
+   The bar keeps one height and the menu stays on one line. */
+header.top .topbar{min-height:56px}
+nav.main{flex-wrap:nowrap}
+nav.main a{white-space:nowrap}
   .wordmark{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
   .wordmark span{color:var(--teal)}
   nav.main{display:flex;gap:4px;margin-inline-start:12px;flex-wrap:wrap}
