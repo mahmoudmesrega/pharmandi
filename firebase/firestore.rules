@@ -1,9 +1,9 @@
 rules_version = '2';
-// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-17, ruleset 7182cece.
-// Before that: 2026-12-02 first release, 2026-12-05 (subscriptions, CVs), 2026-12-06 (plan_requests),
-// 2026-12-17 morning (company pages, claims, the gold seal). This line is updated on every deploy, so
-// it is the record of when the file last went live - two readers took a stale header to mean the fixes
-// were not deployed, which cost a night of doubt.
+// This file is the source of truth, and it makes no claim about what is deployed. A header naming a date
+// and a ruleset id cannot be checked by reading it: on 26 Dec 2026 this one named a deploy three days older
+// than the fixes below it, and two readers concluded those fixes were not live. What is deployed is what the
+// console says, and the honest record of a deploy is what scripts/deploy-rules.mjs prints when it releases a
+// ruleset - the id it receives back. Nothing here should be edited to describe a deploy again.
 // Rules tested in the emulator: security-tests.mjs, cv-gold-seal-test.mjs, suspension-test.mjs,
 // claim-free-domain-test.mjs, claim-manual-tests.mjs.
 // Admin = a signed-in, email-verified account whose UID has a document in /admins (created by hand in the console).
