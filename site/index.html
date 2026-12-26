@@ -26,6 +26,17 @@
      here now, with the same rule the page already used: the view named by the hash, home when there is none. */
   var view=(location.hash||'#home').replace('#','').split('?')[0]||'home';
   if(view==='home'||view==='top'||view===''){ h.className=(h.className?h.className+' ':'')+'hp-home'; }
+  /* 26 Dec 2026, his voice note: clicking through to a section opened the home page first and then
+     the page he asked for. Every view lives in one document, so the browser painted the top of it -
+     the home view - while the app was still booting, and only then switched. When the address names a
+     view, every other view is hidden before the first paint, and the router drops the class as soon as
+     it has applied the view itself, so this rule stops mattering the moment the page is running. */
+  if(view && view!=='home' && view!=='top'){
+    var st=document.createElement('style');
+    st.textContent='html.deep [data-view]{display:none}html.deep [data-view="'+view.replace(/[^a-z0-9_-]/gi,'')+'"]{display:block}';
+    document.head.appendChild(st);
+    h.className=(h.className?h.className+' ':'')+'deep';
+  }
   var want=(l==='ar')?['plex-arabic-400-arabic','plex-arabic-700-arabic']:['manrope-latin'];
   for(var i=0;i<want.length;i++){
     var pre=document.createElement('link');
