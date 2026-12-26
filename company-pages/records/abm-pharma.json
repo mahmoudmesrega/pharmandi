@@ -1,55 +1,55 @@
 {
-  "slug": "abm-pharma",
-  "name_en": "",
-  "name_ar": "اي بي إم فارما",
-  "legal_en": "",
-  "legal_ar": "",
-  "one_line_en": "Approved supplement factory in العاشر من رمضان, on NFSA's list of supplement factories that meet the authority's food-safety requirements. No official website found; listed from the roster.",
-  "one_line_ar": "مصنع مكملات غذائية معتمد في العاشر من رمضان، مُدرج في قائمة هيئة سلامة الغذاء للمصانع المستوفية لاشتراطاتها. لا يوجد موقع رسمي.",
-  "lead_en": "",
-  "lead_ar": "",
-  "country_en": "Egypt",
-  "country_ar": "مصر",
-  "country_code": "EG",
-  "city_en": "العاشر من رمضان",
-  "city_ar": "العاشر من رمضان",
-  "founded": "",
-  "sector_en": "Dietary supplements",
-  "sector_ar": "المكملات الغذائية",
-  "about_en": [],
-  "about_ar": [],
-  "facts": [],
-  "capability": {},
-  "products": [],
-  "products_text": "",
-  "photos": [],
-  "logo": "",
-  "logo_dark": false,
-  "hero": {},
-  "contact": {
-    "site": "",
-    "domain_hint": "",
-    "phone": [],
-    "email": [],
-    "address_en": "",
-    "address_ar": "",
-    "note_en": "",
-    "note_ar": ""
-  },
-  "sources": [
-    {
-      "label_en": "NFSA — approved supplement factories list (FF01), 1 Jan 2026 edition — row 50",
-      "label_ar": "NFSA — approved supplement factories list (FF01), 1 Jan 2026 edition — صف 50",
-      "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/FF01.pdf"
-    }
-  ],
-  "roles": [
-    "manufacturer"
-  ],
-  "badge": null,
-  "claimed": false,
-  "public_data": true,
-  "batch_notes": "Listed from NFSA list FF01 (approved supplement factories, 1 Jan 2026 edition), row 50. No official website confirmed for this company; the record is the roster row only. Displayed name is the Arabic name as printed on the roster. | 24 Dec 2026: the English name field is empty on purpose. The source prints this name in Arabic only, so no English name is claimed here; the card shows the Arabic name in both languages until one is sourced.",
-  "_tier": "page-worth",
-  "_has_contact": false
+ "slug": "abm-pharma",
+ "name_en": "",
+ "name_ar": "اي بي إم فارما",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Approved supplement factory in 10th of Ramadan City, on NFSA's list of supplement factories that meet the authority's food-safety requirements. No official website found; listed from the roster.",
+ "one_line_ar": "مصنع مكملات غذائية معتمد في العاشر من رمضان، مُدرج في قائمة هيئة سلامة الغذاء للمصانع المستوفية لاشتراطاتها. لا يوجد موقع رسمي.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "10th of Ramadan City",
+ "city_ar": "العاشر من رمضان",
+ "founded": "",
+ "sector_en": "Dietary supplements",
+ "sector_ar": "المكملات الغذائية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "NFSA — approved supplement factories list (FF01), 1 Jan 2026 edition — row 50",
+   "label_ar": "NFSA — approved supplement factories list (FF01), 1 Jan 2026 edition — صف 50",
+   "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/FF01.pdf"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed from NFSA list FF01 (approved supplement factories, 1 Jan 2026 edition), row 50. No official website confirmed for this company; the record is the roster row only. Displayed name is the Arabic name as printed on the roster. | 24 Dec 2026: the English name field is empty on purpose. The source prints this name in Arabic only, so no English name is claimed here; the card shows the Arabic name in both languages until one is sourced. | 26 Dec 2026 (audit batch 2): city_en set from http://sharkia.gov.eg/English/Entities/Center/10thofRamadan/default.aspx — The roster row prints the place in Arabic (العاشر من رمضان); the English form is the place's official English name as printed by Sharkia Governorate. | 26 Dec 2026 (audit batch 2): one_line_en set from http://sharkia.gov.eg/English/Entities/Center/10thofRamadan/default.aspx — The roster row prints the place in Arabic (العاشر من رمضان); the English form is the place's official English name as printed by Sharkia Governorate.",
+ "_tier": "page-worth",
+ "_has_contact": false
 }
