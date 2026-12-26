@@ -7763,8 +7763,12 @@ function cvViewer(){
      it. The blue seal opens nothing. The seal is read from the company's own badge document, which
      only he writes, so a company cannot give it to itself. This is the same test as cvAccess() in
      firestore.rules. */
+  /* 26 Dec 2026, his badge spec, simplified by his word: two badges only, and the badge is the only
+     gate. Yellow sees everything including CVs, blue sees everything except CVs, and a company with no
+     badge gets nothing extra. The paid plan and the per-company grant no longer open CVs on their own -
+     there is no third state and no separate CV toggle. */
   var gold=mySealOk();
-  var mayRead=gold||(verified&&open&&!suspended);
+  var mayRead=gold;
   return {ok:admin||mayRead, plan:a.plan, company:a.company, admin:admin, badged:mayRead, verified:verified, suspended:suspended};
 }
 function showPlanLock(kind){
