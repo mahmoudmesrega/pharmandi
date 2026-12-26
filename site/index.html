@@ -3231,6 +3231,9 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           <p style="margin:0 0 4px;font-size:14px;color:var(--ink)"><span class="t-ar">أرسلنا إليك رابط تأكيد على </span><span class="t-en">We sent a confirmation link to </span><b id="cp-s2-mail" dir="ltr"></b></p>
           <p style="margin:8px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">افتح الرسالة واضغط على الرابط، ثم عد إلى هذه الصفحة وأكمل.</span><span class="t-en">Open it and press the link, then come back to this page and carry on.</span></p>
           <p style="margin:6px 0 0;font-size:12.4px;color:var(--ink-3)"><span class="t-ar">الرابط صالح لمدة ساعة. إن لم تصلك الرسالة فتفقّد مجلد الرسائل غير المرغوب فيها أو انتظر دقيقتين.</span><span class="t-en">The link is valid for an hour. If nothing arrives, check spam or give it a couple of minutes.</span></p>
+          <!-- 26 Dec 2026, his requirement: say plainly what the link does, because the old flow signed
+               the person in silently and nothing on the screen explained it. -->
+          <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الضغط على الرابط بيسجّل دخولك بحساب الشركة وبيكمّل الطلب، وبعدها يظهر الطلب عند إدارة فارماندي للمراجعة. مفيش كلمة سر في أي خطوة.</span><span class="t-en">Pressing the link signs you in to the company account and carries the claim on; after that the request waits for Pharmandi's review. There is no password at any step.</span></p>
           <p class="cp-msg" id="cp-s2-msg"></p>
           <!-- 18 Dec 2026: a claim is recorded only after the address is confirmed, and the counter it
                raises is refused for an unverified account. Saying so here, with the resend beside it,
@@ -3393,7 +3396,15 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       if(FREE.indexOf(d)>-1){ setMsg('cp-s1-msg',freeMsg(),'bad'); return; }
       if(!(window.BE&&BE.claimSendLink)){ setMsg('cp-s1-msg','لم يُربط الإرسال بعد. حاول مرة أخرى بعد قليل.','bad'); return; }
       var btn=this; btn.disabled=true; setMsg('cp-s1-msg','بنبعت الرسالة...','hint');
-      BE.claimSendLink({slug:slug,name:name,role:role,email:a,domainMatch:matches(d)})
+      var payload={slug:slug,name:name,role:role,email:a,domainMatch:matches(d),lang:(document.documentElement.getAttribute('lang')||'ar')};
+      var send=(window.BE&&BE.claimSendSignInLink)
+        ? BE.claimSendSignInLink(payload).catch(function(e){
+            var c=String((e&&(e.code||e.message))||'');
+            if(/operation-not-allowed|not-enabled|admin-restricted|unauthorized-continue-uri/i.test(c)) return BE.claimSendLink(payload);
+            throw e;
+          })
+        : BE.claimSendLink(payload);
+      send
         .then(function(){ btn.disabled=false; mail=a; $('cp-s2-mail').textContent=a;
           if(matches(d)) setMsg('cp-s2-msg','');
           else setMsg('cp-s2-msg','بريدك الإلكتروني ليس على نطاق الشركة المسجّل، فسيُحال طلبكم إلى مراجعة يدوية من فارماندي بعد تأكيد البريد.','hint');
@@ -3437,6 +3448,29 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           else { setMsg('cp-s2-msg','لم يتم التأكيد. حاول مرة أخرى.','bad'); }
         });
     });
+    /* 26 Dec 2026, his decision: the mailed link signs the person in when they click it. This runs once
+       on arrival, completes the sign-in, then writes the claim exactly as the confirm button does and
+       reads it back, so a claim is never reported as saved unless the document is there. */
+    (function(){
+      if(!(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink())) return;
+      var nm=''; try{ nm=($('cp-name')&&$('cp-name').value||'').trim(); }catch(e){}
+      BE.claimCompleteSignInLink(location.href).then(function(r){
+        setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
+          ? 'تم تسجيل دخولك من الرابط. بنسجّل الطلب دلوقتي...'
+          : 'You are signed in from the link. Saving the claim now...','hint');
+        return BE.claimConfirm({slug:slug,name:nm,email:(r&&r.email)||''});
+      }).then(function(res){
+        if(res&&res.verified){ setMsg('cp-s2-msg',''); toStep3(); return; }
+        setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
+          ? 'الرابط لم يؤكد البريد. اطلب رابطاً جديداً من الأسفل.'
+          : 'The link did not confirm the address. Ask for a new link below.','bad');
+      }).catch(function(e){
+        var c=String((e&&(e.code||e.message))||'');
+        setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
+          ? (c==='no-stored-email'?'افتح الرابط في المتصفح نفسه الذي طلبت منه.':'لم يكتمل تسجيل الدخول. جرّب الرابط مرة أخرى.')
+          : (c==='no-stored-email'?'Open the link in the same browser you asked from.':'The sign-in did not complete. Try the link again.'),'bad');
+      });
+    })();
     window.addEventListener('hashchange', route);
     /* 26 Dec 2026, his claim test: the line "the page you are claiming" showed a bare dash until this
        route ran, and it ran 700 ms after the load event - on a cold load of a two-megabyte page that is
@@ -10089,6 +10123,30 @@ async function pmBootFB(){
     /* 16 Dec 2026: the claim page's three calls, on Firebase's own sender. Nobody types a password:
        an account is made for the work address with a random one, and the mail Firebase sends is what
        proves the person can open that mailbox. Nothing here reports a claim the record did not take. */
+    /* 26 Dec 2026, his decision: the claim path stops making an account with a password nobody knows.
+       The mail now carries a sign-in link, so clicking it both proves the address and signs the person
+       in, and nothing is signed in until they choose to click. Nothing else in auth changes: password
+       sign-in and the ordinary sign-up are untouched, and this is used by the claim form only. */
+    claimSendSignInLink: async function(o){
+      var email=String((o&&o.email)||'').trim().toLowerCase();
+      if(!email) throw Object.assign(new Error('no-email'),{code:'no-email'});
+      var lang=String((o&&o.lang)||'ar').slice(0,2);
+      var slug=String((o&&o.slug)||'').slice(0,120);
+      var url='https://pharmandi.com/?lang='+encodeURIComponent(lang)+'#claim-'+encodeURIComponent(slug);
+      await au.sendSignInLinkToEmail(auth,email,{url:url,handleCodeInApp:true});
+      try{ localStorage.setItem('pmClaimEmail',email); localStorage.setItem('pmClaimSlug',slug); }catch(e){}
+      return {sent:true};
+    },
+    isClaimSignInLink: function(href){
+      try{ return au.isSignInWithEmailLink(auth,String(href||location.href)); }catch(e){ return false; }
+    },
+    claimCompleteSignInLink: async function(href){
+      var email=''; try{ email=String(localStorage.getItem('pmClaimEmail')||''); }catch(e){}
+      if(!email) throw Object.assign(new Error('no-stored-email'),{code:'no-stored-email'});
+      var r=await au.signInWithEmailLink(auth,email,String(href||location.href));
+      try{ localStorage.removeItem('pmClaimEmail'); }catch(e){}
+      return {uid:r.user.uid,email:String(r.user.email||'')};
+    },
     claimSendLink: async function(o){
       var email=String((o&&o.email)||'').trim().toLowerCase();
       if(!email) throw Object.assign(new Error('no-email'),{code:'no-email'});
