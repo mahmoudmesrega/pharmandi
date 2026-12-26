@@ -19,6 +19,13 @@
   var h=document.documentElement;
   h.lang=l; h.dir=(l==='ar')?'rtl':'ltr';
   if(l==='ar'){ h.className=(h.className?h.className+' ':'')+'ar'; }
+  /* 26 Dec 2026, his recording again: the home view's own class, hp-home, was added by a deferred script
+     when the document finished loading, and it is the class that lets the hero run edge to edge. Until it
+     arrived the hero sat inside the page's content column, so at 1920 it was 1360 wide and then jumped to
+     1920 - a 280px sideways move two and a half seconds after the page had painted. The class is decided
+     here now, with the same rule the page already used: the view named by the hash, home when there is none. */
+  var view=(location.hash||'#home').replace('#','').split('?')[0]||'home';
+  if(view==='home'||view==='top'||view===''){ h.className=(h.className?h.className+' ':'')+'hp-home'; }
   var want=(l==='ar')?['plex-arabic-400-arabic','plex-arabic-700-arabic']:['manrope-latin'];
   for(var i=0;i<want.length;i++){
     var pre=document.createElement('link');
