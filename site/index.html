@@ -3379,7 +3379,15 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
     }
     /* 16 Dec 2026: the mail carries a link, not a code. The page waits for the account's address to be
        confirmed, then moves on by itself. Nothing here pretends a code was sent. */
+    /* 26 Dec 2026, the worst failure this flow had: the "recorded" panel was reachable from a check of
+       the account's verified flag, with no document behind it. The panel is now gated on a write that
+       was read back. CLAIM_WRITTEN is set only by claimConfirm's success branch, and toStep3 refuses
+       to draw without it. */
+    var CLAIM_WRITTEN=false, CLAIM_WRITTEN_STATE='';
     function toStep3(){
+      if(!CLAIM_WRITTEN){ setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
+        ? 'لم يُسجَّل الطلب بعد. اضغط زر التأكيد ليُسجَّل.'
+        : 'The claim is not recorded yet. Press the confirm button so it is saved.','bad'); return; }
       var e=$('cp-s3-co'); if(e) e.innerHTML='<bdi dir="ltr">'+esc(shortName())+'</bdi>';
       var d=$('cp-open-dash'); if(d) d.setAttribute('href','#dash-'+slug);
       step(3);
@@ -3394,7 +3402,22 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
     function pollVerified(tries){
       if(!(window.BE&&BE.claimVerified)) return;
       BE.claimVerified().then(function(ok){
-        if(ok){ toStep3(); return; }
+        if(ok){
+          /* verified is not the same as recorded: the claim is written here, and read back, before the
+             panel is allowed to appear. */
+          return BE.claimConfirm({slug:slug,email:mail,name:($('cp-name')&&$('cp-name').value||'').trim()})
+            .then(function(r){
+              if(r&&r.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state||'pending'); toStep3(); return; }
+              setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
+                ? 'البريد متأكد، لكن الطلب لم يُسجَّل. اضغط زر التأكيد ليُسجَّل.'
+                : 'The address is confirmed, but the claim was not recorded. Press the confirm button so it is saved.','bad');
+            })
+            .catch(function(){
+              setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
+                ? 'تعذّر تسجيل الطلب. اضغط زر التأكيد ليُسجَّل.'
+                : 'The claim could not be recorded. Press the confirm button so it is saved.','bad');
+            });
+        }
         if(tries>0) setTimeout(function(){ pollVerified(tries-1); }, 4000);
       }).catch(function(){});
     }
@@ -3453,7 +3476,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       BE.claimConfirm({slug:slug,email:mail,name:($('cp-name').value||'').trim()})
         .then(function(r){
           btn.disabled=false; setMsg('cp-s2-msg','');
-          if(r&&r.verified){ toStep3(); return; }
+          if(r&&r.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(r.state||'pending'); toStep3(); return; }
           setMsg('cp-s2-msg','لم يتم تأكيد البريد الإلكتروني بعد. افتح الرسالة واضغط على الرابط، ثم اضغط هنا مرة أخرى.','bad');
         })
         .catch(function(err){
@@ -3479,7 +3502,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           : 'You are signed in from the link. Saving the claim now...','hint');
         return BE.claimConfirm({slug:slug,name:nm,email:(r&&r.email)||''});
       }).then(function(res){
-        if(res&&res.verified){ setMsg('cp-s2-msg',''); toStep3(); return; }
+        if(res&&res.verified){ CLAIM_WRITTEN=true; CLAIM_WRITTEN_STATE=String(res.state||'pending'); setMsg('cp-s2-msg',''); toStep3(); return; }
         setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
           ? 'الرابط لم يؤكد البريد. اطلب رابطاً جديداً من الأسفل.'
           : 'The link did not confirm the address. Ask for a new link below.','bad');

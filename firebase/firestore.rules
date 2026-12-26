@@ -875,7 +875,8 @@ service cloud.firestore {
     function okClaim(d) {
       /* 26 Dec 2026, security review: a claim row now says on its face that the address behind it was
          verified, so the admin queue can tell a proved claim from a guessed one. */
-      return (!('claimState' in d) || d.get('contactVerified', false) == true)
+      return (!('claimState' in d) || (d.get('contactVerified', false) == true
+              && d.get('claimCompany', '') is string && d.get('claimCompany', '').size() > 0))
         && claimShapeOk(d)
         && (!('claimCompany' in d) || !freeMailDomain())
         && (!('claimState' in d) || !freeMailDomain());
