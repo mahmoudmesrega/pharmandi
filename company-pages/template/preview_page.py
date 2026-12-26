@@ -43,9 +43,14 @@ def _title_name_key(s):
 def _page_title(rec):
     """The one place a company page's title is built, so the pattern is fixed once, not 160 times."""
     ar = (rec.get('name_ar') or '').strip()
-    en = (rec.get('name_en') or rec.get('slug') or '').strip()
-    if not ar or _title_name_key(ar) == _title_name_key(en):
-        return f"{en or ar} | Pharmandi"
+    en = (rec.get('name_en') or '').strip()
+    # 26 Dec 2026, the owner's rule: a missing name is shown as the other language has it, never as a
+    # Latin spelling we made up. The slug used to stand in for a missing English name here, which put
+    # "ايه بي جي فارما — abg-pharma" in the tab: the slug is our URL key, not the company's name.
+    if not ar:
+        return f"{en or rec.get('slug') or ''} | Pharmandi"
+    if not en or _title_name_key(ar) == _title_name_key(en):
+        return f"{ar} | Pharmandi"
     return f"{ar} — {en} | Pharmandi"
 
 

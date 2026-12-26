@@ -1,55 +1,55 @@
 {
-  "slug": "cure-pharma-egypt",
-  "name_en": "",
-  "name_ar": "كيور فارما للصناعات الدوائية",
-  "legal_en": "",
-  "legal_ar": "",
-  "one_line_en": "EDA-licensed drug plant in مدينة السادات, registered with NFSA to produce food supplements. No official website found; listed from the NFSA roster.",
-  "one_line_ar": "مصنع أدوية مرخّص من هيئة الدواء في مدينة السادات، ومسجّل لدى هيئة سلامة الغذاء لإنتاج مكملات غذائية. لا يوجد موقع رسمي.",
-  "lead_en": "",
-  "lead_ar": "",
-  "country_en": "Egypt",
-  "country_ar": "مصر",
-  "country_code": "EG",
-  "city_en": "مدينة السادات",
-  "city_ar": "مدينة السادات",
-  "founded": "",
-  "sector_en": "Pharmaceutical manufacturing",
-  "sector_ar": "تصنيع الأدوية",
-  "about_en": [],
-  "about_ar": [],
-  "facts": [],
-  "capability": {},
-  "products": [],
-  "products_text": "",
-  "photos": [],
-  "logo": "",
-  "logo_dark": false,
-  "hero": {},
-  "contact": {
-    "site": "",
-    "domain_hint": "",
-    "phone": [],
-    "email": [],
-    "address_en": "",
-    "address_ar": "",
-    "note_en": "",
-    "note_ar": ""
-  },
-  "sources": [
-    {
-      "label_en": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 22",
-      "label_ar": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — صف 22",
-      "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/7/L1.pdf"
-    }
-  ],
-  "roles": [
-    "manufacturer"
-  ],
-  "badge": null,
-  "claimed": false,
-  "public_data": true,
-  "batch_notes": "Listed from NFSA list FF02 (EDA-licensed drug plants registered to make food supplements, up to 20 Sep 2026), row 22. No official website confirmed; the record is the roster row only. Displayed name is the Arabic name as printed on the roster. | 24 Dec 2026: the English name field is empty on purpose. The source prints this name in Arabic only, so no English name is claimed here; the card shows the Arabic name in both languages until one is sourced.",
-  "_tier": "page-worth",
-  "_has_contact": false
+ "slug": "cure-pharma-egypt",
+ "name_en": "Pharma Cure Pharmaceutical Industries",
+ "name_ar": "كيور فارما للصناعات الدوائية",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "EDA-licensed drug plant in مدينة السادات, registered with NFSA to produce food supplements. No official website found; listed from the NFSA roster.",
+ "one_line_ar": "مصنع أدوية مرخّص من هيئة الدواء في مدينة السادات، ومسجّل لدى هيئة سلامة الغذاء لإنتاج مكملات غذائية. لا يوجد موقع رسمي.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Egypt",
+ "country_ar": "مصر",
+ "country_code": "EG",
+ "city_en": "مدينة السادات",
+ "city_ar": "مدينة السادات",
+ "founded": "",
+ "sector_en": "Pharmaceutical manufacturing",
+ "sector_ar": "تصنيع الأدوية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [],
+ "capability": {},
+ "products": [],
+ "products_text": "",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — row 22",
+   "label_ar": "NFSA — EDA-licensed drug plants registered to make food supplements, list to 20 Sep 2026 — صف 22",
+   "url": "https://nfsa.gov.eg/Images/App_PP/DeskTop/App_Web/1/MyWebMedia/PDF/7/L1.pdf"
+  }
+ ],
+ "roles": [
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Listed from NFSA list FF02 (EDA-licensed drug plants registered to make food supplements, up to 20 Sep 2026), row 22. No official website confirmed; the record is the roster row only. Displayed name is the Arabic name as printed on the roster. | 24 Dec 2026: the English name field is empty on purpose. The source prints this name in Arabic only, so no English name is claimed here; the card shows the Arabic name in both languages until one is sourced. | 26 Dec 2026: name_en set to \"Pharma Cure Pharmaceutical Industries\". The factory address on the company's own trade listing is \"مدينة السادات، المنطقة الصناعية الرابعة، قطعة رقم 40، محافظة المنوفية\" (https://www.pharmatop1.com/pharmacure/), and 140online lists it in English as \"Pharma Cure Pharmaceuticals El Sadat City - Menoufia\" (https://www.140online.com/company/En/C5468/Pharma%20Cure%20Pharmaceuticals). The pharmacy records print the Arabic/Latin pair \"فارما كيور للصناعات الدوائية | Pharma Cure Pharmaceutical Industries\" (https://greendol.com/company/...). The roster writes the same name in the other order, كيور فارما.",
+ "_tier": "page-worth",
+ "_has_contact": false
 }
