@@ -1,0 +1,1 @@
+!function(){var a=document.getElementById("hp-cvs-img");if(a){var e="",t=/[?&]lang=([a-z]{2})/.exec(location.search);if(t&&(e=t[1]),"ar"!==e&&"en"!==e)try{var r=localStorage.getItem("pm_lang");e=r?JSON.parse(r):"en"}catch(a){e="en"}"ar"!==e&&"en"!==e&&(e="en"),a.src=a.getAttribute("ar"===e?"data-src-ar":"data-src-en")}}();
