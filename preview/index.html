@@ -2083,7 +2083,7 @@ html.hp-home .skip-link{position:absolute}
   html.hdr-solid header.top .topbar,html.hp-home.hdr-fade header.top .topbar{height:56px;padding:0}
   html.hdr-solid header.top .wordmark .wm-mark,html.hp-home.hdr-fade header.top .wordmark .wm-mark{height:28px;width:auto}
   html.hdr-solid header.top .wordmark,html.hp-home.hdr-fade header.top .wordmark{font-size:1.12rem}
-  html.hdr-solid header.top #lang-dd .comp-dd-btn,html.hp-home.hdr-fade header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px}
+  html.hdr-solid header.top #lang-dd .comp-dd-btn,html.hp-home.hdr-fade header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
   html.hdr-solid header.top #signin-btn,html.hp-home.hdr-fade header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
   html.hdr-solid header.top .topbar,html.hp-home.hdr-fade header.top .topbar{padding:0}
   html.hdr-solid body{padding-top:56px}
@@ -2170,13 +2170,13 @@ html.hp-home .skip-link{position:absolute}
      inset by the same side margin as the page's content column (94%, max 1240px, centred), so the first
      card is whole on load and both ends keep breathing room, while the row still scrolls. The hero stays
      full-bleed; only this row is inset. padding-inline mirrors itself in Arabic. */
-  .hp-cards-scroll{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;padding:6px max(3vw,calc((100vw - 1240px)/2)) 16px;scrollbar-width:none;-ms-overflow-style:none}
+  .hp-cards-scroll{--cc-img:196px;display:flex;gap:20px;overflow-x:auto;scroll-behavior:smooth;padding:6px max(3vw,calc((100vw - 1240px)/2)) 16px;scrollbar-width:none;-ms-overflow-style:none}
   /* 25 Dec 2026, two variants for him to choose between, each on its own address, neither one hidden:
      ?row=a a fixed 32px gutter, ?row=b (the default) the row starting on the content column's own edge. */
   html.row-a .hp-cards-scroll{padding-inline:32px}
   .hp-cards-scroll::-webkit-scrollbar{display:none;width:0;height:0}
   .hp-cards-scroll:focus-visible{outline:2px solid #2c3190;outline-offset:4px}
-  .hp-cc{flex:0 0 224px;min-width:210px;background:#fff;border:1px solid #e4e9f3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(10,30,60,.07)}
+  .hp-cc{flex:0 0 295px;min-width:260px;background:#fff;border:1px solid #e4e9f3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 2px 12px rgba(10,30,60,.07)}
   /* 25 Dec 2026, his reference: the card photos are a mix of colour temperatures and he wants the row to
      read as one set - bright, high-key, cool white and pale blue, warm tones held back, one brightness and
      one contrast across every card. The grade is a filter on the photograph itself, so the file is never
@@ -2186,17 +2186,17 @@ html.hp-home .skip-link{position:absolute}
      brightness, navy kept as its one strong accent, wording untouched. */
   .hp-cc{position:relative}
   html.grade-1 .hp-cc img{filter:saturate(.45) brightness(1.15) contrast(.93)}
-  html.grade-1 .hp-cc::before{content:"";position:absolute;inset:0 0 auto 0;height:148px;background:rgba(216,234,250,.30);mix-blend-mode:screen;pointer-events:none;z-index:1}
+  html.grade-1 .hp-cc::before{content:"";position:absolute;inset:0 0 auto 0;height:var(--cc-img);background:rgba(216,234,250,.30);mix-blend-mode:screen;pointer-events:none;z-index:1}
   html.grade-1 .hp-cc[href="#cvs"] img{filter:saturate(.80) brightness(1.06) contrast(.97)}
   html.grade-1 .hp-cc[href="#cvs"]::before{background:rgba(226,238,252,.14)}
-  .hp-cc img{width:100%;height:148px;object-fit:cover;display:block}
+  .hp-cc img{width:100%;height:var(--cc-img);object-fit:cover;display:block}
   /* 25 Dec 2026: the CVs card is a designed graphic whose own wording sits at its right edge, and the
      card's 3:2 window was cutting it off. That one image is shown whole, centred, on white, so the
      section name it carries is readable; every photographic card still fills the window. */
   .hp-cc[href="#cvs"] img{object-fit:contain;background:#fff}
   .hp-cc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .hp-cc h3{font-size:17px;font-weight:700;color:#212263;margin:0}
-  .hp-cc p{font-size:13.5px;color:#66748e;margin:0;line-height:1.45}
+  .hp-cc h3{font-size:18px;font-weight:700;color:#212263;margin:0}
+  .hp-cc p{font-size:14px;color:#66748e;margin:0;line-height:1.45}
   /* 25 Dec 2026, his word: the arrow on each card was too small. Same arrow, drawn wider and heavier. */
   .hp-cc-go{margin-top:auto;color:#2c3190;display:block;line-height:0}
   .hp-cc-go svg{display:block;width:28px;height:12px}
@@ -2243,7 +2243,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
   <div class="wrap">
     <div class="topbar">
       <button class="burger" id="burger" aria-label="Menu">☰</button>
-      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <a class="wordmark has-mark" href="#top" aria-label="Pharmandi"><img class="wm-mark" src="mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
       <div class="searchbox">
         <input id="search" type="search" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" autocomplete="off" />
         <button class="btn" id="search-btn" data-i18n="search">Search</button>
