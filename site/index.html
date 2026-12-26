@@ -3497,8 +3497,26 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
          in. Both arrivals - the raw link, and the return - end in the same write and the same read-back,
          so neither can draw the recorded panel without the document. */
       var pmCarry=/(?:^|[?&])pmclaim=1(?:&|$)/.test(location.search);
+      var pmLinkNow=!!(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink());
+      if(!pmCarry&&!pmLinkNow) return;
+      /* 26 Dec 2026, his own test: this block runs while the document is still being parsed, and the
+         Firebase SDK it needs is imported after the load event - so on a cold arrival window.BE did not
+         exist yet, the claim was never attempted, and the person was left on step 2 being told the
+         sign-in did not complete. It waits for BE now, and says so plainly if it never arrives. */
+      var pmWaits=0;
+      (function waitBE(){
+        if(window.BE&&BE.claimConfirm) return pmRunArrival();
+        if(++pmWaits>100){
+          step(2);
+          setMsg('cp-s2-msg',(document.documentElement.getAttribute('lang')==='ar')
+            ? 'الصفحة لم تكتمل في التحميل. اضغط زر التأكيد ليُسجَّل الطلب.'
+            : 'The page did not finish loading. Press the confirm button so the claim is saved.','bad');
+          return;
+        }
+        setTimeout(waitBE,200);
+      })();
+      function pmRunArrival(){
       var pmByLink=!!(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink());
-      if(!pmByLink&&!pmCarry) return;
       /* 26 Dec 2026, security review: on a cold arrival the name field is empty, and an empty name must
          never be written over the card's own name. The card in the page carries the company name. */
       var nm=''; try{ nm=($('cp-name')&&$('cp-name').value||'').trim(); }catch(e){}
@@ -3521,6 +3539,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           ? (c==='not-signed-in'?'افتح رابط الرسالة أولاً في المتصفح ده، ثم ارجع للصفحة دي.':(c==='no-stored-email'?'افتح الرابط في المتصفح نفسه الذي طلبت منه.':'لم يكتمل تسجيل الدخول. جرّب الرابط مرة أخرى.'))
           : (c==='not-signed-in'?'Open the link from the email first in this browser, then come back to this page.':(c==='no-stored-email'?'Open the link in the same browser you asked from.':'The sign-in did not complete. Try the link again.')),'bad');
       });
+      }
     })();
     window.addEventListener('hashchange', route);
     /* 26 Dec 2026, his claim test: the line "the page you are claiming" showed a bare dash until this
@@ -8843,6 +8862,25 @@ async function kindSaveCompany(){
   var d=document.getElementById('kind-dlg'); if(d&&d.open) d.close();
   if(typeof pmSay==='function') pmSay(t('su_co_created'));
 }
+/* 26 Dec 2026, his own test: a person who arrives from a claim link is claiming a company page that
+   already exists. They are a company account without being asked, and they are never shown the
+   card-creation step - the claim is the whole of their business on this page. The ordinary sign-up
+   keeps the question exactly as it was. */
+function pmClaimArrival(){
+  try{
+    if(/(?:^|[?&])pmclaim=1(?:&|$)/.test(location.search)) return true;
+    if(window.BE&&BE.isClaimSignInLink&&BE.isClaimSignInLink()) return true;
+  }catch(e){}
+  return false;
+}
+function pmClaimCompanyName(){
+  try{
+    var m=/#claim-([^&?\/]+)/.exec(location.hash||'');
+    if(!m) return '';
+    var el=document.querySelector('.claim[data-claim="'+m[1].replace(/"/g,'')+'"]');
+    return el?String(el.getAttribute('data-co')||'').trim():'';
+  }catch(e){ return ''; }
+}
 async function maybeAskKind(){
   if(KIND_BUSY) return;
   /* Owner 13 Dec 2026: the owner never sees this question on his own site. ownerMode is already
@@ -8850,6 +8888,13 @@ async function maybeAskKind(){
   if(isOwner()) return;
   var uid=(window.BE&&BE.uid)?BE.uid():'';
   if(!uid) return;
+  if(pmClaimArrival()){
+    KIND_BUSY=true;
+    try{ await BE.ensureAccount(uid,pmClaimCompanyName()); }
+    catch(e){ pmWarn('creating the account row for a claim',e); }
+    finally{ KIND_BUSY=false; }
+    return;
+  }
   KIND_BUSY=true;
   try{
     var has=true;
