@@ -3203,7 +3203,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
       <div class="hd"><span class="n">1</span><span class="t-ar">أكد أنك من الشركة</span><span class="t-en">Confirm you are from the company</span></div>
       <div class="cp-body">
         <div>
-          <div class="cp-ro"><span class="t-ar">الصفحة التي تطلب ملكيتها: </span><span class="t-en">The page you are claiming: </span><b id="cp-ro-line">—</b></div>
+          <div class="cp-ro" style="display:none"><span class="t-ar">الصفحة التي تطلب ملكيتها: </span><span class="t-en">The page you are claiming: </span><b id="cp-ro-line">—</b></div>
           <div class="fld"><label for="cp-name"><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label><input id="cp-name" type="text" autocomplete="name" /></div>
           <div class="fld"><label for="cp-role"><span class="t-ar">وظيفتك في الشركة</span><span class="t-en">Your role at the company</span></label><input id="cp-role" type="text" /></div>
           <div class="fld"><label for="cp-mail"><span class="t-ar">بريد العمل</span><span class="t-en">Work email</span></label><input id="cp-mail" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
@@ -3438,6 +3438,11 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
         });
     });
     window.addEventListener('hashchange', route);
+    /* 26 Dec 2026, his claim test: the line "the page you are claiming" showed a bare dash until this
+       route ran, and it ran 700 ms after the load event - on a cold load of a two-megabyte page that is
+       seconds of a dash. It runs as soon as the document is parsed now, and the delayed call stays as a
+       safety net for a hash that arrives late. */
+    document.addEventListener('DOMContentLoaded', route);
     window.addEventListener('load', function(){ setTimeout(route, 700); });
     window.pmClaimStep=step;
   })();
