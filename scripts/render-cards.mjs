@@ -106,6 +106,15 @@ export function renderCards(root) {
     if (lineAr) {
       if (hasAr) out = out.replace(/(<p class="t-ar"[^>]*>)[\s\S]*?(<\/p>)/, '$1' + esc(lineAr) + '$2');
     }
+    /* 26 Dec 2026, the deep audit's source-label finding: a record with no description left the card's
+       committed paragraph in place, and every one of those paragraphs carried the same attribution -
+       "listed from the NFSA roster", Egypt's food-safety list - so 326 companies in Algeria, Morocco,
+       the Gulf and India were credited to a list they are not on. A card now carries its record's line
+       or no line at all; the build never leaves text behind that the record does not hold. */
+    if (!lineEn && !lineAr) {
+      out = out.replace(/<p class="t-ar"[^>]*>[\s\S]*?<\/p>/g, '');
+      out = out.replace(/<p class="t-en"[^>]*>[\s\S]*?<\/p>/g, '');
+    }
 
     // the country and city chip
     const countryAr = (rec.country_ar || '').trim(), countryEn = (rec.country_en || '').trim();
