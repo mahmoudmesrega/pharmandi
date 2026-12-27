@@ -1892,6 +1892,8 @@ html[lang="en"] #co-static .t-ar{display:none}
   #claimpage .cp-msg.bad{color:#b3261e}
   #claimpage .cp-msg.hint{color:var(--ink-3)}
   #claimpage .cp-acts{margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #claimpage #cp-send:disabled{opacity:.45;cursor:not-allowed}
+  #claimpage #cp-need{font-size:12.8px;margin:8px 0 0;color:var(--ink-3);min-height:17px}
   #claimpage .codeboxes{display:flex;gap:10px;direction:ltr;margin:16px 0 8px}
   #claimpage .codeboxes input{width:52px;height:56px;text-align:center;font-size:22px;font-weight:700;border:1px solid #dbe1ee;border-radius:10px}
   #claimpage .done-ic{width:52px;height:52px;border-radius:50%;background:#e8f7ee;color:#1a7f52;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 0 12px}
@@ -3227,6 +3229,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
             <p class="mini" id="cp-mail-note"><span class="t-ar">بريد العمل يُسجَّل للمراجعة وللتواصل معك، ولا نرسل إليه رابط تأكيد ولا نعتبره مؤكدًا.</span><span class="t-en">Your work address is recorded for review and for reaching you. No confirmation link is sent to it, and it is not treated as confirmed.</span></p>
           </div>
           <p class="mini" id="cp-who"><span class="t-ar">سجّل الدخول بجوجل لتُرسل الطلب.</span><span class="t-en">Sign in with Google to send the claim.</span></p>
+          <p id="cp-need"></p>
           <p class="cp-msg" id="cp-s1-msg"></p>
           <div class="cp-acts">
             <button type="button" class="btn ghost" id="cp-google"><span class="t-ar">المتابعة بجوجل</span><span class="t-en">Continue with Google</span></button>
@@ -3325,6 +3328,19 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       if(w) w.textContent = signedEmail
         ? T2('Signed in as '+signedEmail,'مسجّل الدخول بصفة '+signedEmail)
         : T2('Sign in with Google to send the claim.','سجّل الدخول بجوجل لتُرسل الطلب.');
+      /* the button must never look pressable while it is not: say what is still missing */
+      var need=$('cp-need'), mail=(($('cp-mail')&&$('cp-mail').value||'').trim().toLowerCase());
+      if(need){
+        var why='';
+        if(!signedEmail) why='';
+        else if(!($('cp-name')&&$('cp-name').value.trim())) why=T2('Add your name to send the claim.','أضف اسمك لإرسال الطلب.');
+        else if(!($('cp-role')&&$('cp-role').value.trim())) why=T2('Add your role at the company.','أضف وظيفتك في الشركة.');
+        else if(!mail) why=T2('Add your work email.','أضف بريد العمل.');
+        else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) why=T2('That work email does not look complete.','بريد العمل غير مكتمل.');
+        else if(FREE.indexOf(domainOf(mail))>=0) why=T2('A free mailbox such as Gmail or Yahoo is not accepted. Use your work address.','لا نقبل بريدًا مجانيًا مثل Gmail أو Yahoo. استخدم بريد العمل.');
+        else if(!knownSlug) why=T2('This company is not on Pharmandi.','هذه الشركة غير موجودة على فارماندي.');
+        need.textContent=why;
+      }
     }
     function resolveSlug(){
       var q='';
