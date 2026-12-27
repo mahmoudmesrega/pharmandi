@@ -1536,6 +1536,17 @@ nav.main a{white-space:nowrap}
   .prod-panel .prod-side{position:static;border:0;border-radius:0;padding:0 14px 14px;background:transparent}
 }
 
+  /* 27 Dec 2026, his laptop: the row was a sideways scroller, so eight 295px cards ran off the right
+     edge of a 1440px window with no right margin - the page's own column is 1240px, centred. On a
+     laptop the row is a centred four-column grid inside that column now: two rows of four, nothing
+     cut, no arrows. The scroller stays only between 521 and 1099, where eight cards genuinely cannot
+     fit and the sideways swipe is the honest control. */
+  @media (min-width:1100px){
+    .hp-cards-row .hp-cards-in .hp-cards-scroll{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+      overflow:visible;max-width:1240px;margin:0 auto;padding:6px 0 16px}
+    .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc{flex:none;min-width:0;width:auto}
+    .hp-cards-row .hp-cards-in > *:not(.hp-cards-scroll){display:none}
+  }
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}

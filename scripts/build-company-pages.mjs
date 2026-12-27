@@ -19,6 +19,11 @@ const BRIGHT_RULE = (b) => !!b && (b.mean > 0.90 || b.white > 0.95);
    everything else on white. Measured with scripts/logo-surface.mjs, read here, so no page is labelled by
    hand. */
 const SURFACE_PATH = new URL('../company-pages/assets-logo-surface.json', import.meta.url).pathname;
+/* 27 Dec 2026: four country codes (tw, si, id, sk) have no file in site/flags, so ten company pages
+   carried a broken image and a 404 each. A page only keeps a flag that exists. */
+const FLAG_DIR = new URL('../site/flags/', import.meta.url).pathname;
+const flagExists = (cc) => existsSync(FLAG_DIR + String(cc).toLowerCase() + '.svg');
+const stripMissingFlags = (html) => html.replace(/<img[^>]*src="\/flags\/([A-Za-z]{2})\.svg"[^>]*>/g, (m, cc) => (flagExists(cc) ? m : ''));
 const LOGO_SURFACE = existsSync(SURFACE_PATH) ? JSON.parse(readFileSync(SURFACE_PATH, 'utf8')) : {};
 
 // The card record is the page record. The only thing added here is where the page finds its pictures:
@@ -166,6 +171,7 @@ export async function buildCompanyPages(root, outDir) {
       const left = html.match(/assets\/[a-z0-9./_-]*/gi).slice(0, 3);
       throw new Error('company page ' + row.slug + ' still points at preview assets: ' + left.join(', '));
     }
+    html = stripMissingFlags(html);
     writeFileSync(join(outDir, row.slug + '.html'), html);
   }
   rmSync(work, { recursive: true, force: true });
