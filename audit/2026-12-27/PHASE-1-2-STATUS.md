@@ -829,6 +829,82 @@ The test matrix now encodes his rule with the seal as a dimension: gold opens on
 seal refuses premium, plus, basic-with-a-grant and free; a suspended gold seal refuses. **167 tests pass, 0
 fail.**
 
+## Phase Nine: security and repository hygiene (27 Dec, 23:46)
+
+### AUD-18 - the exposure inventory, for his decision. Nothing changed.
+
+Read-only, through the GitHub API and the local tree. No pull request, branch, history or visibility was
+touched.
+
+**The repository.** `mahmoudmesrega/pharmandi` is **public**. 0 forks, 0 watchers, 100 branches, 64 pull
+requests (all but one closed; #65 is open), default branch `main`, created 2026-11-28, history pack ~56 MB,
+12 open issues.
+
+**What is exposed in it, by type and count - no personal data printed here or in the report:**
+
+| Type | Count | Where |
+|---|---|---|
+| Company records carrying an email address | 107 (71 generic mailboxes such as info@, 38 named mailboxes) | `company-pages/records/*.json`, and the served company pages built from them |
+| Company records carrying a phone number | 185 | same |
+| Company records carrying a website | 251 | same |
+
+These are company contact details gathered from official sites and public rosters - the directory's own data,
+not private customer data. There is no CV, no applicant record and no private document in the repository: CVs
+live in Firestore and R2, and the CV directory is a client of them, not a copy of them.
+
+**Credential exposure: none found.** No private key, token, password or service-account JSON is committed; the
+workflows reference a `service_account` secret by name only. One thing to check rather than assume: the Firebase
+**web** API key is committed in six files (it is a public client key by design, and is only safe if it carries
+HTTP-referrer and API restrictions in Google Cloud). Verifying those restrictions is a console check for him.
+
+**Impact if the repository is made private:** forks and clones keep working with their existing copies; the
+GitHub Pages site served from it is the deployment path and would need checking before the switch; open PR #65
+would stay but its CI may lose its token; nothing on the live site changes by itself.
+
+**The two options, with consequences:**
+
+* **A - make the repository private.** Immediate: new exposure stops, the 38 named mailboxes stop being
+  crawlable from GitHub. Existing clones, forks (there are none) and the history keep the data. Cost: if Pages
+  is served from this repository, the site's publishing path must be re-pointed first, and any CI that assumes a
+  public repository needs a token. It also removes the public record of the work.
+* **B - remove the data from the refs and rewrite history under an approved plan.** Removes the data from the
+  default branch and the reachable history, and needs a coordinated force-push across 100 branches and 64 pull
+  requests - the highest-risk operation in this programme, with a full bundle backup and a rollback rehearsal
+  before it starts. Forks and clones keep whatever they already have, so it is only complete if the repository
+  is also made private (or the data is rotated/removed at source).
+
+Recommendation, stated as a recommendation and not a decision: **A first** (it is reversible and immediate),
+and B only if he wants the history clean as well - with the caveat that B without A does not remove anything
+from copies that already exist.
+
+### AUD-16 - DMARC: the current state and a staged plan. No DNS change made.
+
+Measured over DNS-over-HTTPS today:
+
+* **SPF:** `v=spf1 include:_spf.mx.cloudflare.net ~all` - present, one include, soft fail.
+* **MX:** three Cloudflare routes (`route1/2/3.mx.cloudflare.net`) - mail is received through Cloudflare Email
+  Routing.
+* **DMARC:** `_dmarc.pharmandi.com` returns **no record** (NXDOMAIN). That is the finding, confirmed.
+* **DKIM:** selectors are not enumerable from outside; Cloudflare Email Routing's DKIM must be confirmed in the
+  dashboard before any policy is enforced, or a `quarantine`/`reject` policy could discard legitimate mail.
+
+The staged plan, each stage needing his approval before it happens:
+
+1. **Inventory the senders.** Every legitimate sender of `@pharmandi.com` mail: Cloudflare Email Routing
+   forwarding, any mailbox he sends from, any transactional sender. The site publishes `pharmandi9@gmail.com`
+   as its contact address, which is a Gmail address and not a sender from this domain - so it does not affect
+   DMARC, but it should be named in the inventory so nobody assumes it does.
+2. **Confirm DKIM.** Enable/verify Cloudflare's DKIM for the domain and record the selector. Without it, SPF
+   alone gives no alignment guarantee.
+3. **Publish `p=none` with a reporting address** (`rua=`), and collect aggregate reports for two to four weeks.
+   Nothing is blocked at this stage; it only measures.
+4. **Review the reports** and fix every legitimate source that fails alignment.
+5. **Move to `p=quarantine` with a small percentage**, then to full quarantine, then to `p=reject`, each step
+   after a clean reporting period.
+6. **Keep SPF aligned** with whatever the final policy says, and re-check after any sender change.
+
+Nothing in that plan is a change I can make: DNS is his, and a wrong DMARC policy silently drops his mail.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
