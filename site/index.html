@@ -2139,6 +2139,16 @@ html.hp-home .skip-link{position:absolute}
   html header.top .wrap{margin-top:12px;padding:7px 10px;gap:8px;border-radius:999px}
   html header.top .topbar{flex-wrap:nowrap;gap:8px}
   html header.top nav.main{display:none}
+  /* 27 Dec 2026, found on his phone: this band hid the menu with a heavier selector than the
+     older rule that shows it when opened, so the burger added its class and nothing appeared -
+     every section was unreachable at phone width, Admin among them. The tablet band already
+     carries its own open rule; this is the same one for the phone, with the drawer it needs. */
+  html header.top .wrap{position:relative}
+  html header.top nav.main.open{display:flex;position:absolute;top:100%;inset-inline:0;flex-direction:column;
+    gap:2px;padding:12px 16px 16px;background:#2c3190;border-bottom:1px solid rgba(255,255,255,.18);
+    max-height:calc(100vh - 64px);overflow-y:auto;box-shadow:0 14px 28px rgba(6,14,36,.3)}
+  html header.top nav.main.open a{color:#fff;padding:12px 10px;font-size:.95rem}
+  html header.top nav.main.open a:hover,html header.top nav.main.open a.cur{background:rgba(255,255,255,.14);color:#fff}
   html header.top .wordmark{order:1;font-size:1.12rem;margin-inline-end:auto}
   html header.top .wordmark .wm-mark{height:28px}
   html header.top .top-actions{order:2;gap:6px;flex:0 0 auto}
@@ -9437,8 +9447,13 @@ document.addEventListener('click',function(e){
     var id=ap.getAttribute('data-claim-approve');
     if(!window.confirm(pick(0,'Approve this claim? The page and the yellow badge go to this account.','اعتماد الطلب؟ الصفحة والبادج الأصفر هيتمنحوا للحساب ده.'))) return;
     ap.disabled=true;
-    BE.claimApprove(id).then(function(){ renderAdminInbox(); if(BE.loadVerified) return BE.loadVerified(); })
-      .catch(function(err){ ap.disabled=false; pmWarn('approving a claim',err); });
+    BE.claimApprove(id).then(function(){
+      renderAdminInbox(); if(BE.loadVerified) return BE.loadVerified();
+      try{ pmSay(pick(0,'Approved. The yellow badge is on the company page.','تم الاعتماد. البادج الأصفر بقى على صفحة الشركة.')); }catch(e){}
+    }).catch(function(err){
+      ap.disabled=false;
+      pmSayErr('approving a claim',err,'الاعتماد ما تمّش. الطلب لسه قيد الانتظار.','The approval did not go through. The claim is still waiting.');
+    });
     return;
   }
   var rj=e.target.closest&&e.target.closest('[data-claim-reject]');
@@ -9446,8 +9461,13 @@ document.addEventListener('click',function(e){
     var id2=rj.getAttribute('data-claim-reject');
     if(!window.confirm(pick(0,'Reject this claim? Nothing on the company changes.','رفض الطلب؟ مفيش حاجة في الشركة هتتغير.'))) return;
     rj.disabled=true;
-    BE.claimReject(id2).then(function(){ renderAdminInbox(); })
-      .catch(function(err){ rj.disabled=false; pmWarn('rejecting a claim',err); });
+    BE.claimReject(id2).then(function(){
+      renderAdminInbox();
+      try{ pmSay(pick(0,'Rejected. Nothing on the company changed.','تم الرفض. مفيش حاجة في الشركة اتغيرت.')); }catch(e){}
+    }).catch(function(err){
+      rj.disabled=false;
+      pmSayErr('rejecting a claim',err,'الرفض ما تمّش. الطلب لسه قيد الانتظار.','The rejection did not go through. The claim is still waiting.');
+    });
     return;
   }
 });
@@ -10334,7 +10354,11 @@ async function pmBootFB(){
       b.set(fs.doc(db,'companyClaims',String(id)),{status:'approved',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
       b.set(fs.doc(db,'companies',slug),{name:String(c.companyName||slug),approvedAt:Date.now(),badge:'yellow'},{merge:true});
       b.set(fs.doc(db,'companyOwners',slug),{approvedUid:uid,approvedAt:Date.now(),approvedBy:me},{merge:true});
-      b.set(fs.doc(db,'companyCards',uid),{claimState:'approved'},{merge:true});
+      /* 27 Dec 2026, found on the live approval: a fourth write put claimState on companyCards/<uid>,
+         and the deployed card rule lets only the card's own account write that document, so the
+         admin's write was refused and the whole batch - claim, company, owner binding - rolled back
+         with it. Nothing on the site reads claimState: the yellow badge is companies/<slug>.badge,
+         which this batch already writes. The write is gone. */
       await b.commit();
       var back=await fs.getDoc(fs.doc(db,'companyClaims',String(id)));
       if(!back.exists()||String((back.data()||{}).status)!=='approved') throw Object.assign(new Error('not-approved'),{code:'not-approved'});
