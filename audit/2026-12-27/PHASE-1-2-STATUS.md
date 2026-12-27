@@ -447,9 +447,24 @@ before and after:
     source we can verify."
   * description: "There is no published description for this company yet, and we do not write one ourselves."
 
-Arabic written for those two states, listed line by line for his read (he checks every Arabic line I write):
-* «مفيش بيانات تواصل مؤكدة للشركة دي عندنا لحد الآن. مش بنضيف بيانات تواصل غير من مصدر رسمي نتأكد منه.»
-* «مفيش وصف للشركة منشور عندنا لحد الآن، ومش بنكتب وصف من عندنا.»
+Arabic written for those two states, in Modern Standard Arabic per his 18 Dec rule ("خلى اللغة العربية فصحى مش
+عامية"), listed line by line for his read:
+* «لا تتوفر لدينا بيانات تواصل مؤكدة لهذه الشركة حتى الآن. لا نضيف بيانات التواصل إلا من مصدر رسمي نتحقق منه.»
+* «لا يوجد وصف منشور لهذه الشركة حتى الآن، ولا نكتب وصفًا من عندنا.»
+
+**Sweep of every Arabic line this programme wrote** (27 Dec, 22:38). The first draft of those two lines was in
+Egyptian dialect - مفيش, مش بنضيف, لحد الآن - which is exactly the register his rule removed. All new Arabic in
+Phases One to Six was checked in one pass and corrected to فصحى:
+* the contact empty state, as above;
+* the description empty state, as above;
+* the CV delete message: «لا توجد سيرة ذاتية على حسابك.» (was «مفيش سيرة ذاتية على حسابك.»);
+* the verification banner (Phase Five): «أكّد بريدك الإلكتروني. تستطيع إعادة إرسال رابط التأكيد من هنا.»
+  and «أعد إرسال الرابط»;
+* the resend rate-limit message: «طلبات كثيرة الآن. انتظر بضع دقائق ثم حاول مرة أخرى.» (was dialect).
+
+One dialect line remains that is **not mine** and that I have not touched, because his own copy is his to
+change: line 3547 of `site/index.html`, «الصفحة لسه بتحمّل. استنى لحظة واضغط تاني.» - it breaks the same 18 Dec
+rule and is recorded here for him to decide.
 
 Both are in `company-pages/template/build.py` (`contact()` and `about()`), applied only where the section has
 nothing to show, so a page with real data is untouched.
