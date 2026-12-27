@@ -2157,7 +2157,11 @@ html.hp-home .skip-link{position:absolute}
     .hp-cards-row .hp-cards-in .hp-cards-scroll{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:6px 16px 16px;--cc-img:104px}
     .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc{flex:none;min-width:0;width:auto;border-radius:14px}
     .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc h3{font-size:14.5px;line-height:1.25;margin:8px 10px 2px}
-    .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc p{font-size:12px;line-height:1.4;margin:0 10px 10px}
+    .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc p{font-size:12px;line-height:1.4;margin:0 10px 8px}
+    /* the scroller's own left/right buttons mean nothing once the row is a grid */
+    .hp-cards-row .hp-cards-in > *:not(.hp-cards-scroll){display:none}
+    .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc{padding-bottom:6px}
+    .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc > :last-child{margin-bottom:0}
   }
   html header.top .wordmark{order:1;font-size:1.12rem;margin-inline-end:auto}
   html header.top .wordmark .wm-mark{height:28px}
