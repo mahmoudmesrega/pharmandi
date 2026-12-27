@@ -8348,8 +8348,18 @@ function openCvForm(){
   }
   cvDlg.showModal();
 }
+/* NEW-07: one door to the CV form. Signed out asks for sign-in; a signed-in person with no accounts row is
+   asked the company-or-personal question here, at the tile, and the form opens the moment it is answered. */
+function cvEntry(){
+  if(!(window.BE && BE.uid && BE.uid()) || !ACCT){ openSignin('signin'); return; }
+  if(!BE.acctExists){ openCvForm(); return; }
+  BE.acctExists(BE.uid()).then(function(has){
+    if(has){ openCvForm(); return; }
+    kindAsk(openCvForm);
+  },function(){ openCvForm(); });
+}
 function cvInit(){
-  var o=document.getElementById('cv-open'); if(o) o.addEventListener('click', function(){ if(!ACCT){ openSignin('signin'); return; } openCvForm(); });
+  var o=document.getElementById('cv-open'); if(o) o.addEventListener('click', cvEntry);
   var map={'cv-f-gov':'gov','cv-f-qual':'qual','cv-f-exp':'exp','cv-f-role':'role'};
   for(var id in map){ (function(k){ var s=document.getElementById(id); if(!s) return; s.addEventListener('change', function(){
     cvF[k]=this.value;
@@ -8886,6 +8896,23 @@ Object.assign(I18N.ar,{kind_h:'من أنت؟',kind_p:'يحدد هذا ما يس�
    name plus its card. No new field and no rules change. */
 var KIND_BUSY=false;
 function kindMsg(k,ok){ var d=document.getElementById('kind-done'); if(!d) return; d.style.display='block'; d.textContent=t(k); d.style.color=ok?'':'#b42318'; }
+/* NEW-07: ask the question at the moment the person takes the action that needs an answer, then run what
+   they were doing. No dialog on load, nothing covering a page they only came to read. */
+var KIND_PENDING=false, KIND_AFTER=null;
+function kindAfter(){
+  var f=KIND_AFTER; KIND_AFTER=null;
+  if(typeof f==='function'){ try{ f(); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('after the kind question',e&&e.message); } }
+}
+function kindAsk(then){
+  KIND_AFTER=typeof then==='function'?then:null;
+  var uid=(window.BE&&BE.uid)?BE.uid():'';
+  if(!uid){ openSignin('signin'); return; }
+  if(!BE.acctExists){ openKindDlg(); return; }
+  BE.acctExists(uid).then(function(has){
+    if(has){ KIND_PENDING=false; kindAfter(); return; }
+    openKindDlg();
+  },function(){ kindAfter(); });
+}
 function openKindDlg(){
   var d=document.getElementById('kind-dlg'); if(!d) return;
   var s1=document.getElementById('kind-step1'), s2=document.getElementById('kind-step2');
@@ -8899,7 +8926,9 @@ async function kindPick(v){
   var d=document.getElementById('kind-dlg');
   if(v==='individual'){
     try{ await BE.ensureAccount(uid,''); }catch(e){ pmWarn('creating the account row',e); }
+    KIND_PENDING=false;
     if(d&&d.open) d.close();
+    kindAfter();
     return;
   }
   var s1=document.getElementById('kind-step1'), s2=document.getElementById('kind-step2');
@@ -8923,7 +8952,9 @@ async function kindSaveCompany(){
   try{ await BE.cardFromSignup(uid,{name:name,siteUrl:site,logoUrl:logoUrl}); }
   catch(e){ if(b) b.disabled=false; kindMsg('su_co_card_fail',false); return; }
   var d=document.getElementById('kind-dlg'); if(d&&d.open) d.close();
+  KIND_PENDING=false;
   if(typeof pmSay==='function') pmSay(t('su_co_created'));
+  kindAfter();
 }
 /* 26 Dec 2026, his own test: a person who arrives from a claim link is claiming a company page that
    already exists. They are a company account without being asked, and they are never shown the
@@ -8967,15 +8998,13 @@ async function maybeAskKind(){
   try{
     var has=true;
     try{ has=await BE.acctExists(uid); }catch(e){ has=true; }
-    if(has) return;
-    // one dialog at a time: after a sign-up the "verify your email" dialog is already open, so wait
-    // for it to close and ask then, rather than stacking two dialogs on top of each other.
-    var open=Array.prototype.slice.call(document.querySelectorAll('dialog[open]')).filter(function(d){ return d.id!=='kind-dlg'; });
-    if(open.length){
-      open[0].addEventListener('close',function(){ setTimeout(function(){ if(typeof maybeAskKind==='function') maybeAskKind(); },300); },{once:true});
-      return;
-    }
-    openKindDlg();
+    if(has){ KIND_PENDING=false; return; }
+    /* NEW-07 symptom (27 Dec 2026): this used to open the question here, at the end of the auth chain on
+       every load. showModal() makes the rest of the page inert, so a person arriving on the CV page found
+       the tile unclickable and the question covering what they came for, on every visit, until they
+       answered it. The question is now asked when the person acts - kindAsk() - and the action they were
+       taking carries on as soon as it is answered. */
+    KIND_PENDING=true;
   } finally { KIND_BUSY=false; }
 }
 document.getElementById('kind-co').addEventListener('click',function(){ kindPick('company'); });
@@ -10342,6 +10371,16 @@ async function pmBootFB(){
       var d=await fs.getDoc(fs.doc(db,'users',uid));
       if(d.exists()) return {created:false};
       await fs.setDoc(fs.doc(db,'users',uid),{name:name||'',email:String(email||'').toLowerCase(),phone:'',company:'',created:Date.now()});
+      /* NEW-07 cause (27 Dec 2026): sign-up wrote the users profile and never the accounts row, and the
+         accounts row is the marker the site reads to know whether a person has been asked the
+         company-or-personal question. So every account that never answered it had no row, the question
+         came back on every load, and it covered the page it landed on. The row is written here, in the
+         shape the rules allow a person to write for themselves (free, unverified, empty company, int
+         created), so an account has one from the moment it is signed in. */
+      try{
+        var a=await fs.getDoc(fs.doc(db,'accounts',uid));
+        if(!a.exists()) await fs.setDoc(fs.doc(db,'accounts',uid),{plan:'free',verified:false,company:'',created:Date.now()});
+      }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('accounts row after sign-up failed; the question will ask at the next action',e&&e.code); }
       return {created:true};
     },
     signUp:async function(name,email,pw){
@@ -11431,7 +11470,7 @@ function ddRender(){ ddSrc();
   paint(); ddRender();
 })();
 </script>
-<script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
+<script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); cvEntry(); });</script>
 <script>
 /* Preview (10 Dec 2026): the HR Emails tile opens the manufacturer directory on this page, in place.
    No route change, no navigation, and the Companies section is never involved. */

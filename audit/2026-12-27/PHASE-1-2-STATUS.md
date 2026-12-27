@@ -364,6 +364,52 @@ arrived on. Not built yet - it changes the path a new account takes on first use
 Production was restored after both runs: the QA candidate's account row is back with its original fields and
 `created` stamp, `cvs` and `cvs_private` are empty, `cv_stats` untouched.
 
+### NEW-07: why the row is missing, and both halves fixed (27 Dec, 22:27)
+
+**The cause, in the code.** Sign-up writes a `users/{uid}` profile and never an `accounts/{uid}` row:
+`BE.signUpFinish` calls `ensureProfile`, which writes `users/{uid}` only, and the accounts row is written by
+exactly two paths - the "Which one are you?" question (`ensureAccount`) and a claim arrival. So the row exists
+only for accounts that answered the question or arrived from a claim, and for everyone else `acctExists(uid)`
+is false on every load, which is what `maybeAskKind` reads. `showModal()` makes the rest of the page inert, so
+the question covered the page each time and the CV tile could not be pressed.
+
+**Which accounts are in that state, and how I checked.** Enumerated all 11 Auth users from the Identity
+Toolkit and compared them with every `accounts` and `users` document:
+
+| Auth user | email | accounts row | users profile |
+|---|---|---|---|
+| MLlJJfXLyrdSn54SDRjvb3ywRa93 | pharmandi9@gmail.com (the owner) | **no** | yes |
+| eEkCktj04MWbLD7TDfdViq1xBb43 | rehabead66@gmail.com | **no** | **no** |
+| bDXtZAjh07QjzqS4wU2w1wRY2nI2 | nassarsara532@gmail.com | **no** | **no** |
+| ordpk0IwlOSR5k8HnsTHSP32lks2 | mahmoudmesreaga@gmail.com | **no** | **no** |
+| 8x3bDQg8xGeqW9h6mWwyqsMzh6l1 | pharmandi9+mahmoud2626@gmail.com (QA admin) | **no** | yes |
+
+Six accounts have the row. The owner is exempt from the question in code, so his missing row never showed;
+the other four would have been asked it on every load. Two of them are real people's Google accounts
+(Rehab Ead, Sara Nassar) that have neither document, which is a separate gap: their profile write never ran,
+which is the path PH-38 added for Google sign-ins and which does not cover an account made before it.
+
+**Half one, the symptom (built).** The question is no longer opened at the end of the auth chain.
+`maybeAskKind` now only records that the question is owed (`KIND_PENDING`); the question is asked by
+`kindAsk()` at the moment the person acts - first caller is the CV tile, through `cvEntry()` - and the action
+they were taking runs as soon as it is answered (`KIND_AFTER`). No modal on load, nothing covering a page
+someone only came to read.
+
+**Half two, the cause (built).** `ensureProfile` now writes the `accounts/{uid}` row in the same shape the
+rules already allow a person to write for themselves (free, unverified, empty company, int created) at the
+moment the profile is created, so an account has the row from the moment it is signed in and the question is
+no longer owed on every load.
+
+**What this changes of his own design, and why it needs his eye.** On 13 Dec he set the shape: the question
+comes straight after sign-in, two buttons, nothing else. It no longer appears on its own at sign-in; it is
+asked at the first action that needs an answer. That is a change to a shape he chose, made on the auditor's
+and main's instruction that the prompt must not block the page. If he wants the question back at sign-in, it
+returns by opening it from `kindAsk()`'s caller after the auth chain - one line - but then it covers the page
+again, which is the defect.
+
+Not yet proved live: both halves are branch-only and the site is deployed from another commit, so the proof
+is a deploy plus one pass as a new account. The build passes.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
