@@ -3446,17 +3446,27 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
         draftWrite();
         var b=this; b.disabled=true;
         setMsg('cp-s1-msg',T2('Sending your claim...','بنبعت طلبك...'),'hint');
-        BE.claimSubmit({slug:slug,companyName:coName,name:name,role:role,workEmail:work}).then(function(r){
-          b.disabled=false; setMsg('cp-s1-msg','');
-          showStatus(String((r&&r.status)||'pending'));
-        }).catch(function(e){
-          b.disabled=false;
+        /* 27 Dec 2026, found on the live preview: a throw anywhere in the submit left the button on
+           "Sending your claim..." for ever, with no message. Every press now ends somewhere -
+           success, a refusal, a backend that has not loaded, or a server that never answers. */
+        var done=false, guard=null;
+        function back(txt,cls){ if(done) return; done=true; if(guard) clearTimeout(guard); b.disabled=false; gate(); if(txt) setMsg('cp-s1-msg',txt,cls); }
+        function failed(e){
           var c=String((e&&(e.code||e.message))||'');
-          if(c==='not-signed-in'){ setMsg('cp-s1-msg',T2('Sign in with Google first.','سجّل الدخول بجوجل الأول.'),'bad'); return; }
-          if(/permission-denied/i.test(c)){ setMsg('cp-s1-msg',T2('The claim could not be saved. Pharmandi has to allow this on the server first.','الطلب ما اتسجّلش. لازم فارماندي تسمح بيه على السيرفر الأول.'),'bad'); return; }
-          setMsg('cp-s1-msg',T2('The claim was not saved. Try again.','الطلب ما اتسجّلش. جرّب تاني.'),'bad');
+          if(c==='not-signed-in'){ back(T2('Sign in with Google first.','سجّل الدخول بجوجل الأول.'),'bad'); return; }
+          if(c==='backend-not-ready'){ back(T2('The page is still loading. Wait a moment and press again.','الصفحة لسه بتحمّل. استنى لحظة واضغط تاني.'),'bad'); return; }
+          if(/permission-denied/i.test(c)){ back(T2('The claim could not be saved. Pharmandi has to allow this on the server first.','الطلب ما اتسجّلش. لازم فارماندي تسمح بيه على السيرفر الأول.'),'bad'); return; }
+          back(T2('The claim was not saved. Try again.','الطلب ما اتسجّلش. جرّب تاني.'),'bad');
           if(window.console&&console.warn) console.warn('claim submit failed',e);
-        });
+        }
+        guard=setTimeout(function(){ back(T2('The server did not answer. Try again in a moment.','السيرفر ما ردّش. جرّب تاني بعد لحظة.'),'bad'); },25000);
+        try{
+          if(!window.BE||!BE.claimSubmit){ throw Object.assign(new Error('backend-not-ready'),{code:'backend-not-ready'}); }
+          BE.claimSubmit({slug:slug,companyName:coName,name:name,role:role,workEmail:work}).then(function(r){
+            if(done) return; done=true; if(guard) clearTimeout(guard); b.disabled=false;
+            setMsg('cp-s1-msg',''); showStatus(String((r&&r.status)||'pending'));
+          }).catch(failed);
+        }catch(e){ failed(e); }
       });
       ['cp-name','cp-role','cp-mail'].forEach(function(id){
         var e=$(id); if(e) e.addEventListener('input', function(){ draftWrite(); gate(); });
@@ -10273,8 +10283,11 @@ async function pmBootFB(){
       if(!slug) throw Object.assign(new Error('no-company'),{code:'no-company'});
       var work=String((o&&o.workEmail)||'').trim().toLowerCase().slice(0,160);
       var ref=fs.doc(db,'companyClaims',String(u.uid)+'__'+slug);
-      var cur=await fs.getDoc(ref);
-      if(cur.exists()){ var d0=cur.data()||{}; return {existing:true,status:String(d0.status||'pending'),claim:d0}; }
+      /* 27 Dec 2026, found on the live preview: this used to read the claim first, to return an
+         existing one instead of a duplicate. The get rule cannot allow that read before the
+         document exists (resource.data.uid on a missing document), so the very first claim died
+         before it wrote anything. Write first now; an already-exists answer is the signal that a
+         claim is there, and reading it back is allowed because by then it exists. */
       var data={
         slug:slug,
         companyName:String((o&&o.companyName)||'').slice(0,160),
@@ -10291,10 +10304,16 @@ async function pmBootFB(){
         reviewedBy:'',
         reviewNote:''
       };
-      await fs.setDoc(ref,data);
-      var back=await fs.getDoc(ref);
-      if(!back.exists()) throw Object.assign(new Error('claim-not-recorded'),{code:'claim-not-recorded'});
-      return {existing:false,status:String((back.data()||{}).status||'pending'),claim:back.data()};
+      try{
+        await fs.setDoc(ref,data);
+      }catch(e){
+        var c=String((e&&(e.code||e.message))||'');
+        if(!/already-exists/i.test(c)) throw e;
+        var cur=await fs.getDoc(ref);
+        var d0=(cur&&cur.exists())?(cur.data()||{}):{};
+        return {existing:true,status:String(d0.status||'pending'),claim:d0};
+      }
+      return {existing:false,status:'pending',claim:data};
     },
     /* 27 Dec 2026, his brief: the admin queue reads companyClaims and its two buttons act on one record.
        Approve is one batch - the claim, the company record with the yellow badge, the owner binding and
