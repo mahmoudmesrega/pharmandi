@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { minify } from 'terser';
+import { checkDirectoryIntegrity } from './lib/index-integrity.mjs';
 import { buildCompanyPages } from './build-company-pages.mjs';
 import { renderCards } from './render-cards.mjs';
 import { buildSitemap } from './build-sitemap.mjs';
@@ -106,13 +107,25 @@ const builtPages = await buildCompanyPages(root, root + 'dist/co');
    means - but then its card must not exist either. The build refuses to ship the mismatch rather
    than leave the card pointing at nothing. */
 {
+  /* 27 Dec 2026, AUD-07: the counts printed here are the ones the check measured. The old line wrote
+     "0 cards without a page" into the message as a string, so a build that had refused nothing looked the
+     same as one that had checked nothing. The check itself lives in scripts/lib/index-integrity.mjs so a
+     test can fire it without building the site. */
   const page = readFileSync(root + 'dist/index.html', 'utf8');
-  const slugs = [...page.matchAll(/<article class="cocard"[^>]*data-slug="([^"]+)"/g)].map((m) => m[1]);
-  const missing = slugs.filter((slug) => !existsSync(root + 'dist/co/' + slug + '.html'));
-  if (missing.length) throw new Error('directory cards with no page behind them: ' + missing.join(', '));
-  const orphans = builtPages.report.map((r) => r.slug).filter((slug) => !slugs.includes(slug));
-  console.log('directory cards: ' + slugs.length + ' cards, ' + builtPages.report.length + ' pages, 0 cards without a page' +
-    (orphans.length ? ', ' + orphans.length + ' page(s) with no card: ' + orphans.join(', ') : ''));
+  /* PM_ORPHAN_TEST: a test-only hook. With it set the build deletes one built page before the guard runs,
+     which is how the refusal is proved end to end. It cannot fire in a normal build. */
+  if (process.env.PM_ORPHAN_TEST) {
+    const victim = builtPages.report[0] && builtPages.report[0].slug;
+    if (victim) rmSync(root + 'dist/co/' + victim + '.html', { force: true });
+  }
+  const check = checkDirectoryIntegrity({
+    html: page,
+    pageExists: (slug) => existsSync(root + 'dist/co/' + slug + '.html'),
+    pages: builtPages.report.map((r) => r.slug),
+  });
+  console.log('directory cards: ' + check.cards + ' cards, ' + check.pages + ' pages, ' + check.missing +
+    ' cards without a page' +
+    (check.orphans.length ? ', ' + check.orphans.length + ' page(s) with no card: ' + check.orphans.join(', ') : ''));
 }
 
 // 18 Dec 2026: the sitemap is written from what the build just produced, so it lists the real pages.
