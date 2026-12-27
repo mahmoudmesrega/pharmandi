@@ -288,3 +288,43 @@ line, the panel, and gives the contact facts the full width instead of half a pa
 Proved by render at 1280: `claimline-unclaimed.png` shows the line and the panel; `claimline-claimed.png`
 shows the gold seal, no line, no panel, and the contact facts across the full width. Both are local renders
 with the read stubbed - sample data, not a production page.
+
+## 6. Phase Four — the CV counter, tested against production (27 Dec, 21:35)
+
+Run with the user's authority to create and remove test CVs. Account: pharmandi9+qa.user2@gmail.com.
+Production is back to the state it was in before the run: `cvs` and `cvs_private` hold no documents, and
+`cv_stats/pharmacy` is 1, exactly as it was found.
+
+What was measured:
+
+| Step | cvs documents | cv_stats.pharmacy |
+|---|---|---|
+| before | 0 | 1 |
+| after adding one CV through the page | 1 | 2 |
+| after pressing Remove my CV (confirmed) | 1 (the second CV) / 0 | 2 |
+
+Two findings, both real, both about AUD-09/AUD-10:
+
+1. **The delete does not move the counter.** The CV document and its private half were removed, and
+   `cv_stats/pharmacy` stayed at 2. The page's delete path sends `cv_stats/{qual}` with
+   `increment(-1)` and `cv_stats_private/{qual}` with `{via:id}` in the same batch, so either the rule
+   refused the counter half and the whole batch should have failed (it did not - the CVs did disappear),
+   or the qualification read from the CV was empty and the counter write was skipped. This is the exact
+   behaviour AUD-10 describes, now reproduced on the live site.
+2. **The counters were already wrong before any test.** At the start, `cvs` and `cvs_private` held zero
+   documents while the public totals showed Pharmacists 1 and Technicians 1. So the site publishes CV
+   totals for CVs that do not exist. That is the reconciliation mechanism AUD-10 asks for, missing.
+
+Also observed, and not yet explained: a second CV was created by an extra press of "Add your CV" (the page
+opened a "Which one are you? Company / Personal" chooser instead of the form on the second press, and a CV
+was written anyway), and the second record did not disappear on two confirmed Remove presses. The test data
+was removed with the deployer's own access so nothing was left behind; the extra record and the failed
+second delete are recorded as a defect to reproduce, not as an artefact of the test.
+
+Side findings from the same run:
+* The vault entry "Pharmandi QA cand 2" holds a password for pharmandi9+qa.cand@gmail.com, an address that
+  is not one of the eleven accounts in the project: the site answers "Wrong email or password". Left in
+  place, flagged for correction.
+* `/cvs.html` is a 404. The CVs section is the home page anchor `#cvs`. Checked: nothing in `site/` or
+  `scripts/` links to `/cvs.html`, so it is a missing convenience URL, not a broken link. A note for the
+  report, not a defect.
