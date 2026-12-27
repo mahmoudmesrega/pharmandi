@@ -7936,15 +7936,11 @@ function cvViewer(){
   // admin does not need to be a verified company. The rules still decide every read, so a
   // non-admin who flipped this flag in the console would get a refused query and no records.
   var admin=isOwner();
-  // Owner rule (10 Dec 2026, current): CVs follow the plan, plus his per-company grant, which opens
-  // any plan including Basic. This gate only decides what to draw; the rules make the same test, so
-  // a wrong answer here shows the wrong card but can never return a record the rules refuse.
+  /* 27 Dec 2026: the three comments that stood here described the paused subscription model - CVs follow
+     the plan, plus his per-company grant - as the current rule. They were how this gate drifted twice: a
+     reader kept the page in step with the rules instead of with his rule. They are gone. The plan is still
+     read, because the card shows it, but it opens nothing. */
   var plan=String(a.plan||'basic');
-  // Owner rule (10 Dec 2026, the current one): Premium and Premium Plus open the CVs by themselves,
-  // and the grant he sets in the panel opens them on any plan, Basic included. This is the same
-  // test as cvAccess() in firestore.rules and cvAccess() in the upload Worker, so what the page
-  // draws and what the rules allow cannot drift apart again. The plan badge stays a display only.
-  var open=(plan==='premium')||(plan==='plus')||(a.cvGrant===true);
   // 12 Dec 2026, the owner's rule: the badge is the verification. A plan or a grant only counts for a
   // company he verified; the rules and the upload Worker make the same test, so the page never draws
   // a list the rules would refuse.
@@ -7962,16 +7958,15 @@ function cvViewer(){
      badge gets nothing extra. The paid plan and the per-company grant no longer open CVs on their own -
      there is no third state and no separate CV toggle. */
   var gold=mySealOk();
-  /* 27 Dec 2026, AUD-10 follow-up: the 26 Dec pass made the gold seal the only key here, and the rules were
-     not changed with it - cvAccess() in firestore.rules still opens the CVs for a verified company on a paid
-     plan or with his grant, exactly as before. So the page drew a lock in front of a list the rules would
-     serve: a Premium company with a grant was told it could not read CVs it could read. The page now makes
-     the same two-part test the rules make. Nothing is loosened on the server side by this: the rules are
-     unchanged and remain the enforcement, and if he wants the older plan path gone it is a rules change and
-     therefore his decision, not a page edit. */
-  var byPlanOrGrant=(verified && !suspended) && (plan==='premium' || plan==='plus' || a.cvGrant===true);
-  var mayRead=gold || byPlanOrGrant;
-  return {ok:admin||mayRead, plan:a.plan, company:a.company, admin:admin, badged:gold, verified:verified, suspended:suspended};
+  /* 27 Dec 2026: his rule is the gold seal and nothing else - stated 12 Dec, restated 17 Dec, and it is what
+     the approved site wording says. Subscriptions were paused on 12 Dec. So this gate stays gold-only, and
+     the fact that cvAccess() in firestore.rules still opens CVs on premium, plus or a cvGrant is a defect in
+     the rules, not a licence to widen the page. Recorded for his decision; the page does not undo a privacy
+     narrowing to match a stale rule. */
+  /* 27 Dec 2026: the gold seal alone, and never for a suspended company - cvAccess() in the rules carries
+     notSuspended() and this gate did not, so a suspended company was shown a list the rules would refuse. */
+  var mayRead=gold && !suspended;
+  return {ok:admin||mayRead, plan:a.plan, company:a.company, admin:admin, badged:mayRead, verified:verified, suspended:suspended};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';
@@ -11563,11 +11558,16 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   function menuHtml(c){
     var a=ROWS[c.id]||{}, plan=String(c.plan||'basic');
     var high=(plan==='premium')||(plan==='plus');
-    // 12 Dec 2026, PH-37: this line answers "may this company open a CV" on the owner's own card, so
-    // it has to give the rules' answer. It said Open for a company he had not verified, and for a
-    // suspended one, while the rules refused both. The grant button below still writes cvGrant on
-    // any plan; only the Open/Closed answer is the full test.
-    var cvs=a.verified===true && a.suspended!==true && (high||a.cvGrant===true);
+    /* 27 Dec 2026: his rule is the gold seal and nothing else - stated 12 Dec, restated 17 Dec - and the
+       page's own CV list was narrowed to that on 26 Dec. This line still answered from the paused plan and
+       from cvGrant, so a Premium company was told on its own card that CVs were open and then refused when
+       it tried. It now reads the same seal the directory paints on the card, which comes from
+       companies/{slug}.badge - the only document he writes - so the menu and the list cannot disagree again.
+       A company with no painted gold seal answers Closed, which is the safe direction. */
+    var sealSlug=String(c.claimCompany||c.slug||'');
+    var sealSlot=(typeof document!=='undefined'&&sealSlug)?document.querySelector('.cocard[data-slug="'+sealSlug.replace(/"/g,'')+'"] .co-seal'):null;
+    var goldSeal=!!(sealSlot&&sealSlot.getAttribute('data-painted')==='yellow');
+    var cvs=goldSeal && a.suspended!==true;
     var listed=c.listed===true;
     var susp=a.suspended===true;
     /* 12 Dec 2026: the card menu speaks the page's language. The admin panel around it already did;

@@ -798,26 +798,36 @@ twenty slugs are identical:
 not deleted, because the claim flow still needs it; it stays on the cleanup list with the other test artefacts,
 and it is recorded here so it is not mistaken for a real company.
 
-### The five failing CV-gate tests: the page was wrong, not the test (27 Dec, 23:38)
+### CV access: his rule is the gold seal, and the rules file is what is stale (27 Dec, 23:45)
 
-The suite was 160 pass and 5 fail before tonight, in `tests/cv-page-gate.test.mjs`, and the five failed
-identically at four earlier commits. The cause is a drift between the page and the rules, in the dangerous
-direction:
+The five failing tests were a symptom of a three-way disagreement, and the direction matters: **his rule is the
+gold seal alone** (stated 12 Dec, restated 17 Dec, and it is what the approved site wording says; subscriptions
+were paused on 12 Dec). So:
 
-* **The rules** (`cvAccess()` in `firestore.rules`, unchanged and live) open the CVs for **the gold seal, or a
-  verified company on a paid plan or with his grant** - two paths, both current.
-* **The page** (`cvViewer()`) was narrowed on 26 Dec to make the gold seal the **only** key, with a comment
-  saying the plan and the grant "no longer open CVs on their own". The rules were not changed with it.
+* **The page** (`cvViewer()`, narrowed on 26 Dec) is right: gold seal opens, nothing else does.
+* **`firestore.rules` `cvAccess()` is stale.** It still opens CVs for `goldSealed()` **or** a verified company on
+  `premium`, `plus`, or with `cvGrant` - the paused subscription model. That is a server-side defect: the moment
+  subscriptions resume, a plan company reads CVs his rule says it may not. It needs a rules change and a deploy,
+  which is his decision, and it is recorded as one.
+* **The page's own card menu** still answered from the paused plan and grant, so a Premium company was told CVs
+  were open on its card and then refused when it tried. The menu now reads the same gold seal the directory
+  paints on the card (from `companies/{slug}.badge`, the only document he writes), and answers Closed when no
+  seal is painted - the safe direction.
+* **`cvViewer()` was also missing `!suspended`**, which the rules do carry, so a suspended gold-sealed company
+  was shown a list the rules would refuse. Added.
 
-So the page drew a lock in front of a list the rules would serve: a Premium company with a grant was told it
-could not read CVs it could read. The test was right; the page was wrong.
+Two things the auditor asked for, answered read-only and by count only:
 
-Fixed on the branch: `cvViewer()` makes the same two-part test the rules make (`gold || (verified &&
-!suspended && (premium || plus || cvGrant))`). **Nothing is loosened on the server side** - the rules are
-unchanged and remain the enforcement - and the whole suite is **165 pass, 0 fail**.
+* **Accounts on `premium`, `plus`, or with `cvGrant` true today: 0, 0 and 0.** Six account documents exist, all
+  `plan: free`. The rules path is dormant, not live exposure, today.
+* **Can a company write `plan` or `cvGrant` to its own account document?** **No.** `accounts/{uid}` allows
+  `update` only for `isAdmin()`, and only for `cvGrant` (bool) or `plan` (in basic/premium/plus, and only with
+  the company's own card moving to the same plan in the same batch). `create` allows only `plan: 'free'` and
+  `verified: false`. So the dormant path cannot be opened by a company itself.
 
-If his intent is that the older plan path should disappear, that is a rules change: his decision, and a deploy.
-Until he says so, the page matches what the rules actually do.
+The test matrix now encodes his rule with the seal as a dimension: gold opens on basic, premium and plus; no
+seal refuses premium, plus, basic-with-a-grant and free; a suspended gold seal refuses. **167 tests pass, 0
+fail.**
 
 ### Still open from this phase
 
