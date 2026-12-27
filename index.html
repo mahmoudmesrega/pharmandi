@@ -1886,6 +1886,8 @@ html[lang="en"] #co-static .t-ar{display:none}
   #claimpage .cp-msg.bad{color:#b3261e}
   #claimpage .cp-msg.hint{color:var(--ink-3)}
   #claimpage .cp-acts{margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #claimpage #cp-send:disabled{opacity:.45;cursor:not-allowed}
+  #claimpage #cp-need{font-size:12.8px;margin:8px 0 0;color:var(--ink-3);min-height:17px}
   #claimpage .codeboxes{display:flex;gap:10px;direction:ltr;margin:16px 0 8px}
   #claimpage .codeboxes input{width:52px;height:56px;text-align:center;font-size:22px;font-weight:700;border:1px solid #dbe1ee;border-radius:10px}
   #claimpage .done-ic{width:52px;height:52px;border-radius:50%;background:#e8f7ee;color:#1a7f52;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 0 12px}
@@ -2306,6 +2308,10 @@ html.hp-home .skip-link{position:absolute}
    shows the old pill first and then swaps. ?hdr=2 still brings up the transparent-over-the-hero
    variant for him to look at, and it turns solid once the hero has gone by. Other views are untouched:
    the rules are scoped to the home page. */
+/* 27 Dec 2026: the build moves this page's scripts into deferred files, so DOMContentLoaded has already
+   fired when they run and a plain listener never fires. Every start-up that used that event goes through
+   this helper instead: run now unless the document is still parsing. */
+window.pmReady=window.pmReady||function(fn){ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',fn); } else { fn(); } };
 (function(){var t=/[?&]treat=(a|b|c)(?:&|$)/.exec(location.search);
 if(t)document.documentElement.classList.add('treat-'+t[1]);})();
 (function(){if(/[?&]grade=1(?:&|$)/.test(location.search))document.documentElement.classList.add('grade-1');})();
@@ -2314,7 +2320,7 @@ document.documentElement.classList.add(r&&r[1]==='a'?'row-a':'row-b');})();
 (function(){var d=document.documentElement,m=/[?&]hdr=(1|2)(?:&|$)/.exec(location.search);var c=(m&&m[1]==='2')?'hdr-fade':'hdr-solid';d.classList.add(c);
 if(c!=='hdr-fade')return;
 function u(){var h=document.querySelector('.hp-hero');var b=h?h.getBoundingClientRect().bottom:0;d.classList.toggle('hdr-scrolled',b<=64);}
-document.addEventListener('DOMContentLoaded',function(){u();window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);});})();</script>
+window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);});})();</script>
 </head>
 <body>
 
@@ -2792,7 +2798,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
    <div class="cp-wrap">
     <div class="cp-head">
       <h1><span class="t-ar">طلب ملكية الصفحة<span id="cp-name-slot-ar" style="display:none"> – <span id="cp-co-name"></span></span></span><span class="t-en">Claim this page<span id="cp-name-slot-en" style="display:none"> – <span id="cp-co-name-en"></span></span></span></h1>
-      <p><span class="t-ar">ثلاث خطوات: التأكيد، ثم التحقق من البريد الإلكتروني، ثم يُرسل طلبكم إلى فارماندي.</span><span class="t-en">Three steps: confirm, verify the email, and then your claim goes to Pharmandi.</span></p>
+      <p><span class="t-ar">تسجيل الدخول بجوجل، ثم اسمك ووظيفتك وبريد عملك. الطلب يوصل لفارماندي للمراجعة، والبادج يظهر بعد موافقتها فقط.</span><span class="t-en">Sign in with Google, then give your name, your role and your work email. The claim goes to Pharmandi for review, and the badge appears only after its approval.</span></p>
     </div>
 
     <div class="cp-card cp-step" id="cp-s1">
@@ -2803,63 +2809,42 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
           <div class="fld"><label for="cp-name"><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label><input id="cp-name" type="text" autocomplete="name" /></div>
           <div class="fld"><label for="cp-role"><span class="t-ar">وظيفتك في الشركة</span><span class="t-en">Your role at the company</span></label><input id="cp-role" type="text" /></div>
           <div class="fld"><label for="cp-mail"><span class="t-ar">بريد العمل</span><span class="t-en">Work email</span></label><input id="cp-mail" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
-            <p class="ok-domain" id="cp-dom-ok">✓ <span class="t-ar">دومين الشركة</span><span class="t-en">Company domain</span></p>
-            <p class="cp-msg" id="cp-s1-msg"></p>
+            <p class="mini" id="cp-mail-note"><span class="t-ar">بريد العمل يُسجَّل للمراجعة وللتواصل معك، ولا نرسل إليه رابط تأكيد ولا نعتبره مؤكدًا.</span><span class="t-en">Your work address is recorded for review and for reaching you. No confirmation link is sent to it, and it is not treated as confirmed.</span></p>
           </div>
-          <div class="cp-acts"><button type="button" class="btn" id="cp-send"><span class="t-ar">إرسال رابط التحقق</span><span class="t-en">Send the verification link</span></button></div>
+          <p class="mini" id="cp-who"><span class="t-ar">سجّل الدخول بجوجل لتُرسل الطلب.</span><span class="t-en">Sign in with Google to send the claim.</span></p>
+          <p id="cp-need"></p>
+          <p class="cp-msg" id="cp-s1-msg"></p>
+          <div class="cp-acts">
+            <button type="button" class="btn ghost" id="cp-google"><span class="t-ar">المتابعة بجوجل</span><span class="t-en">Continue with Google</span></button>
+            <button type="button" class="btn" id="cp-send" disabled><span class="t-ar">إرسال طلب الملكية</span><span class="t-en">Send the claim</span></button>
+          </div>
         </div>
         <aside class="cp-side">
-          <h3><span class="t-ar">قاعدة التحقق</span><span class="t-en">The verification rule</span></h3>
-          <p class="rule"><span class="t-ar">يجب أن يكون البريد الإلكتروني بريد عمل، وليس بريداً مجانياً مثل Yahoo أو Gmail. ولا يُشترط أن يكون على نطاق الشركة نفسها.</span><span class="t-en">The address has to be a work address, not a free one such as Yahoo or Gmail. It does not have to be on the company's own domain.</span></p>
+          <h3><span class="t-ar">كيف يُراجع الطلب</span><span class="t-en">How the claim is reviewed</span></h3>
+          <p class="rule"><span class="t-ar">نطلب بريد عمل، وليس بريدًا مجانيًا مثل Gmail أو Yahoo. ولا يُشترط أن يكون على نطاق الشركة نفسها.</span><span class="t-en">We ask for a work address, not a free one such as Gmail or Yahoo. It does not have to be on the company's own domain.</span></p>
           <ul>
-            
-            <li><span class="t-ar">كل طلب ينتظر موافقة فارماندي</span><span class="t-en">Every claim waits for Pharmandi's approval</span></li>
-            
+            <li><span class="t-ar">فارماندي تراجع كل طلب بنفسها</span><span class="t-en">Pharmandi reviews every claim itself</span></li>
+            <li><span class="t-ar">البادج الأصفر يظهر بعد الموافقة فقط</span><span class="t-en">The yellow badge appears only after the approval</span></li>
           </ul>
         </aside>
       </div>
     </div>
 
-    <div class="cp-card cp-step" id="cp-s2" hidden>
-      <div class="hd"><span class="n">2</span><span class="t-ar">التحقق من البريد الإلكتروني</span><span class="t-en">Verify the email</span></div>
-      <div class="cp-body">
-        <div>
-          <p style="margin:0 0 4px;font-size:14px;color:var(--ink)"><span class="t-ar">أرسلنا إليك رابط تأكيد على </span><span class="t-en">We sent a confirmation link to </span><b id="cp-s2-mail" dir="ltr"></b></p>
-          <p style="margin:8px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">افتح الرسالة واضغط على الرابط، ثم عد إلى هذه الصفحة وأكمل.</span><span class="t-en">Open it and press the link, then come back to this page and carry on.</span></p>
-          <p style="margin:6px 0 0;font-size:12.4px;color:var(--ink-3)"><span class="t-ar">الرابط صالح لمدة ساعة. إن لم تصلك الرسالة فتفقّد مجلد الرسائل غير المرغوب فيها أو انتظر دقيقتين.</span><span class="t-en">The link is valid for an hour. If nothing arrives, check spam or give it a couple of minutes.</span></p>
-          <!-- 26 Dec 2026, his requirement: say plainly what the link does, because the old flow signed
-               the person in silently and nothing on the screen explained it. -->
-          <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الضغط على الرابط بيسجّل دخولك بحساب الشركة وبيكمّل الطلب، وبعدها يظهر الطلب عند إدارة فارماندي للمراجعة. مفيش كلمة سر في أي خطوة.</span><span class="t-en">Pressing the link signs you in to the company account and carries the claim on; after that the request waits for Pharmandi's review. There is no password at any step.</span></p>
-          <p class="cp-msg" id="cp-s2-msg"></p>
-          <!-- 18 Dec 2026: a claim is recorded only after the address is confirmed, and the counter it
-               raises is refused for an unverified account. Saying so here, with the resend beside it,
-               is what stops the claim button from failing with nothing on screen. -->
-          <p style="margin:10px 0 0;font-size:13px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الطلب بيتسجل بعد ما تتأكد من الإيميل. إن لم تصل الرسالة، فأرسل الرابط مرة أخرى..</span><span class="t-en">The claim is recorded once you confirm the address. If the message has not arrived, send the link again.</span></p>
-          <div class="cp-acts"><button type="button" class="btn" id="cp-verify"><span class="t-ar">بعد الضغط على الرابط، أكمل</span><span class="t-en">I pressed it — carry on</span></button><button type="button" class="btn ghost" id="cp-resend"><span class="t-ar">أعد إرسال رابط التحقق</span><span class="t-en">Send the verification link again</span></button></div>
-        </div>
-        <aside class="cp-side">
-          <h3><span class="t-ar">لماذا يلزم التأكيد على بريد الشركة الإلكتروني</span><span class="t-en">Why the confirmation goes to the company address</span></h3>
-          <p><span class="t-ar">يُرسل الرابط إلى البريد الإلكتروني الذي كتبته تماماً، ولا يستطيع أحد طلب ملكية الصفحة دون فتح الرسالة.</span><span class="t-en">The link goes to the exact address you typed, and nobody can claim the page without opening that message.</span></p>
-        </aside>
-      </div>
-    </div>
-
     <div class="cp-card cp-step" id="cp-s3" hidden>
-      <div class="hd"><span class="n">3</span><span class="t-ar">طلبك اتسجل</span><span class="t-en">Your claim is recorded</span></div>
+      <div class="hd"><span class="n">2</span><span class="t-ar">طلبك وصل</span><span class="t-en">Your claim was received</span></div>
       <div class="cp-body">
         <div>
           <div class="done-ic">✓</div>
-          <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">تأكدنا إنك من </span><span class="t-en">We confirmed you are from </span><span id="cp-s3-co">—</span></p>
-          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">طلبكم محفوظ، وتُفتح الصفحة للتعديل بعد موافقة فارماندي.</span><span class="t-en">Your claim is saved, and the page opens for editing once Pharmandi approves it.</span></p>
-          <div class="seal">✓ <span class="t-ar">شركة موثقة</span><span class="t-en">Verified company</span></div>
-          <p id="cp-s3-pending" style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">وصلنا طلبكم وتم حفظه، وهو بانتظار موافقة فارماندي قبل أن تُفتح الصفحة للتعديل. سنبلغكم على البريد الإلكتروني نفسه.</span><span class="t-en">Your claim is in and saved. It waits for Pharmandi's approval before the page opens for editing, and we will tell you on the same address.</span></p>
-          <div class="cp-acts"><a class="btn" id="cp-open-dash" href="#"><span class="t-ar">افتح لوحة الشركة →</span><span class="t-en">Open the company dashboard →</span></a></div>
+          <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">طلبك وصل عن </span><span class="t-en">Your claim was received for </span><span id="cp-s3-co">—</span></p>
+          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9" id="cp-s3-state"><span class="t-ar">وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.</span><span class="t-en">It is waiting for Pharmandi's review. No claim is approved automatically.</span></p>
+          <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">البادج الأصفر والصفحة للتعديل يظهران بعد الموافقة فقط، وهنبلغك على بريد العمل اللي كتبته.</span><span class="t-en">The yellow badge and the right to edit appear only after the approval, and we tell you on the work address you gave us.</span></p>
+          <p class="cp-msg" id="cp-s3-msg"></p>
         </div>
         <aside class="cp-side">
           <h3><span class="t-ar">ما سيحدث بعد الموافقة</span><span class="t-en">What happens after approval</span></h3>
           <ul>
             <li><span class="t-ar">تظهر العلامة الصفراء بجانب اسم الشركة في الدليل وفي صفحتها</span><span class="t-en">The yellow mark appears beside the company name in the directory and on its page</span></li>
-            <li><span class="t-ar">يظهر أي تعديل تجريه الشركة فوراً، ولا يستطيع التعديل غيرها</span><span class="t-en">Any change the company makes shows immediately, and nobody else can edit</span></li>
+            <li><span class="t-ar">تُفتح لك صفحة الشركة للتعديل بحسابك</span><span class="t-en">The company page opens for editing on your own account</span></li>
           </ul>
         </aside>
       </div>
@@ -2867,7 +2852,7 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
    </div>
   </section>
 
-  <script src="/js/p4.js?v=656a7f77a0" defer></script>
+  <script src="/js/p4.js?v=e0b13caf75" defer></script>
 
   <section id="jobs" data-view="jobs">
     <div class="wrap">
@@ -3480,10 +3465,10 @@ document.addEventListener('DOMContentLoaded',function(){u();window.addEventListe
 <script src="/js/p7.js?v=25d6efc491" defer></script>
 <script src="/js/p8.js?v=d990214dad" defer></script>
 <script src="/js/p9.js?v=f55884e2c7" defer></script>
-<script src="/js/p10.js?v=43408c9572" defer></script>
-<script src="/js/p11.js?v=7a7ed96980" defer></script>
+<script src="/js/p10.js?v=b7999ef4e3" defer></script>
+<script src="/js/p11.js?v=bbb89498a9" defer></script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
-<script type="module" src="/js/p12.js?v=b92b5438d5"></script>
+<script type="module" src="/js/p12.js?v=5236bf36f7"></script>
 <script src="/js/p13.js?v=e8f6f38746" defer></script>
 <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); if(!ACCT){ openSignin('signin'); return; } openCvForm(); });</script>
 <script src="/js/p14.js?v=b8a3eaefec" defer></script>
