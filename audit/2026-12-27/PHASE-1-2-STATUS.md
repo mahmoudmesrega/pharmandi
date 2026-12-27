@@ -501,6 +501,61 @@ build message rather than a 404 a visitor finds. The remaining gap is different:
 code at all**, so those pages show no flag and no country. They are listed by slug in `company-coverage.json`;
 the fix is a country on each record from a verified source, not a guess from the company name.
 
+## Phase Seven: mobile, RTL and localization (27 Dec, 22:46)
+
+Measured with the page's own numbers, not by eye: `document.documentElement.scrollWidth` against
+`clientWidth` at 360, 390, 768, 1024 and 1440, in Arabic (dir=rtl) and English (dir=ltr), on the branch build,
+with every element outside the viewport listed by its own rect. Scripts: `/workspace/shot/rtl-audit.cjs`
+(home page) and `co-rtl.cjs` (company page). Screenshots and the raw numbers are in
+`audit/2026-12-27/phase7/`.
+
+### AUD-19 - the Arabic company header: does not reproduce on the current template
+
+Company page (`/co/brenntag.html`), both directions:
+
+| Width | AR overflow | EN overflow | Search box (AR) | Sign-in (AR) |
+|---|---|---|---|---|
+| 360 | 0 | 0 | 227 px | 44 px box at x 28-72, inside |
+| 390 | 0 | 0 | 257 px | 44 px box at x 28-72, inside |
+| 768 | 0 | 0 | header search not rendered at this width | inside |
+| 1024 | 0 | 0 | same | inside |
+| 1440 | 0 | 0 | same | inside |
+
+Home page, both directions: **overflow 0 at every one of the five widths.** The only elements outside the
+viewport are the user drawer and the sections carousel, both deliberately off-canvas inside their own scroll
+containers, and the document itself never scrolls sideways.
+
+The fixed-width search box the finding names is no longer fixed: it is 227-257 px at phone widths and inside
+the column. The header rules that fix it are **byte-identical on production and on the branch** (the CSS window
+around `header.top` compares equal between `https://pharmandi.com/co/brenntag.html` and the built page), so this
+measurement describes production as it stands, not only the branch: AUD-19 was closed by the earlier header
+work already in the deployed commit.
+
+One correction to my own harness: a first run reported a `span.t-ar` 26 px outside the viewport at 360 and 390.
+That was measured before the mobile rules and the Arabic web font had settled; re-measured after
+`document.fonts.ready`, the label is clipped as designed (1 px, hidden) and the button sits at 28-72 px inside a
+390 px viewport. No defect.
+
+### AUD-21 - the wrong CV banner: fixed
+
+The CV tile in the sections row carried the English banner in its markup
+(`assets/home/cvs-banner-en.webp`), so an Arabic visitor saw the English picture in that tile while the CV
+section below it showed the Arabic one - the section already chose its picture in a script placed at the image.
+Both pictures are in the tile's markup now and **CSS** keeps the one the document's own language asks for
+(`html[lang="ar"] .hp-cc .cc-img-ar{display:block}` and the reverse), so the choice is made at parse time, before
+any fetch, and no script decides it.
+
+Verified in both directions on the branch build: in Arabic the tile renders `cvs-banner-ar.webp` with the
+English file hidden; in English the reverse. Screenshots `phase7/cvtile-ar.png` and `phase7/cvtile-en.png`.
+
+**The honest limit on the "JavaScript disabled" acceptance test.** This is one static document that decides its
+language at runtime: the `<html lang>` attribute is set by an inline script in the head, and there is no
+server-side language negotiation on GitHub Pages. So with JavaScript switched off the document stays
+`lang="en"` and shows the English banner - the correct banner for the language that document is actually in, but
+not an Arabic page. A true Arabic initial render without JavaScript needs a separate Arabic document (for
+example a built `/ar/` copy), which is a decision about the site's structure, not a fix I should make on my own.
+Recorded for him with that framing.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
