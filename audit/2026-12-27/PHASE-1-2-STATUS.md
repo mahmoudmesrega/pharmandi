@@ -325,6 +325,38 @@ Fix on the branch: a 404 on the file is the state the delete was asking for, so 
 record goes with it. Everything else still refuses and says so, which is the right behaviour for a real
 failure.
 
+### The "Which one are you?" chooser on the CV page: reproduced (27 Dec, 22:13)
+
+The auditor could not reproduce it, and now the condition is known: it needs a **signed-in person whose
+`accounts/{uid}` row does not exist yet**. That is the state a brand-new account is in for the first minutes
+of its life, and it is the state the QA candidate was in during the first CV run.
+
+Sequence reproduced on the deployed site, signed in as the QA candidate, with that account's row removed for
+the test (screenshots `chooser-1-signin-over-cvs.png`, `chooser-2-which-one.png`):
+
+1. The CV page opens with the person already signed in - the header shows their avatar - and the site puts
+   the **"Welcome to Pharmandi / Sign in"** dialog on top of it. Reason: the CV entry point decides by the
+   cached account row (`ACCT`), not by whether anyone is signed in, and with no row `ACCT` is null, so
+   `openSignin('signin')` runs for a person who is already signed in.
+2. Closing that dialog makes **"Which one are you? Company / Personal"** appear in its place, about 300 ms
+   later: `maybeAskKind()` was waiting for the other dialog to close before it asked, so the question lands
+   after the person has already moved on.
+3. Pressing "Add your CV" in that state opens the sign-in dialog again, not the CV form. The form never opens,
+   so a CV cannot be added from that press at all.
+
+What that means for the reported defect: the "chooser instead of the form" half is real and now captured. The
+"a CV was written anyway" half I could **not** reproduce on today's build - in this state the form never opens,
+and two presses of "Add your CV" with the account row present open only the CV form, with no error
+(`#cv-dlg[open]` both times, no console error). So the earlier note over-claimed that part; what is proved is
+that the press is answered by the wrong dialog, not that it writes a CV.
+
+The fix belongs in the entry point: ask `BE.acctExists` first, and if the row is missing send the person to the
+chooser once and open the CV form after the row exists, instead of showing a sign-in dialog to someone who is
+already signed in. Not built yet - it changes a path shared with sign-in, so it needs its own test.
+
+Production was restored after the test: the QA candidate's account row is back with its original fields and
+`created` stamp, `cvs` and `cvs_private` are empty, and `cv_stats` is untouched.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
