@@ -435,6 +435,25 @@ data rather than taken on trust. What the site shows for those pages today needs
 brief asks for a clear unavailable or unverified state); that check is the next step in this phase, and no
 contact detail or description will be added unless a verified source supplies it.
 
+### AUD-01 and AUD-02: what those pages actually show (27 Dec, 22:34)
+
+Checked on a built page from the gap - `brenntag`, which has no contact, no description and no country code -
+before and after:
+
+* **Before.** The "Contact details" heading sat over nothing but the claim box, and "About the company" drew
+  an empty card. Nothing said the data was missing, so the page read as broken rather than honest.
+* **After.** Each section states it in one line, and nothing is added that cannot be sourced:
+  * contact: "We have no verified contact details for this company yet. Contact details are added only from a
+    source we can verify."
+  * description: "There is no published description for this company yet, and we do not write one ourselves."
+
+Arabic written for those two states, listed line by line for his read (he checks every Arabic line I write):
+* «مفيش بيانات تواصل مؤكدة للشركة دي عندنا لحد الآن. مش بنضيف بيانات تواصل غير من مصدر رسمي نتأكد منه.»
+* «مفيش وصف للشركة منشور عندنا لحد الآن، ومش بنكتب وصف من عندنا.»
+
+Both are in `company-pages/template/build.py` (`contact()` and `about()`), applied only where the section has
+nothing to show, so a page with real data is untouched.
+
 ### AUD-03: Arabic names in the English interface
 
 Zero of the 1,002 English names contain Arabic characters, and zero are byte-identical to the Arabic name. The

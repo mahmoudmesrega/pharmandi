@@ -661,6 +661,10 @@ def facts(d):
 
 def about(d):
     paras = "".join(f'<p>{T(a, e)}</p>' for a, e in d["about"])
+    # AUD-02 (27 Dec 2026): 386 pages have no description at all, and the section drew an empty card under
+    # its heading. A page with nothing published says so in one line; no description is written by us.
+    if not paras:
+        paras = f'<p class="fine about-empty">{T("مفيش وصف للشركة منشور عندنا لحد الآن، ومش بنكتب وصف من عندنا.","There is no published description for this company yet, and we do not write one ourselves.")}</p>'
     mini = "".join(f'<div class="mini"><span class="k">{T(k[0],k[1])}</span><span class="v">{T(v[0],v[1])}</span></div>' for k, v in d["mini"])
     return f"""
 <section class="blk"><div class="wrap">
@@ -759,9 +763,13 @@ def contact(d):
                   if d.get('site') else
                   T('الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.',
                     'This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.'))
+    # AUD-01 (27 Dec 2026): 587 of the 1,002 pages carry no contact detail at all, and the section still
+    # showed its heading with nothing under it but the claim box - which reads as an empty page rather than
+    # an honest one. A page with nothing verified now says so in one line, and adds nothing it cannot source.
+    empty_note = "" if rows else f'<p class="fine contact-empty">{T("مفيش بيانات تواصل مؤكدة للشركة دي عندنا لحد الآن. مش بنضيف بيانات تواصل غير من مصدر رسمي نتأكد منه.","We have no verified contact details for this company yet. Contact details are added only from a source we can verify.")}</p>'
     return f"""
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2>{T('بيانات التواصل','Contact details')}</h2></div>
+  <div class="sec-h"><h2>{T('بيانات التواصل','Contact details')}</h2>{empty_note}</div>
   <div class="{cls}">
     {kv}
     <div class="claimbox">
