@@ -5402,6 +5402,8 @@ function setCompanyPlan(name,plan){ if(!name) return; if(plan) companyPlans[norm
 // D3 (10 Dec 2026): a listing stays on the board for 90 days. The age is read from the ad's own
 // timestamp, which the server writes, so a browser clock cannot make a listing look fresh.
 var AD_TTL_DAYS=90;
+/* the daily ad allowance, and it is the rule's number, not a second opinion: adDayOk caps the counter at 5. */
+var AD_DAY_CAP=5;
 function adAgeDays(a){
   var t0=a&&a.ts; if(!t0) return 0; var ms=0;
   if(typeof t0==='number') ms=t0;
@@ -10778,7 +10780,11 @@ async function pmBootFB(){
       try{ var ds=await fs.getDoc(dayRef); if(ds.exists()) dayPrev=ds.data(); }catch(e){ dayPrev=null; }
       var sameWindow=!!(dayPrev&&dayPrev.dayStart&&dayPrev.dayStart.toMillis&&dayPrev.dayStart.toMillis()===dayStart.toMillis());
       var dayCount=sameWindow?(((dayPrev&&dayPrev.count)||0)+1):1;
-      if(dayCount>20) throw new Error('day-cap');
+      /* 27 Dec 2026, the audit's finding: the rule refuses the sixth ad of a day and the client only
+         threw past twenty, so ads six to twenty passed every client check and came back as a bare
+         permission-denied with a generic message. The number here is the rule's own (adDayOk in
+         firestore.rules caps the counter at 5); change them together or not at all. */
+      if(dayCount>AD_DAY_CAP) throw new Error('day-cap');
       /* 26 Dec 2026, his spec: the cap is 20 pending ads per company account, and the check is made
          before the write so the person is told plainly and offered the increase instead of a refusal. */
       var capSnap=null; try{ capSnap=await fs.getDoc(fs.doc(db,'adCaps',uid)); }catch(e){ capSnap=null; }

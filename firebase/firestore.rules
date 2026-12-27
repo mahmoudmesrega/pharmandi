@@ -450,11 +450,7 @@ service cloud.firestore {
       // one document: its own ad count for the current window, nothing else in counters.
       allow read: if isAdmin() || cid == ('adDay_' + request.auth.uid) || cid == ('claimDay_' + request.auth.uid);
       allow create: if verifiedUser() && (
-        (cid == 'pendingGlobal'
-          && request.resource.data.keys().hasOnly(['count','ad'])
-          && request.resource.data.count == 1
-          && pendAdIncOk(request.resource.data.ad))
-        || (ownAdDay(cid)
+        (ownAdDay(cid)
           && request.resource.data.keys().hasOnly(['count','dayStart'])
           && request.resource.data.count == 1
           && counterDayOk(request.resource.data))
@@ -469,18 +465,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['count'])
           && request.resource.data.count == 1));
       allow update: if verifiedUser() && (
-        (cid == 'pendingGlobal'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','ad'])
-          && request.resource.data.keys().hasOnly(['count','ad'])
-          && (getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
-                == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) + 1
-              && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) <= 20
-              && (pendAdIncOk(request.resource.data.ad) || pendAdReopenOk(request.resource.data.ad))
-            || getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
-                == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) - 1
-              && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) >= 0
-              && pendAdDecOk(request.resource.data.ad)))
-        || (ownAdDay(cid)
+        (ownAdDay(cid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','dayStart'])
           && request.resource.data.keys().hasOnly(['count','dayStart'])
           && counterDayOk(request.resource.data)
@@ -1010,11 +995,20 @@ service cloud.firestore {
         && request.resource.data.claimCompany is string
         && request.resource.data.claimCompany.size() > 0
         && request.resource.data.claimCompany.size() <= 120
-        && resource.data.get('claimCompany', '') in ['', request.resource.data.claimCompany]
+        /* the slug is used as a path segment in companies/{slug} and companyOwners/{slug}, so it must
+           look like one: a value with a slash or a space makes those reads error instead of failing the
+           check cleanly. */
+        && request.resource.data.claimCompany.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        /* a company may be re-bound to another page it has an approved claim for; the approved-claim
+           check below is the real guard, and "only ever set once" would have needed a console write to
+           correct a mistake. */
         /* the binding names the page, and the approval that won it must be on record: the claim for this
            account and this slug exists and is approved. An admin cannot point a card at a company whose
            claim was never approved. */
-        && get(/databases/$(database)/documents/companyClaims/$(uid + '__' + request.resource.data.claimCompany)).data.status == 'approved';
+        /* getAfter, not get: the approval writes the claim's own status in this same batch, so get()
+           would still see 'pending' and refuse the card write, taking the whole approval down with it.
+           getAfter sees the document as the batch leaves it, which is the state this rule describes. */
+        && getAfter(/databases/$(database)/documents/companyClaims/$(uid + '__' + request.resource.data.claimCompany)).data.status == 'approved';
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimState'])
         && request.resource.data.claimState in ['approved','rejected'];
