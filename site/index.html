@@ -9327,6 +9327,15 @@ function updateJobGate(){
     if(ok){ btns[i].removeAttribute('title'); btns[i].classList.remove('gated'); }
     else { btns[i].setAttribute('title',t('job_seal_need')); btns[i].classList.add('gated'); }
   }
+  /* 27 Dec 2026, the audit's finding: a disabled button with only a tooltip reads as a dead button on a
+     phone, where nothing hovers. The reason is printed under it, in the site's own words. */
+  var heads=document.querySelectorAll('#jobs .sec-head');
+  for(var j=0;j<heads.length;j++){
+    var note=heads[j].querySelector('.job-gate-note');
+    if(ok){ if(note&&note.parentNode) note.parentNode.removeChild(note); continue; }
+    if(!note){ note=document.createElement('p'); note.className='job-gate-note mini'; note.style.margin='6px 0 0'; heads[j].appendChild(note); }
+    note.textContent=t('job_seal_need');
+  }
 }
 </script>
 <script>
@@ -10478,6 +10487,14 @@ async function pmBootFB(){
       b.set(fs.doc(db,'companyClaims',String(id)),{status:'approved',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
       b.set(fs.doc(db,'companies',slug),{name:String(c.companyName||slug),approvedAt:Date.now(),badge:'yellow'},{merge:true});
       b.set(fs.doc(db,'companyOwners',slug),{approvedUid:uid,approvedAt:Date.now(),approvedBy:me},{merge:true});
+      /* 27 Dec 2026: the approval also binds the company's card to the page it just won. The job rule
+         finds the seal through the slug on the card, so without this a claimed company could never post
+         a job - which is exactly what happened: nothing had written this field since the claim page
+         stopped using claimStart. Only written when the card exists: an approval must never create one,
+         and the create rule belongs to the company itself. */
+      try{ var cd=await fs.getDoc(fs.doc(db,'companyCards',uid));
+        if(cd.exists()) b.set(fs.doc(db,'companyCards',uid),{claimState:'approved',claimCompany:slug},{merge:true});
+      }catch(e){}
       /* 27 Dec 2026, found on the live approval: a fourth write put claimState on companyCards/<uid>,
          and the deployed card rule lets only the card's own account write that document, so the
          admin's write was refused and the whole batch - claim, company, owner binding - rolled back
