@@ -653,9 +653,9 @@ def facts(d):
     items = "".join(f'<div class="fact"><div class="k">{T(k[0],k[1])}</div><div class="v">{T(v[0],v[1])}</div></div>' for k, v in d["facts"])
     line = '' if d.get('claimed') else (
         '<div class="claimline">'
-        + f'<span>{T("هل دي شركتك؟","Is this your company?")}</span>'
+        + f'<span>{T("هل هذه شركتك؟","Is this your company?")}</span>'
         + f'<a href="/?lang=ar#claim-{d["slug"]}">{T("استلم الصفحة وعدّلها","Claim this page and edit it")} {T("←","→")}</a>'
-        + f'<small>{T("الدخول بإيميل شغل، مش إيميل مجاني، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.","Sign in with a work email, not a free one; the claim is reviewed before any editing right opens.")}</small>'
+        + f'<small>{T("الدخول ببريد عمل، وليس بريدًا مجانيًا، ويُراجع الطلب قبل فتح أي حق تعديل.","Sign in with a work email, not a free one; the claim is reviewed before any editing right opens.")}</small>'
         + '</div>')
     return f'<div class="wrap"><div class="facts">{items}</div>{line}</div>'
 
@@ -758,10 +758,10 @@ def contact(d):
     # 21 Dec 2026: a roster-only page was telling the company "this page was built from the data your
     # company publishes on its own website" when the record came from a ministry or league roster and
     # the company may have no website at all. The line now says where the data really came from.
-    built_from = (T('الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.',
+    built_from = (T('هذه الصفحة مبنية على البيانات التي تنشرها شركتكم على موقعها الرسمي. استلموها في دقيقة، وعدّلوا ما تشاؤون.',
                     'This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.')
                   if d.get('site') else
-                  T('الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.',
+                  T('هذه الصفحة مبنية على قائمة رسمية منشورة، والاسم كما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل الخاصة بكم.',
                     'This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.'))
     # AUD-01 (27 Dec 2026): 587 of the 1,002 pages carry no contact detail at all, and the section still
     # showed its heading with nothing under it but the claim box - which reads as an empty page rather than
@@ -805,11 +805,11 @@ def footer(d):
 </div></footer>
 <dialog id="claimdlg"><div class="dlg">
   <h3>{T('استلم الصفحة','Claim this page')}</h3>
-  <p>{T('اكتب بريدك على دومين الشركة. هنبعت رسالة تأكيد، وبعدها الصفحة تبقى تحت إيدك.','Use your company email address. We send a confirmation, then the page is yours to edit.')}</p>
+  <p>{T('اكتب بريدك على نطاق الشركة. سنرسل رسالة تأكيد، وبعدها تصبح الصفحة تحت إدارتكم.','Use your company email address. We send a confirmation, then the page is yours to edit.')}</p>
   <label>{T('الاسم','Name')}</label><input type="text" data-ph-ar="اسمك" data-ph-en="Your name" />
   <label>{T('البريد الإلكتروني','Email')}</label><input type="email" data-ph-ar="{d['email_domain_hint']}" data-ph-en="{d['email_domain_hint']}" />
   <div class="row"><button class="btn claim" type="button" data-close>{T('إرسال طلب الاستلام','Send claim request')}</button><button class="btn ghost" type="button" data-close>{T('إلغاء','Cancel')}</button></div>
-  <div class="fine">{T('معاينة فقط: مفيش أي حاجة بتتبعت فعلاً من الصفحة دي.','Preview only: nothing is actually sent from this page.')}</div>
+  <div class="fine">{T('معاينة فقط: لا يُرسَل أي شيء فعليًا من هذه الصفحة.','Preview only: nothing is actually sent from this page.')}</div>
 </div></dialog>
 <script>
 (function(){{
@@ -943,8 +943,8 @@ def aside(d):
         dark = ' dark' if c['dark'] else ''
         cards += f'''<a class="sibcard" href="{c['href']}"><span class="lg{dark}"><img src="{c['logo']}" alt="" /></span><b>{c['ar']}</b><small>{c['en']}</small></a>'''
     return f'''<aside class="sib">
-  <h3>{T('شركات تانية','Other companies')}</h3>
-  <div class="sub2">{T('انتقل لصفحة شركة تانية من غير ما ترجع للقائمة','Jump to another company without going back to the list')}</div>
+  <h3>{T('شركات أخرى','Other companies')}</h3>
+  <div class="sub2">{T('انتقل إلى صفحة شركة أخرى دون الرجوع إلى القائمة','Jump to another company without going back to the list')}</div>
   <div class="sibgrid">{cards}</div>
   <a class="siball" href="companies.html">{T('كل الشركات ←','All companies →')}</a>
 </aside>'''
@@ -1390,7 +1390,7 @@ if __name__ == "__main__":   # the demo pages were the harness; importing this m
         title="إيبيكو — صفحة موثّقة (معاينة)",
         claimed=True,
         hero_img="img/eipico-mfg-hero.jpg",
-        hero_cap_ar="الصورة دي رفعتها الشركة بنفسها من لوحة التحكم، واستبدلت صورة الموقع القديمة.",
+        hero_cap_ar="هذه الصورة رفعتها الشركة بنفسها من لوحة التحكم، واستبدلت صورة الموقع القديمة.",
         hero_cap_en="This photo was uploaded by the company from its dashboard, replacing the earlier one.",
     )
     claimed['gallery'] = list(claimed['gallery'])

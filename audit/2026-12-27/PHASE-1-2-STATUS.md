@@ -556,6 +556,61 @@ not an Arabic page. A true Arabic initial render without JavaScript needs a sepa
 example a built `/ar/` copy), which is a decision about the site's structure, not a fix I should make on my own.
 Recorded for him with that framing.
 
+### Arabic register sweep, second pass (27 Dec, 22:48)
+
+The claim line and panel on the company page were still colloquial - agent copy from the claim build, not his
+words. Fixed, in both template files that render them (`build.py`, `co_page.py`):
+
+| Was | Now |
+|---|---|
+| «هل دي شركتك؟» | «هل هذه شركتك؟» |
+| «الدخول بإيميل شغل، مش إيميل مجاني، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.» | «الدخول ببريد عمل، وليس بريدًا مجانيًا، ويُراجع الطلب قبل فتح أي حق تعديل.» |
+| «الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.» | «هذه الصفحة مبنية على البيانات التي تنشرها شركتكم على موقعها الرسمي. استلموها في دقيقة، وعدّلوا ما تشاؤون.» |
+| «الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها… بتاعتكم.» | «هذه الصفحة مبنية على قائمة رسمية منشورة، والاسم كما هو مكتوب فيها… الخاصة بكم.» |
+| «اكتب بريدك على دومين الشركة. هنبعت رسالة تأكيد، وبعدها الصفحة تبقى تحت إيدك.» | «اكتب بريدك على نطاق الشركة. سنرسل رسالة تأكيد، وبعدها تصبح الصفحة تحت إدارتكم.» |
+| «معاينة فقط: مفيش أي حاجة بتتبعت فعلاً من الصفحة دي.» | «معاينة فقط: لا يُرسَل أي شيء فعليًا من هذه الصفحة.» |
+| «الصفحة دي بقت تحت إيدكم» | «هذه الصفحة أصبحت تحت إدارتكم» |
+| «كل اللي مكتوب هنا جاي من بيانات شركتكم…» | «كل ما هو مكتوب هنا مأخوذ من بيانات شركتكم…» |
+| «كل تعديل بيتحفظ باسم الحساب اللي عمله ووقته.» | «كل تعديل يُحفظ باسم الحساب الذي أجراه ووقت إجرائه.» |
+| «الاستلام من الزرار اللي فوق…» | «الاستلام من الزر أعلاه…» |
+| «الصفحة دي مبنية من بيانات عامة» | «هذه الصفحة مبنية من بيانات عامة» |
+| «جمعناها من موقع الشركة الرسمي… ومفيش فيها حاجة من عندنا. لو دي شركتك…» | «جمعناها من موقع الشركة الرسمي… وليس فيها شيء من عندنا. إن كانت هذه شركتك…» |
+| «شركات تانية» / «انتقل لصفحة شركة تانية من غير ما ترجع للقائمة» | «شركات أخرى» / «انتقل إلى صفحة شركة أخرى دون الرجوع إلى القائمة» |
+| «الصورة دي رفعتها الشركة بنفسها…» | «هذه الصورة رفعتها الشركة بنفسها…» |
+
+**The inventory the sweep should have produced the first time.** Every Arabic string in the three files this
+programme edits (`company-pages/template/build.py`, `co_page.py`, `site/index.html`) was scanned for dialect
+markers (مفيش، مش، تاني، استنى، خلاص، بتاع، حاجة، عشان، لسه، اللي، دي، ده، تبقى…). The result is
+`audit/2026-12-27/arabic-register-inventory.json`: **54 strings remain**, each with its file and line. They are
+**not this programme's copy** - they are the site's existing text (error messages, auth feedback, the CV section
+intro, drug-list notes) and I have not rewritten them, because his own words are his to change and a bulk
+rewrite of live copy by an agent is exactly the kind of silent change he objected to. They are listed for him,
+with the file and line, so he can decide string by string.
+
+One of them is worth naming here because it is the same class of copy as the claim line:
+`site/index.html:3554` «الصفحة لسه بتحمّل. استنى لحظة واضغط تاني.» - a backend-not-ready message. Its فصحى form
+would be «الصفحة قيد التحميل. انتظر لحظة ثم اضغط مرة أخرى.»
+
+## Phase Eight: performance, first measurements (27 Dec, 22:46)
+
+Setup: headless Chrome 1440x900, cold cache, three runs, median, `https://pharmandi.com/index.html`. Script
+`/workspace/shot/perf.cjs`. **These are the "before" numbers, production as it stands.**
+
+| Measure | Production now | Target |
+|---|---|---|
+| HTML document (wire, gzip) | **212 KB** | below 200 KB |
+| DOM nodes | **36,326** | below 5,000 |
+| DOMContentLoaded | **1,319 ms** | below 1 s where achievable |
+| Total transfer | 1,077 KB | - |
+| Requests | 60 | - |
+| JavaScript | 210 KB | - |
+
+The handover's 1.9 MB document is 1,979,764 bytes uncompressed and 207,797 bytes gzipped, so it is the DOM and
+the gzipped size that miss the targets, not the raw file alone. The 36,326 nodes are the company directory
+rendered into the home document, which is the item the brief names first: moving the directory to paginated
+loading is the change that moves both numbers, and it is not built yet - it is the next piece of work in this
+phase, not a claim.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
