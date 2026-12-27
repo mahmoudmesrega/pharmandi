@@ -1,10 +1,10 @@
-/* AUD-13 (27 Dec 2026): the home page carries the whole company directory as 1,002 rendered cards, about
+/* AUD-13 (27 Dec 2026): the home page carried the whole company directory as 1,002 rendered cards, about
    30,000 of the document's 36,000 DOM nodes. This pass keeps the crawl path exactly as it is - every company
    stays in the served HTML as a plain link, and the sitemap is untouched - while the cards themselves are
-   rendered for the visible page only, with the rest carried as data and appended on demand.
-   It is deliberately NOT wired into build-site.mjs yet: the page's search filters cards that are already in
-   the DOM, so the client side has to search the data too before this can ship. Run it by hand with --write
-   to see the numbers.
+   rendered for the visible page only and the rest are written to dist/data/co-cards.json, fetched on first
+   need by the page's own search and "show more" control.
+   build-site.mjs runs it with --write after the company pages are built, so the served page always matches
+   this script. Run it by hand without --write to see the numbers for the current build.
    Usage: node scripts/paginate-directory.mjs [--write] [--page 36] */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
@@ -36,7 +36,10 @@ const hrefOf = (c) => (/<h3><a href="([^"]+)"/.exec(c) || [])[1] || '';
 
 const visible = cards.slice(0, PAGE);
 const rest = cards.slice(PAGE);
-const links = cards.map((c) => `<li><a href="${hrefOf(c)}">${nameOf(c).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a></li>`).join('');
+/* NEW-09 (27 Dec 2026): the name is read from the card's own data-coname attribute, which is already
+   HTML-escaped, so escaping it again produced "&amp;amp;" in the anchor text - the text a crawler reads and a
+   no-JavaScript visitor sees. It goes in as it is. */
+const links = cards.map((c) => `<li><a href="${hrefOf(c)}">${nameOf(c)}</a></li>`).join('');
 const data = JSON.stringify(rest);
 /* 27 Dec 2026: the card markup is NOT embedded in the page. It is written as a static asset and fetched the
    first time the page needs it - first search, first "show more" - so the document itself shrinks instead of
