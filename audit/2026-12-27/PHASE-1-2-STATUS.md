@@ -343,3 +343,43 @@ Side findings:
   place, flagged for correction.
 * `/cvs.html` is a 404. The CVs section is the home page anchor `#cvs`. Checked: nothing in `site/` or
   `scripts/` links to it, so it is a missing convenience URL, not a broken link.
+
+### The counter increment on delete: why it has never executed (27 Dec, 22:02)
+
+Third run, one CV, create then delete, on the deployed site:
+
+| Step | cvs documents | cv_stats.pharmacy |
+|---|---|---|
+| before | 0 | 1 |
+| one CV added through the page | 1 | 2 |
+| two confirmed presses of Remove my CV | 1 | 2 |
+
+The create path moves the counter correctly. The delete path never reaches its counter write, and the
+reason is now known rather than guessed:
+
+* The page's `cvRemove` deletes the uploaded file first and only then the record, and it takes the file
+  URL from the row `cvMine()` returns.
+* `cvMine()` only looks at the CVs the page has loaded, which is the public directory - approved CVs only.
+  A pending CV is not in it.
+* The fallback for that case calls `BE.myCv()`, and on the deployed page **`BE.myCv` is not a function**.
+  Proved directly from the signed-in page: `typeof BE.myCv` throws `BE.myCv is not a function`.
+* So the file URL is empty, `deleteCvFile('')` answers false without trying, and the page says "Your CV was
+  not removed". The record and the counter are never touched.
+
+The worker is not the problem: the same signed-in page calling the worker's DELETE on the CV's own file URL
+got `200 {"ok":true,...}`.
+
+So AUD-10's real body is not the increment - the increment works on create - it is that a candidate cannot
+remove a pending CV at all, and the counter therefore cannot fall. The 404 fix from 5d376758 is still
+correct and needed, but it is not the cause of this.
+
+Fix needed, on the branch: give the delete path the CV's own row. Either the page keeps the row it wrote at
+upload time (it has the id and the URL), or `BE.myCv` is restored. Both are small; the first is the smaller
+change and does not add a read.
+
+### A test hook in the build script, recorded on purpose
+
+`scripts/build-site.mjs` carries `PM_ORPHAN_TEST`, which deletes one built page just before the directory
+integrity check runs. It exists so the refusal can be proved end to end (`PM_ORPHAN_TEST=1 node
+scripts/build-site.mjs` stops with exit 1 and names the slug). It cannot fire without the variable set, and
+it is written down here so nobody finds it later and wonders what it is for.
