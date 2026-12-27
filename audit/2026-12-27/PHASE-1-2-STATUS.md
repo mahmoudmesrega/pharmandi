@@ -410,6 +410,22 @@ where he put it.
 Not yet proved live: the row write and the guard are branch-only and the site is deployed from another
 commit, so the proof is a deploy plus one pass as a new account. The build passes.
 
+### AUD-05: the four empty sections (27 Dec, 22:40)
+
+Checked in the renderers rather than by eye, and each of the four has a defined empty state:
+
+| Section | Empty state | Where |
+|---|---|---|
+| Marketplace | "no listings yet" for an unfiltered board, and a separate "no results" for a filtered one that matches nothing | `renderMarket()`, keys `mkt_empty` / `no_results` |
+| Supplies | a one-line note across the grid instead of a hidden section - the section used to disappear and the nav link then opened a blank page | `renderSupplies()`, key `sup_empty` |
+| Jobs | a one-line note across the list | `renderJobs()`, key `jobs_empty` |
+| Home Featured strip | hidden entirely until it has items, so an empty strip leaves no gap | `#featured{display:none}` plus the `hidden` attribute in the markup |
+
+No listing was created to fill any of them. The sample rows that Marketplace shows when the live board is empty
+carry an explicit "Example listing" badge in the renderer (`pick(0,'Example listing',…)`), so they cannot be
+mistaken for a real listing - but that is a source-level reading, not a screenshot: the visual proof of each
+empty state needs a deploy, and it is the first thing to capture when the branch goes up.
+
 ## Phase Six: company data quality (27 Dec, 22:31)
 
 ### AUD-01 and AUD-02: the handover's numbers, reproduced from the records
