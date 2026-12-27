@@ -636,7 +636,7 @@ def hero(d):
 <div class="hero"><div class="wrap"><div class="{card_cls}">
   <div class="hero-txt">
     {logo_tile}
-    <h1>{T(d['name_ar'], d['name_en_short'])}{d.get('vchip','')}</h1>
+    <h1>{T(d['name_ar'], d['name_en_short'])}{d.get('vchip','')}{badge_slot(d.get('slug'))}</h1>
     {nm_line}
     <p class="lead">{T(d['lead_ar'], d['lead_en'])}</p>
     <div class="chips">{chips}</div>
@@ -972,6 +972,70 @@ def _page_jsonld(d, url):
     return json.dumps(org, ensure_ascii=False)
 
 
+# 27 Dec 2026, AUD-17: the seal never reached a shipped page. The runtime reader lived in co_page.py, but
+# the site build renders through this file, and this file had no badge slot at all - so an approval wrote
+# companies/<slug>.badge and no page ever read it. The slot and the reader live here now, once, and
+# co_page.py uses these same two names rather than keeping a second copy that can drift.
+# 27 Dec 2026, AUD-17: the seal's own rules. Without them the badge slot rendered the SVG at its
+# intrinsic size - a black flower the height of the title - because the styles lived only in the other
+# template. Same values as that template, so the seal looks the same wherever it is drawn.
+BADGE_CSS = """/* 27 Dec 2026, AUD-17: the seal's own rules. Without them the badge slot rendered the SVG at its
+   intrinsic size - a black flower the height of the title - because the styles lived only in the other
+   template. Same values as that template, so the seal looks the same wherever it is drawn. */
+.pbadge{display:none}
+.pbadge.vseal{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:-3px;margin-inline-start:9px}
+.pbadge.vseal svg{width:22px;height:22px;display:block}
+.pbadge.vseal path:first-child{fill:currentColor}
+.pbadge.vseal .ck{fill:none;stroke:#231704;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pbadge.vseal.vb{color:#f2b705}
+.pbadge.vseal.vbl{color:#2c3190}
+"""
+
+
+def badge_slot(slug):
+    """The seal's place in the title. Empty for a record with no slug."""
+    if not slug:
+        return ''
+    return '<span class="pbadge" data-key="' + html.escape(str(slug), quote=True) + '"></span>'
+
+
+BADGE_JS = """<script>
+/* The seal reads the company's own public document - the same single field the directory card reads -
+   so the page and the card cannot disagree: yellow, or blue, or nothing. Read-only; nothing on this page
+   can write it. The answer is kept per tab for ten minutes so a page view does not cost a Firestore read
+   every time: 1,000 views a day from 500 tabs is 500 reads instead of 1,000, and a seal that is taken
+   away can linger in one open tab for at most ten minutes. */
+(function(){
+  var el=document.querySelector('.pbadge[data-key]'); if(!el) return;
+  var key=el.getAttribute('data-key'); if(!key) return;
+  var url='https://firestore.googleapis.com/v1/projects/pharmandi/databases/(default)/documents/companies/'
+        + encodeURIComponent(key) + '?key=AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
+  function paint(t){
+    if(t!=='blue' && t!=='yellow') return;
+    var ar=document.documentElement.lang==='ar';
+    var tip=(ar?'\u0634\u0631\u0643\u0629 \u0645\u0648\u062b\u0642\u0629':'Verified company')+' \u00b7 '
+          + (t==='yellow' ? (ar?'\u0634\u0627\u0631\u0629 \u0630\u0647\u0628\u064a\u0629':'Gold badge') : (ar?'\u0634\u0627\u0631\u0629 \u0632\u0631\u0642\u0627\u0621':'Blue badge'));
+    el.className='pbadge vseal '+(t==='yellow'?'vb':'vbl');
+    el.setAttribute('title',tip); el.setAttribute('aria-label',tip); el.setAttribute('role','img');
+    el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
+  }
+  var CACHE_KEY='pmseal:'+key, TTL=10*60*1000;
+  try{ var raw=sessionStorage.getItem(CACHE_KEY);
+    if(raw){ var c=JSON.parse(raw); if(c&&(Date.now()-c.t)<TTL){ paint(c.v); return; } } }catch(e){}
+  try{
+    fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d || !d.fields) return;
+      var f=d.fields, b=f.badge && f.badge.stringValue;
+      if(b!=='blue' && b!=='yellow') b=(f.verified && f.verified.booleanValue)?'yellow':'';
+      try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({v:b||'', t:Date.now()})); }catch(e){}
+      paint(b);
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+"""
+
+
 def page(d, claimed=False):
     badge = ''
     if claimed:
@@ -1018,7 +1082,7 @@ def page(d, claimed=False):
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">{_page_jsonld(d, page_url)}</script>
 {"" if SITE else '<meta name="robots" content="noindex,nofollow" />'}
-<style>{CSS}</style>
+<style>{CSS}{BADGE_CSS}</style>
 </head>
 <body class="ar">
 {SPRITE}
@@ -1040,7 +1104,7 @@ def page(d, claimed=False):
 </div>
 </div>
 {footer(d)}
-</body>
+{BADGE_JS}</body>
 </html>
 """
 

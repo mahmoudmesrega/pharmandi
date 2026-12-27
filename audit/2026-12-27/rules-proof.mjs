@@ -182,7 +182,8 @@ async function main() {
   r = await commit('qa', jobWrites({ uid: UID.qa, adId: 'adP1secondad000000001', slug: SLUG.sealed, day, mid, pending: 2 }));
   check('P1-15 a second ad from the same company is accepted', r.status === 200, 'HTTP ' + r.status + ', pending before=' + field(capBefore2, 'pending'));
   const capAfter2 = (await get('adCaps/' + UID.qa)).json?.fields || {};
-  check('P1-15b the pending counter rose to two', Number(field(capAfter2, 'pending')) === 2, 'pending=' + field(capAfter2, 'pending'));
+  check('P1-15b the pending counter rose to two', r.status === 200 && Number(field(capAfter2, 'pending')) === 2,
+    'second ad HTTP ' + r.status + ', pending=' + field(capAfter2, 'pending'));
 
   // P1-17 republish: the only path where an increase and a decrement can meet in one batch, so the
   // counter must land exactly one higher, never two.
@@ -309,7 +310,8 @@ async function main() {
   ]);
   check('P2-10 an owner deleting a pending ad moves the counter down', r.status === 200, 'HTTP ' + r.status);
   const capAfter = (await get('adCaps/' + UID.qa)).json?.fields || {};
-  check('P2-10b the counter landed one lower', Number(field(capAfter, 'pending')) === 0, 'pending=' + field(capAfter, 'pending'));
+  check('P2-10b the counter landed one lower', r.status === 200 && Number(field(capAfter, 'pending')) === 0,
+    'delete HTTP ' + r.status + ', pending=' + field(capAfter, 'pending'));
 
   // P2-12 a second claim by the same account for a different page: the id is per slug, so it is a create
   r = await commit('qa', [{ update: { name: docName('companyClaims/' + UID.qa + '__proof-second-page'), fields: {

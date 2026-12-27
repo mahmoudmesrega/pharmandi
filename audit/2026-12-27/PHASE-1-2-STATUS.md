@@ -177,24 +177,37 @@ proves it: a clean build passes, a deliberately orphaned card fails the build wi
 page with no card is reported rather than silently dropped. Four tests, all passing; the full build prints
 "1002 cards, 1002 pages, 0 cards without a page" from the real numbers.
 
-### AUD-17 — root cause found, fix not built yet
+### AUD-17 — the seal never reached a shipped page (fixed on the branch)
 
-The page and the approval do not share a source at all:
+Root cause, and it is not the one the handover describes. The site build renders company pages through
+`company-pages/template/preview_page.py`, which hands each record to `build.py`'s `page()`. The badge slot
+and the runtime reader lived in `co_page.py`, a template the build does not use - its own docstring says it
+is the renderer, which is how the mistake survived. So an approval wrote `companies/<slug>.badge` and no
+shipped page had anything to read it: the seal could not appear on any company page, whatever the claim did.
 
-* The claim approval writes Firestore: `companies/<slug>.badge = 'yellow'`, `companyOwners/<slug>.approvedUid`,
-  and the card's `claimState`/`claimCompany`/`listed`.
-* A company page is a **static file built ahead of time**. Its seal comes from the record at build time:
-  `co_page.py` draws it only when the record carries `badge == "verified"`, and only when `BADGE_OK` is set
-  in the build environment. Nothing on the page reads Firestore.
-* So an approval can never appear on a page without a rebuild, and even then the two sides disagree about
-  the value: the approval writes `yellow`, the template looks for `verified`.
-* Worse, the claim bar the template draws when `claimed=True` is hardcoded with an invented email address
-  and an invented edit date. It must never render as it stands.
+What was done:
 
-Production holds exactly one `companies` document (the test company), so no real company is affected today.
-The honest fix, to build next: one vocabulary (`badge: 'yellow'` for the owner's seal, since that is what
-the job rule and the live data already use), the page reading the public `companies/{slug}` document at
-runtime to draw the seal, and the hardcoded claim bar either driven by real fields or removed.
+* `build.py` now carries the slot (`badge_slot(slug)`, next to the title), the reader (`BADGE_JS`) and the
+  seal's own CSS (`BADGE_CSS`). `co_page.py` uses those same two names instead of its own copy, so there is
+  one implementation and it cannot drift again.
+* The reader draws yellow or blue and nothing else, from the company's public document - the same single
+  field the directory card reads - so the page and the card cannot disagree. It refuses to draw a badge the
+  record claims for itself.
+* The read is cached per tab for ten minutes: 1,000 page views a day from 500 tabs costs 500 Firestore reads
+  instead of 1,000, against a 50,000-a-day free budget. A revoked seal can linger in one open tab for at most
+  ten minutes; that trade is deliberate and short.
+* The invented audit line under the claim bar (a made-up address and a made-up edit time) is gone. The bar
+  itself stays, because it is the way into the claim flow, and it draws the audit line only when the record
+  carries real `last_edit_by`/`last_edit_at` fields.
+
+Proved by rendering: all 1,002 built pages now carry the slot and the reader. A local render of a real page
+with the read answered as "yellow" shows a small gold seal after the company name at 1280 and at 390, and
+the same page answered as "no badge" shows nothing at all. Screenshots: `seal-yellow-1280.png`,
+`seal-yellow-390.png`, `seal-none-1280.png`. These are local renders with a stubbed read - sample data, not
+a production page.
+
+Not yet verified, and it needs his approval to verify: that an approval on a real claim makes the seal appear
+on the real page. That needs a claim approved on production, which is his decision.
 
 ### A standing test failure, found on the way (Phase Four)
 
