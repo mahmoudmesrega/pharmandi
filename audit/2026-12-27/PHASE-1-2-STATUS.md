@@ -289,42 +289,54 @@ Proved by render at 1280: `claimline-unclaimed.png` shows the line and the panel
 shows the gold seal, no line, no panel, and the contact facts across the full width. Both are local renders
 with the read stubbed - sample data, not a production page.
 
-## 6. Phase Four — the CV counter, tested against production (27 Dec, 21:35)
+## 6. Phase Four — the CV counter, measured on production (27 Dec, 21:35 and 21:38)
 
-Run with the user's authority to create and remove test CVs. Account: pharmandi9+qa.user2@gmail.com.
-Production is back to the state it was in before the run: `cvs` and `cvs_private` hold no documents, and
-`cv_stats/pharmacy` is 1, exactly as it was found.
+Two runs, both with the user's authority to create and remove test CVs, account pharmandi9+qa.user2.
+Production is back to the state it was found in both times: `cvs` and `cvs_private` empty, `cv_stats/pharmacy` 1.
 
-What was measured:
+**Run one** added a CV and showed the counter at 2 with one document, then appeared to show a delete that
+left the counter at 2. **That reading was wrong**: a stray press of "Add your CV" had created a second CV,
+so the arithmetic was 1 + 2 creates - 1 delete = 2. The counter had moved correctly. Recorded here because
+the first version of this section claimed a defect that the data does not support.
+
+**Run two** isolated one create and one delete:
 
 | Step | cvs documents | cv_stats.pharmacy |
 |---|---|---|
 | before | 0 | 1 |
-| after adding one CV through the page | 1 | 2 |
-| after pressing Remove my CV (confirmed) | 1 (the second CV) / 0 | 2 |
+| one CV added through the page | 1 | 2 |
+| after two presses of Remove my CV | 1 | 2 |
 
-Two findings, both real, both about AUD-09/AUD-10:
+The create moves the counter correctly (+1). The delete does not remove the record, and the counter stays.
 
-1. **The delete does not move the counter.** The CV document and its private half were removed, and
-   `cv_stats/pharmacy` stayed at 2. The page's delete path sends `cv_stats/{qual}` with
-   `increment(-1)` and `cv_stats_private/{qual}` with `{via:id}` in the same batch, so either the rule
-   refused the counter half and the whole batch should have failed (it did not - the CVs did disappear),
-   or the qualification read from the CV was empty and the counter write was skipped. This is the exact
-   behaviour AUD-10 describes, now reproduced on the live site.
-2. **The counters were already wrong before any test.** At the start, `cvs` and `cvs_private` held zero
-   documents while the public totals showed Pharmacists 1 and Technicians 1. So the site publishes CV
-   totals for CVs that do not exist. That is the reconciliation mechanism AUD-10 asks for, missing.
+### Root cause of the delete (AUD-09/AUD-10)
 
-Also observed, and not yet explained: a second CV was created by an extra press of "Add your CV" (the page
-opened a "Which one are you? Company / Personal" chooser instead of the form on the second press, and a CV
-was written anyway), and the second record did not disappear on two confirmed Remove presses. The test data
-was removed with the deployer's own access so nothing was left behind; the extra record and the failed
-second delete are recorded as a defect to reproduce, not as an artefact of the test.
+`deleteCvFile()` deletes the uploaded file first, and the record is removed only if that file delete
+succeeds. Any answer other than ok - including **404, a file that is already gone** - counts as a failure:
+the record is kept and the user is told "Your CV was not removed: its file could not be deleted just now."
 
-Side findings from the same run:
+Proved directly: calling the worker's DELETE on the CV's own file URL from the signed-in page returned
+`200 {"ok":true,...}`. So the worker works; the failure is in the ordering rule. Once the file is gone by any
+route - a previous attempt, a retry, an admin action - the record can never be removed by the candidate and
+the counter never falls. That is the state I put the record in by deleting its file out of band, and it is
+exactly the state a real candidate reaches when one attempt half-succeeds.
+
+Fix on the branch: a 404 on the file is the state the delete was asking for, so it counts as done and the
+record goes with it. Everything else still refuses and says so, which is the right behaviour for a real
+failure.
+
+### Still open from this phase
+
+* The counters disagree with the data before any test: zero CV documents while the public totals show
+  Pharmacists 1 and Technicians 1. Whatever the totals are derived from, they are not the documents.
+* A second press of "Add your CV" opened a "Which one are you? Company / Personal" chooser instead of the
+  form, and a CV was written anyway. Two defects in one path.
+* With the 404 fix in, the create-then-delete cycle needs re-running to show the counter falling 2 to 1 and
+  the record going. That is the next step, not a claim.
+
+Side findings:
 * The vault entry "Pharmandi QA cand 2" holds a password for pharmandi9+qa.cand@gmail.com, an address that
   is not one of the eleven accounts in the project: the site answers "Wrong email or password". Left in
   place, flagged for correction.
 * `/cvs.html` is a 404. The CVs section is the home page anchor `#cvs`. Checked: nothing in `site/` or
-  `scripts/` links to `/cvs.html`, so it is a missing convenience URL, not a broken link. A note for the
-  report, not a defect.
+  `scripts/` links to it, so it is a missing convenience URL, not a broken link.

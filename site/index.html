@@ -7196,6 +7196,11 @@ function deleteCvFile(url,tries){
     return fetch(url,{method:'DELETE',headers:tok?{Authorization:'Bearer '+tok}:{}});
   }).then(function(r){
     if(r&&r.ok){ cvOrphanDrop(url); return true; }
+    /* 27 Dec 2026, found on production: a file that is already gone (404) was treated as a failure, so the
+       record was kept and the counter never fell - a candidate could be left with a CV they can never
+       remove, and the public total counting a file that no longer exists. A missing file is the state the
+       delete was asking for, so it counts as done. */
+    if(r&&r.status===404){ cvOrphanDrop(url); return true; }
     if(left>0) return deleteCvFile(url,left-1);
     cvOrphanPush(url); return false;
   }).catch(function(){
