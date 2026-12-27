@@ -1,0 +1,32 @@
+=== PHASE ONE — job posting and company ownership
+PASS  P1-1 unverified account cannot post a job  [HTTP 403]
+PASS  P1-2 account without an approved claim cannot post a job  [HTTP 403]
+PASS  P1-3 approval in one press  [HTTP 200]
+PASS  P1-4 the approved card names its page  [claimCompany=proof-sealed-page]
+PASS  P1-4b the approved card is listed with no separate switch  [listed=true]
+FAIL  P1-5 approved owner can post a job  [HTTP 403]
+      last response: {"error":{"code":403,"message":"\nevaluation error at L135:24 for 'create' @ L135, false for 'create' @ L1205, evaluation error at L138:24 for 'update' @ L138, evaluation error at L145:24 for 'update' @ L145, evaluation error at L158:24 for 'update' @ L158, fa
+FAIL  P1-6 job carries the company uid  [companyUid=undefined]
+      last response: {"error":{"code":403,"message":"\nevaluation error at L135:24 for 'create' @ L135, false for 'create' @ L1205, evaluation error at L138:24 for 'update' @ L138, evaluation error at L145:24 for 'update' @ L145, evaluation error at L158:24 for 'update' @ L158, fa
+FAIL  P1-6b job lands pending moderation  [status=undefined]
+      last response: {"error":{"code":403,"message":"\nevaluation error at L135:24 for 'create' @ L135, false for 'create' @ L1205, evaluation error at L138:24 for 'update' @ L138, evaluation error at L145:24 for 'update' @ L145, evaluation error at L158:24 for 'update' @ L158, fa
+PASS  P1-7 another account cannot post under that company  [HTTP 403]
+PASS  P1-8 a duplicate claim cannot take a bound page  [HTTP 403]
+PASS  P1-9 a rejected claim grants nothing  [HTTP 403]
+PASS  P1-10 a signed-out write is refused  [HTTP 403]
+PASS  P1-11 the owner row cannot be handed to another account  [HTTP 403]
+PASS  P1-12 a page with no owner row can be bound  [HTTP 200]
+PASS  P1-13 a company account cannot write its own owner row  [HTTP 403]
+=== PHASE TWO — rules and claim moderation
+PASS  P2-1 a normal account cannot list the claim queue  [HTTP 403]
+PASS  P2-2 a claimant cannot approve their own claim  [HTTP 403]
+PASS  P2-3 the admin can list the claim queue  [HTTP 200, 4 claims]
+PASS  P2-4 the admin can reject a claim  [HTTP 200]
+FAIL  P2-5 a user cannot reset their own pending counter  [HTTP 200]
+      last response: { "writeResults": [{ "updateTime": "2026-12-27T14:05:04.399621Z" }], "commitTime": "2026-12-27T14:05:04.399621Z" } 
+PASS  P2-6 a user cannot read another account's counter  [HTTP 403]
+PASS  P2-7 the admin can change a cap  [HTTP 200]
+PASS  P2-8 a company can create its own cap request  [HTTP 200]
+PASS  P2-9 a normal account cannot approve a cap request  [HTTP 403]
+
+=== 20 passed, 4 failed
