@@ -10593,7 +10593,10 @@ async function pmBootFB(){
        owner read its own row. */
     /* 27 Dec 2026: "Remove my CV" did nothing because the button looked for the person's CV inside the
        public list, and the list the page holds does not always carry their own row (pending, or
-       filtered). Ask the database for it by uid instead. */
+       filtered). Ask the database for it by uid instead. This reader exists on the branch but never
+       reached production, which is the half of AUD-09 that a deploy fixes; on the branch the gap was a
+       row that came back without a cvUrl, and cvRemove now asks for this reader whenever the row it
+       holds cannot name the file. */
     myCv: async function(){
       var u=auth.currentUser; if(!u) return null;
       try{
@@ -10808,16 +10811,6 @@ async function pmBootFB(){
       if(audit) BE.auditAppend(b,'cv.delete',id,was,'deleted');
       await b.commit(); },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
-    /* 27 Dec 2026, AUD-09/AUD-10: cvRemove already called BE.myCv() when the page's own list had no row for
-       the person, and on the deployed page that function did not exist - so the fallback threw, the file
-       URL came back empty, and Remove my CV could never delete a pending CV or move its counter. This is
-       the row the candidate owns: the rules let them read and delete it. */
-    myCv:async function(){ var u=auth.currentUser; if(!u) return null;
-      try{ var q=await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('applicantUid','==',String(u.uid)),fs.limit(5)));
-        var list=q.docs.map(function(d){ var v=d.data()||{}; v.id=d.id; return v; });
-        list.sort(function(a,b){ var t=function(x){ return (x&&x.ts&&x.ts.toMillis)?x.ts.toMillis():0; }; return t(b)-t(a); });
-        return list[0]||null;
-      }catch(e){ pmWarn('reading your CV',e); return null; } },
     /* 13 Dec 2026, his rule: a company edits the words on its own ad instead of deleting it and
        posting again. The rules accept only these fields and only from the ad's owner. */
     updateAd:async function(id,patch){

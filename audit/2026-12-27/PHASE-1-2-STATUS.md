@@ -325,42 +325,44 @@ Fix on the branch: a 404 on the file is the state the delete was asking for, so 
 record goes with it. Everything else still refuses and says so, which is the right behaviour for a real
 failure.
 
-### The "Which one are you?" chooser on the CV page: reproduced (27 Dec, 22:13)
+### The "Which one are you?" chooser on the CV page: the exact sequence (27 Dec, 22:22)
 
-**Correction to my own first account of this run:** the sign-in dialog in the first screenshot was opened by
-my own test press, not by the page on load, so the claim that the CV page opens with that dialog on top of it
-is withdrawn. The load-time half is unverified: I did not watch a clean reload of the CV page in this state
-before my press changed the page. Steps 1-3 below are what was measured directly.
+Condition, measured on a clean page load, not inferred: **signed in, and `accounts/{uid}` does not exist.**
+That is every brand-new account for its first minutes, and it was the state the QA candidate was in during
+the first CV run.
 
-The auditor could not reproduce it, and now the condition is known: it needs a **signed-in person whose
-`accounts/{uid}` row does not exist yet**. That is the state a brand-new account is in for the first minutes
-of its life, and it is the state the QA candidate was in during the first CV run.
+Measured on the deployed site with that row removed for the test (reload of `https://pharmandi.com/?cb=...#cvs`):
 
-Sequence reproduced on the deployed site, signed in as the QA candidate, with that account's row removed for
-the test (screenshots `chooser-1-signin-over-cvs.png`, `chooser-2-which-one.png`):
+| What was read | Result |
+|---|---|
+| `BE.uid()` | the QA candidate's uid - signed in |
+| `ACCT` | **set**, keys `name, email, uid, verified` - built from the auth user, not from the accounts row |
+| `BE.acctExists(uid)` | `false` |
+| open dialogs three seconds after load | **`kind-dlg`** - "Which one are you? Company / Personal", opened with no press at all |
+| `elementFromPoint` at the centre of the "Add your CV" tile while that dialog is up | a `DIV` **outside** the tile - the press lands on the dialog's backdrop |
+| the same point after dismissing the dialog | inside the tile; pressing it opens `#cv-dlg` |
 
-1. Pressing **Add your CV** while signed in puts the **"Welcome to Pharmandi / Sign in"** dialog on the
-   page, under a header that already shows the person's avatar. Reason: the CV entry point decides by the
-   cached account row (`ACCT`), not by whether anyone is signed in, and with no row `ACCT` is null, so
-   `openSignin('signin')` runs for a person who is already signed in.
-2. Closing that dialog makes **"Which one are you? Company / Personal"** appear in its place, about 300 ms
-   later: `maybeAskKind()` was waiting for the other dialog to close before it asked, so the question lands
-   after the person has already moved on.
-3. Pressing "Add your CV" in that state opens the sign-in dialog again, not the CV form. The form never opens,
-   so a CV cannot be added from that press at all.
+So the sequence is: a signed-in person whose account row is missing lands on the CV page and the
+**Company / Personal** question is already on top of it. The "Add your CV" tile is covered, so a press there
+does nothing and the chooser is what the person sees - the form never opens. Answer or dismiss the question
+and the same press opens the form normally.
 
-What that means for the reported defect: the "chooser instead of the form" half is real and now captured. The
-"a CV was written anyway" half I could **not** reproduce on today's build - in this state the form never opens,
-and two presses of "Add your CV" with the account row present open only the CV form, with no error
-(`#cv-dlg[open]` both times, no console error). So the earlier note over-claimed that part; what is proved is
-that the press is answered by the wrong dialog, not that it writes a CV.
+**Withdrawn, because it was my own harness:** the earlier note said the CV entry point opens the *sign-in*
+dialog for a signed-in person. It does not. `ACCT` is set for any signed-in user, and my test had set it to
+null by hand on a page that was never reloaded, so the press I measured was against a state the site never
+produces. The sign-in dialog in the first screenshot came from that press.
 
-The fix belongs in the entry point: ask `BE.acctExists` first, and if the row is missing send the person to the
-chooser once and open the CV form after the row exists, instead of showing a sign-in dialog to someone who is
-already signed in. Not built yet - it changes a path shared with sign-in, so it needs its own test.
+**Not reproducible, and now explained:** "a CV was written anyway". In this state the form cannot be opened,
+and two presses of the tile with the account row present open only the CV form, twice, with no console error.
+The CV written in the first run belongs to the ordinary upload that followed the chooser being answered, not
+to the press.
 
-Production was restored after the test: the QA candidate's account row is back with its original fields and
-`created` stamp, `cvs` and `cvs_private` are empty, and `cv_stats` is untouched.
+The fix belongs in the entry point: when `acctExists` is false, the question should be asked at the moment the
+person acts (and the CV form opened straight after it is answered), instead of a dialog covering the page they
+arrived on. Not built yet - it changes the path a new account takes on first use, so it needs its own test.
+
+Production was restored after both runs: the QA candidate's account row is back with its original fields and
+`created` stamp, `cvs` and `cvs_private` are empty, `cv_stats` untouched.
 
 ### Still open from this phase
 
