@@ -168,3 +168,37 @@ Two concrete leads, found by reading the code rather than the handover:
   as a hardcoded string and lists orphan pages after it; nothing fails the build, and the zero is written
   into the message whether or not it is true. AUD-07 asks for a check that fails the build, so this line
   becomes a real count and a non-zero exit, with a test fixture that deliberately orphans an entry.
+
+### AUD-07 — done and tested
+
+The check now lives in `scripts/lib/index-integrity.mjs` (`checkDirectoryIntegrity`), the build prints the
+real card, page and missing counts, and a card with no page still throws. `tests/company-index-integrity.test.mjs`
+proves it: a clean build passes, a deliberately orphaned card fails the build with the slug named, and a
+page with no card is reported rather than silently dropped. Four tests, all passing; the full build prints
+"1002 cards, 1002 pages, 0 cards without a page" from the real numbers.
+
+### AUD-17 — root cause found, fix not built yet
+
+The page and the approval do not share a source at all:
+
+* The claim approval writes Firestore: `companies/<slug>.badge = 'yellow'`, `companyOwners/<slug>.approvedUid`,
+  and the card's `claimState`/`claimCompany`/`listed`.
+* A company page is a **static file built ahead of time**. Its seal comes from the record at build time:
+  `co_page.py` draws it only when the record carries `badge == "verified"`, and only when `BADGE_OK` is set
+  in the build environment. Nothing on the page reads Firestore.
+* So an approval can never appear on a page without a rebuild, and even then the two sides disagree about
+  the value: the approval writes `yellow`, the template looks for `verified`.
+* Worse, the claim bar the template draws when `claimed=True` is hardcoded with an invented email address
+  and an invented edit date. It must never render as it stands.
+
+Production holds exactly one `companies` document (the test company), so no real company is affected today.
+The honest fix, to build next: one vocabulary (`badge: 'yellow'` for the owner's seal, since that is what
+the job rule and the live data already use), the page reading the public `companies/{slug}` document at
+runtime to draw the seal, and the hardcoded claim bar either driven by real fields or removed.
+
+### A standing test failure, found on the way (Phase Four)
+
+`tests/cv-page-gate.test.mjs` fails 5 of 17 cases, and it failed the same 5 on the commit before this work,
+so it is not a regression: the page's `cvViewer()`/`menuCvs()` no longer match the rule the test encodes
+(the test was written to catch exactly this drift). That belongs to AUD-09/10/11 and is recorded for Phase
+Four rather than fixed here.
