@@ -1543,7 +1543,7 @@ nav.main a{white-space:nowrap}
      fit and the sideways swipe is the honest control. */
   @media (min-width:1100px){
     .hp-cards-row .hp-cards-in .hp-cards-scroll{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
-      overflow:visible;max-width:1240px;margin:0 auto;padding:6px 0 16px}
+      overflow:visible;width:min(1240px,calc(100% - 76px));margin:0 auto;padding:6px 0 16px}
     .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc{flex:none;min-width:0;width:auto}
     .hp-cards-row .hp-cards-in > *:not(.hp-cards-scroll){display:none}
   }
