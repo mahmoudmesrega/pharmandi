@@ -511,6 +511,10 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
   header.top{height:auto}
   header.top .wrap{height:auto;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
   header.top .topbar{height:auto;min-height:56px;padding:0}
+  /* 27 Dec 2026: below 761px the sign-in control kept the old white-on-white treatment meant for the
+     teal bar, on a bar that is now white - so the control was in the viewport and invisible. The navy
+     pill the desktop bar uses applies here too. */
+  header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px}
   body{padding-top:124px}
   html{scroll-padding-top:124px}
 }
