@@ -7992,7 +7992,11 @@ function renderCvMine(){
   bar.innerHTML='<div class="cv-mine-in"><div><b>'+esc(t('cvs_mine_h'))+'</b><span class="mini">'+(function(d){ return d?esc(t('cvs_mine_p').replace('{d}',d)):''; })(fmtDate(c.ts))+'</span>'+file+'<span class="mini cv-st '+st+'">'+esc(t('cv_st_'+st))+'</span></div>'+
     '<button class="btn ghost small" type="button" data-cv-remove="1">'+esc(t('cvs_mine_rm'))+'</button></div>';
 }
-function cvRemove(btn){   var c=cvMine();   if(!c && window.BE && BE.myCv){     BE.myCv().then(function(row){       if(!row){ pmSayErr('removing a CV',{code:'no-cv'},'مفيش سيرة ذاتية على حسابك.','There is no CV on your account.'); return; }       cvRemoveWith(row, btn);     }).catch(function(e){ pmSayErr('removing a CV',e,'ما قدرناش نوصل للسيرة الذاتية بتاعتك. جرّب تاني.','We could not reach your CV. Try again.'); });     return;   }   if(!c){ pmSayErr('removing a CV',{code:'no-cv'},'مفيش سيرة ذاتية على حسابك.','There is no CV on your account.'); return; }
+function cvRemove(btn){   var c=cvMine();
+  /* 27 Dec 2026: the page's list holds the public directory, which carries approved CVs only, so a pending
+     CV of one's own was not in it - and even a matching row could arrive without the file URL. Whenever the
+     row we have cannot name the file, ask for the candidate's own row before doing anything else. */
+  if((!c || !c.cvUrl) && window.BE && BE.myCv){     BE.myCv().then(function(row){       if(!row){ pmSayErr('removing a CV',{code:'no-cv'},'مفيش سيرة ذاتية على حسابك.','There is no CV on your account.'); return; }       cvRemoveWith(row, btn);     }).catch(function(e){ pmSayErr('removing a CV',e,'ما قدرناش نوصل للسيرة الذاتية بتاعتك. جرّب تاني.','We could not reach your CV. Try again.'); });     return;   }   if(!c){ pmSayErr('removing a CV',{code:'no-cv'},'مفيش سيرة ذاتية على حسابك.','There is no CV on your account.'); return; }
   if(btn && btn.getAttribute('data-armed')!=='1'){
     btn.setAttribute('data-armed','1'); btn.textContent=t('cvs_rm_confirm');
     setTimeout(function(){ if(btn.isConnected){ btn.removeAttribute('data-armed'); btn.textContent=t('cvs_mine_rm'); } },5000);
@@ -10804,6 +10808,16 @@ async function pmBootFB(){
       if(audit) BE.auditAppend(b,'cv.delete',id,was,'deleted');
       await b.commit(); },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
+    /* 27 Dec 2026, AUD-09/AUD-10: cvRemove already called BE.myCv() when the page's own list had no row for
+       the person, and on the deployed page that function did not exist - so the fallback threw, the file
+       URL came back empty, and Remove my CV could never delete a pending CV or move its counter. This is
+       the row the candidate owns: the rules let them read and delete it. */
+    myCv:async function(){ var u=auth.currentUser; if(!u) return null;
+      try{ var q=await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('applicantUid','==',String(u.uid)),fs.limit(5)));
+        var list=q.docs.map(function(d){ var v=d.data()||{}; v.id=d.id; return v; });
+        list.sort(function(a,b){ var t=function(x){ return (x&&x.ts&&x.ts.toMillis)?x.ts.toMillis():0; }; return t(b)-t(a); });
+        return list[0]||null;
+      }catch(e){ pmWarn('reading your CV',e); return null; } },
     /* 13 Dec 2026, his rule: a company edits the words on its own ad instead of deleting it and
        posting again. The rules accept only these fields and only from the ad's owner. */
     updateAd:async function(id,patch){
