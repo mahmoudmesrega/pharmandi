@@ -2143,6 +2143,16 @@ html.hp-home .skip-link{position:absolute}
     max-height:calc(100vh - 64px);overflow-y:auto;box-shadow:0 14px 28px rgba(6,14,36,.3)}
   html header.top nav.main.open a{color:#fff;padding:12px 10px;font-size:.95rem}
   html header.top nav.main.open a:hover,html header.top nav.main.open a.cur{background:rgba(255,255,255,.14);color:#fff}
+  /* 27 Dec 2026, his phone: the section row under the hero was a sideways scroller, so at phone
+     width one tall card filled the screen and the row read as pushed off to the right. On a phone
+     it is a plain two-column row now, on the same margins as the rest of the page, with the
+     picture half the height it was. */
+  @media (max-width:520px){
+    .hp-cards-scroll{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:6px 16px 16px;--cc-img:104px}
+    .hp-cc{flex:none;min-width:0;width:auto;border-radius:14px}
+    .hp-cc h3{font-size:14.5px;line-height:1.25;margin:8px 10px 2px}
+    .hp-cc p{font-size:12px;line-height:1.4;margin:0 10px 10px}
+  }
   html header.top .wordmark{order:1;font-size:1.12rem;margin-inline-end:auto}
   html header.top .wordmark .wm-mark{height:28px}
   html header.top .top-actions{order:2;gap:6px;flex:0 0 auto}
@@ -2331,6 +2341,12 @@ document.documentElement.classList.add(r&&r[1]==='a'?'row-a':'row-b');})();
 if(c!=='hdr-fade')return;
 function u(){var h=document.querySelector('.hp-hero');var b=h?h.getBoundingClientRect().bottom:0;d.classList.toggle('hdr-scrolled',b<=64);}
 window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);});})();</script>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script>
+/* 27 Dec 2026: this file exists for one claim run. Opened without a company it is the home page, which
+   is how the reviewer and he both landed on the wrong screen; it now goes straight to the claim. */
+(function(){ if(!/^#claim-/.test(location.hash||'')){ location.replace(location.pathname+location.search+'#claim-masragawy-test'); } })();
+</script>
 </head>
 <body>
 
