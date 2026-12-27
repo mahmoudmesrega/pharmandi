@@ -706,6 +706,25 @@ side is finished.
 Not wired into the build yet, and the page is unchanged: the client side still has to fetch the asset, render
 more cards, and search over it - the page's search reads the cards that are in the DOM at load.
 
+### AUD-13: exactly what the client side has to change, so it is one job not three (27 Dec, 22:54)
+
+Written down because it is the piece that decides whether the gain ships, and because the page's search is the
+one part that cannot be bolted on:
+
+* `site/index.html` line ~11795 holds the directory search. It collects `cards` from the DOM **once, at load**,
+  builds `meta` from them, sorts Egypt first, and the filter handlers then read `meta`. So appending cards later
+  without rebuilding `meta` would give results that silently ignore the new cards - the failure mode that makes
+  a search look broken rather than slow.
+* The fix is to make that collection step a function that can run again (`collect()`), have the deferred fetch
+  call it after appending, and recompute the country and role counts in the same pass so the two selects keep
+  their numbers. That is a contained edit inside one IIFE, but it has to be done in one go with the search test
+  attached, not in halves.
+* Then: `#co-more` appends the next page from `data/co-cards.json`, the fetch is cached for the session, and the
+  five search cases the reviewer set are run against the paginated page - name, country, both, no results, and
+  the Egypt-first default - each compared with what the current page returns today.
+
+Nothing of this is applied. The page in the repo is exactly as it was before the measurement.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
