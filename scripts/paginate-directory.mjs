@@ -6,7 +6,7 @@
    the DOM, so the client side has to search the data too before this can ship. Run it by hand with --write
    to see the numbers.
    Usage: node scripts/paginate-directory.mjs [--write] [--page 36] */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url).pathname;
 const FILE = root + 'dist/index.html';
@@ -38,16 +38,21 @@ const visible = cards.slice(0, PAGE);
 const rest = cards.slice(PAGE);
 const links = cards.map((c) => `<li><a href="${hrefOf(c)}">${nameOf(c).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a></li>`).join('');
 const data = JSON.stringify(rest);
+/* 27 Dec 2026: the card markup is NOT embedded in the page. It is written as a static asset and fetched the
+   first time the page needs it - first search, first "show more" - so the document itself shrinks instead of
+   carrying the same bytes under a different tag. The 1,002 links stay inline, which is what the crawler and
+   the sitemap need. */
 const block = visible.join('\n')
   + `\n<ul id="co-all-links" class="co-all-links" hidden>${links}</ul>`
-  + `\n<script type="application/json" id="co-more-data">${data.replace(/<\//g, '<\\/')}</script>`
-  + `\n<button type="button" class="btn" id="co-more" hidden>Show more companies</button>`;
+  + `\n<button type="button" class="btn" id="co-more">Show more companies</button>`;
 
 console.log('cards:', cards.length, 'visible:', visible.length, 'as data:', rest.length);
 console.log('static links kept:', (links.match(/<a href=/g) || []).length);
 console.log('data block KB:', Math.round(data.length / 1024), 'removed markup KB:', Math.round(cards.slice(PAGE).join('').length / 1024));
 if (write) {
   const out = html.slice(0, open) + block + html.slice(cardsEnd);
+  mkdirSync(root + 'dist/data', { recursive: true });
+  writeFileSync(root + 'dist/data/co-cards.json', data);
   writeFileSync(FILE, out);
   const total = (out.match(/href="\/co\/[a-z0-9-]+\.html"/g) || []).length;
   console.log('written. company hrefs in the file now:', total);

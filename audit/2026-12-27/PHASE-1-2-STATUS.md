@@ -678,6 +678,34 @@ Prediction, recorded before it is measured: the node count falls by about 29,000
 near 212 KB, because the card markup is still in the file as data. The 200 KB target will very likely still be
 missed, and that will be reported as it measures.
 
+### AUD-13 design 1, deferred-JSON version: the document target is met (27 Dec, 22:52)
+
+Changed on the reviewer's instruction: the card markup is **not** embedded in the page. It is written as a
+static asset, `dist/data/co-cards.json`, fetched the first time the page needs it (first search, first "show
+more"), and the 1,002 plain `<li><a>` links stay inline. Measured on the built file, applied to a copy and
+reverted afterwards (the page in the repo is unchanged):
+
+| Measure | Before | After (measured) | Target |
+|---|---|---|---|
+| home document, raw | 1,933 KB | **469 KB** | - |
+| home document, gzipped | 205.5 KB | **97.0 KB** | below 200 KB - **met** |
+| company hrefs in the served HTML | 1,002 | **1,038** (1,002 in the link list plus the 36 rendered cards' own links) | must stay 1,002 |
+| DOM nodes | 36,350 | **9,348** | below 5,000 - **not met** |
+| `#companies` section | 30,241 | 3,239 | - |
+
+**The node target is not reachable by this change, and the arithmetic says so.** With the directory reduced to
+36 cards and 1,002 links, the section is 3,239 nodes and the rest of the page is **6,109** - so even a page with
+no directory cards at all stays around 6,100 nodes, above the 5,000 target, with `#production` at 2,819 the next
+largest. Meeting 5,000 would mean cutting sections he designed, which is not this programme's business.
+
+Cost to record with the win: the deferred asset is 1.67 MB raw (about 1,534 KB of card markup plus JSON
+escaping). It is fetched once per session, on first need, and it is cached like any other static file - but it
+is a cost, and the request count and bytes on the wire have to be measured with it counted in when the client
+side is finished.
+
+Not wired into the build yet, and the page is unchanged: the client side still has to fetch the asset, render
+more cards, and search over it - the page's search reads the cards that are in the DOM at load.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
