@@ -20,6 +20,7 @@ const UID = {
   plain: 'plainUserUid0000000000001',
   unver: 'unverifiedUserUid000000001',
 };
+const CARDNAME = 'Proof Sealed Company';
 const SLUG = { sealed: 'proof-sealed-page', noseal: 'proof-noseal-page', blue: 'proof-blue-page', fresh: 'proof-fresh-page' };
 
 function token(uid, verified = true) {
@@ -74,11 +75,11 @@ function check(name, ok, detail) {
 
 // ---- a job post exactly as the site builds it: ad + pending counter + day counter + per-ad counter
 // + the one-a-minute stamp + the audit row, all in one batch.
-function jobWrites({ uid, adId, slug, day, mid, status = 'pending' }) {
+function jobWrites({ uid, adId, slug, day, mid, status = 'pending', company = CARDNAME }) {
   const d = docName;
   return [
     { update: { name: d('ads/' + adId), fields: {
-      kind: S('job'), title: S('QA job post check'), company: S('Proof Company'), companyKey: S('proof company'),
+      kind: S('job'), title: S('QA job post check'), company: S(company), companyKey: S(company.toLowerCase()),
       companyUid: S(uid), companySlug: S(slug), location: S('Cairo'), contact: S('qa'), desc: S('test'),
       status: S(status), ownerUid: S(uid), day: S(day), dayStart: TS(mid) } },
       updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
@@ -175,6 +176,12 @@ async function main() {
   check('P1-6 job carries the company uid', field(ad, 'companyUid') === UID.qa, 'companyUid=' + field(ad, 'companyUid'));
   check('P1-6b job lands pending moderation', field(ad, 'status') === 'pending', 'status=' + field(ad, 'status'));
 
+  // P1-14 the ad's company name must be the card's own name (SEC-10), so a poster cannot borrow a name
+  for (const p of ['adCaps/' + UID.qa, 'counters/adDay_' + UID.qa, 'counters/lastAd_' + UID.qa]) await drop(p);
+  r = await commit('qa', jobWrites({ uid: UID.qa, adId: 'adP1wrongname000000001', slug: SLUG.sealed, day, mid, company: 'Somebody Else Ltd' }));
+  check('P1-14 an ad cannot borrow another company name', r.status === 403, 'HTTP ' + r.status);
+  for (const p of ['adCaps/' + UID.qa, 'counters/adDay_' + UID.qa, 'counters/lastAd_' + UID.qa]) await drop(p);
+
   // P1-7 a second account cannot post under that company
   for (const p of ['adCaps/' + UID.other, 'counters/adDay_' + UID.other, 'counters/lastAd_' + UID.other]) await drop(p);
   r = await commit('other', jobWrites({ uid: UID.other, adId: 'adP1secondacct0000001', slug: SLUG.sealed, day, mid }));
@@ -245,6 +252,24 @@ async function main() {
   // P2-9 a normal account cannot approve a cap request
   r = await commit('plain', [{ update: { name: docName('capRequests/' + UID.qa), fields: { status: S('approved') } }, updateMask: { fieldPaths: ['status'] }, currentDocument: { exists: true } }]);
   check('P2-9 a normal account cannot approve a cap request', r.status === 403, 'HTTP ' + r.status);
+
+  // P2-10 the owner deletes their own pending ad and the counter follows, naming that ad
+  await seed('adCaps/' + UID.qa, { pending: I(1), ts: TS(mid) });
+  const beforeDelete = await get('ads/adP1approved00000001');
+  console.log('      [diag] ad before delete: HTTP ' + beforeDelete.status + ', status=' + (beforeDelete.json?.fields?.status?.stringValue || '-') + ', ownerUid=' + (beforeDelete.json?.fields?.ownerUid?.stringValue || '-'));
+  r = await commit('qa', [
+    { delete: docName('ads/adP1approved00000001') },
+    { update: { name: docName('adCaps/' + UID.qa), fields: { pending: I(0), ad: S('adP1approved00000001') } },
+      updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
+  ]);
+  check('P2-10 an owner deleting a pending ad moves the counter down', r.status === 200, 'HTTP ' + r.status);
+  const capAfter = (await get('adCaps/' + UID.qa)).json?.fields || {};
+  check('P2-10b the counter landed one lower', Number(field(capAfter, 'pending')) === 0, 'pending=' + field(capAfter, 'pending'));
+
+  // P2-11 the same decrement with no ad named is refused
+  await seed('adCaps/' + UID.qa, { pending: I(2), ts: TS(mid) });
+  r = await commit('qa', [{ update: { name: docName('adCaps/' + UID.qa), fields: { pending: I(1) } }, updateMask: { fieldPaths: ['pending'] }, currentDocument: { exists: true } }]);
+  check('P2-11 a decrement that names no ad is refused', r.status === 403, 'HTTP ' + r.status);
 
   console.log(`\n=== ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -206,7 +206,9 @@ service cloud.firestore {
         && (!d.keys().hasAny(['companyUid']) || (
               d.companyUid == request.auth.uid
            && exists(/databases/$(database)/documents/companyCards/$(d.companyUid))
-           && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.name == d.company
+           /* 27 Dec 2026: a card with no name field made this read error, which reads in a log as a
+              broken rule rather than as the refusal it is. A missing name is simply not equal. */
+           && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.get('name', '') == d.company
         ))
         /* 13 Dec 2026, the owner's last condition: if the typed name is a company Pharmandi has
            verified, the ad must carry a companyUid of the poster's own. So an ordinary account cannot
@@ -280,6 +282,16 @@ service cloud.firestore {
        account's pending count and its own cap; a missing document means no ads yet and the trial cap. */
     function adCapDoc() {
       return /databases/$(database)/documents/adCaps/$(request.auth.uid);
+    }
+    /* the caller's own ad, pending before this batch, and gone after it: the only thing that may
+       lower an account's pending count by itself. */
+    function ownAdLeavesPending(adId) {
+      let a = /databases/$(database)/documents/ads/$(adId);
+      return adId is string && adId.size() > 0 && adId.size() <= 100
+        && exists(a)
+        && get(a).data.ownerUid == request.auth.uid
+        && get(a).data.status == 'pending'
+        && !existsAfter(a);
     }
     function pendIncOk() {
       let p = adCapDoc();
@@ -872,8 +884,21 @@ service cloud.firestore {
       allow create: if isSelf(uid) && verifiedUser() && notSuspended()
         && request.resource.data.keys().hasOnly(['pending','ts'])
         && request.resource.data.pending == 1;
+      /* 27 Dec 2026, AUD-08: this allowed the account to set its own pending count to anything, so a
+         company could zero the counter and post past its 20-ad cap. A decrement now has to name the
+         caller's own pending ad that leaves pending in the same batch, and the counter must land
+         exactly one below where it was. An increase belongs to the ad create (pendIncOk), and a cap
+         belongs to the admin. */
       allow update: if isSelf(uid) && notSuspended()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','ts']);
+        /* no diff() here on purpose: a write carrying a numeric increment makes affectedKeys()
+           evaluation error, and the value checks below already say what may move. */
+        && request.resource.data.get('cap', 20) == resource.data.get('cap', 20)
+        && request.resource.data.get('ad', '') is string
+        && request.resource.data.get('ad', '').size() > 0
+        && request.resource.data.get('ad', '').size() <= 100
+        && ownAdLeavesPending(request.resource.data.get('ad', ''))
+        && getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+             == get(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0) - 1;
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','cap','ts']);
       allow delete: if isAdmin();

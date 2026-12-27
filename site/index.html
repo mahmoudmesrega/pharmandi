@@ -10448,6 +10448,28 @@ async function pmBootFB(){
     /* 27 Dec 2026, his brief: the claim is a record of its own in companyClaims, with a deterministic id
        so a second press or a refresh cannot make a second request. Google says who is asking; the work
        address is what he reads and judges; nothing here claims the address was proved. */
+    /* 27 Dec 2026, the auditor's live finding, fixed once rather than case by case: several documents
+       are written with a deterministic id (companyClaims/<uid>__<slug>, capRequests/<uid>) and were
+       written with setDoc alone. The second time round the document exists, so setDoc is an UPDATE,
+       and every one of those update rules is admin-only - so the second press came back as a bare
+       permission-denied with nothing on screen. This reads first (a missing document denies the read,
+       which is simply "nothing there yet"), creates only when nothing is there, and when something is
+       there returns it so the page can show its real state. Opening the update rules to the account
+       instead would make a rejected claim self-editable, which is exactly what must not happen. */
+    createOnce: async function(ref, data){
+      var pre=null;
+      try{ pre=await fs.getDoc(ref); }catch(e){ pre=null; }
+      if(pre&&pre.exists()) return {created:false,data:(pre.data()||{})};
+      try{ await fs.setDoc(ref,data); return {created:true,data:data}; }
+      catch(e){
+        var c=String((e&&(e.code||e.message))||'');
+        if(!/permission-denied|already-exists/i.test(c)) throw e;
+        var again=null;
+        try{ again=await fs.getDoc(ref); }catch(e2){ again=null; }
+        if(again&&again.exists()) return {created:false,data:(again.data()||{})};
+        throw e;
+      }
+    },
     claimSubmit: async function(o){
       var u=auth.currentUser;
       if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
@@ -10489,16 +10511,9 @@ async function pmBootFB(){
         reviewedBy:'',
         reviewNote:''
       };
-      try{
-        await fs.setDoc(ref,data);
-      }catch(e){
-        var c=String((e&&(e.code||e.message))||'');
-        if(!/already-exists/i.test(c)) throw e;
-        var cur=await fs.getDoc(ref);
-        var d0=(cur&&cur.exists())?(cur.data()||{}):{};
-        return {existing:true,status:String(d0.status||'pending'),claim:d0};
-      }
-      return {existing:false,status:'pending',claim:data};
+      var res=await BE.createOnce(ref,data);
+      var d0=res.data||{};
+      return {existing:!res.created,status:String(d0.status||'pending'),claim:d0};
     },
     /* 27 Dec 2026, his brief: the admin queue reads companyClaims and its two buttons act on one record.
        Approve is one batch - the claim, the company record with the yellow badge, the owner binding and
@@ -10894,7 +10909,16 @@ async function pmBootFB(){
       var uid=auth.currentUser&&auth.currentUser.uid; if(!uid) throw new Error('signed-out');
       var company=(ACCT&&(ACCT.company||ACCT.name))||'';
       var n=parseInt(want,10); if(!(n>0)) n=50;
-      await fs.setDoc(fs.doc(db,'capRequests',uid),{company:String(company),uid:String(uid),want:n,ts:fs.serverTimestamp(),status:'new'});
+      /* 27 Dec 2026: same deterministic-id write as the claim, so the same second-press failure. A request
+         that is already waiting says so; one that was refused says that too, instead of a bare refusal. */
+      var res=await BE.createOnce(fs.doc(db,'capRequests',uid),{company:String(company),uid:String(uid),want:n,ts:fs.serverTimestamp(),status:'new'});
+      if(!res.created){
+        var st=String((res.data&&res.data.status)||'new');
+        alert(st==='rejected'
+          ? pick(0,'Your last request was not approved. Write to us if you need more ads.','طلبك الأخير مااتوافقش عليه. كلّمنا لو محتاج إعلانات أكتر.')
+          : pick(0,'A request is already waiting for review.','فيه طلب مستني المراجعة بالفعل.'));
+        return false;
+      }
       try{ pmWarn('cap-request',null); }catch(e){}
       alert(pick(0,'Request sent. You will hear back soon.','تم إرسال الطلب، وهيظهر لك رد قريب.','Anfrage gesendet. Sie erhalten bald eine Antwort.','Richiesta inviata. Riceverai presto una risposta.'));
       return true;
@@ -10927,7 +10951,16 @@ async function pmBootFB(){
       var uid=auth.currentUser&&auth.currentUser.uid; if(!uid) throw new Error('signed-out');
       await fs.updateDoc(fs.doc(db,'ads',String(id)),{ts:fs.serverTimestamp(),day:pmDayUTC()});
     },
-    deleteAd:async function(id){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id)); if(was==='pending') b.set(fs.doc(db,'adCaps',String((d.data()||{}).ownerUid||'')),{pending:fs.increment(-1),ts:fs.serverTimestamp()},{merge:true}); BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
+    deleteAd:async function(id){ var d=await fs.getDoc(fs.doc(db,'ads',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.delete(fs.doc(db,'ads',id));
+      /* 27 Dec 2026, AUD-08: the rule now proves the decrement against the ad that leaves pending, so the
+         counter has to name it, and it must land exactly one lower than the value the server holds. A
+         numeric increment cannot be proved in rules (the rule sees no computed value), so the next value
+         is read here and sent as a number: if another write moved the counter in between, the rule
+         refuses the whole batch instead of applying a stale number. */
+      if(was==='pending'){ var ou=String((d.data()||{}).ownerUid||''); var cur=0;
+        try{ var cs=await fs.getDoc(fs.doc(db,'adCaps',ou)); cur=Number((cs.exists()&&cs.data().pending)||0)||0; }catch(e){ cur=0; }
+        b.set(fs.doc(db,'adCaps',ou),{pending:Math.max(0,cur-1),ts:fs.serverTimestamp(),ad:String(id)},{merge:true}); }
+      BE.auditAppend(b,'ad.delete',id,was,'deleted'); await b.commit(); },
     deleteRecord:async function(col,id){ if(col!=='applications'&&col!=='requests'&&col!=='plan_requests') return Promise.reject();
       var d=await fs.getDoc(fs.doc(db,col,id)); var b=fs.writeBatch(db); b.delete(fs.doc(db,col,id));
       BE.auditAppend(b,col==='applications'?'application.delete':'request.delete',id,d.exists()?JSON.stringify(d.data()).slice(0,200):'','deleted');

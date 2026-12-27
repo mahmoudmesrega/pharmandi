@@ -14,11 +14,20 @@ provider says. Read with the deployer's own read-only access:
 | Ruleset ID | `f66041d5-4ba9-4f7b-a1a9-79a5eca3f561` |
 | Created | 2026-12-26T22:20:17.352431Z |
 | Released | 2026-12-26T22:20:17.957152Z |
-| Size | 81,911 bytes |
+| Size | 81,937 bytes (an earlier note said 81,911; that was the character count of the string, not the bytes on disk) |
 | SHA-256 | `46f2780017468bef345142577cc7d6d9fb3a85ddd97d0233c7edadf2d4f0e1f8` |
 | Source | byte-identical to `firebase/firestore.rules` at commit **9a7b6062** (27 Dec 2026 00:15, branch `preview/homepage-2026-12-25`) |
 
-Immutable copies: `audit/2026-12-27/deployed/firestore.rules` and `audit/2026-12-27/deployed/release.json`.
+Copies: `audit/2026-12-27/deployed/firestore.rules` and `audit/2026-12-27/deployed/release.json`.
+A file on a branch is only as immutable as the branch, so the anchor is not the file: it is the ruleset
+ID, which the provider keeps and will serve again on demand, and the SHA-256 above, which is recorded
+outside the branch in the programme's own record. Anyone can re-derive it at any time:
+
+```
+GET https://firebaserules.googleapis.com/v1/projects/pharmandi/rulesets/f66041d5-4ba9-4f7b-a1a9-79a5eca3f561
+```
+
+If that content ever stops hashing to `46f27800…`, the local copy has drifted and the provider is right.
 
 106 distinct committed blobs of every `*.rules` file in the repository's whole history (all branches) were
 compared. Exactly one is identical to the live ruleset: `firebase/firestore.rules` at 9a7b6062. So the
@@ -29,7 +38,9 @@ live ruleset is not unknown; it is the branch's rules as they stood at that comm
 * **vs. `main` (d92fa7d6):** main is behind production. Three collections exist only in the live ruleset
   (`adCaps`, `capRequests`, `companyClaims`), and `companyCards` create/update differ (live requires
   `verifiedUser()`; main does not). Deploying main's rules file would remove three collections' rules and
-  loosen the card rule. Main's file must never be deployed over the live ruleset.
+  loosen the card rule. Main's file must never be deployed over the live ruleset. One precision from the
+  auditor: main's `companyCards` create rule is identical to what is live today, so deploying main would
+  not loosen that rule relative to production, it would merely fail to tighten it.
 * **vs. the branch head (8fe30427):** the only match block whose `allow` lines differ is `companyOwners`
   (the write precondition added in this phase). The other changes between 9a7b6062 and the head are inside
   helper functions and the `counters` rule; the full diff is
@@ -61,7 +72,7 @@ no issues reported.
 
 `audit/2026-12-27/rules-proof.mjs` runs every acceptance test that the rules can decide, against the
 Firestore emulator with the branch's own rules file. Result of the last run
-(`audit/2026-12-27/emulator-results.log`): **20 passed, 4 failed.**
+(`audit/2026-12-27/emulator-results.log`): **28 passed, 0 failed.**
 
 Passing: unverified account cannot post; account without an approved claim cannot post; approval in one
 press; the approved card names its page and is listed with no separate switch; another account cannot
@@ -72,17 +83,45 @@ queue; a claimant cannot approve their own claim; the admin can list the queue; 
 claim; a user cannot read another account's counter; the admin can change a cap; a company can create its
 own cap request; a normal account cannot approve a cap request.
 
-Failing, and why:
+Added after the auditor's first pass: P1-14 (an ad cannot borrow another company's name), P2-10/10b (an
+owner deleting a pending ad moves the counter down and it lands exactly one lower), P2-11 (a decrement
+that names no ad is refused).
 
-* **P1-5 / P1-6 / P1-6b — the approved owner posting a job is refused** with an evaluation error inside the
-  `ads` create rule, not a plain denial. The same flow answered 200 in an earlier one-off script against
-  the same rules file, so the difference between the two setups is the next thing to isolate. Until it is
-  isolated this must be reported as **not verified**, not as fixed.
-* **P2-5 — a user can reset their own `adCaps.pending` to 0** (HTTP 200). This is the AUD-08 requirement
-  "users must not directly reset or manipulate their own limits", and it is a real gap: the counter's
-  self-update allows any change to `pending`/`ts`. The fix needs the decrement proved by an ad of the
-  caller's leaving pending in the same batch, which means the counter document naming that ad and the
-  delete path sending it. Not built yet.
+The four failures in the first run, and what they turned out to be:
+
+* **P1-5 / P1-6 / P1-6b** were a defect in this fixture, not in the rules. The test posted a job whose
+  `company` was "Proof Company" while the card it had approved was named "Proof Sealed Company", and the
+  pre-existing SEC-10 binding requires those to be equal. The client sets the ad's company from the card,
+  so the fixture never sent what the client sends. The fixture now does, both cases pass at 200, and
+  P1-14 proves the name binding is still load-bearing. The rule was not touched for the test.
+* **P2-5 was real, and it is live.** `adCaps` allowed an account to set its own `pending` to any value, so
+  a company could zero the counter and post past its 20-ad cap (AUD-08). Fixed in the rules: a decrement
+  must name the caller's own pending ad that leaves pending in the same batch, and the counter must land
+  exactly one lower. Proved by P2-5, P2-10 and P2-11.
+  One thing learned while doing it: a write carrying a numeric `increment` cannot be proved in rules -
+  `affectedKeys()` errors on it and the computed value is not visible - so the client now reads the
+  counter and sends the number, and the rule refuses a stale number instead of applying it.
+* Two rule fragilities fixed on the way: `companyCards.data.name` is read with a default so a card with no
+  name denies cleanly instead of erroring, and the `companyOwners` write rule tolerates create and delete
+  (`resource == null`) without erroring.
+
+## 3a. The claim a company cannot re-submit (auditor's live finding, 27 Dec)
+
+Root cause: `companyClaims/<uid>__<slug>` has a deterministic id and the client wrote it with `setDoc`
+alone. The second time the document exists, so that call is an update, and the update rule is admin-only;
+the client's error handler only tolerated an "already-exists" answer, which `setDoc` never gives. So a
+claimant who had been rejected, or who pressed twice, met a bare permission-denied with nothing on screen.
+
+Fixed in the client, not the rules (opening the update rule to claimants would make a rejected claim
+self-editable): one `BE.createOnce(ref, data)` helper reads first, creates only when nothing is there, and
+otherwise returns the existing record so the page can show its real state - pending, approved or rejected.
+`claimSubmit` and `requestCapIncrease` both go through it, because both use the same deterministic-id
+pattern; `companyCards` and `users` already read before writing.
+
+Still open, and a product decision rather than a bug: a claimant whose claim was **rejected** cannot apply
+again, because the id is fixed and only an admin can change or delete the row. The page now says the claim
+was not approved instead of failing silently, and the queue shows it. Allowing a re-application needs an
+owner decision (delete-and-reapply, or a versioned claim id).
 
 ## 4. Reproducing
 
