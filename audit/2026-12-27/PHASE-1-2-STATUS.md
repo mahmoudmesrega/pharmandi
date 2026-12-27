@@ -264,3 +264,15 @@ admin rule, which is the same shape of message that once turned out to be a fixt
 rule fault. It is recorded as **not verified** until it is resolved. The two related cases that were added
 with it do pass: P2-12 (a second claim by the same account for a different page) and P2-13 (a second cap
 request is refused by the rules, which is exactly why the client reads first).
+
+### AUD-17, second half — the claim box now follows the claim
+
+A company page is a static file, so the "Is this your company? Claim this page" line and the claim panel
+were drawn at build time and stayed after the claim was approved: the page went on telling a company to
+claim the page it already owned. The same single read that draws the seal now answers this too - the
+company's document carries `approvedAt` (or a seal) once a claim has been approved - and the page drops the
+line, the panel, and gives the contact facts the full width instead of half a page.
+
+Proved by render at 1280: `claimline-unclaimed.png` shows the line and the panel; `claimline-claimed.png`
+shows the gold seal, no line, no panel, and the contact facts across the full width. Both are local renders
+with the read stubbed - sample data, not a production page.

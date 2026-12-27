@@ -1019,16 +1019,30 @@ BADGE_JS = """<script>
     el.setAttribute('title',tip); el.setAttribute('aria-label',tip); el.setAttribute('role','img');
     el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
   }
+  /* 27 Dec 2026, AUD-17: the same read answers the other half of the finding. A page is a static file,
+     so its "Is this your company? Claim this page" line was drawn at build time and stayed there after
+     the claim was approved - the company was told to claim the page it already owned. The company's own
+     document says whether that has happened (approvedAt, or a seal), so the line goes when it has. */
+  function claimLine(claimed){
+    if(!claimed) return;
+    var a=document.querySelector('.claimline'); if(a) a.style.display='none';
+    var b=document.querySelector('.claimbox');
+    if(b){ b.style.display='none';
+      /* the box shares a two-column grid with the contact facts; with the box gone the facts take the
+         whole width instead of sitting in half a page. */
+      var g=b.parentElement; if(g) g.style.gridTemplateColumns='1fr'; }
+  }
   var CACHE_KEY='pmseal:'+key, TTL=10*60*1000;
   try{ var raw=sessionStorage.getItem(CACHE_KEY);
-    if(raw){ var c=JSON.parse(raw); if(c&&(Date.now()-c.t)<TTL){ paint(c.v); return; } } }catch(e){}
+    if(raw){ var c=JSON.parse(raw); if(c&&(Date.now()-c.t)<TTL){ paint(c.v); claimLine(c.c); return; } } }catch(e){}
   try{
     fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
       if(!d || !d.fields) return;
       var f=d.fields, b=f.badge && f.badge.stringValue;
       if(b!=='blue' && b!=='yellow') b=(f.verified && f.verified.booleanValue)?'yellow':'';
-      try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({v:b||'', t:Date.now()})); }catch(e){}
-      paint(b);
+      var claimed=!!(f.approvedAt || (f.badge && f.badge.stringValue));
+      try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({v:b||'', c:claimed, t:Date.now()})); }catch(e){}
+      paint(b); claimLine(claimed);
     }).catch(function(){});
   }catch(e){}
 })();
