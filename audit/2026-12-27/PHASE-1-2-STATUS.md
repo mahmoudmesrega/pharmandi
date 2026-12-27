@@ -725,6 +725,30 @@ one part that cannot be bolted on:
 
 Nothing of this is applied. The page in the repo is exactly as it was before the measurement.
 
+### The no-JavaScript trade-off, stated plainly (27 Dec, 23:05)
+
+This is the honest cost of design 1 and it belongs in the report in these words:
+
+* **With JavaScript on** - which is every ordinary visitor - the directory is complete: 36 cards render at once,
+  the rest arrive from `data/co-cards.json` on the first search or the first "show more", and every filter
+  returns the same set the unpaginated page returned. Verified: search, clear, search again, and the country
+  filter, with no double rendering and no cards lost (card count and distinct slugs agree at every step).
+* **With JavaScript off** - a crawler, or a person with scripting disabled - the page offers the **36 rendered
+  cards as browsable** entries, and the other **966 companies as links only**, inside a list that is hidden
+  because its job is the crawl path, not the reading experience. They are reachable, not browsable.
+
+So the sitemap and the link list keep every company discoverable, which is what the brief required, but a
+no-JavaScript visitor cannot page through the directory the way a normal visitor can. If that is not acceptable,
+the alternative is design 2 (real static directory pages), which is a structural change to the home page and his
+decision.
+
+NEW-09 is fixed: the link list was escaping an already-escaped attribute, so three names read `&amp;amp;` in the
+anchor text - the text a crawler reads. The name now goes in as it is, and the built page contains zero
+`&amp;amp;`.
+
+Screenshots of the directory itself, before and after, cropped to the section: `phase7/dirseca-before-*` and
+`phase7/dirseca-after-*` at 1440 and 390, Arabic and English.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
