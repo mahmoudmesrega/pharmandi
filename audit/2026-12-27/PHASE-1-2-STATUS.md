@@ -132,3 +132,20 @@ EMU=http://127.0.0.1:8085 node audit/2026-12-27/rules-proof.mjs
 ```
 
 The suite seeds its own documents, mints its own tokens, and exits non-zero if any case fails.
+
+## 5. Phase Three — investigation opened (AUD-17, AUD-07)
+
+Two concrete leads, found by reading the code rather than the handover:
+
+* **The badge vocabulary does not match.** The claim approval writes `companies/<slug>.badge = 'yellow'`
+  (the value the job rule reads, and the value the yellow seal on the company page is meant to be), but
+  `company-pages/template/co_page.py` draws the page seal only when the record carries
+  `badge == "verified"`, and it refuses to draw anything unless `BADGE_OK` is set in the build
+  environment. So an approved claim can write a badge the page never shows. This is AUD-17's shape: the
+  approval and the page disagree about what a verified company looks like. Next step is to settle which
+  value is the one production data actually carries, then make the approval write that value and the page
+  read it, with the seal still gated on a value only the admin can write.
+* **The build's integrity line is not a check.** `scripts/build-site.mjs` prints "0 cards without a page"
+  as a hardcoded string and lists orphan pages after it; nothing fails the build, and the zero is written
+  into the message whether or not it is true. AUD-07 asks for a check that fails the build, so this line
+  becomes a real count and a non-zero exit, with a test fixture that deliberately orphans an entry.
