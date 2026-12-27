@@ -1,0 +1,54 @@
+/* AUD-13 (27 Dec 2026): the home page carries the whole company directory as 1,002 rendered cards, about
+   30,000 of the document's 36,000 DOM nodes. This pass keeps the crawl path exactly as it is - every company
+   stays in the served HTML as a plain link, and the sitemap is untouched - while the cards themselves are
+   rendered for the visible page only, with the rest carried as data and appended on demand.
+   It is deliberately NOT wired into build-site.mjs yet: the page's search filters cards that are already in
+   the DOM, so the client side has to search the data too before this can ship. Run it by hand with --write
+   to see the numbers.
+   Usage: node scripts/paginate-directory.mjs [--write] [--page 36] */
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url).pathname;
+const FILE = root + 'dist/index.html';
+const write = process.argv.includes('--write');
+const pageArg = process.argv.indexOf('--page');
+const PAGE = pageArg > -1 ? Number(process.argv[pageArg + 1]) : 36;
+
+const html = readFileSync(FILE, 'utf8');
+const CARD = '<article class="cocard"';
+const open = html.indexOf(CARD);
+if (open < 0) throw new Error('no cards found in ' + FILE);
+const endMark = '</article>';
+const cards = [];
+let i = open;
+while (true) {
+  if (html.slice(i, i + CARD.length) !== CARD) break;
+  const close = html.indexOf(endMark, i);
+  if (close < 0) throw new Error('unterminated card at ' + i);
+  cards.push(html.slice(i, close + endMark.length));
+  i = close + endMark.length;
+  while (html[i] === '\n' || html[i] === ' ') i++;
+}
+const cardsEnd = i;
+const slugOf = (c) => (/data-slug="([^"]*)"/.exec(c) || [])[1] || '';
+const nameOf = (c) => (/data-coname="([^"]*)"/.exec(c) || [])[1] || slugOf(c);
+const hrefOf = (c) => (/<h3><a href="([^"]+)"/.exec(c) || [])[1] || '';
+
+const visible = cards.slice(0, PAGE);
+const rest = cards.slice(PAGE);
+const links = cards.map((c) => `<li><a href="${hrefOf(c)}">${nameOf(c).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a></li>`).join('');
+const data = JSON.stringify(rest);
+const block = visible.join('\n')
+  + `\n<ul id="co-all-links" class="co-all-links" hidden>${links}</ul>`
+  + `\n<script type="application/json" id="co-more-data">${data.replace(/<\//g, '<\\/')}</script>`
+  + `\n<button type="button" class="btn" id="co-more" hidden>Show more companies</button>`;
+
+console.log('cards:', cards.length, 'visible:', visible.length, 'as data:', rest.length);
+console.log('static links kept:', (links.match(/<a href=/g) || []).length);
+console.log('data block KB:', Math.round(data.length / 1024), 'removed markup KB:', Math.round(cards.slice(PAGE).join('').length / 1024));
+if (write) {
+  const out = html.slice(0, open) + block + html.slice(cardsEnd);
+  writeFileSync(FILE, out);
+  const total = (out.match(/href="\/co\/[a-z0-9-]+\.html"/g) || []).length;
+  console.log('written. company hrefs in the file now:', total);
+}

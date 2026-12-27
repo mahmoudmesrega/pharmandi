@@ -650,6 +650,34 @@ run over the JSON rather than over cards already in the DOM), which needs its ow
 edit at the end of a run. Recorded here with the numbers so the next step starts from facts, and the current
 numbers stand: **212 KB gzipped, 36,326 nodes, 1,319 ms DOMContentLoaded.**
 
+### AUD-13 design 1: the extractor is built and measured, the client side is next (27 Dec, 22:51)
+
+`scripts/paginate-directory.mjs` takes the built home page and splits the directory: cards for the visible page,
+the rest as data, and **every company kept as a plain `<li><a href="/co/<slug>.html">` link** in a collapsed
+container. Dry run on the current build:
+
+| Measure | Result |
+|---|---|
+| cards found in the served page | 1,002 |
+| cards kept for the visible page (36) | 36 |
+| cards carried as data | 966 |
+| **static company links kept in the HTML** | **1,002** |
+| card markup taken out of the rendered DOM | 1,449 KB |
+| data block | 1,534 KB |
+
+The link count is the point: the crawl path is unchanged, which is the constraint that decided the design.
+
+**It is deliberately not wired into `build-site.mjs` yet**, and the page is unchanged. The reason is in the
+page's own code: the directory search filters cards that are already in the DOM, so with only 36 cards present a
+search would quietly return a subset. The client side has to render more cards from the data block and search
+over it, and that is the next piece of work - with the search test the reviewer set: a name query, a country
+query, both together, a query with no results, and the Egypt-first default, each returning the same set the
+current search returns.
+
+Prediction, recorded before it is measured: the node count falls by about 29,000, and the gzipped document stays
+near 212 KB, because the card markup is still in the file as data. The 200 KB target will very likely still be
+missed, and that will be reported as it measures.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
