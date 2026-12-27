@@ -8348,15 +8348,11 @@ function openCvForm(){
   }
   cvDlg.showModal();
 }
-/* NEW-07: one door to the CV form. Signed out asks for sign-in; a signed-in person with no accounts row is
-   asked the company-or-personal question here, at the tile, and the form opens the moment it is answered. */
+/* NEW-07: one door to the CV form, so the tile and the panel button cannot drift apart. Signed out asks for
+   sign-in; the company-or-personal question is not raised here - it stays where he put it, after sign-in. */
 function cvEntry(){
   if(!(window.BE && BE.uid && BE.uid()) || !ACCT){ openSignin('signin'); return; }
-  if(!BE.acctExists){ openCvForm(); return; }
-  BE.acctExists(BE.uid()).then(function(has){
-    if(has){ openCvForm(); return; }
-    kindAsk(openCvForm);
-  },function(){ openCvForm(); });
+  openCvForm();
 }
 function cvInit(){
   var o=document.getElementById('cv-open'); if(o) o.addEventListener('click', cvEntry);
@@ -8896,23 +8892,6 @@ Object.assign(I18N.ar,{kind_h:'من أنت؟',kind_p:'يحدد هذا ما يس�
    name plus its card. No new field and no rules change. */
 var KIND_BUSY=false;
 function kindMsg(k,ok){ var d=document.getElementById('kind-done'); if(!d) return; d.style.display='block'; d.textContent=t(k); d.style.color=ok?'':'#b42318'; }
-/* NEW-07: ask the question at the moment the person takes the action that needs an answer, then run what
-   they were doing. No dialog on load, nothing covering a page they only came to read. */
-var KIND_PENDING=false, KIND_AFTER=null;
-function kindAfter(){
-  var f=KIND_AFTER; KIND_AFTER=null;
-  if(typeof f==='function'){ try{ f(); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('after the kind question',e&&e.message); } }
-}
-function kindAsk(then){
-  KIND_AFTER=typeof then==='function'?then:null;
-  var uid=(window.BE&&BE.uid)?BE.uid():'';
-  if(!uid){ openSignin('signin'); return; }
-  if(!BE.acctExists){ openKindDlg(); return; }
-  BE.acctExists(uid).then(function(has){
-    if(has){ KIND_PENDING=false; kindAfter(); return; }
-    openKindDlg();
-  },function(){ kindAfter(); });
-}
 function openKindDlg(){
   var d=document.getElementById('kind-dlg'); if(!d) return;
   var s1=document.getElementById('kind-step1'), s2=document.getElementById('kind-step2');
@@ -8927,8 +8906,8 @@ async function kindPick(v){
   if(v==='individual'){
     try{ await BE.ensureAccount(uid,''); }catch(e){ pmWarn('creating the account row',e); }
     KIND_PENDING=false;
+    try{ sessionStorage.removeItem('pm_kind_asked'); }catch(e){}
     if(d&&d.open) d.close();
-    kindAfter();
     return;
   }
   var s1=document.getElementById('kind-step1'), s2=document.getElementById('kind-step2');
@@ -8953,8 +8932,8 @@ async function kindSaveCompany(){
   catch(e){ if(b) b.disabled=false; kindMsg('su_co_card_fail',false); return; }
   var d=document.getElementById('kind-dlg'); if(d&&d.open) d.close();
   KIND_PENDING=false;
+  try{ sessionStorage.removeItem('pm_kind_asked'); }catch(e){}
   if(typeof pmSay==='function') pmSay(t('su_co_created'));
-  kindAfter();
 }
 /* 26 Dec 2026, his own test: a person who arrives from a claim link is claiming a company page that
    already exists. They are a company account without being asked, and they are never shown the
@@ -8999,12 +8978,21 @@ async function maybeAskKind(){
     var has=true;
     try{ has=await BE.acctExists(uid); }catch(e){ has=true; }
     if(has){ KIND_PENDING=false; return; }
-    /* NEW-07 symptom (27 Dec 2026): this used to open the question here, at the end of the auth chain on
-       every load. showModal() makes the rest of the page inert, so a person arriving on the CV page found
-       the tile unclickable and the question covering what they came for, on every visit, until they
-       answered it. The question is now asked when the person acts - kindAsk() - and the action they were
-       taking carries on as soon as it is answered. */
+    /* NEW-07 (27 Dec 2026): the question itself is his design from 13 Dec and it stays where he put it, at
+       the end of the auth chain. The defect was that the row it reads was never written, so the question
+       returned on every load for ever. The row is written at sign-up now (ensureProfile); this guard is
+       what stops a failed write from turning into a loop: once per session at most, and the failure is
+       logged rather than swallowed, so a person is never trapped behind the same question. */
+    var KEY='pm_kind_asked';
+    try{ if(sessionStorage.getItem(KEY)==='1'){ if(typeof console!=='undefined'&&console.warn) console.warn('accounts row still missing after asking once this session; not asking again'); return; } }catch(e){}
+    try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
     KIND_PENDING=true;
+    var open=Array.prototype.slice.call(document.querySelectorAll('dialog[open]')).filter(function(d){ return d.id!=='kind-dlg'; });
+    if(open.length){
+      open[0].addEventListener('close',function(){ setTimeout(function(){ if(typeof maybeAskKind==='function') maybeAskKind(); },300); },{once:true});
+      return;
+    }
+    openKindDlg();
   } finally { KIND_BUSY=false; }
 }
 document.getElementById('kind-co').addEventListener('click',function(){ kindPick('company'); });
