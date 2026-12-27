@@ -26,6 +26,10 @@ function writeCompanyIndex(root) {
       const r = JSON.parse(pmRead(dir + '/' + f, 'utf8'));
       const slug = String(r.slug || f.replace(/\.json$/, '')).trim();
       const name = String(r.name_en || r.name_ar || '').trim();
+      /* 27 Dec 2026: a record with page:false has no company page, so it must not be claimable -
+         the claim would be approved for a company whose badge points at a 404. append-cards already
+         skips these; the index did not, which is how one extra name got in. */
+      if (r.page === false) continue;
       if (slug && name) rows.push({ s: slug, n: name, d: String(r.website || r.site || '').trim() });
     } catch (e) { /* a broken record must not stop the build */ }
   }
