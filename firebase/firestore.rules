@@ -296,36 +296,9 @@ service cloud.firestore {
         && getAfter(p).data.get('pending', 0) >= 0
         && getAfter(p).data.get('cap', 20) == get(p).data.get('cap', 20);
     }
-    // PHM-041 (9 Dec 2026): a pending-counter move must name the ad it belongs to and prove it in
-    // the same batch. +1 only with an ad created here, by this account, still pending. -1 only with
-    // an ad that exists and leaves pending in this batch (approved, rejected or deleted).
-    function pendAdIncOk(adId) {
-      let a = /databases/$(database)/documents/ads/$(adId);
-      return adId is string && adId.size() > 0 && adId.size() <= 100
-        && !exists(a)
-        && existsAfter(a)
-        && getAfter(a).data.ownerUid == request.auth.uid
-        && getAfter(a).data.status == 'pending';
-    }
-    /* PH-48 (13 Dec 2026): an edit of a published ad sends it back to pending, and the pending counter
-       has to move with it or his queue count is wrong. pendAdIncOk requires the ad to be new, so a
-       reopen needs its own proof: the same ad, the caller's own, published before and pending after. */
-    function pendAdReopenOk(adId) {
-      let a = /databases/$(database)/documents/ads/$(adId);
-      return adId is string && adId.size() > 0 && adId.size() <= 100
-        && exists(a) && existsAfter(a)
-        && get(a).data.ownerUid == request.auth.uid
-        && get(a).data.status == 'published'
-        && getAfter(a).data.ownerUid == request.auth.uid
-        && getAfter(a).data.status == 'pending';
-    }
-    function pendAdDecOk(adId) {
-      let a = /databases/$(database)/documents/ads/$(adId);
-      return adId is string && adId.size() > 0 && adId.size() <= 100
-        && exists(a)
-        && get(a).data.status == 'pending'
-        && (!existsAfter(a) || getAfter(a).data.status != 'pending');
-    }
+    /* 27 Dec 2026: pendAdIncOk, pendAdReopenOk and pendAdDecOk are gone with the pendingGlobal counter
+       they proved. The pending cap lives on adCaps/<uid> and pendIncOk proves that one; a proof function
+       with no caller is an invitation to revive a path nobody owns. */
     // Per-account daily counters (PHM caps, 8 Dec 2026): the record and its counter are written in
     // one batch, so the cap is enforced on the same atomic write and two parallel creates cannot
     // both pass. Counters live at counters/<prefix>_<uid>_<YYYY-MM-DD>.
@@ -728,7 +701,18 @@ service cloud.firestore {
          - that is what keeps a sealed company able to download its own CV file after the split. Writes
          stay admin-only, so nothing a company does can move the binding. */
       allow read: if isAdmin() || (signedIn() && resource.data.get('approvedUid', '') == request.auth.uid);
-      allow write: if isAdmin();
+      /* 27 Dec 2026, the review's finding: approving a second claim for the same page silently moved the
+         page - and the right to post its jobs - to the new account, because the write merges over the old
+         row. A binding may be created, may stay as it is, and may be cleared when the card moves to
+         another page; it may not be handed from one account to another in one write. The queue also
+         refuses that approval and says who holds the page, so nobody meets this as a bare refusal. */
+      allow write: if isAdmin()
+        && (resource == null
+            || request.resource == null
+            || !resource.data.keys().hasAny(['approvedUid'])
+            || resource.data.get('approvedUid', '') == ''
+            || resource.data.get('approvedUid', '') == request.resource.data.get('approvedUid', '')
+            || request.resource.data.get('approvedUid', '') == '');
     }
 
     // ---- Subscriptions and CVs (deployed 2026-12-05) ----
@@ -990,7 +974,10 @@ service cloud.firestore {
       // together and only in this one transition: the claim is approved, and the card learns which page
       // it now owns. A rejection cannot set it.
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimState','claimCompany'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimState','claimCompany','listed'])
+        /* listing is part of the same act: the job rule asks for a listed card, so an approval that did
+           not list it left the company sealed and still unable to post. */
+        && request.resource.data.get('listed', true) == true
         && request.resource.data.claimState == 'approved'
         && request.resource.data.claimCompany is string
         && request.resource.data.claimCompany.size() > 0

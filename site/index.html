@@ -3525,6 +3525,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           var c=String((e&&(e.code||e.message))||'');
           if(c==='not-signed-in'){ back(T2('Sign in with Google first.','سجّل الدخول بجوجل الأول.'),'bad'); return; }
           if(c==='backend-not-ready'){ back(T2('The page is still loading. Wait a moment and press again.','الصفحة لسه بتحمّل. استنى لحظة واضغط تاني.'),'bad'); return; }
+          if(c==='claim-day-cap'){ back(T2('This account has sent five claims today. Try again tomorrow.','الحساب ده بعت خمس طلبات ملكية النهارده. جرّب بكرة.'),'bad'); return; }
           if(/permission-denied/i.test(c)){ back(T2('The claim could not be saved. Pharmandi has to allow this on the server first.','الطلب ما اتسجّلش. لازم فارماندي تسمح بيه على السيرفر الأول.'),'bad'); return; }
           back(T2('The claim was not saved. Try again.','الطلب ما اتسجّلش. جرّب تاني.'),'bad');
           if(window.console&&console.warn) console.warn('claim submit failed',e);
@@ -5404,6 +5405,8 @@ function setCompanyPlan(name,plan){ if(!name) return; if(plan) companyPlans[norm
 var AD_TTL_DAYS=90;
 /* the daily ad allowance, and it is the rule's number, not a second opinion: adDayOk caps the counter at 5. */
 var AD_DAY_CAP=5;
+/* the daily claim allowance, and it is the rule's number: claimDayOk caps the counter at 5. */
+var CLAIM_DAY_CAP=5;
 function adAgeDays(a){
   var t0=a&&a.ts; if(!t0) return 0; var ms=0;
   if(typeof t0==='number') ms=t0;
@@ -9535,6 +9538,20 @@ function renderAdminInbox(){
           + '<button class="btn small danger" data-claim-reject="'+id+'">'+L1('رفض','Reject')+'</button>'
           + '</div></div></div>';
       }).join('') : '<p class="empty-note">'+pick(0,'No claims waiting.','لا توجد طلبات قيد الانتظار.')+'</p>';
+      /* 27 Dec 2026, the review's finding: two accounts can claim the same page, and approving the
+         second one used to move the page and the job right to it without a word. The card now says
+         who already holds the page and the Approve button is dead for that claim. */
+      claims.forEach(function(c){
+        if(!c||!c.slug) return;
+        BE.companyOwner(c.slug).then(function(holder){
+          if(!holder || holder===String(c.uid||'')) return;
+          var row=cl.querySelector('[data-claimrow="'+String(c.id)+'"]'); if(!row) return;
+          var ap=row.querySelector('[data-claim-approve]'); if(ap){ ap.disabled=true; ap.setAttribute('title',pick(0,'This page already belongs to another account.','الصفحة دي مسجّلة لحساب تاني.')); }
+          var note=document.createElement('p'); note.className='claim-fact';
+          note.innerHTML='<span class="lbl">'+L1('محجوزة','Already held')+'</span><b dir="ltr">'+esc(holder)+'</b>';
+          var end=row.querySelector('.claim-end'); if(end) end.parentNode.insertBefore(note,end); else row.appendChild(note);
+        }).catch(function(){});
+      });
     }).catch(function(e){
       /* 27 Dec 2026, the admin pass: a failed read here left the panel showing "0 · No claims waiting",
          which is a lie a reviewer acts on. A read that did not happen now says so. */
@@ -10434,6 +10451,19 @@ async function pmBootFB(){
     claimSubmit: async function(o){
       var u=auth.currentUser;
       if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
+      /* 27 Dec 2026, the review's finding: the rule allows five claims a day and the page had no local
+         check, so the sixth came back as a bare permission-denied the page could only report as a
+         generic failure. The number is the rule's own (claimDayOk in firestore.rules caps at 5). */
+      try{
+        var cdRef=fs.doc(db,'counters','claimDay_'+String(u.uid));
+        var cd=await fs.getDoc(cdRef);
+        if(cd.exists()){
+          var cv=cd.data()||{}; var day=pmDayUTC();
+          var mid=Date.UTC(parseInt(day.slice(0,4),10),parseInt(day.slice(5,7),10)-1,parseInt(day.slice(8,10),10));
+          var same=(cv.dayStart&&typeof cv.dayStart.toMillis==='function')?(cv.dayStart.toMillis()===mid):false;
+          if(same && Number(cv.count||0)>=CLAIM_DAY_CAP) throw Object.assign(new Error('claim-day-cap'),{code:'claim-day-cap'});
+        }
+      }catch(e){ if(e&&e.code==='claim-day-cap') throw e; }
       var slug=String((o&&o.slug)||'').trim().slice(0,120);
       if(!slug) throw Object.assign(new Error('no-company'),{code:'no-company'});
       var work=String((o&&o.workEmail)||'').trim().toLowerCase().slice(0,160);
@@ -10485,17 +10515,39 @@ async function pmBootFB(){
       var slug=String(c.slug||''), uid=String(c.uid||'');
       if(!slug||!uid) throw Object.assign(new Error('bad-claim'),{code:'bad-claim'});
       var me=String((auth.currentUser&&auth.currentUser.uid)||'');
+      /* 27 Dec 2026, the review's finding: two accounts can hold approved claims for the same page, and
+         because this writes the owner record with merge, approving the second one silently moved the
+         page - and with it the right to post its jobs - to the new account. An approval now refuses
+         outright when the page already belongs to somebody else, and the claim card says so before the
+         button is pressed. */
+      try{
+        var own=await fs.getDoc(fs.doc(db,'companyOwners',slug));
+        var cur=own.exists()?String((own.data()||{}).approvedUid||''):'';
+        if(cur && cur!==uid) throw Object.assign(new Error('owned-by-other'),{code:'owned-by-other',owner:cur});
+      }catch(e){ if(e&&e.code==='owned-by-other') throw e; }
       var b=fs.writeBatch(db);
       b.set(fs.doc(db,'companyClaims',String(id)),{status:'approved',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
       b.set(fs.doc(db,'companies',slug),{name:String(c.companyName||slug),approvedAt:Date.now(),badge:'yellow'},{merge:true});
       b.set(fs.doc(db,'companyOwners',slug),{approvedUid:uid,approvedAt:Date.now(),approvedBy:me},{merge:true});
-      /* 27 Dec 2026: the approval also binds the company's card to the page it just won. The job rule
-         finds the seal through the slug on the card, so without this a claimed company could never post
-         a job - which is exactly what happened: nothing had written this field since the claim page
-         stopped using claimStart. Only written when the card exists: an approval must never create one,
-         and the create rule belongs to the company itself. */
+      /* 27 Dec 2026, two holes found by review, both closed here:
+         1. the approval binds the card to the page it just won. The job rule finds the seal through the
+            slug on the card, and nothing had written claimCompany since the claim page stopped using
+            claimStart - so a claimed company could never post a job.
+         2. the approval lists the card. The job rule asks for listed == true and no approval wrote it,
+            so a company could be approved, sealed, and still refused at the job write until somebody
+            found the separate directory switch. Approving a claim is the moment the company is real;
+            the switch stays for companies that registered without claiming a page.
+         Both only when the card exists: an approval must never create one, and the create rule belongs
+         to the company itself. */
       try{ var cd=await fs.getDoc(fs.doc(db,'companyCards',uid));
-        if(cd.exists()) b.set(fs.doc(db,'companyCards',uid),{claimState:'approved',claimCompany:slug},{merge:true});
+        if(cd.exists()){
+          var was=String((cd.data()||{}).claimCompany||'');
+          b.set(fs.doc(db,'companyCards',uid),{claimState:'approved',claimCompany:slug,listed:true},{merge:true});
+          /* a card moved to another page must not leave the old owner row naming this account: the client
+             reads that row as ownership, so the old page would keep offering its controls to an account
+             that no longer owns it. */
+          if(was && was!==slug) b.set(fs.doc(db,'companyOwners',was),{approvedUid:'',approvedAt:0,approvedBy:''},{merge:true});
+        }
       }catch(e){}
       /* 27 Dec 2026, found on the live approval: a fourth write put claimState on companyCards/<uid>,
          and the deployed card rule lets only the card's own account write that document, so the
@@ -10526,6 +10578,10 @@ async function pmBootFB(){
         q.docs.forEach(function(d){ var v=d.data()||{}; v.id=d.id; if(!best||(v.ts||0)>(best.ts||0)) best=v; });
         return best;
       }catch(e){ return null; }
+    },
+    companyOwner: async function(slug){
+      try{ var d=await fs.getDoc(fs.doc(db,'companyOwners',String(slug)));
+        return d.exists()?String((d.data()||{}).approvedUid||''):''; }catch(e){ return ''; }
     },
     ownerOf: async function(slug){
       var u=auth.currentUser; if(!u||!slug) return false;
