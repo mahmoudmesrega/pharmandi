@@ -9294,7 +9294,12 @@ function onBeAuth(u){
     lsSet(acctKey('fav'),r[1].fav||[]); lsSet(acctKey('cart'),r[1].cart||[]);
     lsSet(acctKey('reqs'),r[2].sort(function(a,b){ return b.ts-a.ts; })); lsSet(acctKey('apps'),r[3].sort(function(a,b){ return b.ts-a.ts; }));
     ownerMode=!!r[4]; MYCO=r[5]||null;
-    if(ownerMode){ document.getElementById('owner-bell').style.display='inline-flex'; if(typeof refreshNewCompanies==='function') refreshNewCompanies(); }
+    if(ownerMode){ document.getElementById('owner-bell').style.display='inline-flex'; if(typeof refreshNewCompanies==='function') refreshNewCompanies();
+      /* 27 Dec 2026, the admin pass: a page opened straight on the admin section drew its claim queue
+         before the session existed, the read was refused, and the panel kept the empty state it started
+         with - so a reviewer saw "0 - No claims waiting" while two claims were waiting. Now the queue is
+         drawn again the moment the admin is actually known. */
+      if(typeof renderAdminInbox==='function'){ try{ renderAdminInbox(); }catch(e){} } }
     showView(); ownerCount();
     return beLoadAds();
   }).then(function(){ refreshAcct(); refreshCards(); if(window.updateBell) updateBell(); if(window.cvLoad) cvLoad(); try{ vfyRoute(); }catch(e){} if(typeof maybeAskKind==='function') maybeAskKind(); if(typeof updateJobGate==='function') updateJobGate(); }).catch(function(){});
