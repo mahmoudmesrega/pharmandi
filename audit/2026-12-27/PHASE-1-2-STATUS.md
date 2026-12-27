@@ -327,6 +327,11 @@ failure.
 
 ### The "Which one are you?" chooser on the CV page: reproduced (27 Dec, 22:13)
 
+**Correction to my own first account of this run:** the sign-in dialog in the first screenshot was opened by
+my own test press, not by the page on load, so the claim that the CV page opens with that dialog on top of it
+is withdrawn. The load-time half is unverified: I did not watch a clean reload of the CV page in this state
+before my press changed the page. Steps 1-3 below are what was measured directly.
+
 The auditor could not reproduce it, and now the condition is known: it needs a **signed-in person whose
 `accounts/{uid}` row does not exist yet**. That is the state a brand-new account is in for the first minutes
 of its life, and it is the state the QA candidate was in during the first CV run.
@@ -334,8 +339,8 @@ of its life, and it is the state the QA candidate was in during the first CV run
 Sequence reproduced on the deployed site, signed in as the QA candidate, with that account's row removed for
 the test (screenshots `chooser-1-signin-over-cvs.png`, `chooser-2-which-one.png`):
 
-1. The CV page opens with the person already signed in - the header shows their avatar - and the site puts
-   the **"Welcome to Pharmandi / Sign in"** dialog on top of it. Reason: the CV entry point decides by the
+1. Pressing **Add your CV** while signed in puts the **"Welcome to Pharmandi / Sign in"** dialog on the
+   page, under a header that already shows the person's avatar. Reason: the CV entry point decides by the
    cached account row (`ACCT`), not by whether anyone is signed in, and with no row `ACCT` is null, so
    `openSignin('signin')` runs for a person who is already signed in.
 2. Closing that dialog makes **"Which one are you? Company / Personal"** appear in its place, about 300 ms
