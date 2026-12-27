@@ -503,6 +503,17 @@ header.top nav.main a{color:#44597a}
 header.top nav.main a:hover,header.top nav.main a.cur{color:#212263}
 header.top .top-actions{flex:0 0 auto;color:#0a1e3c}
 header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
+/* 27 Dec 2026: on a phone the bar carries a second row, the search field, and the bar was a fixed 56px
+   while that row sat below it - the pill floated over the page with no white band behind it, and the
+   text underneath showed around its corners. On phones the bar is now as tall as its own rows and the
+   page starts below it. Desktop is untouched: the search field is not in the bar there. */
+@media (max-width:760px){
+  header.top{height:auto}
+  header.top .wrap{height:auto;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  header.top .topbar{height:auto;min-height:56px;padding:0}
+  body{padding-top:124px}
+  html{scroll-padding-top:124px}
+}
 @media (min-width:761px){
   header.top .topbar{display:contents}
   header.top .wordmark{order:1}

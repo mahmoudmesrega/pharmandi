@@ -3401,7 +3401,8 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       var need=$('cp-need'), mail=(($('cp-mail')&&$('cp-mail').value||'').trim().toLowerCase());
       if(need){
         var why='';
-        if(!signedEmail) why='';
+        /* 27 Dec 2026: an empty explanation under a dead button reads as a broken page. Say what is missing. */
+        if(!signedEmail) why=T2('Sign in to send the claim.','سجّل الدخول لإرسال الطلب.');
         else if(!($('cp-name')&&$('cp-name').value.trim())) why=T2('Add your name to send the claim.','أضف اسمك لإرسال الطلب.');
         else if(!($('cp-role')&&$('cp-role').value.trim())) why=T2('Add your role at the company.','أضف وظيفتك في الشركة.');
         else if(!mail) why=T2('Add your work email.','أضف بريد العمل.');
@@ -3541,10 +3542,16 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
         var e=$(id); if(e) e.addEventListener('input', function(){ draftWrite(); gate(); });
       });
       openClaim();
+      /* 27 Dec 2026, found while making a claim with an email-and-password account: this check returned the
+         first time it found the backend loaded, even when the session had not been restored yet, so a
+         signed-in visitor was left with a disabled Send button and no explanation. The Google button never
+         showed it because it calls signedIn() itself. It now keeps looking until it sees a person or gives
+         up, and it also listens, so a session that arrives late still opens the form. */
       (function waitMe(t){
-        if(window.BE&&BE.me){ var u=BE.me(); if(u&&u.email) signedIn(u.email); return; }
-        if(t<100) setTimeout(function(){ waitMe(t+1); },200);
+        if(window.BE&&BE.me){ var u=BE.me(); if(u&&u.email){ signedIn(u.email); return; } }
+        if(t<150) setTimeout(function(){ waitMe(t+1); },200);
       })(0);
+      if(window.BE&&BE.onAuth) BE.onAuth(function(u){ if(u&&u.email&&!signedEmail) signedIn(u.email); });
     }
     /* 27 Dec 2026, found on the live preview: the built page loads its scripts deferred, so DOMContentLoaded
        has already fired by the time this runs and the listener never fires - the page sat with no company.
@@ -9512,7 +9519,12 @@ function renderAdminInbox(){
           + '<button class="btn small danger" data-claim-reject="'+id+'">'+L1('رفض','Reject')+'</button>'
           + '</div></div></div>';
       }).join('') : '<p class="empty-note">'+pick(0,'No claims waiting.','لا توجد طلبات قيد الانتظار.')+'</p>';
-    }).catch(function(){});
+    }).catch(function(e){
+      /* 27 Dec 2026, the admin pass: a failed read here left the panel showing "0 · No claims waiting",
+         which is a lie a reviewer acts on. A read that did not happen now says so. */
+      pmWarn('reading the claim queue',e);
+      if(cl) cl.innerHTML='<p class="empty-note">'+pick(0,'The claim queue could not be read. Reload the page.','مش قادرين نقرأ طلبات الملكية. اعمل تحديث للصفحة.')+'</p>';
+    });
   }
 }
 
@@ -10071,6 +10083,13 @@ function showView(){
      one - and the nav link is caught below so a click does not change the address at all. */
   if(v==='plans' && !ownerMode){ v=(lastView && lastView!=='plans')?lastView:'home'; }
   if(v==='owner'){ renderApprovals(); renderAdminInbox(); if(BE) ownerCount(); setTimeout(ownerMarkSeen,2500); }
+  /* 27 Dec 2026: the queue was drawn once when the view opened, so a claim that arrived while the admin
+     sat on the panel never appeared until they changed view and came back. Coming back to the tab now
+     redraws it. */
+  if(!window.pmClaimsFocus){ window.pmClaimsFocus=1;
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden && ownerMode){ try{ renderAdminInbox(); }catch(e){} } });
+    window.addEventListener('focus',function(){ if(ownerMode){ try{ renderAdminInbox(); }catch(e){} } });
+  }
   var kids=document.querySelectorAll('#top > [data-view]');
   for(var i=0;i<kids.length;i++) kids[i].classList.toggle('view-hidden', kids[i].getAttribute('data-view')!==v);
   /* 26 Dec 2026: the head script hides the views the address did not ask for so that the first paint is
