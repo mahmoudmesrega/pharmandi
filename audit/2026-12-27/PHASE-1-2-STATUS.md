@@ -611,6 +611,45 @@ rendered into the home document, which is the item the brief names first: moving
 loading is the change that moves both numbers, and it is not built yet - it is the next piece of work in this
 phase, not a claim.
 
+### The directory: what the nodes are, and the constraint that decides the fix (27 Dec, 22:50)
+
+Measured on the branch build in the browser, not guessed:
+
+| Part of the page | DOM nodes |
+|---|---|
+| whole document | 36,350 |
+| `#companies` section, of which `#co-static` holds the directory cards | **30,241** (`#co-static`: 30,239) |
+| `#production` | 2,819 |
+| `#cvs` | 1,221 |
+| `#quality` | 367 |
+
+So 83% of the DOM is the company directory: 1,002 cards at roughly 30 nodes each.
+
+**The crawl path, proved before anything is changed.** In the served HTML, with no JavaScript run at all, the
+home page carries **1,002** `href="/co/<slug>.html"` links, and `sitemap.xml` lists **1,002** company URLs
+(1,005 addresses in total). Those links are the crawl path to the company pages, and the brief requires them to
+stay in the HTML rather than appear only after a fetch.
+
+**What this means for the fix.** The node target (5,000) and the HTML target (200 KB gzipped) cannot both be met
+by the simplest pagination - fetching cards on demand - without moving those 1,002 links out of the served HTML.
+Two designs keep them and are the candidates for the build:
+
+1. **Compact links plus a first page of cards.** The build replaces the 1,002 rendered cards with cards for the
+   first page only, and keeps every company in the HTML as a plain `<li><a>` list inside a collapsed container
+   that costs no layout (about 2 nodes per company, ~2,000 instead of 30,239). The rest of the card markup moves
+   into a JSON block the page renders on "show more" or on a search. This reaches the node target; the gzipped
+   document barely moves, because the card markup is still in the file, so the 200 KB target is likely still
+   missed.
+2. **Real static directory pages.** The directory splits into static pages of ~50 companies each, with
+   `rel="next"`/`rel="prev"`, linked from the home page, and the home page keeps only the first page's cards.
+   Both targets move, and every company stays linked in static HTML - but the home page stops carrying the
+   whole directory, which is a visible change to a page he designed.
+
+Neither is built. Both change the home page's structure, and the first one changes how search behaves (it would
+run over the JSON rather than over cards already in the DOM), which needs its own test rather than a rushed
+edit at the end of a run. Recorded here with the numbers so the next step starts from facts, and the current
+numbers stand: **212 KB gzipped, 36,326 nodes, 1,319 ms DOMContentLoaded.**
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
