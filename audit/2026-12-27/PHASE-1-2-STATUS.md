@@ -327,8 +327,11 @@ failure.
 
 ### Still open from this phase
 
-* The counters disagree with the data before any test: zero CV documents while the public totals show
-  Pharmacists 1 and Technicians 1. Whatever the totals are derived from, they are not the documents.
+* The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
+  documents and compares them with `cv_stats`; on production today it reports **0 CV documents** against
+  counters of pharmacy 1, technical 1, bachelor 4 - six CVs published in the totals that do not exist.
+  The script writes nothing without `--apply`; correcting the totals changes what the public sees, so that
+  is his decision, not mine.
 * A second press of "Add your CV" opened a "Which one are you? Company / Personal" chooser instead of the
   form, and a CV was written anyway. Two defects in one path.
 * With the 404 fix in, the create-then-delete cycle needs re-running to show the counter falling 2 to 1 and
