@@ -47,7 +47,7 @@ const data = JSON.stringify(rest);
    the sitemap need. */
 const block = visible.join('\n')
   + `\n<ul id="co-all-links" class="co-all-links" hidden>${links}</ul>`
-  + `\n<button type="button" class="btn" id="co-more">Show more companies</button>`;
+  + `\n<button type="button" class="btn" id="co-more"><span class="t-ar">اعرض المزيد من الشركات</span><span class="t-en">Show more companies</span></button>`;
 
 console.log('cards:', cards.length, 'visible:', visible.length, 'as data:', rest.length);
 console.log('static links kept:', (links.match(/<a href=/g) || []).length);

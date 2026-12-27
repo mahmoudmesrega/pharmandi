@@ -746,8 +746,25 @@ NEW-09 is fixed: the link list was escaping an already-escaped attribute, so thr
 anchor text - the text a crawler reads. The name now goes in as it is, and the built page contains zero
 `&amp;amp;`.
 
-Screenshots of the directory itself, before and after, cropped to the section: `phase7/dirseca-before-*` and
-`phase7/dirseca-after-*` at 1440 and 390, Arabic and English.
+Screenshots of the directory itself, cropped to the section, captured the same way for both states (headless
+Chrome, the section's own rectangle, the same clip height, `#companies` route so the view is active):
+
+| Pair | Live site (before) | Branch (after) |
+|---|---|---|
+| Arabic 1440 | `sec-live-ar-1440.png` d5874d8c | `sec-branch-ar-1440.png` b41b62be |
+| English 1440 | `sec-live-en-1440.png` 05828482 | `sec-branch-en-1440.png` 78428d51 |
+| Arabic 390 | `sec-live-ar-390.png` 2c423671 | `sec-branch-ar-390.png` 1f2147f4 |
+| English 390 | `sec-live-en-390.png` 9bacc066 | `sec-branch-en-390.png` 03606c48 |
+
+Every pair differs, checked by md5 rather than by eye. The live pictures read "1002 of 1002 companies" with no
+load-more control; the branch pictures read "36 of 1002 companies" with the control beside the cards, which is
+the change. An earlier attempt at these pictures produced three identical pairs and a crop of the hero, because
+the section is only laid out on its own route and the clip was computed by hand; that attempt is discarded and
+the files are gone.
+
+The load-more control is bilingual in the same way as the rest of the page (`t-ar` / `t-en` spans), because the
+first version rendered "Show more companies" on the Arabic page - caught in the screenshot before it went
+anywhere.
 
 ### Still open from this phase
 
