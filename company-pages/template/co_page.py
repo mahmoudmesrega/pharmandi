@@ -248,11 +248,23 @@ BADGE_JS = """<script>
     el.setAttribute('title',tip); el.setAttribute('aria-label',tip); el.setAttribute('role','img');
     el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
   }
+  /* 27 Dec 2026: every page view used to cost one Firestore read with no cache, on a project whose free
+     tier has been hit before. The answer is now kept per tab for ten minutes: a returning visitor inside
+     that window costs nothing, and a seal that is taken away can linger in that one tab for at most ten
+     minutes - a deliberate trade, short enough that it cannot outlive the admin's correction by much.
+     Arithmetic for the report: 1,000 company-page views a day from 500 distinct tabs = 500 reads a day
+     instead of 1,000, against a 50,000-a-day free read budget. */
+  var CACHE_KEY='pmseal:'+key, TTL=10*60*1000;
+  try{
+    var raw=sessionStorage.getItem(CACHE_KEY);
+    if(raw){ var c=JSON.parse(raw); if(c&&(Date.now()-c.t)<TTL){ paint(c.v); return; } }
+  }catch(e){}
   try{
     fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
       if(!d || !d.fields) return;
       var f=d.fields, b=f.badge && f.badge.stringValue;
       if(b!=='blue' && b!=='yellow') b=(f.verified && f.verified.booleanValue)?'yellow':'';
+      try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({v:b||'', t:Date.now()})); }catch(e){}
       paint(b);
     }).catch(function(){});
   }catch(e){}

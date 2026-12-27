@@ -184,6 +184,22 @@ async function main() {
   const capAfter2 = (await get('adCaps/' + UID.qa)).json?.fields || {};
   check('P1-15b the pending counter rose to two', Number(field(capAfter2, 'pending')) === 2, 'pending=' + field(capAfter2, 'pending'));
 
+  // P1-17 republish: the only path where an increase and a decrement can meet in one batch, so the
+  // counter must land exactly one higher, never two.
+  r = await commit('admin', [
+    { update: { name: docName('ads/adP1secondad000000001'), fields: { status: S('published') } }, updateMask: { fieldPaths: ['status'] }, currentDocument: { exists: true } },
+    { update: { name: docName('adCaps/' + UID.qa), fields: { pending: I(1) } }, updateMask: { fieldPaths: ['pending'] }, currentDocument: { exists: true } },
+  ]);
+  check('P1-17a the admin publishes the ad and the counter drops to one', r.status === 200, 'HTTP ' + r.status);
+  await drop('counters/lastAd_' + UID.qa);
+  r = await commit('qa', [
+    { update: { name: docName('ads/adP1secondad000000001'), fields: { status: S('pending'), title: S('QA job post check edited') } }, updateMask: { fieldPaths: ['status', 'title'] }, currentDocument: { exists: true } },
+    { update: { name: docName('adCaps/' + UID.qa), fields: { pending: I(2), ad: S('adP1secondad000000001') } }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
+  ]);
+  check('P1-17b the owner republishes the edited ad', r.status === 200, 'HTTP ' + r.status);
+  const capRepub = (await get('adCaps/' + UID.qa)).json?.fields || {};
+  check('P1-17c the counter moved by exactly one, not two', Number(field(capRepub, 'pending')) === 2, 'pending=' + field(capRepub, 'pending'));
+
   // P1-16 the sixth ad of the day is refused by the daily cap, not by the pending counter
   await seed('counters/adDay_' + UID.qa, { count: I(5), dayStart: TS(mid) });
   await seed('adCaps/' + UID.qa, { pending: I(1), ts: TS(mid) });
@@ -282,6 +298,20 @@ async function main() {
   check('P2-10 an owner deleting a pending ad moves the counter down', r.status === 200, 'HTTP ' + r.status);
   const capAfter = (await get('adCaps/' + UID.qa)).json?.fields || {};
   check('P2-10b the counter landed one lower', Number(field(capAfter, 'pending')) === 0, 'pending=' + field(capAfter, 'pending'));
+
+  // P2-12 a second claim by the same account for a different page: the id is per slug, so it is a create
+  r = await commit('qa', [{ update: { name: docName('companyClaims/' + UID.qa + '__proof-second-page'), fields: {
+      slug: S('proof-second-page'), companyName: S('Proof Second Company'), uid: S(UID.qa),
+      googleEmail: S('qa@example.test'), workEmail: S('qa@proof.co'), workEmailDomain: S('proof.co'),
+      name: S('QA person'), role: S('QA'), status: S('pending'), reviewedBy: S(''), reviewNote: S('') } },
+    updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }] }]);
+  check('P2-12 a second claim for a different page is accepted', r.status === 200, 'HTTP ' + r.status);
+
+  // P2-13 a second cap request is an update to an existing document, which the rules refuse - this is
+  // exactly why the client reads first and reports the request already waiting instead of writing.
+  r = await commit('qa', [{ update: { name: docName('capRequests/' + UID.qa), fields: { company: S('Proof Company'), uid: S(UID.qa), want: I(50), status: S('new') } },
+    updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] }]);
+  check('P2-13 a second cap request is refused by the rules, so the client reads first', r.status === 403, 'HTTP ' + r.status);
 
   // P2-11 the same decrement with no ad named is refused
   await seed('adCaps/' + UID.qa, { pending: I(2), ts: TS(mid) });

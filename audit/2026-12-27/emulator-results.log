@@ -9,6 +9,11 @@ PASS  P1-6 job carries the company uid  [companyUid=qaCompanyUid00000000000001]
 PASS  P1-6b job lands pending moderation  [status=pending]
 PASS  P1-15 a second ad from the same company is accepted  [HTTP 200, pending before=1]
 PASS  P1-15b the pending counter rose to two  [pending=2]
+FAIL  P1-17a the admin publishes the ad and the counter drops to one  [HTTP 403]
+      last response: {"error":{"code":403,"message":"\nevaluation error at L138:24 for 'update' @ L138, evaluation error at L145:24 for 'update' @ L145, evaluation error at L158:24 for 'update' @ L158, false for 'update' @ L1254, false for 'update' @ L911, evaluation error at L926
+FAIL  P1-17b the owner republishes the edited ad  [HTTP 403]
+      last response: {"error":{"code":403,"message":"\nevaluation error at L138:24 for 'update' @ L138, evaluation error at L145:24 for 'update' @ L145, evaluation error at L158:24 for 'update' @ L158, false for 'update' @ L1254, evaluation error at L894:24 for 'create' @ L894, fa
+PASS  P1-17c the counter moved by exactly one, not two  [pending=2]
 PASS  P1-16 a sixth ad in one day is refused  [HTTP 403]
 PASS  P1-14 an ad cannot borrow another company name  [HTTP 403]
 PASS  P1-7 another account cannot post under that company  [HTTP 403]
@@ -31,6 +36,8 @@ PASS  P2-9 a normal account cannot approve a cap request  [HTTP 403]
       [diag] ad before delete: HTTP 200, status=pending, ownerUid=qaCompanyUid00000000000001
 PASS  P2-10 an owner deleting a pending ad moves the counter down  [HTTP 200]
 PASS  P2-10b the counter landed one lower  [pending=0]
+PASS  P2-12 a second claim for a different page is accepted  [HTTP 200]
+PASS  P2-13 a second cap request is refused by the rules, so the client reads first  [HTTP 403]
 PASS  P2-11 a decrement that names no ad is refused  [HTTP 403]
 
-=== 31 passed, 0 failed
+=== 34 passed, 2 failed

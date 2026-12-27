@@ -978,12 +978,21 @@ def page(d, claimed=False):
         badge = ('<div class="claimbar">'
                  f'<div class="verified"><i>✓</i>{T("صفحة موثّقة — الشركة استلمتها","Verified page — claimed by the company")}</div>'
                  f'<a class="btn ghost editbtn" href="dashboard.html">{T("عدّل الصور من لوحة الشركة","Edit the photos from the company dashboard")} ↗</a>'
-                 '</div>'
-                 '<div class="auditline">'
-                 f'<span>{T("آخر تعديل: ١٥ ديسمبر ٢٠٢٦، ٨:٥٤ م","Last edit: 15 Dec 2026, 8:54 PM")} · <b dir="ltr">ahmed.samy@eipico.com.eg</b> {T("(حساب الشركة)","(company account)")}</span>'
-                 f'<a class="rb" href="dashboard.html">{T("سجل التعديلات","Edit history")}</a>'
-                 f'<button class="rb" type="button">{T("رجوع للإصدار السابق","Roll back")}</button>'
                  '</div>')
+        # 27 Dec 2026: this bar used to print an invented edit history under the claim bar - a made-up
+        # address (ahmed.samy@eipico.com.eg) and a made-up time. Invented data on a company page is the
+        # worst kind of wrong, so the line is drawn only when the record carries the real fields, and
+        # the two buttons go with it because they need the same record to mean anything.
+        if d.get('last_edit_at') or d.get('last_edit_by'):
+            who = str(d.get('last_edit_by') or '')
+            when = str(d.get('last_edit_at') or '')
+            badge += ('<div class="auditline">'
+                      f'<span>{T("آخر تعديل: ","Last edit: ")}{html.escape(when)}'
+                      + (f' · <b dir="ltr">{html.escape(who)}</b> {T("(حساب الشركة)","(company account)")}' if who else '')
+                      + '</span>'
+                      f'<a class="rb" href="dashboard.html">{T("سجل التعديلات","Edit history")}</a>'
+                      f'<button class="rb" type="button">{T("رجوع للإصدار السابق","Roll back")}</button>'
+                      '</div>')
     desc = _page_description(d)
     page_url = 'https://pharmandi.com/co/' + str(d.get('slug') or '') + '.html'
     return f"""<!doctype html>

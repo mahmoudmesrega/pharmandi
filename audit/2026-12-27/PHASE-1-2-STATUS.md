@@ -202,3 +202,14 @@ runtime to draw the seal, and the hardcoded claim bar either driven by real fiel
 so it is not a regression: the page's `cvViewer()`/`menuCvs()` no longer match the rule the test encodes
 (the test was written to catch exactly this drift). That belongs to AUD-09/10/11 and is recorded for Phase
 Four rather than fixed here.
+
+### Open case: republish (P1-17)
+
+The republish path has a case now, built the way the client builds it: post an ad, publish it as the
+admin, clear the sixty-second gap, then the owner's republish batch, and read the counter back. The case
+does not pass yet, and the emulator's answer is ambiguous: the admin's publish batch (ad status plus the
+counter decrement) comes back 403 with "evaluation error" against the `ads` update rules and the `adCaps`
+admin rule, which is the same shape of message that once turned out to be a fixture fault rather than a
+rule fault. It is recorded as **not verified** until it is resolved. The two related cases that were added
+with it do pass: P2-12 (a second claim by the same account for a different page) and P2-13 (a second cap
+request is refused by the rules, which is exactly why the client reads first).
