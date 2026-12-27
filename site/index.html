@@ -3224,8 +3224,8 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
   <section id="claimpage" data-view="claimpage">
    <div class="cp-wrap">
     <div class="cp-head">
-      <h1><span class="t-ar">طلب ملكية الصفحة<span id="cp-name-slot-ar" style="display:none"> – <span id="cp-co-name"></span></span></span><span class="t-en">Claim this page<span id="cp-name-slot-en" style="display:none"> – <span id="cp-co-name-en"></span></span></span></h1>
-      <p><span class="t-ar">تسجيل الدخول بجوجل، ثم اسمك ووظيفتك وبريد عملك. الطلب يوصل لفارماندي للمراجعة، والبادج يظهر بعد موافقتها فقط.</span><span class="t-en">Sign in with Google, then give your name, your role and your work email. The claim goes to Pharmandi for review, and the badge appears only after its approval.</span></p>
+      <h1><span class="t-ar" id="cp-h-ar">طلب ملكية الصفحة<span id="cp-name-slot-ar" style="display:none"> – <span id="cp-co-name"></span></span></span><span class="t-en" id="cp-h-en">Claim this page<span id="cp-name-slot-en" style="display:none"> – <span id="cp-co-name-en"></span></span></span></h1>
+      <p id="cp-intro"><span class="t-ar">تسجيل الدخول بجوجل، ثم اسمك ووظيفتك وبريد عملك. الطلب يوصل لفارماندي للمراجعة، والبادج يظهر بعد موافقتها فقط.</span><span class="t-en">Sign in with Google, then give your name, your role and your work email. The claim goes to Pharmandi for review, and the badge appears only after its approval.</span></p>
     </div>
 
     <div class="cp-card cp-step" id="cp-s1">
@@ -3257,6 +3257,20 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       </div>
     </div>
 
+    <!-- 27 Dec 2026: a person who already owns this page must not be asked to claim it again. -->
+    <div class="cp-card cp-step" id="cp-owned" hidden>
+      <div class="hd"><span class="n">✓</span><span class="t-ar">الصفحة دي ليك</span><span class="t-en">This page is yours</span></div>
+      <div class="cp-body">
+        <div>
+          <div class="done-ic">✓</div>
+          <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">إنت صاحب صفحة </span><span class="t-en">You own the page for </span><b id="cp-owned-co">—</b></p>
+          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9"><span class="t-ar">الطلب معتمد، والبادج الأصفر على اسم الشركة في الدليل. مفيش طلب جديد مطلوب منك.</span><span class="t-en">The claim is approved and the yellow badge is on the company's name in the directory. There is nothing left to claim.</span></p>
+          <div class="cp-acts" style="margin-top:14px">
+            <a class="btn" id="cp-owned-edit" href="#"><span class="t-ar">افتح لوحة الشركة</span><span class="t-en">Open the company dashboard</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="cp-card cp-step" id="cp-s3" hidden>
       <div class="hd"><span class="n">2</span><span class="t-ar">طلبك وصل</span><span class="t-en">Your claim was received</span></div>
       <div class="cp-body">
@@ -3298,8 +3312,28 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     var slug='', coName='', signedEmail='', knownSlug=false;
 
     function domainOf(a){ return String(a||'').split('@')[1]||''; }
+    var owned=false;
     function step(n){
       ['cp-s1','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!=='cp-s'+n); });
+      var ow=$('cp-owned'); if(ow) ow.hidden=true;
+    }
+    /* 27 Dec 2026: the approved owner of this page sees that it is his, not the claim form again. */
+    function paintOwned(){
+      var ow=$('cp-owned'); if(!ow) return;
+      /* the headline has to agree with the panel: a page he already owns is not "Claim this page" */
+      var ha=$('cp-h-ar'), he=$('cp-h-en'), intro=$('cp-intro');
+      if(ha) ha.firstChild.nodeValue = owned ? 'صفحتك' : 'طلب ملكية الصفحة';
+      if(he) he.firstChild.nodeValue = owned ? 'Your page' : 'Claim this page';
+      if(intro) intro.style.display = owned ? 'none' : '';
+      if(!owned){ ow.hidden=true; return; }
+      var a=$('cp-s1'), b=$('cp-s3'); if(a) a.hidden=true; if(b) b.hidden=true;
+      var nm=$('cp-owned-co'); if(nm) nm.innerHTML='<bdi dir="ltr">'+esc(coName||slug)+'</bdi>';
+      var ed=$('cp-owned-edit'); if(ed) ed.setAttribute('href','#dash-'+slug);
+      ow.hidden=false;
+    }
+    function checkOwner(){
+      if(!signedEmail||!slug||!window.BE||!BE.ownerOf){ return; }
+      BE.ownerOf(slug).then(function(yes){ owned=!!yes; paintOwned(); }).catch(function(){});
     }
     function draftRead(){ try{ return JSON.parse(localStorage.getItem(DKEY)||'null'); }catch(e){ return null; } }
     function draftWrite(){
@@ -3367,7 +3401,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       /* the company may be on the page, in the published index, or nowhere: resolve before drawing */
       var card=document.querySelector('.claim[data-claim="'+slug.replace(/"/g,'')+'"]');
       if(card){ coName=card.getAttribute('data-co')||''; knownSlug=true; }
-      paint(); draftApply(draftRead()); gate();
+      paint(); draftApply(draftRead()); gate(); owned=false; checkOwner();
       if(!knownSlug){
         /* 27 Dec 2026, found on the live preview: the directory cards can be drawn after this runs, so a
            cold load could resolve nothing even though the company is right there. It waits a moment for
@@ -3424,7 +3458,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       var m=$('cp-mail');
       /* a Google address on a work domain fills the work field; a free one leaves it to the person */
       if(m&&!m.value&&signedEmail&&FREE.indexOf(domainOf(signedEmail.toLowerCase()))<0) m.value=signedEmail;
-      gate();
+      gate(); checkOwner();
     }
     function start(){
       var g=$('cp-google');
@@ -10081,7 +10115,30 @@ async function pmBootFB(){
   var db;
   try{ db=fs.initializeFirestore(a,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})}); }
   catch(e){ db=fs.getFirestore(a); }
-    window.PM_FS={fs:fs,db:db}; try{ pmNetWatch(); }catch(e){}
+    window.PM_FS={fs:fs,db:db};
+  /* 27 Dec 2026: the directory cards have carried an empty seal slot (.co-seal) and the site has
+     called window.pmPaintSeals() after every badge change, but nothing ever defined it, so a
+     company's badge never reached the directory. This reads companies once and fills the slot. */
+  window.pmPaintSeals=function(){
+    try{
+      fs.getDocs(fs.collection(db,'companies')).then(function(q){
+        var map={};
+        q.docs.forEach(function(d){ var v=d.data()||{}; var t=(v.badge==='yellow'||v.badge==='blue')?v.badge:(v.verified===true?'yellow':''); if(t) map[d.id]=t; });
+        var SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
+        document.querySelectorAll('.cocard[data-slug]').forEach(function(card){
+          var slug=card.getAttribute('data-slug'); var t=map[slug]; if(!t) return;
+          var slot=card.querySelector('.co-seal'); if(!slot||slot.getAttribute('data-painted')===t) return;
+          slot.setAttribute('data-painted',t);
+          slot.className='co-seal vseal '+(t==='yellow'?'vb':'vbl');
+          slot.setAttribute('title', t==='yellow'?'Verified company':'Blue badge');
+          slot.setAttribute('aria-label', t==='yellow'?'Verified company':'Blue badge');
+          slot.innerHTML=SEAL;
+          var claim=card.querySelector('a.claim'); if(claim) claim.parentNode.removeChild(claim);
+        });
+      }).catch(function(){});
+    }catch(e){}
+  };
+  setTimeout(function(){ try{ window.pmPaintSeals(); }catch(e){} }, 2500); try{ pmNetWatch(); }catch(e){}
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]);
     /* 17 Dec 2026: the photo path is tested against the emulator too, so a test upload never reaches
        the real bucket. Only a config that names an emulator host takes this branch. */
@@ -10368,6 +10425,16 @@ async function pmBootFB(){
       var me=String((auth.currentUser&&auth.currentUser.uid)||'');
       await fs.setDoc(fs.doc(db,'companyClaims',String(id)),{status:'rejected',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
       return {rejected:true};
+    },
+    /* 27 Dec 2026: the page has to know whether the person in front of it already owns this company.
+       companyOwners/{slug}.approvedUid is the binding the approval writes, and its rule lets the
+       owner read its own row. */
+    ownerOf: async function(slug){
+      var u=auth.currentUser; if(!u||!slug) return false;
+      try{
+        var d=await fs.getDoc(fs.doc(db,'companyOwners',String(slug)));
+        return !!(d.exists() && String((d.data()||{}).approvedUid||'')===String(u.uid));
+      }catch(e){ return false; }
     },
     claimMine: async function(slug){
       var u=auth.currentUser; if(!u||!slug) return null;
