@@ -101,6 +101,9 @@ console.log('minified ' + minified + ' inline script(s): ' + source.length + ' -
 
 // 16 Dec 2026: one company page per record, from the same records the cards use, written into dist/co.
 const builtPages = await buildCompanyPages(root, root + 'dist/co');
+/* AUD-04: name every country whose flag asset is missing, so a broken flag is a build message, not a 404
+   a visitor finds. It does not fail the build - the page is correct without the flag - but it is never quiet. */
+if (builtPages.missingFlags && builtPages.missingFlags.length) console.warn('WARNING flags: no asset for ' + builtPages.missingFlags.join(', ') + ' - those pages carry no flag');
 
 /* 18 Dec 2026, finding PH-84: one directory card linked to a page that was never built, so a visitor
    who clicked it landed on a 404. A record can legitimately have no page - that is what page:false

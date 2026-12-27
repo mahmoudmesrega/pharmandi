@@ -410,6 +410,47 @@ where he put it.
 Not yet proved live: the row write and the guard are branch-only and the site is deployed from another
 commit, so the proof is a deploy plus one pass as a new account. The build passes.
 
+## Phase Six: company data quality (27 Dec, 22:31)
+
+### AUD-01 and AUD-02: the handover's numbers, reproduced from the records
+
+`scripts/company-coverage.mjs` reads the 1,002 company records the pages are built from and counts what each
+one carries. It writes nothing to a record: the brief forbids inventing contact details, descriptions or
+names, so it reports the gap and stops. Output also saved as `company-coverage.json`.
+
+| Measure | Count of 1,002 |
+|---|---|
+| **no contact of any kind** (no site, email, phone, address or note) | **587** |
+| with a website | 251 |
+| with at least one email | 107 |
+| with at least one phone | 185 |
+| with an address | 302 |
+| with a note | 1 |
+| **no description at all** (no about paragraphs and no one-line) | **386** |
+| about paragraphs | 54 |
+| one-line only | 562 |
+
+587 and 386 are exactly the handover's figures for AUD-01 and AUD-02, so the finding is confirmed from the
+data rather than taken on trust. What the site shows for those pages today needs checking page by page (the
+brief asks for a clear unavailable or unverified state); that check is the next step in this phase, and no
+contact detail or description will be added unless a verified source supplies it.
+
+### AUD-03: Arabic names in the English interface
+
+Zero of the 1,002 English names contain Arabic characters, and zero are byte-identical to the Arabic name. The
+earlier work that filled the English names from evidence (`english-name-evidence.csv`,
+`english-names-2026-12-25.json`) holds: nothing here needs re-transliterating, and no transliteration was
+invented.
+
+### AUD-04: flags
+
+Every country code that has a page also has its flag asset: 0 missing. The 17 Dec fix stripped four codes
+(`tw, si, id, sk`) that had no file; the build now **names** every stripped code in a warning
+(`build-company-pages.mjs` collects them, `build-site.mjs` prints them), so a new country without an asset is a
+build message rather than a 404 a visitor finds. The remaining gap is different: **39 records carry no country
+code at all**, so those pages show no flag and no country. They are listed by slug in `company-coverage.json`;
+the fix is a country on each record from a verified source, not a guess from the company name.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV

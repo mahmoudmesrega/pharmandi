@@ -23,7 +23,16 @@ const SURFACE_PATH = new URL('../company-pages/assets-logo-surface.json', import
    carried a broken image and a 404 each. A page only keeps a flag that exists. */
 const FLAG_DIR = new URL('../site/flags/', import.meta.url).pathname;
 const flagExists = (cc) => existsSync(FLAG_DIR + String(cc).toLowerCase() + '.svg');
-const stripMissingFlags = (html) => html.replace(/<img[^>]*src="\/flags\/([A-Za-z]{2})\.svg"[^>]*>/g, (m, cc) => (flagExists(cc) ? m : ''));
+/* AUD-04 (27 Dec 2026): the strip above kept the 404 out of the page but said nothing, so a country whose
+   flag is missing stayed invisible to whoever runs the build. Every dropped code is named once per build
+   now, which is the check the brief asks for: a new country without an asset cannot slip through quietly. */
+const MISSING_FLAGS = new Set();
+const stripMissingFlags = (html) => html.replace(/<img[^>]*src="\/flags\/([A-Za-z]{2})\.svg"[^>]*>/g, (m, cc) => {
+  if (flagExists(cc)) return m;
+  MISSING_FLAGS.add(String(cc).toLowerCase());
+  return '';
+});
+export const missingFlagCodes = () => Array.from(MISSING_FLAGS).sort();
 const LOGO_SURFACE = existsSync(SURFACE_PATH) ? JSON.parse(readFileSync(SURFACE_PATH, 'utf8')) : {};
 
 // The card record is the page record. The only thing added here is where the page finds its pictures:
@@ -180,5 +189,5 @@ export async function buildCompanyPages(root, outDir) {
   console.log(`company pages: ${report.length} pages from ${n} records -> ${outDir}`);
   console.log(`company pages: ${thin.length} with fewer than three real blocks`);
   if (skipped.length) console.log('company pages: no page for ' + skipped.join(', '));
-  return { pages: report.length, thin: thin.map((r) => r.slug), skipped, report };
+  return { pages: report.length, thin: thin.map((r) => r.slug), skipped, report, missingFlags: missingFlagCodes() };
 }
