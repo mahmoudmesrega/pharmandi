@@ -72,7 +72,7 @@ no issues reported.
 
 `audit/2026-12-27/rules-proof.mjs` runs every acceptance test that the rules can decide, against the
 Firestore emulator with the branch's own rules file. Result of the last run
-(`audit/2026-12-27/emulator-results.log`): **28 passed, 0 failed.**
+(`audit/2026-12-27/emulator-results.log`): **31 passed, 0 failed.**
 
 Passing: unverified account cannot post; account without an approved claim cannot post; approval in one
 press; the approved card names its page and is listed with no separate switch; another account cannot
@@ -83,9 +83,28 @@ queue; a claimant cannot approve their own claim; the admin can list the queue; 
 claim; a user cannot read another account's counter; the admin can change a cap; a company can create its
 own cap request; a normal account cannot approve a cap request.
 
-Added after the auditor's first pass: P1-14 (an ad cannot borrow another company's name), P2-10/10b (an
-owner deleting a pending ad moves the counter down and it lands exactly one lower), P2-11 (a decrement
-that names no ad is refused).
+Added after the auditor's passes: P1-14 (an ad cannot borrow another company's name), P1-15/15b (a
+company's second ad is accepted and the counter rises to two), P1-16 (a sixth ad in one day is refused by
+the daily cap), P2-10/10b (an owner deleting a pending ad moves the counter down and it lands exactly one
+lower), P2-11 (a decrement that names no ad is refused).
+
+### The lockout the first fix caused, and how it is fixed
+
+The first version of the `adCaps` rule permitted only a decrement. The create branch covers the first ad
+(`pending == 1`) and nothing permitted the increase the client sends for every ad after that, so a company
+posted once and was locked out of its second ad until an admin acted on the first. The auditor caught it on
+the emulator. My suite missed it for a reason worth writing down: every case dropped the account's counter
+first, so no case ever posted a second ad for an account that already had one.
+
+Fixed the way the auditor specified: two moves, two proofs, and no free reset in either direction.
+An increase must be the ad the same batch creates (or republishes) in the caller's own name, must land
+exactly one above where the counter was, and must stay inside the cap (`ownAdEntersPending`). A decrease
+must be the caller's own pending ad leaving pending in the same batch, and must land exactly one below
+(`ownAdLeavesPending`). The client names the ad in both increase paths (a new ad, and the republish of an
+edited one) and in the delete path.
+
+The blind spot itself is now a rule for the suite: no case may reset state the previous case established
+unless the case is about a first action.
 
 The four failures in the first run, and what they turned out to be:
 

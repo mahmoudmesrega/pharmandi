@@ -75,7 +75,7 @@ function check(name, ok, detail) {
 
 // ---- a job post exactly as the site builds it: ad + pending counter + day counter + per-ad counter
 // + the one-a-minute stamp + the audit row, all in one batch.
-function jobWrites({ uid, adId, slug, day, mid, status = 'pending', company = CARDNAME }) {
+function jobWrites({ uid, adId, slug, day, mid, status = 'pending', company = CARDNAME, pending = 1 }) {
   const d = docName;
   return [
     { update: { name: d('ads/' + adId), fields: {
@@ -83,7 +83,7 @@ function jobWrites({ uid, adId, slug, day, mid, status = 'pending', company = CA
       companyUid: S(uid), companySlug: S(slug), location: S('Cairo'), contact: S('qa'), desc: S('test'),
       status: S(status), ownerUid: S(uid), day: S(day), dayStart: TS(mid) } },
       updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
-    { update: { name: d('adCaps/' + uid), fields: { pending: I(1) } },
+    { update: { name: d('adCaps/' + uid), fields: { pending: I(pending), ad: S(adId) } },
       updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
     { update: { name: d('counters/adDay_' + uid), fields: { count: I(1), dayStart: TS(mid) } } },
     { update: { name: d('adCounters/' + adId), fields: { uid: S(uid), day: S(day) } } },
@@ -175,6 +175,23 @@ async function main() {
   const ad = (await get('ads/adP1approved00000001')).json?.fields || {};
   check('P1-6 job carries the company uid', field(ad, 'companyUid') === UID.qa, 'companyUid=' + field(ad, 'companyUid'));
   check('P1-6b job lands pending moderation', field(ad, 'status') === 'pending', 'status=' + field(ad, 'status'));
+
+  // P1-15 a company's second ad is not locked out: the counter may rise again on the same proof
+  for (const p of ['counters/adDay_' + UID.qa, 'counters/lastAd_' + UID.qa]) await drop(p);
+  const capBefore2 = (await get('adCaps/' + UID.qa)).json?.fields || {};
+  r = await commit('qa', jobWrites({ uid: UID.qa, adId: 'adP1secondad000000001', slug: SLUG.sealed, day, mid, pending: 2 }));
+  check('P1-15 a second ad from the same company is accepted', r.status === 200, 'HTTP ' + r.status + ', pending before=' + field(capBefore2, 'pending'));
+  const capAfter2 = (await get('adCaps/' + UID.qa)).json?.fields || {};
+  check('P1-15b the pending counter rose to two', Number(field(capAfter2, 'pending')) === 2, 'pending=' + field(capAfter2, 'pending'));
+
+  // P1-16 the sixth ad of the day is refused by the daily cap, not by the pending counter
+  await seed('counters/adDay_' + UID.qa, { count: I(5), dayStart: TS(mid) });
+  await seed('adCaps/' + UID.qa, { pending: I(1), ts: TS(mid) });
+  await drop('counters/lastAd_' + UID.qa);
+  const sixth = jobWrites({ uid: UID.qa, adId: 'adP1sixthad0000000001', slug: SLUG.sealed, day, mid });
+  sixth[2].update.fields.count = I(6);
+  r = await commit('qa', sixth);
+  check('P1-16 a sixth ad in one day is refused', r.status === 403, 'HTTP ' + r.status);
 
   // P1-14 the ad's company name must be the card's own name (SEC-10), so a poster cannot borrow a name
   for (const p of ['adCaps/' + UID.qa, 'counters/adDay_' + UID.qa, 'counters/lastAd_' + UID.qa]) await drop(p);

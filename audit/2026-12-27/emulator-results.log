@@ -7,6 +7,9 @@ PASS  P1-4b the approved card is listed with no separate switch  [listed=true]
 PASS  P1-5 approved owner can post a job  [HTTP 200]
 PASS  P1-6 job carries the company uid  [companyUid=qaCompanyUid00000000000001]
 PASS  P1-6b job lands pending moderation  [status=pending]
+PASS  P1-15 a second ad from the same company is accepted  [HTTP 200, pending before=1]
+PASS  P1-15b the pending counter rose to two  [pending=2]
+PASS  P1-16 a sixth ad in one day is refused  [HTTP 403]
 PASS  P1-14 an ad cannot borrow another company name  [HTTP 403]
 PASS  P1-7 another account cannot post under that company  [HTTP 403]
 PASS  P1-8 a duplicate claim cannot take a bound page  [HTTP 403]
@@ -30,4 +33,4 @@ PASS  P2-10 an owner deleting a pending ad moves the counter down  [HTTP 200]
 PASS  P2-10b the counter landed one lower  [pending=0]
 PASS  P2-11 a decrement that names no ad is refused  [HTTP 403]
 
-=== 28 passed, 0 failed
+=== 31 passed, 0 failed

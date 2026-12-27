@@ -10811,7 +10811,7 @@ async function pmBootFB(){
       var b=fs.writeBatch(db);
       if(republish){
         o.status='pending';
-        b.set(fs.doc(db,'adCaps',String((cur&&cur.ownerUid)||'')),{pending:fs.increment(1),ts:fs.serverTimestamp()},{merge:true});
+        b.set(fs.doc(db,'adCaps',String((cur&&cur.ownerUid)||'')),{pending:fs.increment(1),ts:fs.serverTimestamp(),ad:String(id)},{merge:true});
       }
       b.update(fs.doc(db,'ads',String(id)),o);
       BE.auditAppend(b,'ad.edit',String(id),'','edited');
@@ -10864,7 +10864,7 @@ async function pmBootFB(){
       if(pendNow>=capNow) throw new Error('trial-cap');
       var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'ads'));
       b.set(ref,ad);
-      b.set(fs.doc(db,'adCaps',uid),{pending:fs.increment(1),ts:fs.serverTimestamp()},{merge:true});
+      b.set(fs.doc(db,'adCaps',uid),{pending:fs.increment(1),ts:fs.serverTimestamp(),ad:String(ref.id)},{merge:true});
       b.set(dayRef,{count:dayCount,dayStart:dayStart},{merge:true});
       b.set(fs.doc(db,'adCounters',ref.id),{uid:uid,day:day});
       b.set(fs.doc(db,'counters','lastAd_'+uid),{ts:fs.serverTimestamp()},{merge:true});

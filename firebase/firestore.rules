@@ -283,6 +283,16 @@ service cloud.firestore {
     function adCapDoc() {
       return /databases/$(database)/documents/adCaps/$(request.auth.uid);
     }
+    /* the caller's own ad that this batch brings into pending - created here, or republished from
+       something that was not pending: the only thing that may raise an account's pending count. */
+    function ownAdEntersPending(adId) {
+      let a = /databases/$(database)/documents/ads/$(adId);
+      return adId is string && adId.size() > 0 && adId.size() <= 100
+        && existsAfter(a)
+        && getAfter(a).data.ownerUid == request.auth.uid
+        && getAfter(a).data.status == 'pending'
+        && (!exists(a) || get(a).data.status != 'pending');
+    }
     /* the caller's own ad, pending before this batch, and gone after it: the only thing that may
        lower an account's pending count by itself. */
     function ownAdLeavesPending(adId) {
@@ -882,23 +892,37 @@ service cloud.firestore {
       allow get: if isSelf(uid) || isAdmin();
       allow list: if isAdmin();
       allow create: if isSelf(uid) && verifiedUser() && notSuspended()
-        && request.resource.data.keys().hasOnly(['pending','ts'])
-        && request.resource.data.pending == 1;
+        && request.resource.data.keys().hasOnly(['pending','ts','ad'])
+        && request.resource.data.pending == 1
+        && request.resource.data.get('ad', '') is string
+        && request.resource.data.get('ad', '').size() > 0
+        && request.resource.data.get('ad', '').size() <= 100
+        && ownAdEntersPending(request.resource.data.get('ad', ''));
       /* 27 Dec 2026, AUD-08: this allowed the account to set its own pending count to anything, so a
          company could zero the counter and post past its 20-ad cap. A decrement now has to name the
          caller's own pending ad that leaves pending in the same batch, and the counter must land
          exactly one below where it was. An increase belongs to the ad create (pendIncOk), and a cap
          belongs to the admin. */
+      /* Two moves, two proofs, and no free reset in either direction. An increase must be the ad the
+         same batch creates (or republishes) in the caller's own name, and must land exactly one above
+         where the counter was and inside the cap; a decrease must be the caller's own pending ad
+         leaving pending in the same batch, and must land exactly one below. Without the increase branch
+         a company could post once and never again, which is worse than the hole this closes. */
       allow update: if isSelf(uid) && notSuspended()
         /* no diff() here on purpose: a write carrying a numeric increment makes affectedKeys()
-           evaluation error, and the value checks below already say what may move. */
+           evaluation error, and the two proofs below say exactly what may move. */
         && request.resource.data.get('cap', 20) == resource.data.get('cap', 20)
         && request.resource.data.get('ad', '') is string
         && request.resource.data.get('ad', '').size() > 0
         && request.resource.data.get('ad', '').size() <= 100
-        && ownAdLeavesPending(request.resource.data.get('ad', ''))
-        && getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
-             == get(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0) - 1;
+        && ((getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               == get(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0) + 1
+             && getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               <= get(/databases/$(database)/documents/adCaps/$(uid)).data.get('cap', 20)
+             && ownAdEntersPending(request.resource.data.get('ad', '')))
+            || (getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               == get(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0) - 1
+             && ownAdLeavesPending(request.resource.data.get('ad', ''))));
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','cap','ts']);
       allow delete: if isAdmin();
