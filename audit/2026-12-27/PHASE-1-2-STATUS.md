@@ -766,6 +766,38 @@ The load-more control is bilingual in the same way as the rest of the page (`t-a
 first version rendered "Show more companies" on the Arabic page - caught in the screenshot before it went
 anywhere.
 
+### The "reorder" was the load-more tile, and the order is now proved identical (27 Dec, 23:18)
+
+The first Arabic pair appeared to reorder the directory: live opened on الأندلس (AA), Al-Mottaheda (AM), Adwia
+(AP), Masragawy (MT), and the branch seemed to start one company later. The order had not changed. **The
+load-more control was a full card-sized tile inside the grid**, so in right-to-left reading it took the fourth
+cell of the first row and pushed Al-Andalous into the second row. A blue block where a company should be, and a
+directory that looks like it reordered itself - both from the same mistake.
+
+Fixed: the control is its own full-width row under the cards, centred, and it is ordered last whatever order the
+cards are appended in (`#co-static .cogrid #co-more{grid-column:1/-1;justify-self:center;order:9999}`). It also
+carries both languages now, so the Arabic page shows «اعرض المزيد من الشركات».
+
+Proof that the order matches production, taken from the served HTML of both, not from a picture - the first
+twenty slugs are identical:
+
+```
+1. masragawy-test                     11. amcomed-for-pharmaceutical-and-chemical-industries
+2. adwia-pharmaceuticals              12. amoun-pharmaceutical-company
+3. al-mottaheda-for-chemicals-medical-products   13. amriya-for-pharmaceutical-industries-formerly
+4. al-andalous-pharmaceutical-industries          14. apex-pharma
+5. alawael-for-pharmaceutical-industries          15. arab-drug-company-for-pharmaceuticals-and-chemical-industries-adco
+6. alexandria-pharmaceuticals-...                 16. arab-caps
+7. alfacure-pharmaceuticals                       17. art-pharma-for-pharmaceutical-industries
+8. aljamjoom-pharma-for-pharmaceutical-industries 18. astrazeneca-egypt-for-pharmaceutical-industries
+9. allmed-middle-east                             19. atco-pharma-for-pharmaceutical-industries
+10. alpha-chem-advanced-pharmaceutical-ind-acapi  20. ateco-pharma-egypt-for-pharmaceuticals
+```
+
+**Masragawy Test Company is live and publicly visible in the directory** with its "TEST LISTING" badge. It is
+not deleted, because the claim flow still needs it; it stays on the cleanup list with the other test artefacts,
+and it is recorded here so it is not mistaken for a real company.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV

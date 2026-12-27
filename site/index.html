@@ -1277,6 +1277,10 @@ nav.main a{white-space:nowrap}
      markup now and CSS keeps the one the document's own language asks for, so the choice is made at parse
      time - before any fetch, and without a script deciding it. */
   .hp-cc .cc-img-ar{display:none}
+  /* AUD-13 (27 Dec 2026): the load-more control sat in a card slot, so at a glance it read as a company in the
+     grid and pushed a real company out of the first row. It is its own full-width row under the cards now,
+     centred, the width of the grid. */
+  #co-static .cogrid #co-more{grid-column:1/-1;justify-self:center;margin:22px 0 8px;min-width:220px;order:9999}
   html[lang="ar"] .hp-cc .cc-img-ar{display:block}
   html[lang="ar"] .hp-cc .cc-img-en{display:none}
   .wm-mark{height:38px;width:auto;max-width:none;flex:none;transform:translateY(1px)}
