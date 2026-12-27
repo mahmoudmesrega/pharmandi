@@ -169,13 +169,25 @@ Two concrete leads, found by reading the code rather than the handover:
   into the message whether or not it is true. AUD-07 asks for a check that fails the build, so this line
   becomes a real count and a non-zero exit, with a test fixture that deliberately orphans an entry.
 
-### AUD-07 — done and tested
+### AUD-07 — done and tested (corrected 27 Dec, after the auditor found the first version was not wired)
 
-The check now lives in `scripts/lib/index-integrity.mjs` (`checkDirectoryIntegrity`), the build prints the
-real card, page and missing counts, and a card with no page still throws. `tests/company-index-integrity.test.mjs`
-proves it: a clean build passes, a deliberately orphaned card fails the build with the slug named, and a
-page with no card is reported rather than silently dropped. Four tests, all passing; the full build prints
-"1002 cards, 1002 pages, 0 cards without a page" from the real numbers.
+What the auditor found, and it was right: the first version added `scripts/lib/index-integrity.mjs` and a
+test for it, but the build never imported the module - the guard that actually fired was the old inline
+check, and the printed line still carried "0 cards without a page" as a string. The module was dead weight
+and the claim that the build prints measured counts was not true of the shipped code. Cause: the edit was
+made and not committed before the sandbox restarted, and the restart restored the older file; the evidence
+file was written from what I intended rather than from what the committed tree contained.
+
+Fixed in 973b4201: `scripts/build-site.mjs` imports `checkDirectoryIntegrity`, the printed counts come from
+what it measured, and the inline duplicate is gone. Proved end to end, the way the auditor asked:
+
+* a normal build prints `directory cards: 1002 cards, 1002 pages, 0 cards without a page` and exits 0;
+* `PM_ORPHAN_TEST=1 node scripts/build-site.mjs` deletes one built page just before the guard, and the
+  build stops with exit code 1 and `Error: directory cards with no page behind them: masragawy-test`.
+  The hook exists only for that proof and cannot fire in a normal build.
+
+`tests/company-index-integrity.test.mjs` still covers the function directly: a clean set passes, a
+deliberately orphaned card throws with the slug named, a page with no card is reported rather than dropped.
 
 ### AUD-17 — the seal never reached a shipped page (fixed on the branch)
 
