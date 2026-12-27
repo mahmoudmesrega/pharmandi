@@ -7975,8 +7975,7 @@ function renderCvMine(){
   bar.innerHTML='<div class="cv-mine-in"><div><b>'+esc(t('cvs_mine_h'))+'</b><span class="mini">'+(function(d){ return d?esc(t('cvs_mine_p').replace('{d}',d)):''; })(fmtDate(c.ts))+'</span>'+file+'<span class="mini cv-st '+st+'">'+esc(t('cv_st_'+st))+'</span></div>'+
     '<button class="btn ghost small" type="button" data-cv-remove="1">'+esc(t('cvs_mine_rm'))+'</button></div>';
 }
-function cvRemove(btn){
-  var c=cvMine(); if(!c) return;
+function cvRemove(btn){   var c=cvMine();   if(!c && window.BE && BE.myCv){     BE.myCv().then(function(row){       if(!row){ pmSayErr('removing a CV',{code:'no-cv'},'مفيش سيرة ذاتية على حسابك.','There is no CV on your account.'); return; }       cvRemoveWith(row, btn);     }).catch(function(e){ pmSayErr('removing a CV',e,'ما قدرناش نوصل للسيرة الذاتية بتاعتك. جرّب تاني.','We could not reach your CV. Try again.'); });     return;   }   if(!c){ pmSayErr('removing a CV',{code:'no-cv'},'مفيش سيرة ذاتية على حسابك.','There is no CV on your account.'); return; }
   if(btn && btn.getAttribute('data-armed')!=='1'){
     btn.setAttribute('data-armed','1'); btn.textContent=t('cvs_rm_confirm');
     setTimeout(function(){ if(btn.isConnected){ btn.removeAttribute('data-armed'); btn.textContent=t('cvs_mine_rm'); } },5000);
@@ -7993,6 +7992,25 @@ function cvRemove(btn){
   }
   var l=cvStore().filter(function(x){ return x.id!==c.id; }); lsSet('pm_cvs',l); CVS=l; renderCvs();
 }
+/* the removal itself, given the record: used both from the loaded list and from the database row */
+function cvRemoveWith(c, btn){
+  if(btn && btn.getAttribute('data-armed')!=='1'){
+    btn.setAttribute('data-armed','1'); btn.textContent=t('cvs_rm_confirm');
+    setTimeout(function(){ if(btn.isConnected){ btn.removeAttribute('data-armed'); btn.textContent=t('cvs_mine_rm'); } },5000);
+    return;
+  }
+  if(BE&&BE.deleteCv){
+    /* PH-09: the record goes only once the file is gone, and a file that will not go is said out loud
+       instead of leaving a record behind with nothing behind it, or a file behind with no record. */
+    deleteCvFile(cvFileUrl(c.cvUrl||'')).then(function(ok){
+      if(!ok){ renderCvs(); pmSay(t('cv_remove_file_failed')); return null; }
+      return BE.deleteCv(c.id,{audit:true,note:(auth.currentUser&&auth.currentUser.email)||''}).then(function(){ cvLoad(); });
+    }).catch(function(){ renderCvs(); });
+    return;
+  }
+  var l=cvStore().filter(function(x){ return x.id!==c.id; }); lsSet('pm_cvs',l); CVS=l; renderCvs();
+}
+
 // Admin removal of a CV, from the admin panel. The file in storage goes first and the record only
 // once the file is gone, so a failure at either step leaves the row on screen with its file intact:
 // a row that disappears while the file is still there is a lie, and a record that outlives its file
@@ -10454,6 +10472,18 @@ async function pmBootFB(){
     /* 27 Dec 2026: the page has to know whether the person in front of it already owns this company.
        companyOwners/{slug}.approvedUid is the binding the approval writes, and its rule lets the
        owner read its own row. */
+    /* 27 Dec 2026: "Remove my CV" did nothing because the button looked for the person's CV inside the
+       public list, and the list the page holds does not always carry their own row (pending, or
+       filtered). Ask the database for it by uid instead. */
+    myCv: async function(){
+      var u=auth.currentUser; if(!u) return null;
+      try{
+        var q=await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('applicantUid','==',String(u.uid)),fs.limit(5)));
+        var best=null;
+        q.docs.forEach(function(d){ var v=d.data()||{}; v.id=d.id; if(!best||(v.ts||0)>(best.ts||0)) best=v; });
+        return best;
+      }catch(e){ return null; }
+    },
     ownerOf: async function(slug){
       var u=auth.currentUser; if(!u||!slug) return false;
       try{
