@@ -7962,8 +7962,16 @@ function cvViewer(){
      badge gets nothing extra. The paid plan and the per-company grant no longer open CVs on their own -
      there is no third state and no separate CV toggle. */
   var gold=mySealOk();
-  var mayRead=gold;
-  return {ok:admin||mayRead, plan:a.plan, company:a.company, admin:admin, badged:mayRead, verified:verified, suspended:suspended};
+  /* 27 Dec 2026, AUD-10 follow-up: the 26 Dec pass made the gold seal the only key here, and the rules were
+     not changed with it - cvAccess() in firestore.rules still opens the CVs for a verified company on a paid
+     plan or with his grant, exactly as before. So the page drew a lock in front of a list the rules would
+     serve: a Premium company with a grant was told it could not read CVs it could read. The page now makes
+     the same two-part test the rules make. Nothing is loosened on the server side by this: the rules are
+     unchanged and remain the enforcement, and if he wants the older plan path gone it is a rules change and
+     therefore his decision, not a page edit. */
+  var byPlanOrGrant=(verified && !suspended) && (plan==='premium' || plan==='plus' || a.cvGrant===true);
+  var mayRead=gold || byPlanOrGrant;
+  return {ok:admin||mayRead, plan:a.plan, company:a.company, admin:admin, badged:gold, verified:verified, suspended:suspended};
 }
 function showPlanLock(kind){
   var cv=kind==='cv';

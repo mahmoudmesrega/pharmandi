@@ -798,6 +798,27 @@ twenty slugs are identical:
 not deleted, because the claim flow still needs it; it stays on the cleanup list with the other test artefacts,
 and it is recorded here so it is not mistaken for a real company.
 
+### The five failing CV-gate tests: the page was wrong, not the test (27 Dec, 23:38)
+
+The suite was 160 pass and 5 fail before tonight, in `tests/cv-page-gate.test.mjs`, and the five failed
+identically at four earlier commits. The cause is a drift between the page and the rules, in the dangerous
+direction:
+
+* **The rules** (`cvAccess()` in `firestore.rules`, unchanged and live) open the CVs for **the gold seal, or a
+  verified company on a paid plan or with his grant** - two paths, both current.
+* **The page** (`cvViewer()`) was narrowed on 26 Dec to make the gold seal the **only** key, with a comment
+  saying the plan and the grant "no longer open CVs on their own". The rules were not changed with it.
+
+So the page drew a lock in front of a list the rules would serve: a Premium company with a grant was told it
+could not read CVs it could read. The test was right; the page was wrong.
+
+Fixed on the branch: `cvViewer()` makes the same two-part test the rules make (`gold || (verified &&
+!suspended && (premium || plus || cvGrant))`). **Nothing is loosened on the server side** - the rules are
+unchanged and remain the enforcement - and the whole suite is **165 pass, 0 fail**.
+
+If his intent is that the older plan path should disappear, that is a rules change: his decision, and a deploy.
+Until he says so, the page matches what the rules actually do.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
