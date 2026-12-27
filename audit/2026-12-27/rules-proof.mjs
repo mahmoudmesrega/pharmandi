@@ -186,19 +186,31 @@ async function main() {
 
   // P1-17 republish: the only path where an increase and a decrement can meet in one batch, so the
   // counter must land exactly one higher, never two.
+  /* the client writes with set(merge:true), so the document it sends is the whole record with one field
+     changed. A partial write is a different shape the client never sends, and it is refused - see the
+     note in PHASE-1-2-STATUS.md. The case sends what the client sends. */
+  const adNow = (await get('ads/adP1secondad000000001')).json?.fields || {};
+  const adFull = { status: S('published') };
+  for (const [k, v] of Object.entries(adNow)) if (k !== 'status') adFull[k] = v;
   r = await commit('admin', [
-    { update: { name: docName('ads/adP1secondad000000001'), fields: { status: S('published') } }, updateMask: { fieldPaths: ['status'] }, currentDocument: { exists: true } },
+    { update: { name: docName('ads/adP1secondad000000001'), fields: adFull }, currentDocument: { exists: true } },
     { update: { name: docName('adCaps/' + UID.qa), fields: { pending: I(1) } }, updateMask: { fieldPaths: ['pending'] }, currentDocument: { exists: true } },
   ]);
   check('P1-17a the admin publishes the ad and the counter drops to one', r.status === 200, 'HTTP ' + r.status);
   await drop('counters/lastAd_' + UID.qa);
+  const adPub = (await get('ads/adP1secondad000000001')).json?.fields || {};
+  const adRepub = { status: S('pending'), title: S('QA job post check edited') };
+  for (const [k, v] of Object.entries(adPub)) if (k !== 'status' && k !== 'title') adRepub[k] = v;
   r = await commit('qa', [
-    { update: { name: docName('ads/adP1secondad000000001'), fields: { status: S('pending'), title: S('QA job post check edited') } }, updateMask: { fieldPaths: ['status', 'title'] }, currentDocument: { exists: true } },
+    { update: { name: docName('ads/adP1secondad000000001'), fields: adRepub }, currentDocument: { exists: true } },
     { update: { name: docName('adCaps/' + UID.qa), fields: { pending: I(2), ad: S('adP1secondad000000001') } }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
   ]);
   check('P1-17b the owner republishes the edited ad', r.status === 200, 'HTTP ' + r.status);
   const capRepub = (await get('adCaps/' + UID.qa)).json?.fields || {};
-  check('P1-17c the counter moved by exactly one, not two', Number(field(capRepub, 'pending')) === 2, 'pending=' + field(capRepub, 'pending'));
+  /* this assertion reads a value the two writes above were supposed to cause, so it must fail when
+     they did not run: a green line after a refused setup is a lie in the report. */
+  check('P1-17c the counter moved by exactly one, not two', r.status === 200 && Number(field(capRepub, 'pending')) === 2,
+    'republish HTTP ' + r.status + ', pending=' + field(capRepub, 'pending'));
 
   // P1-16 the sixth ad of the day is refused by the daily cap, not by the pending counter
   await seed('counters/adDay_' + UID.qa, { count: I(5), dayStart: TS(mid) });

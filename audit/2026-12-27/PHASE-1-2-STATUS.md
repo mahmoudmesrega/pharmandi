@@ -203,6 +203,44 @@ so it is not a regression: the page's `cvViewer()`/`menuCvs()` no longer match t
 (the test was written to catch exactly this drift). That belongs to AUD-09/10/11 and is recorded for Phase
 Four rather than fixed here.
 
+### Republish, and a real bug in the admin publish path (P1-17)
+
+The republish case is green, and finding out why it was red uncovered a defect that is in production today.
+
+Symptom: the admin's publish batch (the ad's status plus the counter decrement) was refused with
+"evaluation error" against the ads update rule. It failed identically on the rules as they stand in
+production (byte-identical deployed copy), so it was not a regression from this work.
+
+Isolation, three variants of the admin update statement run against the emulator: `isAdmin()` alone
+accepted (200), `isAdmin()` plus the `diff().affectedKeys()` check accepted (200), `isAdmin()` plus
+`pendDecOk()` refused (403). So `pendDecOk()` was the fault.
+
+Root cause: `pendDecOk()` proved `adCapDoc()`, which is the **caller's** counter, while the client moves the
+counter of the **ad's owner**. For an admin publishing somebody else's ad those are different documents, so
+the rule read a document that does not exist for the admin (which errors rather than denying) or, worse,
+proved the wrong counter. The same mistake sat on the delete statement.
+
+Fix: `pendDecOk(ownerUid)` takes the owner the ad names (`resource.data.ownerUid`) and proves that counter
+moved down by exactly one, which is the document the client writes in the same batch. Both call sites
+updated. Proved: the admin publish with the owner's counter moving 2 to 1 is accepted (200); the same
+publish with no counter move is refused (403); the owner's republish is accepted (200) and the counter
+lands on exactly two, not three.
+
+Two smaller things fixed on the way, both of the same family - a partial write made a rule throw instead of
+denying, and a throw inside any statement denies the whole write with a message that reads like a broken
+rule: the renewal rule's `ts`/`day` reads now use `.get()` with a default, and the `adCaps` self rule no
+longer reads its own document twice.
+
+And the correction the auditor asked for: P1-17c used to report PASS after a refused setup because it
+asserted a value it had not caused to change. It now requires the republish itself to have been accepted
+before it reads the counter, so a refused setup shows as three failures, not one.
+### A standing test failure, found on the way (Phase Four)
+
+`tests/cv-page-gate.test.mjs` fails 5 of 17 cases, and it failed the same 5 on the commit before this work,
+so it is not a regression: the page's `cvViewer()`/`menuCvs()` no longer match the rule the test encodes
+(the test was written to catch exactly this drift). That belongs to AUD-09/10/11 and is recorded for Phase
+Four rather than fixed here.
+
 ### Open case: republish (P1-17)
 
 The republish path has a case now, built the way the client builds it: post an ad, publish it as the

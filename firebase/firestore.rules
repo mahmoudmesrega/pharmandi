@@ -138,7 +138,7 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['published', 'rejected']
-        && (resource.data.status != 'pending' || pendDecOk());
+        && (resource.data.status != 'pending' || pendDecOk(resource.data.ownerUid));
       // D3 (10 Dec 2026): the owner renews their own published listing for another 90 days. Only the
       // two fields the page moves are accepted, the timestamp must be the server's own, and nothing
       // about the ad's text, company or status can change on this path.
@@ -146,8 +146,12 @@ service cloud.firestore {
         && notSuspended()
         && resource.data.status == 'published'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts','day'])
-        && request.resource.data.ts == request.time
-        && request.resource.data.day is string;
+        /* 27 Dec 2026: a write that carries only part of the document made these two bare reads throw,
+           and a throw inside any statement of the block denies the whole write - so a partial write
+           looked like a broken rule instead of the refusal it is. .get() answers null for a field the
+           write did not carry, and the comparison is then simply false. */
+        && request.resource.data.get('ts', null) == request.time
+        && request.resource.data.get('day', '') is string;
       /* 13 Dec 2026, the owner's rule: a company edits the words on its own ad instead of deleting it
          and posting again. Only these fields move, only from the ad's owner, and the owner, the
          company tie, the status and the dates are not in the list, so they cannot move here. */
@@ -165,7 +169,7 @@ service cloud.firestore {
         );
       allow delete: if (isSelf(resource.data.ownerUid) || isAdmin())
         && notSuspended()
-        && (resource.data.status != 'pending' || pendDecOk());
+        && (resource.data.status != 'pending' || pendDecOk(resource.data.ownerUid));
     }
 
     function okAd(d) {
@@ -291,7 +295,7 @@ service cloud.firestore {
         && existsAfter(a)
         && getAfter(a).data.ownerUid == request.auth.uid
         && getAfter(a).data.status == 'pending'
-        && (!exists(a) || get(a).data.status != 'pending');
+        && !(exists(a) && get(a).data.status == 'pending');
     }
     /* the caller's own ad, pending before this batch, and gone after it: the only thing that may
        lower an account's pending count by itself. */
@@ -311,9 +315,15 @@ service cloud.firestore {
         && getAfter(p).data.get('pending', 0) <= cap
         && getAfter(p).data.get('cap', 20) == cap;
     }
-    function pendDecOk() {
-      let p = adCapDoc();
-      return exists(p)
+    /* 27 Dec 2026, found by isolating the emulator's "evaluation error" on the admin publish: this read
+       adCapDoc(), which is the CALLER's counter, while the client moves the counter of the ad's OWNER.
+       For an admin publishing someone else's ad those are different documents, so the proof either read
+       a document that does not exist (which errors instead of denying) or proved the wrong counter. It
+       now takes the owner the ad names, which is the document the client writes in the same batch. */
+    function pendDecOk(ownerUid) {
+      let p = /databases/$(database)/documents/adCaps/$(ownerUid);
+      return ownerUid is string && ownerUid.size() > 0
+        && exists(p)
         && getAfter(p).data.get('pending', 0) == get(p).data.get('pending', 0) - 1
         && getAfter(p).data.get('pending', 0) >= 0
         && getAfter(p).data.get('cap', 20) == get(p).data.get('cap', 20);
@@ -909,19 +919,22 @@ service cloud.firestore {
          leaving pending in the same batch, and must land exactly one below. Without the increase branch
          a company could post once and never again, which is worse than the hole this closes. */
       allow update: if isSelf(uid) && notSuspended()
-        /* no diff() here on purpose: a write carrying a numeric increment makes affectedKeys()
-           evaluation error, and the two proofs below say exactly what may move. */
+        /* 27 Dec 2026, the access ceiling: the admin's publish batch writes this document and the ad in
+           one commit, and a rule that reads this document twice more pushed the whole batch past
+           Firestore's ten-document-access limit - which arrives as "evaluation error", not as a clean
+           denial, and refused the core moderation action. The old value comes from resource.data, which
+           costs nothing, and only the value this batch lands on needs getAfter. */
         && request.resource.data.get('cap', 20) == resource.data.get('cap', 20)
         && request.resource.data.get('ad', '') is string
         && request.resource.data.get('ad', '').size() > 0
         && request.resource.data.get('ad', '').size() <= 100
         && ((getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
-               == get(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0) + 1
+               == resource.data.get('pending', 0) + 1
              && getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
-               <= get(/databases/$(database)/documents/adCaps/$(uid)).data.get('cap', 20)
+               <= resource.data.get('cap', 20)
              && ownAdEntersPending(request.resource.data.get('ad', '')))
             || (getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
-               == get(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0) - 1
+               == resource.data.get('pending', 0) - 1
              && ownAdLeavesPending(request.resource.data.get('ad', ''))));
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','cap','ts']);
