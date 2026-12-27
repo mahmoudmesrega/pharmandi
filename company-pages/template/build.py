@@ -432,8 +432,19 @@ header.top .lang-toggle{border-color:rgba(255,255,255,.5);background:transparent
 header.top .lang-toggle button{color:#d3d6f2}
 header.top .lang-toggle button.on{background:#fff;color:var(--teal-deep)}
 header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
+/* 27 Dec 2026, the audit's viewport matrix: on a phone in Arabic the bar ran off the screen. The
+   .wrap is a flex row and the topbar is a flex item, so its default min-width:auto made it as wide
+   as its widest row could be - 418px at a 360px viewport - and in RTL that overflow went left, with
+   the sign-in control at x=-86, outside the screen. The topbar now may shrink to the column, and the
+   search field inside it is a fluid 100% of that column instead of inheriting the overflow. */
+header.top .topbar{min-width:0}
+header.top .top-actions{min-width:0}
 @media (max-width:760px){header.top .topbar{flex-wrap:wrap}
-header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}}
+header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
+/* the language control is a 34px square on a phone, and its label used to spill out of that square and
+   sit on top of the wordmark. The site's own bar shows the globe alone at this size; so does this one. */
+header.top #lang-dd .comp-dd-btn .t-ar,header.top #lang-dd .comp-dd-btn .t-en{display:none}
+header.top #lang-dd .comp-dd-btn .arr{width:13px;height:13px}}
 header.top nav.main a.cur{background:#fff;color:var(--teal-deep)}
 header.top .comp-dd-btn{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
 header.top .comp-dd-menu button{color:var(--ink)}
