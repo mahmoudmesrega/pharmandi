@@ -10091,6 +10091,7 @@ Object.assign(I18N.en,{
   vfy_bar:"Confirm your email address. Pharmandi sends the link again from here.",
   vfy_bar_btn:"Send the link again",
   vfy_rate:"Too many requests just now. Wait a few minutes, then try again.",
+  co_more_fail:"The rest of the directory could not be loaded. The companies already on the page still work.",
   vfy_fail:"Your account was created, but the verification email could not be sent. Press the button to try again."});
 Object.assign(I18N.ar,{
   vfy_out:"\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643 \u0648\u0625\u062d\u0646\u0627 \u0647\u0646\u0628\u0639\u062a\u0644\u0643 \u0644\u064a\u0646\u0643 \u062a\u062d\u0642\u0642 \u062c\u062f\u064a\u062f.",
@@ -10099,6 +10100,7 @@ Object.assign(I18N.ar,{
   vfy_bar:"\u0623\u0643\u0651\u062f \u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a. \u062a\u0633\u062a\u0637\u064a\u0639 \u0625\u0639\u0627\u062f\u0629 \u0625\u0631\u0633\u0627\u0644 \u0631\u0627\u0628\u0637 \u0627\u0644\u062a\u0623\u0643\u064a\u062f \u0645\u0646 \u0647\u0646\u0627.",
   vfy_bar_btn:"\u0623\u0639\u062f \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0627\u0628\u0637",
   vfy_rate:"\u0637\u0644\u0628\u0627\u062a\u0020\u0643\u062b\u064a\u0631\u0629\u0020\u0627\u0644\u0622\u0646\u002e\u0020\u0627\u0646\u062a\u0638\u0631\u0020\u0628\u0636\u0639\u0020\u062f\u0642\u0627\u0626\u0642\u0020\u062b\u0645\u0020\u062d\u0627\u0648\u0644\u0020\u0645\u0631\u0629\u0020\u0623\u062e\u0631\u0649\u002e",
+  co_more_fail:"\u062a\u0639\u0630\u0651\u0631\u0020\u062a\u062d\u0645\u064a\u0644\u0020\u0628\u0642\u064a\u0629\u0020\u0627\u0644\u062f\u0644\u064a\u0644\u002e\u0020\u0627\u0644\u0634\u0631\u0643\u0627\u062a\u0020\u0627\u0644\u0638\u0627\u0647\u0631\u0629\u0020\u0639\u0644\u0649\u0020\u0627\u0644\u0635\u0641\u062d\u0629\u0020\u062a\u0639\u0645\u0644\u0020\u0643\u0645\u0627\u0020\u0647\u064a\u002e",
   vfy_fail:"أُنشئ حسابك، لكن رسالة التحقق لم تُرسل. اضغط على الزر وحاول مرة أخرى."});
 Object.assign(I18N.en,{"buy_p_agent": "Buying goes through the company's agent in your country. Here is exactly how it works:", "buy1_agent": "Open the agent's page for this model."});
 Object.assign(I18N.ar,{"buy_agent_h": "\u0645\u0646 \u0623\u064a\u0646 \u062a\u0634\u062a\u0631\u064a",
@@ -11801,7 +11803,16 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
     var grid=document.querySelector('#co-static .cogrid'); if(!grid) return;
     var q=document.getElementById('co-q'), sel=document.getElementById('co-country'), rsel=document.getElementById('co-role'), count=document.getElementById('co-found');
     if(!q||!sel) return;
-    var cards=[].slice.call(grid.querySelectorAll('.cocard'));
+    /* AUD-13 (27 Dec 2026): the cards beyond the first page arrive as a static asset, so the collection
+       below has to be able to run again once they are in the page. It is one function now, and it rebuilds
+       the two select lists and the visible count with it, so a search after a fetch returns the same set the
+       unpaginated page returned. */
+    var cards=[], meta=[], byCode={}, byRole={};
+    /* the count under the directory is the size of the whole directory, not of the page of cards that
+       happens to be rendered, so it reads the same before and after the rest arrives */
+    function total(){ var l=document.getElementById('co-all-links'); var n=l?l.querySelectorAll('a').length:0; return n||cards.length; }
+    function collect(){
+      cards=[].slice.call(grid.querySelectorAll('.cocard'));
     function txt(e){ return e?String(e.textContent||'').trim():''; }
     function country(c){
       var img=c.querySelector('.loc img'); var code=(img&&img.getAttribute('src')||'').split('/').pop().replace('.svg','').toLowerCase();
@@ -11817,7 +11828,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       var ar=txt(chip.querySelector('.t-ar')), en=txt(chip.querySelector('.t-en'));
       return key?{key:key, ar:ar||key, en:en||key}:null;
     }
-    var meta=cards.map(function(c,i){
+    meta=cards.map(function(c,i){
       var nm=txt(c.querySelector('.nm')), en=txt(c.querySelector('.en'));
       return {el:c, i:i, name:[c.getAttribute('data-coname')||'', nm, en].join(' ').toLowerCase(),
               co:country(c), role:roleOf(c), sector:(c.getAttribute('data-sector')||'')};
@@ -11828,10 +11839,12 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       return ea-eb || a.i-b.i;
     });
     meta.forEach(function(m){ grid.appendChild(m.el); });
-    var byCode={};
+    byCode={}; byRole={};
     meta.forEach(function(m){ var k=m.co.code||'zz'; (byCode[k]=byCode[k]||{n:0,ar:m.co.ar,en:m.co.en}).n++; });
-    var byRole={};
     meta.forEach(function(m){ if(!m.role) return; var k=m.role.key; (byRole[k]=byRole[k]||{n:0,ar:m.role.ar,en:m.role.en}).n++; });
+      paintCountries(); if(rsel) paintRoles(); apply();
+    }
+    collect();
     /* the order the five words are listed in: the makers first, then the machine brands, then the
        distributors, which is also the order the record vocabulary is written in */
     var ROLE_ORDER=['manufacturer','API manufacturer','API supplier','equipment brand','distributor / service provider'];
@@ -11847,7 +11860,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
         return (L==='en'?byRole[a].en:byRole[a].ar).localeCompare(L==='en'?byRole[b].en:byRole[b].ar,'ar');
       });
       var all=L==='en'?'All':'الكل';
-      rsel.innerHTML='<option value="">'+all+' ('+cards.length+')</option>'+
+      rsel.innerHTML='<option value="">'+all+' ('+total()+')</option>'+
         keys.map(function(k){
           var nm=(L==='en'?byRole[k].en:byRole[k].ar);
           return '<option value="'+k.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'">'+nm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' ('+byRole[k].n+')</option>';
@@ -11863,7 +11876,7 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
         return x.localeCompare(y,'ar');
       });
       var all=L==='en'?'All countries':'كل الدول';
-      sel.innerHTML='<option value="">'+all+' ('+cards.length+')</option>'+
+      sel.innerHTML='<option value="">'+all+' ('+total()+')</option>'+
         codes.map(function(c){
           var nm=(L==='en'?byCode[c].en:byCode[c].ar);
           return '<option value="'+c+'">'+nm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' ('+byCode[c].n+')</option>';
@@ -11890,8 +11903,8 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
         m.el.hidden=!ok; if(ok) shown++;
       });
       var L=lang();
-      count.textContent = L==='en' ? (shown+' of '+cards.length+' companies')
-                                   : (shown+' من '+cards.length+' شركة');
+      count.textContent = L==='en' ? (shown+' of '+total()+' companies')
+                                   : (shown+' من '+total()+' شركة');
     }
     var kindsEl=document.getElementById('co-kinds');
     if(kindsEl){
@@ -11903,8 +11916,43 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
         });
       });
     }
-    q.addEventListener('input', apply);
-    sel.addEventListener('change', apply);
+    /* AUD-13: the rest of the directory is a static asset, fetched the first time someone needs it - the
+       first search, the first "show more". If it never arrives the page keeps the cards it already has and
+       the full link list in the document, so a failed fetch degrades the directory instead of emptying it. */
+    var CO_CHUNK=36, coAll=null, coAt=0, coBusy=false;
+    function coInsert(html){
+      var frag=document.createElement('div'); frag.innerHTML=html;
+      var anchor=document.getElementById('co-all-links');
+      while(frag.firstChild) grid.insertBefore(frag.firstChild, (anchor && anchor.parentNode===grid) ? anchor : null);
+    }
+    function coAppend(n){
+      if(!coAll || coAt>=coAll.length) return;
+      var take=coAll.slice(coAt, coAt+n); coAt+=take.length;
+      coInsert(take.join('')); collect();
+      var b=document.getElementById('co-more');
+      if(b && coAt>=coAll.length && b.parentNode) b.parentNode.removeChild(b);
+    }
+    function coFetch(cb){
+      if(coAll){ if(cb) cb(); return; }
+      if(coBusy) return; coBusy=true;
+      var b=document.getElementById('co-more');
+      fetch('data/co-cards.json', {credentials:'omit'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+        .then(function(list){ coAll=[].concat(list||[]); coBusy=false; if(cb) cb(); })
+        .catch(function(e){
+          coBusy=false;
+          if(b) b.textContent=t('co_more_fail');
+          if(typeof console!=='undefined'&&console.warn) console.warn('directory data did not arrive', e&&e.message);
+        });
+    }
+    var coMoreBtn=document.getElementById('co-more');
+    if(coMoreBtn) coMoreBtn.addEventListener('click', function(){ coFetch(function(){ coAppend(CO_CHUNK); }); });
+    /* a search or a filter has to see the whole directory, so the first interaction loads it all */
+    function coEnsureAll(){ coFetch(function(){ if(coAt<coAll.length){ coInsert(coAll.slice(coAt).join('')); coAt=coAll.length; collect(); var b=document.getElementById('co-more'); if(b&&b.parentNode) b.parentNode.removeChild(b); } }); }
+    if(q) q.addEventListener('focus', coEnsureAll, {once:true});
+    if(sel) sel.addEventListener('focus', coEnsureAll, {once:true});
+    if(rsel) rsel.addEventListener('focus', coEnsureAll, {once:true});
+    q.addEventListener('input', function(){ if(!coAll) coEnsureAll(); apply(); });
+    sel.addEventListener('change', function(){ if(!coAll) coEnsureAll(); apply(); });
     [].slice.call(document.querySelectorAll('.langsw [data-lang]')).forEach(function(b){
       b.addEventListener('click', function(){ setTimeout(function(){ paintCountries(); paintRoles(); apply(); fixClaimLinks(); }, 30); });
     });
