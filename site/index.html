@@ -104,6 +104,14 @@ try{ if(/\/index\.html$/.test(location.pathname)){ history.replaceState(null,'',
      and only loads when Arabic text is on the page. Only the Latin file is preloaded. -->
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>
+/* AUD-26: the standing verification notice. Quiet, one line, sits under the header and pushes nothing. */
+.vfy-bar{background:#fff7e6;border-bottom:1px solid #f0d9a8;color:#5a4318}
+.vfy-bar-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.vfy-bar-in p{margin:0;font-size:14px;line-height:1.5;flex:1 1 320px}
+.vfy-bar-msg{font-size:13px;color:#5a4318}
+.vfy-bar .btn.sm{padding:6px 14px;font-size:13px}
+html[dir="rtl"] .vfy-bar-in{text-align:right}
+
 /* 26 Dec 2026: Manrope is 2.2% wider than Arial and about 9% narrower than the system stack, so the
    first paint in a fallback and the second in Manrope laid the same words out at different widths and
    the menu moved 79px when the font arrived. This face is Arial scaled to Manrope's advance width, so
@@ -2429,6 +2437,18 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     <div class="ticker-track" id="ticker-track"></div>
   </div>
 </header>
+
+<!-- AUD-26 (27 Dec 2026): a signed-in account whose address is not confirmed used to learn about it only
+     when it tried to publish something and a dialog stopped it. The notice now stands on the page from the
+     moment the account is known, carries the resend itself, and leaves by itself when the account reads
+     back as confirmed. It is a notice, not a lock: nothing is signed out and no page is hidden. -->
+<div id="vfy-bar" class="vfy-bar" role="status" aria-live="polite" hidden>
+  <div class="wrap vfy-bar-in">
+    <p data-i18n="vfy_bar">Confirm your email address. Pharmandi sends the link again from here.</p>
+    <button type="button" class="btn sm" id="vfy-bar-send" data-i18n="vfy_bar_btn">Send the link again</button>
+    <span class="vfy-bar-msg" id="vfy-bar-msg" role="status" aria-live="polite"></span>
+  </div>
+</div>
 
 <main id="top">
   <!-- HERO -->
@@ -8795,6 +8815,7 @@ function showAccount(acct, remember){
 }
 function signOut(){ if(BE){ BE.signOut(); return; } uiSignOut(); }
 function uiSignOut(){
+  if(typeof vfyBarPaint==='function') setTimeout(vfyBarPaint,0);
   ACCT=null; ownerMode=false; MYCO=null; try{ localStorage.removeItem('pm_session'); }catch(e){}
   document.getElementById('acct-menu').classList.remove('open'); closeUserDrawer(); if(location.hash==='#owner') location.hash='#'; if(window.showView) showView();
   document.getElementById('avatar-chip').style.display='none'; document.getElementById('cart-btn').style.display='none';
@@ -9278,10 +9299,61 @@ function needVerifyEmail(){
   if(!ACCT || !BE || ACCT.verified) return false;
   vfyState(''); return true;
 }
+/* AUD-26 (27 Dec 2026): the notice, the resend and the refresh, all in one place.
+   - vfyBarPaint() decides from the account alone, so every path that learns the account repaints it.
+   - the resend reads the account back after sending, exactly as the dialog does, so a person who has
+     already confirmed is told so and the notice goes away instead of asking again.
+   - a refused send names itself: Firebase's rate limit gets its own sentence, not the generic one.
+   - the account is read back when the tab comes forward, so confirming in the mail app and coming
+     back here clears the notice without a reload. */
+function vfyBarPaint(){
+  var b=document.getElementById('vfy-bar'); if(!b) return;
+  var on=!!(ACCT && BE && BE.uid && BE.uid() && ACCT.verified===false);
+  b.hidden=!on;
+  if(!on){ var m=document.getElementById('vfy-bar-msg'); if(m) m.textContent=''; }
+}
+function vfyErrText(e){
+  var c=(e&&e.code)||'';
+  if(c==='auth/too-many-requests') return t('vfy_rate');
+  return t('vfy_err')+(c?' ('+c+')':'');
+}
+function vfyBarSend(){
+  var b=document.getElementById('vfy-bar-send'), m=document.getElementById('vfy-bar-msg');
+  if(!b || b.disabled) return;
+  if(!BE || !BE.resendVerification){ if(m) m.textContent=t('vfy_err'); return; }
+  b.disabled=true; if(m) m.textContent='';
+  BE.resendVerification().then(function(){
+    return (BE.reloadUser?BE.reloadUser():Promise.resolve(null)).then(function(u){ return u||null; },function(){ return null; });
+  }).then(function(u){
+    if(u && u.emailVerified){
+      if(ACCT) ACCT.verified=true;
+      vfyBarPaint(); if(typeof showAccount==='function' && ACCT) showAccount(ACCT,false);
+      return;
+    }
+    if(m) m.textContent=t('vfy_sent');
+    b.disabled=false;
+  }).catch(function(e){
+    if(m) m.textContent=vfyErrText(e);
+    b.disabled=false;
+  });
+}
+function vfyRefresh(){
+  if(!(BE && BE.uid && BE.uid()) || !BE.reloadUser) return;
+  if(ACCT && ACCT.verified) return;
+  BE.reloadUser().then(function(u){
+    if(u && u.emailVerified && ACCT){ ACCT.verified=true; vfyBarPaint(); showAccount(ACCT,false); }
+  },function(){});
+}
+(function(){
+  var b=document.getElementById('vfy-bar-send'); if(b) b.addEventListener('click', vfyBarSend);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') vfyRefresh(); });
+  window.addEventListener('focus', vfyRefresh);
+})();
 function onBeAuth(u){
   if(!u){ ownerMode=false; if(ACCT) uiSignOut(); beLoadAds(); return; }
   var nm=u.displayName||nameFromEmail(u.email);
   signinDlg.close(); ACCT={name:nm,email:(u.email||'').toLowerCase(),uid:u.uid,verified:(u.emailVerified===true)}; showAccount(ACCT,false);
+  if(typeof vfyBarPaint==='function') vfyBarPaint();
   /* PH-39 (12 Dec 2026): the user object handed over here is the one Firebase cached before the person
      clicked the confirmation link, so it still says unverified after they have confirmed. The account is
      read back from the server and the token refreshed before the page decides anything on it - the CV
@@ -9992,11 +10064,17 @@ Object.assign(I18N.en,{
   vfy_out:"Sign in to your account and we will send a fresh verification link.",
   vfy_exp:"That link has expired or was already used. A verification link works once and lasts about an hour. Send a fresh one below.",
   vfy_ok:"Your email is verified. You can carry on.",
+  vfy_bar:"Confirm your email address. Pharmandi sends the link again from here.",
+  vfy_bar_btn:"Send the link again",
+  vfy_rate:"Too many requests just now. Wait a few minutes, then try again.",
   vfy_fail:"Your account was created, but the verification email could not be sent. Press the button to try again."});
 Object.assign(I18N.ar,{
   vfy_out:"\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644 \u0639\u0644\u0649 \u062d\u0633\u0627\u0628\u0643 \u0648\u0625\u062d\u0646\u0627 \u0647\u0646\u0628\u0639\u062a\u0644\u0643 \u0644\u064a\u0646\u0643 \u062a\u062d\u0642\u0642 \u062c\u062f\u064a\u062f.",
   vfy_exp:"انتهت صلاحية هذا الرابط أو استُخدم من قبل. يعمل الرابط مرة واحدة وصلاحيته ساعة تقريبًا. أرسل رابطًا جديدًا من الأسفل.",
   vfy_ok:"\u0625\u064a\u0645\u064a\u0644\u0643 \u0627\u062a\u0623\u0643\u062f. \u062a\u0642\u062f\u0631 \u062a\u0643\u0645\u0644.",
+  vfy_bar:"\u0623\u0643\u0651\u062f \u0628\u0631\u064a\u062f\u0643 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a. \u0641\u0627\u0631\u0645\u0627\u0646\u062f\u064a \u062a\u0631\u0633\u0644 \u0627\u0644\u0631\u0627\u0628\u0637 \u0645\u0646 \u0647\u0646\u0627.",
+  vfy_bar_btn:"\u0623\u0639\u062f \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0627\u0628\u0637",
+  vfy_rate:"\u0637\u0644\u0628\u0627\u062a \u0643\u062a\u064a\u0631\u0629 \u062d\u0627\u0644\u064a\u0627\u064b. \u0627\u0633\u062a\u0646\u0649 \u0643\u0627\u0645 \u062f\u0642\u064a\u0642\u0629 \u0648\u062d\u0627\u0648\u0644 \u062a\u0627\u0646\u064a.",
   vfy_fail:"أُنشئ حسابك، لكن رسالة التحقق لم تُرسل. اضغط على الزر وحاول مرة أخرى."});
 Object.assign(I18N.en,{"buy_p_agent": "Buying goes through the company's agent in your country. Here is exactly how it works:", "buy1_agent": "Open the agent's page for this model."});
 Object.assign(I18N.ar,{"buy_agent_h": "\u0645\u0646 \u0623\u064a\u0646 \u062a\u0634\u062a\u0631\u064a",
