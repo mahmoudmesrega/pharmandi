@@ -3720,7 +3720,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           /* 28 Dec 2026, his finding: an already-used link carried the same green tick as a success.
              Only a confirmation is a success; the other two states get a neutral mark. */
           if(mark) mark.textContent = state==='confirmed' ? '✓' : (state==='already' ? 'i' : '!');
-          if(ic){ if(state==='confirmed'){ ic.hidden=false; } else { ic.hidden=true; } }
+          if(ic){ if(state==='confirmed'){ ic.style.display=''; } else { ic.style.display='none'; } }
           if(he) he.textContent = state==='confirmed' ? 'Company email confirmed'
             : state==='already' ? 'This link has already been used'
             : state==='pending' ? 'Confirming your company email…'
