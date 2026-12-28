@@ -1221,3 +1221,32 @@ Working hypothesis, not yet proved: the per-evaluation document-access limit. On
 documents do not exist, so each `exists()` short-circuits and its `get()` never runs; on the second they exist
 and every read executes, taking the evaluation past the limit - which Firestore reports as an evaluation
 error, exactly as the adCaps comment already records from 27 Dec. Next: count the accesses, then reduce them.
+
+## 28 Dec 2026 - NEW-14: the design for the next window (not written yet)
+
+Cause (the auditor's, and it holds): every rule evaluation has a budget of ten document reads, and the ad
+create was spending it on three counter documents read before and after the batch, plus the company card.
+Measurements that pin it:
+
+- With the ad carrying companyUid (what the client sends for a company account) the next ad fails even with all
+  five writes present; without companyUid the full five-write ad is accepted and the one after it fails.
+- The engine short-circuits an OR: a true branch costs nothing further, a false one denies without raising. So
+  the fix is fewer reads in the branch that wins, not a dispatch that has to prove itself safe.
+
+The design, to be written and proved in one pass:
+
+1. **One counter document.** `adCaps/{uid}` carries pending, cap, dayStart, count and the last ad's time. One
+   read before and one after proves the pending step, the day cap and the 60-second gap. The client writes it
+   in the same batch it already writes adCaps, and stops writing `counters/adDay_` and `counters/lastAd_`.
+2. **Transition.** The deployed page in a visitor's cache still writes the old three documents. The new rule
+   must accept both shapes for as long as the old page can be in use, or the deploy turns a cached page into a
+   permission error for a real company. Decision: accept the old shape by treating a missing `count`/`ts` on
+   adCaps as "not carried" and falling back to the old counter documents for that batch.
+3. **The card read.** okAd reads `companyCards/{uid}` to compare the card's name with the ad's company text.
+   Removing it must not let an ad name a company its poster does not own: the owner row for the slug the ad
+   carries has to be checked instead, and the probe must show an owner posting under a different company's
+   name refused.
+4. **Probe cases**, all against the committed rules in the emulator: ad one accepted; ad two accepted with the
+   counters already present; an ad past the daily cap refused by the cap, not by an evaluation error; a
+   counter write naming none of the four documents refused; a non-owner refused; a suspended account refused;
+   an owner posting under another company's name refused.
