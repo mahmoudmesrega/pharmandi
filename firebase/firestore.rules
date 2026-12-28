@@ -251,13 +251,13 @@ service cloud.firestore {
            /* one get, not exists() then get(): a missing card errors into a denial, which is the answer
               we want, and the request already sits near the ten-document-access ceiling. */
            && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.listed == true
-           /* 27 Dec 2026, the owner's rule in his own words: "the company that carries the seal is the
-              one allowed to post job ads". The seal is companies/<slug>.badge = 'yellow', the same
-              document the yellow badge on the company page reads, so the rule and the badge cannot
-              disagree. A job ad must therefore name its company by slug: there is no other way for the
-              rule to find the seal, and an ad without a slug is refused rather than guessed at. */
+           /* 28 Dec 2026: the seal check is gone from the job path as well. His rule, twice: the yellow
+              seal is for CVs only, and ads need no seal of any kind - a job ad is gated by an approved
+              company account and by his approval of the post. This line used to require
+              companies/<slug>.badge == 'yellow', so a company with no badge could not post a job at all.
+              The slug is still required, and the owner binding below still ties the poster to that
+              company: the seal was the only thing that came out. */
            && d.keys().hasAny(['companySlug'])
-           && get(/databases/$(database)/documents/companies/$(d.companySlug)).data.get('badge', '') == 'yellow'
            /* 22 Dec 2026, the review's finding: this trusted the existence of companies/{slug}, which
               only says the company is listed - so a company that is merely listed could post a job ad
               against another company's slug. The binding is the owner record, the same one
