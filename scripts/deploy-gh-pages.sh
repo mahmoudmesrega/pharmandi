@@ -77,6 +77,16 @@ if [ -d "$DIST_DIR/js" ]; then
     mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
   done
 fi
+# 28 Dec 2026: the directory's cards moved out of index.html into data/co-cards.json (the page went from
+# 1.97 MB to 482 KB), and this script shipped site/, dist/co, dist/js and the sitemap but not dist/data -
+# so data/co-cards.json 404'd on the live site, the rest of the directory never loaded, and a search fell
+# back to a bare card. Ship the generated data with the page.
+if [ -d "$DIST_DIR/data" ]; then
+  SHIPPED_DATA="$(cd "$DIST_DIR" && find data -type f ! -name '.*' | sed 's|^|./|')"
+  for f in $SHIPPED_DATA; do
+    mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
+  done
+fi
 # 19 Dec 2026: the sitemap was never shipped, so its lastmod said 2026-12-18 through six deploys - two of
 # them made on the 19th - and a new or removed company page never reached it. It travels with the page.
 if [ -f "$DIST_DIR/sitemap.xml" ]; then cp "$DIST_DIR/sitemap.xml" "$WT/sitemap.xml"; fi
