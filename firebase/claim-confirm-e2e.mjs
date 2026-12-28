@@ -100,6 +100,7 @@ await send('Page.enable');
 const ev = async (x) => { const rr = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (!rr || rr.exceptionDetails) return 'EXC:' + JSON.stringify(rr && rr.exceptionDetails).slice(0, 300); return rr.result.value; };
 const shot = async (n, clip) => { const rr = await send('Page.captureScreenshot', clip ? { format: 'png', clip: Object.assign({ scale: 1 }, clip) } : { format: 'png' }); if (rr && rr.data) writeFileSync(`${SHOTS}/${n}.png`, Buffer.from(rr.data, 'base64')); };
 const go = async (url, wait = 4500) => { await send('Page.navigate', { url }); await sleep(wait); };
+const scrollTo = async (sel, extra = 120) => { await ev(`(function(){var e=document.querySelector(${JSON.stringify(sel)}); if(e){var r=e.getBoundingClientRect(); window.scrollTo(0, r.top+window.scrollY-${extra});} return 1})()`); await sleep(900); };
 
 const cfg = { config: { apiKey: 'fake-key', projectId: PROJECT, authDomain: 'localhost' }, emulator: { auth: AUTH, fs: ['127.0.0.1', 8085] }, sendVerification: false };
 await send('Page.addScriptToEvaluateOnNewDocument', { source: `window.PM_FB_CONFIG=${JSON.stringify(cfg)}; window.PM_MAIL_ENDPOINT='http://127.0.0.1:8124/claim-mail';` });
@@ -122,7 +123,7 @@ check('the claim form takes the work address and sends', filled === 'clicked', S
 await sleep(6000);
 const st = await ev(`(function(){var a=document.getElementById('cp-s3'), l=document.getElementById('cp-s3-state'), m=document.getElementById('cp-s3-msg'); return {step3:!!(a&&!a.hidden), state:l?l.innerText.replace(/\\s+/g,' ').trim():'', msg:m?m.innerText.trim():''}})()`);
 check('the page tells the claimant to confirm the company email', /confirm/i.test(st.state) && /email/i.test(st.state), JSON.stringify(st).slice(0, 240));
-await shot('claim-1-awaiting-confirm');
+await scrollTo('#cp-s3'); await shot('claim-1-awaiting-confirm');
 
 const sent = mails[0] || null;
 check('the confirmation mail went to the work address typed', !!(sent && sent.to === WORK), JSON.stringify(sent).slice(0, 200));
@@ -149,8 +150,10 @@ const row = await ev(`(function(){
   return {rows:document.querySelectorAll('#co-claim-list [data-claimrow]').length, text:r.innerText.replace(/\\s+/g,' ').trim().slice(0,400), disabled:!!(ap&&ap.disabled)};
 })()`);
 check('the queue shows the claim as not confirmed', row.rows >= 1 && /not confirmed/i.test(String(row.text)), JSON.stringify(row).slice(0, 420));
+const why = await ev(`(function(){var w=document.querySelector('[data-confirm-why]'); var ap=document.querySelector('[data-claim-approve]'); return {why:w?w.innerText.trim():'', btnBg:ap?getComputedStyle(ap).backgroundColor:'', btnCursor:ap?getComputedStyle(ap).cursor:''}})()`);
+check('the dead Approve reads dead and carries its reason', /Refused until/i.test(String(why.why)) && why.btnCursor === 'not-allowed', JSON.stringify(why));
 check('Approve is dead while the address is unconfirmed', row.disabled === true, JSON.stringify({ disabled: row.disabled }));
-await shot('claim-2-admin-not-confirmed');
+await scrollTo('#co-claim-list'); await shot('claim-2-admin-not-confirmed');
 const direct = await ev(`(async()=>{try{await window.BE.claimApprove(${JSON.stringify(claimId)});return 'APPROVED'}catch(e){return 'REFUSED:'+(e.code||e.message)}})()`);
 check('the approval itself is refused before the confirmation', String(direct) === 'REFUSED:not-confirmed', String(direct).slice(0, 120));
 const stillPending = await readDoc(`companyClaims/${claimId}`);
@@ -160,12 +163,25 @@ check('the claim is still pending after that refusal', !!(stillPending && stillP
 await go(LINK, 6000);
 let c1 = '';
 for (let i = 0; i < 20; i++) {
-  c1 = await ev(`(function(){var l=document.getElementById('cp-s3-state'); return l?l.innerText.replace(/\\s+/g,' ').trim():''})()`);
-  if (c1 && !/Confirming your company email/.test(String(c1))) break;
+  c1 = await ev(`(function(){var h=document.getElementById('cp-cf-h-en'); return h?h.textContent.trim():''})()`);
+  if (c1 && !/Confirming/.test(String(c1))) break;
   await sleep(1000);
 }
+const cScreen = await ev(`(function(){var g=function(id){var e=document.getElementById(id); return e?e.innerText.replace(/\\s+/g,' ').trim():''}; return {head:g('cp-cf-h-en'),co:g('cp-cf-co'),mail:g('cp-cf-mail'),next:g('cp-cf-next'),shown:!(document.getElementById('cp-confirm')||{}).hidden}})()`);
 check('opening the link confirms the company email', /confirmed/i.test(String(c1)) && !/already/i.test(String(c1)), String(c1).slice(0, 160));
-await shot('claim-3-confirmed');
+check('the confirmation screen names the company, the address and the next step', cScreen.shown && /Adwia/.test(String(cScreen.co)) && /qa@adwia-pharma\.com/.test(String(cScreen.mail)) && /review/i.test(String(cScreen.next)), JSON.stringify(cScreen).slice(0, 300));
+await scrollTo('#cp-confirm'); await shot('claim-3-confirmed');
+// the same link a second time, on screen
+await go(LINK, 6000);
+let c1b = '';
+for (let i = 0; i < 20; i++) {
+  c1b = await ev(`(function(){var h=document.getElementById('cp-cf-h-en'); return h?h.textContent.trim():''})()`);
+  if (c1b && !/Confirming/.test(String(c1b))) break;
+  await sleep(1000);
+}
+const cScreen2 = await ev(`(function(){var g=function(id){var e=document.getElementById(id); return e?e.innerText.replace(/\\s+/g,' ').trim():''}; return {head:g('cp-cf-h-en'),co:g('cp-cf-co'),mail:g('cp-cf-mail'),next:g('cp-cf-next')}})()`);
+check('the second use of the link shows the already-used screen', /already been used/i.test(String(c1b)), String(c1b).slice(0, 120) + ' | ' + JSON.stringify(cScreen2).slice(0, 200));
+await scrollTo('#cp-confirm'); await shot('claim-5-already-used');
 const c2 = await ev(`(async()=>{
   for(var i=0;i<50;i++){ if(window.BE&&window.BE.claimConfirm){ var r=await window.BE.claimConfirm(${JSON.stringify(TOKEN)}); return r&&r.state; } await new Promise(function(r){setTimeout(r,200)}); }
   return 'no-backend';
@@ -184,7 +200,7 @@ const row2 = await ev(`(function(){
   return {rows:document.querySelectorAll('#co-claim-list [data-claimrow]').length, text:r.innerText.replace(/\\s+/g,' ').trim().slice(0,400), disabled:!!(ap&&ap.disabled)};
 })()`);
 check('the row now says the address is confirmed and Approve is live', row2.rows >= 1 && /confirmed/i.test(String(row2.text)) && row2.disabled === false, JSON.stringify(row2).slice(0, 420));
-await shot('claim-4-admin-confirmed');
+await scrollTo('#co-claim-list'); await shot('claim-4-admin-confirmed');
 const ap = await ev(`(async()=>{try{await window.BE.claimApprove(${JSON.stringify(claimId)});return 'OK'}catch(e){return 'ERR:'+(e.code||e.message)}})()`);
 check('the approval goes through after the confirmation', String(ap) === 'OK', String(ap).slice(0, 160));
 const co = await readDoc(`companies/${SLUG}`);

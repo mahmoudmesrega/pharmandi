@@ -30,6 +30,9 @@
      page waited for the router while the home page painted. The hash is mapped to its view here, the same
      way the router maps it, so the first paint is the claim page. */
   if(/^claim-/.test(view)) view='claimpage';
+  /* 28 Dec 2026, his finding: the confirmation link opened the homepage, because a link carries the
+     token in the query and no hash. A confirmation link is the claim page. */
+  if(/[?&]confirm=[0-9a-f]{24,64}/i.test(location.search||'')) view='claimpage';
   if(view==='home'||view==='top'||view===''){ h.className=(h.className?h.className+' ':'')+'hp-home'; }
   /* 26 Dec 2026, his voice note: clicking through to a section opened the home page first and then
      the page he asked for. Every view lives in one document, so the browser painted the top of it -
@@ -3389,7 +3392,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           <div class="fld"><label for="cp-name"><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label><input id="cp-name" type="text" autocomplete="name" /></div>
           <div class="fld"><label for="cp-role"><span class="t-ar">وظيفتك في الشركة</span><span class="t-en">Your role at the company</span></label><input id="cp-role" type="text" /></div>
           <div class="fld"><label for="cp-mail"><span class="t-ar">بريد العمل</span><span class="t-en">Work email</span></label><input id="cp-mail" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
-            <p class="mini" id="cp-mail-note"><span class="t-ar">بريد العمل يُسجَّل للمراجعة وللتواصل معك، ولا نرسل إليه رابط تأكيد ولا نعتبره مؤكدًا.</span><span class="t-en">Your work address is recorded for review and for reaching you. No confirmation link is sent to it, and it is not treated as confirmed.</span></p>
+            <p class="mini" id="cp-mail-note"><span class="t-ar">يُرسَل إلى بريد العمل رابط تأكيد، ولا يمكن اعتماد الطلب قبل تأكيده. ولا يُشترط أن يكون البريد على نطاق الشركة نفسه.</span><span class="t-en">A confirmation link is sent to your work address, and the claim cannot be approved before it is confirmed. It does not have to be on the company's own domain.</span></p>
           </div>
           <p class="mini" id="cp-who"><span class="t-ar">سجّل الدخول بجوجل لتُرسل الطلب.</span><span class="t-en">Sign in with Google to send the claim.</span></p>
           <p id="cp-need"></p>
@@ -3421,6 +3424,21 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           <div class="cp-acts" style="margin-top:14px">
             <a class="btn" id="cp-owned-edit" href="#"><span class="t-ar">افتح لوحة الشركة</span><span class="t-en">Open the company dashboard</span></a>
           </div>
+        </div>
+      </div>
+    </div>
+    <!-- 28 Dec 2026, his instruction: the link in the confirmation email lands on a page that says
+         plainly what was confirmed, for which company, and what happens next. -->
+    <div class="cp-card cp-step" id="cp-confirm" hidden>
+      <div class="hd"><span class="n">✓</span><span class="t-en" id="cp-cf-h-en">Company email confirmed</span><span class="t-ar" id="cp-cf-h-ar">تم تأكيد بريد الشركة</span></div>
+      <div class="cp-body">
+        <div>
+          <div class="done-ic">✓</div>
+          <p style="margin:0 0 6px;font-size:13px;color:var(--ink-3,#6b7280);letter-spacing:.02em"><span class="t-en">Company</span><span class="t-ar">الشركة</span></p>
+          <p style="margin:0 0 14px;font-size:17px;font-weight:700;color:var(--ink)" id="cp-cf-co">—</p>
+          <p style="margin:0 0 6px;font-size:13px;color:var(--ink-3,#6b7280);letter-spacing:.02em"><span class="t-en">Confirmed address</span><span class="t-ar">البريد المؤكد</span></p>
+          <p style="margin:0 0 16px;font-size:15px;font-weight:600;color:var(--ink)" id="cp-cf-mail">—</p>
+          <p style="margin:0;font-size:14px;color:var(--ink-2);line-height:1.95" id="cp-cf-next"></p>
         </div>
       </div>
     </div>
@@ -3593,7 +3611,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       if(line){
         if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
         else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. Write to us if you think that is wrong.','فارماندي راجعت الطلب وماوافقتش عليه. لو شايف إن ده غلط، كلّمنا.');
-        else if(st==='unconfirmed') line.textContent=T2('We sent a confirmation link to the company email you typed. Open it to confirm the address; until it is confirmed, Pharmandi cannot approve the claim.','بعتنالك لينك تأكيد على إيميل الشركة اللي كتبته. افتحه لتأكيد العنوان، ولحد ما يتأكد فارماندي مش هتقدر تعتمد الطلب.');
+        else if(st==='unconfirmed') line.textContent=T2('We sent a confirmation link to the company email you typed. Open the link to confirm the address; Pharmandi cannot approve the claim before that confirmation.','أرسلنا رابط تأكيد إلى بريد الشركة الذي كتبته. افتح الرابط لتأكيد العنوان، ولا يمكن لفارماندي اعتماد الطلب قبل التأكيد.');
         else line.textContent=T2('It is waiting for Pharmandi\'s review. No claim is approved automatically.','وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.');
       }
       step(3);
@@ -3668,7 +3686,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
             if(r&&r.mailSent){ showStatus('unconfirmed'); }
             else{
               showStatus(String((r&&r.status)||'pending'));
-              setMsg('cp-s3-msg',T2('The confirmation email was not sent, so Pharmandi cannot approve this claim yet. Write to pharmandi9@gmail.com and we will confirm your address by hand.','إيميل التأكيد ما اتبعتش، ففارماندي مش هتقدر تعتمد الطلب دلوقتي. راسل pharmandi9@gmail.com ونأكد عنوانك يدويًا.'),'bad');
+              setMsg('cp-s3-msg',T2('The confirmation email was not sent, so the claim cannot be approved now. Write to pharmandi9@gmail.com and we will confirm your address by hand.','لم يُرسَل بريد التأكيد، فلا يمكن اعتماد الطلب الآن. راسلنا على pharmandi9@gmail.com لنؤكد عنوانك يدويًا.'),'bad');
             }
           }).catch(failed);
         }catch(e){ failed(e); }
@@ -3689,25 +3707,46 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       }
       function confirmOpen(){
         var tok=confirmTokenFromUrl(); if(!tok) return false;
-        var s1=$('cp-s1'); if(s1) s1.hidden=true;
-        var s3=$('cp-s3'); if(s3) s3.hidden=false;
-        var co=$('cp-s3-co'); if(co) co.textContent='';
-        var line=$('cp-s3-state'); if(line) line.textContent=T2('Confirming your company email...','بنتأكد من إيميل شركتك...');
+        ['cp-s1','cp-owned','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=true; });
+        /* the confirmation is the whole page: no "claim this page" heading above it */
+        var head=document.querySelector('#claimpage .cp-head'); if(head) head.hidden=true;
+        try{ var host=document.getElementById('claimpage'); if(host&&host.scrollIntoView) host.scrollIntoView({block:'start'}); }catch(e){}
+        var box=$('cp-confirm'); if(box) box.hidden=false;
+        var he=$('cp-cf-h-en'), ha=$('cp-cf-h-ar'), co=$('cp-cf-co'), ml=$('cp-cf-mail'), nx=$('cp-cf-next');
+        function paint(state,coName,email){
+          if(he) he.textContent = state==='confirmed' ? 'Company email confirmed'
+            : state==='already' ? 'This link has already been used'
+            : state==='pending' ? 'Confirming your company email…'
+            : 'This link is not valid';
+          if(ha) ha.textContent = state==='confirmed' ? 'تم تأكيد بريد الشركة'
+            : state==='already' ? 'هذا الرابط مستخدم من قبل'
+            : state==='pending' ? 'جارٍ تأكيد بريد شركتك…'
+            : 'هذا الرابط غير صالح';
+          if(co) co.textContent = coName || (state==='pending' ? '…' : '—');
+          if(ml) ml.innerHTML = email ? '<bdi dir="ltr">'+esc(email)+'</bdi>' : (state==='pending' ? '…' : '—');
+          if(nx) nx.textContent = state==='confirmed'
+            ? T2('Your claim is with Pharmandi for review. The yellow badge and the right to edit the page are granted only after its approval.','وصل طلبك إلى فارماندي للمراجعة، ولا يُمنح البادج الأصفر ولا حق تعديل الصفحة قبل موافقتها.')
+            : state==='already'
+            ? T2('Nothing changed. If you need a new link, write to pharmandi9@gmail.com.','لم يتغير شيء. إن كنت تحتاج رابطًا جديدًا فراسلنا على pharmandi9@gmail.com.')
+            : state==='pending'
+            ? T2('One moment.','لحظة واحدة.')
+            : T2('Open the link from the confirmation email as it arrived, or write to pharmandi9@gmail.com.','افتح الرابط من رسالة التأكيد كما وصلت، أو راسلنا على pharmandi9@gmail.com.');
+        }
+        paint('pending','','');
         /* 28 Dec 2026: the page's scripts are deferred, so the link can land before the backend exists.
            Wait for it instead of telling the reader to reload. */
         (function waitBE(t){
           if(!(window.BE&&BE.claimConfirm)){
             if(t<150){ setTimeout(function(){ waitBE(t+1); },200); }
-            else if(line){ line.textContent=T2('The page could not load. Reload it in a moment.','الصفحة ما حمّلتش. اعمل تحديث بعد لحظة.'); }
+            else { paint('invalid','',''); }
             return;
           }
           BE.claimConfirm(tok).then(function(r){
-            var st=String((r&&r.state)||'');
-            if(!line) return;
-            if(st==='confirmed') line.textContent=T2('Your company email is confirmed. Pharmandi has your claim and will review it.','تم تأكيد إيميل شركتك. طلبك بقى عند فارماندي وهيراجعوه.');
-            else if(st==='already') line.textContent=T2('This link was already used. Nothing changed.','اللينك ده اتستخدم قبل كده. مفيش حاجة اتغيرت.');
-            else line.textContent=T2('This link is not valid.','اللينك ده مش صحيح.');
-          }).catch(function(){ if(line) line.textContent=T2('The link could not be checked just now. Try again in a moment.','مش قادرين نتأكد من اللينك دلوقتي. جرّب تاني بعد لحظة.'); });
+            var st=String((r&&r.state)||''), slug=String((r&&r.slug)||''), em=String((r&&r.email)||'');
+            if(st!=='confirmed'&&st!=='already'){ paint('invalid','',''); return; }
+            if(!(window.BE&&BE.companyBySlug)){ paint(st,'',em); return; }
+            BE.companyBySlug(slug).then(function(c){ paint(st,(c&&c.name)||'',em); }).catch(function(){ paint(st,'',em); });
+          }).catch(function(){ paint('invalid','',''); });
         })(0);
         return true;
       }
@@ -9820,7 +9859,19 @@ function renderAdminInbox(){
           note.innerHTML='<span class="lbl">'+L1('تأكيد الإيميل','Email')+'</span><b>'+(ok?L1('مؤكد','Confirmed'):L1('غير مؤكد','Not confirmed yet'))+'</b>';
           var end=row.querySelector('.claim-end'); if(end) end.parentNode.insertBefore(note,end); else row.appendChild(note);
           var ap=row.querySelector('[data-claim-approve]');
-          if(!ok&&ap){ ap.disabled=true; ap.setAttribute('title',pick(0,'The company email has not been confirmed yet. Approve is refused until it is.','إيميل الشركة ما اتأكدش لسه. الاعتماد مرفوض لحد ما يتأكد.')); }
+          if(!ok&&ap){
+            ap.disabled=true;
+            ap.setAttribute('aria-disabled','true');
+            ap.setAttribute('title',pick(0,'Approve is refused: the company email has not been confirmed yet.','لا يمكن الاعتماد: بريد الشركة لم يُؤكد بعد.'));
+            /* 28 Dec 2026, his finding: a dead Approve looked exactly like a live one. It now reads as
+               dead, and the reason sits under it in words. */
+            ap.style.cssText='background:#eceff4;border:1px solid #d8dde7;color:#98a1b1;cursor:not-allowed;box-shadow:none';
+            var why=document.createElement('p');
+            why.setAttribute('data-confirm-why','1');
+            why.style.cssText='margin:8px 0 0;font-size:12.5px;color:#b3261e;font-weight:600';
+            why.textContent=pick(0,'Refused until the company email is confirmed','مرفوض حتى يُؤكد بريد الشركة');
+            var ce=row.querySelector('.claim-end'); if(ce) ce.appendChild(why); else row.appendChild(why);
+          }
         }).catch(function(){});
         BE.companyOwner(c.slug).then(function(holder){
           if(!holder || holder===String(c.uid||'')) return;
@@ -9854,7 +9905,7 @@ document.addEventListener('click',function(e){
     }).catch(function(err){
       ap.disabled=false;
       if(String((err&&(err.code||err.message))||'')==='not-confirmed'){
-        pmSayErr('approving a claim',err,'مش هنعتمد الطلب: إيميل الشركة ما اتأكدش لسه.','The claim cannot be approved: the company email has not been confirmed yet.');
+        pmSayErr('approving a claim',err,'لم يُعتمد الطلب: بريد الشركة لم يُؤكد بعد.','The claim was not approved: the company email has not been confirmed yet.');
         return;
       }
       pmSayErr('approving a claim',err,'الاعتماد ما تمّش. الطلب لسه قيد الانتظار.','The approval did not go through. The claim is still waiting.');
@@ -10249,7 +10300,7 @@ var VIEWS=['marketplace','production','quality','supplies','companies','jobs','a
 })();
 /* 16 Dec 2026: the company dashboard is one view with the company in the hash (#dash-<slug>), and
    #edit-<slug> still lands on it, so the claimed page's link did not have to change. */
-function currentView(){ var h=(location.hash||'').replace('#',''); if(h==='owner' && !ownerMode) return 'home'; if(/^(dash|edit)-.+/.test(h)) return 'dash'; if(/^claim-.+/.test(h)) return 'claimpage'; return VIEWS.indexOf(h)>-1 ? h : 'home'; }
+function currentView(){ var h=(location.hash||'').replace('#',''); if(/[?&]confirm=[0-9a-f]{24,64}/i.test(location.search||'')) return 'claimpage'; if(h==='owner' && !ownerMode) return 'home'; if(/^(dash|edit)-.+/.test(h)) return 'dash'; if(/^claim-.+/.test(h)) return 'claimpage'; return VIEWS.indexOf(h)>-1 ? h : 'home'; }
 
 /* 26 Dec 2026, the test record he asked for: one obvious marker on its card, nothing else changes. */
 Object.assign(I18N.en,{test_mark:'Test listing'});
@@ -10988,14 +11039,14 @@ async function pmBootFB(){
       try{ d=await fs.getDoc(ref); }catch(e){ return {state:'invalid'}; }
       if(!d||!d.exists()) return {state:'invalid'};
       var v=d.data()||{};
-      if(v.confirmedAt) return {state:'already',slug:String(v.slug||'')};
+      if(v.confirmedAt) return {state:'already',slug:String(v.slug||''),email:String(v.email||'')};
       try{ await fs.setDoc(ref,{confirmedAt:fs.serverTimestamp()},{merge:true}); }
       catch(e){
         var again=null; try{ again=await fs.getDoc(ref); }catch(e2){}
-        if(again&&again.exists()&&(again.data()||{}).confirmedAt) return {state:'already',slug:String(v.slug||'')};
+        if(again&&again.exists()&&(again.data()||{}).confirmedAt) return {state:'already',slug:String(v.slug||''),email:String(v.email||'')};
         throw e;
       }
-      return {state:'confirmed',slug:String(v.slug||'')};
+      return {state:'confirmed',slug:String(v.slug||''),email:String(v.email||'')};
     },
     claimSubmit: async function(o){
       var u=auth.currentUser;
