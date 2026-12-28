@@ -10409,15 +10409,28 @@ async function pmBootFB(){
         var map={};
         q.docs.forEach(function(d){ var v=d.data()||{}; var t=(v.badge==='yellow'||v.badge==='blue')?v.badge:(v.verified===true?'yellow':''); if(t) map[d.id]=t; });
         var SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
+        /* 28 Dec 2026: this is now the only place that paints a seal, and it paints both ways. The arrow
+           used to set data-painted itself before calling this, so the function saw "already painted" and
+           skipped the card - the attribute moved but the seal, the colour and the claim link did not. And
+           a badge taken off painted nothing back. So: paint when the badge is new, clear when it is gone,
+           and the claim link is hidden rather than removed, so it can come back when the badge does. */
         document.querySelectorAll('.cocard[data-slug]').forEach(function(card){
-          var slug=card.getAttribute('data-slug'); var t=map[slug]; if(!t) return;
-          var slot=card.querySelector('.co-seal'); if(!slot||slot.getAttribute('data-painted')===t) return;
-          slot.setAttribute('data-painted',t);
-          slot.className='co-seal vseal '+(t==='yellow'?'vb':'vbl');
-          slot.setAttribute('title', t==='yellow'?'Verified company':'Blue badge');
-          slot.setAttribute('aria-label', t==='yellow'?'Verified company':'Blue badge');
-          slot.innerHTML=SEAL;
-          var claim=card.querySelector('a.claim'); if(claim) claim.parentNode.removeChild(claim);
+          var slug=card.getAttribute('data-slug'); var t=map[slug]||'';
+          var slot=card.querySelector('.co-seal');
+          if(slot){
+            if(t && slot.getAttribute('data-painted')!==t){
+              slot.setAttribute('data-painted',t);
+              slot.className='co-seal vseal '+(t==='yellow'?'vb':'vbl');
+              slot.setAttribute('title', t==='yellow'?'Verified company':'Blue badge');
+              slot.setAttribute('aria-label', t==='yellow'?'Verified company':'Blue badge');
+              slot.innerHTML=SEAL;
+            }else if(!t && slot.getAttribute('data-painted')){
+              slot.removeAttribute('data-painted'); slot.className='co-seal';
+              slot.removeAttribute('title'); slot.removeAttribute('aria-label'); slot.innerHTML='';
+            }
+          }
+          var claim=card.querySelector('a.claim');
+          if(claim) claim.style.display = t ? 'none' : '';
         });
       }).catch(function(){});
     }catch(e){}
@@ -10461,7 +10474,8 @@ async function pmBootFB(){
           b.set(fs.doc(db,'companies',slug),field,{merge:true});
           if(uid && (badge || rowExists)) b.set(fs.doc(db,'accounts',uid),field,{merge:true});
           return b.commit().then(function(){
-            var el=card.querySelector('.co-seal'); if(el) el.setAttribute('data-painted',badge||'');
+            /* the paint is pmPaintSeals' job and nobody else's: it reads the badge back and paints the
+               seal, the colour and the claim link, so a press and a console write land the same way. */
             try{ window.pmPaintSeals(); }catch(e){}
             if(menu) menu.innerHTML=pmMenuHtml(card);
           });
