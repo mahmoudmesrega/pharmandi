@@ -10442,14 +10442,58 @@ async function pmBootFB(){
       +'<div class="co-mi" data-badge="blue" role="menuitem"><span class="co-dot b"></span><span>'+BI('الشارة الزرقاء','Blue badge')+'</span><span class="st'+on(b==='blue')+'">'+(b==='blue'?BI('مُفعّل','on'):BI('غير مُفعّل','not on'))+'</span></div>'
       +'<div class="co-mi" role="menuitem" aria-disabled="true"><span class="co-dot c"></span><span>'+BI('السير الذاتية','CVs')+'</span><span class="st'+on(b==='yellow')+'">'+(b==='yellow'?BI('مفتوحة','open'):BI('مغلقة','closed'))+'</span></div>';
   }
+  /* 28 Dec 2026, the mirror, on his model: posting needs blue or yellow, and the rules read the badge
+     from accounts/<uid>, the one document the ad path already fetches. companies/<slug>.badge is what
+     the site paints and what the CVs and the APIs read. One press of a row writes both in one commit and
+     removing a badge deletes both fields, so the two documents cannot sit apart; the account is the one
+     the owner record names, never a uid the press guesses. */
   function pmSetBadge(slug, badge, card, menu){
     try{
       var P=window.PM_FS; if(!P||!P.fs||!P.db) return;
-      P.fs.setDoc(P.fs.doc(P.db,'companies',slug),{badge:badge},{merge:true}).then(function(){
-        var el=card.querySelector('.co-seal'); if(el) el.setAttribute('data-painted',badge);
-        try{ window.pmPaintSeals(); }catch(e){}
-        if(menu) menu.innerHTML=pmMenuHtml(card);
+      var fs=P.fs, db=P.db;
+      var field=badge?{badge:badge}:{badge:fs.deleteField()};
+      fs.getDoc(fs.doc(db,'companyOwners',slug)).then(function(own){
+        var uid=own.exists()?String((own.data()||{}).approvedUid||''):'';
+        var rowCheck=Promise.resolve(true);
+        if(uid && !badge) rowCheck=fs.getDoc(fs.doc(db,'accounts',uid)).then(function(r){ return r.exists(); }).catch(function(){ return false; });
+        return rowCheck.then(function(rowExists){
+          var b=fs.writeBatch(db);
+          b.set(fs.doc(db,'companies',slug),field,{merge:true});
+          if(uid && (badge || rowExists)) b.set(fs.doc(db,'accounts',uid),field,{merge:true});
+          return b.commit().then(function(){
+            var el=card.querySelector('.co-seal'); if(el) el.setAttribute('data-painted',badge||'');
+            try{ window.pmPaintSeals(); }catch(e){}
+            if(menu) menu.innerHTML=pmMenuHtml(card);
+          });
+        });
       }).catch(function(e){ try{ pmWarn('setting the badge', e); }catch(_){} });
+    }catch(e){}
+  }
+  /* 28 Dec 2026, the drift guard. Every write path in the page writes the badge on both documents, but a
+     badge typed straight into the Firebase console lands on companies/<slug> alone, and the ad rule reads
+     the account row - so a company sealed by hand could read CVs and still be refused a post. On the
+     admin's own screen only, once per load, and only for companies that already carry a badge, the account
+     row is brought to match the company document, which is the one he sees painted. */
+  var pmMirrored=false;
+  function pmReconcileBadges(){
+    try{
+      if(pmMirrored || !isOwner()) return;
+      var P=window.PM_FS; if(!P||!P.fs||!P.db) return;
+      var fs=P.fs, db=P.db;
+      var cards=[].slice.call(document.querySelectorAll('.cocard[data-slug]')).filter(function(c){ return !!pmBadgeOf(c); });
+      if(!cards.length) return;
+      pmMirrored=true;
+      cards.forEach(function(c){
+        var slug=c.getAttribute('data-slug'), want=pmBadgeOf(c); if(!slug||!want) return;
+        fs.getDoc(fs.doc(db,'companyOwners',slug)).then(function(own){
+          var uid=own.exists()?String((own.data()||{}).approvedUid||''):''; if(!uid) return;
+          return fs.getDoc(fs.doc(db,'accounts',uid)).then(function(a){
+            var cur=a.exists()?String((a.data()||{}).badge||''):'';
+            if(cur===want) return;
+            return fs.setDoc(fs.doc(db,'accounts',uid),{badge:want},{merge:true});
+          });
+        }).catch(function(){});
+      });
     }catch(e){}
   }
   window.pmAdminArrows=function(){
@@ -10471,14 +10515,18 @@ async function pmBootFB(){
         menu.addEventListener('click',function(e){
           e.preventDefault(); e.stopPropagation();
           var row=e.target.closest&&e.target.closest('[data-badge]'); if(!row) return;
-          var want=row.getAttribute('data-badge'); if(want===pmBadgeOf(card)) return;
+          var want=row.getAttribute('data-badge');
+          /* 28 Dec 2026: pressing the row that is already on turns the badge off, and turning it off
+             clears both documents (the company's and the account's). Before this the directory had no
+             way to take a badge away. */
+          if(want===pmBadgeOf(card)) want='';
           pmSetBadge(slug, want, card, menu);
         });
       });
     }catch(e){}
   };
 
-[2500,6000,12000].forEach(function(ms){ setTimeout(function(){ try{ window.pmPaintSeals(); }catch(e){} try{ window.pmAdminArrows(); }catch(e){} }, ms); });
+[2500,6000,12000].forEach(function(ms){ setTimeout(function(){ try{ window.pmPaintSeals(); }catch(e){} try{ window.pmAdminArrows(); }catch(e){} try{ pmReconcileBadges(); }catch(e){} }, ms); });
   try{ pmNetWatch(); }catch(e){}
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]);
     /* 17 Dec 2026: the photo path is tested against the emulator too, so a test upload never reaches
@@ -10799,6 +10847,9 @@ async function pmBootFB(){
       var b=fs.writeBatch(db);
       b.set(fs.doc(db,'companyClaims',String(id)),{status:'approved',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
       b.set(fs.doc(db,'companies',slug),{name:String(c.companyName||slug),approvedAt:Date.now(),badge:'yellow'},{merge:true});
+      /* 28 Dec 2026, the mirror: the yellow badge on the account row in the same commit, because the ad
+         rule reads it there and the CVs still read the company document. */
+      b.set(fs.doc(db,'accounts',String(uid)),{badge:'yellow'},{merge:true});
       b.set(fs.doc(db,'companyOwners',slug),{approvedUid:uid,approvedAt:Date.now(),approvedBy:me},{merge:true});
       /* 27 Dec 2026, two holes found by review, both closed here:
          1. the approval binds the card to the page it just won. The job rule finds the seal through the
@@ -11329,7 +11380,7 @@ async function pmBootFB(){
     setBadge:async function(key,name,tier){
       /* 18 Dec 2026, finding D: the account that owns the page lives on companyOwners/{key}, which only
          the admin can read, so a visitor reading the public badge no longer learns a uid. */
-      var patch={name:name,badge:tier}, owner=null;
+      var patch={name:name,badge:tier?tier:fs.deleteField()}, owner=null;
       try{
         var snap=await fs.getDoc(fs.doc(db,'companyOwners',key));
         var hasUid=!!(snap.exists() && String(((snap.data()||{}).approvedUid)||''));
@@ -11346,6 +11397,17 @@ async function pmBootFB(){
       }catch(e){ pmSayErr('finding the account behind the badge',e,'الشارة اتسجلت من غير حساب صاحبها. راجع الشركة.','The badge was saved without the account that owns it. Check the company.'); }
       var b=fs.writeBatch(db); b.set(fs.doc(db,'companies',key),patch,{merge:true});
       if(owner) b.set(fs.doc(db,'companyOwners',key),owner,{merge:true});
+      /* 28 Dec 2026, the mirror: the same badge on the account row, in the same commit, because the ad
+         rule reads it there (myBadge in firestore.rules). The account is the one the owner record names,
+         whether this call just wrote it or it was already there. A removal deletes the field on both. */
+      var mirrorUid=(owner&&owner.approvedUid)?String(owner.approvedUid):'';
+      if(!mirrorUid){ try{ var ow=await fs.getDoc(fs.doc(db,'companyOwners',key)); mirrorUid=ow.exists()?String((ow.data()||{}).approvedUid||''):''; }catch(e){} }
+      if(mirrorUid){
+        var acctRef=fs.doc(db,'accounts',mirrorUid);
+        var rowOk=true;
+        if(!tier){ try{ rowOk=(await fs.getDoc(acctRef)).exists(); }catch(e){ rowOk=false; } }
+        if(tier || rowOk) b.set(acctRef,{badge:tier?tier:fs.deleteField()},{merge:true});
+      }
       BE.auditAppend(b,'company.badge',key,'',name+' '+tier); return b.commit();
     },
     /* 20 Dec 2026: "where is delete?" A company record leaves in one batch - the card, its seal, its
@@ -11428,6 +11490,9 @@ async function pmBootFB(){
          approval and the blue badge in the same commit, so a company he approved is never left
          approved and unsealed. The gold badge is untouched here and stays his alone. */
       b.set(fs.doc(db,'companies',key),{name:name,approvedAt:Date.now(),badge:'blue'},{merge:true});
+      /* 28 Dec 2026, the mirror: approval and the blue badge are one action, and the account row carries
+         the same badge in the same commit, because the ad rule reads the badge there. */
+      b.set(fs.doc(db,'accounts',String(claimantUid)),{badge:'blue'},{merge:true});
       /* the owner of the page, on the document only the admin can read */
       b.set(fs.doc(db,'companyOwners',key),{approvedUid:String(claimantUid||''),approvedAt:Date.now(),
         approvedBy:(auth.currentUser&&auth.currentUser.uid)||''},{merge:true});
@@ -11436,7 +11501,18 @@ async function pmBootFB(){
       b.set(fs.doc(db,'companyCards',String(claimantUid)),{claimState:'approved'},{merge:true});
       BE.auditAppend(b,'company.approve',key,'',name+' '+(claimantUid||'')); return b.commit(); },
     verify:function(key,name){ return BE.setBadge(key,name,'blue'); },
-    unverify:function(key,name){ var b=fs.writeBatch(db); b.delete(fs.doc(db,'companies',key)); BE.auditAppend(b,'company.unverify',key,name,''); return b.commit(); }
+    unverify:async function(key,name){
+      /* 28 Dec 2026: the badge lives on two documents, so removing the company removes both in one
+         commit - a deleted company must not leave an account carrying a posting badge. */
+      var uid='';
+      try{ var ow=await fs.getDoc(fs.doc(db,'companyOwners',key)); uid=ow.exists()?String((ow.data()||{}).approvedUid||''):''; }catch(e){ uid=''; }
+      var b=fs.writeBatch(db); b.delete(fs.doc(db,'companies',key));
+      if(uid){
+        var rowOk=false;
+        try{ rowOk=(await fs.getDoc(fs.doc(db,'accounts',uid))).exists(); }catch(e){ rowOk=false; }
+        if(rowOk) b.set(fs.doc(db,'accounts',uid),{badge:fs.deleteField()},{merge:true});
+      }
+      BE.auditAppend(b,'company.unverify',key,name,''); return b.commit(); }
   };
   window.dispatchEvent(new Event('pm-be-ready'));
 }

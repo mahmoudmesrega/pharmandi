@@ -132,7 +132,14 @@ service cloud.firestore {
     // Ads: public can read only published ads. Poster sees and deletes their own. Only admin approves.
     match /ads/{adId} {
       allow read: if resource.data.status == 'published' || isSelf(resource.data.ownerUid) || isAdmin();
-      allow create: if verifiedUser() && notSuspended() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
+      /* 28 Dec 2026, the owner's badge model in his own words: nobody posts anything without blue or
+         yellow. No badge sees everything except the CVs and the APIs, can send a request, and posts
+         nothing at all; blue posts everywhere but still sees no CVs and no APIs; yellow sees and posts
+         everything. A free account that wants a marketplace ad sends a request instead, and the request
+         comes to him. This is a tightening on the marketplace path, which until today asked only for a
+         signed-in, email-verified account, and it is the first permission the blue badge has ever
+         carried - nothing in this file read it before. */
+      allow create: if verifiedUser() && notSuspended() && canPost() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
       // PHM-029: the admin may change the status and nothing else, and the pending counter is
       // required to move only when the ad actually leaves pending.
       allow update: if isAdmin()
@@ -795,6 +802,23 @@ service cloud.firestore {
         && acctDoc(request.auth.uid).get('verified', false) == true;
     }
 
+    /* 28 Dec 2026, the badge the ad rule reads. The owner's model makes the badge the posting key, and
+       the ad path is already at the document-access ceiling: companies/{slug} would cost two more reads
+       (the card's slug, then the company document) and would start refusing a badged company its own
+       post. accounts/{uid} is the one document the ad path already fetches (notSuspended and myPlan both
+       read it), so the badge is mirrored there and this costs no extra access.
+       The mirror is never the account's own to write: accounts/{uid}.badge is admin-only, exactly like
+       companies/{slug}.badge, and the admin writes both in one commit (pmSetBadge in the page, setBadge,
+       approveClaim and the claim approval in the panel). A badge removed deletes both fields.
+       The CVs and the APIs keep asking companies/{slug}.badge through goldSealed(): yellow and only
+       yellow, and blue in the mirror cannot reach them because nothing on those paths reads it. */
+    function myBadge() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        ? acctDoc(request.auth.uid).get('badge', '') : '';
+    }
+    function canPost() { return isAdmin() || myBadge() in ['blue', 'yellow']; }
+
     // The CV badge (owner decision, 10 Dec 2026): the owner grants it himself on Premium. Basic has
     // no access at all, and during the trial a badged company may open an approved CV while an
     // unbadged company may not. Kept separate from verifiedCompany() so the other company flows
@@ -1128,6 +1152,17 @@ service cloud.firestore {
         && request.resource.data.verified == false
         && request.resource.data.company is string && request.resource.data.company.size() <= 120
         && request.resource.data.created is int;
+      /* 28 Dec 2026, the badge mirror (see myBadge above the CV block). The admin writes the badge on
+         the account row in the same commit as companies/{slug}.badge. A create here carries the badge
+         and nothing else, so a row made only for a badge is a free, unverified account with a badge and
+         cannot become anything else; a company's own bootstrap above still cannot name the field. */
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['badge'])
+        && request.resource.data.badge in ['blue', 'yellow'];
+      // Removing a badge deletes the field, so an absent badge is the only way back to no badge.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['badge'])
+        && (!('badge' in request.resource.data) || request.resource.data.badge in ['blue', 'yellow']);
       // Owner control (10 Dec 2026): from the admin panel he opens or closes CVs for one company at a
       // time, on any plan. Only this one field can move and only to a boolean, so the control cannot
       // change a plan, a badge, or anything else on the row.
