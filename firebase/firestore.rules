@@ -1048,7 +1048,8 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && request.resource.data.reviewedBy == ''
         && request.resource.data.reviewNote == ''
-        && request.resource.data.keys().hasOnly(['slug','companyName','uid','googleEmail','workEmail','workEmailDomain','name','role','status','createdAt','updatedAt','reviewedAt','reviewedBy','reviewNote'])
+        && request.resource.data.keys().hasOnly(['slug','companyName','uid','googleEmail','workEmail','workEmailDomain','confirmToken','name','role','status','createdAt','updatedAt','reviewedAt','reviewedBy','reviewNote'])
+        && request.resource.data.confirmToken is string && request.resource.data.confirmToken.size() >= 24 && request.resource.data.confirmToken.size() <= 64
         && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
         && request.resource.data.companyName is string && request.resource.data.companyName.size() <= 160
         && request.resource.data.googleEmail is string && request.resource.data.googleEmail.size() <= 160
@@ -1058,9 +1059,34 @@ service cloud.firestore {
         && request.resource.data.role is string && request.resource.data.role.size() <= 120
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
+      /* 28 Dec 2026, his instruction: an approval needs the work address confirmed. The confirmation
+         record is named on the claim and the rules check it here as well as the panel does, so a client
+         that skipped the panel's check is still refused. A rejection never needs a confirmation. */
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','reviewedBy','reviewNote','updatedAt'])
-        && request.resource.data.status in ['approved','rejected'];
+        && request.resource.data.status in ['approved','rejected']
+        && (request.resource.data.status == 'rejected'
+            || get(/databases/$(database)/documents/claimConfirmations/$(resource.data.confirmToken)).data.confirmedAt != null);
+      allow delete: if isAdmin();
+    }
+    /* 28 Dec 2026, his instruction: the confirmation record the mailed link turns on. Its id is the
+       token itself, so the link is the only way to name it, and a second use changes nothing because
+       only a null confirmedAt can be set, once. */
+    match /claimConfirmations/{token} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && token.size() >= 24 && token.size() <= 64
+        && request.resource.data.keys().hasOnly(['claimId','slug','uid','email','createdAt','confirmedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.claimId == request.auth.uid + '__' + request.resource.data.slug
+        && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
+        && request.resource.data.email is string && request.resource.data.email.size() <= 160
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.confirmedAt == null;
+      allow update: if resource.data.confirmedAt == null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedAt'])
+        && request.resource.data.confirmedAt is timestamp;
       allow delete: if isAdmin();
     }
     match /companyCards/{uid} {

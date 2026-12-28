@@ -3593,6 +3593,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       if(line){
         if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
         else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. Write to us if you think that is wrong.','فارماندي راجعت الطلب وماوافقتش عليه. لو شايف إن ده غلط، كلّمنا.');
+        else if(st==='unconfirmed') line.textContent=T2('We sent a confirmation link to the company email you typed. Open it to confirm the address; until it is confirmed, Pharmandi cannot approve the claim.','بعتنالك لينك تأكيد على إيميل الشركة اللي كتبته. افتحه لتأكيد العنوان، ولحد ما يتأكد فارماندي مش هتقدر تعتمد الطلب.');
         else line.textContent=T2('It is waiting for Pharmandi\'s review. No claim is approved automatically.','وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.');
       }
       step(3);
@@ -3663,13 +3664,54 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           if(!window.BE||!BE.claimSubmit){ throw Object.assign(new Error('backend-not-ready'),{code:'backend-not-ready'}); }
           BE.claimSubmit({slug:slug,companyName:coName,name:name,role:role,workEmail:work}).then(function(r){
             if(done) return; done=true; if(guard) clearTimeout(guard); b.disabled=false;
-            setMsg('cp-s1-msg',''); showStatus(String((r&&r.status)||'pending'));
+            setMsg('cp-s1-msg','');
+            if(r&&r.mailSent){ showStatus('unconfirmed'); }
+            else{
+              showStatus(String((r&&r.status)||'pending'));
+              setMsg('cp-s3-msg',T2('The confirmation email was not sent, so Pharmandi cannot approve this claim yet. Write to pharmandi9@gmail.com and we will confirm your address by hand.','إيميل التأكيد ما اتبعتش، ففارماندي مش هتقدر تعتمد الطلب دلوقتي. راسل pharmandi9@gmail.com ونأكد عنوانك يدويًا.'),'bad');
+            }
           }).catch(failed);
         }catch(e){ failed(e); }
       });
       ['cp-name','cp-role','cp-mail'].forEach(function(id){
         var e=$(id); if(e) e.addEventListener('input', function(){ draftWrite(); gate(); });
       });
+      /* 28 Dec 2026, his instruction: the link in the confirmation email lands here. It confirms the
+         record once; a second use of the same link changes nothing and says so. */
+      function confirmTokenFromUrl(){
+        try{
+          var q=new URLSearchParams(location.search||'');
+          var t=q.get('confirm');
+          if(t) return String(t).trim();
+          var m=String(location.hash||'').match(/^#confirm-([0-9a-fA-F]{24,64})$/);
+          return m?m[1]:'';
+        }catch(e){ return ''; }
+      }
+      function confirmOpen(){
+        var tok=confirmTokenFromUrl(); if(!tok) return false;
+        var s1=$('cp-s1'); if(s1) s1.hidden=true;
+        var s3=$('cp-s3'); if(s3) s3.hidden=false;
+        var co=$('cp-s3-co'); if(co) co.textContent='';
+        var line=$('cp-s3-state'); if(line) line.textContent=T2('Confirming your company email...','بنتأكد من إيميل شركتك...');
+        /* 28 Dec 2026: the page's scripts are deferred, so the link can land before the backend exists.
+           Wait for it instead of telling the reader to reload. */
+        (function waitBE(t){
+          if(!(window.BE&&BE.claimConfirm)){
+            if(t<150){ setTimeout(function(){ waitBE(t+1); },200); }
+            else if(line){ line.textContent=T2('The page could not load. Reload it in a moment.','الصفحة ما حمّلتش. اعمل تحديث بعد لحظة.'); }
+            return;
+          }
+          BE.claimConfirm(tok).then(function(r){
+            var st=String((r&&r.state)||'');
+            if(!line) return;
+            if(st==='confirmed') line.textContent=T2('Your company email is confirmed. Pharmandi has your claim and will review it.','تم تأكيد إيميل شركتك. طلبك بقى عند فارماندي وهيراجعوه.');
+            else if(st==='already') line.textContent=T2('This link was already used. Nothing changed.','اللينك ده اتستخدم قبل كده. مفيش حاجة اتغيرت.');
+            else line.textContent=T2('This link is not valid.','اللينك ده مش صحيح.');
+          }).catch(function(){ if(line) line.textContent=T2('The link could not be checked just now. Try again in a moment.','مش قادرين نتأكد من اللينك دلوقتي. جرّب تاني بعد لحظة.'); });
+        })(0);
+        return true;
+      }
+      if(confirmOpen()) return;
       openClaim();
       /* 27 Dec 2026, found while making a claim with an email-and-password account: this check returned the
          first time it found the backend loaded, even when the session had not been restored yet, so a
@@ -9766,8 +9808,20 @@ function renderAdminInbox(){
       /* 27 Dec 2026, the review's finding: two accounts can claim the same page, and approving the
          second one used to move the page and the job right to it without a word. The card now says
          who already holds the page and the Approve button is dead for that claim. */
+      /* 28 Dec 2026, his instruction: the row says whether the work address has confirmed, and
+         Approve is dead until it has. */
       claims.forEach(function(c){
         if(!c||!c.slug) return;
+        BE.claimConfirmation(String(c.confirmToken||'')).then(function(k){
+          var row=cl.querySelector('[data-claimrow="'+String(c.id)+'"]'); if(!row) return;
+          var ok=!!(k&&k.confirmedAt);
+          if(row.querySelector('[data-confirm-note]')) return;
+          var note=document.createElement('p'); note.className='claim-fact'; note.setAttribute('data-confirm-note','1');
+          note.innerHTML='<span class="lbl">'+L1('تأكيد الإيميل','Email')+'</span><b>'+(ok?L1('مؤكد','Confirmed'):L1('غير مؤكد','Not confirmed yet'))+'</b>';
+          var end=row.querySelector('.claim-end'); if(end) end.parentNode.insertBefore(note,end); else row.appendChild(note);
+          var ap=row.querySelector('[data-claim-approve]');
+          if(!ok&&ap){ ap.disabled=true; ap.setAttribute('title',pick(0,'The company email has not been confirmed yet. Approve is refused until it is.','إيميل الشركة ما اتأكدش لسه. الاعتماد مرفوض لحد ما يتأكد.')); }
+        }).catch(function(){});
         BE.companyOwner(c.slug).then(function(holder){
           if(!holder || holder===String(c.uid||'')) return;
           var row=cl.querySelector('[data-claimrow="'+String(c.id)+'"]'); if(!row) return;
@@ -9799,6 +9853,10 @@ document.addEventListener('click',function(e){
       try{ pmSay(pick(0,'Approved. The yellow badge is on the company page.','تم الاعتماد. البادج الأصفر بقى على صفحة الشركة.')); }catch(e){}
     }).catch(function(err){
       ap.disabled=false;
+      if(String((err&&(err.code||err.message))||'')==='not-confirmed'){
+        pmSayErr('approving a claim',err,'مش هنعتمد الطلب: إيميل الشركة ما اتأكدش لسه.','The claim cannot be approved: the company email has not been confirmed yet.');
+        return;
+      }
       pmSayErr('approving a claim',err,'الاعتماد ما تمّش. الطلب لسه قيد الانتظار.','The approval did not go through. The claim is still waiting.');
     });
     return;
@@ -10882,6 +10940,63 @@ async function pmBootFB(){
         throw e;
       }
     },
+    /* 28 Dec 2026, his instruction: the claim's work address has to confirm before the claim can be
+       approved. Three small pieces: a token, a confirmation record the mailed link turns on once, and
+       the mail itself, which goes through one configurable endpoint so the sender and the key stay
+       configuration and never sit in this page. */
+    newToken:function(){
+      var a=new Uint8Array(16);
+      try{ (window.crypto||window.msCrypto).getRandomValues(a); }catch(e){ for(var i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256); }
+      return Array.prototype.map.call(a,function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+    },
+    claimConfirmCreate:async function(token,o){
+      var u=auth.currentUser; if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
+      await fs.setDoc(fs.doc(db,'claimConfirmations',String(token)),{
+        claimId:String((o&&o.claimId)||''),
+        slug:String((o&&o.slug)||''),
+        uid:String(u.uid),
+        email:String((o&&o.email)||'').toLowerCase().slice(0,160),
+        createdAt:fs.serverTimestamp(),
+        confirmedAt:null
+      });
+      return true;
+    },
+    claimSendMail:async function(o){
+      var url=String((window.PM_MAIL_ENDPOINT||'')).trim();
+      if(!url) return {ok:false,reason:'mail-not-configured'};
+      var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        to:String((o&&o.to)||'').toLowerCase(),
+        token:String((o&&o.token)||''),
+        slug:String((o&&o.slug)||''),
+        companyName:String((o&&o.companyName)||''),
+        name:String((o&&o.name)||'')
+      })});
+      if(!r.ok) return {ok:false,reason:'mail-http-'+r.status};
+      var j=null; try{ j=await r.json(); }catch(e){}
+      return {ok:!(j&&j.ok===false),reason:(j&&j.error)||''};
+    },
+    claimConfirmation:async function(token){
+      if(!token) return null;
+      try{ var d=await fs.getDoc(fs.doc(db,'claimConfirmations',String(token))); return d.exists()?(d.data()||null):null; }
+      catch(e){ return null; }
+    },
+    claimConfirm:async function(token){
+      var t=String(token||'');
+      if(!/^[0-9a-f]{24,64}$/i.test(t)) return {state:'invalid'};
+      var ref=fs.doc(db,'claimConfirmations',t);
+      var d=null;
+      try{ d=await fs.getDoc(ref); }catch(e){ return {state:'invalid'}; }
+      if(!d||!d.exists()) return {state:'invalid'};
+      var v=d.data()||{};
+      if(v.confirmedAt) return {state:'already',slug:String(v.slug||'')};
+      try{ await fs.setDoc(ref,{confirmedAt:fs.serverTimestamp()},{merge:true}); }
+      catch(e){
+        var again=null; try{ again=await fs.getDoc(ref); }catch(e2){}
+        if(again&&again.exists()&&(again.data()||{}).confirmedAt) return {state:'already',slug:String(v.slug||'')};
+        throw e;
+      }
+      return {state:'confirmed',slug:String(v.slug||'')};
+    },
     claimSubmit: async function(o){
       var u=auth.currentUser;
       if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
@@ -10907,9 +11022,15 @@ async function pmBootFB(){
          document exists (resource.data.uid on a missing document), so the very first claim died
          before it wrote anything. Write first now; an already-exists answer is the signal that a
          claim is there, and reading it back is allowed because by then it exists. */
+      /* 28 Dec 2026, his instruction: the claim carries a confirmation token, and it is not approvable
+         until the work address that received the link confirms. The token is random; it lives in the
+         mailed link and in claimConfirmations/<token>, and the claim keeps it so the admin row can look
+         the confirmation up and the rules can require it on approval. */
+      var confirmToken=BE.newToken();
       var data={
         slug:slug,
         companyName:String((o&&o.companyName)||'').slice(0,160),
+        confirmToken:confirmToken,
         uid:String(u.uid),
         googleEmail:String(u.email||'').toLowerCase(),
         workEmail:work,
@@ -10925,7 +11046,19 @@ async function pmBootFB(){
       };
       var res=await BE.createOnce(ref,data);
       var d0=res.data||{};
-      return {existing:!res.created,status:String(d0.status||'pending'),claim:d0};
+      var tok=String((res.created?confirmToken:d0.confirmToken)||'');
+      var sent=false, sendErr='';
+      if(res.created&&tok){
+        /* the confirmation record is written before the mail goes out, so a link opened at once still
+           has a record to confirm */
+        try{ await BE.claimConfirmCreate(tok,{claimId:String(u.uid)+'__'+slug,slug:slug,email:work}); }
+        catch(e){ sendErr=String((e&&(e.code||e.message))||e); }
+        try{
+          var ms=await BE.claimSendMail({to:work,token:tok,slug:slug,companyName:data.companyName,name:data.name});
+          sent=!!(ms&&ms.ok); if(!sent&&ms&&ms.reason) sendErr=String(ms.reason);
+        }catch(e){ sendErr=String((e&&(e.code||e.message))||e); }
+      }
+      return {existing:!res.created,status:String(d0.status||'pending'),claim:d0,mailSent:sent,mailError:sendErr,confirmToken:tok};
     },
     /* 27 Dec 2026, his brief: the admin queue reads companyClaims and its two buttons act on one record.
        Approve is one batch - the claim, the company record with the yellow badge, the owner binding and
@@ -10952,6 +11085,12 @@ async function pmBootFB(){
         var cur=own.exists()?String((own.data()||{}).approvedUid||''):'';
         if(cur && cur!==uid) throw Object.assign(new Error('owned-by-other'),{code:'owned-by-other',owner:cur});
       }catch(e){ if(e&&e.code==='owned-by-other') throw e; }
+      /* 28 Dec 2026, his instruction: an unconfirmed claim cannot be approved, and the refusal says
+         why. The rules require the same confirmation, so a client that skipped this check is refused
+         by the database too. */
+      if(!String(c.confirmToken||'')) throw Object.assign(new Error('not-confirmed'),{code:'not-confirmed'});
+      var cf=await fs.getDoc(fs.doc(db,'claimConfirmations',String(c.confirmToken)));
+      if(!cf.exists()||!((cf.data()||{}).confirmedAt)) throw Object.assign(new Error('not-confirmed'),{code:'not-confirmed'});
       var b=fs.writeBatch(db);
       b.set(fs.doc(db,'companyClaims',String(id)),{status:'approved',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
       b.set(fs.doc(db,'companies',slug),{name:String(c.companyName||slug),approvedAt:Date.now(),badge:'yellow'},{merge:true});
