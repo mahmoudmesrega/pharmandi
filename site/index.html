@@ -1517,12 +1517,26 @@ nav.main a{white-space:nowrap}
 /* 18 Dec 2026, his choice for the Production page: four filters in a sidebar, the results grid beside it.
    The sidebar is the first grid column, so in Arabic it lands on the right without a second rule; the
    results column is minmax(0,1fr) so a wide card can never push the page sideways. */
+/* 28 Dec 2026, his word at 19:46 on the before/after picture: Production, Marketplace, Quality and
+   Supplies open at the full width of the window with no white gutter down either side, and their filter
+   column is narrower. Scoped to those four sections so the rest of the site keeps its own measure; the
+   header keeps its own wrap, so the nav does not move. */
+[data-view="marketplace"] > .wrap, [data-view="production"] > .wrap,
+[data-view="quality"] > .wrap, [data-view="supplies"] > .wrap{
+  max-width:none;margin:0;padding:0 12px;
+}
 .prod-side-sum{display:none}
 .prod-layout-note{display:none}
 .prod-panel .prod-side{
   display:grid;gap:2px;align-content:start;
   border:1px solid var(--line);border-radius:16px;background:var(--surface);
-  padding:14px 14px 6px;position:sticky;top:10px;
+  padding:12px 12px 6px;position:sticky;top:10px;
+  /* 28 Dec 2026: at 264px the column's own controls have to be able to shrink with it, or the selects
+     spill past the border. One column that can shrink, and the controls sized by it. */
+  box-sizing:border-box;min-width:0;grid-template-columns:minmax(0,1fr);overflow-x:hidden;
+}
+.prod-panel .prod-side select, .prod-panel .prod-side input, .prod-panel .prod-side .comp-dd{
+  box-sizing:border-box;max-width:100%;min-width:0;
 }
 .prod-panel .prod-side .step-label{margin:10px 0 6px}
 /* 18 Dec 2026, his word at 23:39: the four headings nearly disappear at .82rem, so they are 1rem here and
@@ -1540,7 +1554,7 @@ nav.main a{white-space:nowrap}
 .prod-panel .prod-side input[type=search], .prod-panel .prod-side select, .prod-panel .prod-side .comp-dd{width:100%;box-sizing:border-box}
 .prod-panel .prod-side .part-row{flex-wrap:wrap}
 @media (min-width:901px){
-  .prod-panel{display:grid;grid-template-columns:296px minmax(0,1fr);gap:20px;align-items:start}
+  .prod-panel{display:grid;grid-template-columns:264px minmax(0,1fr);gap:16px;align-items:start}
 }
 @media (max-width:900px){
   .prod-panel{display:block}
@@ -1678,7 +1692,7 @@ nav.main a{white-space:nowrap}
 }
 
 /* 19 Dec 2026: the Marketplace column - same shape, no disclosure, chips stacked. */
-.mkt-panel{display:grid;grid-template-columns:296px minmax(0,1fr);gap:20px;align-items:start}
+.mkt-panel{display:grid;grid-template-columns:264px minmax(0,1fr);gap:16px;align-items:start}
 .mkt-panel .mkt-side{display:block}
 .mkt-panel .mkt-side #mkt-cat{flex-direction:column;align-items:stretch;gap:8px}
 .mkt-panel .mkt-side #mkt-cat .part{justify-content:center;width:100%}
@@ -9483,7 +9497,11 @@ function onBeAuth(u){
     lsSet(acctKey('fav'),r[1].fav||[]); lsSet(acctKey('cart'),r[1].cart||[]);
     lsSet(acctKey('reqs'),r[2].sort(function(a,b){ return b.ts-a.ts; })); lsSet(acctKey('apps'),r[3].sort(function(a,b){ return b.ts-a.ts; }));
     ownerMode=!!r[4]; MYCO=r[5]||null;
-    if(ownerMode){ document.getElementById('owner-bell').style.display='inline-flex'; if(typeof refreshNewCompanies==='function') refreshNewCompanies();
+    /* 28 Dec 2026, his word: the bell is for every signed-in person, not only the admin - it shows that
+       person's own notifications, and an ordinary account with nothing waiting gets the empty state.
+       The admin-only work below stays behind ownerMode. */
+    document.getElementById('owner-bell').style.display='inline-flex';
+    if(ownerMode){ if(typeof refreshNewCompanies==='function') refreshNewCompanies();
       /* 27 Dec 2026, the admin pass: a page opened straight on the admin section drew its claim queue
          before the session existed, the read was refused, and the panel kept the empty state it started
          with - so a reviewer saw "0 - No claims waiting" while two claims were waiting. Now the queue is
@@ -9873,7 +9891,10 @@ function renderBellMenu(){
   items.slice(0,8).forEach(function(x){
     html+='<a class="bm-item'+(x.isNew?' new':'')+'" href="#owner"><span class="bm-dot"></span><span class="bm-body"><span class="bm-type">'+esc(x.type)+'</span><b>'+esc(x.who)+'</b><small>'+esc(x.what)+'</small></span></a>';
   });
-  html+='<a class="bm-all" href="#owner">'+t('bell_all')+'</a>';
+  /* 28 Dec 2026: the "see all on the admin" line points at the admin section, so it is shown to the admin
+     only - the same rule the badge menu now follows. An ordinary signed-in person sees their own
+     notifications and nothing that leads into the panel. */
+  if(typeof ownerMode!=='undefined' && ownerMode) html+='<a class="bm-all" href="#owner">'+t('bell_all')+'</a>';
   m.innerHTML=html;
 }
 function toggleBellMenu(force){
