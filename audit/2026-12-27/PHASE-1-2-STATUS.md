@@ -1053,3 +1053,31 @@ it, and no separate verification test on either side.
 
 Corrected statement for the report: email verification is not a separate API or CV entitlement - it is implied
 by the seal, because the seal test requires it. Job ads additionally require `verifiedUser()` outright (:135).
+
+## 28 Dec 2026 - section E acceptance matrix, run against the real rules
+
+The Firebase CLI is not installed here and cannot be installed (no npm network), but the emulator jar takes
+the rules file directly (`--rules`), and the emulator accepts tokens minted in the page's own shape. So the
+matrix runs here without the CLI:
+
+    node firebase/cv-acceptance-matrix.mjs      (java + the cached emulator jar; FIREBASE_JAR / EMU_PORT override)
+
+12 cases, 12 pass, against `firebase/firestore.rules` as committed:
+
+| case | expected | got |
+|---|---|---|
+| sealed verified company reads another applicant's approved CV | allow | 200 |
+| sealed verified company reads a pending CV | refuse | 403 |
+| blue seal reads a CV | refuse | 403 |
+| suspended sealed company reads a CV | refuse | 403 |
+| applicant reads their own pending CV | allow | 200 |
+| another account reads that CV | refuse | 403 |
+| signed out reads a CV | refuse | 403 |
+| admin reads a pending CV | allow | 200 |
+| another account deletes my CV | refuse | 403 |
+| owner deletes their own CV, counter in the same batch | allow | 200 |
+| the public counter after that delete | 5 -> 4 | 4 |
+| replaying the same delete | refuse | 403 |
+
+The last two together are the "exactly once" proof: the counter moved by exactly one on the real delete, and
+the replay that would move it again is refused because the CV is already gone.
