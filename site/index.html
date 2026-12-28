@@ -9551,7 +9551,7 @@ function onBeAuth(u){
 }
 
 /* ===== Visit counting removed on his instruction (2026-12-07): the site does not count or show visits. ===== */
-function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); beLoadAds(); beLoadMine(); pmNetWatch(); applyLang(); }
+function beOn(){ BE=window.BE; document.documentElement.setAttribute('data-be','1'); BE.onAuth(onBeAuth); if(BE.googleReturn){ BE.googleReturn().catch(function(){}); } beLoadAds(); beLoadMine(); pmNetWatch(); applyLang(); }
 window.addEventListener('pm-be-ready',beOn);
 if(window.BE) beOn();
 
@@ -10721,10 +10721,35 @@ async function pmBootFB(){
        point for that path, so it finishes the profile here; ensureProfile() is idempotent and never
        overwrites, and the sign-in handler repeats it for any account that still has none, so a
        failure here is not the only chance. */
+    /* 29 Dec 2026: the popup stays the first choice, and it is the only path a visitor with a working
+       popup ever sees. A browser that blocks the popup, or one that cannot open one at all, used to
+       leave the visitor signed out with no message and no second way in; those cases now hand the
+       whole sign-in to a full-page redirect, which comes back to googleReturn() below. A popup the
+       person closes themselves stays closed: that is their choice, not a failure to route around. */
     google:async function(){
-      var r=await au.signInWithPopup(auth,new au.GoogleAuthProvider());
+      var provider=new au.GoogleAuthProvider();
+      var r;
+      try{ r=await au.signInWithPopup(auth,provider); }
+      catch(e){
+        var c=e&&e.code;
+        if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'||c==='auth/web-storage-unsupported'){
+          await au.signInWithRedirect(auth,provider);
+          return {redirecting:true};
+        }
+        throw e;
+      }
       var u=r&&r.user;
       if(u&&BE.ensureProfile){ try{ await BE.ensureProfile(u,u.displayName||nameFromEmail(u.email),u.email); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('profile write after Google sign-in failed; the sign-in handler will retry',e&&e.code); } }
+      return r; },
+    /* The return leg of that redirect. Nothing is signed in until this runs, so the profile step for a
+       Google account that has none happens here as well. Safe on every load: with no pending redirect
+       it resolves to null and touches nothing. */
+    googleReturn:async function(){
+      var r=null;
+      try{ r=await au.getRedirectResult(auth); }
+      catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('redirect sign-in did not complete',e&&e.code); return null; }
+      var u=r&&r.user;
+      if(u&&BE.ensureProfile){ try{ await BE.ensureProfile(u,u.displayName||nameFromEmail(u.email),u.email); }catch(e){ if(typeof console!=='undefined'&&console.warn) console.warn('profile write after redirect sign-in failed; the sign-in handler will retry',e&&e.code); } }
       return r; },
     /* PH-31 (12 Dec 2026): the reset mail now carries a continue URL on our own domain, so the flow comes back to the site whether or not the console template has been pointed at reset.html yet. */
     reset:function(e){ pmSyncMailLang(); return au.sendPasswordResetEmail(auth,e,{url:'https://pharmandi.com/#signin'}); },     resendVerification:function(){ pmSyncMailLang(); return auth.currentUser?au.sendEmailVerification(auth.currentUser,{url:'https://pharmandi.com/#verified'}):Promise.reject(new Error('no user')); },
