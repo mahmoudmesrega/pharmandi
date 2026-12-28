@@ -1309,3 +1309,28 @@ transition cases (old-shape create, old-shape increment, decrement with no ad). 
 set reads 2/10 - because the emulator raises an evaluation error on this ruleset for nearly every write,
 including writes production accepts. So the emulator cannot certify these rules; certification has to come from
 the real project with a test account.
+
+## 28 Dec 2026 - the directory badge never paints, so every card invites a claim (open)
+
+Found while checking the deployed homepage. Measured on the live page, cold, 20s budget:
+
+| on https://pharmandi.com/index.html | count |
+| --- | --- |
+| directory cards | 1,002 |
+| cards carrying a painted badge (`data-painted`) | **0** |
+| cards still showing "Claim this page" | **1,002** |
+
+So the seal that `pmPaintSeals()` is supposed to fill has never reached the directory on the live site, and the
+claim invitation is on every card - including the test company that is already claimed, approved and carrying
+the yellow badge. The company page hides the claim box correctly; the directory card does not.
+
+Two changes are on the branch and neither is proven:
+
+1. `coInsert` now calls `pmPaintSeals()` after each directory insert, because the directory arrives in chunks of
+   36 after the single 2.5s paint has already run. The painter is idempotent (`data-painted`), so a repaint is free.
+2. The single timer became three (2.5s, 6s, 12s), so a slow companies read is retried.
+
+Neither closes it: with both in place, a local build of the branch still renders 0 painted cards and 36 claim
+links on the first chunk. The paint is not running at all, which is upstream of the timing - the next step is to
+watch `pmPaintSeals()` itself (its `getDocs(companies)` call and its catch block swallow the reason) rather than
+to add more retries.

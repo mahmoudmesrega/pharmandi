@@ -10404,7 +10404,10 @@ async function pmBootFB(){
       }).catch(function(){});
     }catch(e){}
   };
-  setTimeout(function(){ try{ window.pmPaintSeals(); }catch(e){} }, 2500); try{ pmNetWatch(); }catch(e){}
+  /* 28 Dec 2026: one timer was not enough - if the companies read has not answered by then the paint
+     does nothing and nothing retries it. Three passes, and every directory insert repaints too. */
+  [2500,6000,12000].forEach(function(ms){ setTimeout(function(){ try{ window.pmPaintSeals(); }catch(e){} }, ms); });
+  try{ pmNetWatch(); }catch(e){}
   if(cfg.emulator){ au.connectAuthEmulator(auth,cfg.emulator.auth,{disableWarnings:true}); fs.connectFirestoreEmulator(db,cfg.emulator.fs[0],cfg.emulator.fs[1]);
     /* 17 Dec 2026: the photo path is tested against the emulator too, so a test upload never reaches
        the real bucket. Only a config that names an emulator host takes this branch. */
@@ -11999,6 +12002,12 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       var frag=document.createElement('div'); frag.innerHTML=html;
       var anchor=document.getElementById('co-all-links');
       while(frag.firstChild) grid.insertBefore(frag.firstChild, (anchor && anchor.parentNode===grid) ? anchor : null);
+      /* 28 Dec 2026: pmPaintSeals runs once, 2.5s after load, and the directory is inserted in chunks
+         after that - so every card added later kept its empty seal slot AND its "Claim this page" link.
+         A company that is already claimed and approved therefore still invited the public to claim it.
+         The painter is idempotent (data-painted), so calling it after each insert costs nothing and
+         closes the gap. */
+      try{ if(window.pmPaintSeals) window.pmPaintSeals(); }catch(e){}
     }
     function coAppend(n){
       if(!coAll || coAt>=coAll.length) return;
