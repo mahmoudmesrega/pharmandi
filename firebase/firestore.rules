@@ -317,11 +317,16 @@ service cloud.firestore {
         && !existsAfter(a);
     }
     function pendIncOk() {
+      /* 28 Dec 2026: every read of a document this batch may not have written is guarded. A rule that
+         reads a missing document raises an evaluation error instead of returning false, and the caller
+         sees an opaque permission error - the same shape that hid the admin-publish defect for a day.
+         A missing counter now fails the comparison, which is the plain denial it should be. */
       let p = adCapDoc();
       let before = exists(p) ? get(p).data.get('pending', 0) : 0;
       let cap = exists(p) ? get(p).data.get('cap', 20) : 20;
-      return getAfter(p).data.get('pending', 0) == before + 1
-        && getAfter(p).data.get('pending', 0) <= cap
+      return existsAfter(p)
+        && getAfter(p).data.get('pending', -1) == before + 1
+        && getAfter(p).data.get('pending', -1) <= cap
         && getAfter(p).data.get('cap', 20) == cap;
     }
     /* 27 Dec 2026, found by isolating the emulator's "evaluation error" on the admin publish: this read
@@ -381,8 +386,9 @@ service cloud.firestore {
     function claimDayOk(d) {
       let p = /databases/$(database)/documents/counters/$(('claimDay_' + request.auth.uid));
       let same = exists(p) && get(p).data.get('dayStart', d.dayStart) == d.dayStart;
-      return getAfter(p).data.keys().hasOnly(['count','dayStart'])
-        && getAfter(p).data.dayStart == d.dayStart
+      return existsAfter(p)
+        && getAfter(p).data.keys().hasOnly(['count','dayStart'])
+        && getAfter(p).data.get('dayStart', 0) == d.dayStart
         && counterDayOk(getAfter(p).data)
         && d.dayStart is timestamp
         && d.dayStart.toMillis() % 86400000 == 0
@@ -415,8 +421,9 @@ service cloud.firestore {
     function adDayOk(d) {
       let p = /databases/$(database)/documents/counters/$(('adDay_' + request.auth.uid));
       let same = exists(p) && get(p).data.get('dayStart', d.dayStart) == d.dayStart;
-      return getAfter(p).data.keys().hasOnly(['count','dayStart'])
-        && getAfter(p).data.dayStart == d.dayStart
+      return existsAfter(p)
+        && getAfter(p).data.keys().hasOnly(['count','dayStart'])
+        && getAfter(p).data.get('dayStart', 0) == d.dayStart
         && counterDayOk(getAfter(p).data)
         /* PH-42 (13 Dec 2026): the same alignment guard dayIncOk already carries. dayStart must be a
            real UTC midnight, so a window cannot be shifted by minutes to buy a second allowance. */
@@ -431,8 +438,11 @@ service cloud.firestore {
     // 60 s after the previous stamp.
     function gapOk(d) {
       let p = /databases/$(database)/documents/counters/$(('lastAd_' + request.auth.uid));
-      return getAfter(p).data.ts == request.time
-        && (!exists(p) || request.time >= get(p).data.ts + duration.value(60, 's'));
+      /* 28 Dec 2026: guarded like pendIncOk and adDayOk - a batch that does not write this stamp is
+         refused with a plain denial, not an evaluation error. */
+      return existsAfter(p)
+        && getAfter(p).data.get('ts', 0) == request.time
+        && (!exists(p) || request.time >= get(p).data.get('ts', 0) + duration.value(60, 's'));
     }
     // PHM-017 (9 Dec 2026): the per-ad counter is keyed by the ad's own id (adCounters/<adId>), so
     // it can only be created alongside that ad, in the same batch, by the account that owns it.

@@ -1102,3 +1102,20 @@ approving its own request (refused); the admin approving it (allowed); another c
 Two harness notes, both mine and not the rules: a document update has to carry an updateMask or the emulator
 replaces the document and the diff checks refuse it, and a field cannot be both written and transformed in
 the same update. Both were fixed in the script, not in the rules.
+
+## 28 Dec 2026 - the ad path: guards added, and one unexplained evaluation error
+
+`pendIncOk`, `adDayOk` and `gapOk` now guard every `getAfter()` with `existsAfter()` and read fields with
+defaults, so a batch that does not write one of the counters compares against a default instead of
+dereferencing a missing document. That is a clarity and denial-quality change; it does not alter who may post.
+
+It did NOT remove the emulator's evaluation error on the ad create path: a minimal marketplace ad that writes
+only the ad document still returns 403 with "evaluation error at L135" rather than a plain denial, after the
+guards. So the error comes from another clause in `okAd` or from a helper it calls, and it is not yet
+identified. What that means for the report:
+
+- the guards stay (they are the right shape and they make the counter proofs readable);
+- the claim "a batch missing a counter write is refused cleanly" is NOT yet proved, so it is not claimed;
+- the next step is a bisect of `okAd`'s clauses against the emulator: create the ad with each optional field
+  removed in turn and see which clause raises. That is a 20-minute job with the harness already in place,
+  and it is the first thing to do next window.
