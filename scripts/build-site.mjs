@@ -20,6 +20,7 @@ import { readdirSync as pmReaddir, readFileSync as pmRead } from 'node:fs';
 function writeCompanyIndex(root) {
   const dir = root + 'company-pages/records';
   const rows = [];
+  const dashboards = {};
   for (const f of pmReaddir(dir)) {
     if (!f.endsWith('.json')) continue;
     try {
@@ -27,11 +28,39 @@ function writeCompanyIndex(root) {
       const slug = String(r.slug || f.replace(/\.json$/, '')).trim();
       const name = String(r.name_en || r.name_ar || '').trim();
       if (slug && name) rows.push({ s: slug, n: name, d: String(r.website || r.site || '').trim() });
+      /* 28 Dec 2026, the dashboard's data-loss bug: the dashboard read only companyProfiles, which is empty
+         for every company that has never saved from it, so it opened with every field blank over a record
+         full of content - and a save from that form wrote the blanks over fields the company never saw.
+         The build now publishes the record's own page fields next to the page, so the dashboard can open
+         with what the company actually has and save only what the person changed. */
+      if (slug && r.page !== false) {
+        const c = r.contact || {};
+        const one = (a, b) => [String(a || '').trim(), String(b || '').trim()].filter(Boolean).join(', ');
+        dashboards[slug] = {
+          nameAr: String(r.name_ar || '').trim(),
+          nameEn: String(r.name_en || '').trim(),
+          oneLineAr: String(r.one_line_ar || '').trim(),
+          oneLineEn: String(r.one_line_en || '').trim(),
+          addressAr: String(c.address_ar || '').trim(),
+          addressEn: String(c.address_en || '').trim(),
+          site: String(c.site || '').trim(),
+          phone: Array.isArray(c.phone) ? c.phone.filter(Boolean) : [],
+          email: Array.isArray(c.email) ? c.email.filter(Boolean) : [],
+          founded: String(r.founded || '').trim(),
+          logo: String(r.logo || '').trim(),
+          claimed: r.claimed === true,
+          badge: String(r.badge || '').trim(),
+          city: one(r.city_ar, r.city_en),
+        };
+      }
     } catch (e) { /* a broken record must not stop the build */ }
   }
   rows.sort((a, b) => a.s.localeCompare(b.s));
   mkdirSync(root + 'dist/data', { recursive: true });
   writeFileSync(root + 'dist/data/companies-index.json', JSON.stringify(rows));
+  const coDir = root + 'dist/data/co';
+  mkdirSync(coDir, { recursive: true });
+  for (const slug of Object.keys(dashboards)) writeFileSync(coDir + '/' + slug + '.json', JSON.stringify(dashboards[slug]));
   return rows.length;
 }
 

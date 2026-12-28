@@ -432,8 +432,19 @@ header.top .lang-toggle{border-color:rgba(255,255,255,.5);background:transparent
 header.top .lang-toggle button{color:#d3d6f2}
 header.top .lang-toggle button.on{background:#fff;color:var(--teal-deep)}
 header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
+/* 27 Dec 2026, the audit's viewport matrix: on a phone in Arabic the bar ran off the screen. The
+   .wrap is a flex row and the topbar is a flex item, so its default min-width:auto made it as wide
+   as its widest row could be - 418px at a 360px viewport - and in RTL that overflow went left, with
+   the sign-in control at x=-86, outside the screen. The topbar now may shrink to the column, and the
+   search field inside it is a fluid 100% of that column instead of inheriting the overflow. */
+header.top .topbar{min-width:0}
+header.top .top-actions{min-width:0}
 @media (max-width:760px){header.top .topbar{flex-wrap:wrap}
-header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}}
+header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
+/* the language control is a 34px square on a phone, and its label used to spill out of that square and
+   sit on top of the wordmark. The site's own bar shows the globe alone at this size; so does this one. */
+header.top #lang-dd .comp-dd-btn .t-ar,header.top #lang-dd .comp-dd-btn .t-en{display:none}
+header.top #lang-dd .comp-dd-btn .arr{width:13px;height:13px}}
 header.top nav.main a.cur{background:#fff;color:var(--teal-deep)}
 header.top .comp-dd-btn{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
 header.top .comp-dd-menu button{color:var(--ink)}
@@ -492,6 +503,21 @@ header.top nav.main a{color:#44597a}
 header.top nav.main a:hover,header.top nav.main a.cur{color:#212263}
 header.top .top-actions{flex:0 0 auto;color:#0a1e3c}
 header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
+/* 27 Dec 2026: on a phone the bar carries a second row, the search field, and the bar was a fixed 56px
+   while that row sat below it - the pill floated over the page with no white band behind it, and the
+   text underneath showed around its corners. On phones the bar is now as tall as its own rows and the
+   page starts below it. Desktop is untouched: the search field is not in the bar there. */
+@media (max-width:760px){
+  header.top{height:auto}
+  header.top .wrap{height:auto;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  header.top .topbar{height:auto;min-height:56px;padding:0}
+  /* 27 Dec 2026: below 761px the sign-in control kept the old white-on-white treatment meant for the
+     teal bar, on a bar that is now white - so the control was in the viewport and invisible. The navy
+     pill the desktop bar uses applies here too. */
+  header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px}
+  body{padding-top:124px}
+  html{scroll-padding-top:124px}
+}
 @media (min-width:761px){
   header.top .topbar{display:contents}
   header.top .wordmark{order:1}
@@ -610,7 +636,7 @@ def hero(d):
 <div class="hero"><div class="wrap"><div class="{card_cls}">
   <div class="hero-txt">
     {logo_tile}
-    <h1>{T(d['name_ar'], d['name_en_short'])}{d.get('vchip','')}</h1>
+    <h1>{T(d['name_ar'], d['name_en_short'])}{d.get('vchip','')}{badge_slot(d.get('slug'))}</h1>
     {nm_line}
     <p class="lead">{T(d['lead_ar'], d['lead_en'])}</p>
     <div class="chips">{chips}</div>
@@ -627,14 +653,18 @@ def facts(d):
     items = "".join(f'<div class="fact"><div class="k">{T(k[0],k[1])}</div><div class="v">{T(v[0],v[1])}</div></div>' for k, v in d["facts"])
     line = '' if d.get('claimed') else (
         '<div class="claimline">'
-        + f'<span>{T("هل دي شركتك؟","Is this your company?")}</span>'
+        + f'<span>{T("هل هذه شركتك؟","Is this your company?")}</span>'
         + f'<a href="/?lang=ar#claim-{d["slug"]}">{T("استلم الصفحة وعدّلها","Claim this page and edit it")} {T("←","→")}</a>'
-        + f'<small>{T("الدخول بإيميل شغل، مش إيميل مجاني، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.","Sign in with a work email, not a free one; the claim is reviewed before any editing right opens.")}</small>'
+        + f'<small>{T("الدخول ببريد عمل، وليس بريدًا مجانيًا، ويُراجع الطلب قبل فتح أي حق تعديل.","Sign in with a work email, not a free one; the claim is reviewed before any editing right opens.")}</small>'
         + '</div>')
     return f'<div class="wrap"><div class="facts">{items}</div>{line}</div>'
 
 def about(d):
     paras = "".join(f'<p>{T(a, e)}</p>' for a, e in d["about"])
+    # AUD-02 (27 Dec 2026): 386 pages have no description at all, and the section drew an empty card under
+    # its heading. A page with nothing published says so in one line; no description is written by us.
+    if not paras:
+        paras = f'<p class="fine about-empty">{T("لا يوجد وصف منشور لهذه الشركة حتى الآن، ولا نكتب وصفًا من عندنا.","There is no published description for this company yet, and we do not write one ourselves.")}</p>'
     mini = "".join(f'<div class="mini"><span class="k">{T(k[0],k[1])}</span><span class="v">{T(v[0],v[1])}</span></div>' for k, v in d["mini"])
     return f"""
 <section class="blk"><div class="wrap">
@@ -728,14 +758,18 @@ def contact(d):
     # 21 Dec 2026: a roster-only page was telling the company "this page was built from the data your
     # company publishes on its own website" when the record came from a ministry or league roster and
     # the company may have no website at all. The line now says where the data really came from.
-    built_from = (T('الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.',
+    built_from = (T('هذه الصفحة مبنية على البيانات التي تنشرها شركتكم على موقعها الرسمي. استلموها في دقيقة، وعدّلوا ما تشاؤون.',
                     'This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.')
                   if d.get('site') else
-                  T('الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.',
+                  T('هذه الصفحة مبنية على قائمة رسمية منشورة، والاسم كما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل الخاصة بكم.',
                     'This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.'))
+    # AUD-01 (27 Dec 2026): 587 of the 1,002 pages carry no contact detail at all, and the section still
+    # showed its heading with nothing under it but the claim box - which reads as an empty page rather than
+    # an honest one. A page with nothing verified now says so in one line, and adds nothing it cannot source.
+    empty_note = "" if rows else f'<p class="fine contact-empty">{T("لا تتوفر لدينا بيانات تواصل مؤكدة لهذه الشركة حتى الآن. لا نضيف بيانات التواصل إلا من مصدر رسمي نتحقق منه.","We have no verified contact details for this company yet. Contact details are added only from a source we can verify.")}</p>'
     return f"""
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2>{T('بيانات التواصل','Contact details')}</h2></div>
+  <div class="sec-h"><h2>{T('بيانات التواصل','Contact details')}</h2>{empty_note}</div>
   <div class="{cls}">
     {kv}
     <div class="claimbox">
@@ -771,11 +805,11 @@ def footer(d):
 </div></footer>
 <dialog id="claimdlg"><div class="dlg">
   <h3>{T('استلم الصفحة','Claim this page')}</h3>
-  <p>{T('اكتب بريدك على دومين الشركة. هنبعت رسالة تأكيد، وبعدها الصفحة تبقى تحت إيدك.','Use your company email address. We send a confirmation, then the page is yours to edit.')}</p>
+  <p>{T('اكتب بريدك على نطاق الشركة. سنرسل رسالة تأكيد، وبعدها تصبح الصفحة تحت إدارتكم.','Use your company email address. We send a confirmation, then the page is yours to edit.')}</p>
   <label>{T('الاسم','Name')}</label><input type="text" data-ph-ar="اسمك" data-ph-en="Your name" />
   <label>{T('البريد الإلكتروني','Email')}</label><input type="email" data-ph-ar="{d['email_domain_hint']}" data-ph-en="{d['email_domain_hint']}" />
   <div class="row"><button class="btn claim" type="button" data-close>{T('إرسال طلب الاستلام','Send claim request')}</button><button class="btn ghost" type="button" data-close>{T('إلغاء','Cancel')}</button></div>
-  <div class="fine">{T('معاينة فقط: مفيش أي حاجة بتتبعت فعلاً من الصفحة دي.','Preview only: nothing is actually sent from this page.')}</div>
+  <div class="fine">{T('معاينة فقط: لا يُرسَل أي شيء فعليًا من هذه الصفحة.','Preview only: nothing is actually sent from this page.')}</div>
 </div></dialog>
 <script>
 (function(){{
@@ -909,8 +943,8 @@ def aside(d):
         dark = ' dark' if c['dark'] else ''
         cards += f'''<a class="sibcard" href="{c['href']}"><span class="lg{dark}"><img src="{c['logo']}" alt="" /></span><b>{c['ar']}</b><small>{c['en']}</small></a>'''
     return f'''<aside class="sib">
-  <h3>{T('شركات تانية','Other companies')}</h3>
-  <div class="sub2">{T('انتقل لصفحة شركة تانية من غير ما ترجع للقائمة','Jump to another company without going back to the list')}</div>
+  <h3>{T('شركات أخرى','Other companies')}</h3>
+  <div class="sub2">{T('انتقل إلى صفحة شركة أخرى دون الرجوع إلى القائمة','Jump to another company without going back to the list')}</div>
   <div class="sibgrid">{cards}</div>
   <a class="siball" href="companies.html">{T('كل الشركات ←','All companies →')}</a>
 </aside>'''
@@ -946,18 +980,126 @@ def _page_jsonld(d, url):
     return json.dumps(org, ensure_ascii=False)
 
 
+# 27 Dec 2026, AUD-17: the seal never reached a shipped page. The runtime reader lived in co_page.py, but
+# the site build renders through this file, and this file had no badge slot at all - so an approval wrote
+# companies/<slug>.badge and no page ever read it. The slot and the reader live here now, once, and
+# co_page.py uses these same two names rather than keeping a second copy that can drift.
+# 27 Dec 2026, AUD-17: the seal's own rules. Without them the badge slot rendered the SVG at its
+# intrinsic size - a black flower the height of the title - because the styles lived only in the other
+# template. Same values as that template, so the seal looks the same wherever it is drawn.
+BADGE_CSS = """/* 27 Dec 2026, AUD-17: the seal's own rules. Without them the badge slot rendered the SVG at its
+   intrinsic size - a black flower the height of the title - because the styles lived only in the other
+   template. Same values as that template, so the seal looks the same wherever it is drawn. */
+.pbadge{display:none}
+.pbadge.vseal{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:-3px;margin-inline-start:9px}
+.pbadge.vseal svg{width:22px;height:22px;display:block}
+.pbadge.vseal path:first-child{fill:currentColor}
+.pbadge.vseal .ck{fill:none;stroke:#231704;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pbadge.vseal.vb{color:#f2b705}
+.pbadge.vseal.vbl{color:#2c3190}
+"""
+
+
+def badge_slot(slug):
+    """The seal's place in the title. Empty for a record with no slug."""
+    if not slug:
+        return ''
+    return '<span class="pbadge" data-key="' + html.escape(str(slug), quote=True) + '"></span>'
+
+
+BADGE_JS = """<script>
+/* The seal reads the company's own public document - the same single field the directory card reads -
+   so the page and the card cannot disagree: yellow, or blue, or nothing. Read-only; nothing on this page
+   can write it. The answer is kept per tab for ten minutes so a page view does not cost a Firestore read
+   every time: 1,000 views a day from 500 tabs is 500 reads instead of 1,000, and a seal that is taken
+   away can linger in one open tab for at most ten minutes. */
+(function(){
+  var el=document.querySelector('.pbadge[data-key]'); if(!el) return;
+  var key=el.getAttribute('data-key'); if(!key) return;
+  var url='https://firestore.googleapis.com/v1/projects/pharmandi/databases/(default)/documents/companies/'
+        + encodeURIComponent(key) + '?key=AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
+  function paint(t){
+    if(t!=='blue' && t!=='yellow') return;
+    var ar=document.documentElement.lang==='ar';
+    var tip=(ar?'\u0634\u0631\u0643\u0629 \u0645\u0648\u062b\u0642\u0629':'Verified company')+' \u00b7 '
+          + (t==='yellow' ? (ar?'\u0634\u0627\u0631\u0629 \u0630\u0647\u0628\u064a\u0629':'Gold badge') : (ar?'\u0634\u0627\u0631\u0629 \u0632\u0631\u0642\u0627\u0621':'Blue badge'));
+    el.className='pbadge vseal '+(t==='yellow'?'vb':'vbl');
+    el.setAttribute('title',tip); el.setAttribute('aria-label',tip); el.setAttribute('role','img');
+    el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
+  }
+  /* 27 Dec 2026, AUD-17: the same read answers the other half of the finding. A page is a static file,
+     so its "Is this your company? Claim this page" line was drawn at build time and stayed there after
+     the claim was approved - the company was told to claim the page it already owned. The company's own
+     document says whether that has happened (approvedAt, or a seal), so the line goes when it has. */
+  function claimLine(claimed){
+    if(!claimed) return;
+    var a=document.querySelector('.claimline'); if(a) a.style.display='none';
+    var b=document.querySelector('.claimbox');
+    if(b){ b.style.display='none';
+      /* the box shares a two-column grid with the contact facts; with the box gone the facts take the
+         whole width instead of sitting in half a page. */
+      var g=b.parentElement; if(g) g.style.gridTemplateColumns='1fr'; }
+  }
+  /* 28 Dec 2026: a company that edits its own page from the dashboard was writing to companyProfiles and
+     the page never showed it - the page is a static file built from the record. The profile is public
+     (companyProfiles read is open), so the page reads it too and paints what the company saved over what
+     the build wrote. The contact details are not public, so they stay as built. */
+  function overlay(){
+    var u='https://firestore.googleapis.com/v1/projects/pharmandi/databases/(default)/documents/companyProfiles/'
+        + encodeURIComponent(key) + '?key=AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
+    fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d||!d.fields) return;
+      var f=d.fields, ar=document.documentElement.lang==='ar';
+      var pick=function(k){ return f[k]&&typeof f[k].stringValue==='string'?f[k].stringValue.trim():''; };
+      var name=ar?pick('nameAr'):pick('nameEn');
+      var one=ar?pick('oneLineAr'):pick('oneLineEn');
+      var h=document.querySelector('h1');
+      if(name&&h){ var seal=h.querySelector('.pbadge'); h.textContent=name; if(seal) h.appendChild(seal); }
+      var lead=document.querySelector('p.lead');
+      if(one&&lead) lead.textContent=one;
+      if(name){ var t=document.querySelector('title'); if(t) t.textContent=t.textContent; }
+    }).catch(function(){});
+  }
+  overlay();
+  var CACHE_KEY='pmseal:'+key, TTL=10*60*1000;
+  try{ var raw=sessionStorage.getItem(CACHE_KEY);
+    if(raw){ var c=JSON.parse(raw); if(c&&(Date.now()-c.t)<TTL){ paint(c.v); claimLine(c.c); return; } } }catch(e){}
+  try{
+    fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d || !d.fields) return;
+      var f=d.fields, b=f.badge && f.badge.stringValue;
+      if(b!=='blue' && b!=='yellow') b=(f.verified && f.verified.booleanValue)?'yellow':'';
+      var claimed=!!(f.approvedAt || (f.badge && f.badge.stringValue));
+      try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({v:b||'', c:claimed, t:Date.now()})); }catch(e){}
+      paint(b); claimLine(claimed);
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+"""
+
+
 def page(d, claimed=False):
     badge = ''
     if claimed:
         badge = ('<div class="claimbar">'
                  f'<div class="verified"><i>✓</i>{T("صفحة موثّقة — الشركة استلمتها","Verified page — claimed by the company")}</div>'
                  f'<a class="btn ghost editbtn" href="dashboard.html">{T("عدّل الصور من لوحة الشركة","Edit the photos from the company dashboard")} ↗</a>'
-                 '</div>'
-                 '<div class="auditline">'
-                 f'<span>{T("آخر تعديل: ١٥ ديسمبر ٢٠٢٦، ٨:٥٤ م","Last edit: 15 Dec 2026, 8:54 PM")} · <b dir="ltr">ahmed.samy@eipico.com.eg</b> {T("(حساب الشركة)","(company account)")}</span>'
-                 f'<a class="rb" href="dashboard.html">{T("سجل التعديلات","Edit history")}</a>'
-                 f'<button class="rb" type="button">{T("رجوع للإصدار السابق","Roll back")}</button>'
                  '</div>')
+        # 27 Dec 2026: this bar used to print an invented edit history under the claim bar - a made-up
+        # address (ahmed.samy@eipico.com.eg) and a made-up time. Invented data on a company page is the
+        # worst kind of wrong, so the line is drawn only when the record carries the real fields, and
+        # the two buttons go with it because they need the same record to mean anything.
+        if d.get('last_edit_at') or d.get('last_edit_by'):
+            who = str(d.get('last_edit_by') or '')
+            when = str(d.get('last_edit_at') or '')
+            badge += ('<div class="auditline">'
+                      f'<span>{T("آخر تعديل: ","Last edit: ")}{html.escape(when)}'
+                      + (f' · <b dir="ltr">{html.escape(who)}</b> {T("(حساب الشركة)","(company account)")}' if who else '')
+                      + '</span>'
+                      f'<a class="rb" href="dashboard.html">{T("سجل التعديلات","Edit history")}</a>'
+                      f'<button class="rb" type="button">{T("رجوع للإصدار السابق","Roll back")}</button>'
+                      '</div>')
     desc = _page_description(d)
     page_url = 'https://pharmandi.com/co/' + str(d.get('slug') or '') + '.html'
     return f"""<!doctype html>
@@ -983,7 +1125,7 @@ def page(d, claimed=False):
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">{_page_jsonld(d, page_url)}</script>
 {"" if SITE else '<meta name="robots" content="noindex,nofollow" />'}
-<style>{CSS}</style>
+<style>{CSS}{BADGE_CSS}</style>
 </head>
 <body class="ar">
 {SPRITE}
@@ -1005,7 +1147,7 @@ def page(d, claimed=False):
 </div>
 </div>
 {footer(d)}
-</body>
+{BADGE_JS}</body>
 </html>
 """
 
@@ -1269,7 +1411,7 @@ if __name__ == "__main__":   # the demo pages were the harness; importing this m
         title="إيبيكو — صفحة موثّقة (معاينة)",
         claimed=True,
         hero_img="img/eipico-mfg-hero.jpg",
-        hero_cap_ar="الصورة دي رفعتها الشركة بنفسها من لوحة التحكم، واستبدلت صورة الموقع القديمة.",
+        hero_cap_ar="هذه الصورة رفعتها الشركة بنفسها من لوحة التحكم، واستبدلت صورة الموقع القديمة.",
         hero_cap_en="This photo was uploaded by the company from its dashboard, replacing the earlier one.",
     )
     claimed['gallery'] = list(claimed['gallery'])
