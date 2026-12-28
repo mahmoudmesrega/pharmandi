@@ -4023,6 +4023,9 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
         <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
         <span data-i18n="google_btn">Continue with Google</span>
       </button>
+      <button class="btn ghost" id="google-slow" type="button" style="display:none;margin-top:10px;width:100%">
+        <span data-i18n="google_slow">Taking too long? Continue on a full page</span>
+      </button>
       <div class="or"><span data-i18n="or">or</span></div>
       <form id="email-form" method="dialog">
         <div id="su-name-row" style="display:none"><label for="su-name" data-i18n="full_name">Full name</label><input id="su-name" type="text" autocomplete="name" /></div>
@@ -4754,7 +4757,7 @@ var I18N = {
     r1:'Formulation development',r1s:'Tablets, capsules, syrups and sterile products, lab to pilot scale.',r2:'Bioequivalence studies',r2s:'Study design and accredited centres across Egypt and the region.',r3:'Scale-up & tech transfer',r3s:'Process validation batches and documentation for registration files.',
     news_h:'Pharma news',news_read:'Read the full article at',news_note:'The full article is on the publisher\'s website and opens in a new tab. Pharmandi shows only the headline, source and date.',news_img:'Image',news_noimg:'No preview image from the publisher',news_p:'Factories, medicines and markets across Egypt and the Arab world, updated daily.',sample:'Sample headline',
     foot_note:'Everything the pharma industry needs, in one place.',
-    signin_h:'Welcome to Pharmandi',signin_p:'Continue with Google, or use your email.',google_btn:'Continue with Google',or:'or',email:'Email',password:'Password',close:'Close',
+    signin_h:'Welcome to Pharmandi',signin_p:'Continue with Google, or use your email.',google_btn:'Continue with Google',google_slow:'Taking too long? Continue on a full page',or:'or',email:'Email',password:'Password',close:'Close',
     buy_p:'Buying goes through the manufacturer\u2019s official site. Here is exactly how it works:',buy1:'Open the official company page for this model.',buy2:'Request a quotation — model, quantity and delivery country.',buy3:'You receive a proforma invoice in USD with shipping and installation terms.',buy4:'Pay by bank transfer, then the machine is crated and shipped to your port.',buy_btn:'Open official site',
     apply_p:'',ap_name:'Full name',ap_msg:'Short cover note',ap_send:'Send application',
     welcome:'Welcome back — you are signed in.',sent:'Application sent to',ref:'Reference',
@@ -4814,7 +4817,7 @@ var I18N = {
     r1:'تطوير التركيبات',r1s:'أقراص وكبسولات وشراب ومنتجات معقمة، من المعمل إلى النطاق التجريبي.',r2:'دراسات التكافؤ الحيوي',r2s:'تصميم الدراسات ومراكز معتمدة في مصر والمنطقة.',r3:'التصعيد ونقل التكنولوجيا',r3s:'تشغيلات تحقق من العملية ومستندات ملفات التسجيل.',
     news_h:'أخبار الدواء',news_read:'اقرأ المقال كاملاً على',news_note:'المقال الكامل على موقع الناشر ويُفتح في تبويب جديد. تعرض فارماندي العنوان والمصدر والتاريخ فقط.',news_img:'الصورة',news_noimg:'لا توجد صورة معاينة من الناشر',news_p:'مصانع وأدوية وأسواق في مصر والوطن العربي، تُحدّث يومياً.',sample:'عنوان تجريبي',
     foot_note:'كل ما تحتاجه صناعة الأدوية في مكان واحد.',
-    signin_h:'أهلاً بك في فارماندي',signin_p:'بضغطة واحدة عبر جوجل، أو ببريدك الإلكتروني.',google_btn:'المتابعة بجوجل',or:'أو',email:'البريد الإلكتروني',password:'كلمة المرور',close:'إغلاق',
+    signin_h:'أهلاً بك في فارماندي',signin_p:'بضغطة واحدة عبر جوجل، أو ببريدك الإلكتروني.',google_btn:'المتابعة بجوجل',google_slow:'بتاخد وقت؟ اضغط هنا تكمّل على صفحة كاملة',or:'أو',email:'البريد الإلكتروني',password:'كلمة المرور',close:'إغلاق',
     buy_p:'الشراء يتم عبر الموقع الرسمي للشركة المصنّعة. الخطوات بالظبط:',buy1:'افتح صفحة الشركة الرسمية لهذا الموديل.',buy2:'اطلب عرض سعر — الموديل والكمية ودولة التسليم.',buy3:'يصلك عرض سعر (Proforma) بالدولار شامل الشحن وشروط التركيب.',buy4:'ادفع بتحويل بنكي، ثم تُعبّأ الماكينة وتُشحن إلى ميناء الوصول.',buy_btn:'افتح الموقع الرسمي',
     apply_p:'',ap_name:'الاسم بالكامل',ap_msg:'نبذة قصيرة',ap_send:'إرسال الطلب',
     welcome:'أهلاً بعودتك — تم تسجيل دخولك.',sent:'تم إرسال الطلب إلى',ref:'الرقم المرجعي',
@@ -9012,7 +9015,23 @@ function authMsg(k,ok){ var d=document.getElementById('signin-done'); d.style.di
 document.getElementById('auth-toggle').addEventListener('click',function(e){ e.preventDefault(); setAuthMode(authMode==='signup'?'signin':'signup'); });
 document.getElementById('auth-forgot').addEventListener('click',function(e){ e.preventDefault(); setAuthMode('forgot'); });
 document.getElementById('fg-back').addEventListener('click',function(e){ e.preventDefault(); setAuthMode('signin'); });
-document.getElementById('google-btn').addEventListener('click',function(){ if(BE){ BE.google().catch(function(e){ authMsg('auth_err',false); }); return; } authMsg('google_demo',false); });
+/* 29 Dec 2026, his words: a popup that opens and then hangs - the case seen on the live site, where the
+   Google window never came back - throws nothing, so nothing used to change on screen. After fifteen
+   seconds with the popup still open, the dialog offers the full-page route instead. The line appears
+   only while the popup is pending, and disappears the moment it settles. */
+document.getElementById('google-btn').addEventListener('click',function(){
+  if(!BE){ authMsg('google_demo',false); return; }
+  var slow=document.getElementById('google-slow');
+  if(slow) slow.style.display='none';
+  var t=setTimeout(function(){ if(slow) slow.style.display=''; },15000);
+  BE.google().then(function(){ clearTimeout(t); if(slow) slow.style.display='none'; })
+             .catch(function(e){ clearTimeout(t); if(slow) slow.style.display='none'; authMsg('auth_err',false); });
+});
+document.getElementById('google-slow').addEventListener('click',function(){
+  if(!BE||!BE.googleRedirect) return;
+  var b=this; b.disabled=true;
+  BE.googleRedirect().catch(function(){ b.disabled=false; });
+});
 /* 13 Dec 2026, the owner's request: sign-up asks company or individual first. The individual path
    is unchanged. The company path collects the company name, its website and its logo there and
    then, writes the company card unlisted so it waits for him, and puts the new company in front of
@@ -10744,6 +10763,8 @@ async function pmBootFB(){
     /* The return leg of that redirect. Nothing is signed in until this runs, so the profile step for a
        Google account that has none happens here as well. Safe on every load: with no pending redirect
        it resolves to null and touches nothing. */
+    /* The same hand-over, on demand: the dialog's own line calls this when the popup is still hanging. */
+    googleRedirect:async function(){ await au.signInWithRedirect(auth,new au.GoogleAuthProvider()); },
     googleReturn:async function(){
       var r=null;
       try{ r=await au.getRedirectResult(auth); }
