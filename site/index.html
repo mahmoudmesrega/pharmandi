@@ -2415,6 +2415,21 @@ html.hp-home .skip-link{position:absolute}
   .hp-cc-nav svg{display:block;width:9px;height:16px}
   .hp-cc-nav.off{opacity:.3;cursor:default}
   [dir="rtl"] .hp-cc-nav svg{transform:scaleX(-1)}
+
+  /* 29 Dec 2026, his approval on the picture at 00:40: the eight tiles become three wide cards across
+     the content measure, nothing peeking at the edge, the next three only when the arrow is pressed,
+     and the card a little shorter. Scoped to the wide layout so the phone grid is untouched. */
+  @media (min-width:1000px){
+    .hp-cards-row .hp-cards-in{max-width:1240px;margin:0 auto;padding:0;position:relative}
+    .hp-cards-row .hp-cards-in .hp-cards-scroll{display:flex;width:100%;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 0 16px;--cc-img:198px}
+    .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc{flex:0 0 calc((100% - 40px)/3);min-width:0;width:auto;border-radius:12px;border:1px solid #dfe6f3;box-shadow:0 1px 6px rgba(10,30,60,.05);scroll-snap-align:start}
+    .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc h3{font-size:17px;font-weight:800}
+    .hp-cards-row .hp-cards-in .hp-cards-scroll .hp-cc p{font-size:13.5px;line-height:1.5}
+    .hp-cards-row .hp-cards-in > .hp-cc-nav{display:flex}
+    .hp-cards-row .hp-cc-prev{inset-inline-start:-22px}
+    .hp-cards-row .hp-cc-next{inset-inline-end:-22px}
+    .hp-cards-row .hp-cc-nav.off{opacity:0;pointer-events:none}
+  }
 </style>
 <script data-keep>/* 25 Dec 2026, his word: the bar takes the whole page. The full-width white bar is the home page's
    header now, on every address, and the class goes on <html> before anything paints so the page never
@@ -12483,8 +12498,10 @@ function upd(){var p=pos(),m=max();
   var atStart=p<=1, atEnd=p>=m-1;
   prev.classList.toggle('off',atStart); next.classList.toggle('off',atEnd);
   prev.setAttribute('aria-disabled',atStart?'true':'false'); next.setAttribute('aria-disabled',atEnd?'true':'false');}
-function go(sign){var c=row.querySelector('.hp-cc'); var one=c?Math.round(c.getBoundingClientRect().width)+18:240;
-  row.scrollBy({left:one*(rtl()?-1:1)*sign,behavior:'smooth'});}
+function go(sign){
+  /* 29 Dec 2026, his approval: the arrow brings the next three, not the next one */
+  var page=Math.round(row.clientWidth)+20;
+  row.scrollBy({left:page*(rtl()?-1:1)*sign,behavior:'smooth'});}
 prev.addEventListener('click',function(){go(-1);});
 next.addEventListener('click',function(){go(1);});
 row.addEventListener('scroll',upd);window.addEventListener('resize',upd);setTimeout(upd,300);upd();})();</script>
