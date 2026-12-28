@@ -1119,3 +1119,18 @@ identified. What that means for the report:
 - the next step is a bisect of `okAd`'s clauses against the emulator: create the ad with each optional field
   removed in turn and see which clause raises. That is a 20-minute job with the harness already in place,
   and it is the first thing to do next window.
+
+### The ad-create evaluation error: what has been tried
+
+Attempts so far, all against the emulator with the committed rules:
+1. hand-assembled batch, counters as transforms - evaluation error at the ads create rule (L135);
+2. the same with `existsAfter()` guards on every `getAfter()` in pendIncOk, adDayOk and gapOk - the same error;
+3. a batch mirroring the page's own createAd write for write (ad, adCaps{pending+1, ad}, counters/adDay,
+   adCounters, counters/lastAd, audit row) - "Payload isn't valid" (400), which is the REST shape, not the rule;
+4. the same batch without updateMask/transform mixtures - back to the evaluation error at L135.
+
+So the raise survives every variation of the write shape, including one that writes all five documents the rule
+reads. That points at a clause inside `okAd` itself rather than at a missing document. Next: bisect okAd's
+clauses (create the ad with one optional field removed at a time, starting with `dayStart`, `images`, `logo`,
+`price`, `cur`, `cond`), and check `duration.value(24, 'h')` against the emulator's clock handling. Nothing in
+the rule has been changed to make a case pass.
