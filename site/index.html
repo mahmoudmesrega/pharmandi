@@ -8906,6 +8906,9 @@ function signOut(){ if(BE){ BE.signOut(); return; } uiSignOut(); }
 function uiSignOut(){
   if(typeof vfyBarPaint==='function') setTimeout(vfyBarPaint,0);
   ACCT=null; ownerMode=false; MYCO=null; try{ localStorage.removeItem('pm_session'); }catch(e){}
+  /* 28 Dec 2026: the admin control goes the moment the admin answer is no - a signed-out or ordinary
+     account's page must not carry it, not even hidden. */
+  try{ if(window.pmAdminStrip) window.pmAdminStrip(); }catch(e){}
   document.getElementById('acct-menu').classList.remove('open'); closeUserDrawer(); if(location.hash==='#owner') location.hash='#'; if(window.showView) showView();
   document.getElementById('avatar-chip').style.display='none'; document.getElementById('cart-btn').style.display='none';
   document.getElementById('owner-bell').style.display='none'; document.getElementById('signin-btn').style.display='';
@@ -9487,6 +9490,8 @@ function onBeAuth(u){
          drawn again the moment the admin is actually known. */
       if(typeof renderAdminInbox==='function'){ try{ renderAdminInbox(); }catch(e){} } }
     showView(); ownerCount();
+    /* 28 Dec 2026: the answer is known here and only here, so the control is drawn or removed now. */
+    try{ if(window.pmAdminArrows) window.pmAdminArrows(); }catch(e){}
     return beLoadAds();
   }).then(function(){ refreshAcct(); refreshCards(); if(window.updateBell) updateBell(); if(window.cvLoad) cvLoad(); try{ vfyRoute(); }catch(e){} if(typeof maybeAskKind==='function') maybeAskKind(); if(typeof updateJobGate==='function') updateJobGate(); }).catch(function(){});
 }
@@ -10414,7 +10419,11 @@ async function pmBootFB(){
            skipped the card - the attribute moved but the seal, the colour and the claim link did not. And
            a badge taken off painted nothing back. So: paint when the badge is new, clear when it is gone,
            and the claim link is hidden rather than removed, so it can come back when the badge does. */
-        document.querySelectorAll('.cocard[data-slug]').forEach(function(card){
+        /* 28 Dec 2026: a registered company's card stands in for its directory card (the directory card
+           is hidden), so the seal has to be painted on it too - a search for a badged company showed a
+           card with no seal at all. Same function, both kinds of card; the claim link only exists on the
+           directory card, so that half is a no-op on the registered one. */
+        document.querySelectorAll('.cocard[data-slug], .reg-card[data-slug]').forEach(function(card){
           var slug=card.getAttribute('data-slug'); var t=map[slug]||'';
           var slot=card.querySelector('.co-seal');
           if(slot){
@@ -10510,10 +10519,45 @@ async function pmBootFB(){
       });
     }catch(e){}
   }
+  /* 28 Dec 2026, his word: the menu would not dismiss. A click anywhere outside it closes it, Escape
+     closes it, and only one is ever open - opening a second card's menu closes the first. */
+  function pmCloseMenus(except){
+    try{
+      [].slice.call(document.querySelectorAll('.co-admin .co-menu[data-open="1"]')).forEach(function(m){
+        if(except && m===except) return;
+        m.setAttribute('data-open','0');
+        var w=m.parentNode, b=w&&w.querySelector('.co-arrow');
+        if(b) b.setAttribute('aria-expanded','0');
+      });
+    }catch(e){}
+  }
+  window.pmCloseMenus=pmCloseMenus;
+  if(!window.pmMenuDismiss){
+    window.pmMenuDismiss=true;
+    document.addEventListener('click', function(e){
+      try{ if(e.target && e.target.closest && e.target.closest('.co-admin')) return; }catch(_){}
+      pmCloseMenus();
+    }, true);
+    document.addEventListener('keydown', function(e){
+      if(e && (e.key==='Escape' || e.key==='Esc' || e.keyCode===27)) pmCloseMenus();
+    });
+  }
+  /* 28 Dec 2026, his report: an ordinary signed-in account saw the arrow. The element was added while an
+     admin session was live and nothing took it away when the session changed, so it outlived the admin
+     answer. It is now removed whenever the answer is not a definite yes - not hidden, removed - so a
+     non-admin's page never holds the control at all. */
+  function pmAdminStrip(){
+    try{
+      [].slice.call(document.querySelectorAll('.co-admin')).forEach(function(w){
+        if(w && w.parentNode) w.parentNode.removeChild(w);
+      });
+    }catch(e){}
+  }
+  window.pmAdminStrip=pmAdminStrip;
   window.pmAdminArrows=function(){
     try{
-      if(!isOwner()) return;
-      [].slice.call(document.querySelectorAll('.cocard[data-slug]')).forEach(function(card){
+      if(!isOwner()){ pmAdminStrip(); return; }
+      [].slice.call(document.querySelectorAll('.cocard[data-slug], .reg-card[data-slug]')).forEach(function(card){
         if(card.querySelector('.co-admin')) return;
         var slug=card.getAttribute('data-slug'); if(!slug) return;
         var wrap=document.createElement('div'); wrap.className='co-admin';
@@ -10523,6 +10567,8 @@ async function pmBootFB(){
         btn.addEventListener('click',function(e){
           e.preventDefault(); e.stopPropagation();
           var open=menu.getAttribute('data-open')==='1';
+          /* 28 Dec 2026, his word: one menu at a time - opening this one closes any other. */
+          pmCloseMenus(menu);
           if(!open) menu.innerHTML=pmMenuHtml(card);
           menu.setAttribute('data-open', open?'0':'1'); btn.setAttribute('aria-expanded', open?'0':'1');
         });
@@ -11839,10 +11885,34 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       var nm=String(c.name||'').trim().toLowerCase();
       var si=String(c.siteUrl||'').trim().toLowerCase();
       var el=(sl&&idx.slugs[sl])||(nm&&idx.names[nm])||(si&&idx.sites[si])||null;
-      if(el) hide.push(el);
+      /* 28 Dec 2026, the search defect: this card stands in for the directory card, so it has to carry
+         what that card carried - the link to the company's own page on this site, and the seal. Without
+         them a search for a registered company returned a card with a name on it and nothing to click. */
+      /* 28 Dec 2026, his word: there is one card, the directory card. A registered company is that card,
+         filled from its own record where the directory record leaves a field empty, with the claim link
+         taken off because it already holds the page - and it stays where the directory draws it, in the
+         directory's own grid, so it keeps that grid's styling and padding. Nothing is drawn for it in the
+         registered list, because there is nothing left to draw. */
+      if(el){ pmRegFill(el,c); return; }
       list.push(c);
     });
     return {list:list, hide:hide};
+  }
+  function pmRegFill(el, c){
+    try{
+      var nmA=el.querySelector('h3 a .nm.t-ar'), nmE=el.querySelector('h3 a .nm.t-en');
+      if(nmA && !nmA.textContent.trim()) nmA.textContent=String(c.name||'');
+      if(nmE && !nmE.textContent.trim()) nmE.textContent=String(c.name||'');
+      var place=[c.city,c.country].filter(Boolean).join(', ');
+      if(place){
+        var la=el.querySelector('.loc .t-ar'), lb=el.querySelector('.loc .t-en');
+        if(la && !la.textContent.trim()) la.textContent=place;
+        if(lb && !lb.textContent.trim()) lb.textContent=place;
+      }
+      var claim=el.querySelector('a.claim'); if(claim) claim.parentNode.removeChild(claim);
+      el.setAttribute('data-registered','1');
+      el.removeAttribute('hidden'); el.style.display='';
+    }catch(e){}
   }
   var pmRegHidden=[];
   function pmRegHide(els){
@@ -11883,6 +11953,9 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
       // A cache snapshot that is empty does not prove the directory is empty: the server may hold
       // cards this browser has not seen yet. Only the server's own answer may say "none".
       if(!list.length){ g.innerHTML='';
+        /* 28 Dec 2026: a registered company that has a directory card is shown there now, so an empty list
+           here means "nothing left to draw", not "no registered companies" - say nothing. */
+        if(empty && raw.length){ empty.style.display='none'; return; }
         if(empty){ if(regFromCache){ empty.style.display='none'; }
           else { empty.style.display='';
             // New copy (preview): registered companies exist but none of them is on a paid plan.
@@ -11896,13 +11969,16 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
         // this field yet, so an empty card renders exactly as before, name at the top, no shrink.
         var logo=(c.logoUrl&&!LOGOBAD[c.id])?String(c.logoUrl):'';
         var site=safeSite(c.siteUrl);
-        return '<div class="reg-cell"><article class="reg-card'+(admin?' adm':'')+(logo?' has-logo':'')+'" data-uid="'+esc2(c.id)+'">'+
+        var rslug=String(c.__slug||''), rhref=String(c.__href||'');
+        var rname=esc2(c.name||'Company');
+        var nmHtml=rhref?('<a class="reg-nmlink" href="'+esc2(rhref)+'">'+rname+'</a>'):rname;
+        return '<div class="reg-cell"><article class="reg-card'+(admin?' adm':'')+(logo?' has-logo':'')+'" data-uid="'+esc2(c.id)+'"'+(rslug?' data-slug="'+esc2(rslug)+'"':'')+'>'+
           (site?'<a class="reg-hit" href="'+esc2(site)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc2((c.name||'Company'))+' website"></a>':'')+
           (admin?'<button type="button" class="reg-arrow" data-menu="'+esc2(c.id)+'" aria-label="Company controls">&#9662;</button>':'')+
           // Owner 10 Dec 2026: the logo row is reserved on every card, empty or not, so every name
           // in a row starts on the same line. An empty slot is blank space, not a frame.
           '<div class="reg-logoslot">'+(logo?'<img class="reg-logo" src="'+esc2(logo)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+'</div>'+
-          '<h3><span class="reg-nm">'+esc2(c.name||'Company')+'</span>'+badge(c.plan)+'</h3>'+
+          '<h3><span class="reg-nm">'+nmHtml+'</span><span class="co-seal" data-seal=""></span>'+badge(c.plan)+'</h3>'+
           (sub?'<span class="reg-sub">'+esc2(sub)+'</span>':'')+(admin&&MENU===c.id?menuHtml(c):'')+'</article></div>';
       }).join('');
       g.querySelectorAll('.reg-logo').forEach(function(im){
