@@ -1040,6 +1040,27 @@ BADGE_JS = """<script>
          whole width instead of sitting in half a page. */
       var g=b.parentElement; if(g) g.style.gridTemplateColumns='1fr'; }
   }
+  /* 28 Dec 2026: a company that edits its own page from the dashboard was writing to companyProfiles and
+     the page never showed it - the page is a static file built from the record. The profile is public
+     (companyProfiles read is open), so the page reads it too and paints what the company saved over what
+     the build wrote. The contact details are not public, so they stay as built. */
+  function overlay(){
+    var u='https://firestore.googleapis.com/v1/projects/pharmandi/databases/(default)/documents/companyProfiles/'
+        + encodeURIComponent(key) + '?key=AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
+    fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d||!d.fields) return;
+      var f=d.fields, ar=document.documentElement.lang==='ar';
+      var pick=function(k){ return f[k]&&typeof f[k].stringValue==='string'?f[k].stringValue.trim():''; };
+      var name=ar?pick('nameAr'):pick('nameEn');
+      var one=ar?pick('oneLineAr'):pick('oneLineEn');
+      var h=document.querySelector('h1');
+      if(name&&h){ var seal=h.querySelector('.pbadge'); h.textContent=name; if(seal) h.appendChild(seal); }
+      var lead=document.querySelector('p.lead');
+      if(one&&lead) lead.textContent=one;
+      if(name){ var t=document.querySelector('title'); if(t) t.textContent=t.textContent; }
+    }).catch(function(){});
+  }
+  overlay();
   var CACHE_KEY='pmseal:'+key, TTL=10*60*1000;
   try{ var raw=sessionStorage.getItem(CACHE_KEY);
     if(raw){ var c=JSON.parse(raw); if(c&&(Date.now()-c.t)<TTL){ paint(c.v); claimLine(c.c); return; } } }catch(e){}
