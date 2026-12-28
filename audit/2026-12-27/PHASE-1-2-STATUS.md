@@ -1250,3 +1250,21 @@ The design, to be written and proved in one pass:
    counters already present; an ad past the daily cap refused by the cap, not by an evaluation error; a
    counter write naming none of the four documents refused; a non-owner refused; a suspended account refused;
    an owner posting under another company's name refused.
+
+### The probe, run against the rules as they stand (baseline, 28 Dec 11:40)
+
+`node firebase/ad-reads-probe.mjs` - 5 of 7 cases pass, and the two that fail are the defect:
+
+| case | today |
+| --- | --- |
+| a company-bound ad with the counters present | PASS (200) |
+| a second ad straight after it | **FAIL - 403, evaluation error** (this is NEW-14) |
+| a sixth ad of the day refused by the cap | **FAIL - 403, evaluation error** (the cap never gets to answer) |
+| a counter write naming none of the four documents | PASS (403) |
+| a non-owner posting | PASS (403) |
+| a suspended account | PASS (403) |
+| an owner posting under another company's name | PASS (403) |
+
+The last case is the one that matters for the fix: it passes today because the card read is still there, so it
+is the case that has to keep passing once the card read is gone. Case eight - both counter shapes accepted -
+cannot be written until the merged document exists; it goes in with the fix.
