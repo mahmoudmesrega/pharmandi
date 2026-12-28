@@ -1081,3 +1081,24 @@ matrix runs here without the CLI:
 
 The last two together are the "exactly once" proof: the counter moved by exactly one on the real delete, and
 the replay that would move it again is refused because the CV is already gone.
+
+## 28 Dec 2026 - Phase Two acceptance matrix (companyClaims, adCaps, capRequests)
+
+`node firebase/claims-acceptance-matrix.mjs` - same harness as the CV matrix: emulator jar with `--rules`,
+synthetic records, tokens minted in the page's shape. 19 cases, 19 pass against the committed rules.
+
+companyClaims: the claimant creates their own pending claim (allowed); a claim naming another account
+(refused); a claim created already approved (refused); the claimant approving their own claim (refused); the
+admin approving it (allowed); a stranger reading it (refused); the claimant reading their own (allowed); a
+stranger listing the queue (refused); the admin listing it (allowed).
+
+adCaps (AUD-08): an account reads its own caps (allowed); another account reading them (refused); an account
+resetting its own pending counter to zero (refused); an account raising its own cap (refused); the admin
+setting a cap (allowed).
+
+capRequests: a company asking in its own name (allowed); asking in another account's name (refused);
+approving its own request (refused); the admin approving it (allowed); another company reading it (refused).
+
+Two harness notes, both mine and not the rules: a document update has to carry an updateMask or the emulator
+replaces the document and the diff checks refuse it, and a field cannot be both written and transformed in
+the same update. Both were fixed in the script, not in the rules.
