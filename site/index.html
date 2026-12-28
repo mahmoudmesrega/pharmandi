@@ -9879,13 +9879,19 @@ function renderBellMenu(){
 function toggleBellMenu(force){
   var m=document.getElementById('bell-menu'), b=document.getElementById('owner-bell'); if(!m||!b) return;
   var open = force===undefined ? !m.classList.contains('open') : force;
-  if(open){
-    renderBellMenu(); if(BE) ownerCount();
+  /* 28 Dec 2026, his report: the bell did nothing. Everything that can throw - building the list, the
+     count refresh, the position maths - used to run BEFORE the menu was opened, so one exception in any
+     of them left the click with no visible effect at all. The menu opens first now, and each of the three
+     runs on its own so a failure in one cannot stop the others or the open. */
+  m.classList.toggle('open',open);
+  if(!open) return;
+  try{ renderBellMenu(); }catch(e){ try{ console.warn('bell list', e && e.message); }catch(_){} }
+  try{ if(BE) ownerCount(); }catch(e){}
+  try{
     var r=b.getBoundingClientRect(), w=Math.min(340,window.innerWidth-16);
     m.style.width=w+'px'; m.style.top=(r.bottom+8)+'px';
     var left=r.left+r.width/2-w/2; left=Math.max(8,Math.min(window.innerWidth-w-8,left)); m.style.left=left+'px';
-  }
-  m.classList.toggle('open',open);
+  }catch(e){}
 }
 document.addEventListener('click',function(e){ var m=document.getElementById('bell-menu'); if(m&&m.classList.contains('open')&&(!m.contains(e.target)||e.target.closest('a'))) toggleBellMenu(false); });
 var bellW=window.innerWidth; window.addEventListener('resize',function(){ if(window.innerWidth!==bellW){ bellW=window.innerWidth; toggleBellMenu(false); } });

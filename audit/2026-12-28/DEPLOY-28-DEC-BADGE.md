@@ -25,3 +25,22 @@ CI: DEPLOY_SKIP_CI_CHECK=1, reason in the commit message (the build-parity job c
 - arrow visible as admin live, one real press on the test company live;
 - a no-badge account refused a marketplace ad live, and still able to send a request;
 - release/live-source has not been moved to 4f69daf8.
+
+## Evening additions, all live
+- gh-pages 9a2f8e5: the deploy ships dist/data (co-cards.json and the 1,002 per-company files); without it
+  the directory's remaining 966 cards 404'd and the page showed "the rest of the directory could not be
+  loaded". Deploy script patched on the branch so it ships dist/data from now on (9ed44692).
+- gh-pages 23d607a / 6316c70: a registered company's card is the directory card itself - filled in place
+  from its own record, claim link off, seal painted on it - instead of a second, thinner card.
+- gh-pages 335e56e: the admin arrow is removed (not hidden) whenever the answer is not a definite yes; the
+  element outlived an admin session and an ordinary signed-in account saw it. Verified live with
+  pharmandi9+qa.user2@gmail.com: 0 arrows, 0 .co-admin elements.
+- gh-pages 6be0bae: the notification bell opens before it builds its list - one exception in the list, the
+  count refresh or the position maths used to leave the click with no visible effect. Proved live: empty
+  state opens, and with one synthetic pending listing injected in the console the menu opens with that item.
+
+## Still open at the end of 28 Dec
+- the bell's underlying exception is not named yet (needs an admin session with a real notification);
+- Production/Marketplace/Quality/Supplies layout preview, no deploy without his look;
+- the no-photo count on the Production page (needs a query against production ads);
+- release/live-source has not been moved to tonight's source commits.
