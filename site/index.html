@@ -7925,7 +7925,14 @@ function apiGateState(){
   if(typeof ACCT==='undefined' || !ACCT) return 'anon';
   var a=myAcct();
   if(a.suspended===true) return 'noseal';
-  return (a.verified===true && hasGoldSeal()) ? 'ok' : 'noseal';
+  /* 28 Dec 2026, his brief (section B): the page must not decide something the rules do not. The apiData
+     read in firestore.rules is isAdmin() || (signedIn() && notSuspended() && goldSealed()) - the seal
+     alone, no email-verification test - so the records are reachable by a sealed account whatever this
+     function says. Requiring verified here did not protect the data; it only made the section read as
+     closed to a company that holds the seal. Hiding a control is not authorization. Email verification
+     is therefore not part of the API entitlement; if he wants it to be, that is a rules change he
+     approves, not a page condition. */
+  return hasGoldSeal() ? 'ok' : 'noseal';
 }
 function cvViewer(){
   var a=myAcct();
