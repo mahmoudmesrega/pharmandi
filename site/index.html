@@ -10933,11 +10933,23 @@ async function pmBootFB(){
          When the page asks for it, the trail row carries the three things the bell shows: the status the
          CV had, the qualification it was filed under, and the address of the account that removed it. */
       if(opts&&opts.note) was=[was||'—', qual||'—', String(opts.note||'')].join(' · ');
+      /* 28 Dec 2026, AUD-10 (section E): the delete is one atomic batch, so a counter write the rules refuse
+         refuses the whole delete and the person's CV stays on their account. The rules accept a decrement
+         only against an existing counter document (cv_stats/{qual}.n - 1, proven by cvStatDecOk), and the
+         public counters are already known to be wrong - the live totals count six CVs that do not exist.
+         So the counter is read first and moved only when it holds something to move: a drifted or missing
+         counter can then never block a person from removing their own CV, and a delete never drives a
+         public count below zero. The CV and its private half are always deleted. */
+      var counted=false;
+      if(qual){ try{ var cs=await fs.getDoc(fs.doc(db,'cv_stats',qual)); counted=!!(cs.exists() && (Number((cs.data()||{}).n)||0)>0); }catch(e){ counted=false; } }
       var b=fs.writeBatch(db); b.delete(fs.doc(db,'cvs',id)); b.delete(fs.doc(db,'cvs_private',id));
-      if(qual) b.set(fs.doc(db,'cv_stats',qual),{n:fs.increment(-1)},{merge:true});
-      if(qual) b.set(fs.doc(db,'cv_stats_private',qual),{via:String(id)},{merge:true});
+      if(qual && counted){
+        b.set(fs.doc(db,'cv_stats',qual),{n:fs.increment(-1)},{merge:true});
+        b.set(fs.doc(db,'cv_stats_private',qual),{via:String(id)},{merge:true});
+      }
       if(audit) BE.auditAppend(b,'cv.delete',id,was,'deleted');
-      await b.commit(); },
+      await b.commit();
+      if(qual && !counted) pmWarn('the CV was removed and the public counter was not moved (counter missing or already at zero)',{qual:qual}); },
     listMine:async function(col,field,uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,col),fs.where(field,'==',uid)))); },
     /* 13 Dec 2026, his rule: a company edits the words on its own ad instead of deleting it and
        posting again. The rules accept only these fields and only from the ad's owner. */
