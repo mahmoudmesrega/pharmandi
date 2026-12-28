@@ -30,9 +30,6 @@
      page waited for the router while the home page painted. The hash is mapped to its view here, the same
      way the router maps it, so the first paint is the claim page. */
   if(/^claim-/.test(view)) view='claimpage';
-  /* 28 Dec 2026, his finding: the confirmation link opened the homepage, because a link carries the
-     token in the query and no hash. A confirmation link is the claim page. */
-  if(/[?&]confirm=[0-9a-f]{24,64}/i.test(location.search||'')) view='claimpage';
   if(view==='home'||view==='top'||view===''){ h.className=(h.className?h.className+' ':'')+'hp-home'; }
   /* 26 Dec 2026, his voice note: clicking through to a section opened the home page first and then
      the page he asked for. Every view lives in one document, so the browser painted the top of it -
@@ -2986,7 +2983,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           <div class="fld"><label for="cp-name"><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label><input id="cp-name" type="text" autocomplete="name" /></div>
           <div class="fld"><label for="cp-role"><span class="t-ar">وظيفتك في الشركة</span><span class="t-en">Your role at the company</span></label><input id="cp-role" type="text" /></div>
           <div class="fld"><label for="cp-mail"><span class="t-ar">بريد العمل</span><span class="t-en">Work email</span></label><input id="cp-mail" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
-            <p class="mini" id="cp-mail-note"><span class="t-ar">يُرسَل إلى بريد العمل رابط تأكيد، ولا يمكن اعتماد الطلب قبل تأكيده. ولا يُشترط أن يكون البريد على نطاق الشركة نفسه.</span><span class="t-en">A confirmation link is sent to your work address, and the claim cannot be approved before it is confirmed. It does not have to be on the company's own domain.</span></p>
+            <p class="mini" id="cp-mail-note"><span class="t-ar">بريد العمل يُسجَّل للمراجعة وللتواصل معك، ولا نرسل إليه رابط تأكيد ولا نعتبره مؤكدًا.</span><span class="t-en">Your work address is recorded for review and for reaching you. No confirmation link is sent to it, and it is not treated as confirmed.</span></p>
           </div>
           <p class="mini" id="cp-who"><span class="t-ar">سجّل الدخول بجوجل لتُرسل الطلب.</span><span class="t-en">Sign in with Google to send the claim.</span></p>
           <p id="cp-need"></p>
@@ -3021,21 +3018,6 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
         </div>
       </div>
     </div>
-    <!-- 28 Dec 2026, his instruction: the link in the confirmation email lands on a page that says
-         plainly what was confirmed, for which company, and what happens next. -->
-    <div class="cp-card cp-step" id="cp-confirm" hidden>
-      <div class="hd"><span class="n">✓</span><span class="t-en" id="cp-cf-h-en">Company email confirmed</span><span class="t-ar" id="cp-cf-h-ar">تم تأكيد بريد الشركة</span></div>
-      <div class="cp-body">
-        <div>
-          <div class="done-ic">✓</div>
-          <p style="margin:0 0 6px;font-size:13px;color:var(--ink-3,#6b7280);letter-spacing:.02em"><span class="t-en">Company</span><span class="t-ar">الشركة</span></p>
-          <p style="margin:0 0 14px;font-size:17px;font-weight:700;color:var(--ink)" id="cp-cf-co">—</p>
-          <p style="margin:0 0 6px;font-size:13px;color:var(--ink-3,#6b7280);letter-spacing:.02em"><span class="t-en">Confirmed address</span><span class="t-ar">البريد المؤكد</span></p>
-          <p style="margin:0 0 16px;font-size:15px;font-weight:600;color:var(--ink)" id="cp-cf-mail">—</p>
-          <p style="margin:0;font-size:14px;color:var(--ink-2);line-height:1.95" id="cp-cf-next"></p>
-        </div>
-      </div>
-    </div>
     <div class="cp-card cp-step" id="cp-s3" hidden>
       <div class="hd"><span class="n">2</span><span class="t-ar">طلبك وصل</span><span class="t-en">Your claim was received</span></div>
       <div class="cp-body">
@@ -3058,7 +3040,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
    </div>
   </section>
 
-  <script src="/js/p4.js?v=3b3f9aaf1c" defer></script>
+  <script src="/js/p4.js?v=d2c1d430bc" defer></script>
 
   <section id="jobs" data-view="jobs">
     <div class="wrap">
@@ -3671,10 +3653,10 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
 <script src="/js/p7.js?v=25d6efc491" defer></script>
 <script src="/js/p8.js?v=814c835bec" defer></script>
 <script src="/js/p9.js?v=d751776e9a" defer></script>
-<script src="/js/p10.js?v=e2b8172ea5" defer></script>
-<script src="/js/p11.js?v=dc1ecbd17f" defer></script>
+<script src="/js/p10.js?v=6cccbba306" defer></script>
+<script src="/js/p11.js?v=4eec4e9d00" defer></script>
 <script id="pm-fb-config">window.PM_FB_CONFIG=window.PM_FB_CONFIG||{config:{apiKey:'AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8',authDomain:'pharmandi.firebaseapp.com',projectId:'pharmandi',storageBucket:'pharmandi.firebasestorage.app',messagingSenderId:'375769849911',appId:'1:375769849911:web:0da01b6d391659d022dfb2'}};</script>
-<script type="module" src="/js/p12.js?v=4be1195529"></script>
+<script type="module" src="/js/p12.js?v=a51acd9261"></script>
 <script src="/js/p13.js?v=e8f6f38746" defer></script>
 <script>document.getElementById('cv-sq-upload').addEventListener('click',function(e){ e.preventDefault(); cvEntry(); });</script>
 <script src="/js/p14.js?v=b8a3eaefec" defer></script>
