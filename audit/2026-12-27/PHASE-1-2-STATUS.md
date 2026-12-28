@@ -1161,3 +1161,28 @@ Two defects found while running it:
 
 The live ruleset is saved verbatim at audit/2026-12-28/live-rules-f66041d5-4ba9-4f7b-a1a9-79a5eca3f561.rules
 (1,203 lines) and the two profile-write cases were run against that file, not against the branch.
+
+## 28 Dec 2026 - rendering the branch's company page (how, so it repeats)
+
+This box has Chrome at /usr/bin/google-chrome; playwright is what went missing, not the browser. A branch
+render is:
+
+    python3 -m http.server 8125 --bind 127.0.0.1 --directory dist &
+    google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
+      --window-size=1280,900 --virtual-time-budget=9000 \
+      --screenshot=/downloads/preview-co-page-edit-en.png \
+      'http://127.0.0.1:8125/co/masragawy-test.html?lang=en'
+
+`--virtual-time-budget` matters: the seal and the company's saved line are painted by the page's own script
+after it loads, so a screenshot taken too early shows the built page without them.
+
+What the render shows, and why it differs from live: the branch page paints the yellow seal beside the name
+from companies/{slug}.badge, hides the claim box when companies/{slug} carries approvedAt or a badge, and
+paints the company's own saved name and one-line from companyProfiles/{slug}. Live has none of that because
+the deployed build is the 26 Dec one.
+
+Not yet done: the dashboard reload proof (open the dashboard as the company, change one line, save, reload,
+show the other fields intact). It needs a signed-in session in a browser that can reach this machine, and the
+only signed-in browser available is the cloud one, which cannot reach a local server. Options: sign in inside
+this box's headless Chrome with the vault credentials (a user-data-dir and the same vault fill through CDP),
+or prove it on a preview URL once he allows one.
