@@ -7,7 +7,8 @@ import { createHash } from 'node:crypto';
 // file people read and review. What ships is the same code with the inline scripts minified:
 // 820,159 -> 711,296 bytes raw, 245,636 -> 215,137 gzipped, so every visitor downloads 30 KB less.
 // Only the built copy is touched, so a change can never be made in dist/ and lost.
-import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { minify } from 'terser';
@@ -77,17 +78,61 @@ const stage = async (name, fn) => {
   return out;
 };
 
+/* 28 Dec 2026: the copy stage was the whole cost of the build on a slow filesystem - deleting the previous
+   dist/ took 34 s on a 2,000-file tree and 100 s once it held the 1,002 company pages, against 5 s to copy
+   site/ itself. So the default is now incremental: copy over the dist/ that is there, leave unchanged files
+   alone (same size and mtime, both preserved on copy), and prune only files this stage copied last time and
+   that no longer exist in site/. Generated trees (co/, data/, js/, sitemap) are never touched by the prune,
+   because they are not in the manifest. --clean keeps the old behaviour for CI: build from nothing. */
+const MANIFEST = root + '.build-copy-manifest.json';
+function walkFiles(dir, base) {
+  const out = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const rel = base ? base + '/' + e.name : e.name;
+    if (e.isDirectory()) out.push(...walkFiles(dir + '/' + e.name, rel));
+    else out.push(rel);
+  }
+  return out;
+}
 await stage('copy', () => {
-  rmSync(root + 'dist', { recursive: true, force: true });
-  mkdirSync(root + 'dist');
-  cpSync(root + 'site', root + 'dist', { recursive: true });
+  const clean = argv.includes('--clean') || !existsSync(root + 'dist/index.html');
+  const files = walkFiles(root + 'site', '');
+  if (clean) {
+    rmSync(root + 'dist', { recursive: true, force: true });
+    mkdirSync(root + 'dist');
+  }
+  let copied = 0;
+  let kept = 0;
+  for (const rel of files) {
+    const src = root + 'site/' + rel;
+    const dst = root + 'dist/' + rel;
+    if (!clean && existsSync(dst)) {
+      const a = statSync(src);
+      const b = statSync(dst);
+      if (a.size === b.size && Math.abs(a.mtimeMs - b.mtimeMs) < 2000) { kept++; continue; }
+    }
+    mkdirSync(dirname(dst), { recursive: true });
+    cpSync(src, dst, { preserveTimestamps: true });
+    copied++;
+  }
+  let pruned = 0;
+  const prev = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : [];
+  const now = new Set(files);
+  for (const rel of prev) {
+    if (now.has(rel)) continue;
+    rmSync(root + 'dist/' + rel, { force: true });
+    pruned++;
+  }
+  writeFileSync(MANIFEST, JSON.stringify(files));
   /* 26 Dec 2026, his decision: the working preview page does not ship. The source file stays where it is
      in site/, and only the built copy is dropped, so nothing of his is deleted - the deployed tree simply
      does not carry it. Checked before removing: no page, script or build step links to it. */
   rmSync(root + 'dist/preview.html', { force: true });
   rmSync(root + 'dist/preview', { recursive: true, force: true });
   cpSync(root + 'public/CNAME', root + 'dist/CNAME');
+  console.log('copy: ' + (clean ? 'clean' : 'incremental') + ', ' + copied + ' copied, ' + kept + ' unchanged, ' + pruned + ' pruned');
 });
+
 if (run('cards') && !existsSync(root + 'dist/index.html')) {
   console.error('dist/index.html is not there - run the copy stage first, or run the build without --stage');
   process.exit(2);
