@@ -1048,8 +1048,10 @@ service cloud.firestore {
         && request.resource.data.status == 'pending'
         && request.resource.data.reviewedBy == ''
         && request.resource.data.reviewNote == ''
-        && request.resource.data.keys().hasOnly(['slug','companyName','uid','googleEmail','workEmail','workEmailDomain','confirmToken','name','role','status','createdAt','updatedAt','reviewedAt','reviewedBy','reviewNote'])
+        && request.resource.data.keys().hasOnly(['slug','companyName','uid','googleEmail','workEmail','workEmailDomain','companyDomain','domainMatch','confirmToken','name','role','status','createdAt','updatedAt','reviewedAt','reviewedBy','reviewNote'])
         && request.resource.data.confirmToken is string && request.resource.data.confirmToken.size() >= 24 && request.resource.data.confirmToken.size() <= 64
+        && request.resource.data.companyDomain is string && request.resource.data.companyDomain.size() <= 120
+        && request.resource.data.domainMatch is bool
         && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
         && request.resource.data.companyName is string && request.resource.data.companyName.size() <= 160
         && request.resource.data.googleEmail is string && request.resource.data.googleEmail.size() <= 160
@@ -1062,11 +1064,18 @@ service cloud.firestore {
       /* 28 Dec 2026, his instruction: an approval needs the work address confirmed. The confirmation
          record is named on the claim and the rules check it here as well as the panel does, so a client
          that skipped the panel's check is still refused. A rejection never needs a confirmation. */
+      /* 28 Dec 2026, his rules: an approval needs the confirmed work address, and where that address
+         is not on the company's own domain it also needs a recorded reason. A claim written before
+         these fields existed reads domainMatch as true, so it is judged the old way. */
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','reviewedBy','reviewNote','updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','reviewedBy','reviewNote','updatedAt','domainOverride'])
         && request.resource.data.status in ['approved','rejected']
         && (request.resource.data.status == 'rejected'
-            || get(/databases/$(database)/documents/claimConfirmations/$(resource.data.confirmToken)).data.confirmedAt != null);
+            || (get(/databases/$(database)/documents/claimConfirmations/$(resource.data.confirmToken)).data.confirmedAt != null
+                && (resource.data.get('domainMatch', true) == true
+                    || (request.resource.data.get('domainOverride', false) == true
+                        && request.resource.data.reviewNote is string
+                        && request.resource.data.reviewNote.size() >= 8))));
       allow delete: if isAdmin();
     }
     /* 28 Dec 2026, his instruction: the confirmation record the mailed link turns on. Its id is the

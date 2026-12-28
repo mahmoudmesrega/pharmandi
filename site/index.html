@@ -3483,6 +3483,39 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     var slug='', coName='', signedEmail='', knownSlug=false;
 
     function domainOf(a){ return String(a||'').split('@')[1]||''; }
+    /* 28 Dec 2026, his rule: the work address must be on the company's own domain as the directory
+       holds it, and an address on another domain is not accepted by itself. Where the directory holds
+       no website for the company, any work address that is not a free mailbox is accepted. */
+    function companySite(){
+      try{
+        var el=document.querySelector('.cocard[data-slug="'+slug+'"], .reg-card[data-slug="'+slug+'"], [data-slug="'+slug+'"]');
+        if(el){ var v=el.getAttribute('data-cosite')||el.getAttribute('data-site')||''; if(v) return v; }
+        var a=document.querySelector('.claim[data-claim="'+slug+'"]');
+        if(a){ var card=a.closest('.cocard,[data-slug]'); if(card){ var w=card.getAttribute('data-cosite')||''; if(w) return w; } }
+      }catch(e){}
+      return '';
+    }
+    function hostOf(v){
+      try{ var t=String(v||'').trim(); if(!t) return ''; if(!/^https?:\/\//i.test(t)) t='https://'+t; return new URL(t).hostname.toLowerCase().replace(/^www\./,''); }catch(e){ return ''; }
+    }
+    /* 28 Dec 2026: a visitor who lands on a claim link directly has no directory cards on the page, so
+       the site has to come from the published index as well. Without that fallback the domain rule
+       silently fell back to "we hold no website", which is not the same thing. */
+    function domainMatchOf(work){
+      var wd=domainOf(String(work||'').toLowerCase());
+      function judge(site){
+        var host=hostOf(site);
+        if(!host) return {companyDomain:'',match:true};
+        var ok=(wd===host)||(wd.slice(-(host.length+1))==='.'+host);
+        return {companyDomain:host,match:ok};
+      }
+      var site=companySite();
+      if(site) return Promise.resolve(judge(site));
+      return fetch('/data/companies-index.json',{credentials:'omit'}).then(function(r){ return r.json(); }).then(function(rows){
+        var hit=(rows||[]).filter(function(x){ return String(x.s)===String(slug); })[0];
+        return judge(hit&&hit.d?hit.d:'');
+      }).catch(function(){ return judge(''); });
+    }
     var owned=false;
     function step(n){
       ['cp-s1','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!=='cp-s'+n); });
@@ -3562,10 +3595,13 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       var q='';
       try{ q=(new URLSearchParams(location.search).get('claim')||'').trim(); }catch(e){}
       if(q) return q;
+      /* 28 Dec 2026: the address in the link is the explicit request, so it wins over a draft left by an
+         earlier claim. The draft only fills the form for the same company. */
+      var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/);
+      if(m&&m[1]) return m[1];
       var d=draftRead();
       if(d&&d.slug) return String(d.slug);
-      var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/);
-      return m?m[1]:'';
+      return '';
     }
     function openClaim(){
       slug=resolveSlug();
@@ -3573,7 +3609,8 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       /* the company may be on the page, in the published index, or nowhere: resolve before drawing */
       var card=document.querySelector('.claim[data-claim="'+slug.replace(/"/g,'')+'"]');
       if(card){ coName=card.getAttribute('data-co')||''; knownSlug=true; }
-      paint(); draftApply(draftRead()); gate(); owned=false; checkOwner();
+      var dft=draftRead();
+      paint(); draftApply(dft&&String(dft.slug)===String(slug)?dft:null); gate(); owned=false; checkOwner();
       if(!knownSlug){
         /* 27 Dec 2026, found on the live preview: the directory cards can be drawn after this runs, so a
            cold load could resolve nothing even though the company is right there. It waits a moment for
@@ -3680,7 +3717,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
         guard=setTimeout(function(){ back(T2('The server did not answer. Try again in a moment.','السيرفر ما ردّش. جرّب تاني بعد لحظة.'),'bad'); },25000);
         try{
           if(!window.BE||!BE.claimSubmit){ throw Object.assign(new Error('backend-not-ready'),{code:'backend-not-ready'}); }
-          BE.claimSubmit({slug:slug,companyName:coName,name:name,role:role,workEmail:work}).then(function(r){
+          domainMatchOf(work).then(function(dm){ return BE.claimSubmit({slug:slug,companyName:coName,name:name,role:role,workEmail:work,companyDomain:dm.companyDomain,domainMatch:dm.match}); }).then(function(r){
             if(done) return; done=true; if(guard) clearTimeout(guard); b.disabled=false;
             setMsg('cp-s1-msg','');
             if(r&&r.mailSent){ showStatus('unconfirmed'); }
@@ -9845,6 +9882,8 @@ function renderAdminInbox(){
           + '<p class="claim-fact"><span class="lbl">'+L1('إيميل جوجل','Google address')+'</span><b dir="ltr">'+esc(String(c.googleEmail||'').toLowerCase()||'-')+'</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('إيميل العمل','Work address')+'</span><b dir="ltr">'+esc(String(c.workEmail||'').toLowerCase()||'-')+'</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('دومين العمل','Work domain')+'</span><b dir="ltr">'+esc(String(c.workEmailDomain||'')||'-')+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('نطاق الشركة','Company domain')+'</span><b dir="ltr">'+esc(String(c.companyDomain||'-'))+'</b></p>'
+          + '<p class="claim-fact"><span class="lbl">'+L1('مطابقة النطاق','Domain match')+'</span><b>'+(c.domainMatch===false?L1('لا','No'):L1('نعم','Yes'))+'</b></p>'
           + '<p class="claim-fact"><span class="lbl">'+L1('وقت الطلب','Requested')+'</span><b>'+esc(fd(c.createdAt))+'</b></p>'
           + '<div class="claim-end">'
           + '<button class="btn small" data-claim-approve="'+id+'">'+L1('اعتماد','Approve')+'</button>'
@@ -9880,6 +9919,25 @@ function renderAdminInbox(){
             var ce=row.querySelector('.claim-end'); if(ce) ce.appendChild(why); else row.appendChild(why);
           }
         }).catch(function(){});
+        if(c.domainMatch===false){
+          var rowd=cl.querySelector('[data-claimrow="'+String(c.id)+'"]');
+          var apd=rowd?rowd.querySelector('[data-claim-approve]'):null;
+          if(apd){
+            apd.disabled=true; apd.setAttribute('aria-disabled','true');
+            apd.setAttribute('title',pick(0,'Refused: the work address is not on the company domain.','مرفوض: بريد العمل ليس على نطاق الشركة.'));
+            apd.style.cssText='background:#eceff4;border:1px solid #d8dde7;color:#98a1b1;cursor:not-allowed;box-shadow:none';
+          }
+          if(rowd&&!rowd.querySelector('[data-override-box]')){
+            var box=document.createElement('div');
+            box.setAttribute('data-override-box','1');
+            box.style.cssText='margin:10px 0 0';
+            box.innerHTML='<p style="margin:0 0 6px;font-size:12.5px;color:#b3261e;font-weight:600">'+pick(0,'Refused until you approve with a recorded reason','مرفوض حتى تعتمد بسبب مسجَّل')+'</p>'
+              + '<input type="text" data-override-reason maxlength="300" style="width:100%;max-width:420px;padding:8px 10px;border:1px solid #d8dde7;border-radius:8px;font-size:13px" placeholder="'+pick(0,'Why this address is acceptable','لماذا هذا العنوان مقبول')+'" />'
+              + '<div style="margin-top:8px"><button type="button" class="btn small" data-claim-override="'+esc(String(c.id))+'">'+pick(0,'Approve with this reason','اعتمد بهذا السبب')+'</button></div>';
+            var ce=rowd.querySelector('.claim-end');
+            if(ce) ce.parentNode.insertBefore(box,ce.nextSibling); else rowd.appendChild(box);
+          }
+        }
         BE.companyOwner(c.slug).then(function(holder){
           if(!holder || holder===String(c.uid||'')) return;
           var row=cl.querySelector('[data-claimrow="'+String(c.id)+'"]'); if(!row) return;
@@ -9916,6 +9974,26 @@ document.addEventListener('click',function(e){
         return;
       }
       pmSayErr('approving a claim',err,'الاعتماد ما تمّش. الطلب لسه قيد الانتظار.','The approval did not go through. The claim is still waiting.');
+    });
+    return;
+  }
+  /* 28 Dec 2026, his rule: the admin can approve a claim whose address is not on the company domain,
+     and only with the reason recorded on the claim. */
+  var ov=e.target.closest&&e.target.closest('[data-claim-override]');
+  if(ov&&ownerMode){
+    var oid=ov.getAttribute('data-claim-override');
+    var row=ov.closest('[data-claimrow]');
+    var inp=row?row.querySelector('[data-override-reason]'):null;
+    var why=inp?String(inp.value||'').trim():'';
+    if(why.length<8){ pmSay(pick(0,'Write the reason first, at least 8 characters.','اكتب السبب أولًا، ٨ أحرف على الأقل.')); if(inp) inp.focus(); return; }
+    if(!window.confirm(pick(0,'Approve a claim whose address is not on the company domain? The reason is recorded on the claim.','اعتماد طلب عنوانه ليس على نطاق الشركة؟ سيُسجَّل السبب على الطلب.'))) return;
+    ov.disabled=true;
+    BE.claimApprove(oid,{overrideReason:why}).then(function(){
+      renderAdminInbox(); if(BE.loadVerified) return BE.loadVerified();
+      try{ pmSay(pick(0,'Approved with the reason recorded. The yellow badge is on the company page.','تم الاعتماد وسُجِّل السبب. البادج الأصفر على صفحة الشركة.')); }catch(e){}
+    }).catch(function(err){
+      ov.disabled=false;
+      pmSayErr('approving a claim with an override',err,'لم يُعتمد الطلب. لم يتغير شيء.','The claim was not approved. Nothing changed.');
     });
     return;
   }
@@ -11089,6 +11167,8 @@ async function pmBootFB(){
         slug:slug,
         companyName:String((o&&o.companyName)||'').slice(0,160),
         confirmToken:confirmToken,
+        companyDomain:String((o&&o.companyDomain)||'').toLowerCase().slice(0,120),
+        domainMatch:!!(o&&o.domainMatch),
         uid:String(u.uid),
         googleEmail:String(u.email||'').toLowerCase(),
         workEmail:work,
@@ -11126,7 +11206,7 @@ async function pmBootFB(){
       var q=await fs.getDocs(fs.query(fs.collection(db,'companyClaims'),fs.where('status','==','pending'),fs.limit(100)));
       return q.docs.map(function(d){ var v=d.data()||{}; v.id=d.id; return v; });
     },
-    claimApprove: async function(id){
+    claimApprove: async function(id,opts){
       var d=await fs.getDoc(fs.doc(db,'companyClaims',String(id)));
       if(!d.exists()) throw Object.assign(new Error('no-claim'),{code:'no-claim'});
       var c=d.data()||{};
@@ -11150,7 +11230,12 @@ async function pmBootFB(){
       var cf=await fs.getDoc(fs.doc(db,'claimConfirmations',String(c.confirmToken)));
       if(!cf.exists()||!((cf.data()||{}).confirmedAt)) throw Object.assign(new Error('not-confirmed'),{code:'not-confirmed'});
       var b=fs.writeBatch(db);
-      b.set(fs.doc(db,'companyClaims',String(id)),{status:'approved',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
+      var ovr=String((opts&&opts.overrideReason)||'').trim();
+      var patch={status:'approved',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()};
+      /* 28 Dec 2026, his rule: a company on another domain can still be approved, but only with the
+         reason written on the record. The rules refuse an override without one. */
+      if(ovr){ patch.reviewNote=ovr; patch.domainOverride=true; }
+      b.set(fs.doc(db,'companyClaims',String(id)),patch,{merge:true});
       b.set(fs.doc(db,'companies',slug),{name:String(c.companyName||slug),approvedAt:Date.now(),badge:'yellow'},{merge:true});
       /* 28 Dec 2026, the mirror: the yellow badge on the account row in the same commit, because the ad
          rule reads it there and the CVs still read the company document. */

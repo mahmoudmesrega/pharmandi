@@ -34,7 +34,7 @@ function writeCompanyIndex(root) {
          the claim would be approved for a company whose badge points at a 404. append-cards already
          skips these; the index did not, which is how one extra name got in. */
       if (r.page === false) continue;
-      if (slug && name) rows.push({ s: slug, n: name, d: String(r.website || r.site || '').trim() });
+      if (slug && name) rows.push({ s: slug, n: name, d: String(r.website || r.site || (r.contact && r.contact.site) || '').trim() });
       /* 28 Dec 2026, the dashboard's data-loss bug: the dashboard read only companyProfiles, which is empty
          for every company that has never saved from it, so it opened with every field blank over a record
          full of content - and a save from that form wrote the blanks over fields the company never saw.
