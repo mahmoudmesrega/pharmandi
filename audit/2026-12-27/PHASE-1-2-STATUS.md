@@ -1334,3 +1334,19 @@ Neither closes it: with both in place, a local build of the branch still renders
 links on the first chunk. The paint is not running at all, which is upstream of the timing - the next step is to
 watch `pmPaintSeals()` itself (its `getDocs(companies)` call and its catch block swallow the reason) rather than
 to add more retries.
+
+### Root cause of the unpainted directory, and the proof it works (28 Dec, 14:18)
+
+1. The deployed build calls `window.pmPaintSeals()` twice (js/p9.js, js/p10.js) and **defines it nowhere**:
+   the string does not appear in any of the nineteen scripts the page loads, and `typeof window.pmPaintSeals`
+   on the live page is `undefined`. The cut 98b1fcbd was built from a tree that had the calls but not the
+   definition; the definition is on the preview branch at site/index.html:10389.
+2. The start-up chain does complete on the live page, only late: `window.BE` and `window.PM_FS` are both
+   objects about twelve seconds after load, and the companies read returns the one real record
+   (`masragawy-test`, badge yellow). So the paint timer at 2.5s fires before the SDK is ready - which is why
+   the branch now paints at 2.5s, 6s and 12s and repaints after every directory insert.
+3. Run on the live page against real data, the painter's own logic works: painted cards 0 -> 1, claim links
+   1002 -> 1001, and the masragawy-test card ends with `data-painted="yellow"` and no claim link.
+
+So the defect is one missing definition in the build, not a broken idea. What remains is to ship a build that
+carries it, which needs his word, and the arrow control on top of it.
