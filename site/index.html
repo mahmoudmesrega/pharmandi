@@ -1525,6 +1525,17 @@ nav.main a{white-space:nowrap}
 [data-view="quality"] > .wrap, [data-view="supplies"] > .wrap{
   max-width:none;margin:0;padding:0 12px;
 }
+/* 28 Dec 2026: at the full width the heading row's space-between threw the post button to the far right of
+   the window, which on an empty Marketplace or Supplies page leaves it floating in the middle of nothing.
+   On those two the button sits beside the heading; Production and Quality keep their own row. */
+[data-view="marketplace"] > .wrap > .sec-head,
+[data-view="supplies"] > .wrap > .sec-head{
+  justify-content:flex-start;gap:8px 18px;
+}
+[data-view="marketplace"] > .wrap > .sec-head > div,
+[data-view="supplies"] > .wrap > .sec-head > div{
+  flex:0 1 auto;min-width:0;
+}
 .prod-side-sum{display:none}
 .prod-layout-note{display:none}
 .prod-panel .prod-side{
