@@ -1207,3 +1207,17 @@ dashboard code the cut is for) and `p18.js` (the pmReady fix). The homepage mark
 
 Render: `cut-co-page.png` (same image as `preview-co-page-edit-en.png`), the cut's own build served locally -
 yellow seal beside the name, the company's saved line in place of the record's, no claim box.
+
+## 28 Dec 2026 - NEW-14: the second ad of a sealed company
+
+Reproduced with `firebase/new14-second-ad-probe.mjs` against the committed rules: the first ad (no adCaps
+document) is accepted, the second (adCaps exists) is refused with "evaluation error at L135" - a raise, not a
+denial.
+
+Eliminated by neutralising one function per run, probe unchanged: the adCaps update rule, ownAdEntersPending,
+pendIncOk, adDayOk, gapOk. All five still fail on the second ad, so the raise is inside `okAd`.
+
+Working hypothesis, not yet proved: the per-evaluation document-access limit. On the first ad the counter
+documents do not exist, so each `exists()` short-circuits and its `get()` never runs; on the second they exist
+and every read executes, taking the evaluation past the limit - which Firestore reports as an evaluation
+error, exactly as the adCaps comment already records from 27 Dec. Next: count the accesses, then reduce them.
