@@ -1186,3 +1186,24 @@ show the other fields intact). It needs a signed-in session in a browser that ca
 only signed-in browser available is the cloud one, which cannot reach a local server. Options: sign in inside
 this box's headless Chrome with the vault credentials (a user-data-dir and the same vault fill through CDP),
 or prove it on a preview URL once he allows one.
+
+## 28 Dec 2026 - the separated cut (seal + dashboard only)
+
+Branch `cut/seal-dashboard`, tip `98b1fcbd`, cut from `d1df27de`.
+
+Base finding: ten commits built and compared against the gh-pages artifact. `d1df27de` reproduces it exactly in
+size (1,974,504) and differs only in one script's hash - `/js/p18.js`, 2,002 bytes deployed against 1,942 built.
+The difference is the start-up wrapper: the live script waits for `DOMContentLoaded`, the built one uses
+`window.pmReady(...)`, the fix from e812293b (27 Dec 00:37). No commit after `d1df27de` touches that script, so
+the deployed build was taken from a working tree that had the fix applied everywhere except that script - a
+deploy mid-edit. The fix is carried in the cut rather than reverted.
+
+The cut carries: `company-pages/template/build.py` (seal slot, claim-box hiding, profile overlay) and the
+dashboard changes in `site/index.html` + `scripts/build-site.mjs`. Out on purpose: the job-ad seal clause, the
+API gate, the CV gate, any ruleset change.
+
+Proof against the gh-pages artifact: 8-line diff, 4 changed lines, both of them a script hash - `p3.js` (the
+dashboard code the cut is for) and `p18.js` (the pmReady fix). The homepage markup is byte-identical.
+
+Render: `cut-co-page.png` (same image as `preview-co-page-edit-en.png`), the cut's own build served locally -
+yellow seal beside the name, the company's saved line in place of the record's, no claim box.
