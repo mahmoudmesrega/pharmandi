@@ -1515,7 +1515,8 @@ nav.main a{white-space:nowrap}
    Supplies open at the full width of the window with no white gutter down either side, and their filter
    column is narrower. Scoped to those four sections so the rest of the site keeps its own measure; the
    header keeps its own wrap, so the nav does not move. */
-.wrap[data-view="marketplace"], .wrap[data-view="production"], .wrap[data-view="quality"], .wrap[data-view="supplies"]{
+[data-view="marketplace"] > .wrap, [data-view="production"] > .wrap,
+[data-view="quality"] > .wrap, [data-view="supplies"] > .wrap{
   max-width:none;margin:0;padding:0 12px;
 }
 .prod-side-sum{display:none}
@@ -1685,7 +1686,7 @@ nav.main a{white-space:nowrap}
 }
 
 /* 19 Dec 2026: the Marketplace column - same shape, no disclosure, chips stacked. */
-.mkt-panel{display:grid;grid-template-columns:296px minmax(0,1fr);gap:20px;align-items:start}
+.mkt-panel{display:grid;grid-template-columns:264px minmax(0,1fr);gap:16px;align-items:start}
 .mkt-panel .mkt-side{display:block}
 .mkt-panel .mkt-side #mkt-cat{flex-direction:column;align-items:stretch;gap:8px}
 .mkt-panel .mkt-side #mkt-cat .part{justify-content:center;width:100%}
