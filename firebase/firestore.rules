@@ -207,6 +207,15 @@ service cloud.firestore {
            card it belongs to. That card must be the poster's own and must carry the name on the ad, so
            another account can neither post under a company's name nor attach itself to its card.
            An account with no card posts exactly as before, with no companyUid at all. */
+        /* 28 Dec 2026, his rule (3:40 27 Dec): only a company carrying the gold seal posts job ads. A job
+           ad is a company speaking, so it must be bound to the poster's own sealed company page - not to a
+           company name typed into a box. A marketplace ad is a person selling a thing: any verified
+           account may post one, pending approval, exactly as before. */
+        && (d.kind == 'machine' || (
+              d.keys().hasAny(['companyUid'])
+           && goldSealed()
+           && get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.get('name', '') == d.company
+        ))
         && (!d.keys().hasAny(['companyUid']) || (
               d.companyUid == request.auth.uid
            && exists(/databases/$(database)/documents/companyCards/$(d.companyUid))
