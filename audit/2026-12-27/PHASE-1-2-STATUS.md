@@ -1285,3 +1285,27 @@ Proved so far, each by a run rather than by reading:
 So it is narrowed to something about calling `okAd` itself in this ruleset, not yet identified. Next test
 before anything else on the probe: call `okAd` from a scratch collection with the real body, then bisect
 what inside the call the emulator objects to - the goal being a plain answer: emulator, or our rules.
+
+## 28 Dec 2026 - NEW-14 closed as a deploy-order constraint, not a read budget
+
+Settled by measurement: production accepts the shipped page's own ad payload. There is no read-budget defect
+in the live rules. What is real is a deploy-order constraint:
+
+- The branch's `adCaps` create rule demanded an `ad` field that the page serving the site today does not send.
+- So the branch rules must never go live while an old page can still be cached: that combination refuses the
+  first ad of every company.
+
+What changed on the branch (rules, not deployed):
+
+1. `adCaps` create accepts the old shape - `{pending: 1, ts}` with no `ad`. A create cannot reset a counter:
+   the document does not exist yet and the count can only be 1. With the field present the old proof still runs.
+2. `adCaps` update accepts an increase with no `ad` field (the live page's `increment`). A decrease still has to
+   name the caller's own ad that leaves pending in the same batch, because a free decrement is the AUD-08 reset.
+3. The gold-seal clause is off the ad create path - his rule, twice, in his own words: the seal is for CVs only
+   and ads need no seal. A job ad still has to name the poster's own company card, and it still waits as pending.
+
+The probe now refuses to count an evaluation error as a guard holding (`deniedCleanly`), and it carries three
+transition cases (old-shape create, old-shape increment, decrement with no ad). Against the emulator the whole
+set reads 2/10 - because the emulator raises an evaluation error on this ruleset for nearly every write,
+including writes production accepts. So the emulator cannot certify these rules; certification has to come from
+the real project with a test account.

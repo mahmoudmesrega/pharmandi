@@ -55,3 +55,12 @@ comparison; build-vs-gh-pages is.
 
 Nothing deployed. Preview branch at 1d0aed5f (probe plus its baseline committed). Cut untouched at
 98b1fcbd. Live ruleset still f66041d5-4ba9-4f7b-a1a9-79a5eca3f561. No ruleset published.
+
+
+## Deploy-order rule (28 Dec 2026, from the adCaps finding)
+
+The rules and the page move together, always. The branch rules once demanded an `ad` field the live page does
+not send, so rules-first would have refused the first ad of every company while an old page was cached, and
+page-first would have written a shape the old rules refuse. The transition shapes are now accepted in both
+directions; that does not remove the rule, it only widens the window. Any deploy that carries a rules change
+carries the page that writes the new shape in the same release.

@@ -207,13 +207,13 @@ service cloud.firestore {
            card it belongs to. That card must be the poster's own and must carry the name on the ad, so
            another account can neither post under a company's name nor attach itself to its card.
            An account with no card posts exactly as before, with no companyUid at all. */
-        /* 28 Dec 2026, his rule (3:40 27 Dec): only a company carrying the gold seal posts job ads. A job
-           ad is a company speaking, so it must be bound to the poster's own sealed company page - not to a
-           company name typed into a box. A marketplace ad is a person selling a thing: any verified
-           account may post one, pending approval, exactly as before. */
+        /* 28 Dec 2026, his rule, twice and in his own words: the yellow seal is for CVs only. Ads need no
+           seal, job ads included - any company posts what it wants during the trial period, and his
+           approval in the admin gates each post. The seal clause that used to sit here is removed, not
+           neutralised: it was not his rule. A job ad still has to name the poster's own company card, so a
+           person cannot post a job under a company that is not theirs, and it still waits as pending. */
         && (d.kind == 'machine' || (
               d.keys().hasAny(['companyUid'])
-           && goldSealed()
            && get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.get('name', '') == d.company
         ))
         && (!d.keys().hasAny(['companyUid']) || (
@@ -938,13 +938,21 @@ service cloud.firestore {
     match /adCaps/{uid} {
       allow get: if isSelf(uid) || isAdmin();
       allow list: if isAdmin();
+      /* 28 Dec 2026, the deploy-order constraint found the hard way: the page that is live today writes
+         this document as {pending: 1, ts} with no `ad` field, and the branch rule demanded one - so the
+         branch rules shipped against a cached old page would refuse the first ad of every company. The
+         shape without `ad` is accepted while old clients can still be in use. It cannot be used to reset a
+         counter: this is a create, so the document does not exist yet, and the count can only be 1. When
+         the field is present the old proof still runs. */
       allow create: if isSelf(uid) && verifiedUser() && notSuspended()
         && request.resource.data.keys().hasOnly(['pending','ts','ad'])
         && request.resource.data.pending == 1
-        && request.resource.data.get('ad', '') is string
-        && request.resource.data.get('ad', '').size() > 0
-        && request.resource.data.get('ad', '').size() <= 100
-        && ownAdEntersPending(request.resource.data.get('ad', ''));
+        && (!request.resource.data.keys().hasAny(['ad']) || (
+              request.resource.data.get('ad', '') is string
+           && request.resource.data.get('ad', '').size() > 0
+           && request.resource.data.get('ad', '').size() <= 100
+           && ownAdEntersPending(request.resource.data.get('ad', ''))
+        ));
       /* 27 Dec 2026, AUD-08: this allowed the account to set its own pending count to anything, so a
          company could zero the counter and post past its 20-ad cap. A decrement now has to name the
          caller's own pending ad that leaves pending in the same batch, and the counter must land
@@ -962,16 +970,26 @@ service cloud.firestore {
            denial, and refused the core moderation action. The old value comes from resource.data, which
            costs nothing, and only the value this batch lands on needs getAfter. */
         && request.resource.data.get('cap', 20) == resource.data.get('cap', 20)
-        && request.resource.data.get('ad', '') is string
-        && request.resource.data.get('ad', '').size() > 0
-        && request.resource.data.get('ad', '').size() <= 100
+        /* 28 Dec 2026, the same transition as the create above: the live page's increment carries no `ad`
+           field. An increase without it is accepted while old clients can be in use, and it can only hurt
+           the account itself - the pending count is that account's own queue, and a count that is too high
+           refuses its own next post rather than anyone else's. A DECREASE still has to name the caller's own
+           ad that leaves pending in the same batch, with or without the field, because a free decrement is
+           the AUD-08 reset hole. */
+        && (!request.resource.data.keys().hasAny(['ad']) || (
+              request.resource.data.get('ad', '') is string
+           && request.resource.data.get('ad', '').size() > 0
+           && request.resource.data.get('ad', '').size() <= 100
+        ))
         && ((getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
                == resource.data.get('pending', 0) + 1
              && getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
                <= resource.data.get('cap', 20)
-             && ownAdEntersPending(request.resource.data.get('ad', '')))
+             && (!request.resource.data.keys().hasAny(['ad'])
+                 || ownAdEntersPending(request.resource.data.get('ad', ''))))
             || (getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
                == resource.data.get('pending', 0) - 1
+             && request.resource.data.keys().hasAny(['ad'])
              && ownAdLeavesPending(request.resource.data.get('ad', ''))));
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','cap','ts']);

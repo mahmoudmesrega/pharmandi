@@ -2760,7 +2760,10 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     <p class="sub" id="dash-gate-who" hidden><span class="t-ar">الحساب: </span><span class="t-en">Account: </span><b id="dash-gate-mail" dir="ltr"></b></p>
     <div class="dash-acts"><a class="btn" href="#companies"><span class="t-ar">الشركات وطلب الاستلام</span><span class="t-en">Companies and claiming</span></a></div>
   </div>
-  <div class="dash-grid">
+  <!-- 28 Dec 2026: the editor was in the page from first paint, so a visitor who was not an approved owner
+       saw the shape of a form - field labels, a save button - for as long as the Firestore answer took, and
+       only then got the refusal. It starts hidden and gate('ok') is the only thing that shows it. -->
+  <div class="dash-grid" id="dash-grid" style="display:none">
     <aside class="dash-side">
       <div class="dash-id">
         <div class="av" id="dash-av">—</div>

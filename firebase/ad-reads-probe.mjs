@@ -41,6 +41,10 @@ const d = new Date(), day = d.toISOString().slice(0, 10);
 const dayStart = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString();
 const results = [];
 const check = (n, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'} ${n}${detail ? ' | ' + detail : ''}`); };
+/* 28 Dec 2026, the auditor's correction: a refusal that arrives as an evaluation error is not a guard
+   holding, it is the engine raising. Every negative below must therefore be a CLEAN denial - 403 with no
+   "evaluation error" in the body - or it does not count as a pass. */
+const deniedCleanly = (r) => r.status === 403 && !r.raised;
 
 await seed('accounts/uidC', { verified: { booleanValue: true }, suspended: { booleanValue: false } });
 await seed('accounts/uidB', { verified: { booleanValue: true }, suspended: { booleanValue: false } });
@@ -78,16 +82,45 @@ const c3 = await commit([adWrite('n3', 'uidC'), capsWrite('n3', 4), dayWrite(6),
 check('a sixth ad of the day is refused by the cap, not by an evaluation error', c3.status === 403 && !c3.raised, `status ${c3.status}${c3.raised ? ' (evaluation error)' : ' (clean denial)'}`);
 
 const c4 = await commit([{ update: { name: `${NAME}/counters/notACounter_uidC`, fields: { count: i(1) } } }], OWNER);
-check('a counter write naming none of the four documents is refused', c4.status === 403, `status ${c4.status}`);
+check('a counter write naming none of the four documents is refused', deniedCleanly(c4), `status ${c4.status}${c4.raised ? ' (evaluation error)' : ' (clean denial)'}`);
 
 const c5 = await commit([adWrite('n5', 'uidB', 'Acme', 'acme'), adcWrite('n5', 'uidB')], OTHER);
-check('a non-owner posting is refused', c5.status === 403, `status ${c5.status}`);
+check('a non-owner posting is refused', deniedCleanly(c5), `status ${c5.status}${c5.raised ? ' (evaluation error)' : ' (clean denial)'}`);
 
 const c6 = await commit([adWrite('n6', 'uidS', 'Acme', 'acme'), adcWrite('n6', 'uidS')], SUSP);
-check('a suspended account is refused', c6.status === 403, `status ${c6.status}`);
+check('a suspended account is refused', deniedCleanly(c6), `status ${c6.status}${c6.raised ? ' (evaluation error)' : ' (clean denial)'}`);
 
 const c7 = await commit([adWrite('n7', 'uidC', 'Beta', 'beta'), capsWrite('n7', 4), dayWrite(3), adcWrite('n7'), lastWrite()], OWNER);
-check('an owner posting under another company name is refused', c7.status === 403, `status ${c7.status}`);
+check('an owner posting under another company name is refused', deniedCleanly(c7), `status ${c7.status}${c7.raised ? ' (evaluation error)' : ' (clean denial)'}`);
+
+// The transition: the page that is live today writes adCaps as {pending, ts} with no `ad` field.
+await seed('accounts/uidT', { verified: { booleanValue: true }, suspended: { booleanValue: false } });
+await seed('companyCards/uidT', { claimCompany: s('acme'), name: s('Acme'), listed: { booleanValue: true } });
+await seed('companies/acme', { badge: s('yellow'), sealUntil: i(0) });
+await seed('companyOwners/acme', { approvedUid: s('uidT') });
+const T2 = tok('uidT', { email_verified: true });
+const oldShapeCreate = await commit([
+  adWrite('t1', 'uidT', 'Acme', 'acme'),
+  { update: { name: `${NAME}/adCaps/uidT`, fields: { pending: i(1), ts: { timestampValue: new Date().toISOString() } } } },
+  { update: { name: `${NAME}/counters/adDay_uidT`, fields: { count: i(1), dayStart: { timestampValue: dayStart } } } },
+  adcWrite('t1', 'uidT'),
+  { transform: { document: `${NAME}/counters/lastAd_uidT`, fieldTransforms: [T('ts')] } },
+], T2);
+check('the old page\'s counter shape (no `ad` field) is accepted', oldShapeCreate.status === 200, `status ${oldShapeCreate.status}${oldShapeCreate.raised ? ' (evaluation error)' : ''}`);
+
+const oldShapeInc = await commit([
+  adWrite('t2', 'uidT', 'Acme', 'acme'),
+  { update: { name: `${NAME}/adCaps/uidT`, fields: { pending: i(2), ts: { timestampValue: new Date().toISOString() } } } },
+  { update: { name: `${NAME}/counters/adDay_uidT`, fields: { count: i(2), dayStart: { timestampValue: dayStart } } } },
+  adcWrite('t2', 'uidT'),
+  { transform: { document: `${NAME}/counters/lastAd_uidT`, fieldTransforms: [T('ts')] } },
+], T2);
+check('the old page\'s increment on an existing counter is accepted', oldShapeInc.status === 200, `status ${oldShapeInc.status}${oldShapeInc.raised ? ' (evaluation error)' : ''}`);
+
+const freeReset = await commit([
+  { update: { name: `${NAME}/adCaps/uidT`, fields: { pending: i(0), ts: { timestampValue: new Date().toISOString() } } } },
+], T2);
+check('a decrement with no ad named is still refused', deniedCleanly(freeReset), `status ${freeReset.status}${freeReset.raised ? ' (evaluation error)' : ' (clean denial)'}`);
 
 emu.kill('SIGTERM');
 const failed = results.filter((r) => !r).length;
