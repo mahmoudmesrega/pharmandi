@@ -36,8 +36,17 @@
 
   var lang = 'en';
   function pickLang() {
-    var q = new URLSearchParams(location.search).get('lang');
+    var sp = new URLSearchParams(location.search);
+    var q = sp.get('lang');
     if (q === 'ar' || q === 'en') return q;
+    /* 27 Dec 2026, the review's finding: the language of the page the mail returns to is the visitor's
+       own choice, and the mail may arrive with no lang of its own. Read it before the stored guess. */
+    try {
+      var cu = new URL(sp.get('continueUrl') || '', location.origin);
+      var cq = (cu.searchParams.get('lang') || '').toLowerCase();
+      if (cq.indexOf('ar') === 0) return 'ar';
+      if (cq.indexOf('en') === 0) return 'en';
+    } catch (e2) { }
     try { var s = JSON.parse(localStorage.getItem('pm_lang') || '""'); if (s === 'ar') return 'ar'; } catch (e) { }
     return 'en';
   }

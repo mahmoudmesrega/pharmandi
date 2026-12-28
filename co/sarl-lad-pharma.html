@@ -429,8 +429,19 @@ header.top .lang-toggle{border-color:rgba(255,255,255,.5);background:transparent
 header.top .lang-toggle button{color:#d3d6f2}
 header.top .lang-toggle button.on{background:#fff;color:var(--teal-deep)}
 header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
+/* 27 Dec 2026, the audit's viewport matrix: on a phone in Arabic the bar ran off the screen. The
+   .wrap is a flex row and the topbar is a flex item, so its default min-width:auto made it as wide
+   as its widest row could be - 418px at a 360px viewport - and in RTL that overflow went left, with
+   the sign-in control at x=-86, outside the screen. The topbar now may shrink to the column, and the
+   search field inside it is a fluid 100% of that column instead of inheriting the overflow. */
+header.top .topbar{min-width:0}
+header.top .top-actions{min-width:0}
 @media (max-width:760px){header.top .topbar{flex-wrap:wrap}
-header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}}
+header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
+/* the language control is a 34px square on a phone, and its label used to spill out of that square and
+   sit on top of the wordmark. The site's own bar shows the globe alone at this size; so does this one. */
+header.top #lang-dd .comp-dd-btn .t-ar,header.top #lang-dd .comp-dd-btn .t-en{display:none}
+header.top #lang-dd .comp-dd-btn .arr{width:13px;height:13px}}
 header.top nav.main a.cur{background:#fff;color:var(--teal-deep)}
 header.top .comp-dd-btn{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
 header.top .comp-dd-menu button{color:var(--ink)}
@@ -489,6 +500,21 @@ header.top nav.main a{color:#44597a}
 header.top nav.main a:hover,header.top nav.main a.cur{color:#212263}
 header.top .top-actions{flex:0 0 auto;color:#0a1e3c}
 header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
+/* 27 Dec 2026: on a phone the bar carries a second row, the search field, and the bar was a fixed 56px
+   while that row sat below it - the pill floated over the page with no white band behind it, and the
+   text underneath showed around its corners. On phones the bar is now as tall as its own rows and the
+   page starts below it. Desktop is untouched: the search field is not in the bar there. */
+@media (max-width:760px){
+  header.top{height:auto}
+  header.top .wrap{height:auto;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  header.top .topbar{height:auto;min-height:56px;padding:0}
+  /* 27 Dec 2026: below 761px the sign-in control kept the old white-on-white treatment meant for the
+     teal bar, on a bar that is now white - so the control was in the viewport and invisible. The navy
+     pill the desktop bar uses applies here too. */
+  header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px}
+  body{padding-top:124px}
+  html{scroll-padding-top:124px}
+}
 @media (min-width:761px){
   header.top .topbar{display:contents}
   header.top .wordmark{order:1}
@@ -508,6 +534,16 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
   header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
   header.top .top-actions{flex-wrap:nowrap}
 }
+/* 27 Dec 2026, AUD-17: the seal's own rules. Without them the badge slot rendered the SVG at its
+   intrinsic size - a black flower the height of the title - because the styles lived only in the other
+   template. Same values as that template, so the seal looks the same wherever it is drawn. */
+.pbadge{display:none}
+.pbadge.vseal{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;vertical-align:-3px;margin-inline-start:9px}
+.pbadge.vseal svg{width:22px;height:22px;display:block}
+.pbadge.vseal path:first-child{fill:currentColor}
+.pbadge.vseal .ck{fill:none;stroke:#231704;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pbadge.vseal.vb{color:#f2b705}
+.pbadge.vseal.vbl{color:#2c3190}
 </style>
 </head>
 <body class="ar">
@@ -550,7 +586,7 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
 <div class="hero"><div class="wrap"><div class="hero-card solo">
   <div class="hero-txt">
     <div class="logo-tile init" aria-hidden="true">SL</div>
-    <h1><span class="t-ar">SARL LAD PHARMA</span><span class="t-en">SARL LAD PHARMA</span></h1>
+    <h1><span class="t-ar">SARL LAD PHARMA</span><span class="t-en">SARL LAD PHARMA</span><span class="pbadge" data-key="sarl-lad-pharma"></span></h1>
     
     <p class="lead"><span class="t-ar">مؤسسة لتصنيع المستحضرات الصيدلانية معتمدة من وزارة الصناعة الصيدلانية الجزائرية (قائمة 23 أبريل 2026، رقم 34).</span><span class="t-en">Pharmaceutical manufacturing establishment approved by Algeria’s Ministry of Pharmaceutical Industry (list of 23 April 2026, entry 34).</span></p>
     <div class="chips"><span class="chip"><img src="/flags/dz.svg" alt="" /><span class="t-ar">الجزائر</span><span class="t-en">Algeria</span></span><span class="chip"><span class="t-ar">تصنيع الأدوية</span><span class="t-en">Pharmaceutical manufacturing</span></span><span class="chip"><span class="chip role"><span class="t-ar">مُصنّع</span><span class="t-en">manufacturer</span></span></span></div>
@@ -559,11 +595,17 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
   
 </div></div></div>
 
-<div class="wrap"><div class="claimline"><span><span class="t-ar">هل دي شركتك؟</span><span class="t-en">Is this your company?</span></span><a href="/#claim-sarl-lad-pharma" data-claim-link="sarl-lad-pharma"><span class="t-ar">استلم الصفحة وعدّلها</span><span class="t-en">Claim this page and edit it</span> <span class="t-ar">←</span><span class="t-en">→</span></a><small><span class="t-ar">الدخول بإيميل شغل، مش إيميل مجاني، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.</span><span class="t-en">Sign in with a work email, not a free one; the claim is reviewed before any editing right opens.</span></small></div></div>
+<div class="wrap"><div class="claimline"><span><span class="t-ar">هل هذه شركتك؟</span><span class="t-en">Is this your company?</span></span><a href="/#claim-sarl-lad-pharma" data-claim-link="sarl-lad-pharma"><span class="t-ar">استلم الصفحة وعدّلها</span><span class="t-en">Claim this page and edit it</span> <span class="t-ar">←</span><span class="t-en">→</span></a><small><span class="t-ar">الدخول ببريد عمل، وليس بريدًا مجانيًا، ويُراجع الطلب قبل فتح أي حق تعديل.</span><span class="t-en">Sign in with a work email, not a free one; the claim is reviewed before any editing right opens.</span></small></div></div>
 </main>
 <div class="pgmain2">
 
-
+<section class="blk"><div class="wrap">
+  <div class="sec-h"><h2><span class="t-ar">نبذة عن الشركة</span><span class="t-en">About the company</span></h2><span class="sub"><span class="t-ar">كل ما هنا منقول من القائمة الرسمية المذكورة تحت</span><span class="t-en">Everything here comes from the official roster cited below</span></span></div>
+  <div class="two">
+    <div class="card prose"><p class="fine about-empty"><span class="t-ar">لا يوجد وصف منشور لهذه الشركة حتى الآن، ولا نكتب وصفًا من عندنا.</span><span class="t-en">There is no published description for this company yet, and we do not write one ourselves.</span></p></div>
+    
+  </div>
+</div></section>
 
 
 
@@ -572,12 +614,12 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
 
 
 <section class="blk"><div class="wrap">
-  <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2></div>
+  <div class="sec-h"><h2><span class="t-ar">بيانات التواصل</span><span class="t-en">Contact details</span></h2><p class="fine contact-empty"><span class="t-ar">لا تتوفر لدينا بيانات تواصل مؤكدة لهذه الشركة حتى الآن. لا نضيف بيانات التواصل إلا من مصدر رسمي نتحقق منه.</span><span class="t-en">We have no verified contact details for this company yet. Contact details are added only from a source we can verify.</span></p></div>
   <div class="contact solo">
     
     <div class="claimbox">
       <h3><span class="t-ar">هذه شركتي — استلم الصفحة</span><span class="t-en">This is my company — claim this page</span></h3>
-      <p><span class="t-ar">الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.</span><span class="t-en">This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.</span></p>
+      <p><span class="t-ar">هذه الصفحة مبنية على قائمة رسمية منشورة، والاسم كما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل الخاصة بكم.</span><span class="t-en">This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.</span></p>
       <ol>
         <li><span class="t-ar">اضغط «استلم الصفحة» وأكد إنك من الشركة.</span><span class="t-en">Press "claim this page" and confirm you work there.</span></li>
         <li><span class="t-ar">تعدّل الاسم والوصف والتواصل والصور بنفسك.</span><span class="t-en">Edit the name, description, contact details and photos yourself.</span></li>
@@ -715,6 +757,75 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
   if(location.hash==='#en' || /[?&]lang=en/.test(location.search)) setLang('en');
   document.querySelectorAll('[data-claim]').forEach(function(x){ x.addEventListener('click', function(){ if(dlg.showModal) dlg.showModal(); }); });
   document.querySelectorAll('[data-close]').forEach(function(x){ x.addEventListener('click', function(){ dlg.close(); }); });
+})();
+</script>
+<script>
+/* The seal reads the company's own public document - the same single field the directory card reads -
+   so the page and the card cannot disagree: yellow, or blue, or nothing. Read-only; nothing on this page
+   can write it. The answer is kept per tab for ten minutes so a page view does not cost a Firestore read
+   every time: 1,000 views a day from 500 tabs is 500 reads instead of 1,000, and a seal that is taken
+   away can linger in one open tab for at most ten minutes. */
+(function(){
+  var el=document.querySelector('.pbadge[data-key]'); if(!el) return;
+  var key=el.getAttribute('data-key'); if(!key) return;
+  var url='https://firestore.googleapis.com/v1/projects/pharmandi/databases/(default)/documents/companies/'
+        + encodeURIComponent(key) + '?key=AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
+  function paint(t){
+    if(t!=='blue' && t!=='yellow') return;
+    var ar=document.documentElement.lang==='ar';
+    var tip=(ar?'شركة موثقة':'Verified company')+' · '
+          + (t==='yellow' ? (ar?'شارة ذهبية':'Gold badge') : (ar?'شارة زرقاء':'Blue badge'));
+    el.className='pbadge vseal '+(t==='yellow'?'vb':'vbl');
+    el.setAttribute('title',tip); el.setAttribute('aria-label',tip); el.setAttribute('role','img');
+    el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
+  }
+  /* 27 Dec 2026, AUD-17: the same read answers the other half of the finding. A page is a static file,
+     so its "Is this your company? Claim this page" line was drawn at build time and stayed there after
+     the claim was approved - the company was told to claim the page it already owned. The company's own
+     document says whether that has happened (approvedAt, or a seal), so the line goes when it has. */
+  function claimLine(claimed){
+    if(!claimed) return;
+    var a=document.querySelector('.claimline'); if(a) a.style.display='none';
+    var b=document.querySelector('.claimbox');
+    if(b){ b.style.display='none';
+      /* the box shares a two-column grid with the contact facts; with the box gone the facts take the
+         whole width instead of sitting in half a page. */
+      var g=b.parentElement; if(g) g.style.gridTemplateColumns='1fr'; }
+  }
+  /* 28 Dec 2026: a company that edits its own page from the dashboard was writing to companyProfiles and
+     the page never showed it - the page is a static file built from the record. The profile is public
+     (companyProfiles read is open), so the page reads it too and paints what the company saved over what
+     the build wrote. The contact details are not public, so they stay as built. */
+  function overlay(){
+    var u='https://firestore.googleapis.com/v1/projects/pharmandi/databases/(default)/documents/companyProfiles/'
+        + encodeURIComponent(key) + '?key=AIzaSyAwXgxST-CyBnDeADO8765uV0e02QOvnB8';
+    fetch(u,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d||!d.fields) return;
+      var f=d.fields, ar=document.documentElement.lang==='ar';
+      var pick=function(k){ return f[k]&&typeof f[k].stringValue==='string'?f[k].stringValue.trim():''; };
+      var name=ar?pick('nameAr'):pick('nameEn');
+      var one=ar?pick('oneLineAr'):pick('oneLineEn');
+      var h=document.querySelector('h1');
+      if(name&&h){ var seal=h.querySelector('.pbadge'); h.textContent=name; if(seal) h.appendChild(seal); }
+      var lead=document.querySelector('p.lead');
+      if(one&&lead) lead.textContent=one;
+      if(name){ var t=document.querySelector('title'); if(t) t.textContent=t.textContent; }
+    }).catch(function(){});
+  }
+  overlay();
+  var CACHE_KEY='pmseal:'+key, TTL=10*60*1000;
+  try{ var raw=sessionStorage.getItem(CACHE_KEY);
+    if(raw){ var c=JSON.parse(raw); if(c&&(Date.now()-c.t)<TTL){ paint(c.v); claimLine(c.c); return; } } }catch(e){}
+  try{
+    fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d || !d.fields) return;
+      var f=d.fields, b=f.badge && f.badge.stringValue;
+      if(b!=='blue' && b!=='yellow') b=(f.verified && f.verified.booleanValue)?'yellow':'';
+      var claimed=!!(f.approvedAt || (f.badge && f.badge.stringValue));
+      try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({v:b||'', c:claimed, t:Date.now()})); }catch(e){}
+      paint(b); claimLine(claimed);
+    }).catch(function(){});
+  }catch(e){}
 })();
 </script>
 </body>
