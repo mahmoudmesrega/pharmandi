@@ -1524,11 +1524,21 @@ nav.main a{white-space:nowrap}
    On those two the button sits beside the heading; Production and Quality keep their own row. */
 [data-view="marketplace"] > .wrap > .sec-head,
 [data-view="supplies"] > .wrap > .sec-head{
-  justify-content:flex-start;gap:8px 18px;
+  justify-content:flex-start;align-items:flex-start;gap:8px 18px;
 }
 [data-view="marketplace"] > .wrap > .sec-head > div,
 [data-view="supplies"] > .wrap > .sec-head > div{
   flex:0 1 auto;min-width:0;
+}
+/* the button rides the heading's own line, not the paragraph's */
+[data-view="marketplace"] > .wrap > .sec-head > .btn,
+[data-view="supplies"] > .wrap > .sec-head > .btn{
+  align-self:flex-start;margin-top:2px;
+}
+/* and the list/grid toggle stays at the right edge of the row, where it was */
+[data-view="marketplace"] > .wrap > .sec-head > .lay-toggle,
+[data-view="supplies"] > .wrap > .sec-head > .lay-toggle{
+  margin-inline-start:auto;align-self:center;
 }
 .prod-side-sum{display:none}
 .prod-layout-note{display:none}
