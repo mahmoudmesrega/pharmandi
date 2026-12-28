@@ -1268,3 +1268,20 @@ The design, to be written and proved in one pass:
 The last case is the one that matters for the fix: it passes today because the card read is still there, so it
 is the case that has to keep passing once the card read is gone. Case eight - both counter shapes accepted -
 cannot be written until the merged document exists; it goes in with the fix.
+
+### NEW-15, the emulator-or-rules question (28 Dec 12:5x, incomplete)
+
+Proved so far, each by a run rather than by reading:
+
+- The emulator does deny cleanly in general: `allow create: if false` comes back as a plain denial, not an
+  evaluation error. So the evaluation error on the ads create path is real.
+- The raise appears as soon as the create rule calls `okAd()`; with the call removed the same write is
+  accepted (200), and with the call in place it raises.
+- It is not the shape of the expression: the same `keys().hasOnly([...23 names...])` written inline in the
+  create line is accepted.
+- It is not the definition order: a function defined after the match block that uses it works.
+- It is not a truncated body artefact: an `okAd` whose whole body is that one `hasOnly` line still raises.
+
+So it is narrowed to something about calling `okAd` itself in this ruleset, not yet identified. Next test
+before anything else on the probe: call `okAd` from a scratch collection with the real body, then bisect
+what inside the call the emulator objects to - the goal being a plain answer: emulator, or our rules.
