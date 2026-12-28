@@ -611,7 +611,14 @@ service cloud.firestore {
       return d.name is string
         && (!('verified' in d) || d.verified is bool)
         && (!('badge' in d) || d.badge in ['blue', 'yellow'])
-        && (!('approvedAt' in d) || d.approvedAt is int);
+        && (!('approvedAt' in d) || d.approvedAt is int)
+        /* 28 Dec 2026, his brief section B: the Gold Seal is one entitlement, and it has to be able to say
+           where it came from. `sealSource` is 'manual' (the owner approved this company during the trial) or
+           'subscription' (the highest paid tier will write it when subscriptions are activated - not now).
+           `sealUntil` is 0 for no expiry, or the epoch second a subscription-derived seal lapses. Both are
+           admin-only, like the badge itself, so a company can never write its own. */
+        && (!('sealSource' in d) || d.sealSource in ['manual', 'subscription'])
+        && (!('sealUntil' in d) || d.sealUntil is int);
     }
     // 16 Dec 2026, layer 1 of real editing. One document per company page, written only by the
     // company that has been approved for that page and by nobody else.
@@ -714,10 +721,10 @@ service cloud.firestore {
     match /companies/{key} {
       allow read: if true;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'sealSource', 'sealUntil'])
         && okCompanyDoc(request.resource.data);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'sealSource', 'sealUntil'])
         && okCompanyDoc(request.resource.data);
       allow delete: if isAdmin();
     }
@@ -801,23 +808,34 @@ service cloud.firestore {
        twice, so a future tightening of one would have left the other behind. One predicate, and every
        call site keeps its name through the alias below. */
     function verifiedAcct() { return verifiedCompany(); }
+    /* THE GOLD SEAL, in one place. Every protected service asks this question and no other: the page asks it
+       to draw, the Upload Worker asks it before it serves a file, and the rules ask it before they hand over a
+       record. It is the owner's approval of a company page (companyOwners/{slug}.approvedUid, which only an
+       admin writes) plus a yellow badge on the same page, plus a seal that has not lapsed.
+       28 Dec 2026, his brief section B: the seal can come from a manual trial approval (sealSource 'manual',
+       sealUntil 0) or from the highest paid tier once subscriptions exist (sealSource 'subscription' with a
+       sealUntil). Both are written by an admin only - the subscription path is not activated and no code
+       writes it yet - so a company can never grant itself the seal, and the seal never carries admin rights:
+       isAdmin() reads admins/{uid} and is untouched by any of this. */
+    function sealLive() {
+      let c = get(/databases/$(database)/documents/companies/$(myClaimSlug())).data;
+      let until = c.get('sealUntil', 0);
+      return until == 0 || until > request.time.toMillis() / 1000;
+    }
     function goldSealed() {
       return ownsCompanyPage(myClaimSlug())
-        && get(/databases/$(database)/documents/companies/$(myClaimSlug())).data.get('badge', '') == 'yellow';
+        && get(/databases/$(database)/documents/companies/$(myClaimSlug())).data.get('badge', '') == 'yellow'
+        && sealLive();
     }
+    /* 28 Dec 2026, his brief (section E): the approved CV policy follows the Gold Seal and nothing else.
+       The paid-plan and cvGrant path that stood here was the paused subscription model; it is removed, so
+       the rules now make exactly the test the page and the Upload Worker make. Counts taken before the
+       change: 0 accounts on premium, 0 on plus, 0 with cvGrant true - the removed path opened nothing for
+       anyone today, and it cannot be reopened by a company because only an admin can write those fields. */
     function cvAccess() {
       return signedIn()
-        // suspend: a suspended company reads no CVs, whatever seal it carries.
         && notSuspended()
-        && (
-             // the gold seal, on its own
-             goldSealed()
-             // the older path, kept as it was: a verified company on a paid plan or with his grant
-             || (verifiedAcct()
-                 && (acctDoc(request.auth.uid).get('plan', '') == 'premium'
-                     || acctDoc(request.auth.uid).get('plan', '') == 'plus'
-                     || acctDoc(request.auth.uid).get('cvGrant', false) == true))
-           );
+        && goldSealed();
     }
     // 18 Dec 2026: the API records. Read is the owner's rule and nothing softer: signed in, not
     // suspended, and verified by hand. There is no client write path - the records are seeded from the

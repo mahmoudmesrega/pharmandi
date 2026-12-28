@@ -905,6 +905,55 @@ The staged plan, each stage needing his approval before it happens:
 
 Nothing in that plan is a change I can make: DNS is his, and a wrong DMARC policy silently drops his mail.
 
+## The 28 Dec brief: Gold Seal as one entitlement (28 Dec, 07:16)
+
+His new brief (received 28 Dec, `/workspace/brief-2026-12-28.txt`) settles two things that were parked and
+makes the Gold Seal one central entitlement. Work done on the branch, nothing deployed.
+
+**Settled by the brief, so no longer open:** the repository stays **public** (no visibility change, no history
+rewrite, no PR deletion); and the paid-plan/`cvGrant` CV path is **obsolete and comes out**.
+
+### 1. The CV path is removed from the rules and the Worker
+
+* `cvAccess()` in `firestore.rules` is now `signedIn() && notSuspended() && goldSealed()`. The plan and
+  `cvGrant` branches are gone.
+* `cvReader()` in `workers/pharmandi-upload/worker.js` returns `goldSealed(user)` and nothing else.
+* Counts taken before the change, kept in the record: **0 accounts on premium, 0 on plus, 0 with cvGrant
+  true** - the removed path opened nothing for anyone, and a company cannot open it itself because only an
+  admin can write those fields.
+
+### 2. One entitlement, with its source and its lapse
+
+The seal lives on `companies/{slug}` and stays admin-written only. Two fields join the badge:
+
+| Field | Values | Meaning |
+|---|---|---|
+| `sealSource` | `manual` or `subscription` | the owner's trial approval today; the highest paid tier when subscriptions exist (nothing writes it yet) |
+| `sealUntil` | int, epoch seconds | `0` = no expiry (the manual trial seal); otherwise the moment a subscription-derived seal lapses |
+
+`goldSealed()` is the one test: the owner binding on `companyOwners/{slug}`, a yellow badge on the same page,
+and `sealLive()` (`sealUntil == 0 || sealUntil > request.time`). The Upload Worker makes the same three checks
+with the caller's own token, and now honours the lapse too. The page keeps drawing from the yellow badge.
+
+The seal never carries admin rights: `isAdmin()` reads `admins/{uid}` and nothing in this path touches it, and
+a company cannot write `badge`, `sealSource` or `sealUntil` because the company document's create and update
+allowlists are admin-only.
+
+`tests/gold-seal-entitlement.test.mjs` (new, 6 cases) reads the rules, the Worker and the page and fails if any
+layer grows its own answer again: a plan path, a grant path, a seal without a lapse, or a seal that reads the
+admin collection. Full suite: **173 pass, 0 fail**.
+
+**Rules compile, nothing released.** The narrowed and extended ruleset compiles against the Firebase Rules API
+(`CREATE RULESET 200`, ruleset `9e3e1a2a-ea2d-4376-a144-3eb63b39abeb`). The live release still points at
+`f66041d5-4ba9-4f7b-a1a9-79a5eca3f561` from 26 Dec - unchanged, as it must be until he approves.
+
+### 3. Deliberately not done
+
+**Which sections require the seal is unchanged.** The brief lists Marketplace, Production, Quality and Supplies
+as Gold Seal services, but his standing rule is that the site is open to everyone except CVs and APIs and that
+anyone may browse Marketplace. Locking those sections behind the seal would close the site to every visitor who
+has not registered. The mechanism is built; the requirement list waits for his answer.
+
 ### Still open from this phase
 
 * The counters disagree with the data before any test. `scripts/reconcile-cv-stats.mjs` counts the CV
