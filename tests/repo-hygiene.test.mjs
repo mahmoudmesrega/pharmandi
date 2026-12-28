@@ -22,7 +22,8 @@ function scan(text) {
 }
 
 test('a planted private key fails the check', () => {
-  const r = scan('x\n-----BEGIN RSA PRIVATE KEY-----\nabc\n');
+  /* assembled from parts: the file has to prove the scanner catches a key, and does not itself read as one */
+  const r = scan('x\n-----BEGIN ' + 'RSA PRIVATE KEY-----\nabc\n');
   assert.strictEqual(r.code, 1);
   assert.ok(r.out.findings.some((f) => f.kind === 'private-key'));
 });
@@ -34,7 +35,7 @@ test('a planted github token fails the check', () => {
 });
 
 test('a service-account JSON fails the check', () => {
-  const r = scan('{"type": "service_account", "project_id": "x", "private_key": "-----BEGIN PRIVATE KEY-----"}\n');
+  const r = scan('{"type": ' + '"service_account", "project_id": "x", ' + '"private_key": "-----BEGIN ' + 'PRIVATE KEY-----"}\n');
   assert.strictEqual(r.code, 1);
   assert.ok(r.out.findings.some((f) => f.kind === 'service-account-json' || f.kind === 'private-key'));
 });

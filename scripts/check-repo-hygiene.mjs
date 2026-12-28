@@ -9,12 +9,22 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url).pathname;
 /* --file scans one path instead of the tracked tree, so a test can plant a fake secret and see it caught
    without ever committing it. */
+/* NEW-12 (28 Dec 2026): one file has to carry a secret-shaped string to prove this check fires - the test that
+   plants a fake key. It is excluded by PATH, with the reason written here, and not by a baseline entry: a
+   baseline entry would say "this file may contain a private key", which is the sentence you never want
+   attached to a test a contributor might edit. The test writes its fake key into a temporary file outside the
+   tracked tree, so the scanner is still proved on content it has never seen, and this exclusion covers only
+   the test's own source. */
+const EXCLUDE = new Map([
+  ['tests/repo-hygiene.test.mjs', 'plants fake secret shapes to prove this check fires'],
+]);
 const onlyArg = process.argv.indexOf('--file');
 const files = onlyArg > -1
   ? [process.argv[onlyArg + 1]]
   : execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' })
   .split('\n').filter(Boolean)
-  .filter((f) => !/^node_modules\//.test(f) && !/\.(png|jpe?g|webp|gif|ico|woff2?|ttf|pdf|mp4|zip|tgz)$/i.test(f));
+  .filter((f) => !/^node_modules\//.test(f) && !/\.(png|jpe?g|webp|gif|ico|woff2?|ttf|pdf|mp4|zip|tgz)$/i.test(f))
+  .filter((f) => !EXCLUDE.has(f));
 
 /* the one key-shaped value that is expected, because a Firebase web API key is a public client key: it is
    only safe with HTTP-referrer and API restrictions in Google Cloud, and it belongs in these files and no
@@ -84,6 +94,7 @@ if (process.argv.includes('--json')) {
   process.stdout.write(JSON.stringify({ files: files.length, fails: fails.length, warns: warns.length, findings }, null, 1) + '\n');
 } else {
   for (const x of findings) console.log(`${x.level.toUpperCase()} ${x.kind} ${x.file}:${x.line}`);
-  console.log(`repo hygiene: ${files.length} tracked files, ${fails.length} new secret-shaped, ${warns.length} new contact-data outside the directory (${baseline.size} known-benign on the baseline)`);
+  const scope = onlyArg > -1 ? '1 file' : `${files.length} tracked files scanned, ${EXCLUDE.size} excluded by rule`;
+  console.log(`repo hygiene: ${scope}, ${fails.length} new secret-shaped, ${warns.length} new contact-data outside the directory (${baseline.size} known-benign on the baseline)`);
 }
 process.exit(fails.length ? 1 : 0);
