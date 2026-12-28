@@ -1012,3 +1012,44 @@ change and does not add a read.
 integrity check runs. It exists so the refusal can be proved end to end (`PM_ORPHAN_TEST=1 node
 scripts/build-site.mjs` stops with exit 1 and names the slug). It cannot fire without the variable set, and
 it is written down here so nobody finds it later and wonders what it is for.
+
+## 28 Dec 2026 - build stages, and the API gate brought to parity
+
+**Build time (parent instruction: treat it as a defect).** `scripts/build-site.mjs` now runs as named stages -
+copy, cards, minify, pages, paginate, guard, sitemap, index - with `--stage` to run any subset into the dist/
+that is already there, and `--clean` for CI. Each stage prints its own wall time as it ends.
+
+Measured on this box, 1,002 company pages in dist/:
+
+| stage | time | note |
+|---|---|---|
+| copy, clean (`--clean`) | 100,275 ms | dominated by deleting the previous dist/ (34 s for a 2,000-file tree, 100 s once it held the 1,002 company pages) |
+| copy, incremental cold | 39,583 ms | 558 files copied, nothing matching yet |
+| copy, incremental warm | 80 ms | 557 unchanged, 1 copied, 0 pruned |
+| cards | 457 ms - 51,441 ms | same code, same input; this box's write latency varies wildly |
+| minify | 2,952 - 4,150 ms | 19 inline scripts |
+| pages | 6,326 - 6,830 ms | 1,002 pages |
+| paginate | 135 - 142 ms | |
+| guard | 14 - 48 ms | |
+| sitemap | 19 - 67 ms warm, 2,943 ms cold | |
+| index | 604 - 699 ms | |
+
+Root cause of the overrun: the copy stage, and inside it the delete. Not the directory work - cards, paginate
+and guard together are under a second on a normal run. The fix is incremental copy: files are left alone when
+size and preserved mtime match, and the prune deletes only paths this stage copied last time that no longer
+exist in site/, tracked in a manifest outside dist/ and gitignored, so generated trees (co/, data/, js/,
+sitemap.xml) are never touched.
+
+**Full build verified end to end** (stage by stage, after the change): 36 visible cards + 966 as data, 1,002
+company pages, "0 cards without a page, 1002 linked from the directory list", sitemap 1,005 addresses with
+1,002 company pages, company index 1,002 names, home page 457 KB raw / 96.8 KB gzipped, `id="co-more"` present.
+
+**API gate parity (commit 57715375).** The rules' apiData read is `isAdmin() || (signedIn() && notSuspended()
+&& goldSealed())` (:852). The page's `apiGateState()` added `ACCT.verified === true` on top. Since
+`goldSealed()` (:825) calls `ownsCompanyPage()` (:638), which requires `email_verified == true`, the page's
+extra test was dead code: the seal already implies a verified caller. The page now makes the same test as the
+rules. `tests/api-gate-parity.test.mjs` pins one seal function per runtime, both restricted services reading
+it, and no separate verification test on either side.
+
+Corrected statement for the report: email verification is not a separate API or CV entitlement - it is implied
+by the seal, because the seal test requires it. Job ads additionally require `verifiedUser()` outright (:135).
