@@ -1076,6 +1076,28 @@ service cloud.firestore {
                     || (request.resource.data.get('domainOverride', false) == true
                         && request.resource.data.reviewNote is string
                         && request.resource.data.reviewNote.size() >= 8))));
+      /* 29 Dec 2026, NEW-03: a claimant whose claim was rejected could never resubmit, because the
+         document exists and the only update rule was the admin's. This lets a claimant put their own
+         rejected claim back to pending with the same fields a fresh claim carries. Only their own: the
+         uid and slug on the document cannot change, the account address cannot change, and nothing but
+         a rejected claim can be moved this way. The admin approval rule above is untouched. */
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && resource.data.status == 'rejected'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.slug == resource.data.slug
+        && request.resource.data.googleEmail == resource.data.googleEmail
+        && request.resource.data.reviewedBy == ''
+        && request.resource.data.reviewNote == ''
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt','createdAt','reviewedAt','reviewedBy','reviewNote','workEmail','workEmailDomain','companyDomain','domainMatch','confirmToken','companyName','name','role'])
+        && request.resource.data.workEmail is string && request.resource.data.workEmail.size() <= 160
+        && request.resource.data.workEmailDomain is string && request.resource.data.workEmailDomain.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.role is string && request.resource.data.role.size() <= 120;
       allow delete: if isAdmin();
     }
     /* 28 Dec 2026, his instruction: the confirmation record the mailed link turns on. Its id is the

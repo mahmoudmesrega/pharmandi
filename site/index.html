@@ -11199,9 +11199,17 @@ async function pmBootFB(){
       };
       var res=await BE.createOnce(ref,data);
       var d0=res.data||{};
+      /* 29 Dec 2026, NEW-03: a rejected claim used to be a dead end - the record existed, so the send
+         came back as an update the claimant may not make. A rejected claim is now put back to pending
+         with the same fields a fresh claim carries, and the confirmation starts again. */
+      var resubmitted=false;
+      if(!res.created && String(d0.status||'')==='rejected'){
+        await fs.setDoc(ref,data);
+        resubmitted=true;
+      }
       var tok=String((res.created?confirmToken:d0.confirmToken)||'');
       var sent=false, sendErr='';
-      if(res.created&&tok){
+      if((res.created||resubmitted)&&tok){
         /* the confirmation record is written before the mail goes out, so a link opened at once still
            has a record to confirm */
         try{ await BE.claimConfirmCreate(tok,{claimId:String(u.uid)+'__'+slug,slug:slug,email:work}); }
@@ -11211,7 +11219,7 @@ async function pmBootFB(){
           sent=!!(ms&&ms.ok); if(!sent&&ms&&ms.reason) sendErr=String(ms.reason);
         }catch(e){ sendErr=String((e&&(e.code||e.message))||e); }
       }
-      return {existing:!res.created,status:String(d0.status||'pending'),claim:d0,mailSent:sent,mailError:sendErr,confirmToken:tok};
+      return {existing:!res.created&&!resubmitted,resubmitted:resubmitted,status:String(d0.status||'pending'),claim:d0,mailSent:sent,mailError:sendErr,confirmToken:tok};
     },
     /* 27 Dec 2026, his brief: the admin queue reads companyClaims and its two buttons act on one record.
        Approve is one batch - the claim, the company record with the yellow badge, the owner binding and
