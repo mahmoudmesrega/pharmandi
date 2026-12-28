@@ -2959,6 +2959,17 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     }
   }
 
+  /* 28 Dec 2026: what the form was opened with, so a save can write only what the person changed. */
+  var SNAP={};
+  function snap(){
+    SNAP={};
+    ['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size'].forEach(function(k){
+      var el=$('d-'+k); SNAP[k]=el?String(el.value||''):'';
+    });
+    SNAP.phone=$('d-phone')?String($('d-phone').value||''):'';
+    SNAP.email=$('d-email')?String($('d-email').value||''):'';
+    SNAP.contactPerson=$('d-contactPerson')?String($('d-contactPerson').value||''):'';
+  }
   function fillPage(){
     var p=PROF||{}, c=CONT||{};
     ['nameAr','nameEn','oneLineAr','oneLineEn','addressAr','addressEn','site','founded','size'].forEach(function(k){
@@ -2969,15 +2980,35 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     $('d-contactPerson').value=c.contactPerson||'';
   }
 
+  function paint(d){
+      PROF.products=PROF.products||[]; PROF.equipment=PROF.equipment||[]; PROF.photos=PROF.photos||[];
+      return d;
+  }
   function load(){
     if(!(window.BE&&BE.loadCompanyPage)) return Promise.reject(new Error('no-be'));
     return BE.loadCompanyPage(slug).then(function(d){
       PROF=(d&&d.profile)||{}; CONT=(d&&d.contacts)||{};
+      /* 28 Dec 2026, the data-loss bug found on the live site: a company that has never saved from this
+         dashboard has no companyProfiles document, so every field opened blank over a record full of
+         content, and a save from that form wrote the blanks over what the company never saw. When the
+         database has nothing, the form opens with the record's own values instead, and the save below
+         writes only the fields the person actually changed. */
+      if(!PROF || !Object.keys(PROF).length){
+        return fetch('/data/co/'+encodeURIComponent(slug)+'.json',{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }).then(function(rec){
+          if(rec){
+            PROF={nameAr:rec.nameAr,nameEn:rec.nameEn,oneLineAr:rec.oneLineAr,oneLineEn:rec.oneLineEn,
+                  addressAr:rec.addressAr,addressEn:rec.addressEn,site:rec.site,founded:rec.founded,logo:rec.logo||''};
+            CONT={phone:rec.phone||[],email:(rec.email||[])[0]||'',contactPerson:''};
+            PROF.__fromRecord=true;
+          }
+          return paint(d);
+        });
+      }
       PRODUCTS=(PROF.products||[]).filter(function(x){return x&&typeof x==='object';});
       EQUIP=(PROF.equipment||[]).filter(function(x){return x&&typeof x==='object';});
       PHOTOS=(PROF.photos||[]).filter(function(x){return typeof x==='string'&&x;});
       LOGO=PROF.logo||'';
-      fillPage(); paintId(); renderTiles('products'); renderTiles('equipment'); renderPhotos();
+      fillPage(); snap(); paintId(); renderTiles('products'); renderTiles('equipment'); renderPhotos();
       select(CUR);
       if(d&&d.contactsDenied) msg('d-msg-page', T('الهاتف والبريد غير ظاهرين لهذا الحساب. يجب أن تكون مسجّل الدخول بحساب صاحب الصفحة المعتمد.','Phone and email are not visible to this account. You need to be signed in as the approved owner.'),'hint');
       else msg('d-msg-page', T('محفوظ في السجل. عدّل واحفظ.','Read from the record. Change it and save.'),'hint');
@@ -2999,6 +3030,16 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     }
     d.phone=$('d-phone').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);
     d.email=val('d-email'); d.contactPerson=val('d-contactPerson');
+    /* 28 Dec 2026: write only what changed. A field the person never touched keeps whatever the record
+       holds, so a save can no longer blank a value the form did not show. */
+    var changed={};
+    Object.keys(d).forEach(function(k){
+      var before = k==='phone' ? SNAP.phone : (k==='email' ? SNAP.email : (k==='contactPerson' ? SNAP.contactPerson : SNAP[k]));
+      var now = k==='phone' ? d.phone.join('\n') : String(d[k]==null?'':d[k]);
+      if(String(before==null?'':before) !== String(now)) changed[k]=d[k];
+    });
+    if(!Object.keys(changed).length){ msg('d-msg-page', T('لا يوجد تغيير.','Nothing changed.'),'hint'); return; }
+    d=changed;
     if(!(window.BE&&BE.saveCompanyProfile)){ msg('d-msg-page', T('ما زالت الصفحة قيد التحميل.','The page is still loading.'),'bad'); return; }
     btn.disabled=true; msg('d-msg-page', T('بنحفظ...','Saving...'),'hint');
     BE.saveCompanyProfile(slug,d)
