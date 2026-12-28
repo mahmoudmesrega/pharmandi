@@ -1134,3 +1134,30 @@ reads. That points at a clause inside `okAd` itself rather than at a missing doc
 clauses (create the ad with one optional field removed at a time, starting with `dayStart`, `images`, `logo`,
 `price`, `cur`, `cond`), and check `duration.value(24, 'h')` against the emulator's clock handling. Nothing in
 the rule has been changed to make a case pass.
+
+## 28 Dec 2026 - the company flow, run on the live site
+
+Run against https://pharmandi.com as it stands (live ruleset f66041d5, live build from 26 Dec), signed in
+through the site's own dialog as the test company account. Nothing deleted; one field saved in the test
+company's dashboard as the company itself.
+
+| step | result | evidence |
+|---|---|---|
+| 1. company signs in | PASS | signed in as pharmandi9+qa.company@gmail.com through the site dialog; the page reports that account |
+| 2. claims its page | PASS in the database, FAIL on the page | companyClaims holds the claim and a second account's rejected claim on the same company; the public page still shows the "claim this page" invitation |
+| 3. admin approves in one press | PASS | companies/masragawy-test (badge yellow) and companyOwners/masragawy-test (approvedUid) share approvedAt 1798373380525 and the same approvedBy - one batch, two documents |
+| 4. seal shows on the public page | FAIL | no badge, seal, gold or verified element on /co/masragawy-test.html; the word appears only in stylesheet and script text. Screenshot: cloud-browser-20261228-071304.png |
+| 5. company edits its page and it saves | PASS in the dashboard, FAIL on the page | one-line saved, "Saved", value still there after a reload; the same line is absent from the served /co/masragawy-test.html |
+| 6. a second account cannot edit | PASS at both levels | page answers "This account is not approved for a company page"; against the live ruleset the owner write is 200, the second account 403, signed out 403 |
+
+Two defects found while running it:
+
+- **The dashboard opens empty.** Every field - name, one-line, address, phone, email, website, contact person -
+  is blank for a company whose public page has content, so the form does not prefill from the record. A company
+  that saves from it writes blanks over fields it never saw.
+- **Edits never reach the public page.** The dashboard writes companyProfiles/{slug}; the public company page is
+  built from the static records. The write is correct and the page cannot show it, so "a claimed company can
+  edit its page and it actually saves" is true only of the dashboard today.
+
+The live ruleset is saved verbatim at audit/2026-12-28/live-rules-f66041d5-4ba9-4f7b-a1a9-79a5eca3f561.rules
+(1,203 lines) and the two profile-write cases were run against that file, not against the branch.
