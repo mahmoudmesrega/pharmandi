@@ -77,7 +77,7 @@ const root = new URL('../', import.meta.url).pathname;
    dist/, exactly as before. With --stage cards,pages,paginate,sitemap,index it runs only those, into the
    dist/ that is already there, so the whole build fits inside a short command window and a slow stage can
    be measured instead of guessed at. Every stage prints its own wall time, and the run ends with the table. */
-const STAGES = ['copy', 'cards', 'minify', 'pages', 'paginate', 'guard', 'sitemap', 'index'];
+const STAGES = ['copy', 'cards', 'minify', 'pages', 'paginate', 'guard', 'sitemap', 'index', 'split'];
 const argv = process.argv.slice(2);
 const sIdx = argv.indexOf('--stage');
 let selected = STAGES;
@@ -274,6 +274,13 @@ await stage('sitemap', () => {
 });
 await stage('index', () => {
   console.log('company index: ' + writeCompanyIndex(root) + ' names');
+});
+
+// 29 Dec 2026, Phase Eight: the companies view leaves the homepage document. It runs last, on the
+// finished dist, so every earlier stage still sees the whole page. Same bytes, moved to a fragment
+// the page fetches the first time the view opens (pmStampView in site/index.html).
+await stage('split', () => {
+  execFileSync(process.execPath, [root + 'scripts/split-companies-fragment.mjs'], { cwd: root, stdio: 'inherit' });
 });
 
 const total = timings.reduce((a, t) => a + t.ms, 0);

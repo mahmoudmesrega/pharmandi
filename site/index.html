@@ -10380,8 +10380,31 @@ function pmSyncLangUrl(){
   try{ if(typeof pmLangMeta==='function') pmLangMeta(); }catch(e){}
   try{ if(typeof pmSetTitle==='function') pmSetTitle(); }catch(e){}
 }
+/* 29 Dec 2026, Phase Eight: the companies view is 3,243 nodes and about a quarter of the document,
+   shipped to every visitor whether or not they open it. After the build, that section's markup is
+   split out into fragments/companies.html and fetched the first time the view opens. Same markup,
+   same styles, same filters - only the moment it arrives changed. */
+function pmStampView(v){
+  try{
+    var sec=document.getElementById(v);
+    if(!sec || sec.childElementCount || !window.fetch) return;
+    var urls={companies:'fragments/companies.html'}, url=urls[v];
+    if(!url || sec.getAttribute('data-loading')) return;
+    sec.setAttribute('data-loading','1');
+    fetch(url,{credentials:'same-origin'}).then(function(r){ return r.ok?r.text():''; }).then(function(html){
+      if(html){
+        sec.innerHTML=html;
+        if(typeof applyLang==='function') applyLang();
+        /* the filters and the count live in the section that just arrived */
+        if(typeof window.pmCoFilters==='function'){ try{ window.pmCoFilters(); }catch(e){} }
+      }
+      sec.removeAttribute('data-loading');
+    }).catch(function(){ sec.removeAttribute('data-loading'); });
+  }catch(e){}
+}
 function showView(){
   var v=currentView();
+  pmStampView(v);
   vfyRoute();
   var no=document.getElementById('nav-owner'); if(no) no.style.display=ownerMode?'':'none';
   /* 21 Dec 2026, his word: the Subscriptions word is his alone now. The page carries no such link at
@@ -12234,8 +12257,13 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   /* 16 Dec 2026, his three requests for the Companies section: search by name, a country control,
      and Egypt first when nothing is chosen. Everything here works on the cards already in the page,
      so typing never fetches the directory again. */
-  (function(){
-    var grid=document.querySelector('#co-static .cogrid'); if(!grid) return;
+  (function coFilters(){
+    /* 29 Dec 2026, Phase Eight: the companies markup now arrives after the page (fragments/companies.html),
+       so on the first run there is no grid yet and this block used to give up for good. It names itself
+       instead, and the stamping code calls it once the fragment is in the page. */
+    var grid=document.querySelector('#co-static .cogrid');
+    if(!grid){ window.pmCoFilters=coFilters; return; }
+    window.pmCoFilters=coFilters;
     var q=document.getElementById('co-q'), sel=document.getElementById('co-country'), rsel=document.getElementById('co-role'), count=document.getElementById('co-found');
     if(!q||!sel) return;
     /* AUD-13 (27 Dec 2026): the cards beyond the first page arrive as a static asset, so the collection
