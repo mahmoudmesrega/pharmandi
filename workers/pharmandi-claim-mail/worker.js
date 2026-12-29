@@ -23,21 +23,34 @@
 const CODE_TRIES = 5;
 const CODE_MINUTES = 15;
 const REISSUE_SECONDS = 60;
-const CORS = (env) => ({
-  'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN || 'https://pharmandi.com',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-  'Access-Control-Max-Age': '86400'
-});
+/* 29 Dec 2026: ALLOWED_ORIGIN takes a comma separated list so a preview instance can be tested on its
+   own host without loosening production. Production's value stays exactly https://pharmandi.com; the
+   reply echoes whichever listed origin asked, never a wildcard. */
+const origins = (env) => String(env.ALLOWED_ORIGIN || 'https://pharmandi.com')
+  .split(',').map((s) => s.trim()).filter(Boolean);
+const CORS = (env, origin) => {
+  const list = origins(env);
+  const allow = origin && list.includes(origin) ? origin : (list[0] || 'https://pharmandi.com');
+  return {
+    'Access-Control-Allow-Origin': allow,
+    'Vary': 'Origin',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Max-Age': '86400'
+  };
+};
+/* Where the confirmation records live. Production uses claimConfirmations; a preview instance points
+   this at a collection that can be cleared, so a test run never leaves a live confirmation behind. */
+const confirmations = (env) => String(env.CONFIRMATIONS_COLLECTION || 'claimConfirmations').trim() || 'claimConfirmations';
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, n);
 
 export default {
   async fetch(request, env) {
-    const cors = CORS(env);
+    const origin = request.headers.get('Origin') || '';
+    const cors = CORS(env, origin);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405, cors);
-    const origin = request.headers.get('Origin') || '';
-    if (env.ALLOWED_ORIGIN && origin && origin !== env.ALLOWED_ORIGIN) return json({ ok: false, error: 'origin' }, 403, cors);
+    if (origin && !origins(env).includes(origin)) return json({ ok: false, error: 'origin' }, 403, cors);
 
     let body;
     try { body = await request.json(); } catch (e) { return json({ ok: false, error: 'json' }, 400, cors); }
@@ -70,7 +83,7 @@ export default {
 /* ---------------- issuing ---------------- */
 async function issue(env, db, claim, claimId, cors) {
   const nowMs = Date.now();
-  const existing = await db.get('claimConfirmations/' + claimId);
+  const existing = await db.get(confirmations(env) + '/' + claimId);
   if (existing && existing.confirmedAt) return json({ ok: false, error: 'already-confirmed' }, 409, cors);
   /* 29 Dec 2026: the tries belong to the claim, not to the code. A new code does not reset them,
      otherwise a claimant could ask for a fresh five every time. */
@@ -88,13 +101,13 @@ async function issue(env, db, claim, claimId, cors) {
   };
   if (existing) {
     /* the code and the expiry move; the attempts, the uid and any confirmedAt stay exactly as they are */
-    await db.patch('claimConfirmations/' + claimId, {
+    await db.patch(confirmations(env) + '/' + claimId, {
       code: { stringValue: code },
       expiresAt: ts(expiresMs),
       lastIssuedAt: { integerValue: String(nowMs) }
     }, existing.updateTime);
   } else {
-    await db.create('claimConfirmations/' + claimId, {
+    await db.create(confirmations(env) + '/' + claimId, {
       claimId: { stringValue: claimId },
       uid: { stringValue: record.uid },
       slug: { stringValue: record.slug },
@@ -114,7 +127,7 @@ async function issue(env, db, claim, claimId, cors) {
 
 /* ---------------- confirming ---------------- */
 async function confirm(db, claim, claimId, typed, cors) {
-  const doc = await db.get('claimConfirmations/' + claimId);
+  const doc = await db.get(confirmations(env) + '/' + claimId);
   if (!doc) return json({ ok: false, state: 'expired' }, 409, cors);
   if (doc.confirmedAt) return json({ ok: false, state: 'already' }, 409, cors);
   const attempts = Number(doc.attempts || 0);
@@ -124,11 +137,11 @@ async function confirm(db, claim, claimId, typed, cors) {
 
   if (typed !== String(doc.code || '')) {
     /* a wrong code costs a try, and the try is written before the answer goes back */
-    await db.patch('claimConfirmations/' + claimId, { attempts: { integerValue: String(attempts + 1) } }, doc.updateTime);
+    await db.patch(confirmations(env) + '/' + claimId, { attempts: { integerValue: String(attempts + 1) } }, doc.updateTime);
     const left = CODE_TRIES - (attempts + 1);
     return json({ ok: false, state: left > 0 ? 'wrong' : 'locked', triesLeft: Math.max(0, left) }, 200, cors);
   }
-  await db.patch('claimConfirmations/' + claimId, { confirmedAt: ts(Date.now()), code: { stringValue: String(doc.code || '') } }, doc.updateTime);
+  await db.patch(confirmations(env) + '/' + claimId, { confirmedAt: ts(Date.now()), code: { stringValue: String(doc.code || '') } }, doc.updateTime);
   return json({ ok: true, state: 'confirmed', triesLeft: CODE_TRIES - attempts }, 200, cors);
 }
 
