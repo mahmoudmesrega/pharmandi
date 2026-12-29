@@ -1,0 +1,20 @@
+# Preview site: pharmandi-preview.pharmandi9.workers.dev
+#
+# This is a Workers static-assets deployment, not a script: the version record for the live preview
+# worker shows assets with serve_directly and no main module. It was published by wrangler on 14 Dec
+# 2026, but no config for it existed in the repository, so the next deploy had to be reverse
+# engineered from the deployed version. This file is that config.
+#
+# Deploy (nothing here touches pharmandi.com):
+#   node scripts/build-site.mjs
+#   CLOUDFLARE_API_TOKEN=... npx wrangler@4 deploy --config wrangler.preview.toml
+#
+# The claim page's preview worker is a separate Worker, pharmandi-claim-mail-preview, whose
+# ALLOWED_ORIGIN is this host. Keep the two in step: if the preview host changes, that Worker's
+# ALLOWED_ORIGIN must change with it.
+
+name = "pharmandi-preview"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./site"
