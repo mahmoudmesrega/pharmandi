@@ -19,7 +19,7 @@ import {
 const RULES = readFileSync(process.env.RULES_FILE || 'firestore.rules', 'utf8');
 const env = await initializeTestEnvironment({
   projectId: 'pharmandi-sec-test',
-  firestore: { rules: RULES, host: '127.0.0.1', port: 8089 },
+  firestore: { rules: RULES, host: '127.0.0.1', port: 8091 },
 });
 
 // okAd() requires request.time to fall inside the ad's own dayStart window, so the day has to be
@@ -70,7 +70,13 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'users/ALICE'), { name: 'Alice', company: 'Acme' });
   await setDoc(doc(db, 'users/CAROL'), { name: 'Carol', company: 'Acme' });
   await setDoc(doc(db, 'users/DAVE'), { name: 'Dave', company: 'Acme' });
-  await setDoc(doc(db, 'accounts/ERIN'), { plan: 'free', verified: true });
+  /* 29 Dec 2026: his badge model is the posting key - canPost() requires blue or yellow on the
+     account - so the accounts that post in these cases carry one. The unbadged case below proves the
+     gate is real. */
+  await setDoc(doc(db, 'accounts/ALICE'), { plan: 'free', verified: true, badge: 'blue' });
+  await setDoc(doc(db, 'accounts/CAROL'), { plan: 'free', verified: true, badge: 'blue' });
+  await setDoc(doc(db, 'accounts/DAVE'), { plan: 'free', verified: true, badge: 'blue' });
+  await setDoc(doc(db, 'accounts/ERIN'), { plan: 'free', verified: true, badge: 'blue' });
   await setDoc(doc(db, 'users/ERIN'), { name: 'Erin', company: 'Acme' });
   await setDoc(doc(db, 'users/ALICE/favorites/f1'), { id: 'm:0' });
   /* 13 Dec 2026: a real published ad carries the fields the create rule requires (location, contact,
@@ -431,6 +437,8 @@ await expectDeny('OWN', 'a job cannot be posted by an account with no card', () 
 await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
   await setDoc(doc(db, 'companyCards/SEALED'), { name: 'Sealed Pharma', listed: true, ts: 1 });
+  // 29 Dec 2026: posting needs a badge under canPost(); this account carries the yellow seal.
+  await setDoc(doc(db, 'accounts/SEALED'), { plan: 'free', verified: true, badge: 'yellow' });
   await setDoc(doc(db, 'companies/sealed pharma'), { name: 'Sealed Pharma', verified: true });
   // 22 Dec 2026: a job now needs the owner record, not just a listed company. This is the admin's
   // approval for Sealed Pharma, and it is what lets the case below post.
