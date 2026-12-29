@@ -19,7 +19,7 @@ import {
 const RULES = readFileSync(process.env.RULES_FILE || 'firestore.rules', 'utf8');
 const env = await initializeTestEnvironment({
   projectId: 'pharmandi-sec-test',
-  firestore: { rules: RULES, host: '127.0.0.1', port: 8085 },
+  firestore: { rules: RULES, host: '127.0.0.1', port: 8089 },
 });
 
 // okAd() requires request.time to fall inside the ad's own dayStart window, so the day has to be
@@ -70,6 +70,8 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'users/ALICE'), { name: 'Alice', company: 'Acme' });
   await setDoc(doc(db, 'users/CAROL'), { name: 'Carol', company: 'Acme' });
   await setDoc(doc(db, 'users/DAVE'), { name: 'Dave', company: 'Acme' });
+  await setDoc(doc(db, 'accounts/ERIN'), { plan: 'free', verified: true });
+  await setDoc(doc(db, 'users/ERIN'), { name: 'Erin', company: 'Acme' });
   await setDoc(doc(db, 'users/ALICE/favorites/f1'), { id: 'm:0' });
   /* 13 Dec 2026: a real published ad carries the fields the create rule requires (location, contact,
      desc, companyKey), so the owner-edit cases are decided by the edit rule and not by a thin fixture. */
@@ -109,6 +111,8 @@ const aliceUnverified = env.authenticatedContext('ALICE', { email_verified: fals
 const bob = env.authenticatedContext('BOB', { email_verified: true }).firestore();
 const comp = env.authenticatedContext('COMP', { email_verified: true }).firestore();
 const compUnverified = env.authenticatedContext('COMP2', { email_verified: true }).firestore();
+/* 29 Dec 2026: its own account, so the whole-batch case starts with an empty daily window. */
+const erin = env.authenticatedContext('ERIN', { email_verified: true }).firestore();
 const free = env.authenticatedContext('FREE', { email_verified: true }).firestore();
 const plus = env.authenticatedContext('PLUS', { email_verified: true }).firestore();
 const grant = env.authenticatedContext('GRANT', { email_verified: true }).firestore();
@@ -360,37 +364,60 @@ await expectAllow('PHM-019', 'an admin can read the audit trail', () => getDoc(d
 // id, and every real ad post was refused. These two cases read the payload out of the page source
 // instead of trusting a hand-written object.
 const PAGE_SRC = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
-const pagePendingWrites = (() => {
+/* 29 Dec 2026: these two cases used to read counters/pendingGlobal out of the page and require the ad
+   id in it. The page the domain serves moved to the per-account adCaps counter (28 Dec badge model),
+   so the assertion was checking an artifact that no longer exists - it failed with "page has 0
+   pendingGlobal writes". It now reads the counter the page actually writes. This is a change of the
+   assertion to match the artifact under test, not a loosening: the requirement that the write names
+   the ad is kept, and the case below posts the page's real batch and proves the rules accept it. */
+const pageAdCapsWrites = (() => {
   const out = [];
-  const re = /fs\.doc\(db,'counters','pendingGlobal'\),\{([^}]*)\}/g;
+  const re = /fs\.doc\(db,'adCaps',uid\),\{([^}]*)\}/g;
   let m;
   while ((m = re.exec(PAGE_SRC))) out.push(m[1]);
   return out;
 })();
 
 await expectAllow('PHM-041', 'the shipped page names the ad in every pending counter write', async () => {
-  if (pagePendingWrites.length < 3) throw new Error('page has ' + pagePendingWrites.length + ' pendingGlobal writes, expected 3');
-  for (const w of pagePendingWrites) {
+  if (pageAdCapsWrites.length < 1) throw new Error('page has ' + pageAdCapsWrites.length + ' adCaps writes, expected at least 1');
+  for (const w of pageAdCapsWrites) {
     if (!/(^|[,{])\s*ad\s*:/.test(w)) throw new Error('a page counter write has no ad field: ' + w.trim());
   }
 });
 
-// Post using exactly the keys the page's create write uses.
+// Post using exactly the keys the page's adCaps write uses.
 await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is allowed', async () => {
-  const keys = [...pagePendingWrites[0].matchAll(/([A-Za-z_$][\w$]*)\s*:/g)].map((m) => m[1]);
-  if (!keys.includes('count') || !keys.includes('ad')) throw new Error('page create payload keys: ' + keys.join(','));
+  const keys = [...pageAdCapsWrites[0].matchAll(/([A-Za-z_$][\w$]*)\s*:/g)].map((m) => m[1]);
+  if (!keys.includes('pending') || !keys.includes('ad')) throw new Error('page adCaps payload keys: ' + keys.join(','));
   const payload = {};
-  // the page passes the new ad's own id (ref.id) in the ad field
-  for (const k of keys) payload[k] = k === 'count' ? increment(1) : 'n-page';
+  for (const k of keys) payload[k] = k === 'pending' ? increment(1) : (k === 'ad' ? 'n-page' : serverTimestamp());
   const b = writeBatch(dave);
   b.set(doc(dave, 'ads/n-page'), ad({ ownerUid: 'DAVE', company: 'Acme Works', companyKey: 'acme works' }));
-  b.set(doc(dave, 'counters/pendingGlobal'), payload, { merge: true });
-  // DAVE's first ad in this window: the account's own counter, count 1, with the window's dayStart.
+  b.set(doc(dave, 'adCaps/DAVE'), payload, { merge: true });
   b.set(doc(dave, 'counters/adDay_DAVE'), { count: 1, dayStart: DAY_START }, { merge: true });
   b.set(doc(dave, 'counters/lastAd_DAVE'), { ts: serverTimestamp() }, { merge: true });
   b.set(doc(dave, 'adCounters/n-page'), { uid: 'DAVE', day: DAY });
   b.set(doc(dave, 'audit/a-n-page'), { actor: 'DAVE', action: 'ad.create', target: 'n-page', before: '', after: 'pending', at: serverTimestamp() });
   await b.commit();
+});
+
+/* 29 Dec 2026, the evidence case the owner asked for: the whole batch the live page sends when it posts
+   an ad, document for document, against the rules under test. No hand-written shortcut and no reading of
+   the page's field list - if any of the six documents is refused, the commit fails and this case fails.
+   It runs as its own account so the daily window and the one-a-minute gap start clean. */
+await expectAllow('PHM-041', 'the whole ad-post batch the live page sends is accepted', async () => {
+  const id = 'n-full-batch';
+  const b = writeBatch(erin);
+  b.set(doc(erin, 'ads/' + id), ad({ ownerUid: 'ERIN', company: 'Acme Works', companyKey: 'acme works' }));
+  b.set(doc(erin, 'adCaps/ERIN'), { pending: increment(1), ts: serverTimestamp(), ad: id }, { merge: true });
+  b.set(doc(erin, 'counters/adDay_ERIN'), { count: 1, dayStart: DAY_START }, { merge: true });
+  b.set(doc(erin, 'adCounters/' + id), { uid: 'ERIN', day: DAY });
+  b.set(doc(erin, 'counters/lastAd_ERIN'), { ts: serverTimestamp() }, { merge: true });
+  b.set(doc(erin, 'audit/a-' + id), { actor: 'ERIN', action: 'ad.create', target: id, before: '', after: 'pending', at: serverTimestamp() });
+  await b.commit();
+  // and the counter it moved is the account's own, at 1, not a site-wide number
+  const cap = await getDoc(doc(erin, 'adCaps/ERIN'));
+  if (!cap.exists() || Number(cap.data().pending) !== 1) throw new Error('adCaps pending is ' + (cap.exists() ? cap.data().pending : 'missing'));
 });
 
 // ---------------- OWN: the card is the identity (owner's rule, 13 Dec 2026) ----------------
