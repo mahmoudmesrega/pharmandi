@@ -28,6 +28,27 @@ function primaryRole(roles) {
   return '';
 }
 
+/* The same rule as append-cards.mjs and coInitials in the page: industry words do not count as the
+   second initial, and an Al-/El-/ال prefix is the A with the word after it as the distinctive one. */
+const CO_LEGAL = /^(ltd|limited|co|inc|llc|pvt|private|gmbh|ag|sa|srl|spa|plc|corp|corporation|company|the|and|of|for|de|di|bv|nv|ab|as|oy|kg|sl|sas|ooo|jsc|pjsc)$/i;
+const CO_GENERIC = /^(pharmaceutical|pharmaceuticals|pharma|pharmachem|pharmaseuticals|industries|industry|ind|laboratories|laboratory|labs|lab|chemicals|chemical|drugs|drug|healthcare|health|group|holdings|international|intl|trading|import|export|imports|exports|manufacturing|mfg|sciences|science|biotech|biosciences|life|lifesciences|medical|medicines|medicine|products|cosmetics|nutrition|foods|food|agro|vet|veterinary|advanced|general|national|united|global|modern|arab|arabian|middle|east)$/i;
+function initialsFor(name) {
+  const all = String(name || '').replace(/[(),.&/]/g, ' ').split(/\s+/).filter(Boolean);
+  let w = all.filter((x) => !CO_LEGAL.test(x));
+  if (!w.length) w = all.length ? all : ['?'];
+  const first = w[0] || '';
+  const m = first.match(/^(al|el)[-\s]?(.+)$/i) || first.match(/^\u0627\u0644(.+)$/);
+  if (m && m[2]) {
+    const rest = [m[2], ...w.slice(1)].filter((x) => !CO_GENERIC.test(x));
+    return ('A' + (rest[0] || m[2]).charAt(0)).toUpperCase();
+  }
+  const sig = w.filter((x) => !CO_GENERIC.test(x));
+  const use = sig.length ? sig : w;
+  const a = use[0].charAt(0);
+  const b = use.length > 1 ? use[1].charAt(0) : (use[0].charAt(1) || '');
+  return (a + b).toUpperCase();
+}
+
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -89,6 +110,13 @@ export function renderCards(root) {
     const nameEnOut = nameEn || nameAr;
     const lineEn = (rec.one_line_en || '').trim();
     const lineAr = (rec.one_line_ar || rec.one_line_en || '').trim();
+
+    /* 29 Dec 2026: the two letters in the avatar come from the record's own name, by the rule in
+       append-cards.mjs, so the card and the page cannot disagree. The initials were baked in when the
+       card was first written, which is why a name like AL-Kindi Pharmaceutical Industries sat there
+       reading AP: the P came from "Pharmaceutical". */
+    const ini = initialsFor(nameEnOut || nameAr);
+    out = out.replace(/(<span class="ini">)[\s\S]*?(<\/span>)/g, '$1' + esc(ini) + '$2');
 
     // the two names in the heading
     out = out.replace(/(<span class="nm t-ar">)[\s\S]*?(<\/span>)/, '$1' + esc(nameAr) + '$2');
