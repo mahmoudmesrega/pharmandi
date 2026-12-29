@@ -3457,8 +3457,35 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
         </div>
       </div>
     </div>
+    <!-- 29 Dec 2026, his design: the mail carries six digits, and the page asks for them. The worker makes
+         the code and checks it; nothing in this page ever knows it. -->
+    <div class="cp-card cp-step" id="cp-code" hidden>
+      <div class="hd"><span class="n">2</span><span class="t-ar">أكد بريد العمل</span><span class="t-en">Confirm your work email</span></div>
+      <div class="cp-body">
+        <div>
+          <p id="cp-code-lead" style="margin:0 0 14px;font-size:13.6px;color:var(--ink-2);line-height:1.95"></p>
+          <div class="fld">
+            <label for="cp-code-in"><span class="t-ar">الرمز المكوَّن من ستة أرقام</span><span class="t-en">The six digit code</span></label>
+            <input id="cp-code-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" placeholder="000000" style="letter-spacing:.4em;font-size:20px;text-align:center" />
+          </div>
+          <p class="cp-msg" id="cp-code-msg"></p>
+          <div class="cp-acts">
+            <button type="button" class="btn" id="cp-code-go"><span class="t-ar">تأكيد البريد</span><span class="t-en">Confirm the address</span></button>
+            <button type="button" class="btn ghost" id="cp-code-again"><span class="t-ar">أرسل رمزًا جديدًا</span><span class="t-en">Send a new code</span></button>
+          </div>
+        </div>
+        <aside class="cp-side">
+          <h3><span class="t-ar">لماذا نطلب الرمز</span><span class="t-en">Why we ask for the code</span></h3>
+          <p class="rule"><span class="t-ar">الرمز يصل إلى بريد العمل الذي كتبته، وهو وحده ما يثبت أنك تستطيع قراءة بريد الشركة.</span><span class="t-en">The code goes to the work address you typed, and it is the one thing that shows you can read the company's mail.</span></p>
+          <ul>
+            <li><span class="t-ar">صلاحية الرمز خمس عشرة دقيقة</span><span class="t-en">A code is valid for fifteen minutes</span></li>
+            <li><span class="t-ar">خمس محاولات للطلب الواحد</span><span class="t-en">Five tries for each claim</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
     <div class="cp-card cp-step" id="cp-s3" hidden>
-      <div class="hd"><span class="n">2</span><span class="t-ar">طلبك وصل</span><span class="t-en">Your claim was received</span></div>
+      <div class="hd"><span class="n">3</span><span class="t-ar">طلبك وصل</span><span class="t-en">Your claim was received</span></div>
       <div class="cp-body">
         <div>
           <div class="done-ic">✓</div>
@@ -3533,7 +3560,10 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     }
     var owned=false;
     function step(n){
-      ['cp-s1','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!=='cp-s'+n); });
+      /* 29 Dec 2026: the code step sits between the form and the received card, so the step number and
+         the card id no longer share a suffix. */
+      var map={1:'cp-s1',2:'cp-code',3:'cp-s3'};
+      ['cp-s1','cp-code','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=(id!==map[n]); });
       var ow=$('cp-owned'); if(ow) ow.hidden=true;
     }
     /* 27 Dec 2026: the approved owner of this page sees that it is his, not the claim form again. */
@@ -3661,6 +3691,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       var co=$('cp-s3-co'); if(co) co.innerHTML='<bdi dir="ltr">'+esc(coName||slug)+'</bdi>';
       var line=$('cp-s3-state');
       if(line){
+        if(st==='confirmed') line.textContent=T2('Your work address is confirmed. Your claim is with Pharmandi for review, and nothing is approved automatically.','تم تأكيد بريد عملك. طلبك الآن لدى فارماندي للمراجعة، ولا يُعتمد أي طلب تلقائيًا.');
         if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
         else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. Write to us if you think that is wrong.','فارماندي راجعت الطلب وماوافقتش عليه. لو شايف إن ده غلط، كلّمنا.');
         else if(st==='unconfirmed') line.textContent=T2('We sent a confirmation link to the company email you typed. Open the link to confirm the address; Pharmandi cannot approve the claim before that confirmation.','أرسلنا رابط تأكيد إلى بريد الشركة الذي كتبته. افتح الرابط لتأكيد العنوان، ولا يمكن لفارماندي اعتماد الطلب قبل التأكيد.');
@@ -3674,9 +3705,82 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       (function wait(){
         if(!(window.BE&&BE.claimMine)){ if(++tries<100) setTimeout(wait,200); return; }
         BE.claimMine(slug).then(function(d){
-          if(d&&d.status){ showStatus(String(d.status)); }
+          if(!(d&&d.status)) return;
+          var st=String(d.status);
+          /* 29 Dec 2026: a pending claim that has not confirmed yet opens on the code step, with the
+             resend button there for anyone whose code expired. */
+          if(st==='pending'&&d.id){ curClaimId=String(d.id); codeStep(false); return; }
+          showStatus(st);
         }).catch(function(){});
       })();
+    }
+    /* 29 Dec 2026, his design, given on Signal at 22:36 and built here: the mail carries six digits, the
+       page asks for them, and the worker is the only thing that knows the answer. Every message below is
+       written from what the worker says came back - wrong, expired, too many tries - and never from a
+       guess the page makes on its own. */
+    var curClaimId='';
+    function codeLead(){
+      var m=($('cp-mail')&&$('cp-mail').value||'').trim().toLowerCase();
+      return T2('We sent a six digit code to ' + (m||'the work address you typed') + '. Type it here to confirm the address. It is valid for fifteen minutes.',
+                'أرسلنا رمزًا من ستة أرقام إلى ' + (m||'بريد العمل الذي كتبته') + '. اكتبه هنا لتأكيد العنوان. صلاحيته خمس عشرة دقيقة.');
+    }
+    function codeStep(issue){
+      var lead=$('cp-code-lead'); if(lead) lead.textContent=codeLead();
+      setMsg('cp-code-msg','');
+      var inp=$('cp-code-in'); if(inp) inp.value='';
+      step(2);
+      if(issue) sendCode(true);
+    }
+    function sendCode(silent){
+      if(!curClaimId) return;
+      var again=$('cp-code-again');
+      if(again) again.disabled=true;
+      if(!silent) setMsg('cp-code-msg',T2('Sending a new code...','بنبعت رمزًا جديدًا...'),'hint');
+      BE.claimCodeSend(curClaimId).then(function(r){
+        if(again) again.disabled=false;
+        if(r&&r.ok){ setMsg('cp-code-msg',T2('A new code is on its way. Use the newest email.','الرمز الجديد في الطريق. استخدم أحدث رسالة.'),'hint'); return; }
+        var e=String((r&&r.error)||'');
+        if(e==='locked'){ setMsg('cp-code-msg',T2('This claim has used its five tries. Write to pharmandi9@gmail.com and we will reopen it.','استُهلكت المحاولات الخمس لهذا الطلب. راسلنا على pharmandi9@gmail.com لنعيد فتحه.'),'bad'); return; }
+        if(e==='throttled'){ setMsg('cp-code-msg',T2('A code went out a moment ago. Wait a minute, then send a new one.','أُرسل رمز قبل لحظات. انتظر دقيقة ثم أرسل رمزًا جديدًا.'),'bad'); return; }
+        if(e==='already-confirmed'){ showStatus('confirmed'); return; }
+        if(e==='not-configured'){ setMsg('cp-code-msg',T2('The code could not be sent. Write to pharmandi9@gmail.com and we will confirm your address by hand.','لم يُرسَل الرمز. راسلنا على pharmandi9@gmail.com لنؤكد عنوانك يدويًا.'),'bad'); return; }
+        setMsg('cp-code-msg',T2('The code could not be sent. Try again in a moment.','لم يُرسَل الرمز. جرّب بعد لحظة.'),'bad');
+      }).catch(function(){ if(again) again.disabled=false; setMsg('cp-code-msg',T2('The server did not answer. Try again in a moment.','السيرفر ما ردّش. جرّب بعد لحظة.'),'bad'); });
+    }
+    function submitCode(){
+      var inp=$('cp-code-in'), go=$('cp-code-go');
+      var v=String((inp&&inp.value)||'').replace(/\s+/g,'');
+      if(!/^[0-9]{6}$/.test(v)){ setMsg('cp-code-msg',T2('Type the six digits from the email.','اكتب الأرقام الستة من الرسالة.'),'bad'); if(inp) inp.focus(); return; }
+      if(!curClaimId){ setMsg('cp-code-msg',T2('Open this page from your claim again.','افتح صفحة الطلب مرة أخرى.'),'bad'); return; }
+      if(go) go.disabled=true;
+      setMsg('cp-code-msg',T2('Checking the code...','بنراجع الرمز...'),'hint');
+      BE.claimCodeConfirm(curClaimId, v).then(function(r){
+        if(go) go.disabled=false;
+        var st=String((r&&r.state)||''), left=(r&&typeof r.triesLeft==='number')?r.triesLeft:null;
+        if(r&&r.ok&&st==='confirmed'){ showStatus('confirmed'); return; }
+        if(st==='already'){ showStatus('confirmed'); return; }
+        if(st==='wrong'){
+          setMsg('cp-code-msg',T2('That code is not right. Check the email and try again.' + (left!==null?' ' + left + ' tries left.':''),
+                                 'الرمز غير صحيح. تحقق من الرسالة وحاول مرة أخرى.' + (left!==null?' بقيت ' + left + ' محاولات.':'')),'bad');
+          if(inp){ inp.value=''; inp.focus(); }
+          return;
+        }
+        if(st==='locked'){
+          setMsg('cp-code-msg',T2('This claim has used its five tries. Write to pharmandi9@gmail.com and we will reopen it.','استُهلكت المحاولات الخمس لهذا الطلب. راسلنا على pharmandi9@gmail.com لنعيد فتحه.'),'bad');
+          return;
+        }
+        if(st==='expired'){
+          setMsg('cp-code-msg',T2('That code has expired. Send a new code and use the one that arrives.','انتهت صلاحية الرمز. أرسل رمزًا جديدًا واستخدم الذي يصلك.'),'bad');
+          return;
+        }
+        if(st==='format'){
+          setMsg('cp-code-msg',T2('Type the six digits from the email.','اكتب الأرقام الستة من الرسالة.'),'bad');
+          return;
+        }
+        var e=String((r&&r.error)||'');
+        if(e==='not-signed-in'){ setMsg('cp-code-msg',T2('Sign in again to confirm the address.','سجّل الدخول مرة أخرى لتأكيد العنوان.'),'bad'); return; }
+        setMsg('cp-code-msg',T2('The code could not be checked. Try again in a moment.','تعذّر التحقق من الرمز. جرّب بعد لحظة.'),'bad');
+      }).catch(function(){ if(go) go.disabled=false; setMsg('cp-code-msg',T2('The server did not answer. Try again in a moment.','السيرفر ما ردّش. جرّب بعد لحظة.'),'bad'); });
     }
     function signedIn(email){
       signedEmail=String(email||'');
@@ -3735,14 +3839,17 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           domainMatchOf(work).then(function(dm){ return BE.claimSubmit({slug:slug,companyName:coName,name:name,role:role,workEmail:work,companyDomain:dm.companyDomain,domainMatch:dm.match}); }).then(function(r){
             if(done) return; done=true; if(guard) clearTimeout(guard); b.disabled=false;
             setMsg('cp-s1-msg','');
-            if(r&&r.mailSent){ showStatus('unconfirmed'); }
-            else{
-              showStatus(String((r&&r.status)||'pending'));
-              setMsg('cp-s3-msg',T2('The confirmation email was not sent, so the claim cannot be approved now. Write to pharmandi9@gmail.com and we will confirm your address by hand.','لم يُرسَل بريد التأكيد، فلا يمكن اعتماد الطلب الآن. راسلنا على pharmandi9@gmail.com لنؤكد عنوانك يدويًا.'),'bad');
-            }
+            /* 29 Dec 2026, his design: the claim is pending the moment it is sent, and the next thing the
+               page does is ask for the six digits the worker mailed. */
+            curClaimId=String((r&&r.claimId)||'');
+            if(r&&String(r.status||'pending')==='pending'){ codeStep(true); }
+            else{ showStatus(String((r&&r.status)||'pending')); }
           }).catch(failed);
         }catch(e){ failed(e); }
       });
+      var cg=$('cp-code-go'); if(cg) cg.addEventListener('click', submitCode);
+      var ca=$('cp-code-again'); if(ca) ca.addEventListener('click', function(){ sendCode(false); });
+      var ci=$('cp-code-in'); if(ci){ ci.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); submitCode(); } }); }
       ['cp-name','cp-role','cp-mail'].forEach(function(id){
         var e=$(id); if(e) e.addEventListener('input', function(){ draftWrite(); gate(); });
       });
@@ -3759,7 +3866,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       }
       function confirmOpen(){
         var tok=confirmTokenFromUrl(); if(!tok) return false;
-        ['cp-s1','cp-owned','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=true; });
+        ['cp-s1','cp-code','cp-owned','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=true; });
         /* the confirmation is the whole page: no "claim this page" heading above it */
         var head=document.querySelector('#claimpage .cp-head'); if(head) head.hidden=true;
         try{ var host=document.getElementById('claimpage'); if(host&&host.scrollIntoView) host.scrollIntoView({block:'start'}); }catch(e){}
@@ -11112,6 +11219,31 @@ async function pmBootFB(){
       });
       return true;
     },
+    /* 29 Dec 2026, his design: the worker makes the six digit code, writes it and checks it. The page
+       only carries the typed code to the worker and reports what came back, so a page can never confirm
+       an address on its own and a wrong code always costs one of the five tries. */
+    claimCodeSend: async function(claimId){
+      var u=auth.currentUser; if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
+      var url=String((window.PM_CLAIM_ENDPOINT||window.PM_MAIL_ENDPOINT||'')).trim();
+      if(!url) return {ok:false,error:'not-configured'};
+      var tok=''; try{ tok=await u.getIdToken(); }catch(e){}
+      if(!tok) return {ok:false,error:'not-signed-in'};
+      var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
+        body:JSON.stringify({action:'issue',claimId:String(claimId)})});
+      var j=null; try{ j=await r.json(); }catch(e){}
+      return {ok:!!(r.ok&&j&&j.ok),http:r.status,error:String((j&&j.error)||''),triesLeft:(j&&typeof j.triesLeft==='number')?j.triesLeft:null,expiresInMinutes:(j&&j.expiresInMinutes)||15};
+    },
+    claimCodeConfirm: async function(claimId, code){
+      var u=auth.currentUser; if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
+      var url=String((window.PM_CLAIM_ENDPOINT||window.PM_MAIL_ENDPOINT||'')).trim();
+      if(!url) return {ok:false,state:'offline',error:'not-configured'};
+      var tok=''; try{ tok=await u.getIdToken(); }catch(e){}
+      if(!tok) return {ok:false,state:'not-signed-in',error:'not-signed-in'};
+      var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
+        body:JSON.stringify({action:'confirm',claimId:String(claimId),code:String(code)})});
+      var j=null; try{ j=await r.json(); }catch(e){}
+      return {ok:!!(r.ok&&j&&j.ok),http:r.status,state:String((j&&j.state)||''),error:String((j&&j.error)||''),triesLeft:(j&&typeof j.triesLeft==='number')?j.triesLeft:null};
+    },
     claimSendMail:async function(o){
       var url=String((window.PM_MAIL_ENDPOINT||'')).trim();
       if(!url) return {ok:false,reason:'mail-not-configured'};
@@ -11207,19 +11339,10 @@ async function pmBootFB(){
         await fs.setDoc(ref,data);
         resubmitted=true;
       }
-      var tok=String((res.created?confirmToken:d0.confirmToken)||'');
-      var sent=false, sendErr='';
-      if((res.created||resubmitted)&&tok){
-        /* the confirmation record is written before the mail goes out, so a link opened at once still
-           has a record to confirm */
-        try{ await BE.claimConfirmCreate(tok,{claimId:String(u.uid)+'__'+slug,slug:slug,email:work}); }
-        catch(e){ sendErr=String((e&&(e.code||e.message))||e); }
-        try{
-          var ms=await BE.claimSendMail({to:work,token:tok,slug:slug,companyName:data.companyName,name:data.name});
-          sent=!!(ms&&ms.ok); if(!sent&&ms&&ms.reason) sendErr=String(ms.reason);
-        }catch(e){ sendErr=String((e&&(e.code||e.message))||e); }
-      }
-      return {existing:!res.created&&!resubmitted,resubmitted:resubmitted,status:String(d0.status||'pending'),claim:d0,mailSent:sent,mailError:sendErr,confirmToken:tok};
+      /* 29 Dec 2026, his design: the page no longer writes a confirmation record and no longer mails
+         anything. The worker makes the six digit code, writes the record against the claim and sends
+         the mail; the page only asks it to, and carries the typed code back to it. */
+      return {existing:!res.created&&!resubmitted,resubmitted:resubmitted,status:String(d0.status||'pending'),claim:d0,claimId:String(u.uid)+'__'+slug};
     },
     /* 27 Dec 2026, his brief: the admin queue reads companyClaims and its two buttons act on one record.
        Approve is one batch - the claim, the company record with the yellow badge, the owner binding and
