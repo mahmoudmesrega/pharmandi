@@ -187,7 +187,7 @@ def render(rec):
 </div>
 </div>"""
     return f"""<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Company dashboard — {name} | Pharmandi</title>
 <meta name="robots" content="noindex,nofollow" />

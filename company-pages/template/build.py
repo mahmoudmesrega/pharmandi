@@ -824,7 +824,7 @@ def footer(d):
   /* 16 Dec 2026: a company page reached from the English site opened in Arabic, because this page
      started in Arabic and only honoured ?lang=en. It now takes the language from ?lang= or from the
      reader's own saved choice, so the language survives a click. */
-  var startLang='ar';
+  var startLang='en';
   try{{
     var qm=location.search.match(/[?&]lang=(ar|en)/);
     if(qm) startLang=qm[1];
@@ -1103,7 +1103,7 @@ def page(d, claimed=False):
     desc = _page_description(d)
     page_url = 'https://pharmandi.com/co/' + str(d.get('slug') or '') + '.html'
     return f"""<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

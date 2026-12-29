@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -562,7 +562,7 @@ body.en .pglegal h1,body.en .pglegal p{font-family:'Manrope','PlexAr',system-ui,
     document.title=(l==='ar')?'إخلاء المسؤولية — Pharmandi':'Disclaimer — Pharmandi';
   }
   btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); try{localStorage.setItem('pm_lang', JSON.stringify(x.getAttribute('data-lang')));}catch(e){} }); });
-  var start='ar';
+  var start='en';
   try{ var qm=location.search.match(/[?&]lang=(ar|en)/);
        if(qm) start=qm[1];
        else { var st=JSON.parse(localStorage.getItem('pm_lang')||'null'); if(st==='ar'||st==='en') start=st; }
