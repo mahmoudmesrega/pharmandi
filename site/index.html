@@ -3407,7 +3407,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           <div class="fld"><label for="cp-name"><span class="t-ar">اسمك</span><span class="t-en">Your name</span></label><input id="cp-name" type="text" autocomplete="name" /></div>
           <div class="fld"><label for="cp-role"><span class="t-ar">وظيفتك في الشركة</span><span class="t-en">Your role at the company</span></label><input id="cp-role" type="text" /></div>
           <div class="fld"><label for="cp-mail"><span class="t-ar">بريد العمل</span><span class="t-en">Work email</span></label><input id="cp-mail" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
-            <p class="mini" id="cp-mail-note"><span class="t-ar">يُرسَل إلى بريد العمل رابط تأكيد، ولا يمكن اعتماد الطلب قبل تأكيده. ولا يُشترط أن يكون البريد على نطاق الشركة نفسه.</span><span class="t-en">A confirmation link is sent to your work address, and the claim cannot be approved before it is confirmed. It does not have to be on the company's own domain.</span></p>
+            <p class="mini" id="cp-mail-note"><span class="t-ar">يُرسَل رمز من ستة أرقام إلى بريد العمل، ولا يمكن اعتماد الطلب قبل إدخال الرمز. ولا يُشترط أن يكون البريد على نطاق الشركة نفسه.</span><span class="t-en">A six digit code is sent to your work address, and the claim cannot be approved before the code is entered. It does not have to be on the company's own domain.</span></p>
           </div>
           <p class="mini" id="cp-who"><span class="t-ar">سجّل الدخول بجوجل لتُرسل الطلب.</span><span class="t-en">Sign in with Google to send the claim.</span></p>
           <p id="cp-need"></p>
@@ -3439,21 +3439,6 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
           <div class="cp-acts" style="margin-top:14px">
             <a class="btn" id="cp-owned-edit" href="#"><span class="t-ar">افتح لوحة الشركة</span><span class="t-en">Open the company dashboard</span></a>
           </div>
-        </div>
-      </div>
-    </div>
-    <!-- 28 Dec 2026, his instruction: the link in the confirmation email lands on a page that says
-         plainly what was confirmed, for which company, and what happens next. -->
-    <div class="cp-card cp-step" id="cp-confirm" hidden>
-      <div class="hd"><span class="n">✓</span><span class="t-en" id="cp-cf-h-en">Company email confirmed</span><span class="t-ar" id="cp-cf-h-ar">تم تأكيد بريد الشركة</span></div>
-      <div class="cp-body">
-        <div>
-          <div class="done-ic">✓</div>
-          <p style="margin:0 0 6px;font-size:13px;color:var(--ink-3,#6b7280);letter-spacing:.02em"><span class="t-en">Company</span><span class="t-ar">الشركة</span></p>
-          <p style="margin:0 0 14px;font-size:17px;font-weight:700;color:var(--ink)" id="cp-cf-co">—</p>
-          <p style="margin:0 0 6px;font-size:13px;color:var(--ink-3,#6b7280);letter-spacing:.02em"><span class="t-en">Confirmed address</span><span class="t-ar">البريد المؤكد</span></p>
-          <p style="margin:0 0 16px;font-size:15px;font-weight:600;color:var(--ink)" id="cp-cf-mail">—</p>
-          <p style="margin:0;font-size:14px;color:var(--ink-2);line-height:1.95" id="cp-cf-next"></p>
         </div>
       </div>
     </div>
@@ -3694,7 +3679,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
         if(st==='confirmed') line.textContent=T2('Your work address is confirmed. Your claim is with Pharmandi for review, and nothing is approved automatically.','تم تأكيد بريد عملك. طلبك الآن لدى فارماندي للمراجعة، ولا يُعتمد أي طلب تلقائيًا.');
         else if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
         else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. Write to us if you think that is wrong.','فارماندي راجعت الطلب وماوافقتش عليه. لو شايف إن ده غلط، كلّمنا.');
-        else if(st==='unconfirmed') line.textContent=T2('We sent a confirmation link to the company email you typed. Open the link to confirm the address; Pharmandi cannot approve the claim before that confirmation.','أرسلنا رابط تأكيد إلى بريد الشركة الذي كتبته. افتح الرابط لتأكيد العنوان، ولا يمكن لفارماندي اعتماد الطلب قبل التأكيد.');
+        else if(st==='unconfirmed') line.textContent=T2('We sent a six digit code to the company email you typed. Type it on the claim page to confirm the address; Pharmandi cannot approve the claim before that confirmation.','أرسلنا رمزًا من ستة أرقام إلى بريد الشركة الذي كتبته. اكتبه في صفحة الطلب لتأكيد العنوان، ولا يمكن لفارماندي اعتماد الطلب قبل التأكيد.');
         else line.textContent=T2('It is waiting for Pharmandi\'s review. No claim is approved automatically.','وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.');
       }
       step(3);
@@ -3853,70 +3838,9 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       ['cp-name','cp-role','cp-mail'].forEach(function(id){
         var e=$(id); if(e) e.addEventListener('input', function(){ draftWrite(); gate(); });
       });
-      /* 28 Dec 2026, his instruction: the link in the confirmation email lands here. It confirms the
-         record once; a second use of the same link changes nothing and says so. */
-      function confirmTokenFromUrl(){
-        try{
-          var q=new URLSearchParams(location.search||'');
-          var t=q.get('confirm');
-          if(t) return String(t).trim();
-          var m=String(location.hash||'').match(/^#confirm-([0-9a-fA-F]{24,64})$/);
-          return m?m[1]:'';
-        }catch(e){ return ''; }
-      }
-      function confirmOpen(){
-        var tok=confirmTokenFromUrl(); if(!tok) return false;
-        ['cp-s1','cp-code','cp-owned','cp-s3'].forEach(function(id){ var e=$(id); if(e) e.hidden=true; });
-        /* the confirmation is the whole page: no "claim this page" heading above it */
-        var head=document.querySelector('#claimpage .cp-head'); if(head) head.hidden=true;
-        try{ var host=document.getElementById('claimpage'); if(host&&host.scrollIntoView) host.scrollIntoView({block:'start'}); }catch(e){}
-        var box=$('cp-confirm'); if(box) box.hidden=false;
-        var he=$('cp-cf-h-en'), ha=$('cp-cf-h-ar'), co=$('cp-cf-co'), ml=$('cp-cf-mail'), nx=$('cp-cf-next');
-        var card=$('cp-confirm');
-        var mark=card?card.querySelector('.hd .n'):null;
-        var ic=card?card.querySelector('.done-ic'):null;
-        function paint(state,coName,email){
-          /* 28 Dec 2026, his finding: an already-used link carried the same green tick as a success.
-             Only a confirmation is a success; the other two states get a neutral mark. */
-          if(mark) mark.textContent = state==='confirmed' ? '✓' : (state==='already' ? 'i' : '!');
-          if(ic){ if(state==='confirmed'){ ic.style.display=''; } else { ic.style.display='none'; } }
-          if(he) he.textContent = state==='confirmed' ? 'Company email confirmed'
-            : state==='already' ? 'This link has already been used'
-            : state==='pending' ? 'Confirming your company email…'
-            : 'This link is not valid';
-          if(ha) ha.textContent = state==='confirmed' ? 'تم تأكيد بريد الشركة'
-            : state==='already' ? 'هذا الرابط مستخدم من قبل'
-            : state==='pending' ? 'جارٍ تأكيد بريد شركتك…'
-            : 'هذا الرابط غير صالح';
-          if(co) co.textContent = coName || (state==='pending' ? '…' : '—');
-          if(ml) ml.innerHTML = email ? '<bdi dir="ltr">'+esc(email)+'</bdi>' : (state==='pending' ? '…' : '—');
-          if(nx) nx.textContent = state==='confirmed'
-            ? T2('Your claim is with Pharmandi for review. The yellow badge and the right to edit the page are granted only after its approval.','وصل طلبك إلى فارماندي للمراجعة، ولا يُمنح البادج الأصفر ولا حق تعديل الصفحة قبل موافقتها.')
-            : state==='already'
-            ? T2('Nothing changed. If you need a new link, write to pharmandi9@gmail.com.','لم يتغير شيء. إن كنت تحتاج رابطًا جديدًا فراسلنا على pharmandi9@gmail.com.')
-            : state==='pending'
-            ? T2('One moment.','لحظة واحدة.')
-            : T2('Open the link from the confirmation email as it arrived, or write to pharmandi9@gmail.com.','افتح الرابط من رسالة التأكيد كما وصلت، أو راسلنا على pharmandi9@gmail.com.');
-        }
-        paint('pending','','');
-        /* 28 Dec 2026: the page's scripts are deferred, so the link can land before the backend exists.
-           Wait for it instead of telling the reader to reload. */
-        (function waitBE(t){
-          if(!(window.BE&&BE.claimConfirm)){
-            if(t<150){ setTimeout(function(){ waitBE(t+1); },200); }
-            else { paint('invalid','',''); }
-            return;
-          }
-          BE.claimConfirm(tok).then(function(r){
-            var st=String((r&&r.state)||''), slug=String((r&&r.slug)||''), em=String((r&&r.email)||'');
-            if(st!=='confirmed'&&st!=='already'){ paint('invalid','',''); return; }
-            if(!(window.BE&&BE.companyBySlug)){ paint(st,'',em); return; }
-            BE.companyBySlug(slug).then(function(c){ paint(st,(c&&c.name)||'',em); }).catch(function(){ paint(st,'',em); });
-          }).catch(function(){ paint('invalid','',''); });
-        })(0);
-        return true;
-      }
-      if(confirmOpen()) return;
+      /* 29 Dec 2026, his design: there is no link to open any more. The mail carries six digits and the
+         worker checks them, so the page that used to read ?confirm=<token> and write the confirmation
+         itself is gone with the link. Old links now land on the claim page and do nothing. */
       openClaim();
       /* 27 Dec 2026, found while making a claim with an email-and-password account: this check returned the
          first time it found the backend loaded, even when the session had not been restored yet, so a
@@ -10019,7 +9943,7 @@ function renderAdminInbox(){
          Approve is dead until it has. */
       claims.forEach(function(c){
         if(!c||!c.slug) return;
-        BE.claimConfirmation(String(c.confirmToken||'')).then(function(k){
+        BE.claimConfirmation(String(c.id||'')).then(function(k){
           var row=cl.querySelector('[data-claimrow="'+String(c.id)+'"]'); if(!row) return;
           var ok=!!(k&&k.confirmedAt);
           if(row.querySelector('[data-confirm-note]')) return;
@@ -11207,18 +11131,6 @@ async function pmBootFB(){
       try{ (window.crypto||window.msCrypto).getRandomValues(a); }catch(e){ for(var i=0;i<a.length;i++) a[i]=Math.floor(Math.random()*256); }
       return Array.prototype.map.call(a,function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
     },
-    claimConfirmCreate:async function(token,o){
-      var u=auth.currentUser; if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
-      await fs.setDoc(fs.doc(db,'claimConfirmations',String(token)),{
-        claimId:String((o&&o.claimId)||''),
-        slug:String((o&&o.slug)||''),
-        uid:String(u.uid),
-        email:String((o&&o.email)||'').toLowerCase().slice(0,160),
-        createdAt:fs.serverTimestamp(),
-        confirmedAt:null
-      });
-      return true;
-    },
     /* 29 Dec 2026, his design: the worker makes the six digit code, writes it and checks it. The page
        only carries the typed code to the worker and reports what came back, so a page can never confirm
        an address on its own and a wrong code always costs one of the five tries. */
@@ -11243,20 +11155,6 @@ async function pmBootFB(){
         body:JSON.stringify({action:'confirm',claimId:String(claimId),code:String(code)})});
       var j=null; try{ j=await r.json(); }catch(e){}
       return {ok:!!(r.ok&&j&&j.ok),http:r.status,state:String((j&&j.state)||''),error:String((j&&j.error)||''),triesLeft:(j&&typeof j.triesLeft==='number')?j.triesLeft:null};
-    },
-    claimSendMail:async function(o){
-      var url=String((window.PM_MAIL_ENDPOINT||'')).trim();
-      if(!url) return {ok:false,reason:'mail-not-configured'};
-      var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-        to:String((o&&o.to)||'').toLowerCase(),
-        token:String((o&&o.token)||''),
-        slug:String((o&&o.slug)||''),
-        companyName:String((o&&o.companyName)||''),
-        name:String((o&&o.name)||'')
-      })});
-      if(!r.ok) return {ok:false,reason:'mail-http-'+r.status};
-      var j=null; try{ j=await r.json(); }catch(e){}
-      return {ok:!(j&&j.ok===false),reason:(j&&j.error)||''};
     },
     claimConfirmation:async function(token){
       if(!token) return null;
@@ -11372,8 +11270,10 @@ async function pmBootFB(){
       /* 28 Dec 2026, his instruction: an unconfirmed claim cannot be approved, and the refusal says
          why. The rules require the same confirmation, so a client that skipped this check is refused
          by the database too. */
-      if(!String(c.confirmToken||'')) throw Object.assign(new Error('not-confirmed'),{code:'not-confirmed'});
-      var cf=await fs.getDoc(fs.doc(db,'claimConfirmations',String(c.confirmToken)));
+      /* 29 Dec 2026: the confirmation record is keyed by the claim's own id, which is what the rules read
+         on approval. Looking it up by the old mailed token found nothing, so every claim read as
+         unconfirmed and the approval was refused for the wrong reason. */
+      var cf=await fs.getDoc(fs.doc(db,'claimConfirmations',String(id)));
       if(!cf.exists()||!((cf.data()||{}).confirmedAt)) throw Object.assign(new Error('not-confirmed'),{code:'not-confirmed'});
       var b=fs.writeBatch(db);
       var ovr=String((opts&&opts.overrideReason)||'').trim();

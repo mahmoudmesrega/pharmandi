@@ -53,7 +53,19 @@ const worker = createServer((req, res) => {
     if (j.action === 'issue') { res.end(JSON.stringify({ ok: true, expiresInMinutes: 15, triesLeft: 5 })); return; }
     if (j.action === 'confirm') {
       if (mode === 'wrong') { mode = 'confirmed'; res.end(JSON.stringify({ ok: false, state: 'wrong', triesLeft: 4 })); return; }
-      if (String(j.code) === CODE) { res.end(JSON.stringify({ ok: true, state: 'confirmed', triesLeft: 4 })); return; }
+      if (String(j.code) === CODE) {
+        // the real worker writes this with its own credential; here the emulator's owner token stands in
+        fetch(docUrl('claimConfirmations/' + j.claimId), {
+          method: 'PATCH',
+          headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: {
+            claimId: s(j.claimId), uid: s(String(j.claimId).split('__')[0]), code: s(CODE),
+            expiresAt: { timestampValue: new Date(Date.now() + 900000).toISOString() },
+            attempts: { integerValue: '1' }, confirmedAt: { timestampValue: new Date().toISOString() } } })
+        }).catch(() => {});
+        res.end(JSON.stringify({ ok: true, state: 'confirmed', triesLeft: 4 }));
+        return;
+      }
       res.end(JSON.stringify({ ok: false, state: 'wrong', triesLeft: 3 }));
       return;
     }
@@ -139,6 +151,19 @@ const claimDoc = await (await fetch(docUrl(`companyClaims/${uid}__${SLUG}`), { h
 check('the claim is pending in the database', claimDoc && claimDoc.fields && claimDoc.fields.status && claimDoc.fields.status.stringValue === 'pending', JSON.stringify(claimDoc && claimDoc.fields && claimDoc.fields.status));
 const co = await (await fetch(docUrl(`companies/${SLUG}`), { headers: { Authorization: 'Bearer owner' } })).json();
 check('no badge was granted by any of this', !(co && co.fields && co.fields.badge), JSON.stringify(co && co.fields && co.fields.badge));
+
+// ---- the owner approves, which is the only thing that grants the badge -----------------------
+const adminUid = await mkUser('owner@pharmandi.com', 'ownerpass123Aa!');
+await seed(`admins/${adminUid}`, { admin: { booleanValue: true } });
+await ev(`(async()=>{try{await window.BE.signOut()}catch(e){}; return 1})()`);
+await sleep(600);
+const adminIn = await ev(`(async()=>{try{await window.BE.signIn('owner@pharmandi.com','ownerpass123Aa!');return 'OK'}catch(e){return 'ERR:'+(e.code||e.message)}})()`);
+check('the owner signs in', String(adminIn).startsWith('OK'), String(adminIn).slice(0, 120));
+await sleep(1200);
+const ap = await ev(`(async()=>{try{await window.BE.claimApprove(${JSON.stringify(uid + '__' + SLUG)});return 'OK'}catch(e){return 'ERR:'+(e.code||'')+'|'+(e.message||'')}})()`);
+check('the approval goes through on the confirmed record', String(ap) === 'OK', String(ap).slice(0, 160));
+const co2 = await (await fetch(docUrl(`companies/${SLUG}`), { headers: { Authorization: 'Bearer owner' } })).json();
+check('the company now carries the yellow badge', !!(co2 && co2.fields && co2.fields.badge && co2.fields.badge.stringValue === 'yellow'), JSON.stringify(co2 && co2.fields && co2.fields.badge));
 
 console.log('\nWORKER CALLS ' + JSON.stringify(calls, null, 1));
 console.log('\nSUMMARY ' + JSON.stringify({ pass: results.filter((r) => r.ok).length, fail: results.filter((r) => !r.ok).length }));
