@@ -439,7 +439,10 @@ header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
    search field inside it is a fluid 100% of that column instead of inheriting the overflow. */
 header.top .topbar{min-width:0}
 header.top .top-actions{min-width:0}
-@media (max-width:760px){header.top .topbar{flex-wrap:wrap}
+@media (max-width:760px){header.top .topbar{flex-wrap:wrap}/* 29 Dec 2026, his instruction tonight: a company page on a phone put a centred logo at 84 while the
+   homepage puts it at 28. The phone header is the homepage's now: logo first at the site's 28px in a
+   28px gutter, controls on the right, the menu last, the search on its own row below. */
+header.top .wrap{padding:0 28px}header.top .topbar{justify-content:flex-start}header.top .wordmark{order:1;margin-inline-end:auto}header.top .top-actions{order:2}header.top .burger{order:3;display:inline-flex}header.top .wm-mark{height:28px}
 header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
 /* the language control is a 34px square on a phone, and its label used to spill out of that square and
    sit on top of the wordmark. The site's own bar shows the globe alone at this size; so does this one. */

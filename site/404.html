@@ -25,11 +25,13 @@ body{background:#f6f8fc;color:var(--ink);font-family:'Manrope',system-ui,-apple-
 html[lang="ar"] body{font-family:'PlexAr','Manrope',system-ui,sans-serif}
 /* the site's own header: the same teal bar and the same wordmark markup, nothing redrawn */
 header.top{background:var(--teal)}
-header.top .wrap{max-width:1180px;margin:0 auto;padding:16px 20px;display:flex;align-items:center}
+header.top .wrap{max-width:none;width:100%;margin:0;padding:0 28px;height:56px;display:flex;align-items:center}
 .wordmark{color:#fff;text-decoration:none;font-weight:800;font-size:1.35rem;letter-spacing:.2px}
 .wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
 .wordmark span{color:#9ec2ec}
-.wm-mark{height:38px;width:auto;flex:none;transform:translateY(1px)}
+/* 29 Dec 2026, the auditor's finding: the navy mark sat on the teal bar at 1.06:1 and read as cut off.
+   The mark is the same 28px the homepage uses, and it is drawn white here so it reads on the bar. */
+.wm-mark{height:28px;width:auto;flex:none;transform:translateY(1px);filter:brightness(0) invert(1)}
 .wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px}
 .box{max-width:640px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;
