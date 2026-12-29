@@ -3728,7 +3728,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     <div class="wrap" id="apis-main">
       <div class="sec-head">
         <div>
-          <div class="api-title-row"><h2 data-i18n="api_h">APIs &amp; raw materials</h2><button type="button" class="api-back" id="api-top-back" onclick="apiBack()"></button></div>
+          <div class="api-title-row"><h2 data-i18n="api_h">APIs &amp; raw materials</h2><button type="button" class="api-back" id="api-top-back" data-i18n-aria="api_back" onclick="apiBack()"></button></div>
           <p data-i18n="api_p">Search by material name, filter by country of manufacture, and request a quote.</p>
         </div>
       </div>
@@ -4295,8 +4295,8 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     <h3 id="adv-h">—</h3>
     <div id="adv-body"></div>
     <div class="row adv-acts">
-      <button class="btn success" type="button" id="adv-approve"></button>
-      <button class="btn danger" type="button" id="adv-reject"></button>
+      <button class="btn success" type="button" id="adv-approve" data-i18n-aria="approve"></button>
+      <button class="btn danger" type="button" id="adv-reject" data-i18n-aria="reject"></button>
       <button class="btn ghost" type="button" data-close data-i18n="close">Close</button>
     </div>
   </div>
@@ -5134,6 +5134,13 @@ function applyLang(){
   }
   var els = document.querySelectorAll('[data-i18n]');
   for(var i=0;i<els.length;i++){ var k=els[i].getAttribute('data-i18n'); if(BE && I18N.en[k+'_be']!==undefined) k=k+'_be'; var v1=I18N[LANG][k]||I18N.en[k]; if(v1) els[i].innerHTML = v1; }
+  /* 29 Dec 2026: the same idea for names that are not visible text. Three controls had no accessible
+     name - the API back button and the two admin moderation buttons - because their words are written
+     into them later by script, so a screen reader that arrives first says only "button". The name now
+     comes from the same translation table, set here so it is right in both languages and on a language
+     switch, whether or not the script that fills the visible words has run yet. */
+  var arn = document.querySelectorAll('[data-i18n-aria]');
+  for(var ai=0; ai<arn.length; ai++){ var ka=arn[ai].getAttribute('data-i18n-aria'); var va=I18N[LANG][ka]||I18N.en[ka]; if(va) arn[ai].setAttribute('aria-label', va); }
   var ph = document.querySelectorAll('[data-i18n-ph]');
   for(var j=0;j<ph.length;j++){ var k2=ph[j].getAttribute('data-i18n-ph'); var v2=I18N[LANG][k2]||I18N.en[k2]; if(v2){ ph[j].setAttribute('placeholder', v2);
     /* 12 Dec 2026: a placeholder is not a label. Every search box now carries an aria-label with the
