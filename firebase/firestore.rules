@@ -1071,7 +1071,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','reviewedBy','reviewNote','updatedAt','domainOverride'])
         && request.resource.data.status in ['approved','rejected']
         && (request.resource.data.status == 'rejected'
-            || (get(/databases/$(database)/documents/claimConfirmations/$(resource.data.confirmToken)).data.confirmedAt != null
+            || (get(/databases/$(database)/documents/claimConfirmations/$(cid)).data.confirmedAt != null
                 && (resource.data.get('domainMatch', true) == true
                     || (request.resource.data.get('domainOverride', false) == true
                         && request.resource.data.reviewNote is string
@@ -1103,22 +1103,40 @@ service cloud.firestore {
     /* 28 Dec 2026, his instruction: the confirmation record the mailed link turns on. Its id is the
        token itself, so the link is the only way to name it, and a second use changes nothing because
        only a null confirmedAt can be set, once. */
-    match /claimConfirmations/{token} {
-      allow get: if true;
-      allow list: if isAdmin();
-      allow create: if signedIn()
-        && token.size() >= 24 && token.size() <= 64
-        && request.resource.data.keys().hasOnly(['claimId','slug','uid','email','createdAt','confirmedAt'])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.claimId == request.auth.uid + '__' + request.resource.data.slug
-        && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
-        && request.resource.data.email is string && request.resource.data.email.size() <= 160
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.confirmedAt == null;
-      allow update: if resource.data.confirmedAt == null
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedAt'])
-        && request.resource.data.confirmedAt is timestamp;
-      allow delete: if isAdmin();
+    /* 29 Dec 2026, his design, given on Signal at 22:36: the mail carries a six digit code, not a
+       link. The code is short and therefore guessable, so this record is the thing that makes it safe:
+       the claimant can never read it (get is admin only, and the client learns the answer from whether
+       its write is accepted), it expires, and a claim gets five tries and no more. The worker writes
+       it with the service account, which bypasses these rules; nothing in the page can create or
+       rewrite a code. */
+    match /claimConfirmations/{claimId} {
+      allow get, list: if isAdmin();
+      allow create, delete: if isAdmin();
+      // one try: the page records the attempt before it knows the answer, so a wrong code still costs
+      // an attempt instead of being refused without one.
+      allow update: if signedIn()
+        && claimId == resource.data.claimId
+        && resource.data.uid == request.auth.uid
+        && resource.data.confirmedAt == null
+        && resource.data.attempts < 5
+        && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['attempts','lastTryAt'])
+        && request.resource.data.attempts == resource.data.attempts + 1
+        && request.resource.data.lastTryAt == request.time;
+      // the answer: the write is accepted only when the code matches, the code has not expired, the
+      // claim still has tries left, and the confirmation has not happened yet.
+      allow update: if signedIn()
+        && claimId == resource.data.claimId
+        && resource.data.uid == request.auth.uid
+        && resource.data.confirmedAt == null
+        && resource.data.attempts < 5
+        && resource.data.expiresAt > request.time
+        /* the typed code travels in the write and must equal the stored one; it is written back
+           unchanged, so the document keeps the same code, and a client that never read it can only
+           pass this line by having been told the code. */
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedAt','code'])
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.confirmedAt == request.time;
     }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the

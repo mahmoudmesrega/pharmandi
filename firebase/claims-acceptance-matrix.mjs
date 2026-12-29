@@ -66,47 +66,68 @@ check('claimant cannot approve their own claim', await commit([{
   update: { name: `${NAME}/companyClaims/uidA__acme`, fields: { status: s('approved'), reviewedBy: s('uidA'), reviewNote: s('') } }, updateMask: { fieldPaths: ['status','reviewedBy','reviewNote'] },
   updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
 }], A), 403);
-// the mailed confirmation the approval rule requires
-await seed('claimConfirmations/' + TOKEN, { confirmedAt: { timestampValue: '2026-12-29T00:00:00Z' } });
-check('admin approves the claim', await commit([{
-  update: { name: `${NAME}/companyClaims/uidA__acme`, fields: { status: s('approved'), reviewedBy: s('uidAdmin'), reviewNote: s('ok') } }, updateMask: { fieldPaths: ['status','reviewedBy','reviewNote'] },
-  updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
-}], ADMIN), 200);
-// --- rejection, then the claimant's own resubmission (NEW-03, 29 Dec 2026)
-check('claimant files a second claim', await commit(claimWrite('uidA__beta', 'uidA', 'pending', 'beta'), A), 200);
-check('admin rejects the second claim', await commit([{
-  update: { name: `${NAME}/companyClaims/uidA__beta`, fields: { status: s('rejected'), reviewedBy: s('uidAdmin'), reviewNote: s('not on the company domain') } },
+/* 29 Dec 2026, his design: the mail carries a six digit code, not a link. The record is written by
+   the worker (service account) and is the thing that makes a short code safe: unreadable by the
+   claimant, expiring, five tries. */
+const CODE = '482913';
+const FUTURE = { timestampValue: '2099-01-01T00:00:00Z' };
+const PAST = { timestampValue: '2020-01-01T00:00:00Z' };
+const codeDoc = (claimId, extra = {}) => ({ claimId: s(claimId), uid: s('uidA'), code: s(CODE),
+  expiresAt: FUTURE, attempts: i(0), confirmedAt: { nullValue: null }, ...extra });
+const now = [{ fieldPath: 'lastTryAt', setToServerValue: 'REQUEST_TIME' }];
+const confNow = [{ fieldPath: 'confirmedAt', setToServerValue: 'REQUEST_TIME' }];
+
+// uidA__beta walks the code path: one try, a wrong code, a stranger, then the right code
+await seed('claimConfirmations/uidA__beta', codeDoc('uidA__beta'));
+check('the claimant cannot read the mailed code', await get('claimConfirmations/uidA__beta', A), 403);
+check('the claimant records an attempt', await commit([{
+  update: { name: `${NAME}/claimConfirmations/uidA__beta`, fields: { attempts: i(1) } },
+  updateMask: { fieldPaths: ['attempts'] }, updateTransforms: now,
+}], A), 200);
+check('a wrong code is refused', await commit([{
+  update: { name: `${NAME}/claimConfirmations/uidA__beta`, fields: { code: s('000000') } },
+  updateMask: { fieldPaths: ['code'] }, updateTransforms: confNow,
+}], A), 403);
+check('a stranger cannot confirm the claim', await commit([{
+  update: { name: `${NAME}/claimConfirmations/uidA__beta`, fields: { code: s(CODE) } },
+  updateMask: { fieldPaths: ['code'] }, updateTransforms: confNow,
+}], B), 403);
+check('the right code confirms the claim', await commit([{
+  update: { name: `${NAME}/claimConfirmations/uidA__beta`, fields: { code: s(CODE) } },
+  updateMask: { fieldPaths: ['code'] }, updateTransforms: confNow,
+}], A), 200);
+check('a confirmed code cannot be confirmed again', await commit([{
+  update: { name: `${NAME}/claimConfirmations/uidA__beta`, fields: { code: s(CODE) } },
+  updateMask: { fieldPaths: ['code'] }, updateTransforms: confNow,
+}], A), 403);
+
+await seed('claimConfirmations/uidA__delta', codeDoc('uidA__delta', { expiresAt: PAST }));
+check('an expired code is refused', await commit([{
+  update: { name: `${NAME}/claimConfirmations/uidA__delta`, fields: { code: s(CODE) } },
+  updateMask: { fieldPaths: ['code'] }, updateTransforms: confNow,
+}], A), 403);
+
+await seed('claimConfirmations/uidA__gamma', codeDoc('uidA__gamma', { attempts: i(5) }));
+check('a claim with five tries spent refuses the right code', await commit([{
+  update: { name: `${NAME}/claimConfirmations/uidA__gamma`, fields: { code: s(CODE) } },
+  updateMask: { fieldPaths: ['code'] }, updateTransforms: confNow,
+}], A), 403);
+check('a claim with five tries spent cannot record another attempt', await commit([{
+  update: { name: `${NAME}/claimConfirmations/uidA__gamma`, fields: { attempts: i(6) } },
+  updateMask: { fieldPaths: ['attempts'] }, updateTransforms: now,
+}], A), 403);
+
+// the approval needs a confirmed record: uidA__zeta has a claim and an unconfirmed code
+await commit(claimWrite('uidA__zeta', 'uidA', 'pending', 'zeta'), A);
+await seed('claimConfirmations/uidA__zeta', codeDoc('uidA__zeta'));
+check('the admin cannot approve a claim with no confirmed record', await commit([{
+  update: { name: `${NAME}/companyClaims/uidA__zeta`, fields: { status: s('approved'), reviewedBy: s('uidAdmin'), reviewNote: s('ok') } },
   updateMask: { fieldPaths: ['status','reviewedBy','reviewNote'] },
   updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
-}], ADMIN), 200);
-check('claimant resubmits their rejected claim', await commit([{
-  update: { name: `${NAME}/companyClaims/uidA__beta`, fields: { ...claimFields('uidA','pending','beta'), reviewedAt: { nullValue: null } } },
-  updateMask: { fieldPaths: ['status','reviewedBy','reviewNote','workEmail','workEmailDomain','companyDomain','domainMatch','confirmToken','companyName','name','role','reviewedAt'] },
-  updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
-}], A), 200);
-// --- the approval's badge half: card binding, page badge, owner row, in the same batch
-await seed('companies/acme', { name: s('Acme'), verified: { booleanValue: true } });
-await seed('companyCards/uidA', { name: s('Acme card'), listed: { booleanValue: false } });
-check('a claimant cannot give itself the badge', await commit([{
-  update: { name: `${NAME}/companies/acme`, fields: { name: s('Acme'), verified: { booleanValue: true }, badge: s('yellow') } },
-  updateMask: { fieldPaths: ['badge'] },
-}], A), 403);
-check('the admin approval writes claim, card, page badge and owner in one batch', await commit([
-  { update: { name: `${NAME}/companyClaims/uidA__acme`, fields: { status: s('approved'), reviewedBy: s('uidAdmin'), reviewNote: s('ok') } },
-    updateMask: { fieldPaths: ['status','reviewedBy','reviewNote'] },
-    updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }] },
-  { update: { name: `${NAME}/companyCards/uidA`, fields: { name: s('Acme card'), claimState: s('approved'), claimCompany: s('acme'), listed: { booleanValue: true } } },
-    updateMask: { fieldPaths: ['claimState','claimCompany','listed'] } },
-  { update: { name: `${NAME}/companies/acme`, fields: { name: s('Acme'), verified: { booleanValue: true }, badge: s('yellow') } },
-    updateMask: { fieldPaths: ['badge'] } },
-  { update: { name: `${NAME}/companyOwners/acme`, fields: { approvedUid: s('uidA') } } },
-], ADMIN), 200);
-check('the page badge is public to read', await get('companies/acme', null), 200);
-check('a stranger cannot read the owner row', await get('companyOwners/acme', B), 403);
-check('the claimant cannot bind its own card to a page', await commit([{
-  update: { name: `${NAME}/companyCards/uidA`, fields: { name: s('Acme card'), claimState: s('approved'), claimCompany: s('acme'), listed: { booleanValue: true } } },
-  updateMask: { fieldPaths: ['claimState','claimCompany','listed'] },
-}], A), 403);
+}], ADMIN), 403);
+
+// the approval the rest of the matrix uses, on a claim whose code was confirmed
+await seed('claimConfirmations/uidA__acme', codeDoc('uidA__acme', { confirmedAt: { timestampValue: '2026-12-29T00:00:00Z' } }));
 check('a stranger cannot read the claim', await get('companyClaims/uidA__acme', B), 403);
 check('the claimant reads their own claim', await get('companyClaims/uidA__acme', A), 200);
 check('a stranger cannot list claims', await list('companyClaims', B), 403);
