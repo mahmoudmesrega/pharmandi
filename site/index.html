@@ -6398,7 +6398,7 @@ function postWaitingHtml(){
    cached read now counts for nothing on its own: the banner follows navigator.onLine and the online
    and offline events, and a cache-only snapshot only counts once the server has stayed silent for
    PMNET_GRACE ms. */
-var PMNET={seen:false,off:false,cacheOnly:0,cacheTimer:null};
+var PMNET={seen:false,off:false,cacheOnly:0,cacheTimer:null,probed:false};
 var PMNET_GRACE=8000;
 function pmNetBanner(on){
   var b=document.getElementById('pm-net-banner');
@@ -6436,24 +6436,31 @@ function pmNetWatch(){
       PMNET.seen=true; pmNetEval();
     });
     if(fs.onSnapshotsInSync) fs.onSnapshotsInSync(db,function(){ PMNET.seen=true; pmNetEval(); });
-    fs.onSnapshot(fs.doc(db,'cv_stats','pharmacy'),{includeMetadataChanges:true},function(s){
-      PMNET.seen=true;
-      var cached=!!(s&&s.metadata&&s.metadata.fromCache);
-      if(!cached){
-        PMNET.cacheOnly=0;
-        if(PMNET.cacheTimer){ clearTimeout(PMNET.cacheTimer); PMNET.cacheTimer=null; }
-        pmNetEval(); return;
-      }
-      // A cached read is normal at the start of every load. Only a server that stays silent past the
-      // grace window is evidence that this device is cut off.
-      if(!PMNET.cacheTimer && !PMNET.cacheOnly){
-        PMNET.cacheTimer=setTimeout(function(){
-          PMNET.cacheTimer=null;
-          if(typeof navigator!=='undefined' && navigator.onLine===false) return; // the offline event shows it
-          PMNET.cacheOnly=1; pmNetEval();
-        },PMNET_GRACE);
-      }
-    },function(){});
+    /* 29 Dec 2026: this used to hold a realtime listener open on every load, for every visitor,
+       anonymous or not, to answer one question: did the server answer at all? The listener was the
+       only thing keeping a connection alive on a page nobody had touched, and it was opened before
+       anything was interactive. A single server read with a timeout answers the same question and
+       then lets go of the connection. The listener is gone; the offline banner keeps its rule. */
+    if(PMNET.probed) return;
+    PMNET.probed=true;
+    var settled=false;
+    PMNET.cacheTimer=setTimeout(function(){
+      PMNET.cacheTimer=null;
+      if(settled) return;
+      if(typeof navigator!=='undefined' && navigator.onLine===false) return; // the offline event shows it
+      PMNET.cacheOnly=1; PMNET.seen=true; pmNetEval();
+    },PMNET_GRACE);
+    var probe = fs.getDocFromServer ? fs.getDocFromServer(fs.doc(db,'cv_stats','pharmacy'))
+                                    : fs.getDoc(fs.doc(db,'cv_stats','pharmacy'));
+    Promise.resolve(probe).then(function(){
+      settled=true;
+      if(PMNET.cacheTimer){ clearTimeout(PMNET.cacheTimer); PMNET.cacheTimer=null; }
+      PMNET.cacheOnly=0; PMNET.seen=true; pmNetEval();
+    }).catch(function(){
+      settled=true;
+      if(PMNET.cacheTimer){ clearTimeout(PMNET.cacheTimer); PMNET.cacheTimer=null; }
+      PMNET.cacheOnly=1; PMNET.seen=true; pmNetEval();
+    });
   }catch(e){}
 }
 function pmOfflineHtml(){
@@ -10562,8 +10569,16 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   // snapshot at once and the server's answer when it lands, so the grid always ends on the server's
   // answer and the cache still paints instantly. Nothing about the cache is switched off.
   var renderWaiting=null;
+  /* 29 Dec 2026: the directory listener used to open at boot, before any visitor had asked for the
+     Companies view, and stayed open for the life of the page. It now opens the first time that view
+     opens and closes when the view is left. The listener itself is unchanged, and so is the reason it
+     is a listener: a cached one-shot read could leave a live directory saying "no companies have
+     registered yet". Painting still happens from the same listener, only later. */
+  function regUnsubNow(){ if(regUnsub){ try{ regUnsub(); }catch(e){} regUnsub=null; } }
+  function viewingCompanies(){ return (typeof currentView==='function') && currentView()==='companies'; }
   function render(){
     var g=document.getElementById('reg-grid'); if(!g) return;
+    if(!regUnsub && !viewingCompanies()) return;
     var empty=document.getElementById('reg-empty');
     /* 16 Dec 2026: the Firebase layer is a dynamic import and this pane is painted 500ms after load,
        so a slow load printed an English failure line that nothing ever repainted. It now stays hidden
@@ -10593,9 +10608,16 @@ document.getElementById('cv-sq-hr').addEventListener('click',function(e){
   var _al=window.applyLang;
   if(typeof _al==='function'){ window.applyLang=function(){ var r=_al.apply(null,arguments); regTxt(); if(regList) paintReg(); return r; }; }
   var _sv=window.showView;
-  window.showView=function(){ _sv.apply(null,arguments); if(currentView()==='companies') show(); };
-  window.addEventListener('hashchange',function(){ if(currentView()==='companies') show(); });
-  setTimeout(function(){ if(currentView()==='companies') show(); },500);
+  window.showView=function(){
+    _sv.apply(null,arguments);
+    if(currentView()==='companies'){ show(); render(); }
+    else regUnsubNow();
+  };
+  window.addEventListener('hashchange',function(){
+    if(currentView()==='companies'){ show(); render(); }
+    else regUnsubNow();
+  });
+  setTimeout(function(){ if(currentView()==='companies'){ show(); render(); } },500);
 })();
 </script>
 
