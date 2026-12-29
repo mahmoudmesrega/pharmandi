@@ -45,13 +45,18 @@ await seed('accounts/uidB', { verified: { booleanValue: true }, suspended: { boo
 await seed('adCaps/uidA', { pending: i(3), cap: i(20) });
 
 // --- companyClaims
-const claimFields = (uid, status = 'pending') => ({
-  slug: s('acme'), companyName: s('Acme'), uid: s(uid), googleEmail: s('a@example.com'),
+/* 29 Dec 2026: the claim gained the confirmed-work-address fields (confirmToken, companyDomain,
+   domainMatch) after this matrix was written, so a payload without them is refused by the field
+   whitelist and the required-field checks. The matrix now carries what a real claim carries. */
+const TOKEN = 'c'.repeat(32);
+const claimFields = (uid, status = 'pending', slug = 'acme') => ({
+  slug: s(slug), companyName: s('Acme'), uid: s(uid), googleEmail: s('a@example.com'),
   workEmail: s('a@acme.example'), workEmailDomain: s('acme.example'), name: s('A'), role: s('manager'),
   status: s(status), reviewedBy: s(''), reviewNote: s(''),
+  confirmToken: s(TOKEN), companyDomain: s('acme.example'), domainMatch: { booleanValue: true },
 });
-const claimWrite = (cid, uid, status) => ([{
-  update: { name: `${NAME}/companyClaims/${cid}`, fields: claimFields(uid, status) },
+const claimWrite = (cid, uid, status, slug = 'acme') => ([{
+  update: { name: `${NAME}/companyClaims/${cid}`, fields: claimFields(uid, status, slug) },
   updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
 }]);
 check('claimant creates their own pending claim', await commit(claimWrite('uidA__acme', 'uidA'), A), 200);
@@ -61,10 +66,47 @@ check('claimant cannot approve their own claim', await commit([{
   update: { name: `${NAME}/companyClaims/uidA__acme`, fields: { status: s('approved'), reviewedBy: s('uidA'), reviewNote: s('') } }, updateMask: { fieldPaths: ['status','reviewedBy','reviewNote'] },
   updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
 }], A), 403);
+// the mailed confirmation the approval rule requires
+await seed('claimConfirmations/' + TOKEN, { confirmedAt: { timestampValue: '2026-12-29T00:00:00Z' } });
 check('admin approves the claim', await commit([{
   update: { name: `${NAME}/companyClaims/uidA__acme`, fields: { status: s('approved'), reviewedBy: s('uidAdmin'), reviewNote: s('ok') } }, updateMask: { fieldPaths: ['status','reviewedBy','reviewNote'] },
   updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
 }], ADMIN), 200);
+// --- rejection, then the claimant's own resubmission (NEW-03, 29 Dec 2026)
+check('claimant files a second claim', await commit(claimWrite('uidA__beta', 'uidA', 'pending', 'beta'), A), 200);
+check('admin rejects the second claim', await commit([{
+  update: { name: `${NAME}/companyClaims/uidA__beta`, fields: { status: s('rejected'), reviewedBy: s('uidAdmin'), reviewNote: s('not on the company domain') } },
+  updateMask: { fieldPaths: ['status','reviewedBy','reviewNote'] },
+  updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+}], ADMIN), 200);
+check('claimant resubmits their rejected claim', await commit([{
+  update: { name: `${NAME}/companyClaims/uidA__beta`, fields: { ...claimFields('uidA','pending','beta'), reviewedAt: { nullValue: null } } },
+  updateMask: { fieldPaths: ['status','reviewedBy','reviewNote','workEmail','workEmailDomain','companyDomain','domainMatch','confirmToken','companyName','name','role','reviewedAt'] },
+  updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+}], A), 200);
+// --- the approval's badge half: card binding, page badge, owner row, in the same batch
+await seed('companies/acme', { name: s('Acme'), verified: { booleanValue: true } });
+await seed('companyCards/uidA', { name: s('Acme card'), listed: { booleanValue: false } });
+check('a claimant cannot give itself the badge', await commit([{
+  update: { name: `${NAME}/companies/acme`, fields: { name: s('Acme'), verified: { booleanValue: true }, badge: s('yellow') } },
+  updateMask: { fieldPaths: ['badge'] },
+}], A), 403);
+check('the admin approval writes claim, card, page badge and owner in one batch', await commit([
+  { update: { name: `${NAME}/companyClaims/uidA__acme`, fields: { status: s('approved'), reviewedBy: s('uidAdmin'), reviewNote: s('ok') } },
+    updateMask: { fieldPaths: ['status','reviewedBy','reviewNote'] },
+    updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }] },
+  { update: { name: `${NAME}/companyCards/uidA`, fields: { name: s('Acme card'), claimState: s('approved'), claimCompany: s('acme'), listed: { booleanValue: true } } },
+    updateMask: { fieldPaths: ['claimState','claimCompany','listed'] } },
+  { update: { name: `${NAME}/companies/acme`, fields: { name: s('Acme'), verified: { booleanValue: true }, badge: s('yellow') } },
+    updateMask: { fieldPaths: ['badge'] } },
+  { update: { name: `${NAME}/companyOwners/acme`, fields: { approvedUid: s('uidA') } } },
+], ADMIN), 200);
+check('the page badge is public to read', await get('companies/acme', null), 200);
+check('a stranger cannot read the owner row', await get('companyOwners/acme', B), 403);
+check('the claimant cannot bind its own card to a page', await commit([{
+  update: { name: `${NAME}/companyCards/uidA`, fields: { name: s('Acme card'), claimState: s('approved'), claimCompany: s('acme'), listed: { booleanValue: true } } },
+  updateMask: { fieldPaths: ['claimState','claimCompany','listed'] },
+}], A), 403);
 check('a stranger cannot read the claim', await get('companyClaims/uidA__acme', B), 403);
 check('the claimant reads their own claim', await get('companyClaims/uidA__acme', A), 200);
 check('a stranger cannot list claims', await list('companyClaims', B), 403);
