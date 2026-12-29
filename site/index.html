@@ -11697,25 +11697,7 @@ async function pmBootFB(){
     window.addEventListener(t, start, {once:true, passive:true});
   });
   window.addEventListener('hashchange', start, {once:true});
-  /* 29 Dec 2026: the SDK used to start six seconds after load, which on a slow phone is exactly while
-     the hero is still arriving - the auditor measured the Firebase modules competing with the picture
-     that paints the page and finishing around fifteen seconds. It now waits for the hero to finish
-     (three seconds at most) and then for an idle moment, so the modules start after the page has
-     painted. Any tap, key or scroll still starts them at once, and a view that needs an account still
-     starts them at once, so nothing that needs the SDK waits on this. */
-  var late=function(){
-    var hero=document.querySelector('.hp-hero-img');
-    var idle=function(){
-      if(window.requestIdleCallback){ requestIdleCallback(start,{timeout:4000}); }
-      else { setTimeout(start, 2000); }
-    };
-    if(hero && !hero.complete){
-      var go=function(){ hero.removeEventListener('load',go); hero.removeEventListener('error',go); idle(); };
-      hero.addEventListener('load', go, {once:true});
-      hero.addEventListener('error', go, {once:true});
-      setTimeout(idle, 3000);
-    } else { idle(); }
-  };
+  var late=function(){ setTimeout(start, 6000); };
   if(document.readyState==='complete') late(); else window.addEventListener('load', late, {once:true});
 })();
 </script>
