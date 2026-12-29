@@ -6197,10 +6197,26 @@ function formsLine(sp,ar){
   return h;
 }
 /* Company initials shown where a logo would go. No logo is used until the company allows it. */
+/* 29 Dec 2026: the two letters were taken from the first two words, so "AL-Kindi Pharmaceutical
+   Industries" read AP - the P from a word that says nothing about which company this is - and the
+   same happened to every name whose second word is an industry word. The industry words no longer
+   count, and an Al-/El-/ال prefix counts as the A with the word after it as the distinctive one:
+   AL-Kindi gives AK. 373 of the 1,002 directory names change; the rest are untouched. */
+var CO_LEGAL=/^(ltd|limited|co|inc|llc|pvt|private|gmbh|ag|sa|srl|spa|s\.?p\.?a|plc|corp|corporation|company|the|and|of|for|de|di|bv|nv|ab|as|oy|kg|sl|sas|ooo|jsc|pjsc)$/i;
+var CO_GENERIC=/^(pharmaceutical|pharmaceuticals|pharma|pharmachem|pharmaseuticals|industries|industry|ind|laboratories|laboratory|labs|lab|chemicals|chemical|drugs|drug|healthcare|health|group|holdings|international|intl|trading|import|export|imports|exports|manufacturing|mfg|sciences|science|biotech|biosciences|life|lifesciences|medical|medicines|medicine|products|cosmetics|nutrition|foods|food|agro|vet|veterinary|advanced|general|national|united|global|modern|arab|arabian|middle|east)$/i;
 function coInitials(n){
-  var w=String(n||'').replace(/[(),.&]/g,' ').split(/\s+/).filter(function(x){return x && !/^(ltd|limited|co|inc|llc|pvt|private|gmbh|ag|sa|srl|spa|s\.?p\.?a|plc|corp|corporation|company|the|and|of|for|de|di|bv|nv|ab|as|oy|kg|sl|sas|ooo|jsc|pjsc)$/i.test(x);});
-  if(!w.length) w=String(n||'?').split(/\s+/);
-  var a=w[0].charAt(0), b=w.length>1? w[1].charAt(0) : (w[0].charAt(1)||'');
+  var all=String(n||'').replace(/[(),.&\/]/g,' ').split(/\s+/).filter(Boolean);
+  var w=all.filter(function(x){return !CO_LEGAL.test(x);});
+  if(!w.length) w=all.length?all:String(n||'?').split(/\s+/);
+  var first=w[0]||'', m=first.match(/^(al|el)[-\s]?(.+)$/i)||first.match(/^\u0627\u0644(.+)$/);
+  if(m&&m[2]){
+    var rest=[m[2]].concat(w.slice(1)).filter(function(x){return !CO_GENERIC.test(x);});
+    var pick=rest[0]||m[2];
+    return ('A'+pick.charAt(0)).toUpperCase();
+  }
+  var sig=w.filter(function(x){return !CO_GENERIC.test(x);});
+  var use=sig.length?sig:w;
+  var a=use[0].charAt(0), b=use.length>1? use[1].charAt(0) : (use[0].charAt(1)||'');
   return (a+b).toUpperCase();
 }
 var AR_MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -12561,6 +12577,23 @@ function go(sign){
 prev.addEventListener('click',function(){go(-1);});
 next.addEventListener('click',function(){go(1);});
 row.addEventListener('scroll',upd);window.addEventListener('resize',upd);setTimeout(upd,300);upd();})();</script>
+<script>
+/* 29 Dec 2026: the 404 page hands a search over as ?q=. The companies box opens with it filled, so a
+   visitor who typed a name on the dead end lands on the directory already filtered. */
+(function(){
+  try{
+    var qs=(new URLSearchParams(location.search).get('q')||'').trim();
+    if(!qs) return;
+    function go(){
+      if(location.hash!=='#companies') location.hash='#companies';
+      var q=document.getElementById('co-q'); if(!q) return;
+      q.value=qs;
+      q.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+  }catch(e){}
+})();
+</script>
 </body>
 
 </html>

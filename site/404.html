@@ -32,11 +32,19 @@ header.top .wrap{max-width:1180px;margin:0 auto;padding:16px 20px;display:flex;a
 .wm-mark{height:38px;width:auto;flex:none;transform:translateY(1px)}
 .wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px}
-.box{max-width:640px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;
+.box{min-width:0;max-width:640px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;
   padding:44px 28px;box-shadow:0 10px 30px rgba(33,34,99,.08)}
 .code{font-size:clamp(56px,12vw,88px);font-weight:800;line-height:1;color:var(--teal);letter-spacing:2px;margin:0}
 h1{font-size:clamp(20px,3.6vw,26px);margin:14px 0 8px;color:var(--ink)}
 p{margin:0 0 24px;color:var(--ink-2);font-size:1rem}
+.find{display:flex;gap:8px;margin:0 auto 14px;width:100%;max-width:100%}
+.find input{flex:1 1 0;width:0;min-width:0}
+.find input{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;color:inherit;background:#fff}
+.find input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.alt{margin:0 0 16px;font-size:14px}
+.alt a{color:var(--teal-deep);font-weight:600}
+.btn.ghost{background:#fff;color:var(--teal-deep);border:1px solid var(--line)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;
   background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:1rem}
 .btn:hover{background:var(--teal-deep)}
@@ -59,7 +67,13 @@ html[lang="en"] body{font-family:'Manrope',system-ui,sans-serif}
     <p class="code" aria-hidden="true">404</p>
     <h1><span class="t-ar">الصفحة غير موجودة</span><span class="t-en">Page not found</span></h1>
     <p><span class="t-ar">ربما نُقلت هذه الصفحة أو لم تعد متاحة.</span><span class="t-en">This page may have moved or is no longer available.</span></p>
-    <a class="btn" href="/"><span class="t-ar">العودة إلى الرئيسية</span><span class="t-en">Back to Home</span></a>
+    <form class="find" action="/" method="get" role="search">
+      <label class="sr-only" for="q"><span class="t-ar">ابحث في دليل الشركات</span><span class="t-en">Search the company directory</span></label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="Search a company…" />
+      <button class="btn" type="submit"><span class="t-ar">ابحث</span><span class="t-en">Search</span></button>
+    </form>
+    <p class="alt"><a href="/#companies"><span class="t-ar">تصفح دليل الشركات</span><span class="t-en">Browse the companies directory</span></a></p>
+    <a class="btn ghost" href="/"><span class="t-ar">العودة إلى الرئيسية</span><span class="t-en">Back to Home</span></a>
   </div>
 </main>
 <footer><span class="t-ar">&copy; 2026 فارماندي</span><span class="t-en">&copy; 2026 Pharmandi</span></footer>
@@ -75,6 +89,8 @@ html[lang="en"] body{font-family:'Manrope',system-ui,sans-serif}
     else { var s = localStorage.getItem('pm_lang'); if(s==='en'||s==='ar') code = s; }
   }catch(e){}
   document.documentElement.lang = code;
+  var qi = document.getElementById('q');
+  if (qi) qi.placeholder = code === 'ar' ? 'ابحث عن شركة…' : 'Search a company…';
   document.documentElement.dir = code==='ar' ? 'rtl' : 'ltr';
   document.title = code==='ar' ? 'الصفحة غير موجودة | Pharmandi' : 'Page not found | Pharmandi';
 })();

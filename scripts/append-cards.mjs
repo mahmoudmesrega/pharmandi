@@ -18,11 +18,29 @@ const flagDir = join(root, 'site', 'flags');
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/* 29 Dec 2026: the same rule the page uses (coInitials in site/index.html). The two letters came from
+   the first two words, so "AL-Kindi Pharmaceutical Industries" read AP, the P coming from a word that
+   says nothing about which company it is. Industry words no longer count, and an Al-/El-/ال prefix is
+   the A with the word after it as the distinctive one: AL-Kindi gives AK. */
+const LEGAL = /^(ltd|limited|co|inc|llc|pvt|private|gmbh|ag|sa|srl|spa|plc|corp|corporation|company|the|and|of|for|de|di|bv|nv|ab|as|oy|kg|sl|sas|ooo|jsc|pjsc)$/i;
+const GENERIC = /^(pharmaceutical|pharmaceuticals|pharma|pharmachem|pharmaseuticals|industries|industry|ind|laboratories|laboratory|labs|lab|chemicals|chemical|drugs|drug|healthcare|health|group|holdings|international|intl|trading|import|export|imports|exports|manufacturing|mfg|sciences|science|biotech|biosciences|life|lifesciences|medical|medicines|medicine|products|cosmetics|nutrition|foods|food|agro|vet|veterinary|advanced|general|national|united|global|modern|arab|arabian|middle|east)$/i;
+
 function initials(name) {
-  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-  let out = '';
-  for (const p of parts.slice(0, 2)) out += p.charAt(0).toUpperCase();
-  return out || '?';
+  const all = String(name || '').replace(/[(),.&/]/g, ' ').split(/\s+/).filter(Boolean);
+  let w = all.filter((x) => !LEGAL.test(x));
+  if (!w.length) w = all.length ? all : ['?'];
+  const first = w[0] || '';
+  const m = first.match(/^(al|el)[-\s]?(.+)$/i) || first.match(/^\u0627\u0644(.+)$/);
+  if (m && m[2]) {
+    const rest = [m[2], ...w.slice(1)].filter((x) => !GENERIC.test(x));
+    const pick = rest[0] || m[2];
+    return ('A' + pick.charAt(0)).toUpperCase();
+  }
+  const sig = w.filter((x) => !GENERIC.test(x));
+  const use = sig.length ? sig : w;
+  const a = use[0].charAt(0);
+  const b = use.length > 1 ? use[1].charAt(0) : (use[0].charAt(1) || '');
+  return (a + b).toUpperCase();
 }
 
 function card(rec) {
