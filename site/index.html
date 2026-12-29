@@ -3692,7 +3692,7 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
       var line=$('cp-s3-state');
       if(line){
         if(st==='confirmed') line.textContent=T2('Your work address is confirmed. Your claim is with Pharmandi for review, and nothing is approved automatically.','تم تأكيد بريد عملك. طلبك الآن لدى فارماندي للمراجعة، ولا يُعتمد أي طلب تلقائيًا.');
-        if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
+        else if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
         else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. Write to us if you think that is wrong.','فارماندي راجعت الطلب وماوافقتش عليه. لو شايف إن ده غلط، كلّمنا.');
         else if(st==='unconfirmed') line.textContent=T2('We sent a confirmation link to the company email you typed. Open the link to confirm the address; Pharmandi cannot approve the claim before that confirmation.','أرسلنا رابط تأكيد إلى بريد الشركة الذي كتبته. افتح الرابط لتأكيد العنوان، ولا يمكن لفارماندي اعتماد الطلب قبل التأكيد.');
         else line.textContent=T2('It is waiting for Pharmandi\'s review. No claim is approved automatically.','وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.');

@@ -129,7 +129,7 @@ await shot('claim-code-2-wrong');
 // ---- the right code --------------------------------------------------------------------------
 await ev(`(function(){var i=document.getElementById('cp-code-in'); i.value='${CODE}'; document.getElementById('cp-code-go').click(); return 1})()`);
 let state = '';
-for (let i = 0; i < 20; i++) { await sleep(500); state = await ev(`(function(){var e=document.getElementById('cp-s3-state'); var c=document.getElementById('cp-s3'); return {s3:!(c&&!c.hidden), line:e?e.textContent.trim():''}})()`); if (state && state.s3) break; }
+for (let i = 0; i < 20; i++) { await sleep(500); state = await ev(`(function(){var e=document.getElementById('cp-s3-state'); var c=document.getElementById('cp-s3'); return {s3:!!(c&&!c.hidden), line:e?e.textContent.trim():''}})()`); if (state && state.s3) break; }
 check('the right code hands off to the claim being pending', !!(state && state.s3 === true), JSON.stringify(state).slice(0, 200));
 check('the hand-off says the address is confirmed and the claim is under review', /confirmed/i.test(String(state && state.line)) && /review/i.test(String(state && state.line)), String(state && state.line).slice(0, 220));
 await shot('claim-code-3-confirmed');
