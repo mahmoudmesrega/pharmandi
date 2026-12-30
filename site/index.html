@@ -2794,11 +2794,6 @@ html[lang="en"] #companies .cx .t-ar{display:none}
 #companies .cx-go:hover{background:#262a7c}
 #companies .cx-fbtn{display:none;height:46px;padding:0 18px;border:1px solid var(--cx-bd);border-radius:10px;background:#fff;color:#3b4a66;
   font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;align-items:center;gap:7px}
-#companies .cx-kinds{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
-#companies .cx-kind{height:40px;padding:0 20px;border:1px solid var(--cx-bd);border-radius:999px;background:#fff;color:#1b2b47;
-  font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
-#companies .cx-kind:hover{border-color:#c3cade}
-#companies .cx-kind.is-on{background:var(--cx-b);border-color:var(--cx-b);color:#fff}
 #companies .cx-body{display:grid;grid-template-columns:224px minmax(0,1fr);gap:28px;align-items:start}
 #companies .cx-side{background:#fff;border:1px solid var(--cx-bd);border-radius:14px;padding:4px 16px 14px;box-shadow:0 1px 2px rgba(16,24,60,.03)}
 #companies .cx-ghead{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;
@@ -2856,8 +2851,6 @@ html[lang="en"] #companies .cx .t-ar{display:none}
 }
 @media (max-width:640px){
   #companies .cx-grid{grid-template-columns:minmax(0,1fr)}
-  #companies .cx-kinds{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
-  #companies .cx-kind{height:38px;padding:0 16px;font-size:13px}
   #companies .cx-bar{gap:8px}
   #companies .cx-search input{height:44px}
   #companies .cx-go{height:44px;padding:0 20px}
@@ -2889,8 +2882,6 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     </button>
     <button type="button" class="cx-go" id="cx-go"><span class="t-ar">بحث</span><span class="t-en">Search</span></button>
   </div>
-
-  <div class="cx-kinds" id="cx-kinds" role="group"></div>
 
   <div class="cx-body">
     <aside class="cx-side" id="cx-side"></aside>
@@ -2939,6 +2930,9 @@ html[lang="en"] #companies .cx .t-ar{display:none}
   // ---- pills ----
   var kindsEl = document.getElementById('cx-kinds');
   function drawKinds(){
+    /* 30 Dec 2026, his word: the category pills come off the top of the page, gone and not moved.
+       The container is no longer in the markup; this guard keeps the draw cycle quiet without it. */
+    if(!kindsEl) return;
     kindsEl.innerHTML = KIND.map(function(k){
       return '<button type="button" class="cx-kind'+(st.kind===k[0]?' is-on':'')+'" data-kind="'+k[0]+'">'+
         '<span class="t-ar">'+k[1]+'</span><span class="t-en">'+k[2]+'</span></button>';
