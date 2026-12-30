@@ -21,11 +21,11 @@ SUB_ABOUT = T('كل ما هنا منقول من مصادر الشركة نفسه
 SUB_GAL = T('مصدرها موقع الشركة الرسمي', "From the company's own website")
 
 CSS = r"""
-@font-face{font-family:'PlexAr';src:url('assets/fonts/plex-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'PlexAr';src:url('assets/fonts/plex-arabic-500-arabic.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'PlexAr';src:url('assets/fonts/plex-arabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'PlexAr';src:url('assets/fonts/plex-arabic-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Manrope';src:url('assets/fonts/manrope-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-500-arabic.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Manrope';src:url('/fonts/manrope-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
 :root{
   --bg:#f6f8fc; --surface:#ffffff; --ink:#0a1e3c; --ink-2:#44597a; --ink-3:#5b6c85;
   --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb; --violet:#6b3fa0;
@@ -511,15 +511,19 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
    text underneath showed around its corners. On phones the bar is now as tall as its own rows and the
    page starts below it. Desktop is untouched: the search field is not in the bar there. */
 @media (max-width:760px){
-  header.top{height:auto}
-  header.top .wrap{height:auto;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-  header.top .topbar{height:auto;min-height:56px;padding:0}
+  /* 30 Dec 2026: one phone header shape across the site. The search field used to be a second row
+     inside the bar (123px tall here, 56 everywhere else); it now sits in the menu panel, and the
+     bar is the same 56px row the home page draws. */
+  header.top{height:56px}
+  header.top .wrap{height:56px;flex-wrap:nowrap;padding:0 28px}
+  header.top .topbar{height:56px;min-height:56px;padding:0}
+  header.top nav.main .searchbox{margin:0 0 12px;max-width:none}
   /* 27 Dec 2026: below 761px the sign-in control kept the old white-on-white treatment meant for the
      teal bar, on a bar that is now white - so the control was in the viewport and invisible. The navy
      pill the desktop bar uses applies here too. */
   header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px}
-  body{padding-top:124px}
-  html{scroll-padding-top:124px}
+  body{padding-top:56px}
+  html{scroll-padding-top:56px}
 }
 @media (min-width:761px){
   header.top .topbar{display:contents}
@@ -579,11 +583,6 @@ def header(d):
     <div class="topbar">
       <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mainnav" aria-expanded="false">☰</button>
       <a class="wordmark has-mark" href="/" data-home aria-label="Pharmandi"><img class="wm-mark" src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
-      <div class="searchbox">
-        <input id="search" type="search" data-ph-ar="ابحث عن شركة…" data-ph-en="Search a company…" placeholder="ابحث عن شركة…" autocomplete="off" />
-        <button class="btn" id="search-btn" type="button">{T('بحث','Search')}</button>
-        <div class="search-results" id="search-results"></div>
-      </div>
       <div class="top-actions">
         <div class="comp-dd lang-dd" id="lang-dd">
           <button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span class="lbl"><svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="t-ar">Arabic</span><span class="t-en">English</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -594,6 +593,11 @@ def header(d):
       </div>
     </div>
     <nav class="main" id="mainnav">
+      <div class="searchbox">
+        <input id="search" type="search" data-ph-ar="ابحث عن شركة…" data-ph-en="Search a company…" placeholder="ابحث عن شركة…" autocomplete="off" />
+        <button class="btn" id="search-btn" type="button">{T('بحث','Search')}</button>
+        <div class="search-results" id="search-results"></div>
+      </div>
       {nav}
     </nav>
   </div>
