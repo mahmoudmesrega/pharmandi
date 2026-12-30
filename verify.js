@@ -11,6 +11,19 @@
 
   var T = {
     en: {
+      nav_market: 'Marketplace',
+      nav_production: 'Production',
+      nav_quality: 'Quality',
+      nav_supplies: 'Supplies',
+      nav_companies: 'Companies',
+      nav_jobs: 'Jobs',
+      nav_apis: 'APIs',
+      nav_cvs: 'CVs',
+      foot_about: 'About us',
+      foot_contact: 'Contact us',
+      foot_privacy: 'Privacy',
+      foot_disclaimer: 'Disclaimer',
+
       checking_h: 'Confirming your address…', checking_p: 'One moment.',
       ok_h: 'Your email address is confirmed', ok_p: 'You can sign in now. Nothing else about your account has changed.',
       bad_h: 'This link has expired or has already been used',
@@ -22,6 +35,19 @@
       title_nolink: 'Open the link from your email — Pharmandi'
     },
     ar: {
+      nav_market: 'السوق',
+      nav_production: 'الإنتاج',
+      nav_quality: 'الجودة',
+      nav_supplies: 'المستلزمات',
+      nav_companies: 'الشركات',
+      nav_jobs: 'الوظائف',
+      nav_apis: 'المواد الفعالة',
+      nav_cvs: 'السير الذاتية',
+      foot_about: 'عن فارماندي',
+      foot_contact: 'تواصل معنا',
+      foot_privacy: 'الخصوصية',
+      foot_disclaimer: 'إخلاء المسؤولية',
+
       checking_h: 'بنتأكد من العنوان…', checking_p: 'لحظة واحدة.',
       ok_h: 'عنوان بريدك اتأكد', ok_p: 'تقدر تسجل دخول دلوقتي. مفيش حاجة تانية في حسابك اتغيرت.',
       bad_h: 'اللينك ده انتهت صلاحيته أو اتستخدم قبل كده',
