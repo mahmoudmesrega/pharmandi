@@ -21,7 +21,12 @@ const results = [];
 const check = (n, ok, d = '') => { results.push({ n, ok }); console.log(`${ok ? 'PASS' : 'FAIL'} ${n}${d ? ' | ' + d : ''}`); };
 
 mkdirSync('/tmp/emu2', { recursive: true });
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+const rulesSha = createHash('sha256').update(readFileSync('firebase/firestore.rules')).digest('hex');
 copyFileSync('firebase/firestore.rules', '/tmp/emu2/firestore.rules');
+const emuSha = createHash('sha256').update(readFileSync('/tmp/emu2/firestore.rules')).digest('hex');
+check('the emulator runs the branch rules file itself', rulesSha === emuSha, rulesSha.slice(0, 16));
 writeFileSync('/tmp/emu2/firebase.json', JSON.stringify({ firestore: { rules: 'firestore.rules' }, emulators: { auth: { port: 9098 }, firestore: { port: 8086 }, ui: { enabled: false } }, projectId: PROJECT }));
 const emu = spawn(process.env.FIREBASE_BIN || `${process.env.HOME}/.npm-global/bin/firebase`,
   ['emulators:start', '--only', 'firestore,auth', '--project', PROJECT, '--config', '/tmp/emu2/firebase.json'],
@@ -172,6 +177,9 @@ check('the review time was written by the server', !!(cl2 && cl2.fields && cl2.f
 const own2 = await (await fetch(docUrl(`companyOwners/${SLUG}`), { headers: { Authorization: 'Bearer owner' } })).json();
 check('the page is bound to the claimant in the same commit', !!(own2 && own2.fields && own2.fields.approvedUid && own2.fields.approvedUid.stringValue === uid), JSON.stringify(own2 && own2.fields && own2.fields.approvedUid));
 const ac2 = await (await fetch(docUrl(`accounts/${uid}`), { headers: { Authorization: 'Bearer owner' } })).json();
+/* the claim document is created with an empty reviewNote and no domainOverride, so "no reason was
+   needed" reads as: the override flag is absent and the note is still empty. */
+check('a matching address needs no reason: no override flag and the review note is still empty', !(cl2.fields && cl2.fields.domainOverride) && (!cl2.fields.reviewNote || cl2.fields.reviewNote.stringValue === ''), JSON.stringify({ domainOverride: cl2.fields && cl2.fields.domainOverride, reviewNote: cl2.fields && cl2.fields.reviewNote }));
 check('the account row carries the badge mirror', !!(ac2 && ac2.fields && ac2.fields.badge && ac2.fields.badge.stringValue === 'yellow'), JSON.stringify(ac2 && ac2.fields && ac2.fields.badge));
 
 // ---- a work address on another domain: refused without a reason, approved with one ---------------
