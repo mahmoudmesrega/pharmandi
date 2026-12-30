@@ -422,8 +422,12 @@ header.top .wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
 .wm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q50 -3 100 6 Q50 1.6 0 7Z' fill='%234fd1d0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 @media (max-width:640px){.wm-mark{height:30px}}
 /* 30 Dec 2026: this button kept the old teal-bar treatment, white on a bar that is now white, so on a
-   phone the menu was there and invisible. It is drawn in the bar's own navy now, as the disclaimer's is. */
-header.top .burger{border-color:rgba(10,30,60,.18);background:#fff;color:#0a1e3c}
+   phone the menu was there and invisible. His call: it is home's shape now, a 38px circle in the bar's
+   ink with the site's line colour, not a 44px square. */
+header.top .burger{order:3;display:inline-flex;width:38px;height:38px;min-height:0;padding:0;align-items:center;justify-content:center;border-radius:50%;background:#fff;border:1.5px solid #d7e0ec;color:#0a1e3c}
+/* 30 Dec 2026: the phone row was 286px of a 334px bar, so the controls stopped 48px short of the right
+   edge while home's are flush with it. The row takes the whole width now. */
+header.top .topbar{width:100%;box-sizing:border-box}
 header.top .searchbox{flex:1 1 auto;max-width:640px;background:#fff;border:0;border-radius:999px;
     box-shadow:0 2px 12px rgba(4,20,44,.22);padding:5px}
 header.top .searchbox .btn{border-radius:999px}
@@ -495,7 +499,7 @@ header.top .wrap{max-width:none;width:100%;margin:0;padding:0 28px;height:56px;d
 header.top .topbar{height:56px;padding:0}
 header.top .wordmark .wm-mark{height:28px;width:auto}
 header.top .wordmark{font-size:1.12rem}
-header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
 header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
 body{padding-top:56px}
 html{scroll-padding-top:56px}
