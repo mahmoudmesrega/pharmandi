@@ -2857,6 +2857,13 @@ html[lang="en"] #companies .cx .t-ar{display:none}
   #companies .cx-sel select{height:44px;max-width:180px}
   #companies .cx-card{min-height:0;padding:14px 16px 12px}
 }
+  /* 30 Dec 2026, his word: the right-hand panel is not finished, so it does not ship yet. His own
+     exception stands too - the country, search and sort controls stay in the top bar, exactly where
+     they are on the live page. The panel's markup and code stay in the page untouched; this class is
+     the switch, and taking the class off brings the panel back. */
+  #companies .cx.cx-noside .cx-body{grid-template-columns:minmax(0,1fr)}
+  #companies .cx.cx-noside .cx-side{display:none}
+  #companies .cx.cx-noside .cx-fbtn{display:none}
 </style>
  <div class="wrap cx">
   <div class="cx-head"><h2><span class="t-ar">الشركات</span><span class="t-en">Companies</span></h2></div>
@@ -2902,6 +2909,9 @@ html[lang="en"] #companies .cx .t-ar{display:none}
   function boot(D){
   var rows = D.rows, CN_AR = D.cn_ar, CN_EN = D.cn_en;
   var V = (new URLSearchParams(location.search).get('v') || 'b').toLowerCase();
+  /* 30 Dec 2026: the sidebar ships later. false = the panel stays out of the page and the country
+     control moves to the top bar with the search and the sort; true = the panel comes back as built. */
+  var SIDE = false;
   var PER = 15;
   var KIND = [['','كل الشركات','All companies'],['drug','مصنّع أدوية','Drug manufacturer'],
     ['supplement','مصنّع مكملات','Supplement manufacturer'],['API supplier','مورّد مواد فعالة','API supplier'],
@@ -2986,6 +2996,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     return '<button type="button" class="cx-row'+(on?' is-on':'')+'" '+attrs+'><span class="lbl">'+label+'</span><span class="n">'+n+'</span></button>';
   }
   function drawSide(){
+    if(!SIDE) return;
     var out = '';
     // country group: in the sidebar for version B only, collapsible
     if(V !== 'a'){
@@ -3023,7 +3034,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
   // ---- version A: country select in the top bar ----
   var slot = document.getElementById('cx-country-slot');
   function drawTopCountry(){
-    if(V === 'a'){
+    if(V === 'a' || !SIDE){
       slot.hidden = false;
       var ccs = Object.keys(byCC).sort(function(a,b){ return byCC[b]-byCC[a] || (CN_AR[a]||'').localeCompare(CN_AR[b]||'','ar'); });
       slot.innerHTML = '<select id="cx-cc" aria-label="country">'+
@@ -3128,6 +3139,8 @@ html[lang="en"] #companies .cx .t-ar{display:none}
   });
 
   function paintAll(){
+    var cxw = document.querySelector('#companies .cx');
+    if(cxw) cxw.classList.toggle('cx-noside', !SIDE);
     var sortEl = document.getElementById('cx-sort');
     [].forEach.call(sortEl.options, function(o){ var v = o.getAttribute(isAr()?'data-ar':'data-en'); if(v) o.textContent = v; });
     var q = document.getElementById('cx-q');
