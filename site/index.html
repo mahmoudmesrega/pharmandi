@@ -10271,6 +10271,14 @@ function bellItems(){
   (ownerLast.apps||[]).forEach(function(x){
     out.push({ts:x.ts||0,isNew:(x.ts||0)>seen,type:t('bell_t_app'),who:x.applicantName||x.applicantEmail||t('bell_anon'),what:(x.job||'')+(x.co?' · '+x.co:'')});
   });
+  /* 30 Dec 2026, his report: the badge said 1 and the list said nothing new. The badge counts five
+     sources - pending ads, applications, quote requests, CV removals and registered companies - and the
+     list carried four of them. A company registered and waiting for the directory raised the badge and
+     then opened a panel that said there was nothing, which is what he was looking at. The list carries
+     the same sources the badge counts. */
+  (typeof coPendingCards!=='undefined'?coPendingCards:[]).forEach(function(c){
+    out.push({ts:Infinity-1,isNew:true,type:t('own_new_cos'),who:c.name||t('bell_anon'),what:''});
+  });
   (ownerLast.reqs||[]).forEach(function(x){
     var n=(x.items||[]).length;
     out.push({ts:x.ts||0,isNew:(x.ts||0)>seen,type:t('bell_t_req'),who:x.requesterName||x.requesterEmail||t('bell_anon'),what:(x.items||[]).slice(0,2).join(', ')+(n>2?' +'+(n-2):'')});
