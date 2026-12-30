@@ -85,7 +85,7 @@ const mkUser = async (email, pw) => {
   await fetch(`${AUTH}/identitytoolkit.googleapis.com/v1/projects/${PROJECT}/accounts:update`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer owner' }, body: JSON.stringify({ localId: j.localId, emailVerified: true }) });
   return j.localId;
 };
-const CLAIM_EMAIL = 'claimant.qa@example.org', CLAIM_PW = 'claimpass123Aa!', WORK = 'qa@adwia-pharma.com';
+const CLAIM_EMAIL = 'claimant.qa@example.org', CLAIM_PW = 'claimpass123Aa!', WORK = 'qa@adwia.com';
 const uid = await mkUser(CLAIM_EMAIL, CLAIM_PW);
 
 const prof = '/tmp/shots/prof-code-' + Date.now();
@@ -164,6 +164,37 @@ const ap = await ev(`(async()=>{try{await window.BE.claimApprove(${JSON.stringif
 check('the approval goes through on the confirmed record', String(ap) === 'OK', String(ap).slice(0, 160));
 const co2 = await (await fetch(docUrl(`companies/${SLUG}`), { headers: { Authorization: 'Bearer owner' } })).json();
 check('the company now carries the yellow badge', !!(co2 && co2.fields && co2.fields.badge && co2.fields.badge.stringValue === 'yellow'), JSON.stringify(co2 && co2.fields && co2.fields.badge));
+
+// ---- the approval really is one commit: the claim, the owner binding and the account mirror ------
+const cl2 = await (await fetch(docUrl(`companyClaims/${uid}__${SLUG}`), { headers: { Authorization: 'Bearer owner' } })).json();
+check('the claim is approved and names the owner who approved it', !!(cl2 && cl2.fields && cl2.fields.status && cl2.fields.status.stringValue === 'approved' && cl2.fields.reviewedBy && cl2.fields.reviewedBy.stringValue === adminUid), JSON.stringify({ status: cl2 && cl2.fields && cl2.fields.status, reviewedBy: cl2 && cl2.fields && cl2.fields.reviewedBy }));
+check('the review time was written by the server', !!(cl2 && cl2.fields && cl2.fields.reviewedAt && cl2.fields.reviewedAt.timestampValue), JSON.stringify(cl2 && cl2.fields && cl2.fields.reviewedAt));
+const own2 = await (await fetch(docUrl(`companyOwners/${SLUG}`), { headers: { Authorization: 'Bearer owner' } })).json();
+check('the page is bound to the claimant in the same commit', !!(own2 && own2.fields && own2.fields.approvedUid && own2.fields.approvedUid.stringValue === uid), JSON.stringify(own2 && own2.fields && own2.fields.approvedUid));
+const ac2 = await (await fetch(docUrl(`accounts/${uid}`), { headers: { Authorization: 'Bearer owner' } })).json();
+check('the account row carries the badge mirror', !!(ac2 && ac2.fields && ac2.fields.badge && ac2.fields.badge.stringValue === 'yellow'), JSON.stringify(ac2 && ac2.fields && ac2.fields.badge));
+
+// ---- a work address on another domain: refused without a reason, approved with one ---------------
+const SLUG2 = 'adwia-second', UID2 = await mkUser('second.qa@example.org', 'secondpass123Aa!'), CID2 = UID2 + '__' + SLUG2;
+await seed(`companies/${SLUG2}`, { name: s('Adwia Second') });
+await seed(`companyClaims/${CID2}`, {
+  slug: s(SLUG2), companyName: s('Adwia Second'), uid: s(UID2), googleEmail: s('second.qa@example.org'),
+  workEmail: s('sam@contractor.example'), workEmailDomain: s('contractor.example'), companyDomain: s('adwia.com'),
+  domainMatch: { booleanValue: false }, name: s('Sam'), role: s('QA'), status: s('pending'),
+  reviewedBy: s(''), reviewNote: s(''), confirmToken: s('d'.repeat(32)),
+});
+await seed(`claimConfirmations/${CID2}`, {
+  claimId: s(CID2), uid: s(UID2), code: s('112233'), attempts: { integerValue: '0' },
+  expiresAt: { timestampValue: '2099-01-01T00:00:00Z' }, confirmedAt: { timestampValue: '2026-12-30T00:00:00Z' },
+});
+const apNoReason = await ev(`(async()=>{try{await window.BE.claimApprove(${JSON.stringify(CID2)});return 'OK'}catch(e){return 'ERR:'+(e.code||'')}})()`);
+check('a work address on another domain is refused with no reason given', String(apNoReason) === 'ERR:permission-denied', String(apNoReason).slice(0, 120));
+const co3 = await (await fetch(docUrl(`companies/${SLUG2}`), { headers: { Authorization: 'Bearer owner' } })).json();
+check('the refused approval wrote no badge', !(co3 && co3.fields && co3.fields.badge), JSON.stringify(co3 && co3.fields && co3.fields.badge));
+const apReason = await ev(`(async()=>{try{await window.BE.claimApprove(${JSON.stringify(CID2)},{overrideReason:'Work address is on a contractor domain; the company confirmed the person by phone.'});return 'OK'}catch(e){return 'ERR:'+(e.code||'')}})()`);
+check('the same approval goes through once the reason is recorded', String(apReason) === 'OK', String(apReason).slice(0, 160));
+const cl3 = await (await fetch(docUrl(`companyClaims/${CID2}`), { headers: { Authorization: 'Bearer owner' } })).json();
+check('the record carries the reason and the override flag', !!(cl3 && cl3.fields && cl3.fields.reviewNote && cl3.fields.reviewNote.stringValue.length >= 8 && cl3.fields.domainOverride && cl3.fields.domainOverride.booleanValue === true), JSON.stringify({ reviewNote: cl3 && cl3.fields && cl3.fields.reviewNote, domainOverride: cl3 && cl3.fields && cl3.fields.domainOverride }));
 
 console.log('\nWORKER CALLS ' + JSON.stringify(calls, null, 1));
 console.log('\nSUMMARY ' + JSON.stringify({ pass: results.filter((r) => r.ok).length, fail: results.filter((r) => !r.ok).length }));
