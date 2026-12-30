@@ -160,6 +160,15 @@ section.blk{padding:26px 0}
 .sources a.su{display:block;direction:ltr;unicode-bidi:isolate;text-align:right}
 body.en .sources a.su{text-align:left}
 
+footer.sf{background:#fff;border-top:1px solid #d7e0ec}
+footer.sf .sf-w{max-width:none;margin:0;padding:18px 28px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+footer.sf .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.05rem}
+footer.sf .st-b img{height:28px;width:auto;flex:none}
+footer.sf .st-b i{font-style:normal;color:var(--teal)}
+footer.sf .sf-note{margin:0;color:var(--ink-2);font-size:13px;flex:1 1 260px;min-width:0}
+footer.sf nav{display:flex;gap:16px;margin-inline-start:auto;flex-wrap:wrap}
+footer.sf nav a{color:var(--ink-2);text-decoration:none;font-size:13px}
+footer.sf .sf-bar{padding:6px 28px 18px;color:var(--ink-2);font-size:12px}
 footer.site{background:var(--teal-deep);color:#cfd3ef;margin-top:26px;padding:26px 0 30px}
 footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 footer.site b{color:#fff;font-family:'Manrope','PlexAr',sans-serif;font-size:17px}
@@ -555,10 +564,14 @@ body.en .pglegal h1,body.en .pglegal p{font-family:'Manrope','PlexAr',system-ui,
   </div>
 </main>
 
-<footer class="site"><div class="wrap">
-  <div><b>Pharmandi</b><br/><small><span class="t-ar">كل ما تحتاجه صناعة الأدوية في مكان واحد.</span><span class="t-en">Everything the pharma industry needs, in one place.</span></small></div>
-  <small><a class="foot-notice" href="disclaimer.html"><span class="t-ar">إخلاء المسؤولية</span><span class="t-en">Disclaimer</span></a></small>
-</div></footer>
+<footer class="sf">
+  <div class="sf-w">
+    <a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a>
+    <p class="sf-note"><span class="t-ar">كل ما تحتاجه صناعة الأدوية في مكان واحد.</span><span class="t-en">Everything the pharma industry needs, in one place.</span></p>
+    <nav aria-label="Footer"><a href="/#about"><span class="t-ar">عن فارماندي</span><span class="t-en">About us</span></a><a href="/#contact"><span class="t-ar">تواصل معنا</span><span class="t-en">Contact us</span></a><a href="/#privacy"><span class="t-ar">الخصوصية</span><span class="t-en">Privacy</span></a><a href="/disclaimer.html"><span class="t-ar">إخلاء المسؤولية</span><span class="t-en">Disclaimer</span></a></nav>
+  </div>
+  <div class="sf-bar"><span class="t-ar">&copy; 2026 فارماندي</span><span class="t-en">&copy; 2026 Pharmandi</span></div>
+</footer>
 <script>
 (function(){
   var b=document.body, btns=document.querySelectorAll('[data-lang]');

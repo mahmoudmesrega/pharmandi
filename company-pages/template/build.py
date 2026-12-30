@@ -172,6 +172,20 @@ section.blk{padding:26px 0}
 .sources a.su{display:block;direction:ltr;unicode-bidi:isolate;text-align:right}
 body.en .sources a.su{text-align:left}
 
+/* 30 Dec 2026, his decision: one footer across the site. The company pages carried a navy bar of
+   their own; they now carry the site's white footer - the mark at 28px, the note, the four links that
+   exist, and the copyright bar - so a company page and the homepage close the same way. The page's own
+   line about where its data came from stays, under the copyright. */
+footer.sf{background:#fff;border-top:1px solid var(--line);margin-top:26px}
+footer.sf .sf-w{max-width:none;margin:0;padding:18px 28px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+footer.sf .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.05rem}
+footer.sf .st-b img{height:28px;width:auto;flex:none}
+footer.sf .st-b i{font-style:normal;color:var(--teal)}
+footer.sf .sf-note{margin:0;color:var(--ink-2);font-size:13px;flex:1 1 260px;min-width:0}
+footer.sf nav{display:flex;gap:16px;margin-inline-start:auto;flex-wrap:wrap}
+footer.sf nav a{color:var(--ink-2);text-decoration:none;font-size:13px}
+footer.sf nav a:hover{color:var(--teal);text-decoration:none}
+footer.sf .sf-bar{padding:6px 28px 18px;color:var(--ink-2);font-size:12px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 footer.site{background:var(--teal-deep);color:#cfd3ef;margin-top:26px;padding:26px 0 30px}
 footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 footer.site b{color:#fff;font-family:'Manrope','PlexAr',sans-serif;font-size:17px}
@@ -802,10 +816,14 @@ def sources(d):
 
 def footer(d):
     return f"""
-<footer class="site"><div class="wrap">
-  <div><b>Pharmandi</b><br/><small>{T('كل ما تحتاجه صناعة الأدوية في مكان واحد.','Everything the pharma industry needs, in one place.')}</small></div>
-  <small>{T('صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي.','Preview page — company data taken from its official website.') if d.get('site') else T('صفحة معاينة — بيانات الشركة مأخوذة من قائمة رسمية منشورة.','Preview page — company data taken from a published official roster.')}</small>
-</div></footer>
+<footer class="sf">
+  <div class="sf-w">
+    <a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a>
+    <p class="sf-note">{T('كل ما تحتاجه صناعة الأدوية في مكان واحد.','Everything the pharma industry needs, in one place.')}</p>
+    <nav aria-label="Footer"><a href="/#about">{T('عن فارماندي','About us')}</a><a href="/#contact">{T('تواصل معنا','Contact us')}</a><a href="/#privacy">{T('الخصوصية','Privacy')}</a><a href="/disclaimer.html">{T('إخلاء المسؤولية','Disclaimer')}</a></nav>
+  </div>
+  <div class="sf-bar"><span>&copy; 2026 Pharmandi</span><span>{T('صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي.','Preview page — company data taken from its official website.') if d.get('site') else T('صفحة معاينة — بيانات الشركة مأخوذة من قائمة رسمية منشورة.','Preview page — company data taken from a published official roster.')}</span></div>
+</footer>
 <dialog id="claimdlg"><div class="dlg">
   <h3>{T('استلم الصفحة','Claim this page')}</h3>
   <p>{T('اكتب بريدك على نطاق الشركة. سنرسل رسالة تأكيد، وبعدها تصبح الصفحة تحت إدارتكم.','Use your company email address. We send a confirmation, then the page is yours to edit.')}</p>
