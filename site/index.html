@@ -2911,6 +2911,36 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     ['supplement','المكملات الغذائية','Supplements'],['veterinary','الأدوية البيطرية','Veterinary medicines'],
     ['packaging','التعبئة والتغليف','Packaging'],['equipment','المعدات','Equipment']];
   var SPEC_ORDER = ['drug','api','supplement','equipment','packaging','veterinary'];
+  /* 30 Dec 2026, his answer on the panel: one flat list instead of the two groups, every line naming what
+     the company is, in the same grammatical form. The counts come from each record's own role and
+     specialty, never from the two old groupings, and a record the data puts in two lines counts in both. */
+  var CATS = [['human','مصنع أدوية بشرية','Human drug manufacturer'],
+    ['vet','مصنع أدوية بيطرية','Veterinary drug manufacturer'],
+    ['api','مصنع مواد فعالة','Active ingredient manufacturer'],
+    ['supp','مصنع مكملات','Supplement manufacturer'],
+    ['equip','مصنع معدات','Equipment manufacturer'],
+    ['pack','مصنع تعبئة وتغليف','Packaging manufacturer'],
+    ['dist','موزع','Distributor'],
+    ['serv','مزود خدمة','Service provider']];
+  /* The six records whose role is "distributor / service provider", read one by one: HTDS distributes and
+     maintains, Medsol, MYMSA, Technoscient and MEDIS distribute, ManEx only provides automation systems. */
+  var DISTSERV = {'htds-egypt-ose':['dist','serv'],'medical-solutions-medsol':['dist'],'mymsa':['dist'],
+    'technoscient':['dist'],'medis-medical-distribution':['dist'],'manex-systems':['serv']};
+  function catsOf(r){
+    var out = [];
+    if(r.rk === 'manufacturer'){
+      if(r.sp === 'veterinary') out.push('vet');
+      else if(r.sp === 'api') out.push('api');
+      else if(r.sp === 'supplement') out.push('supp');
+      else if(r.sp === 'equipment') out.push('equip');
+      else if(r.sp === 'packaging') out.push('pack');
+      else out.push('human');
+    } else if(r.rk === 'API manufacturer') out.push('api');
+    else if(r.rk === 'equipment brand') out.push('equip');
+    else if(r.rk === 'API supplier') out.push('dist');
+    else if(r.rk === 'distributor / service provider') out = (DISTSERV[r.s] || ['dist']).slice();
+    return out;
+  }
   function isAr(){ return (document.documentElement.getAttribute('lang')||'ar') !== 'en'; }
   function L(ar,en){ return isAr()?ar:en; }
   function specAr(k){ for(var i=0;i<SPEC.length;i++) if(SPEC[i][0]===k) return isAr()?SPEC[i][1]:SPEC[i][2]; return ''; }
@@ -2918,14 +2948,15 @@ html[lang="en"] #companies .cx .t-ar{display:none}
   function cname(r){ return r.cc ? (isAr()? (CN_AR[r.cc]||r.cc) : (CN_EN[r.cc]||r.cc.toUpperCase())) : ''; }
 
   // ---- counts (whole directory, never the filtered set) ----
-  var byCC = {}, byKind = {}, bySpec = {};
+  var byCC = {}, byKind = {}, bySpec = {}, byCat = {};
   rows.forEach(function(r){
     if(r.cc) byCC[r.cc] = (byCC[r.cc]||0)+1;
     byKind[r.k||''] = (byKind[r.k||'']||0)+1;
     bySpec[r.sp] = (bySpec[r.sp]||0)+1;
+    catsOf(r).forEach(function(c){ byCat[c] = (byCat[c]||0)+1; });
   });
 
-  var st = {q:'', cc:'', kind:'', type:'', sp:'', sort:'country', page:1};
+  var st = {q:'', cc:'', kind:'', cat:'', sort:'country', page:1};
 
   // ---- pills ----
   var kindsEl = document.getElementById('cx-kinds');
@@ -2965,17 +2996,9 @@ html[lang="en"] #companies .cx .t-ar{display:none}
           return row(CN_AR[c]||c, byCC[c], st.cc===c, 'data-cc="'+c+'"');
         }).join('')+'</div></div>';
     }
-    var kindRows = ['manufacturer','API supplier','equipment brand','API manufacturer','distributor / service provider'];
-    var kmap = {'manufacturer':['مصنّع','Manufacturer'],'API supplier':['مورّد مواد فعالة','API supplier'],
-      'equipment brand':['علامة معدات','Equipment brand'],'API manufacturer':['مصنّع مواد فعالة','API manufacturer'],
-      'distributor / service provider':['موزّع أو مزود خدمة','Distributor or service provider']};
     out += '<div class="cx-group">'+groupHead(L('نوع الشركة','Company type'))+'<div class="cx-glist">'+
-      kindRows.filter(function(k){ return byType[k]; }).map(function(k){
-        return row(kmap[k][0] ? (isAr()?kmap[k][0]:kmap[k][1]) : k, byType[k], st.type===k, 'data-type="'+k+'"');
-      }).join('')+'</div></div>';
-    out += '<div class="cx-group">'+groupHead(L('التخصص','Specialty'))+'<div class="cx-glist">'+
-      SPEC_ORDER.filter(function(k){ return bySpec[k]; }).map(function(k){
-        return row(specAr(k), bySpec[k], st.sp===k, 'data-sp="'+k+'"');
+      CATS.filter(function(c){ return byCat[c[0]]; }).map(function(c){
+        return row(isAr()?c[1]:c[2], byCat[c[0]], st.cat===c[0], 'data-cat="'+c[0]+'"');
       }).join('')+'</div></div>';
     sideEl.innerHTML = out;
     [].forEach.call(sideEl.querySelectorAll('.cx-ghead'), function(h){
@@ -2990,14 +3013,11 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     [].forEach.call(sideEl.querySelectorAll('.cx-row'), function(b){
       b.addEventListener('click', function(){
         if(b.hasAttribute('data-cc')){ var v=b.getAttribute('data-cc'); st.cc = (st.cc===v?'':v); }
-        if(b.hasAttribute('data-type')){ var t=b.getAttribute('data-type'); st.type = (st.type===t?'':t); }
-        if(b.hasAttribute('data-sp')){ var s=b.getAttribute('data-sp'); st.sp = (st.sp===s?'':s); }
+        if(b.hasAttribute('data-cat')){ var g=b.getAttribute('data-cat'); st.cat = (st.cat===g?'':g); }
         st.page = 1; drawSide(); syncTopCountry(); draw();
       });
     });
   }
-  var byType = {};
-  rows.forEach(function(r){ if(r.rk) byType[r.rk] = (byType[r.rk]||0)+1; });
 
   // ---- version A: country select in the top bar ----
   var slot = document.getElementById('cx-country-slot');
@@ -3019,9 +3039,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     var q = st.q.trim().toLowerCase();
     var list = rows.filter(function(r){
       if(st.cc && r.cc !== st.cc) return false;
-      if(st.kind && r.k !== st.kind) return false;
-      if(st.type && r.rk !== st.type) return false;
-      if(st.sp && r.sp !== st.sp) return false;
+      if(st.cat && catsOf(r).indexOf(st.cat) < 0) return false;
       if(q){
         var hay = (r.a+' '+r.e+' '+r.d+' '+r.de+' '+(CN_AR[r.cc]||'')+' '+(CN_EN[r.cc]||'')+' '+(r.de||'')).toLowerCase();
         if(hay.indexOf(q) < 0) return false;
