@@ -517,6 +517,21 @@ body{min-height:100vh;display:flex;flex-direction:column}
 main.pglegal{flex:1 0 auto}
 body.ar .pglegal h1,body.ar .pglegal p{font-family:'PlexAr','Manrope',system-ui,sans-serif}
 body.en .pglegal h1,body.en .pglegal p{font-family:'Manrope','PlexAr',system-ui,sans-serif}
+/* 30 Dec 2026, his read of the 390 picture: three controls were fighting for 334px in this bar, so the
+   language control's word and arrow pushed into the wordmark and the bar painted "Pharmand" with the
+   globe through the i. The language control is the globe alone now, as the site's own phone bar draws
+   it; the wordmark never shrinks; the menu button is drawn in the bar's own navy instead of white on
+   white. The search field is not in this bar on a phone (see the note above). */
+@media (max-width:760px){
+  header.top .wordmark{flex:0 0 auto;margin-inline-end:auto}
+  header.top .top-actions{flex:0 0 auto;gap:10px;margin-inline-start:14px}
+  header.top #lang-dd .comp-dd-btn .t-ar,header.top #lang-dd .comp-dd-btn .t-en,header.top #lang-dd .comp-dd-btn .arr{display:none}
+  header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-color:#dfe5f0;background:#fff;color:#0a1e3c}
+  header.top .burger{flex:0 0 auto;display:grid;place-items:center;border-color:rgba(10,30,60,.18);background:#fff;color:#0a1e3c}
+  /* the sign-in control still carried the old teal-bar treatment, white on a bar that is now white, so it
+     was in the row and invisible. The navy pill the company pages use applies here too. */
+  header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px}
+}
 </style>
 </head>
 <body class="ar">
