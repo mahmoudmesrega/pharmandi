@@ -1052,11 +1052,10 @@ service cloud.firestore {
         && request.resource.data.verified is bool;
       /* 30 Dec 2026: the badge mirror. The admin's approval writes the yellow badge on the account row
          in the same batch as companies/{slug}.badge, and this file had no clause that allowed it, so the
-         whole approval batch was refused and no claim could be approved. A create here carries the badge
-         and nothing else, so a row made only for a badge stays a free, unverified account. */
-      allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['badge'])
-        && request.resource.data.badge in ['blue', 'yellow'];
+         whole approval batch was refused and no claim could be approved. There is no create here: an
+         account row is made by the site when the account first signs in, with plan, verified, company
+         and created, and a badge-only row would be a partial row that other rules read. An approval for
+         an account with no row at all is refused outright, which is the honest outcome. */
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['badge'])
         && (!('badge' in request.resource.data) || request.resource.data.badge in ['blue', 'yellow']);
@@ -1226,11 +1225,14 @@ service cloud.firestore {
        keys, the claim id built from the caller's own uid and the slug, a pending status, and the
        server's own timestamps - and what the admin panel does with it afterwards. Nothing else in
        this file is touched. It carries no confirmation requirement and no domain rule: the served
-       page cannot send those fields, and adding them here would refuse the page that is live. */
+       page cannot send those fields, and adding them here would refuse the page that is live.
+       The five-a-day cap stays in the client. Rules cannot count documents and the served page sends
+       no counter, so a rule-side cap needs either a counter document written by the page or the
+       worker; neither is in this change, and inventing one on launch day is worse than the gap. */
     match /companyClaims/{cid} {
       allow get: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       allow list: if isAdmin();
-      allow create: if signedIn()
+      allow create: if signedIn() && verifiedUser()
         && cid == request.auth.uid + '__' + request.resource.data.slug
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'

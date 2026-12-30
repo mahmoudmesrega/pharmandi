@@ -70,6 +70,8 @@ const branchClaim = { update: { name: `${NAME}/companyClaims/${CID}`, fields: {
   reviewNote: s(''), confirmToken: s('a'.repeat(32)) } },
   updateMask: { fieldPaths: ['slug', 'companyName', 'uid', 'googleEmail', 'workEmail', 'workEmailDomain', 'companyDomain', 'domainMatch', 'name', 'role', 'status', 'reviewedAt', 'reviewedBy', 'reviewNote', 'confirmToken'] },
   updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }] };
+const unverified = await commit([liveClaim], `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ sub: UID, aud: PROJECT, iss: 'https://securetoken.google.com/' + PROJECT, iat: 1, exp: 9999999999, email_verified: false })}.`);
+check('an unverified account is refused by the rules, not only by the page', unverified.status === 403, String(unverified.status) + ' ' + unverified.body.slice(0, 120));
 const rBranch = process.env.RULES ? { status: 200, body: 'skipped: the live payload is the one under test' } : await commit([branchClaim], token(UID));
 if (!process.env.RULES) check('the claim as this branch writes it lands', rBranch.status === 200, rBranch.status + ' ' + rBranch.body);
 const claimDoc = await readDoc(`companyClaims/${CID}`);
