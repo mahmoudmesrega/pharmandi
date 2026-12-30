@@ -91,17 +91,6 @@ fi
 # them made on the 19th - and a new or removed company page never reached it. It travels with the page.
 if [ -f "$DIST_DIR/sitemap.xml" ]; then cp "$DIST_DIR/sitemap.xml" "$WT/sitemap.xml"; fi
 
-# 30 Dec 2026: the page's data is a second file now, so the deploy fails loudly if a data file the page
-# fetches is not in the commit, instead of serving a page that renders its load-failure line.
-DATA_MISSING=""
-for ref in $(grep -ohE 'data/[A-Za-z0-9_.-]+\.json' index.html js/*.js 2>/dev/null | sort -u); do
-  if [ ! -f "$WT/$ref" ]; then DATA_MISSING="$DATA_MISSING $ref"; fi
-  if ! git -C "$WT" ls-files --error-unmatch "$ref" >/dev/null 2>&1; then DATA_MISSING="$DATA_MISSING [not staged: $ref]"; fi
-done
-if [ -n "$DATA_MISSING" ]; then
-  echo "refusing to deploy: the page fetches data that is not in this commit:$DATA_MISSING" >&2
-  exit 7
-fi
 
 MISSING=""
 for ref in $(grep -oE '(src|href)="[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png|svg|ico)"' index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
@@ -146,6 +135,18 @@ if [ -n "$SHIPPED_JS" ]; then git add -- $SHIPPED_JS; fi
 # page fetches stayed at whatever the branch already held. The Companies page now reads its 1,001 cards
 # from data/companies-30dec.json, and an unstaged copy means the live page shows its load-failure line.
 if [ -n "$SHIPPED_DATA" ]; then git add -- $SHIPPED_DATA; fi
+
+# 30 Dec 2026: the page's data is a second file now, so the deploy fails loudly if a data file the page
+# fetches is not in the commit, instead of serving a page that renders its load-failure line.
+DATA_MISSING=""
+for ref in $(grep -ohE 'data/[A-Za-z0-9_.-]+\.json' index.html js/*.js 2>/dev/null | sort -u); do
+  if [ ! -f "$WT/$ref" ]; then DATA_MISSING="$DATA_MISSING $ref"; fi
+  if ! git -C "$WT" ls-files --error-unmatch "$ref" >/dev/null 2>&1; then DATA_MISSING="$DATA_MISSING [not staged: $ref]"; fi
+done
+if [ -n "$DATA_MISSING" ]; then
+  echo "refusing to deploy: the page fetches data that is not in this commit:$DATA_MISSING" >&2
+  exit 7
+fi
 git -c user.name=pharmandi-bot -c user.email=bot@pharmandi.com commit -q -m "$MSG"
 git log --oneline -1
 git push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" HEAD:gh-pages
