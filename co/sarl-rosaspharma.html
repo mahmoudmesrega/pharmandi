@@ -418,13 +418,7 @@ header.top .wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
 .wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
 .wm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q50 -3 100 6 Q50 1.6 0 7Z' fill='%234fd1d0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 @media (max-width:640px){.wm-mark{height:30px}}
-/* 30 Dec 2026: this button kept the old teal-bar treatment, white on a bar that is now white, so on a
-   phone the menu was there and invisible. His call: it is home's shape now, a 38px circle in the bar's
-   ink with the site's line colour, not a 44px square. */
-header.top .burger{order:3;display:inline-flex;width:38px;height:38px;min-height:0;padding:0;align-items:center;justify-content:center;border-radius:50%;background:#fff;border:1.5px solid #d7e0ec;color:#0a1e3c}
-/* 30 Dec 2026: the phone row was 286px of a 334px bar, so the controls stopped 48px short of the right
-   edge while home's are flush with it. The row takes the whole width now. */
-header.top .topbar{width:100%;box-sizing:border-box}
+header.top .burger{border-color:rgba(255,255,255,.45);background:transparent;color:#fff}
 header.top .searchbox{flex:1 1 auto;max-width:640px;background:#fff;border:0;border-radius:999px;
     box-shadow:0 2px 12px rgba(4,20,44,.22);padding:5px}
 header.top .searchbox .btn{border-radius:999px}
@@ -496,7 +490,7 @@ header.top .wrap{max-width:none;width:100%;margin:0;padding:0 28px;height:56px;d
 header.top .topbar{height:56px;padding:0}
 header.top .wordmark .wm-mark{height:28px;width:auto}
 header.top .wordmark{font-size:1.12rem}
-header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center}
 header.top #signin-btn{min-height:34px;padding:6px 14px;font-size:14px}
 body{padding-top:56px}
 html{scroll-padding-top:56px}
@@ -514,19 +508,15 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
    text underneath showed around its corners. On phones the bar is now as tall as its own rows and the
    page starts below it. Desktop is untouched: the search field is not in the bar there. */
 @media (max-width:760px){
-  /* 30 Dec 2026: one phone header shape across the site. The search field used to be a second row
-     inside the bar (123px tall here, 56 everywhere else); it now sits in the menu panel, and the
-     bar is the same 56px row the home page draws. */
-  header.top{height:56px}
-  header.top .wrap{height:56px;flex-wrap:nowrap;padding:0 28px}
-  header.top .topbar{height:56px;min-height:56px;padding:0}
-  header.top nav.main .searchbox{margin:0 0 12px;max-width:none}
+  header.top{height:auto}
+  header.top .wrap{height:auto;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  header.top .topbar{height:auto;min-height:56px;padding:0}
   /* 27 Dec 2026: below 761px the sign-in control kept the old white-on-white treatment meant for the
      teal bar, on a bar that is now white - so the control was in the viewport and invisible. The navy
      pill the desktop bar uses applies here too. */
   header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px}
-  body{padding-top:56px}
-  html{scroll-padding-top:56px}
+  body{padding-top:124px}
+  html{scroll-padding-top:124px}
 }
 @media (min-width:761px){
   header.top .topbar{display:contents}
@@ -570,6 +560,11 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
     <div class="topbar">
       <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="mainnav" aria-expanded="false">☰</button>
       <a class="wordmark has-mark" href="/" data-home aria-label="Pharmandi"><img class="wm-mark" src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+      <div class="searchbox">
+        <input id="search" type="search" data-ph-ar="ابحث عن شركة…" data-ph-en="Search a company…" placeholder="ابحث عن شركة…" autocomplete="off" />
+        <button class="btn" id="search-btn" type="button"><span class="t-ar">بحث</span><span class="t-en">Search</span></button>
+        <div class="search-results" id="search-results"></div>
+      </div>
       <div class="top-actions">
         <div class="comp-dd lang-dd" id="lang-dd">
           <button type="button" class="comp-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span class="lbl"><svg class="globe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="t-ar">Arabic</span><span class="t-en">English</span></span><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -580,11 +575,6 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
       </div>
     </div>
     <nav class="main" id="mainnav">
-      <div class="searchbox">
-        <input id="search" type="search" data-ph-ar="ابحث عن شركة…" data-ph-en="Search a company…" placeholder="ابحث عن شركة…" autocomplete="off" />
-        <button class="btn" id="search-btn" type="button"><span class="t-ar">بحث</span><span class="t-en">Search</span></button>
-        <div class="search-results" id="search-results"></div>
-      </div>
       <a href="/#home" data-sec="home" style="display:none"><span class="t-ar">الرئيسية</span><span class="t-en">Home</span></a><a href="/#marketplace" data-sec="marketplace"><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></a><a href="/#production" data-sec="production"><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></a><a href="/#quality" data-sec="quality"><span class="t-ar">الجودة</span><span class="t-en">Quality</span></a><a href="/#supplies" data-sec="supplies"><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></a><a href="/#companies" data-sec="companies" class="cur"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><a href="/#jobs" data-sec="jobs"><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></a><a href="/#apis" data-sec="apis"><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></a><a href="/#cvs" data-sec="cvs"><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></a><a href="/#owner" id="nav-owner" data-sec="owner" style="display:none"><span class="t-ar">الإدارة</span><span class="t-en">Admin</span></a>
     </nav>
   </div>

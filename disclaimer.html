@@ -9,11 +9,11 @@
 <link rel="alternate" hreflang="ar" href="https://pharmandi.com/disclaimer.html?lang=ar" />
 <link rel="alternate" hreflang="en" href="https://pharmandi.com/disclaimer.html?lang=en" />
 <style>
-@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-500-arabic.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'PlexAr';src:url('/fonts/plex-arabic-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Manrope';src:url('/fonts/manrope-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('assets/fonts/plex-arabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('assets/fonts/plex-arabic-500-arabic.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('assets/fonts/plex-arabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('assets/fonts/plex-arabic-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Manrope';src:url('assets/fonts/manrope-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
 :root{
   --bg:#f6f8fc; --surface:#ffffff; --ink:#0a1e3c; --ink-2:#44597a; --ink-3:#6b7d99;
   --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb; --violet:#6b3fa0;
@@ -219,10 +219,6 @@ header.top .wordmark{order:1;margin-inline-end:auto}
 header.top .top-actions{order:2}
 header.top .burger{order:3;display:inline-flex}
 header.top .wm-mark{height:28px}
-/* 30 Dec 2026: one phone header shape across the site. The search field used to wrap into a second row
-   inside this bar (it painted 54px below the 56px bar); on a phone this page's bar is now the same
-   single 56px row as the home page and the company pages, and the field is not shown. */
-header.top .searchbox{display:none}
 @media (max-width:1100px){ .pgwrap{grid-template-columns:minmax(0,1fr) 236px;gap:18px} .sibgrid{grid-template-columns:1fr} }
 @media (max-width:820px){ .pgwrap{grid-template-columns:1fr;padding:0 16px;gap:14px} .pgmain{grid-row:1} .sib{grid-column:1;grid-row:2;position:static} .pgmain2{grid-row:3} .sibgrid{grid-template-columns:1fr 1fr} }
 
@@ -517,25 +513,6 @@ body{min-height:100vh;display:flex;flex-direction:column}
 main.pglegal{flex:1 0 auto}
 body.ar .pglegal h1,body.ar .pglegal p{font-family:'PlexAr','Manrope',system-ui,sans-serif}
 body.en .pglegal h1,body.en .pglegal p{font-family:'Manrope','PlexAr',system-ui,sans-serif}
-/* 30 Dec 2026, his read of the 390 picture: three controls were fighting for 334px in this bar, so the
-   language control's word and arrow pushed into the wordmark and the bar painted "Pharmand" with the
-   globe through the i. The language control is the globe alone now, as the site's own phone bar draws
-   it; the wordmark never shrinks; the menu button is drawn in the bar's own navy instead of white on
-   white. The search field is not in this bar on a phone (see the note above). */
-@media (max-width:760px){
-  /* the row was 306px of a 334px bar, so the controls sat 48px short of the right edge while home's are
-     flush with it. The bar's row takes the whole width now. */
-  header.top .topbar{width:100%;box-sizing:border-box}
-  header.top .wordmark{flex:0 0 auto;margin-inline-end:auto}
-  header.top .top-actions{flex:0 0 auto;gap:10px;margin-inline-start:14px}
-  header.top #lang-dd .comp-dd-btn .t-ar,header.top #lang-dd .comp-dd-btn .t-en,header.top #lang-dd .comp-dd-btn .arr{display:none}
-  header.top #lang-dd .comp-dd-btn{width:34px;min-width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border-color:#dfe5f0;background:#fff;color:#0a1e3c}
-  /* his call: the menu button is home's shape - a 38px circle in the bar's ink with the site's line colour - not a 44px square. */
-  header.top .burger{flex:0 0 auto;order:3;display:inline-flex;width:38px;height:38px;min-height:0;padding:0;align-items:center;justify-content:center;border-radius:50%;background:#fff;border:1.5px solid #d7e0ec;color:#0a1e3c}
-  /* the sign-in control still carried the old teal-bar treatment, white on a bar that is now white, so it
-     was in the row and invisible. The navy pill the company pages use applies here too. */
-  header.top #signin-btn{background:#2c3190;border:0;color:#fff;border-radius:999px}
-}
 </style>
 </head>
 <body class="ar">
