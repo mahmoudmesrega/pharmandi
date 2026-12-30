@@ -126,6 +126,7 @@ def render(rec):
   <h3>{T("ما تعرضه صفحتكم الآن", "What your page shows now")}</h3>
   <p class="sub">{T("للقراءة فقط.", "Read only.")}</p>
   {shown}
+  <p class="out"><a class="btn ghost" href="/co/{esc(rec.get("slug"))}.html">{T("عرض الصفحة", "View the page")} ↗</a></p>
 </div>
 </div>"""
     out = f"""<!doctype html>
