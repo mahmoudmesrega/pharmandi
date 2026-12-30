@@ -41,8 +41,8 @@
    header, no logo, no nav and no footer. This is the site's own bar and footer at the homepage's own
    numbers - a white 56px bar, the mark at 28px, a 28px gutter - so these pages open like the rest. */
 body{display:flex;flex-direction:column;min-height:100vh}
-body>main{flex:1}
-header.st{background:#fff;border-bottom:1px solid #d7e0ec}
+body>main{flex:0 0 auto;margin:auto;width:calc(100% - 32px);max-width:460px;box-sizing:border-box}
+header.st{background:#fff;border-bottom:1px solid #d7e0ec;height:56px}
 header.st .st-w{max-width:none;margin:0;padding:0 28px;height:56px;display:flex;align-items:center;gap:24px}
 header.st .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#0a1e3c;font-weight:800;font-size:1.12rem}
 header.st .st-b img{height:28px;width:auto;flex:none}
@@ -64,13 +64,13 @@ header.st .st-w,footer.sf .sf-w{width:100%;box-sizing:border-box}
 /* the auth pages carried a body padding that pushed the site bar's own 28px gutter out to 52; the
    gutter belongs to the bar, so the page padding moves to the card instead. */
 body{padding:0}
-body>main{margin:24px auto;width:calc(100% - 32px);max-width:460px;box-sizing:border-box}
+
 
 
 </style>
 </head>
 <body>
-<header class="st"><div class="st-w"><a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a><nav aria-label="Sections"><a href="/#marketplace">Marketplace</a><a href="/#production">Production</a><a href="/#quality">Quality</a><a href="/#supplies">Supplies</a><a href="/#companies">Companies</a><a href="/#jobs">Jobs</a><a href="/#apis">APIs</a><a href="/#cvs">CVs</a></nav></div></header>
+<header class="st"><div class="st-w"><a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a><nav aria-label="Sections"><a href="/#marketplace" data-t="nav_market">Marketplace</a><a href="/#production" data-t="nav_production">Production</a><a href="/#quality" data-t="nav_quality">Quality</a><a href="/#supplies" data-t="nav_supplies">Supplies</a><a href="/#companies" data-t="nav_companies">Companies</a><a href="/#jobs" data-t="nav_jobs">Jobs</a><a href="/#apis" data-t="nav_apis">APIs</a><a href="/#cvs" data-t="nav_cvs">CVs</a></nav></div></header>
 
 <main class="card">
   <div class="langs">
@@ -107,6 +107,6 @@ body>main{margin:24px auto;width:calc(100% - 32px);max-width:460px;box-sizing:bo
 </main>
 <script src="verify.js"></script>
 
-<footer class="sf"><div class="sf-w"><a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a><nav aria-label="Footer"><a href="/#about">About us</a><a href="/#contact">Contact us</a><a href="/#privacy">Privacy</a><a href="/disclaimer.html">Disclaimer</a></nav></div><div class="sf-bar">&copy; 2026 Pharmandi</div></footer>
+<footer class="sf"><div class="sf-w"><a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a><nav aria-label="Footer"><a href="/#about" data-t="foot_about">About us</a><a href="/#contact" data-t="foot_contact">Contact us</a><a href="/#privacy" data-t="foot_privacy">Privacy</a><a href="/disclaimer.html" data-t="foot_disclaimer">Disclaimer</a></nav></div><div class="sf-bar">&copy; 2026 Pharmandi</div></footer>
 </body>
 </html>

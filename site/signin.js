@@ -23,6 +23,19 @@
 
   var T = {
     en: {
+      nav_market: 'Marketplace',
+      nav_production: 'Production',
+      nav_quality: 'Quality',
+      nav_supplies: 'Supplies',
+      nav_companies: 'Companies',
+      nav_jobs: 'Jobs',
+      nav_apis: 'APIs',
+      nav_cvs: 'CVs',
+      foot_about: 'About us',
+      foot_contact: 'Contact us',
+      foot_privacy: 'Privacy',
+      foot_disclaimer: 'Disclaimer',
+
       checking_h: 'Signing you in…', checking_p: 'One moment.',
       ask_h: 'Type the address the link was sent to',
       ask_p: 'This browser does not have that address saved. Type it to finish signing in. It is the address this link came to.',
@@ -39,6 +52,19 @@
       back: 'Back to Pharmandi', title: 'Signing you in'
     },
     ar: {
+      nav_market: 'السوق',
+      nav_production: 'الإنتاج',
+      nav_quality: 'الجودة',
+      nav_supplies: 'المستلزمات',
+      nav_companies: 'الشركات',
+      nav_jobs: 'الوظائف',
+      nav_apis: 'المواد الفعالة',
+      nav_cvs: 'السير الذاتية',
+      foot_about: 'عن فارماندي',
+      foot_contact: 'تواصل معنا',
+      foot_privacy: 'الخصوصية',
+      foot_disclaimer: 'إخلاء المسؤولية',
+
       checking_h: 'بنسجّل دخولك…', checking_p: 'لحظة واحدة.',
       ask_h: 'اكتب البريد اللي وصل عليه اللينك',
       ask_p: 'المتصفح ده مش محفوظ فيه البريد. اكتبه علشان نكمّل تسجيل الدخول. هو نفس البريد اللي وصل عليه اللينك.',

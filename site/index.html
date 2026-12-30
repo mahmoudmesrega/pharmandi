@@ -12561,6 +12561,23 @@ function go(sign){
 prev.addEventListener('click',function(){go(-1);});
 next.addEventListener('click',function(){go(1);});
 row.addEventListener('scroll',upd);window.addEventListener('resize',upd);setTimeout(upd,300);upd();})();</script>
+<script>
+/* 30 Dec 2026: the 404 page hands a search over as ?q=. The companies box opens with it filled, so a
+   visitor who typed a name on the dead end lands on the directory already filtered. */
+(function(){
+  try{
+    var qs=(new URLSearchParams(location.search).get('q')||'').trim();
+    if(!qs) return;
+    function go(){
+      if(location.hash!=='#companies') location.hash='#companies';
+      var q=document.getElementById('co-q'); if(!q) return;
+      q.value=qs;
+      q.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+  }catch(e){}
+})();
+</script>
 </body>
 
 </html>
