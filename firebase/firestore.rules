@@ -132,7 +132,7 @@ service cloud.firestore {
     // Ads: public can read only published ads. Poster sees and deletes their own. Only admin approves.
     match /ads/{adId} {
       allow read: if resource.data.status == 'published' || isSelf(resource.data.ownerUid) || isAdmin();
-      allow create: if verifiedUser() && notSuspended() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
+      allow create: if verifiedUser() && notSuspended() && canPost() && okAd(request.resource.data) && (pendIncOk() || adCapsIncOk(adId)) && adDayOk(request.resource.data) && gapOk(request.resource.data);
       // PHM-029: the admin may change the status and nothing else, and the pending counter is
       // required to move only when the ad actually leaves pending.
       allow update: if isAdmin()
@@ -260,6 +260,38 @@ service cloud.firestore {
         && (!d.keys().hasAny(['cur']) || d.cur in ['USD','EGP'])
         && (!d.keys().hasAny(['images']) || (d.images is list && d.images.size() <= 6));
     }
+    function ownAdEntersPending(adId) {
+      let a = /databases/$(database)/documents/ads/$(adId);
+      return adId is string && adId.size() > 0 && adId.size() <= 100
+        && existsAfter(a)
+        && getAfter(a).data.ownerUid == request.auth.uid
+        && getAfter(a).data.status == 'pending'
+        && !(exists(a) && get(a).data.status == 'pending');
+    }
+    function ownAdLeavesPending(adId) {
+      let a = /databases/$(database)/documents/ads/$(adId);
+      return adId is string && adId.size() > 0 && adId.size() <= 100
+        && exists(a)
+        && get(a).data.ownerUid == request.auth.uid
+        && get(a).data.status == 'pending'
+        && !existsAfter(a);
+    }
+    /* 29 Dec 2026: the live page writes adCaps/<uid> in the same batch as the ad, not
+       counters/pendingGlobal. This proves that design without weakening the old one. */
+    function adCapsIncOk(adId) {
+      let p = /databases/$(database)/documents/adCaps/$(request.auth.uid);
+      let before = exists(p) ? get(p).data.get('pending', 0) : 0;
+      return existsAfter(p)
+        && getAfter(p).data.get('pending', -1) == before + 1
+        && ownAdEntersPending(adId);
+    }
+    function myBadge() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        ? acctDoc(request.auth.uid).get('badge', '') : '';
+    }
+    function canPost() { return isAdmin() || myBadge() in ['blue', 'yellow']; }
+
     function pendIncOk() {
       /* PH-24 (12 Dec 2026): this required counters/pendingGlobal to exist before the batch, but the
          same batch is what creates it. On a database where that counter had never been written - a
@@ -425,6 +457,66 @@ service cloud.firestore {
       return cid == 'adDay_' + request.auth.uid;
     }
     function ownLastAd(cid) { return cid.matches('^lastAd_' + request.auth.uid + '$'); }
+    match /adCaps/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+      /* 28 Dec 2026, the deploy-order constraint found the hard way: the page that is live today writes
+         this document as {pending: 1, ts} with no `ad` field, and the branch rule demanded one - so the
+         branch rules shipped against a cached old page would refuse the first ad of every company. The
+         shape without `ad` is accepted while old clients can still be in use. It cannot be used to reset a
+         counter: this is a create, so the document does not exist yet, and the count can only be 1. When
+         the field is present the old proof still runs. */
+      allow create: if isSelf(uid) && verifiedUser() && notSuspended()
+        && request.resource.data.keys().hasOnly(['pending','ts','ad'])
+        && request.resource.data.pending == 1
+        && (!request.resource.data.keys().hasAny(['ad']) || (
+              request.resource.data.get('ad', '') is string
+           && request.resource.data.get('ad', '').size() > 0
+           && request.resource.data.get('ad', '').size() <= 100
+           && ownAdEntersPending(request.resource.data.get('ad', ''))
+        ));
+      /* 27 Dec 2026, AUD-08: this allowed the account to set its own pending count to anything, so a
+         company could zero the counter and post past its 20-ad cap. A decrement now has to name the
+         caller's own pending ad that leaves pending in the same batch, and the counter must land
+         exactly one below where it was. An increase belongs to the ad create (pendIncOk), and a cap
+         belongs to the admin. */
+      /* Two moves, two proofs, and no free reset in either direction. An increase must be the ad the
+         same batch creates (or republishes) in the caller's own name, and must land exactly one above
+         where the counter was and inside the cap; a decrease must be the caller's own pending ad
+         leaving pending in the same batch, and must land exactly one below. Without the increase branch
+         a company could post once and never again, which is worse than the hole this closes. */
+      allow update: if isSelf(uid) && notSuspended()
+        /* 27 Dec 2026, the access ceiling: the admin's publish batch writes this document and the ad in
+           one commit, and a rule that reads this document twice more pushed the whole batch past
+           Firestore's ten-document-access limit - which arrives as "evaluation error", not as a clean
+           denial, and refused the core moderation action. The old value comes from resource.data, which
+           costs nothing, and only the value this batch lands on needs getAfter. */
+        && request.resource.data.get('cap', 20) == resource.data.get('cap', 20)
+        /* 28 Dec 2026, the same transition as the create above: the live page's increment carries no `ad`
+           field. An increase without it is accepted while old clients can be in use, and it can only hurt
+           the account itself - the pending count is that account's own queue, and a count that is too high
+           refuses its own next post rather than anyone else's. A DECREASE still has to name the caller's own
+           ad that leaves pending in the same batch, with or without the field, because a free decrement is
+           the AUD-08 reset hole. */
+        && (!request.resource.data.keys().hasAny(['ad']) || (
+              request.resource.data.get('ad', '') is string
+           && request.resource.data.get('ad', '').size() > 0
+           && request.resource.data.get('ad', '').size() <= 100
+        ))
+        && ((getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               == resource.data.get('pending', 0) + 1
+             && getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               <= resource.data.get('cap', 20)
+             && (!request.resource.data.keys().hasAny(['ad'])
+                 || ownAdEntersPending(request.resource.data.get('ad', ''))))
+            || (getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               == resource.data.get('pending', 0) - 1
+             && request.resource.data.keys().hasAny(['ad'])
+             && ownAdLeavesPending(request.resource.data.get('ad', ''))));
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','cap','ts']);
+      allow delete: if isAdmin();
+    }
     match /counters/{cid} {
       // PHM-042: an account may read its own daily ad counter, because the client has to
       // know whether the window has rolled over before it writes the next count. That is
@@ -958,6 +1050,16 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['verified'])
         && request.resource.data.verified is bool;
+      /* 30 Dec 2026: the badge mirror. The admin's approval writes the yellow badge on the account row
+         in the same batch as companies/{slug}.badge, and this file had no clause that allowed it, so the
+         whole approval batch was refused and no claim could be approved. A create here carries the badge
+         and nothing else, so a row made only for a badge stays a free, unverified account. */
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['badge'])
+        && request.resource.data.badge in ['blue', 'yellow'];
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['badge'])
+        && (!('badge' in request.resource.data) || request.resource.data.badge in ['blue', 'yellow']);
       allow write: if false;
     }
 
@@ -1117,6 +1219,40 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+
+    /* 30 Dec 2026: the claim collection the live page has written to since December had no rule in
+       this file at all, so every claim sent from pharmandi.com was refused with permission-denied and
+       companyClaims stayed empty. This block permits exactly what the served page sends - fourteen
+       keys, the claim id built from the caller's own uid and the slug, a pending status, and the
+       server's own timestamps - and what the admin panel does with it afterwards. Nothing else in
+       this file is touched. It carries no confirmation requirement and no domain rule: the served
+       page cannot send those fields, and adding them here would refuse the page that is live. */
+    match /companyClaims/{cid} {
+      allow get: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && cid == request.auth.uid + '__' + request.resource.data.slug
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.reviewedBy == ''
+        && request.resource.data.reviewNote == ''
+        && request.resource.data.keys().hasOnly(['slug','companyName','uid','googleEmail','workEmail','workEmailDomain','name','role','status','createdAt','updatedAt','reviewedAt','reviewedBy','reviewNote'])
+        && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
+        && request.resource.data.companyName is string && request.resource.data.companyName.size() <= 160
+        && request.resource.data.googleEmail is string && request.resource.data.googleEmail.size() <= 160
+        && request.resource.data.workEmail is string && request.resource.data.workEmail.size() <= 160
+        && request.resource.data.workEmailDomain is string && request.resource.data.workEmailDomain.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.role is string && request.resource.data.role.size() <= 120
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','reviewedBy','reviewNote','updatedAt'])
+        && request.resource.data.status in ['approved','rejected'];
+      allow delete: if isAdmin();
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
+
