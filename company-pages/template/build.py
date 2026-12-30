@@ -803,7 +803,7 @@ def sources(d):
 def footer(d):
     return f"""
 <footer class="site"><div class="wrap">
-  <div><b>Pharmandi</b><br/><small>{T('كل ما يخص صناعة الأدوية في مكان واحد.','Everything the pharma industry needs, in one place.')}</small></div>
+  <div><b>Pharmandi</b><br/><small>{T('كل ما تحتاجه صناعة الأدوية في مكان واحد.','Everything the pharma industry needs, in one place.')}</small></div>
   <small>{T('صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي.','Preview page — company data taken from its official website.') if d.get('site') else T('صفحة معاينة — بيانات الشركة مأخوذة من قائمة رسمية منشورة.','Preview page — company data taken from a published official roster.')}</small>
 </div></footer>
 <dialog id="claimdlg"><div class="dlg">
