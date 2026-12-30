@@ -2920,6 +2920,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     ['supp','مصنع مكملات','Supplement manufacturer'],
     ['equip','مصنع معدات','Equipment manufacturer'],
     ['pack','مصنع تعبئة وتغليف','Packaging manufacturer'],
+    ['apisupp','موزّد مواد فعالة','Active ingredient supplier'],
     ['dist','موزع','Distributor'],
     ['serv','مزود خدمة','Service provider']];
   /* The six records whose role is "distributor / service provider", read one by one: HTDS distributes and
@@ -2937,7 +2938,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
       else out.push('human');
     } else if(r.rk === 'API manufacturer') out.push('api');
     else if(r.rk === 'equipment brand') out.push('equip');
-    else if(r.rk === 'API supplier') out.push('dist');
+    else if(r.rk === 'API supplier') out.push('apisupp');
     else if(r.rk === 'distributor / service provider') out = (DISTSERV[r.s] || ['dist']).slice();
     return out;
   }
