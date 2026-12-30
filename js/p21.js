@@ -1,0 +1,1 @@
+!function(){try{var e=(new URLSearchParams(location.search).get("q")||"").trim();if(!e)return;function t(){"#companies"!==location.hash&&(location.hash="#companies");var t=document.getElementById("co-q");t&&(t.value=e,t.dispatchEvent(new Event("input",{bubbles:!0})))}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",t):t()}catch(n){}}();

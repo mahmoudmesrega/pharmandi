@@ -33,7 +33,7 @@ html[lang="ar"] body{font-family:'PlexAr','Manrope',system-ui,sans-serif}
    the eight sections, the language control and the sign-in pill. Nothing redrawn. */
 header.st{background:#fff;border-bottom:1px solid var(--line);height:56px}
 header.st .st-w{max-width:none;margin:0;padding:0 28px;height:56px;display:flex;align-items:center;gap:22px}
-header.st .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.12rem;white-space:nowrap}
+header.st .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.12rem;letter-spacing:-.02em;white-space:nowrap}
 header.st .st-b img{height:28px;width:auto;flex:none}
 header.st .st-b i{font-style:normal;color:var(--teal)}
 header.st nav{margin-inline-start:auto;display:flex;gap:17px;flex-wrap:nowrap}
@@ -85,12 +85,12 @@ html[lang="en"] body{font-family:'Manrope',system-ui,sans-serif}
    pill on one line, and the eight sections sit on their own row under it. The site's own phone
    header does the same, with its search on a row of its own. */
 @media (max-width:860px){
-  header.st{height:auto}
-  header.st .st-w{height:auto;flex-wrap:wrap;padding:8px 28px 10px;gap:8px 14px}
+  /* 30 Dec 2026: one phone header shape across the site. The section nav moves off the bar
+     instead of wrapping it into a second row, exactly as auth.html already does. */
+  header.st nav{display:none}
+  header.st{height:56px}
+  header.st .st-w{height:56px;flex-wrap:nowrap;padding:0 28px;gap:14px}
   header.st .st-r{margin-inline-start:auto}
-  header.st .st-b{font-size:1rem}
-  header.st nav{order:3;flex:1 0 100%;margin:0;flex-wrap:wrap;gap:6px 14px}
-  header.st nav a{font-size:.85rem}
 }
 @media (max-width:400px){
   .signin{padding:6px 12px;font-size:13px}
