@@ -83,73 +83,31 @@ def first(v):
 
 
 def render(rec):
+    """30 Dec 2026, his decision: the claim ships without an editor, so this screen is not an editor.
+
+    It was a preview of a dashboard with eleven fields, a Save button and a subtitle promising that
+    saving updates the page straight away. None of that was ever connected to anything, and a claim
+    that leads to a screen which cannot save is worse than no claim at all. The fields and the Save
+    button are gone rather than left dead; what is left says what a claim does today and what this
+    screen cannot do, and shows the company its own record as it stands, read-only.
+    """
     name = esc(rec.get("name_en"))
     c = rec.get("contact") or {}
-    def f(lbl_ar, lbl_en, val, ph="", area=False):
-        v = esc(val)
-        field = (f'<textarea dir="ltr" placeholder="{esc(ph)}">{v}</textarea>' if area
-                 else f'<input type="text" dir="ltr" value="{v}" placeholder="{esc(ph)}" />')
-        return f'<div class="f"><label>{T(lbl_ar, lbl_en)}</label>{field}</div>'
+    rows = [
+        ("الاسم بالعربي", "Name in Arabic", rec.get("name_ar")),
+        ("الاسم بالإنجليزي", "Name in English", rec.get("name_en")),
+        ("العنوان", "Address", c.get("address")),
+        ("تليفون", "Phone", first(c.get("phone"))),
+        ("إيميل", "Email", first(c.get("email"))),
+        ("الموقع الرسمي", "Official website", c.get("site")),
+        ("سنة التأسيس", "Founded", rec.get("founded")),
+    ]
+    shown = ""
+    for ar, en, val in rows:
+        if not val:
+            continue
+        shown += f'<div class="ro"><span>{T(ar, en)}</span><b dir="ltr">{esc(val)}</b></div>'
 
-    nav = ""
-    for ar, en, on in [("بيانات الصفحة", "Page details", True), ("المنتجات", "Products", False),
-                       ("الصور", "Photos", False), ("الإنتاج", "Production", False),
-                       ("الجودة", "Quality", False), ("الوظائف", "Jobs", False), ("السير الذاتية", "CVs", False)]:
-        cls = ' class="on"' if on else ''
-        nav += f'<a href="#"{cls}>{T(ar, en)}</a>'
-
-    details = f"""
-    <div class="panel">
-      <h3>{T("بيانات الصفحة", "Page details")}</h3>
-      <p class="sub">{T("دي البيانات اللي جمعناها من موقعكم. صحّحوا أي حاجة، والحفظ بيحدّث الصفحة على طول.",
-                        "This is what we collected from your own site. Correct anything; saving updates the page straight away.")}</p>
-      <div class="frow">{f("الاسم بالعربي", "Name in Arabic", rec.get("name_ar"))}{f("الاسم بالإنجليزي", "Name in English", rec.get("name_en"))}</div>
-      <div class="frow">{f("سطر التعريف", "One-line description", rec.get("one_line_en"), "One line about the company", True)}{f("العنوان", "Address", c.get("address_en"), "", True)}</div>
-      <div class="frow">{f("تليفون", "Phone", first(c.get("phone")))}{f("إيميل", "Email", first(c.get("email")))}</div>
-      <div class="frow">{f("الموقع الرسمي", "Official website", c.get("site"))}{f("سنة التأسيس", "Founded", rec.get("founded"), "YYYY")}</div>
-    </div>"""
-
-    products = f"""
-    <div class="panel">
-      <h3>{T("المنتجات والمجالات", "Products and therapeutic areas")}</h3>
-      <p class="sub">{T("اللي على الصفحة دلوقتي، وزرار لإضافة منتج.", "What is on the page now, and a button to add a product.")}</p>
-      <div class="pillrow">
-        {''.join(f'<span class="pill2">{esc(t)} <i>×</i></span>' for t in (rec.get("capability") or {}).get("tags_en", [])[:8])}
-      </div>
-      <div class="addtile">+ {T("أضف منتج أو مجال", "Add a product or area")}</div>
-    </div>"""
-
-    photos = f"""
-    <div class="panel">
-      <h3>{T("الشعار والصور", "Logo and photos")}</h3>
-      <p class="sub">{T("الشعار الحالي من موقعكم. ارفعوا صور المصنع والخطوط عشان الصفحة تبقى أقوى.",
-                        "The current logo comes from your site. Upload plant and line photos to strengthen the page.")}</p>
-      <div class="pillrow"><span class="pill2">{T("الشعار مرفوع", "Logo in place")} · {os.path.basename(rec.get("logo") or "logo")}</span>
-      <span class="pill2">{T("صور المصنع", "Plant photos")} · {len(rec.get("photos") or [])}</span></div>
-      <div class="addtile">+ {T("ارفع صور (JPG أو PNG، حتى 5 ميجا)", "Upload photos (JPG or PNG, up to 5 MB)")}</div>
-    </div>"""
-
-    production = f"""
-    <div class="panel">
-      <h3>{T("إدخالات الإنتاج", "Production listings")}</h3>
-      <p class="sub">{T("خطوط ومعدات وقدرات إنتاجية تظهر في قسم الإنتاج وفي صفحتكم.",
-                        "Lines, machines and capacity that show in the Production section and on your page.")}</p>
-      {listing(rec, 'production')}
-      <div class="addtile">+ {T("أضف إدخال إنتاج", "Add a production listing")}</div>
-    </div>"""
-
-    quality = f"""
-    <div class="panel">
-      <h3>{T("إدخالات الجودة", "Quality listings")}</h3>
-      <p class="sub">{T("معامل، اعتمادات، وخدمات IPC تظهر في قسم الجودة وفي صفحتكم.",
-                        "Labs, certifications and IPC services that show in the Quality section and on your page.")}</p>
-      {listing(rec, 'quality')}
-      <div class="addtile">+ {T("أضف إدخال جودة", "Add a quality listing")}</div>
-    </div>"""
-
-    # 26 Dec 2026: the heading printed a dash with nothing after it whenever name_ar was empty. The
-    # company's own name follows the dash in the reader's language, and a record with no name at all
-    # gets no dash.
     _n_ar = rec.get("name_ar") or rec.get("name_en_short") or rec.get("name_en") or ""
     _n_en = rec.get("name_en_short") or rec.get("name_en") or rec.get("name_ar") or ""
     dash_name = (" — " + T(_n_ar, _n_en)) if (_n_ar or _n_en) else ""
@@ -157,41 +115,32 @@ def render(rec):
     body = f"""<div class="wrap">
 <div class="pagehead">
   <h1>{T("لوحة الشركة", "Company dashboard")}{dash_name}</h1>
-  <p>{T("استلمتوا الصفحة، وبقت تحت إيدكم: عدّلوا البيانات، ضيفوا منتجات وصور، وأضيفوا إدخالات الإنتاج والجودة.",
-        "You have claimed the page and it is yours: correct the details, add products and photos, and add your production and quality listings.")}</p>
 </div>
-<div class="notestrip">{T("معاينة: الحفظ ورفع الصور مش متوصلين بأي سيرفر. الشكل والبيانات بس.",
-                          "Preview: saving and uploads are not connected to any server. Layout and data only.")}</div>
-<div class="dash">
-  <div class="side">
-    <div class="who">
-      <div class="lt"><img src="{rec.get('logo') or ''}" alt="" /></div>
-      <div><b>{esc(rec.get("name_ar"))}</b><small>{T("✓ موثّقة — استلمتها الشركة", "✓ Verified — claimed by the company")}</small></div>
-    </div>
-    <nav>{nav}</nav>
-  </div>
-  <div class="main-col">
-    {details}
-    {products}
-    {photos}
-    {production}
-    {quality}
-    <div class="savebar">
-      <small>{T("آخر حفظ: من غير تغييرات", "Last saved: no changes yet")}</small>
-      <span style="display:flex;gap:10px">
-        <a class="btn ghost" href="co-sedico-claimed.html">{T("شوف الصفحة", "View the page")} ↗</a>
-        <button class="btn" type="button">{T("احفظ", "Save")}</button>
-      </span>
-    </div>
-  </div>
+<div class="panel">
+  <p class="lead2">{T("هذه الصفحة لكم. استلامها يوثّق الشركة على فارماندي: الشارة الصفراء على صفحتكم، وبطاقتكم في دليل الشركات، وحق نشر الوظائف باسم الشركة.",
+                     "This page is yours. Claiming it verifies the company on Pharmandi: the yellow badge on your page, your company card in the directory, and the right to post jobs as the company.")}</p>
+  <p class="lead2">{T("لا يمكن تعديل نص الصفحة أو صورها من هذه الشاشة حالياً.",
+                     "The page's text and photos cannot be edited from this screen today.")}</p>
+</div>
+<div class="panel">
+  <h3>{T("ما تعرضه صفحتكم الآن", "What your page shows now")}</h3>
+  <p class="sub">{T("للقراءة فقط.", "Read only.")}</p>
+  {shown}
 </div>
 </div>"""
-    return f"""<!doctype html>
-<html lang="ar" dir="rtl">
+    out = f"""<!doctype html>
+<html lang="en" dir="ltr">
 <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Company dashboard — {name} | Pharmandi</title>
 <meta name="robots" content="noindex,nofollow" />
-<style>{CSS}</style></head>
+<style>{CSS}
+.lead2{{margin:0 0 10px;font-size:15.5px;color:var(--ink);line-height:1.75}}
+.lead2:last-child{{margin-bottom:0}}
+.ro{{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}}
+.ro:last-child{{border-bottom:0}}
+.ro span{{color:var(--ink-3);min-width:150px}}
+.ro b{{font-weight:600;color:var(--ink)}}
+</style></head>
 <body class="ar">
 {B.SPRITE}
 {B.header({})}
@@ -199,6 +148,12 @@ def render(rec):
 {B.footer({"email_domain_hint": "name@sedicopharma.com"})}
 </body></html>
 """
+    # the footer carries the claim dialog for a public page; the dashboard is not that page, so the
+    # dialog and nothing else leaves this screen. A dead form on the dashboard is the thing this
+    # change exists to remove.
+    import re as _re
+    out = _re.sub(r'<dialog id="claimdlg">.*?</dialog>', '', out, flags=_re.S)
+    return out
 
 
 if __name__ == "__main__":

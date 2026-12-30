@@ -439,7 +439,10 @@ header.top #signin-btn{background:transparent;border-color:#fff;color:#fff}
    search field inside it is a fluid 100% of that column instead of inheriting the overflow. */
 header.top .topbar{min-width:0}
 header.top .top-actions{min-width:0}
-@media (max-width:760px){header.top .topbar{flex-wrap:wrap}
+@media (max-width:760px){header.top .topbar{flex-wrap:wrap}/* 29 Dec 2026, his instruction tonight: a company page on a phone put a centred logo at 84 while the
+   homepage puts it at 28. The phone header is the homepage's now: logo first at the site's 28px in a
+   28px gutter, controls on the right, the menu last, the search on its own row below. */
+header.top .wrap{padding:0 28px}header.top .topbar{justify-content:flex-start}header.top .wordmark{order:1;margin-inline-end:auto}header.top .top-actions{order:2}header.top .burger{order:3;display:inline-flex}header.top .wm-mark{height:28px}
 header.top .searchbox{order:6;flex:1 1 100%;max-width:none;min-width:0;width:100%;box-sizing:border-box}
 /* the language control is a 34px square on a phone, and its label used to spill out of that square and
    sit on top of the wordmark. The site's own bar shows the globe alone at this size; so does this one. */
@@ -800,7 +803,7 @@ def sources(d):
 def footer(d):
     return f"""
 <footer class="site"><div class="wrap">
-  <div><b>Pharmandi</b><br/><small>{T('كل ما يخص صناعة الأدوية في مكان واحد.','Everything the pharma industry needs, in one place.')}</small></div>
+  <div><b>Pharmandi</b><br/><small>{T('كل ما تحتاجه صناعة الأدوية في مكان واحد.','Everything the pharma industry needs, in one place.')}</small></div>
   <small>{T('صفحة معاينة — بيانات الشركة مأخوذة من موقعها الرسمي.','Preview page — company data taken from its official website.') if d.get('site') else T('صفحة معاينة — بيانات الشركة مأخوذة من قائمة رسمية منشورة.','Preview page — company data taken from a published official roster.')}</small>
 </div></footer>
 <dialog id="claimdlg"><div class="dlg">
@@ -824,7 +827,7 @@ def footer(d):
   /* 16 Dec 2026: a company page reached from the English site opened in Arabic, because this page
      started in Arabic and only honoured ?lang=en. It now takes the language from ?lang= or from the
      reader's own saved choice, so the language survives a click. */
-  var startLang='ar';
+  var startLang='en';
   try{{
     var qm=location.search.match(/[?&]lang=(ar|en)/);
     if(qm) startLang=qm[1];
@@ -1103,7 +1106,7 @@ def page(d, claimed=False):
     desc = _page_description(d)
     page_url = 'https://pharmandi.com/co/' + str(d.get('slug') or '') + '.html'
     return f"""<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

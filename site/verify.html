@@ -37,9 +37,41 @@
                  background:var(--teal-soft); border:1px solid var(--line); border-radius:10px; cursor:pointer; }
   .tick{ width:44px; height:44px; border-radius:50%; background:#e7f6ee; color:var(--good); display:flex;
          align-items:center; justify-content:center; font-size:22px; font-weight:800; margin-bottom:14px; }
+/* 29 Dec 2026, his instruction tonight: auth, signin, reset and verify stood outside the site with no
+   header, no logo, no nav and no footer. This is the site's own bar and footer at the homepage's own
+   numbers - a white 56px bar, the mark at 28px, a 28px gutter - so these pages open like the rest. */
+body{display:flex;flex-direction:column;min-height:100vh}
+body>main{flex:0 0 auto;margin:auto;width:calc(100% - 32px);max-width:460px;box-sizing:border-box}
+header.st{background:#fff;border-bottom:1px solid #d7e0ec;height:56px}
+header.st .st-w{max-width:none;margin:0;padding:0 28px;height:56px;display:flex;align-items:center;gap:24px}
+header.st .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#0a1e3c;font-weight:800;font-size:1.12rem}
+header.st .st-b img{height:28px;width:auto;flex:none}
+header.st .st-b i{font-style:normal;color:#2c3190}
+header.st nav{margin-inline-start:auto;display:flex;gap:18px;flex-wrap:wrap}
+header.st nav a{color:#44597a;text-decoration:none;font-size:14px;font-weight:600}
+footer.sf{margin-top:auto;background:#fff;border-top:1px solid #d7e0ec}
+footer.sf .sf-w{max-width:none;margin:0;padding:18px 28px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+footer.sf .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#0a1e3c;font-weight:800;font-size:1.05rem}
+footer.sf .st-b img{height:28px;width:auto;flex:none}
+footer.sf .st-b i{font-style:normal;color:#2c3190}
+footer.sf nav{display:flex;gap:16px;margin-inline-start:auto;flex-wrap:wrap}
+footer.sf nav a{color:#44597a;text-decoration:none;font-size:13px}
+footer.sf .sf-bar{padding:6px 28px 18px;color:#44597a;font-size:12px}
+@media (max-width:640px){header.st nav{display:none}}
+body{align-items:stretch}
+header.st,footer.sf{width:100%}
+header.st .st-w,footer.sf .sf-w{width:100%;box-sizing:border-box}
+/* the auth pages carried a body padding that pushed the site bar's own 28px gutter out to 52; the
+   gutter belongs to the bar, so the page padding moves to the card instead. */
+body{padding:0}
+
+
+
 </style>
 </head>
 <body>
+<header class="st"><div class="st-w"><a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a><nav aria-label="Sections"><a href="/#marketplace" data-t="nav_market">Marketplace</a><a href="/#production" data-t="nav_production">Production</a><a href="/#quality" data-t="nav_quality">Quality</a><a href="/#supplies" data-t="nav_supplies">Supplies</a><a href="/#companies" data-t="nav_companies">Companies</a><a href="/#jobs" data-t="nav_jobs">Jobs</a><a href="/#apis" data-t="nav_apis">APIs</a><a href="/#cvs" data-t="nav_cvs">CVs</a></nav></div></header>
+
 <main class="card">
   <div class="langs">
     <button type="button" id="lang-en" aria-pressed="true">English</button>
@@ -74,5 +106,7 @@
   <p class="foot"><a href="https://pharmandi.com/" data-t="back">Back to Pharmandi</a></p>
 </main>
 <script src="verify.js"></script>
+
+<footer class="sf"><div class="sf-w"><a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a><nav aria-label="Footer"><a href="/#about" data-t="foot_about">About us</a><a href="/#contact" data-t="foot_contact">Contact us</a><a href="/#privacy" data-t="foot_privacy">Privacy</a><a href="/disclaimer.html" data-t="foot_disclaimer">Disclaimer</a></nav></div><div class="sf-bar">&copy; 2026 Pharmandi</div></footer>
 </body>
 </html>
