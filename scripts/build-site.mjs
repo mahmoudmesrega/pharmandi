@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
 import { minify } from 'terser';
 import { checkDirectoryIntegrity } from './lib/index-integrity.mjs';
+import { readCopyManifest } from './lib/read-copy-manifest.mjs';
 import { buildCompanyPages } from './build-company-pages.mjs';
 import { renderCards } from './render-cards.mjs';
 import { buildSitemap } from './build-sitemap.mjs';
@@ -145,7 +146,7 @@ await stage('copy', () => {
     copied++;
   }
   let pruned = 0;
-  const prev = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : [];
+  const prev = readCopyManifest(MANIFEST);
   const now = new Set(files);
   for (const rel of prev) {
     if (now.has(rel)) continue;
