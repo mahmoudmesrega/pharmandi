@@ -20,10 +20,13 @@ const revArg = process.argv.indexOf('--rev');
 const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
 const PORT = 8195, DBG = 9515;
 
-let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+/* 31 Dec 2026: this measured /tmp/rep/site, a scratch copy of the source that no longer exists, so it
+   reported the 2.69 MB source file as the first visitor's download. What a visitor downloads is the
+   build, so the default is dist; pass PM_SITE_DIR to point it somewhere else. */
+let DIR = process.env.PM_SITE_DIR || 'dist';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php1-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: process.cwd() }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = createServer(async (q, r) => {
