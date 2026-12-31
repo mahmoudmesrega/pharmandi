@@ -20,7 +20,10 @@ const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
 const PORT = 8197, DBG = 9517;
 const OUT = '/downloads/ux'; mkdirSync(OUT, { recursive: true });
 
-let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+/* 31 Dec 2026: this served /tmp/rep/site, a scratch copy of the source that no longer exists, so it
+   measured markup and assets that were not the ones being shipped. It reads the build now, which is
+   what a visitor gets; PM_SITE_DIR still points it elsewhere. */
+let DIR = process.env.PM_SITE_DIR || 'dist';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php2-before-'));
   writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
