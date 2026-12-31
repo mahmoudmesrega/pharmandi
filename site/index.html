@@ -5688,6 +5688,12 @@ function renderLangDD(){
   box.querySelector('.comp-dd-btn').addEventListener('click', function(e){ e.stopPropagation(); box.classList.toggle('open'); pmFillImgs(box); });
   var bs=box.querySelectorAll('[data-lang]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click', function(){ pmChooseLang(this.getAttribute('data-lang')); });
+  /* 31 Dec 2026, found in the built page: this menu draws its flags as data-src and fills them when it
+     opens, which is the point of lazyFlag. A re-render while the menu is already open - the language
+     layer settles a couple of seconds after load and calls applyLang - replaced the flags with fresh
+     unfilled images, so a visitor who opened the menu early saw two empty boxes and no picture ever
+     arrived. Filling again here costs nothing when the menu is closed: nothing inside it is fetched. */
+  if(box.classList.contains('open')) pmFillImgs(box);
 }
 document.addEventListener('click', function(e){ var d=document.getElementById('lang-dd'); if(d && !d.contains(e.target)) d.classList.remove('open'); });
 

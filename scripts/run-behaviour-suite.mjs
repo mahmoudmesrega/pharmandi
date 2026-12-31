@@ -48,12 +48,14 @@ for (const f of files) {
   const pass = !timedOut && r.status === 0;
   /* a test that cannot run in this environment says SKIP and stops; that is neither a pass nor a
      failure, and the run shows it as its own line so nobody reads it as coverage */
-  const skipped = pass && /^SKIP/m.test(out);
+  /* the marker is "SKIP" followed by two spaces, so a test that merely talks about a skip link
+     ("SKIP link: {...}" in a11y-companies) is not mistaken for one that did not run */
+  const skipped = pass && /^SKIP {2,}/m.test(out);
   const passes = (out.match(/^PASS/gm) || []).length;
   const failures = (out.match(/^FAIL/gm) || []).length;
   results.push({ f, pass, skipped, secs, passes, failures });
   const label = skipped ? 'SKIP' : (pass ? 'PASS' : 'FAIL');
-  const why = skipped ? '  ' + (out.match(/^SKIP.*$/m) || [''])[0] : '';
+  const why = skipped ? '  ' + (out.match(/^SKIP {2,}.*$/m) || [''])[0] : '';
   console.log(`${label}  ${f}  (${secs}s, ${passes} checks${failures ? ', ' + failures + ' failed' : ''}${timedOut ? ', timed out' : ''})${why}`);
   if (!pass) {
     const lines = out.split('\n').filter((l) => /^FAIL|Error|not found|Cannot|EXC:/.test(l)).slice(0, 6);
