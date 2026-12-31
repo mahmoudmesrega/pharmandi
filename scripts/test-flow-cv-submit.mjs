@@ -46,7 +46,10 @@ function pageBatch(uid, cvId, opts = {}) {
     exp: str('3'), role: str('Production pharmacist'), expText: str('Three years on a vial line.'),
     dept: str('Quality Control'), roleKey: str('qc'), level: str('specialist'),
     hasCv: bool(true), cvUrl: str(url), applicantUid: str(uid), status: str('approved'), day: str(DAY), dayStart: stamp(DAY_MS),
-    consentVersion: str('privacy-2026-12-31') };
+    /* 31 Dec 2026: the page writes consentRef with the consent record - it is the new CV document's own
+       id, set at the write (site/index.html line 11979, pub.consentRef=ref.id) - so the fixture carries
+       it too, or the shape check compares a record the page no longer writes. */
+    consentVersion: str('privacy-2026-12-31'), consentRef: str(cvId) };
   const priv = { applicantUid: str(uid), email: str('candidate@example.test'), phone: str('+201000000000'), cvName: str('cv-1.pdf'), cvUrl: str(url) };
   const counter = `counters/cvDay_${uid}_${DAY_MS}`;
   const writes = [
