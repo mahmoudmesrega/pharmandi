@@ -12231,9 +12231,26 @@ async function pmBootFB(){
       await fs.setDoc(fs.doc(db,'companyContacts',slug),body,{merge:true});
       return body;
     },
-    approveClaim:function(key,name,claimantUid){
+    approveClaim:async function(key,name,claimantUid){
       if(!claimantUid) return Promise.reject(new Error('no-claimant-uid'));
+      /* 31 Dec 2026, his decision: approving a registered company IS the ownership grant, so any claim
+         still waiting for that same page is cleared in the same commit. A queue row that can only be
+         refused is a trap, and the claimant's own page has to say what happened. The decision is kept
+         with its reason rather than deleted, so the claim's history survives like any other decision. */
+      var pending=[];
+      try{
+        var pq=await fs.getDocs(fs.query(fs.collection(db,'companyClaims'),
+          fs.where('slug','==',String(key)),fs.where('status','==','pending')));
+        pq.docs.forEach(function(d){ pending.push(d.id); });
+      }catch(e){ pending=[]; }
       var b=fs.writeBatch(db);
+      var clearedBy=String((auth.currentUser&&auth.currentUser.uid)||'');
+      pending.forEach(function(cid){
+        b.set(fs.doc(db,'companyClaims',String(cid)),{
+          status:'rejected', reviewedAt:fs.serverTimestamp(), reviewedBy:clearedBy,
+          reviewNote:'اعتُمدت الشركة كشركة مسجّلة، فلم تعد هذه المطالبة لازمة.\nThe company was approved as a registered company, so this claim is not needed.',
+          updatedAt:fs.serverTimestamp()},{merge:true});
+      });
       /* 16 Dec 2026: approval binds to a person. approvedUid is the claimant the admin approved, and
          it is the only thing ownsCompanyPage compares against - not the slug on a card. */
       /* 17 Dec 2026, his rule: approval and the blue seal are one action. Approving a claim writes the
