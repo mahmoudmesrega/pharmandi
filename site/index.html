@@ -8604,21 +8604,15 @@ function showPlanLock(kind){
   document.getElementById('plock-p').textContent=t(cv?'plock_cv_p':'plock_p');
   planLockDlg.showModal();
 }
+/* 31 Dec 2026, his model, in his words: a gold-seal company can open everything; everyone else sees the
+   section and cannot click. So there is no locked page any more - the catalogue is browsable by anyone,
+   signed in or not, and the one action that needs the seal is the request. The lock card that used to
+   stand in front of the section is removed rather than reworded; the action answers for itself in
+   apiRfqOpen(). The CV section keeps its own gate, which he set separately. */
 function renderApiGate(){
   var wrap=document.getElementById('apis-main'); if(!wrap) return;
   var old=wrap.querySelector('.api-lock'); if(old) old.parentNode.removeChild(old);
-  var st=apiGateState();
-  if(st==='ok'){ wrap.classList.remove('api-locked'); return; }
-  var lock=document.createElement('div');
-  lock.className='api-lock';
-  /* 19 Dec 2026: the panel says the seal, and only the visitor who is not signed in is offered a sign-in
-     button. A company that is signed in and carries no yellow seal gets the sentence and no button,
-     because signing in again would change nothing. */
-  lock.innerHTML='<div class="cv-lock">'+CV_LOCK_SVG+'<p class="cv-lock-line">'+esc(t(st==='anon'?'api_seal_p':'api_seal_p_member'))+'</p>'+
-    (st==='anon'?'<div class="cv-act"><button class="btn" type="button" data-cv-signin="1">'+esc(t('api_lock_signin'))+'</button></div>':'')+
-    '</div>';
-  wrap.insertBefore(lock,wrap.firstChild);
-  wrap.classList.add('api-locked');
+  wrap.classList.remove('api-locked');
 }
 var CV_LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg>';
 function cvLockCard(){
