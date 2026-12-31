@@ -12266,6 +12266,14 @@ async function pmBootFB(){
       /* and the claim leaves the queue in the same commit, so an approved company is not left sitting
          in front of him as if it were still waiting */
       b.set(fs.doc(db,'companyCards',String(claimantUid)),{claimState:'approved'},{merge:true});
+      /* 31 Dec 2026, his decision: the page a registered company wins is built from the repo's records
+         like every other page, so the approval asks for it rather than writing it. The request goes in
+         this same commit, so an approval cannot leave the site approved without a page on its way. The
+         slug is the document id, so a second approval of the same company rewrites the same request
+         instead of queueing a duplicate. */
+      b.set(fs.doc(db,'pageRequests',String(key)),{slug:String(key),name:String(name||''),
+        uid:String(claimantUid||''),status:'queued',requestedAt:fs.serverTimestamp(),
+        requestedBy:String((auth.currentUser&&auth.currentUser.uid)||'')},{merge:true});
       BE.auditAppend(b,'company.approve',key,'',name+' '+(claimantUid||'')); return b.commit(); },
     verify:function(key,name){ return BE.setBadge(key,name,'blue'); },
     unverify:async function(key,name){

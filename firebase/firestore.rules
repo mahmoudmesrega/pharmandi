@@ -1449,6 +1449,27 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    /* 31 Dec 2026, his decision: approving a registered company gives it a page, and the page is built
+       from the repo's records like every other page - so the approval asks for one instead of writing
+       the page itself. This document is the request: the panel writes it in the same commit as the
+       approval, a scheduled job reads it, adds the record, commits, and marks it done with the commit
+       it made. Nothing but an admin may write it, the admin may only create it or move its status,
+       and the job itself writes with a service account, which the rules do not govern. */
+    match /pageRequests/{slug} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.slug == slug
+        && request.resource.data.status == 'queued'
+        && request.resource.data.keys().hasOnly(['slug','name','uid','status','requestedAt','requestedBy'])
+        && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
+        && request.resource.data.name is string && request.resource.data.name.size() <= 160
+        && request.resource.data.uid is string && request.resource.data.uid.size() > 0;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['queued','failed'];
+      allow delete: if false;
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }
