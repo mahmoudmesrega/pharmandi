@@ -64,7 +64,10 @@ test('the CV record carries the three fields', () => {
 });
 
 test('the rules accept the three fields and nothing else new', () => {
-  assert.ok(rules.includes("'dayStart','dept','roleKey','level']"));
+  /* 31 Dec 2026 (082f772c, deploy A): the consent record added three fields to the same list - the
+     policy version, the server time of the agreement and the CV it refers to - so the list no longer
+     ends at 'level'. The three CV fields this test was written for are still in it, and still optional. */
+  assert.ok(rules.includes("'dayStart','dept','roleKey','level','consentVersion','consentAt','consentRef']"));
   assert.ok(rules.includes("d.level in ['plant-manager','manager','head','supervisor','specialist','senior-technician','technician','operator']"));
 });
 

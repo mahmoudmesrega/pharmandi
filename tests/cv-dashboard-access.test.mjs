@@ -34,8 +34,10 @@ test('the rules, not the page, decide who reads a CV', () => {
   const block = rules.match(/match \/cvs\/\{cvId\} \{[\s\S]*?\n {4}\}/)[0];
   assert.match(block, /allow read: if isAdmin\(\) \|\| isSelf\(resource\.data\.applicantUid\)/,
     'the admin and the applicant');
-  assert.match(block, /\|\| \(cvAccess\(\) && resource\.data\.status == 'approved'\)/,
-    'a sealed company sees approved CVs only - pending and rejected are refused by the database');
+  /* 31 Dec 2026 (5e057ee9): a CV is live on submit, so a sealed company reads approved and pending
+     ones; 'hidden' and 'rejected' are the admin's two ways of taking one away and neither is served. */
+  assert.match(block, /\|\| \(cvAccess\(\) && resource\.data\.status in \['approved','pending'\]\)/,
+    'a sealed company sees approved and pending CVs - hidden and rejected are refused by the database');
 });
 
 test('the seal test behind cvAccess is the gold seal, with no plan or grant path', () => {

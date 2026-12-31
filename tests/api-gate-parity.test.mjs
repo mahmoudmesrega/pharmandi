@@ -22,8 +22,14 @@ test('the rules have one seal test, and the CV read and the API read both call i
   const cv = rules.match(/function cvAccess\(\) \{[\s\S]*?\n {4}\}/);
   assert.ok(cv, 'cvAccess() is defined');
   assert.match(cv[0], /goldSealed\(\)/, 'cvAccess() reads the one seal test');
-  assert.match(rules, /allow read: if isAdmin\(\) \|\| \(signedIn\(\) && notSuspended\(\) && goldSealed\(\)\);/,
-    'the apiData read is the admin path or the seal');
+  /* 31 Dec 2026 (2fe5d6fc), his decision: the catalogue is open to browse and the seal gates the
+     request, so the apiData read is not the seal test any more. What still holds is that the seal test
+     exists once and that the CV read uses it; the API's seal lives on the page, at the request action,
+     and the next test pins that side. */
+  assert.match(rules, /match \/apiData\/\{docId\} \{[\s\S]*?allow read: if true;/,
+    'the apiData read is open, by his 31 Dec decision');
+  assert.match(rules, /match \/apiData\/\{docId\} \{[\s\S]*?allow write: if false;/,
+    'and nobody writes the API records from the page');
 });
 
 test('the page has one seal test, and the API gate and the CV view both read it', () => {
@@ -39,6 +45,6 @@ test('the page has one seal test, and the API gate and the CV view both read it'
 test('the API gate is the seal alone, on both sides: email verification is not part of it', () => {
   const api = page.match(/function apiGateState\(\)\{[\s\S]*?\n\}/)[0];
   assert.ok(!/a\.verified\s*===/.test(api), 'the page gate no longer tests verification');
-  const line = rules.match(/allow read: if isAdmin\(\) \|\| \(signedIn\(\) && notSuspended\(\) && goldSealed\(\)\);/)[0];
-  assert.ok(!/verified/i.test(line), 'the rules gate does not test verification');
+  const block = rules.match(/match \/apiData\/\{docId\} \{[\s\S]*?\n {4}\}/)[0];
+  assert.ok(!/verified/i.test(block), 'the rules do not test email verification on the API records');
 });
