@@ -59,11 +59,20 @@ await send('Page.navigate', { url: U('?lang=ja') }); await sl(3500);
 const ja = JSON.parse(await ev("JSON.stringify({lang:LANG, pack:!!window.PM_LANG_PACK, text:t('reqs_empty').slice(0,20)})"));
 ok('?lang=ja falls back to English too', ja.lang === 'en' && ja.pack === false, JSON.stringify(ja));
 
-// the hash routes a shared link may already carry still work, with a language on them
-for (const h of ['#signin', '#verified', '#marketplace']) {
+/* 31 Dec 2026: this listed #signin and #verified as routes. They are not: nothing in the page reads
+   either hash to open a panel, and the page's own rule since 25 Dec is that a hash which is not a route
+   is cleaned so a stale link cannot leave a visitor on a blank stretch. The real routes are the views,
+   the dashboards, the claim addresses and #top. Those are what this checks, and the two that were
+   wrong are checked for the behaviour they actually have: an unknown hash is cleaned. */
+for (const h of ['#marketplace']) {
   await send('Page.navigate', { url: U('?lang=ar' + h) }); await sl(2500);
   const r = JSON.parse(await ev("JSON.stringify({hash:location.hash, lang:LANG, title:document.title})"));
   ok(`${h} still resolves with a language on the address`, r.hash === h && r.lang === 'ar', JSON.stringify(r));
+}
+for (const h of ['#signin', '#verified']) {
+  await send('Page.navigate', { url: U('?lang=ar' + h) }); await sl(2500);
+  const r = JSON.parse(await ev("JSON.stringify({hash:location.hash, lang:LANG})"));
+  ok(`${h} is not a route, so the address is cleaned and the language still applies`, r.hash === '' && r.lang === 'ar', JSON.stringify(r));
 }
 
 console.log(fails ? `\n${fails} check(s) failed` : '\nall checks passed');

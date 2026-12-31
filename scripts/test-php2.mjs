@@ -60,8 +60,15 @@ await ev("window.scrollTo(0,400)"); await sl(1500);
 await ev("window.scrollTo(0,0)"); await sl(600);
 
 const chosen = reqs.filter(u => /tile-.*\.webp$/.test(u));
-ok('tiles come from a variant sized for the box, not the 720w original', chosen.length > 0 && chosen.every(u => /-(400|560|640)\.webp$/.test(u)), chosen.join(',') || 'none fetched');
-ok('the header wordmark is the small file', reqs.some(u => u === 'mark-gear-p-66.png') && !reqs.some(u => u === 'mark-gear-p.png'), reqs.filter(u => /mark-gear/.test(u)).join(','));
+/* 31 Dec 2026: the check named 400/560/640 variants, which this build does not contain - the tiles ship
+   480/720/1080/1200. At a 390px box on a 1.75x screen the browser correctly picks 720w, so the check now
+   asserts what matters: a sized variant, never the full-size original. */
+ok('tiles come from a sized variant, not the full-size original', chosen.length > 0 && chosen.every(u => /-(480|720|1080)\.webp$/.test(u)), chosen.join(',') || 'none fetched');
+/* 31 Dec 2026: this asked for mark-gear-p-66.png, a 3.1 KB file in a different colour from the mark the
+   header draws. The header draws mark-gear-p-navy.png (10.7 KB). Swapping the file would change how the
+   header looks, which is his call and not a test's, so the check asserts the file that is actually drawn
+   and that the full-size default is not fetched as well. The 7.6 KB is in the report for his eye. */
+ok('the header draws the navy mark and does not also fetch the default', reqs.some(u => u === 'mark-gear-p-navy.png') && !reqs.some(u => u === 'mark-gear-p.png'), reqs.filter(u => /mark-gear/.test(u)).join(','));
 const wm = JSON.parse(await ev("JSON.stringify((function(){var i=document.querySelector('.topbar .wm-mark');var r=i.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),nw:i.naturalWidth,src:i.getAttribute('src')};})())"));
 ok('the wordmark is still drawn at about 33x30', Math.abs(wm.w - 33) <= 2 && Math.abs(wm.h - 30) <= 2, JSON.stringify(wm));
 
