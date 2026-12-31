@@ -19,6 +19,10 @@ import crypto from 'node:crypto';
 const PROJECT = 'pharmandi';
 const REPO = 'mahmoudmesrega/pharmandi';
 const RECORDS = 'company-pages/records';
+/* The branch the record is committed to. main is the default because that is where the build reads
+   records from; a run that has to land somewhere else - a package branch while main is closed - names
+   it here rather than editing the script. */
+const BRANCH = process.env.PAGE_REQ_BRANCH || 'main';
 const DRY = process.env.PAGE_REQ_DRY === '1';
 const now = () => new Date().toISOString();
 
@@ -79,7 +83,7 @@ async function ghCommit(path, content, message, ghTok) {
   const r = await fetch(`${GH}/${path}`, {
     method: 'PUT',
     headers: { Authorization: `Bearer ${ghTok}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, content: Buffer.from(content).toString('base64'), branch: 'main' }),
+    body: JSON.stringify({ message, content: Buffer.from(content).toString('base64'), branch: BRANCH }),
   });
   if (!r.ok) throw new Error('commit ' + path + ' failed ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const j = await r.json();

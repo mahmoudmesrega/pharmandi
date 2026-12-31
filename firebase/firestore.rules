@@ -1324,25 +1324,51 @@ service cloud.firestore {
         && d.exp is string && d.exp.size() <= 8
         && d.role is string && d.role.size() <= 100
         && d.expText is string && d.expText.size() <= 2000
-        && d.status == 'pending'
+        /* 31 Dec 2026, his decision: a CV goes live when it is submitted, with no approval step, so it
+           is created as 'approved'. 'pending' is still accepted so a cached copy of the older page keeps
+           working through the deploy, and it is served exactly like an approved one - the decision
+           removed the queue, not the record. */
+        && d.status in ['approved','pending']
         && d.ts == request.time;
     }
+    /* Where a plan gate goes when subscriptions exist: this one function decides who may submit, and
+       the create rule below is its only caller. During the trial it asks for a verified account and
+       nothing else. */
+    function canSubmitCv() { return verifiedUser() && notSuspended(); }
     match /cvs/{cvId} {
+      /* 31 Dec 2026: a CV is readable by a gold-seal company the moment it exists - there is no
+         approval in between any more. 'hidden' and 'rejected' are the admin's two ways of taking one
+         away, and neither is served here. */
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
-        || (cvAccess() && resource.data.status == 'approved');
-      allow create: if verifiedUser() && notSuspended() && okCv(request.resource.data)
+        || (cvAccess() && resource.data.status in ['approved','pending']);
+      allow create: if canSubmitCv() && okCv(request.resource.data)
         && dayIncOk('cvDay', 5, request.resource.data);
+      /* 31 Dec 2026: the admin's power is to hide a CV or take it down, and to put it back. Hiding bites
+         immediately for companies because the read rule above serves only approved and pending. */
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
-        && request.resource.data.status in ['approved', 'rejected'];
+        && request.resource.data.status in ['approved', 'pending', 'hidden', 'rejected'];
       allow delete: if isSelf(resource.data.applicantUid) || isAdmin();
+    }
+    /* 31 Dec 2026, his decision: a company that opens something unsuitable flags it, and the flag lands
+       where he can see it. Any gold-seal company may file one report about one CV; only the admin reads
+       them; nobody edits or deletes them from the page. */
+    match /cvReports/{rid} {
+      allow get, list: if isAdmin();
+      allow create: if signedIn() && notSuspended() && cvAccess()
+        && request.resource.data.keys().hasOnly(['cvId','reason','by','ts'])
+        && request.resource.data.cvId is string && request.resource.data.cvId.size() > 0 && request.resource.data.cvId.size() <= 120
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 300
+        && request.resource.data.ts == request.time;
+      allow update, delete: if false;
     }
     // The private half carries applicantUid too, so the owner is known without reading the
     // other document. A create is checked against the profile written in the same batch
     // (getAfter), and a delete needs only the field on the document itself.
     match /cvs_private/{cvId} {
       allow read: if isAdmin() || isSelf(resource.data.applicantUid)
-        || (cvAccess() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status == 'approved');
+        || (cvAccess() && get(/databases/$(database)/documents/cvs/$(cvId)).data.status in ['approved','pending']);
       allow create: if verifiedUser() && notSuspended()
         && request.resource.data.applicantUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['applicantUid','email','phone','cvName','cvUrl','ts'])

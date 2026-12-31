@@ -35,6 +35,10 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   // CVs
   await setDoc(doc(db, 'cvs/cv-approved'), { applicantUid: 'CAND', status: 'approved', qual: 'pharmacy' });
   await setDoc(doc(db, 'cvs/cv-pending'), { applicantUid: 'CAND', status: 'pending', qual: 'pharmacy' });
+  /* 31 Dec 2026, his decision: a CV goes live on submit, so 'pending' is served exactly like an
+     approved one and 'hidden' is how a CV is taken away. The hidden fixture replaces the pending one
+     that used to stand here as the unreadable case. */
+  await setDoc(doc(db, 'cvs/cv-hidden'), { applicantUid: 'CAND', status: 'hidden', qual: 'pharmacy' });
   await setDoc(doc(db, 'cvs_private/cv-approved'), { applicantUid: 'CAND', email: 'c@x.test', phone: '0100', cvName: 'c.pdf', cvUrl: '', ts: Timestamp.fromMillis(1) });
   // ads
   await setDoc(doc(db, 'ads/published-one'), { ownerUid: 'BLUE', status: 'published', kind: 'machine', company: 'Blue Co', title: 'Press', ts: 1 });
@@ -96,7 +100,8 @@ await run('CS-10', 'it cannot read the contact details either', 'DENY', () => ge
 await run('CS-11', 'a visitor cannot read an approved CV', 'DENY', () => getDoc(doc(anon, 'cvs/cv-approved')));
 await run('CS-12', 'the sealed owner of the page can read the approved CV', 'ALLOW', () => getDoc(doc(sealed(), 'cvs/cv-approved')));
 await run('CS-13', 'and its contact details', 'ALLOW', () => getDoc(doc(sealed(), 'cvs_private/cv-approved')));
-await run('CS-14', 'but not a CV that is still pending', 'DENY', () => getDoc(doc(sealed(), 'cvs/cv-pending')));
+await run('CS-14', 'a CV still marked pending is served the same as an approved one', 'ALLOW', () => getDoc(doc(sealed(), 'cvs/cv-pending')));
+await run('CS-14b', 'but not a CV the admin has hidden', 'DENY', () => getDoc(doc(sealed(), 'cvs/cv-hidden')));
 
 // ---------- posting: blue posts, plain posts nothing ----------
 await run('CS-15', 'a company with no badge cannot post an ad', 'DENY', () => postAd(plain(), 'PLAIN', 'plain-ad'));

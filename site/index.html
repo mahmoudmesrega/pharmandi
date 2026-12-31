@@ -1457,6 +1457,10 @@ nav.main a{white-space:nowrap}
   .cv-more{display:inline-flex;align-items:center;background:none;border:0;padding:0 2px;color:#2c3190;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
   .cv-more:hover{text-decoration:none}
   .cv-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .cv-rp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+  .cv-rp:empty{display:none}
+  .cv-rp-t{flex:1 1 100%;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;min-height:56px}
+  .cv-rp-err{color:#b3261e}
   .cv-ct{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
   .cv-ct:empty{display:none}
   .cv-line{font-size:.86rem;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);border-radius:8px;padding:5px 10px}
@@ -5432,7 +5436,7 @@ Object.assign(I18N.en,{
   cvs_p:'Add your CV once, and companies Pharmandi has verified can find you. Open to pharmacy, science and commerce graduates and any other qualification.',
   cvs_priv_link:'How we handle CVs',
   cvs_form_priv:'Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and delete the stored file, and our own copy of it follows the schedule in the Privacy section.',
-  cvs_saved_be:'Saved. Pharmandi reviews it before companies can see it.',
+  cvs_saved_be:'Saved. Your CV is live now, and the companies Pharmandi has verified can open it.',
   cv_approve:'Approve',cv_reject:'Reject',cv_badge_pending:'Pending',cv_badge_approved:'Approved',cv_badge_rejected:'Rejected',
   cv_remove:'Remove',cv_anon:'this applicant',
   cv_remove_confirm:'Delete the CV of {name} for good? The file is deleted from storage and the record is deleted with it. This cannot be undone.',
@@ -5477,7 +5481,7 @@ Object.assign(I18N.ar,{
   cvs_p:'ارفع سيرتك الذاتية مرة واحدة، والشركات التي وثّقتها فارماندي هي التي ستجدك. مفتوح لخريجي الصيدلة والعلوم والتجارة ولأي مؤهل آخر.',
   cvs_priv_link:'كيف نتعامل مع السير الذاتية',
   cvs_form_priv:'من يستطيع الاطلاع عليها: الشركات التي وثّقتها فارماندي فقط. لا يستطيع أي طرف آخر فتحها، لا الجمهور ولا أي شركة غير موثقة. ويمكن لفريق فارماندي فتحها للمراجعة أو عند وجود مشكلة. لحذفها: سجّل الدخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو راسل pharmandi9@gmail.com لنحذفها من الموقع ونحذف الملف المخزّن؛ أما نسختنا من الملف فتتبع المدة الموضّحة في قسم الخصوصية.',
-  cvs_saved_be:'تم الحفظ. تراجعها فارماندي قبل أن تراها الشركات.',
+  cvs_saved_be:'تم الحفظ. سيرتك الذاتية منشورة الآن، وتستطيع الشركات التي وثّقتها فارماندي فتحها.',
   cv_approve:'موافقة',cv_reject:'رفض',cv_remove:'حذف',cv_anon:'هذا المتقدم',
   cv_remove_confirm:'حذف السيرة الذاتية الخاصة بـ {name} نهائيًا؟ سيُحذف الملف من التخزين ويُحذف السجل معه. لا يمكن التراجع عن هذا.',
   cv_remove_done:'تم حذف السيرة الذاتية الخاصة بـ {name}.',
@@ -5556,13 +5560,13 @@ Object.assign(I18N.ar,{
   api_lock_cta:'شوف الاشتراكات'
 });
 Object.assign(I18N.en,{pj_logo_failed:'The logo did not upload, so the post was saved without it.',
-  cvs_p:'Add your CV once. Pharmandi reviews every CV before any company can see it. Only an approved company can open an approved CV. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.',
+  cvs_p:'Add your CV once. Your CV goes live the moment you agree to the privacy policy, so the companies Pharmandi has verified can find it and open it. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.',
   cvs_priv:'CVs are not public. Only an approved company can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.',
   cvs_lock_h:'CVs are open to companies that carry the yellow seal. To ask for the seal for your company, write to pharmandi9@gmail.com.',
   cvs_lock_p:'Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and a company without the yellow seal never sees them.',
   cvs_stats_h:'Candidates on Pharmandi',cvs_stats_p:'How many CVs are on file, by qualification. Only the totals are shown: no names, no contact details and no CV files.',cvs_stats_fix:'Recompute the counters'});
 Object.assign(I18N.ar,{pj_logo_failed:'تعذّر رفع الشعار، فحُفظ الإعلان من دونه.',
-  cvs_p:'أضف سيرتك الذاتية مرة واحدة. تراجع فارماندي كل سيرة قبل أن تطّلع عليها أي شركة، ولا يستطيع فتح السيرة المعتمدة إلا الشركات المعتمدة. التقديم متاح لخريجي الصيدلة والطب والعلوم والهندسة والتجارة وللفنيين، ولأصحاب أي مؤهل آخر.',
+  cvs_p:'أضف سيرتك الذاتية مرة واحدة. تُنشر سيرتك بمجرد موافقتك على سياسة الخصوصية، فتجدها الشركات التي وثّقتها فارماندي وتفتحها. التقديم متاح لخريجي الصيدلة والطب والعلوم والهندسة والتجارة وللفنيين، ولأصحاب أي مؤهل آخر.',
   cvs_priv:'السير الذاتية ليست عامة. لا يستطيع فتح السيرة المعتمدة وبيانات التواصل إلا الشركات المعتمدة، ولا يظهر شيء قبل موافقة فارماندي على السيرة.',
   cvs_lock_h:'يقتصر فتح السير الذاتية على الشركات الحاصلة على الشارة الصفراء. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.',
   cvs_lock_p:'يرسل المرشحون سيرهم الذاتية إلى فارماندي وليس إلى الإنترنت المفتوح. القائمة وبيانات التواصل وملفات السير ليست عامة، ولا تراها أي شركة لا تحمل الشارة الصفراء.',
@@ -8473,6 +8477,9 @@ function cvCard(c){
   var act = ACCT
     ? more+'<button class="btn ghost small" type="button" data-cv-contact="'+esc(c.id)+'">'+t('cvs_contact')+'</button>'+((c.hasCv||c.cvUrl)?'<button class="btn small" type="button" data-cv-dl="'+esc(c.id)+'">'+t('cv_dl')+'</button>':'')
     : more+'<button class="btn ghost small" type="button" data-cv-signin="1">'+t('cvs_signin')+'</button>';
+  /* 31 Dec 2026: the report control belongs to the company that can open the CV, so it is drawn only
+     for a gold-seal viewer, and never in the admin list, where he is the one who decides. */
+  if(ACCT && !isOwner() && cvViewer().ok) act += '<button class="btn ghost small" type="button" data-cv-report="'+esc(c.id)+'">'+esc(pick(0,'Report','إبلاغ','Melden','Segnala'))+'</button>';
   return '<article class="cv-card"><div class="cv-av">'+esc(cvInitials(c.name))+'</div><div class="cv-body">'+
     '<h3 class="cv-name" dir="auto">'+esc(c.name||'')+'</h3>'+
     /* 23 Dec 2026, the defect in the English render: this line printed the words the candidate typed,
@@ -8485,6 +8492,7 @@ function cvCard(c){
     (c.expText?'<p class="cv-exp" dir="auto">'+esc(c.expText)+'</p>':'')+
     '<div class="cv-act">'+act+'</div>'+
     '<div class="cv-ct" id="cv-ct-'+esc(c.id)+'"></div>'+
+    '<div class="cv-rp" id="cv-rp-'+esc(c.id)+'"></div>'+
   '</div></article>';
 }
 var MYCO=null; /* the signed-in account row: {plan:'free'|'basic'|'premium'|'plus', verified, company} */
@@ -8921,6 +8929,30 @@ function cvSetStatus(id,st,btn){
   var l=cvStore(); for(var i=0;i<l.length;i++){ if(l[i].id===id) l[i].status=st; }
   lsSet('pm_cvs',l); CVS=l; renderCvs(); renderCvAdmin();
 }
+/* 31 Dec 2026, his decision: the company that opens a CV can flag it, and the flag goes to him. The box
+   opens on the card itself, because a browser prompt cannot be read in the page's own language and
+   cannot be checked before it is sent. The reason is required here; the rule keeps it under 300. */
+function cvReport(id,btn){
+  var box=document.getElementById('cv-rp-'+id); if(!box) return;
+  var sending=box.getAttribute('data-open')==='1';
+  if(sending){ box.innerHTML=''; box.removeAttribute('data-open'); return; }
+  box.setAttribute('data-open','1');
+  box.innerHTML='<label class="cv-line" for="cv-rp-t-'+esc(id)+'">'+esc(pick(0,'Why are you reporting this CV?','ما سبب الإبلاغ عن هذه السيرة؟','Warum melden Sie diesen Lebenslauf?','Perché segnali questo CV?'))+'</label>'+
+    '<textarea id="cv-rp-t-'+esc(id)+'" maxlength="300" rows="3" class="cv-rp-t"></textarea>'+
+    '<button class="btn small" type="button" data-cv-report-send="'+esc(id)+'">'+esc(pick(0,'Send report','أرسل الإبلاغ','Meldung senden','Invia segnalazione'))+'</button>'+
+    '<button class="btn ghost small" type="button" data-cv-report-cancel="'+esc(id)+'">'+esc(t('own_rm_no'))+'</button>';
+  var ta=document.getElementById('cv-rp-t-'+id); if(ta) ta.focus();
+}
+function cvReportSend(id,btn){
+  var ta=document.getElementById('cv-rp-t-'+id), box=document.getElementById('cv-rp-'+id);
+  var reason=ta?String(ta.value||'').trim():'';
+  if(!reason){ if(box){ var w=document.createElement('p'); w.className='cv-line cv-rp-err'; w.textContent=pick(0,'Write the reason first.','اكتب السبب أولاً.','Bitte geben Sie zuerst den Grund an.','Scrivi prima il motivo.'); box.appendChild(w); } if(ta) ta.focus(); return; }
+  if(btn) btn.disabled=true;
+  var done=function(){ if(box){ box.innerHTML='<p class="cv-line">'+esc(pick(0,'Reported. Pharmandi will look at it.','تم الإبلاغ. ستنظر فارماندي في الأمر.','Gemeldet. Pharmandi prüft es.','Segnalato. Pharmandi lo esaminerà.'))+'</p>'; box.removeAttribute('data-open'); } };
+  var fail=function(){ if(btn) btn.disabled=false; if(box){ box.innerHTML='<p class="cv-line cv-rp-err">'+esc(pick(0,'The report was not sent. Nothing changed.','لم يُرسل الإبلاغ. لم يتغير شيء.','Die Meldung wurde nicht gesendet. Nichts geändert.','La segnalazione non è stata inviata. Nulla è cambiato.'))+'</p>'; box.removeAttribute('data-open'); } };
+  if(BE&&BE.reportCv){ BE.reportCv(id,reason).then(done).catch(function(e){ pmWarn('sending a CV report',e); fail(); }); return; }
+  fail();
+}
 function cvShowContact(id){
   var el=document.getElementById('cv-ct-'+id); if(!el) return;
   var put=function(o){
@@ -9054,7 +9086,9 @@ function cvInit(){
       level:document.getElementById('cv-level').value||'',
       expText:document.getElementById('cv-exp').value.trim(),
       consentVersion:CV_POLICY_VERSION,
-      cvName:cvFile.name, cvUrl:'', hasCv:true, applicantUid:(ACCT&&ACCT.uid)||(ACCT?ACCT.email:''), status:'pending' };
+      /* 31 Dec 2026, his decision: the CV goes live on submit, so it is written as approved. The consent
+         tick above is what stands in place of his review. */
+      cvName:cvFile.name, cvUrl:'', hasCv:true, applicantUid:(ACCT&&ACCT.uid)||(ACCT?ACCT.email:''), status:'approved' };
     var btn=this.querySelector('button[type=submit]'); btn.disabled=true;
     var show=function(ok,msg){
       btn.disabled=false;
@@ -9104,10 +9138,14 @@ function cvInit(){
       try{ lsSet('pm_cvview',cvView); }catch(e2){}
       renderCvs(); return;
     }
-    var b=e.target.closest&&e.target.closest('[data-cv-dl],[data-cv-contact],[data-cv-signin],[data-cv-remove],[data-cv-remove-cv],[data-cv-approve],[data-cv-reject],[data-cv-more]');
+    var b=e.target.closest&&e.target.closest('[data-cv-dl],[data-cv-contact],[data-cv-signin],[data-cv-remove],[data-cv-remove-cv],[data-cv-approve],[data-cv-reject],[data-cv-hide],[data-cv-report],[data-cv-more]');
     if(!b) return;
     if(b.hasAttribute('data-cv-approve')){ cvSetStatus(b.getAttribute('data-cv-approve'),'approved',b); return; }
     if(b.hasAttribute('data-cv-reject')){ cvSetStatus(b.getAttribute('data-cv-reject'),'rejected',b); return; }
+    if(b.hasAttribute('data-cv-hide')){ cvSetStatus(b.getAttribute('data-cv-hide'),'hidden',b); return; }
+    if(b.hasAttribute('data-cv-report')){ cvReport(b.getAttribute('data-cv-report'),b); return; }
+    if(b.hasAttribute('data-cv-report-send')){ cvReportSend(b.getAttribute('data-cv-report-send'),b); return; }
+    if(b.hasAttribute('data-cv-report-cancel')){ var rp=document.getElementById('cv-rp-'+b.getAttribute('data-cv-report-cancel')); if(rp){ rp.innerHTML=''; rp.removeAttribute('data-open'); } return; }
     if(b.hasAttribute('data-cv-remove-cv')){ cvRemoveById(b.getAttribute('data-cv-remove-cv'), b); return; }
     if(b.hasAttribute('data-cv-remove')){ cvRemove(b); return; }
     if(b.hasAttribute('data-cv-signin')){ openSignin('signin'); return; }
@@ -9123,10 +9161,13 @@ function renderCvAdmin(){
   var cnt=document.getElementById('cvs-count'); if(cnt) cnt.textContent=CVS.length;
   var list=CVS.slice().sort(function(a,b){ var r=(x)=>(x.status==='approved'?1:(x.status==='rejected'?2:0)); return r(a)-r(b); });
   box.innerHTML = list.length ? list.map(function(x){
-    var st=x.status||'pending', badge='<span class="status-badge '+(st==='approved'?'status-ok':(st==='rejected'?'status-no':'status-pending'))+'">'+esc(t('cv_badge_'+st))+'</span>';
+    var st=x.status||'pending', badge='<span class="status-badge '+(st==='approved'?'status-ok':(st==='rejected'||st==='hidden'?'status-no':'status-pending'))+'">'+esc(st==='hidden'?pick(0,'hidden','مخفي','ausgeblendet','nascosto'):t('cv_badge_'+st))+'</span>';
     var acts=((x.hasCv||x.cvUrl)?'<button class="btn small" data-cv-dl="'+esc(x.id)+'">'+t('cv_dl')+'</button>':'');
-    if(st!=='approved') acts+='<button class="btn small" data-cv-approve="'+esc(x.id)+'">'+esc(t('cv_approve'))+'</button>';
-    if(st!=='rejected') acts+='<button class="btn ghost small" data-cv-reject="'+esc(x.id)+'">'+esc(t('cv_reject'))+'</button>';
+    /* 31 Dec 2026, his decision: a CV is live on submit, so his controls are Hide and Show - hide takes
+       it away from companies at once, show puts it back. The old approve and reject labels stay for the
+       rows that already carry those states. */
+    if(st==='hidden'||st==='rejected') acts+='<button class="btn small" data-cv-approve="'+esc(x.id)+'">'+esc(pick(0,'Show','إظهار','Anzeigen','Mostra'))+'</button>';
+    else acts+='<button class="btn ghost small" data-cv-hide="'+esc(x.id)+'">'+esc(pick(0,'Hide','إخفاء','Ausblenden','Nascondi'))+'</button>';
     // Removing a CV is not a status change: it deletes somebody's document. It is offered on
     // every row, approved or rejected or pending, because the reason it exists is a rejected
     // CV the admin is holding with no way to let go of it.
@@ -11895,6 +11936,10 @@ async function pmBootFB(){
     listCvs:async function(){ var l=rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('status','==','approved'),fs.limit(100)))); return l.sort(function(a,b){return (b.ts||0)-(a.ts||0);}); },
     listCvsAll:async function(){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.orderBy('ts','desc'),fs.limit(100)))); },
     setCvStatus:async function(id,st){ var d=await fs.getDoc(fs.doc(db,'cvs',id)), was=d.exists()?d.data().status:''; var b=fs.writeBatch(db); b.update(fs.doc(db,'cvs',id),{status:st}); BE.auditAppend(b,st==='approved'?'cv.approve':'cv.reject',id,was,st); await b.commit(); },
+    /* 31 Dec 2026, his decision: a company that opens something unsuitable flags it, and the flag lands
+       where he can see it. One document per report; the rules accept only this shape from a gold-seal
+       company and refuse every edit and delete afterwards, so a report cannot be taken back. */
+    reportCv:async function(cvId,reason){ await fs.setDoc(fs.doc(fs.collection(db,'cvReports')),{cvId:String(cvId),reason:String(reason||'').slice(0,300),by:BE.uid(),ts:fs.serverTimestamp()}); },
     getCvContact:async function(id){ var d=await fs.getDoc(fs.doc(db,'cvs_private',id)); return d.exists()?d.data():null; },
     myCompany:async function(uid){ try{ var d=await fs.getDoc(fs.doc(db,'accounts',uid)); return d.exists()?d.data():null; }catch(e){ return null; } },
     myCvs:async function(uid){ return rows(await fs.getDocs(fs.query(fs.collection(db,'cvs'),fs.where('applicantUid','==',uid)))); },

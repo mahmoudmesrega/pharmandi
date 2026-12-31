@@ -18,7 +18,7 @@ async function run(id, name, want, fn) { try { await fn(); rec(id, name, want, '
 const as = () => env.authenticatedContext(UID, { email: 'cand@co.test', email_verified: true }).firestore();
 
 // exactly what the page's addCv writes, with the consent fields as parameters
-async function submitCv({ consentVersion, consentAt }) {
+async function submitCv({ consentVersion, consentAt, status = 'approved' }) {
   const db = as();
   const id = 'cv-' + Math.random().toString(36).slice(2, 10);
   const b = writeBatch(db);
@@ -27,7 +27,7 @@ async function submitCv({ consentVersion, consentAt }) {
     exp: '1-3', role: 'QC analyst', dept: 'QC', roleKey: 'qc', level: 'specialist',
     expText: 'Three years in QC.', hasCv: true,
     cvUrl: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/' + UID + '/cv-test.pdf',
-    ts: serverTimestamp(), applicantUid: UID, status: 'pending',
+    ts: serverTimestamp(), applicantUid: UID, status,
     day: DAY, dayStart: DAY_START,
   };
   /* the key is left out entirely, not set to undefined: an undefined field is refused by the client
@@ -47,6 +47,11 @@ await run('CC-2', 'a CV with no consent fields at all is refused', 'DENY', () =>
 await run('CC-3', 'a CV with an empty policy version is refused', 'DENY', () => submitCv({ consentVersion: '', consentAt: serverTimestamp() }));
 await run('CC-4', 'a CV whose consent time comes from the device is refused', 'DENY', () => submitCv({ consentVersion: 'privacy-2026-12-31', consentAt: Timestamp.fromMillis(Date.now() - 86400000) }));
 await run('CC-5', 'a CV that names a policy version but no time is refused', 'DENY', () => submitCv({ consentVersion: 'privacy-2026-12-31', consentAt: null }));
+/* 31 Dec 2026, his decision: the page now writes a CV as approved on submit. 'pending' is still
+   accepted so a cached copy of the older page keeps working through the deploy. Nothing else is. */
+await run('CC-6', 'a CV submitted by the current page is written as approved', 'ALLOW', () => submitCv({ consentVersion: 'privacy-2026-12-31', consentAt: serverTimestamp(), status: 'approved' }));
+await run('CC-7', 'a cached older page writing pending is still accepted', 'ALLOW', () => submitCv({ consentVersion: 'privacy-2026-12-31', consentAt: serverTimestamp(), status: 'pending' }));
+await run('CC-8', 'a CV created already hidden or rejected is refused', 'DENY', () => submitCv({ consentVersion: 'privacy-2026-12-31', consentAt: serverTimestamp(), status: 'hidden' }));
 
 console.log('\nSUMMARY ' + JSON.stringify({ total: out.length, pass: out.filter((r) => r.ok).length, fail: out.filter((r) => !r.ok).length }));
 console.log('FAILED ' + JSON.stringify(out.filter((r) => !r.ok).map((r) => r.id)));
