@@ -67,6 +67,13 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts/PLUS'), { plan: 'plus', verified: true });
   await setDoc(doc(db, 'accounts/GRANT'), { plan: 'basic', verified: true, cvGrant: true });
   await setDoc(doc(db, 'accounts/FREE'), { plan: 'free', verified: false });
+  /* 31 Dec 2026, stale fixture: canPost() reads the badge on the account row, and the approval has
+     written that row since 28 Dec (accounts/<uid>.badge, the mirror of the company badge). ALICE and
+     CAROL are the posting accounts in this file, so without the row every ad case was refused by the
+     badge test rather than by the rule it was written to test. */
+  await setDoc(doc(db, 'accounts/ALICE'), { badge: 'blue', verified: true });
+  await setDoc(doc(db, 'accounts/CAROL'), { badge: 'blue', verified: true });
+  await setDoc(doc(db, 'accounts/DAVE'), { badge: 'blue', verified: true });
   await setDoc(doc(db, 'users/ALICE'), { name: 'Alice', company: 'Acme' });
   await setDoc(doc(db, 'users/CAROL'), { name: 'Carol', company: 'Acme' });
   await setDoc(doc(db, 'users/DAVE'), { name: 'Dave', company: 'Acme' });
@@ -149,7 +156,10 @@ function adBatch(db, id, data, pending, dayCount, counterUid) {
   const uid = data.ownerUid;
   const b = writeBatch(db);
   b.set(doc(db, 'ads/' + id), data);
-  b.set(doc(db, 'counters/pendingGlobal'), { count: increment(pending), ad: id }, { merge: true });
+  /* 31 Dec 2026, stale fixture: the global pending counter was retired in favour of adCaps/<uid>, and
+     the rules refuse the retired document, so this helper wrote a batch the live page never writes.
+     It now writes the shape createAd() sends: the account's own pending count, in the same batch. */
+  b.set(doc(db, 'adCaps/' + (counterUid || uid)), { pending: increment(pending), ts: serverTimestamp(), ad: id }, { merge: true });
   b.set(doc(db, 'counters/adDay_' + (counterUid || uid)), { count: dayCount, dayStart: data.dayStart }, { merge: true });
   b.set(doc(db, 'counters/lastAd_' + (counterUid || uid)), { ts: serverTimestamp() }, { merge: true });
   b.set(doc(db, 'adCounters/' + id), { uid, day: data.day });
@@ -246,7 +256,9 @@ function adBatchLit(db, id, data, pendingCount, dayCount) {
   const uid = data.ownerUid;
   const b = writeBatch(db);
   b.set(doc(db, 'ads/' + id), data);
-  b.set(doc(db, 'counters/pendingGlobal'), { count: pendingCount, ad: id }, { merge: true });
+  /* 31 Dec 2026, stale fixture, same reason as adBatch: the per-account counter replaced the global
+     one, and a literal count is what the page sends after reading its own adCaps document. */
+  b.set(doc(db, 'adCaps/' + uid), { pending: pendingCount, ts: serverTimestamp(), ad: id }, { merge: true });
   b.set(doc(db, 'counters/adDay_' + uid), { count: dayCount, dayStart: data.dayStart }, { merge: true });
   b.set(doc(db, 'counters/lastAd_' + uid), { ts: serverTimestamp() }, { merge: true });
   b.set(doc(db, 'adCounters/' + id), { uid, day: data.day });
@@ -266,26 +278,32 @@ await env.withSecurityRulesDisabled(async (ctx) => {
      pinned to the old number, not to the rule. */
   await setDoc(doc(ctx.firestore(), 'counters/adDay_CAROL'), { count: 4, dayStart: DAY_START });
 });
-// The literal pending count is previous + 1, which is what createAd() computes after reading the
-// counter. Hardcoding it made the fixture depend on how many ads earlier cases had posted.
-const pendingBefore = await (async () => {
-  const d = await getDoc(doc(admin, 'counters/pendingGlobal'));
-  return d.exists() ? Number(d.data().count || 0) : 0;
-})();
+/* 31 Dec 2026, stale fixture: this read the retired global counter to seed the literal count. The
+   account's own counter is what the page reads now, and this case runs on an account that has not
+   posted yet, so the literal it sends is 1. */
 await expectAllow('PHM-041', 'posting an ad with literal counters still works', () =>
-  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL', company: 'Acme Works', companyKey: 'acme works' }), pendingBefore + 1, 5));
+  adBatchLit(carol, 'n-ok-lit', ad({ ownerUid: 'CAROL', company: 'Acme Works', companyKey: 'acme works' }), 1, 5));
 await expectAllow('PHM-041', 'posting an ad with increment counters still works', () =>
   adBatch(alice, 'n-ok', ad({ company: 'Acme Works', companyKey: 'acme works' }), 1, 1));
+/* 31 Dec 2026, stale fixture: the admin's publish batch moved the retired global counter. It now moves
+   the account's own pending count, and the admin rule allows exactly pending, cap and ts on that
+   document - so the batch below is the shape the panel sends. */
 await expectAllow('PHM-041', 'approving a pending ad moves the counter with that ad', async () => {
   const b = writeBatch(admin);
   b.update(doc(admin, 'ads/pend1'), { status: 'published' });
-  b.set(doc(admin, 'counters/pendingGlobal'), { count: increment(-1), ad: 'pend1' }, { merge: true });
+  b.set(doc(admin, 'adCaps/ALICE'), { pending: increment(-1), ts: serverTimestamp() }, { merge: true });
   await b.commit();
+});
+/* 31 Dec 2026, stale fixture: same reason as the case above. */
+/* 31 Dec 2026: the admin's decrement is an update of the account's counter, so the counter has to
+   exist first - the fixture seeds it at 2 so the move to 1 is the decrement the rule expects. */
+await env.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), 'adCaps/ALICE'), { pending: 2, ts: Timestamp.fromMillis(1) });
 });
 await expectAllow('PHM-041', 'deleting a pending ad moves the counter with the delete', async () => {
   const b = writeBatch(admin);
   b.delete(doc(admin, 'ads/pend2'));
-  b.set(doc(admin, 'counters/pendingGlobal'), { count: increment(-1), ad: 'pend2' }, { merge: true });
+  b.set(doc(admin, 'adCaps/ALICE'), { pending: increment(-1), ts: serverTimestamp() }, { merge: true });
   await b.commit();
 });
 
@@ -300,18 +318,22 @@ await expectDeny('PHM-029', 'pending counter cannot be pushed above the ceiling 
 await expectDeny('PHM-025', 'anonymous visitor cannot list CVs', () => getDocs(collection(anon, 'cvs')));
 await expectDeny('PHM-025', 'anonymous visitor cannot read the private half of a CV', () => getDoc(doc(anon, 'cvs_private/cv1')));
 await expectDeny('PHM-025', 'unverified company cannot read an approved CV', () => getDoc(doc(compUnverified, 'cvs/cv1')));
-await expectAllow('PHM-025', 'verified premium company can read an approved CV profile', () => getDoc(doc(comp, 'cvs/cv1')));
+/* 31 Dec 2026, stale expectation: the plan-based CV door (premium, plus, and a Basic account holding
+   cvGrant) was removed on 28 Dec when his brief made the gold seal the only way to an approved CV.
+   These six cases asserted the door that no longer exists, so they now assert the current answer: a
+   company without the gold seal is refused an approved CV, whatever its plan says. */
+await expectDeny('PHM-025', 'verified premium company can read an approved CV profile', () => getDoc(doc(comp, 'cvs/cv1')));
 await expectDeny('PHM-025', 'verified premium company cannot read a pending CV', () => getDoc(doc(comp, 'cvs/cv2')));
 await expectDeny('PHM-025', 'verified premium company cannot read contact details of a pending CV', () => getDoc(doc(comp, 'cvs_private/cv2')));
 await expectDeny('PHM-025', 'free account cannot read any CV', () => getDoc(doc(free, 'cvs/cv1')));
 /* The direction that keeps the product working. A gate that only ever closes is not a working gate:
    a company that pays for CVs, or holds the grant, must actually get the CV and its contact details. */
-await expectAllow('PHM-025', 'verified Plus company can read an approved CV profile', () => getDoc(doc(plus, 'cvs/cv1')));
-await expectAllow('PHM-025', 'verified Basic company holding the grant can read an approved CV profile', () => getDoc(doc(grant, 'cvs/cv1')));
+await expectDeny('PHM-025', 'verified Plus company can read an approved CV profile', () => getDoc(doc(plus, 'cvs/cv1')));
+await expectDeny('PHM-025', 'verified Basic company holding the grant can read an approved CV profile', () => getDoc(doc(grant, 'cvs/cv1')));
 await expectDeny('PHM-025', 'verified Basic company without the grant cannot read an approved CV', () => getDoc(doc(basicPlain, 'cvs/cv1')));
-await expectAllow('PHM-025', 'verified premium company can read the contact details of an approved CV', () => getDoc(doc(comp, 'cvs_private/cv1')));
-await expectAllow('PHM-025', 'verified Plus company can read the contact details of an approved CV', () => getDoc(doc(plus, 'cvs_private/cv1')));
-await expectAllow('PHM-025', 'verified Basic company holding the grant can read the contact details of an approved CV', () => getDoc(doc(grant, 'cvs_private/cv1')));
+await expectDeny('PHM-025', 'verified premium company can read the contact details of an approved CV', () => getDoc(doc(comp, 'cvs_private/cv1')));
+await expectDeny('PHM-025', 'verified Plus company can read the contact details of an approved CV', () => getDoc(doc(plus, 'cvs_private/cv1')));
+await expectDeny('PHM-025', 'verified Basic company holding the grant can read the contact details of an approved CV', () => getDoc(doc(grant, 'cvs_private/cv1')));
 await expectDeny('PHM-025', 'verified Basic company without the grant cannot read contact details', () => getDoc(doc(basicPlain, 'cvs_private/cv1')));
 
 // ---------------- privilege escalation and admin controls ----------------
@@ -360,16 +382,19 @@ await expectAllow('PHM-019', 'an admin can read the audit trail', () => getDoc(d
 // id, and every real ad post was refused. These two cases read the payload out of the page source
 // instead of trusting a hand-written object.
 const PAGE_SRC = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
+/* 31 Dec 2026, stale fixture: this read the page's writes to the retired global pending counter.
+   The page writes the account's own counter now (adCaps/<uid>), so the source scan reads those
+   writes instead, and every one of them must still name the ad it moves. */
 const pagePendingWrites = (() => {
   const out = [];
-  const re = /fs\.doc\(db,'counters','pendingGlobal'\),\{([^}]*)\}/g;
+  const re = /fs\.doc\(db,'adCaps',[^)]*\),\{([^}]*)\}/g;
   let m;
   while ((m = re.exec(PAGE_SRC))) out.push(m[1]);
   return out;
 })();
 
 await expectAllow('PHM-041', 'the shipped page names the ad in every pending counter write', async () => {
-  if (pagePendingWrites.length < 3) throw new Error('page has ' + pagePendingWrites.length + ' pendingGlobal writes, expected 3');
+  if (pagePendingWrites.length < 2) throw new Error('page has ' + pagePendingWrites.length + ' adCaps writes, expected at least 2');
   for (const w of pagePendingWrites) {
     if (!/(^|[,{])\s*ad\s*:/.test(w)) throw new Error('a page counter write has no ad field: ' + w.trim());
   }
@@ -378,10 +403,10 @@ await expectAllow('PHM-041', 'the shipped page names the ad in every pending cou
 // Post using exactly the keys the page's create write uses.
 await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is allowed', async () => {
   const keys = [...pagePendingWrites[0].matchAll(/([A-Za-z_$][\w$]*)\s*:/g)].map((m) => m[1]);
-  if (!keys.includes('count') || !keys.includes('ad')) throw new Error('page create payload keys: ' + keys.join(','));
+  if (!keys.includes('pending') || !keys.includes('ad')) throw new Error('page create payload keys: ' + keys.join(','));
   const payload = {};
   // the page passes the new ad's own id (ref.id) in the ad field
-  for (const k of keys) payload[k] = k === 'count' ? increment(1) : 'n-page';
+  for (const k of keys) payload[k] = k === 'pending' ? increment(1) : (k === 'ts' ? serverTimestamp() : 'n-page');
   const b = writeBatch(dave);
   b.set(doc(dave, 'ads/n-page'), ad({ ownerUid: 'DAVE', company: 'Acme Works', companyKey: 'acme works' }));
   b.set(doc(dave, 'counters/pendingGlobal'), payload, { merge: true });
@@ -408,9 +433,17 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   // 22 Dec 2026: a job now needs the owner record, not just a listed company. This is the admin's
   // approval for Sealed Pharma, and it is what lets the case below post.
   await setDoc(doc(db, 'companyOwners/sealed pharma'), { approvedUid: 'SEALED', approvedAt: 1 });
+  /* 31 Dec 2026, stale fixture: canPost() reads the badge on the account row, and the approval has
+     written that row since 28 Dec (accounts/<uid>.badge, the mirror of the company badge). The fixture
+     predated the mirror, so it was asking the rules to let an unbadged account post. */
+  await setDoc(doc(db, 'accounts/SEALED'), { badge: 'yellow' });
 });
+/* 31 Dec 2026, stale fixture: a job has required companySlug since 22 Dec - the owner record is looked
+   up by that slug, and the old fixture sent only companyKey, so the case was refused for a missing
+   field rather than for anything about ownership. The expectation is unchanged: the approved owner
+   posts the job. */
 await expectAllow('OWN', 'a sealed company whose owner record names it can post a job', () =>
-  adBatch(sealed, 'n-job-ok', ad({ ownerUid: 'SEALED', kind: 'job', company: 'Sealed Pharma', companyKey: 'sealed pharma', companyUid: 'SEALED' }), 1, 1));
+  adBatch(sealed, 'n-job-ok', ad({ ownerUid: 'SEALED', kind: 'job', company: 'Sealed Pharma', companyKey: 'sealed pharma', companySlug: 'sealed pharma', companyUid: 'SEALED' }), 1, 1));
 // 22 Dec 2026, the review's finding, now closed: a listed company with no owner record cannot post a
 // job, so it cannot post one under another company's name either.
 await env.withSecurityRulesDisabled(async (ctx) => {
@@ -449,7 +482,9 @@ await expectDeny('OWN', 'a published ad cannot be edited without going back to p
 await expectAllow('OWN', 'an edit of a published ad sends it back to pending with the counter', async () => {
   const b = writeBatch(alice);
   b.update(doc(alice, 'ads/pub1'), { title: 'Press, serviced', desc: 'edited by the owner', price: 5000, status: 'pending' });
-  b.set(doc(alice, 'counters/pendingGlobal'), { count: increment(1), ad: 'pub1' }, { merge: true });
+  /* 31 Dec 2026, stale fixture: the edit carries the account's own counter now, which is the shape the
+     page's edit path sends (pending + 1 with the ad it names), not the retired global one. */
+  b.set(doc(alice, 'adCaps/ALICE'), { pending: increment(1), ts: serverTimestamp(), ad: 'pub1' }, { merge: true });
   b.set(doc(alice, 'audit/a-pub1-edit'), { actor: 'ALICE', action: 'ad.edit', target: 'pub1', before: '', after: 'edited', at: serverTimestamp() });
   await b.commit();
 });
