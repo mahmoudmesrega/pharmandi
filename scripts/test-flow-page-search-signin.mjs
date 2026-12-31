@@ -59,17 +59,34 @@ try {
   await sleep(6000);
 
   /* ---- the header search ---- */
-  check('the header search box is on the page', await ev("!!document.getElementById('search')"), true);
-  check('typing a word and searching shows results',
-    await ev(`(function(){var i=document.getElementById('search');i.value='tablet';i.dispatchEvent(new Event('input',{bubbles:true}));
-      document.getElementById('search-btn').click();return new Promise(function(r){setTimeout(function(){
-      var b=document.getElementById('search-results');r(!!b&&b.offsetHeight>0&&(b.innerText||'').trim().length>0);},900);});})()`), true);
+  /* 31 Dec 2026: the home page hides the header search box on purpose - the hero carries the search
+     there (site/index.html line 2201, html header.top .searchbox{display:none}) - and the hero form
+     copies its word into the header box, opens the section and runs the same search. This test used to
+     type into the hidden header box and read a box nobody can see, so it measured nothing. It drives
+     the hero search now, and it asserts the header box stays hidden on the home page. */
+  check('the home page carries the search in the hero, and the header box stays hidden there',
+    await ev(`(function(){
+      var hq=document.getElementById('hp-q'), form=document.getElementById('hp-search');
+      var hb=document.getElementById('search'); if(!hq||!form||!hb) return 'missing';
+      var box=hb.closest('.searchbox');
+      return getComputedStyle(box).display==='none';
+    })()`), true);
+  check('typing a word in the hero search and searching shows results',
+    await ev(`(function(){
+      var q=document.getElementById('hp-q'); q.value='tablet';
+      document.getElementById('hp-search').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+      return new Promise(function(r){setTimeout(function(){
+        var b=document.getElementById('search-results');
+        r(!!b&&b.offsetHeight>0&&(b.innerText||'').trim().length>0);},1600);});})()`), true);
   const hit = await ev("(document.getElementById('search-results')||{}).innerText||''");
   check('  and the results name what was searched for', /tablet/i.test(hit), true, hit.slice(0, 120));
   check('a word that matches nothing says so rather than showing an empty box',
-    await ev(`(function(){var i=document.getElementById('search');i.value='zzzqqqxyz';i.dispatchEvent(new Event('input',{bubbles:true}));
-      document.getElementById('search-btn').click();return new Promise(function(r){setTimeout(function(){
-      var b=document.getElementById('search-results');r(!!b&&(b.innerText||'').trim().length>0);},900);});})()`), true);
+    await ev(`(function(){
+      var q=document.getElementById('hp-q'); q.value='zzzqqqxyz';
+      document.getElementById('hp-search').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+      return new Promise(function(r){setTimeout(function(){
+        var b=document.getElementById('search-results');
+        r(!!b&&(b.innerText||'').trim().length>0);},1600);});})()`), true);
 
   /* ---- the sign-in dialog, signed out ---- */
   check('the account button opens the sign-in dialog',
