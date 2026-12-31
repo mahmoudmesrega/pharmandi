@@ -10802,7 +10802,19 @@ function pmRouteLabel(v){
   var a=document.querySelector('nav.main a[href="#'+v+'"]');
   if(a){ var t0=String(a.textContent||'').trim(); if(t0) return t0; }
   var f=document.querySelector('#top [data-view="'+v+'"] h1, #top [data-view="'+v+'"] h2');
-  if(f){ var t1=String(f.textContent||'').trim(); if(t1) return t1; }
+  if(f){
+    /* 31 Dec 2026: a heading that carries both languages in two spans gave textContent of both at once, so
+       the claim page's tab read "طلب ملكية الصفحةClaim this page" - the same class of defect as the company
+       page title. Read the span for the language the visitor is reading, and fall back to the whole text
+       only when there is no such span. */
+    var lg=(typeof LANG!=='undefined'&&LANG==='ar')?'ar':'en';
+    var sp=f.querySelector('.t-'+lg);
+    /* the claim heading carries a slot for the company name after a dash; with the slot empty the label
+       ended in that dash, so the tab read "Claim this page - - Pharmandi". Drop a trailing dash. */
+    var clean=function(x){ return String(x||'').replace(/[\s\u2013\u2014-]+$/,'').trim(); };
+    if(sp){ var t2=clean(sp.textContent); if(t2) return t2; }
+    var t1=clean(f.textContent); if(t1) return t1;
+  }
   return v.charAt(0).toUpperCase()+v.slice(1);
 }
 function pmSetTitle(){
