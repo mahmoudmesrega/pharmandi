@@ -1,0 +1,137 @@
+name: Pages
+
+# Publish the site to GitHub Pages through Actions instead of the legacy branch builder.
+#
+# WHY THIS EXISTS
+# The legacy builder took 46 minutes 41 seconds for one deploy on 30 Dec, and every build it was
+# running when the next push landed was marked "Page build failed" - a verdict that said nothing
+# about the page. This workflow builds the same tree, runs the checks that prove the artifact is
+# what we built, publishes it, and leaves a log that says why when it stops.
+#
+# WHAT IT GATES ON, AND WHAT IT DELIBERATELY DOES NOT
+# Gated: the build itself, the page's JavaScript parsing, the build-from-HEAD parity check, the
+# index integrity guard, the deploy-path data guard, and the unit tests. These are the checks that
+# prove the artifact is the build of this commit.
+# NOT gated: firebase/security-tests.mjs and the other emulator suites that are red today for
+# reasons that predate this workflow (PHM-041 ad counters, PHM-025 CV reads, OWN job post, OWN ad
+# reopen - 15 failures on the branch). Gating on them would block every deploy, including the fixes
+# those same findings need. They join the gate the moment item 9 turns them green, and until then
+# this note is the honest statement of how strict the gate is: it proves the artifact, it does not
+# prove the rules.
+#
+# OWNER APPROVAL
+# Nothing here deploys on a push. It runs by hand (workflow_dispatch), and a run deploys only when
+# the person who started it sets dry_run to false. The default is true: build, check, upload the
+# artifact, stop.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and check only. Set to false to publish to Pages."
+        type: boolean
+        default: true
+      confirm:
+        description: 'Type the owner-approved commit sha to publish. Ignored on a dry run.'
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time, and never cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build the site
+        run: npm run build
+
+      - name: The page's own JavaScript parses
+        run: node scripts/predeploy-check.mjs dist/index.html
+
+      - name: The build is the build of this commit
+        run: node scripts/check-page-from-head.mjs dist/index.html
+
+      # The index integrity guard runs inside the build (the "stage guard" line), so it is not
+      # repeated here: scripts/lib/index-integrity.mjs is a library, not a command.
+
+      - name: The page fetches no data file this build did not produce
+        run: |
+          set -e
+          MISSING=""
+          for ref in $(grep -ohE 'data/[A-Za-z0-9_.-]+\.json' dist/index.html dist/js/*.js 2>/dev/null | sort -u); do
+            [ -f "dist/$ref" ] || MISSING="$MISSING $ref"
+          done
+          if [ -n "$MISSING" ]; then echo "the page fetches data that is not in the build:$MISSING" >&2; exit 1; fi
+          echo "every data file the page fetches is in the build"
+
+      - name: Record what is being published
+        run: |
+          {
+            echo "### Pages build"
+            echo ""
+            echo "- commit: \`$GITHUB_SHA\`"
+            echo "- index.html: $(stat -c%s dist/index.html) bytes, sha256 $(sha256sum dist/index.html | cut -d' ' -f1)"
+            echo "- data/companies-30dec.json: $(stat -c%s dist/data/companies-30dec.json) bytes, sha256 $(sha256sum dist/data/companies-30dec.json | cut -d' ' -f1)"
+            echo "- company pages: $(find dist/co -name '*.html' | wc -l)"
+            echo "- files: $(find dist -type f | wc -l)"
+            echo "- dry run: ${{ inputs.dry_run }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Keep the build as a downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-build-${{ github.sha }}
+          path: dist
+          retention-days: 30
+
+  deploy:
+    name: Publish
+    needs: build
+    if: ${{ inputs.dry_run == false }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Refuse an unapproved sha
+        run: |
+          set -e
+          if [ -z "${{ inputs.confirm }}" ]; then echo "no confirm sha given; refusing to publish" >&2; exit 1; fi
+          if [ "${{ inputs.confirm }}" != "$GITHUB_SHA" ]; then
+            echo "confirm sha ${{ inputs.confirm }} is not the commit being published ($GITHUB_SHA); refusing" >&2
+            exit 1
+          fi
+          echo "publishing $GITHUB_SHA, confirmed by the run's starter"
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
