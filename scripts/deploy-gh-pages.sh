@@ -177,9 +177,11 @@ fi
 echo "main contains $SOURCE_SHA, the commit gh-pages now serves"
 
 # 19 Dec 2026: release/live-source sat three commits behind main three days running, so a deploy from it
-# would have been a revert. It moves with every deploy now, so the name can never go stale. A failure
-# here does not undo the deploy - the page is already served - but it is loud, and it is the one thing
-# to fix before the next one.
+# would have been a revert. This push is best effort: when it fails the ref keeps an older commit and
+# nothing else notices, which is the state it was found in on 31 Dec (it held d92fa7d from 25 Dec while
+# gh-pages served the build of fdc69c11). So the name CAN go stale, a check that reads it proves nothing
+# until the deploy that wrote it printed the line below, and a failure here is the one thing to fix
+# before the next deploy.
 if git -C "$REPO_ROOT" push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" "$SOURCE_SHA:release/live-source" >/dev/null 2>&1; then
   echo "release/live-source now holds $SOURCE_SHA"
 else
