@@ -57,7 +57,12 @@ await run('P-1', 'a CV submitted with consent is created', 'ALLOW', () => submit
 await run('P-2', 'a gold-seal company reads it with no admin action in between', 'ALLOW', () => getDoc(doc(as(CO), 'cvs/cv-live-1')));
 await run('P-3', 'and its contact details too', 'ALLOW', () => getDoc(doc(as(CO), 'cvs_private/cv-live-1')));
 await run('P-4', 'a company without the seal still cannot read it', 'DENY', () => getDoc(doc(as(PLAIN), 'cvs/cv-live-1')));
-await run('P-5', 'a CV submitted without consent cannot be created', 'DENY', () => submitCv('cv-noconsent-1', { consent: false }));
+/* 31 Dec 2026: the change ships in two steps. Deploy A accepts the consent fields without requiring
+   them, so a cached old page keeps working; deploy B requires them. The check follows the ruleset it is
+   run against rather than assuming one of the two shapes. */
+const CONSENT_REQUIRED = !/deploy A: the consent fields are accepted but not yet required/.test(RULES);
+await run('P-5', CONSENT_REQUIRED ? 'a CV submitted without consent cannot be created' : 'during deploy A a CV without consent is still accepted (the fields are optional until B)',
+  CONSENT_REQUIRED ? 'DENY' : 'ALLOW', () => submitCv('cv-noconsent-1', { consent: false }));
 await run('P-6', 'the admin hides the live CV', 'ALLOW', () =>
   setDoc(doc(as(ADMIN), 'cvs/cv-live-1'), { status: 'hidden' }, { merge: true }));
 await run('P-7', 'the hidden CV is no longer readable by the gold-seal company', 'DENY', () => getDoc(doc(as(CO), 'cvs/cv-live-1')));
