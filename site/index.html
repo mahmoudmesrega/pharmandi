@@ -4678,6 +4678,15 @@ html[lang="en"] #companies .cx .t-ar{display:none}
         <span class="mini" id="cv-file-note" data-i18n="ap_cv_hint">PDF, DOC or DOCX, up to 5 MB.</span>
       </div>
       <p class="mini cv-notice" data-i18n="cvs_form_priv">Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and delete the stored file, and our own copy of it follows the schedule in the Privacy section.</p>
+      <!-- 31 Dec 2026: a CV is personal data and was being stored with no agreement at all. The
+           box starts empty, the browser refuses the form without it, and the handler below refuses
+           it again so a script cannot skip the control. What was agreed to is recorded with the CV
+           as a server timestamp and a policy version, so the record does not depend on this page. -->
+      <label class="cv-consent" for="cv-consent">
+        <input type="checkbox" id="cv-consent" required />
+        <span id="cv-consent-text"></span>
+      </label>
+      <p class="mini" id="cv-consent-msg" style="color:#b42318;display:none;margin:0 0 10px"></p>
       <div class="row"><button class="btn" type="submit" style="flex:1;justify-content:center" data-i18n="cvs_submit">Add my CV</button></div>
     </form>
     <div class="done-msg" id="cv-done" style="margin-top:16px;display:none"></div>
@@ -8361,7 +8370,11 @@ var CVS=[], cvF={gov:'',qual:'',exp:'',dept:'',role:'',level:''}, cvErr=false, c
 function cvLab(arr,v){ for(var i=0;i<arr.length;i++) if(arr[i].v===v) return arr[i][LANG]||arr[i].en; return ''; }
 function cvStore(){ return lsGet('pm_cvs',[]); }
 function cvInitials(n){ var p=String(n||'').trim().split(/\s+/); return ((p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'')).toUpperCase(); }
-function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,dept:c.dept||'',roleKey:c.roleKey||'',level:c.level||'',expText:c.expText,hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
+/* 31 Dec 2026: the agreement a CV is submitted under travels with the CV: the policy version the
+   person was shown, and the moment they agreed. The moment is written by the server in addCv below,
+   never taken from the device, and the rules require it to equal the server's own time. */
+var CV_POLICY_VERSION='privacy-2026-12-31';
+function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,dept:c.dept||'',roleKey:c.roleKey||'',level:c.level||'',expText:c.expText,consentVersion:c.consentVersion||'',hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
 function cvOpts(sel,arr,all,cur){
   if(!sel) return;
   var h='<option value="">'+esc(all)+'</option>';
@@ -8880,6 +8893,12 @@ function clearCvFile(){
 }
 function openCvForm(){
   var f=document.getElementById('cv-form'); if(!f) return;
+  /* 31 Dec 2026: the consent line is built here rather than in the markup so both languages read
+     naturally around the link, and so the policy link is a real link the person can open first. */
+  (function(){
+    var t2=document.getElementById('cv-consent-text'); if(!t2) return;
+    t2.innerHTML=esc(t('cvs_consent_a'))+' <a href="#privacy" target="_blank" rel="noopener">'+esc(t('cvs_consent_link'))+'</a> '+esc(t('cvs_consent_b'));
+  })();
   f.reset(); f.style.display='block';
   var d=document.getElementById('cv-done'); d.style.display='none'; d.innerHTML='';
   clearCvFile(); fillCvSelects(); fillCvTaxo(); cvQualToggle();
@@ -8920,6 +8939,16 @@ function cvInit(){
   document.getElementById('cv-form').addEventListener('submit', function(e){
   if(needVerifyEmail()) return;
     e.preventDefault();
+    /* 31 Dec 2026: no agreement, no CV. The checkbox is required in the markup, but the handler
+       refuses on its own as well: a form can be submitted without the browser's validation, and
+       the consent is the one thing that must not be skippable. */
+    var cb=document.getElementById('cv-consent');
+    if(!cb||!cb.checked){
+      var cm=document.getElementById('cv-consent-msg');
+      if(cm){ cm.textContent=t('cvs_consent_need'); cm.style.display='block'; }
+      if(cb) cb.focus();
+      return;
+    }
     var note=document.getElementById('cv-file-note');
     if(!cvFile){ note.textContent=t('cvs_file_need'); note.style.color='#b42318'; document.getElementById('cv-file').scrollIntoView({block:'center'}); return; }
     if(!isOwner() && !SUBS_PAUSED && !hasPaidPlan()){
@@ -8949,6 +8978,7 @@ function cvInit(){
       roleKey:document.getElementById('cv-rolekey').value||'',
       level:document.getElementById('cv-level').value||'',
       expText:document.getElementById('cv-exp').value.trim(),
+      consentVersion:CV_POLICY_VERSION,
       cvName:cvFile.name, cvUrl:'', hasCv:true, applicantUid:(ACCT&&ACCT.uid)||(ACCT?ACCT.email:''), status:'pending' };
     var btn=this.querySelector('button[type=submit]'); btn.disabled=true;
     var show=function(ok,msg){
@@ -10436,8 +10466,8 @@ Object.assign(I18N.en,{adv_view:'View',adv_h:'Ad details',adv_submitted:'Submitt
 Object.assign(I18N.ar,{adv_view:'عرض',adv_h:'تفاصيل الإعلان',adv_submitted:'تاريخ الإرسال',adv_price:'السعر',adv_contact:'التواصل',adv_cat:'التصنيف',adv_type:'النوع',adv_images:'الصور',adv_loc:'الموقع'});
 Object.assign(I18N.en,{cvs_view_list:'List',cvs_view_2:'2 per row',cvs_view_3:'3 per row',cvs_view_4:'4 per row'});
 Object.assign(I18N.ar,{cvs_view_list:'\u0628\u0627\u0644\u0637\u0648\u0644',cvs_view_2:'\u0627\u062a\u0646\u064a\u0646 \u0641\u064a \u0635\u0641',cvs_view_3:'\u062a\u0644\u0627\u062a\u0629 \u0641\u064a \u0635\u0641',cvs_view_4:'\u0623\u0631\u0628\u0639\u0629 \u0641\u064a \u0635\u0641'});
-Object.assign(I18N.en,{cvs_admin_note:'Admin view: every CV, approved first. A CV waiting or rejected is marked, and no company can see it.',cvs_admin_pending_note:'Waiting: no company sees this CV until you approve it.',cvs_admin_rejected_note:'Rejected: no company sees this CV.',cvs_open_admin:'Open the CVs page'});
-Object.assign(I18N.ar,{cvs_admin_note:'عرض الأدمن: كل السير الذاتية، والموافَق عليها أولاً. السير المعلّقة والمرفوضة موسومة ولا تراها أي شركة.',cvs_admin_pending_note:'معلّقة: لا تراها أي شركة إلى أن توافق عليها.',cvs_admin_rejected_note:'مرفوضة: لا تراها أي شركة.',cvs_open_admin:'افتح صفحة السير'});
+Object.assign(I18N.en,{cvs_consent_a:'I have read the',cvs_consent_link:'Privacy Policy',cvs_consent_b:'and I agree that Pharmandi may store my CV and show it to the companies Pharmandi has approved.',cvs_consent_need:'Tick the box to agree before your CV is added.',cvs_admin_note:'Admin view: every CV, approved first. A CV waiting or rejected is marked, and no company can see it.',cvs_admin_pending_note:'Waiting: no company sees this CV until you approve it.',cvs_admin_rejected_note:'Rejected: no company sees this CV.',cvs_open_admin:'Open the CVs page'});
+Object.assign(I18N.ar,{cvs_consent_a:'قرأت',cvs_consent_link:'سياسة الخصوصية',cvs_consent_b:'وأوافق على أن تحفظ فارماندي سيرتي الذاتية وتعرضها على الشركات التي تعتمدها فارماندي.',cvs_consent_need:'لازم توافق على سياسة الخصوصية قبل إضافة السيرة.',cvs_admin_note:'عرض الأدمن: كل السير الذاتية، والموافَق عليها أولاً. السير المعلّقة والمرفوضة موسومة ولا تراها أي شركة.',cvs_admin_pending_note:'معلّقة: لا تراها أي شركة إلى أن توافق عليها.',cvs_admin_rejected_note:'مرفوضة: لا تراها أي شركة.',cvs_open_admin:'افتح صفحة السير'});
 
 /* ================= PLANS ================= */
 var PLANS=[
@@ -11692,7 +11722,8 @@ async function pmBootFB(){
       b.set(fs.doc(db,'counters','appDay_'+uid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       return BE.idemCommit(b,ref,'app'); },
     addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs'));
-      var ds=pmDayStart(); pub.day=pmDayUTC(); pub.dayStart=ds.ts; pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp(); var cvUid=(priv&&priv.applicantUid)||'';
+      var ds=pmDayStart(); pub.day=pmDayUTC(); pub.dayStart=ds.ts; pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp();
+      if(pub.consentVersion) pub.consentAt=fs.serverTimestamp(); var cvUid=(priv&&priv.applicantUid)||'';
       b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv);
       if(cvUid) b.set(fs.doc(db,'counters','cvDay_'+cvUid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       var q=(pub&&pub.qual)||'other';

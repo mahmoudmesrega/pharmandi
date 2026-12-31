@@ -1267,7 +1267,13 @@ service cloud.firestore {
       return d.applicantUid == request.auth.uid
         /* 21 Dec 2026: a CV now records the department, the role and the level the column on the CVs
            page drills into. They are optional, so every CV written before this still validates. */
-        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day','dayStart','dept','roleKey','level'])
+        /* 31 Dec 2026: a CV is personal data and was being stored with no record of any agreement.
+           Two fields now carry it, and neither is optional: the policy version the person was shown,
+           and the moment they agreed - which must be the server's own time, so a device clock cannot
+           backdate a consent that was never given. */
+        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day','dayStart','dept','roleKey','level','consentVersion','consentAt'])
+        && d.consentVersion is string && d.consentVersion.size() > 0 && d.consentVersion.size() <= 40
+        && d.consentAt == request.time
         && (!d.keys().hasAny(['dept']) || (d.dept is string && d.dept.size() <= 60))
         && (!d.keys().hasAny(['roleKey']) || (d.roleKey is string && d.roleKey.size() <= 60))
         && (!d.keys().hasAny(['level']) || d.level in ['plant-manager','manager','head','supervisor','specialist','senior-technician','technician','operator'])
