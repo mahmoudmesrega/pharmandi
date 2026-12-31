@@ -46,8 +46,10 @@ const called = attrCalls(src);
 const have = declared(built);
 const missingFn = [...called].filter(n => !have.has(n));
 ok('every function an HTML attribute calls still exists under that name', missingFn.length === 0, (missingFn.slice(0, 8).join(',') || called.size + ' names called from attributes'));
-const sw = new Set([...src.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=/g)].map(m => m[1]));
-const bw = new Set([...built.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=/g)].map(m => m[1]));
+/* 31 Dec 2026: the pattern read `window.x===` as an assignment, so a property the page only compares
+   against was demanded of the build. A read is not a set: the = must not be followed by another =. */
+const sw = new Set([...src.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=(?!=)/g)].map(m => m[1]));
+const bw = new Set([...built.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=(?!=)/g)].map(m => m[1]));
 const missingWin = [...sw].filter(n => !bw.has(n));
 ok('every window property the source sets is still set', missingWin.length === 0, missingWin.slice(0, 8).join(',') || sw.size + ' window properties');
 const gz = s => gzipSync(Buffer.from(s, 'utf8'), { level: 9 }).length;
