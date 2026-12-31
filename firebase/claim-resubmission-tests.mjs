@@ -5,7 +5,7 @@ import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
 import { doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, Timestamp } from 'firebase/firestore';
 
-const RULES = readFileSync(process.env.RULES_FILE || '/tmp/pharmandi/firebase/firestore.rules', 'utf8');
+const RULES = readFileSync(process.env.RULES_FILE || 'firestore.rules', 'utf8');
 const env = await initializeTestEnvironment({ projectId: 'pharmandi-resub-patched', firestore: { rules: RULES, host: '127.0.0.1', port: 8085 } });
 
 const A = 'uid-claimant-a', B = 'uid-claimant-b', ADMIN = 'uid-admin';
