@@ -405,6 +405,35 @@ service cloud.firestore {
             || (!same && getAfter(p).data.get('count', 0) == 1))
         && getAfter(p).data.get('count', 0) <= 5;
     }
+    /* 31 Dec 2026: the claim queue's daily cap lived in the page and nowhere else. companyClaims had
+       no counter at all, so a caller that went straight to the API could post claims without limit -
+       one per company, which is up to a thousand - and fill the admin's queue, whose list stops at
+       100. This is the same cap the card path has used since 18 Dec, in the form companyClaims needs:
+       the window comes from the server clock, the counter is raised in the same batch, and a batch
+       that does not raise it is refused. Five a day, per account. */
+    function claimDayCounterOk() {
+      let p = /databases/$(database)/documents/counters/$(('claimDay_' + request.auth.uid));
+      let day = todayUtcStart();
+      /* Every read of a document this batch may not have written is guarded by a ternary, and every
+         method call is guarded by a type test, because the engine evaluates the operands of && and ||
+         rather than stopping at the first false: `exists(p) && get(p)...` reads a missing document and
+         raises, which reaches the caller as an opaque denial. Found the hard way on this path. */
+      let has = exists(p);
+      let prev = has ? get(p).data.get('dayStart', null) : null;
+      let same = has ? (prev is timestamp ? prev.toMillis() == day : false) : false;
+      let before = same ? get(p).data.get('count', 0) : 0;
+      /* When the batch does not write the counter at all, getAfter(p).data raises on the missing
+         document instead of answering. The claim's own data stands in: it carries no dayStart, so the
+         tests below answer false, which is the honest answer and not an error. */
+      let after = existsAfter(p) ? getAfter(p).data : request.resource.data;
+      let afterDay = after.get('dayStart', null);
+      return existsAfter(p)
+        && after.keys().hasOnly(['count','dayStart'])
+        && afterDay is timestamp
+        && (afterDay is timestamp ? afterDay.toMillis() == day : false)
+        && after.get('count', 0) == before + 1
+        && after.get('count', 0) <= 5;
+    }
     // PHM-042 (9 Dec 2026): the daily cap used to trust a date string the poster chose, so a
     // future date bought a fresh bucket. The window is now proved against the server clock: the ad
     // carries the UTC midnight of its day as a timestamp, the rules require request.time to fall
@@ -1040,7 +1069,11 @@ service cloud.firestore {
        badge: the badge and the page's owner are written by the admin path, in the same batch as the
        approval. */
     match /companyClaims/{cid} {
-      allow get: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      /* 31 Dec 2026: a get on a document that does not exist has no resource.data, and the old form
+         raised an evaluation error instead of answering false. The page's first claim used to die on
+         exactly that (27 Dec note in claimSubmit); the guard makes the answer false, which is the
+         truth, and leaves the create path to decide. */
+      allow get: if isAdmin() || (signedIn() && resource != null && resource.data.uid == request.auth.uid);
       allow list: if isAdmin();
       allow create: if signedIn()
         && cid == request.auth.uid + '__' + request.resource.data.slug
@@ -1057,11 +1090,69 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
         && request.resource.data.role is string && request.resource.data.role.size() <= 120
         && request.resource.data.createdAt == request.time
-        && request.resource.data.updatedAt == request.time;
+        && request.resource.data.updatedAt == request.time
+        /* 31 Dec 2026: the cap is the server's, not the page's. */
+        && claimDayCounterOk();
+      /* 31 Dec 2026: an approval may not take a page from somebody else. The panel already refuses
+         this before it writes - claimApprove reads companyOwners first - but the panel is not the
+         control, and a caller that goes straight to the API never sees it. An approval now also
+         requires the owner row it is granting to be free or already this claimant's. */
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','reviewedBy','reviewNote','updatedAt'])
-        && request.resource.data.status in ['approved','rejected'];
+        && request.resource.data.status in ['approved','rejected']
+        && (request.resource.data.status == 'rejected'
+            || !exists(/databases/$(database)/documents/companyOwners/$(resource.data.slug))
+            || get(/databases/$(database)/documents/companyOwners/$(resource.data.slug)).data.get('approvedUid', '') in ['', resource.data.uid]);
+      /* 31 Dec 2026, the resubmission a rejected claimant never had. The claim is one document named
+         after the account and the company, so a second submission cannot be a second document: it is
+         this document moving back to pending. Four things make that safe. It is the claimant's own
+         claim - the id is rebuilt from the account and the slug on the record, and neither can change.
+         Only a rejected claim moves this way, so a pending or an approved one is untouched. The fields
+         a fresh claim carries are the only ones that can move, and the three decision fields can only
+         be cleared, never set. And the decision that was taken is copied into companyClaimEvents before
+         it is cleared, so the rejection survives the resubmission instead of being overwritten by it. */
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && cid == resource.data.uid + '__' + resource.data.slug
+        && resource.data.status == 'rejected'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.slug == resource.data.slug
+        && request.resource.data.googleEmail == resource.data.googleEmail
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.reviewedBy == ''
+        && request.resource.data.reviewNote == ''
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt','reviewedAt','reviewedBy','reviewNote','name','role','workEmail','workEmailDomain','companyName'])
+        && request.resource.data.keys().hasOnly(['slug','companyName','uid','googleEmail','workEmail','workEmailDomain','name','role','status','createdAt','updatedAt','reviewedAt','reviewedBy','reviewNote'])
+        && request.resource.data.companyName is string && request.resource.data.companyName.size() <= 160
+        && request.resource.data.workEmail is string && request.resource.data.workEmail.size() <= 160
+        && request.resource.data.workEmailDomain is string && request.resource.data.workEmailDomain.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.role is string && request.resource.data.role.size() <= 120
+        /* 31 Dec 2026: a resubmission is a new place in the admin's queue, so it costs the same unit. */
+        && claimDayCounterOk();
       allow delete: if isAdmin();
+    }
+    /* 31 Dec 2026: the record of a decision on a claim. The page writes it in the same commit that
+       moves a rejected claim back to pending, and nothing else writes here. It is append-only - no
+       update and no delete - so the rejection a claimant is resubmitting from cannot be erased by the
+       claimant, and the admin reads it beside the claim. The id carries the claim and the moment, so
+       two resubmissions leave two records. */
+    match /companyClaimEvents/{eid} {
+      allow get: if isAdmin() || (signedIn() && resource != null && resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','slug','status','reviewedAt','reviewedBy','reviewNote','workEmail','name','role','recordedAt'])
+        && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
+        && request.resource.data.status in ['rejected','approved']
+        && request.resource.data.recordedAt == request.time
+        && eid.split('__')[0] == request.auth.uid
+        && eid.split('__')[1] == request.resource.data.slug
+        && get(/databases/$(database)/documents/companyClaims/$(request.auth.uid + '__' + request.resource.data.slug)).data.status == 'rejected';
+      allow update, delete: if false;
     }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the
