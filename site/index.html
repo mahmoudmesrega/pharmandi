@@ -10256,6 +10256,31 @@ function renderAdminInbox(){
       return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+fmtDate(r.ts)+'</h4><p>'+esc((r.items||[]).join(', '))+'</p></div><div class="admin-actions">'+rmBtn('requests',r.id)+'</div></div>';
     }).join('') : '<p class="empty-note">'+t('own_none')+'</p>';
   }).catch(function(){});
+  /* 31 Dec 2026, his second condition: a page an approval asked for must be visible while it is being
+     built and after it is done, so a page that never appeared is something he can notice rather than
+     something a company tells him about. The request carries its own status; the job writes 'done' with
+     the commit it made, and 'failed' with the reason. */
+  (function(){
+    var host=document.getElementById('co-claim-list'); if(!host||!host.parentNode) return;
+    var box=document.getElementById('page-req-box');
+    if(!box){ box=document.createElement('div'); box.id='page-req-box'; host.parentNode.insertBefore(box, host); }
+    BE.listAll('pageRequests').then(function(l){
+      l=(l||[]).slice().sort(function(a,b){ return String(b.requestedAt&&b.requestedAt.seconds||0)-String(a.requestedAt&&a.requestedAt.seconds||0); }).slice(0,20);
+      if(!l.length){ box.innerHTML=''; return; }
+      var L1=function(ar,en){ return (document.documentElement.getAttribute('lang')||'ar')==='en'?en:ar; };
+      box.innerHTML='<h3 style="margin:18px 0 8px">'+L1('صفحات مطلوبة','Pages requested')+'</h3>'+
+        l.map(function(r){
+          var st=String(r.status||'');
+          var label= st==='queued' ? L1('في الانتظار','queued')
+                   : st==='failed' ? L1('تعذّر','failed')
+                   : st==='done' ? L1('تمّت','done') : st;
+          var extra= st==='done' && r.commit ? ' · <bdi dir="ltr">'+esc(String(r.commit).slice(0,7))+'</bdi>'
+                   : st==='failed' && r.note ? ' · <bdi dir="ltr">'+esc(String(r.note).slice(0,120))+'</bdi>' : '';
+          return '<div class="admin-card"><div style="flex:1;min-width:220px"><h4 style="margin-top:8px">'+esc(r.name||r.slug||'')+'</h4>'+
+                 '<p><span class="pill">'+esc(label)+'</span> · <bdi dir="ltr">'+esc(String(r.slug||''))+'</bdi>'+extra+'</p></div></div>';
+        }).join('');
+    }).catch(function(){});
+  })();
   var cl=document.getElementById('co-claim-list');
   if(cl){
     BE.claimsPending().then(function(claims){
