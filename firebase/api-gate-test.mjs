@@ -16,6 +16,10 @@ const env = await initializeTestEnvironment({
 });
 
 const results = [];
+/* a plain yes/no check, for the ones that do not read the database as a caller */
+function check(id, name, cond, detail = '') {
+  results.push({ id, name, ok: !!cond, detail: cond ? '' : detail });
+}
 async function expect(id, name, want, fn) {
   try {
     const out = await fn();
@@ -52,19 +56,26 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts', 'uid-suspended'), { suspended: true });
 });
 
+/* 31 Dec 2026, the owner's decision (commit 2fe5d6fc, "The API catalogue is open to browse; the seal
+   gates the request"): the catalogue is browsable by everyone - a visitor sees the section and cannot
+   send a request - because the records carry no contact address to protect. The four read assertions
+   below therefore flipped from DENY to ALLOW; the write assertions did not move, and neither did the
+   CV list. API-10 is what makes the open read safe rather than merely convenient: it fails if any
+   document ever grows a field that looks like a way to reach a person. */
 const signedOut = env.unauthenticatedContext().firestore();
-await expect('API-1', 'a signed-out visitor cannot read the API records', 'DENY',
+await expect('API-1', 'a visitor with no account reads the API records, by his 31 Dec decision', 'ALLOW',
   () => getDoc(doc(signedOut, 'apiData', 'sup-000')));
-await expect('API-2', 'a signed-out visitor cannot list them either', 'DENY',
+await expect('API-2', 'a visitor with no account lists them too', 'ALLOW',
   () => getDocs(collection(signedOut, 'apiData')));
-await expect('API-3', 'a signed-in company without the seal is refused', 'DENY',
+await expect('API-3', 'a signed-in company without the seal reads them as well', 'ALLOW',
   () => getDocs(collection(as('uid-plain', 'plain@distributor-pharma.com'), 'apiData')));
 await expect('API-4', 'a sealed company reads the records', 'ALLOW',
   () => getDocs(collection(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData')));
 const one = await expect('API-5', 'a sealed company reads a single chunk', 'ALLOW',
   () => getDoc(doc(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData', 'sup-000')));
 if (one) console.log('      read back: ' + JSON.stringify((one.data() || {}).items));
-await expect('API-6', 'a suspended company is refused even though it carries the seal', 'DENY',
+/* suspension stops a company acting on the site; it does not blind it, and the catalogue is public */
+await expect('API-6', 'a suspended company reads the catalogue, as anyone can', 'ALLOW',
   () => getDocs(collection(as('uid-suspended', 'suspended@distributor-pharma.com'), 'apiData')));
 await expect('API-7', 'a sealed company still cannot write the API records', 'DENY',
   () => setDoc(doc(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData', 'sup-000'), { kind: 'sup', items: [] }));
@@ -73,6 +84,31 @@ await expect('API-8', 'a company without the seal cannot write them either', 'DE
 // the CV gate still answers the same way it did: same predicate, one notion of "verified"
 await expect('API-9', 'the CV list stays closed to a company without the seal', 'DENY',
   () => getDocs(collection(as('uid-plain', 'plain@distributor-pharma.com'), 'cvs')));
+
+/* 31 Dec 2026: the open read rests on there being nothing in the collection to protect. This check is
+   what stops that from becoming an assumption: every document is walked, every key and every string,
+   and the suite fails if one of them looks like a way to reach a person - an address, a phone, a
+   contact name. A company name is public and is not one of those. */
+{
+  const CONTACT_KEY = /(mail|e-?mail|phone|tel|mobile|whatsapp|contact|fax|address|addr|linkedin|person|owner)/i;
+  const CONTACT_VALUE = /(@[a-z0-9.-]+\.[a-z]{2,}|\+?\d[\d\s()-]{7,}\d)/i;
+  let docs = [];
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const snap = await getDocs(collection(ctx.firestore(), 'apiData'));
+    docs = snap.docs.map((d) => ({ id: d.id, data: d.data() }));
+  });
+  const bad = [];
+  const walk = (v, path) => {
+    if (v == null) return;
+    if (typeof v === 'string') { if (CONTACT_VALUE.test(v)) bad.push(path + ' = ' + v.slice(0, 60)); return; }
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, path + '[' + i + ']')); return; }
+    if (typeof v === 'object') { for (const k of Object.keys(v)) { if (CONTACT_KEY.test(k)) bad.push(path + '.' + k + ' (key)'); walk(v[k], path + '.' + k); } }
+  };
+  for (const d of docs) walk(d.data, d.id);
+  const fields = [...new Set(docs.flatMap((d) => Object.keys(d.data)))].sort();
+  console.log('      apiData documents: ' + docs.length + ', fields: ' + fields.join(', '));
+  check('API-10', 'no apiData document carries a way to reach a person', bad.length === 0, bad.slice(0, 3).join(' | '));
+}
 
 for (const r of results) console.log((r.ok ? 'PASS ' : 'FAIL ') + r.id + '  ' + r.name + (r.detail ? '  (' + r.detail + ')' : ''));
 const failed = results.filter((r) => !r.ok).length;

@@ -28,10 +28,12 @@ if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php2-before-'));
   writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
 }
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
+/* 31 Dec 2026, CodeQL (uncontrolled object index): the extension comes from the request, so it is
+   looked up in a Map and never used as a property name on an ordinary object. */
+const MIME = new Map(Object.entries({ '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' }));
 const srv = createServer(async (q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html';
-  try { const b = await rf(join(DIR, p)); r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); return; } catch { }
+  try { const b = await rf(join(DIR, p)); r.writeHead(200, { 'Content-Type': MIME.get(extname(p)) || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); return; } catch { }
   r.writeHead(404); r.end('not found');
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
@@ -41,13 +43,13 @@ await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
-let id = 0; const pend = {}; let reqs = [];
+let id = 0; const pend = new Map(); let reqs = [];
 ws.onmessage = e => {
   const m = JSON.parse(e.data);
-  if (m.id && pend[m.id]) { pend[m.id](m.result); delete pend[m.id]; return; }
+  if (m.id && pend.get(m.id)) { pend.get(m.id)(m.result); pend.delete(m.id); return; }
   if (m.method === 'Network.requestWillBeSent') reqs.push(m.params.request.url.replace(/^.*\/\/[^/]+\//, ''));
 };
-const send = (m, p = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+const send = (m, p = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
 const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r && r.exceptionDetails) return 'EXC:' + String((r.exceptionDetails.exception || {}).description || '').slice(0, 300); return r.result && r.result.value; };
 await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1.75, mobile: true });
