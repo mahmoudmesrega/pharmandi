@@ -122,6 +122,11 @@ done
 # 18 Dec 2026: the API data moved into Firestore behind a verified-company rule, so the public file
 # must leave gh-pages in the same deploy that stops linking it.
 if [ -f "$WT/data/suppliers.json" ]; then rm -f "$WT/data/suppliers.json"; git -C "$WT" rm --cached -q -- data/suppliers.json 2>/dev/null || true; fi
+# 31 Dec 2026: the directory's cards moved into the page, so the build stopped producing
+# data/co-cards.json - but the branch still carries the copy an older deploy put there, and the parity
+# gate compares the build with the branch, so that one stale file kept the gate red on its own. The page
+# no longer asks for it either. It leaves with this deploy.
+if [ -f "$WT/data/co-cards.json" ]; then rm -f "$WT/data/co-cards.json"; git -C "$WT" rm --cached -q -- data/co-cards.json 2>/dev/null || true; fi
 # 21 Dec 2026, his word: the supplier contact files must not be on the public host. They are out of the
 # source tree in this commit, and the copies a previous deploy already put on gh-pages leave with it,
 # because the page ships by adding files and never by deleting what the build no longer has.
