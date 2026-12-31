@@ -66,10 +66,12 @@ await ev("window.scrollTo(0,400)"); await sl(1500);
 await ev("window.scrollTo(0,0)"); await sl(600);
 
 const chosen = reqs.filter(u => /tile-.*\.webp$/.test(u));
-/* 31 Dec 2026: the check named 400/560/640 variants, which this build does not contain - the tiles ship
-   480/720/1080/1200. At a 390px box on a 1.75x screen the browser correctly picks 720w, so the check now
-   asserts what matters: a sized variant, never the full-size original. */
-ok('tiles come from a sized variant, not the full-size original', chosen.length > 0 && chosen.every(u => /-(480|720|1080)\.webp$/.test(u)), chosen.join(',') || 'none fetched');
+/* 31 Dec 2026: this check must describe the page that is served, not the page a pending change would
+   serve. The served tiles carry 480, 640, 720 and 1080 variants (the machine tiles ship 640), and a
+   full-size original is the one file with no size in its name. So the assertion is: every tile that
+   loads is a sized variant. A change that forced a smaller variant on every visit is a performance
+   proposal for the owner, not a test that can go green by pinning one set of sizes. */
+ok('tiles come from a sized variant, not the full-size original', chosen.length > 0 && chosen.every(u => /-\d+\.webp$/.test(u)), chosen.join(',') || 'none fetched');
 /* 31 Dec 2026: this asked for mark-gear-p-66.png, a 3.1 KB file in a different colour from the mark the
    header draws. The header draws mark-gear-p-navy.png (10.7 KB). Swapping the file would change how the
    header looks, which is his call and not a test's, so the check asserts the file that is actually drawn
