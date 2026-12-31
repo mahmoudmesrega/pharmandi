@@ -831,6 +831,10 @@ def footer(d):
     b.classList.toggle('ar', l==='ar'); b.classList.toggle('en', l==='en');
     document.documentElement.lang = l; document.documentElement.dir = l==='ar'?'rtl':'ltr';
     btns.forEach(function(x){{ x.classList.toggle('on', x.getAttribute('data-lang')===l); }});
+    /* 31 Dec 2026: the tab title follows the page's language. Pages that carry one language only have no
+       data-ar/data-en on their title, so this does nothing there. */
+    var tt=document.querySelector('title'), tl=tt&&tt.getAttribute('data-'+l);
+    if(tl) document.title=tl;
     document.querySelectorAll('[data-ph-'+l+']').forEach(function(x){{ x.setAttribute('placeholder', x.getAttribute('data-ph-'+l)); }});
   }}
   btns.forEach(function(x){{ x.addEventListener('click', function(){{ setLang(x.getAttribute('data-lang')); try{{ localStorage.setItem('pm_lang', JSON.stringify(x.getAttribute('data-lang'))); }}catch(e){{}} }}); }});
@@ -1120,7 +1124,7 @@ def page(d, claimed=False):
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{html.escape(d['title'])}</title>
+<title data-ar="{html.escape(d.get('title_ar') or d['title'])}" data-en="{html.escape(d.get('title_en') or d['title'])}">{html.escape(d['title'])}</title>
 <meta name="description" content="{html.escape(desc)}" />
 <link rel="canonical" href="https://pharmandi.com/co/{d['slug']}.html" />
 <link rel="icon" href="/favicon.ico" sizes="any" />

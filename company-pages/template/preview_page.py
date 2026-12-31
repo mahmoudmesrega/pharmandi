@@ -54,6 +54,22 @@ def _page_title(rec):
     return f"{ar} — {en} | Pharmandi"
 
 
+def _page_titles(rec):
+    """The tab title in each language, 31 Dec 2026.
+
+    His rule is one language per page, and the tab is part of the page. The title used to be built once
+    as "{Arabic} — {English} | Pharmandi" and served to both views, so the English view carried an
+    Arabic name in the tab while the page under it was English. Each view now gets its own title, and
+    build.page() swaps them with the rest of the language switch.
+    """
+    ar = (rec.get('name_ar') or '').strip()
+    en = (rec.get('name_en') or '').strip()
+    slug = (rec.get('slug') or '').strip()
+    ar_title = f"{ar or en or slug} | Pharmandi"
+    en_title = f"{en or ar or slug} | Pharmandi"
+    return ar_title, en_title
+
+
 def _two_names(rec):
     ar = (rec.get('name_ar') or '').strip()
     en = (rec.get('name_en') or '').strip()
@@ -181,9 +197,12 @@ def record_to_page(rec):
         if isinstance(s, dict) and s.get('url'):
             sources.append((s.get('label_ar') or s.get('label_en') or '', s.get('label_en') or '', s['url']))
 
+    _t_ar, _t_en = _page_titles(rec)
     return dict(
         slug=rec['slug'],
-        title=_page_title(rec),
+        title=_t_ar,
+        title_ar=_t_ar,
+        title_en=_t_en,
         name_ar=rec.get('name_ar') or rec.get('name_en') or '',
         name_en_short=rec.get('name_en') or '',
         name_en_full=rec.get('legal_en') or rec.get('name_en') or '',
