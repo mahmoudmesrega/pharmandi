@@ -3128,17 +3128,34 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     // pager
     var pager = document.getElementById('cx-pager');
     var html = '';
-    function btn(p){ return '<button type="button" class="cx-pg'+(p===st.page?' is-on':'')+'" data-p="'+p+'">'+p+'</button>'; }
+    function btn(p){ return '<button type="button" class="cx-pg'+(p===st.page?' is-on':'')+'" data-p="'+p+'"'+(p===st.page?' aria-current="page"':'')+'>'+p+'</button>'; }
+    /* 31 Dec 2026: the pager used to stop at page 5. With more than seven pages it drew 1-5 and the
+       last page, and from page 5 it drew exactly the same thing again, so there was no way forward and
+       no next control at all: pages 6 to 65 could only be reached by jumping to the last page and
+       clicking back one page at a time. A visitor paging the directory hit a wall at company 75.
+       The window now follows the current page - the page, its neighbour on each side, the first and
+       the last - and a previous and next control move exactly one page either way, disabled at the
+       ends. Every page is one click from its neighbour. */
+    function navBtn(target, label, text, off){
+      return '<button type="button" class="cx-pg cx-nav" data-p="'+target+'" aria-label="'+label+'"'+(off?' disabled':'')+'>'+text+'</button>';
+    }
+    html += navBtn(st.page-1, L('الصفحة السابقة','Previous page'), '\u2039', st.page<=1);
     var nums = [];
     if(pages <= 7){ for(var i=1;i<=pages;i++) nums.push(i); }
     else {
-      nums = [1,2,3,4,5];
-      if(st.page > 5) nums = [1,2,st.page-1,st.page,st.page+1].filter(function(v,i,a){ return v>=1&&v<=pages&&a.indexOf(v)===i; }).sort(function(a,b){return a-b;});
-      if(nums[nums.length-1] < pages) { html += nums.map(btn).join('') + '<span class="cx-pg is-dots">…</span>' + btn(pages); }
-      else html += nums.map(btn).join('');
-      pager.innerHTML = html; wire(); return;
+      nums = [1];
+      var fromPage = Math.max(2, st.page-1), toPage = Math.min(pages-1, st.page+1);
+      if(fromPage > 2) nums.push('dots-a');
+      for(var pn=fromPage;pn<=toPage;pn++) nums.push(pn);
+      if(toPage < pages-1) nums.push('dots-b');
+      nums.push(pages);
     }
-    pager.innerHTML = nums.map(btn).join('');
+    html += nums.map(function(v){
+      if(v==='dots-a' || v==='dots-b') return '<span class="cx-pg is-dots" aria-hidden="true">\u2026</span>';
+      return btn(v);
+    }).join('');
+    html += navBtn(st.page+1, L('الصفحة التالية','Next page'), '\u203a', st.page>=pages);
+    pager.innerHTML = html;
     wire();
     function wire(){
       [].forEach.call(pager.querySelectorAll('.cx-pg[data-p]'), function(b){
