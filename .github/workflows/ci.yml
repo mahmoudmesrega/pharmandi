@@ -54,12 +54,12 @@ jobs:
     # The name is a required status check in the main-protection ruleset, so it stays byte for byte:
     # renaming it would leave the required check permanently absent and block every pull request.
     name: Build matches the served artifact
-    # 31 Dec 2026, the owner's decision: this job runs on main, not on a pull request.
-    # It compares a build of the source against what gh-pages serves today. On a branch that changes
-    # the site that comparison can never pass - the branch is by definition ahead of the deploy - so as
-    # a required check on pull requests it blocked every site-changing PR while proving nothing about
-    # it. On main, after a deploy, it proves exactly what it was written for: that the served bytes are
-    # the build of the source that claims to be served. It stays required.
+    # This job compares a build of the source against what gh-pages serves today. On a branch that
+    # changes the site that comparison can never pass - the branch is by definition ahead of the
+    # deploy - so as a required check on pull requests it blocked every site-changing PR while proving
+    # nothing about it. It therefore runs on pushes to main only, where after a deploy it proves what
+    # it was written for: that the served bytes are the build of the source that claims to be served.
+    # It stays required there.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
