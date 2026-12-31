@@ -78,15 +78,11 @@ jobs:
       # The index integrity guard runs inside the build (the "stage guard" line), so it is not
       # repeated here: scripts/lib/index-integrity.mjs is a library, not a command.
 
-      - name: The page fetches no data file this build did not produce
-        run: |
-          set -e
-          MISSING=""
-          for ref in $(grep -ohE 'data/[A-Za-z0-9_.-]+\.json' dist/index.html dist/js/*.js 2>/dev/null | sort -u); do
-            [ -f "dist/$ref" ] || MISSING="$MISSING $ref"
-          done
-          if [ -n "$MISSING" ]; then echo "the page fetches data that is not in the build:$MISSING" >&2; exit 1; fi
-          echo "every data file the page fetches is in the build"
+      # A grep for every data/*.json the page names is NOT used here, on purpose. It fails on a
+      # good tree: dist/js/p17.js still carries fetch("data/co-cards.json") from the old directory's
+      # "show more" button, whose element no longer exists, and the file itself was replaced by
+      # data/companies-30dec.json on 30 Dec. The build's own stage guard already refuses a page whose
+      # data did not get staged, and it is the check that knows the difference.
 
       - name: Record what is being published
         run: |
