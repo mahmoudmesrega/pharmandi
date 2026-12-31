@@ -409,7 +409,8 @@ await expectAllow('PHM-041', 'an ad post with the page\'s own payload keys is al
   for (const k of keys) payload[k] = k === 'pending' ? increment(1) : (k === 'ts' ? serverTimestamp() : 'n-page');
   const b = writeBatch(dave);
   b.set(doc(dave, 'ads/n-page'), ad({ ownerUid: 'DAVE', company: 'Acme Works', companyKey: 'acme works' }));
-  b.set(doc(dave, 'counters/pendingGlobal'), payload, { merge: true });
+  /* 31 Dec 2026, stale fixture: the page writes the account's own counter, not the retired global one. */
+  b.set(doc(dave, 'adCaps/DAVE'), payload, { merge: true });
   // DAVE's first ad in this window: the account's own counter, count 1, with the window's dayStart.
   b.set(doc(dave, 'counters/adDay_DAVE'), { count: 1, dayStart: DAY_START }, { merge: true });
   b.set(doc(dave, 'counters/lastAd_DAVE'), { ts: serverTimestamp() }, { merge: true });
@@ -428,7 +429,10 @@ await expectDeny('OWN', 'a job cannot be posted by an account with no card', () 
   adBatch(ownless, 'n-job-nocard', ad({ ownerUid: 'OWNLESS', kind: 'job', company: 'Acme Works', companyKey: 'acme works' }), 1, 1));
 await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
-  await setDoc(doc(db, 'companyCards/SEALED'), { name: 'Sealed Pharma', listed: true, ts: 1 });
+  /* 31 Dec 2026, stale fixture: since 18 Dec an ad that carries companySlug must send the slug on the
+     poster's own card (claimCompany), which is what the claim approval writes. The fixture card had no
+     claimCompany, so the case was refused by that comparison and not by anything about ownership. */
+  await setDoc(doc(db, 'companyCards/SEALED'), { name: 'Sealed Pharma', listed: true, ts: 1, claimCompany: 'sealed pharma' });
   await setDoc(doc(db, 'companies/sealed pharma'), { name: 'Sealed Pharma', verified: true });
   // 22 Dec 2026: a job now needs the owner record, not just a listed company. This is the admin's
   // approval for Sealed Pharma, and it is what lets the case below post.
