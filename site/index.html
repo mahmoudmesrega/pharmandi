@@ -3808,6 +3808,14 @@ html[lang="en"] #companies .cx .t-ar{display:none}
           <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9" id="cp-s3-state"><span class="t-ar">وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.</span><span class="t-en">It is waiting for Pharmandi's review. No claim is approved automatically.</span></p>
           <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">البادج الأصفر والصفحة للتعديل يظهران بعد الموافقة فقط، وهنبلغك على بريد العمل اللي كتبته.</span><span class="t-en">The yellow badge and the right to edit appear only after the approval, and we tell you on the work address you gave us.</span></p>
           <p class="cp-msg" id="cp-s3-msg"></p>
+          <!-- 31 Dec 2026: a rejected claim was a dead end - the record already exists under the
+               account's own name, so a second submission could not create anything, and the only
+               update the rules allowed was the admin's. The decision is now shown here with the
+               reason the admin gave, and the claim can be sent again. -->
+          <p class="cp-msg" id="cp-s3-note" hidden></p>
+          <div class="cp-acts" style="margin-top:14px">
+            <button class="btn" type="button" id="cp-again" hidden><span class="t-ar">ابعت الطلب تاني</span><span class="t-en">Submit the claim again</span></button>
+          </div>
         </div>
         <aside class="cp-side">
           <h3><span class="t-ar">ما سيحدث بعد الموافقة</span><span class="t-en">What happens after approval</span></h3>
@@ -3837,7 +3845,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     function setMsg(id,txt,cls){ var e=$(id); if(!e) return; e.className='cp-msg '+(cls||''); e.textContent=txt||''; }
     var FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.uk','hotmail.com','outlook.com','live.com','msn.com','icloud.com','me.com','aol.com','proton.me','protonmail.com','gmx.com','mail.com','yandex.com','zoho.com'];
     var DKEY='pm_claim_draft';
-    var slug='', coName='', signedEmail='', knownSlug=false;
+    var slug='', coName='', signedEmail='', knownSlug=false, lastClaim=null;
 
     function domainOf(a){ return String(a||'').split('@')[1]||''; }
     var owned=false;
@@ -3962,14 +3970,21 @@ html[lang="en"] #companies .cx .t-ar{display:none}
       var b=$('cp-send'); if(b) b.disabled=true;
       setMsg('cp-s1-msg',T2('This company is not on Pharmandi. Go back to the companies directory and choose it there.','الشركة هذه غير موجودة على فارماندي. ارجع إلى دليل الشركات واختار الشركة من هناك.'),'bad');
     }
-    function showStatus(st){
+    function showStatus(st, claim){
+      lastClaim=claim||null;
       var co=$('cp-s3-co'); if(co) co.innerHTML='<bdi dir="ltr">'+esc(coName||slug)+'</bdi>';
       var line=$('cp-s3-state');
       if(line){
         if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
-        else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. Write to us if you think that is wrong.','فارماندي راجعت الطلب وماوافقتش عليه. لو شايف إن ده غلط، كلّمنا.');
+        else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. You can correct it and send it again.','فارماندي راجعت الطلب وماوافقتش عليه. تقدر تعدّله وتبعته تاني.');
         else line.textContent=T2('It is waiting for Pharmandi\'s review. No claim is approved automatically.','وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.');
       }
+      /* 31 Dec 2026: the reason the admin recorded, and the button that sends the claim again.
+         Both are shown only on a rejected claim; a pending or approved one keeps the plain text. */
+      var note=$('cp-s3-note'), again=$('cp-again');
+      var rn=(claim&&String(claim.reviewNote||''))||'';
+      if(note){ note.textContent=rn?T2('What Pharmandi said: '+rn,'اللي قالته فارماندي: '+rn):''; note.hidden=!rn; if(!rn) note.style.display='none'; else note.style.display=''; }
+      if(again){ var can=(st==='rejected'); again.hidden=!can; again.style.display=can?'':'none'; again.disabled=false; }
       step(3);
     }
     function resume(){
@@ -3978,7 +3993,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
       (function wait(){
         if(!(window.BE&&BE.claimMine)){ if(++tries<100) setTimeout(wait,200); return; }
         BE.claimMine(slug).then(function(d){
-          if(d&&d.status){ showStatus(String(d.status)); }
+          if(d&&d.status){ showStatus(String(d.status), d); }
         }).catch(function(){});
       })();
     }
@@ -4038,9 +4053,32 @@ html[lang="en"] #companies .cx .t-ar{display:none}
           if(!window.BE||!BE.claimSubmit){ throw Object.assign(new Error('backend-not-ready'),{code:'backend-not-ready'}); }
           BE.claimSubmit({slug:slug,companyName:coName,name:name,role:role,workEmail:work}).then(function(r){
             if(done) return; done=true; if(guard) clearTimeout(guard); b.disabled=false;
-            setMsg('cp-s1-msg',''); showStatus(String((r&&r.status)||'pending'));
+            setMsg('cp-s1-msg',''); showStatus(String((r&&r.status)||'pending'), r&&r.claim);
           }).catch(failed);
         }catch(e){ failed(e); }
+      });
+      /* 31 Dec 2026: the resubmission. The claim document is named after the account and the company,
+         so a second submission is that document moving back to pending. The decision already taken is
+         copied into companyClaimEvents in the same commit, before the fields are cleared, so the
+         rejection is kept as a record instead of being overwritten. */
+      var againBtn=$('cp-again');
+      if(againBtn) againBtn.addEventListener('click', function(){
+        if(!(window.BE&&BE.claimResubmit)){ setMsg('cp-s3-msg',T2('Sending is not connected yet. Try again in a moment.','الإرسال مش متوصل بعد. جرّب بعد لحظة.'),'bad'); return; }
+        var b=this; b.disabled=true;
+        setMsg('cp-s3-msg',T2('Sending the claim again...','بنبعت الطلب تاني...'),'hint');
+        BE.claimResubmit({slug:slug,companyName:coName,
+          name:(lastClaim&&lastClaim.name)||'',
+          role:(lastClaim&&lastClaim.role)||'',
+          workEmail:(lastClaim&&lastClaim.workEmail)||''}).then(function(r){
+          b.disabled=false; setMsg('cp-s3-msg','');
+          showStatus(String((r&&r.status)||'pending'), r&&r.claim);
+        }).catch(function(e){
+          b.disabled=false;
+          var c=String((e&&(e.code||e.message))||'');
+          if(/permission-denied/i.test(c)) setMsg('cp-s3-msg',T2('The claim could not be sent again. Pharmandi has to allow this on the server first.','الطلب ما اتبعتش تاني. لازم فارماندي تسمح بيه على السيرفر الأول.'),'bad');
+          else setMsg('cp-s3-msg',T2('The claim was not sent again. Try again.','الطلب ما اتبعتش تاني. جرّب كمان مرة.'),'bad');
+          if(window.console&&console.warn) console.warn('claim resubmit failed',e);
+        });
       });
       ['cp-name','cp-role','cp-mail'].forEach(function(id){
         var e=$(id); if(e) e.addEventListener('input', function(){ draftWrite(); gate(); });
@@ -11363,6 +11401,45 @@ async function pmBootFB(){
       var res=await BE.createOnce(ref,data);
       var d0=res.data||{};
       return {existing:!res.created,status:String(d0.status||'pending'),claim:d0};
+    },
+    /* 31 Dec 2026: the resubmission a rejected claim never had. One commit: the decision that was
+       taken is copied into companyClaimEvents, and the claim goes back to pending with the fields a
+       fresh claim carries. The rules allow exactly this shape and nothing wider - only the claimant's
+       own claim, only from rejected, and the decision fields can only be cleared. */
+    claimResubmit: async function(o){
+      var u=auth.currentUser;
+      if(!u) throw Object.assign(new Error('not-signed-in'),{code:'not-signed-in'});
+      var slug=String((o&&o.slug)||'').trim().slice(0,120);
+      if(!slug) throw Object.assign(new Error('no-company'),{code:'no-company'});
+      var cid=String(u.uid)+'__'+slug;
+      var ref=fs.doc(db,'companyClaims',cid);
+      var cur=await fs.getDoc(ref);
+      if(!cur.exists()) throw Object.assign(new Error('no-claim'),{code:'no-claim'});
+      var d=cur.data()||{};
+      if(String(d.status||'')!=='rejected') return {status:String(d.status||'pending'),claim:d};
+      var work=String((o&&o.workEmail)||d.workEmail||'').trim().toLowerCase().slice(0,160);
+      var b=fs.writeBatch(db);
+      b.set(fs.doc(db,'companyClaimEvents',cid+'__'+Date.now()),{
+        uid:String(u.uid), slug:slug, status:String(d.status||'rejected'),
+        reviewedAt:(d.reviewedAt&&typeof d.reviewedAt.toMillis==='function')?d.reviewedAt:null,
+        reviewedBy:String(d.reviewedBy||''), reviewNote:String(d.reviewNote||''),
+        workEmail:String(d.workEmail||''), name:String(d.name||''), role:String(d.role||''),
+        recordedAt:fs.serverTimestamp()
+      });
+      b.set(ref,{
+        status:'pending',
+        reviewedAt:null, reviewedBy:'', reviewNote:'',
+        name:String((o&&o.name)||d.name||'').trim().slice(0,120),
+        role:String((o&&o.role)||d.role||'').trim().slice(0,120),
+        workEmail:work, workEmailDomain:String(work.split('@')[1]||''),
+        companyName:String((o&&o.companyName)||d.companyName||'').slice(0,160),
+        updatedAt:fs.serverTimestamp()
+      },{merge:true});
+      await b.commit();
+      var back=await fs.getDoc(ref);
+      var nd=back.exists()?back.data():{};
+      if(String(nd.status||'')!=='pending') throw Object.assign(new Error('not-resubmitted'),{code:'not-resubmitted'});
+      return {status:'pending',claim:nd};
     },
     /* 27 Dec 2026, his brief: the admin queue reads companyClaims and its two buttons act on one record.
        Approve is one batch - the claim, the company record with the yellow badge, the owner binding and
