@@ -32,6 +32,9 @@ async function reset() {
     await setDoc(doc(db, 'admins', ADMIN), { note: 'synthetic' });
     await setDoc(doc(db, 'companyClaims', OWNER + '__' + SLUG), claim(OWNER, 'pending'));
     await setDoc(doc(db, 'companyCards', OWNER), { name: 'QA Test Company', claimState: 'pending', listed: false });
+    /* R-6 leaves an owner on the page, and an owner is exactly what the approval refuses to overwrite -
+       so the reset has to clear it or every later case is testing the guard instead of the approval. */
+    await setDoc(doc(db, 'companyOwners', SLUG), { approvedUid: '', approvedAt: 0, approvedBy: '' });
   });
 }
 const admin = () => env.authenticatedContext(ADMIN, { email: 'owner@pharmandi.com', email_verified: true }).firestore();
