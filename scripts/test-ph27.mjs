@@ -16,8 +16,9 @@ import { readFile as rf, writeFile, mkdir, mkdtemp } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+const DIR = process.env.PM_SITE_DIR || 'dist';
 const PORT = 8237, OLD_PORT = 8238, DBG = 9537;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 

@@ -12,10 +12,11 @@ import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const before = process.argv.includes('--before');
 const PORT = 8210, DBG = 9530;
-let DIR = '/tmp/rep/site';
+let DIR = 'dist';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php29c-before-'));
   writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));

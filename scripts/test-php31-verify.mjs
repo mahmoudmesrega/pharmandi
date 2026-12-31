@@ -3,7 +3,9 @@ import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
-const DIR='/tmp/rep/site', OUT='/downloads/ux'; mkdirSync(OUT,{recursive:true});
+import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
+const DIR='dist', OUT=join(tmpdir(), 'pm-ux'); mkdirSync(OUT,{recursive:true});
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.ico':'image/x-icon'};
 const srv=createServer(async(q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]); if(p==='/')p='/index.html';
  try{const b=await rf(join(DIR,p)); r.writeHead(200,{'Content-Type':MIME[extname(p)]||'application/octet-stream','Cache-Control':'no-store'}); r.end(b); return;}catch{}

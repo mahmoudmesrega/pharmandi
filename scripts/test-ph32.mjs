@@ -2,7 +2,7 @@
 //   node /tmp/ph32.mjs <page file> <label>
 import { readFileSync } from 'node:fs';
 
-const FILE = process.argv[2] || '/tmp/rep/site/index.html';
+const FILE = process.argv[2] || 'dist/index.html';
 const LABEL = process.argv[3] || 'page';
 const src = readFileSync(FILE, 'utf8');
 

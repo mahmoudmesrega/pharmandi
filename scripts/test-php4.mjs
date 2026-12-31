@@ -12,6 +12,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const label = process.argv.includes('--label') ? process.argv[process.argv.indexOf('--label') + 1] : 'build';
 const DIR = process.env.PM_SITE_DIR || '/tmp/rep/dist';

@@ -13,14 +13,15 @@ import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const before = process.argv.includes('--before');
 const revArg = process.argv.indexOf('--rev');
 const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
 const PORT = 8197, DBG = 9517;
-const OUT = '/downloads/ux'; mkdirSync(OUT, { recursive: true });
+const OUT = join(tmpdir(), 'pm-ux'); mkdirSync(OUT, { recursive: true });
 
-/* 31 Dec 2026: this served /tmp/rep/site, a scratch copy of the source that no longer exists, so it
+/* 31 Dec 2026: this served dist, a scratch copy of the source that no longer exists, so it
    measured markup and assets that were not the ones being shipped. It reads the build now, which is
    what a visitor gets; PM_SITE_DIR still points it elsewhere. */
 let DIR = process.env.PM_SITE_DIR || 'dist';

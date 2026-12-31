@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const REPO = import.meta.dirname.replace(/\/scripts$/, '');
 const DIR = process.env.PM_SITE_DIR || REPO + '/dist';

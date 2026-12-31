@@ -13,6 +13,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 // The page the site actually serves. Defaulting to dist/ was wrong: dist/ is not in the repo, so a
 // fresh clone served nothing and every check failed for the wrong reason.

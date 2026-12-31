@@ -5,7 +5,8 @@ import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
+const DIR = process.env.PM_SITE_DIR || 'dist';
 const PORT = 8215, DBG = 9535;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

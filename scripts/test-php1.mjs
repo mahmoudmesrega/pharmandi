@@ -14,13 +14,14 @@ import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const before = process.argv.includes('--before');
 const revArg = process.argv.indexOf('--rev');
 const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
 const PORT = 8195, DBG = 9515;
 
-/* 31 Dec 2026: this measured /tmp/rep/site, a scratch copy of the source that no longer exists, so it
+/* 31 Dec 2026: this measured dist, a scratch copy of the source that no longer exists, so it
    reported the 2.69 MB source file as the first visitor's download. What a visitor downloads is the
    build, so the default is dist; pass PM_SITE_DIR to point it somewhere else. */
 let DIR = process.env.PM_SITE_DIR || 'dist';

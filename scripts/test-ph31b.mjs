@@ -13,8 +13,9 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
-/* 31 Dec 2026: /tmp/rep/site was a scratch copy of the source that no longer exists, so this measured
+/* 31 Dec 2026: dist was a scratch copy of the source that no longer exists, so this measured
    markup nobody was shipping. It reads the build now; PM_SITE_DIR still overrides. */
 const DIR = process.env.PM_SITE_DIR || 'dist';
 const PORT = 8233, DBG = 9533;

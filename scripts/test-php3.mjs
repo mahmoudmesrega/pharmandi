@@ -18,6 +18,7 @@ import { extname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const ROOT = '/tmp/rep';
 execFileSync('node', [ROOT + '/scripts/build-site.mjs'], { stdio: 'inherit' });
