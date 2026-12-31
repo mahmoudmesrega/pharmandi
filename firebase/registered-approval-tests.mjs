@@ -50,6 +50,7 @@ async function approve(db, slug = SLUG, uid = OWNER, extra = null) {
     reviewNote: 'اعتُمدت الشركة كشركة مسجّلة، فلم تعد هذه المطالبة لازمة.\nThe company was approved as a registered company, so this claim is not needed.',
     updatedAt: serverTimestamp(),
   }, { merge: true });
+  b.set(doc(db, 'pageRequests', slug), { slug, name: 'QA Test Company', uid, status: 'queued', requestedBy: ADMIN }, { merge: true });
   if (extra) extra(b, db);
   await b.commit();
 }
@@ -80,6 +81,19 @@ await run('R-7', 'the claimant cannot clear her own waiting claim with a decisio
   b.set(doc(db, 'companyClaims', OWNER + '__' + SLUG), { status: 'rejected', reviewedBy: OWNER, reviewNote: 'mine', reviewedAt: serverTimestamp(), updatedAt: serverTimestamp() }, { merge: true });
   return b.commit();
 });
+
+await reset();
+await run('R-8', 'the admin asks for the page in the same batch', 'ALLOW', async () => {
+  await approve(admin());
+  const r = await getDoc(doc(admin(), 'pageRequests', SLUG));
+  rec('R-9', 'the request reads back queued for that company', 'queued', String((r.data() || {}).status || 'missing'));
+});
+await run('R-10', 'a signed-in account that is not an admin cannot ask for a page', 'DENY', () => {
+  const db = owner();
+  return setDoc(doc(db, 'pageRequests', 'someone-else'), { slug: 'someone-else', name: 'X', uid: OWNER, status: 'queued', requestedBy: OWNER });
+});
+await run('R-11', 'the admin cannot mark a request done by hand', 'DENY', () =>
+  setDoc(doc(admin(), 'pageRequests', SLUG), { status: 'done' }, { merge: true }));
 
 const failed = results.filter(r => !r.ok).map(r => `${r.id} want=${r.want} got=${r.got}`);
 console.log(`\n${results.length - failed.length}/${results.length} passed`);

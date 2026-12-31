@@ -1464,9 +1464,14 @@ service cloud.firestore {
         && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
         && request.resource.data.name is string && request.resource.data.name.size() <= 160
         && request.resource.data.uid is string && request.resource.data.uid.size() > 0;
+      /* 31 Dec 2026: a second approval of the same company rewrites the same request, so an update
+         must be able to carry the request's own fields again. It may never set the status the job
+         owns: an admin can only leave it queued, so "done" can only come from the job that did it. */
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
-        && request.resource.data.status in ['queued','failed'];
+        && request.resource.data.slug == slug
+        && request.resource.data.status == 'queued'
+        && request.resource.data.keys().hasOnly(['slug','name','uid','status','requestedAt','requestedBy'])
+        && request.resource.data.uid is string && request.resource.data.uid.size() > 0;
       allow delete: if false;
     }
 
