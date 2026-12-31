@@ -9339,6 +9339,9 @@ function pmSayErr(where,err,ar,en){
   try{ pmSay((document.documentElement.getAttribute('lang')||'ar')==='en' ? (en||'Something went wrong. Please try again.') : (ar||'حدثت مشكلة. جرّب مرة أخرى.')); }catch(e){}
 }
 function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+/* 31 Dec 2026: the demo account store is gone, and a browser that still holds one has its password
+   hash deleted here, on the first load, rather than waiting for someone to open the sign-in dialog. */
+try{ localStorage.removeItem('pm_users'); }catch(e){}
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 function acctKey(n){ return (window.PM_FB_CONFIG?'pmfb_':'pm_')+n+'_'+(ACCT?ACCT.email:''); }
 function favList(){ return ACCT?lsGet(acctKey('fav'),[]):[]; }
@@ -9452,10 +9455,15 @@ document.getElementById('acct-out').addEventListener('click', signOut);
 function nameFromEmail(em){ var n=(em||'').split('@')[0].replace(/[._-]+/g,' ').trim(); return n? n.replace(/\b\w/g,function(c){return c.toUpperCase();}) : 'Guest'; }
 
 /* ================= REAL-LOOKING ACCOUNTS (demo, kept in this browser) ================= */
-function usersGet(){ return lsGet('pm_users',{}); }
+/* 31 Dec 2026: this browser-side demo kept a salted SHA-256 of a password in localStorage under
+   pm_users. It could never run while Firebase is configured - every path that reaches it is behind
+   !BE - but it shipped, so anyone reading the bundle found password hashing and a localStorage
+   credential store. Removed: nothing reads or writes that key any more, and a browser that still
+   holds one has it deleted the first time this runs. */
+function usersGet(){ try{ localStorage.removeItem('pm_users'); }catch(e){} return {}; }
 function myAds(){ return ACCT?userAds.filter(function(a){ return a.owner===ACCT.email; }):[]; }
-function sha256(txt){ var b=new TextEncoder().encode(txt); return crypto.subtle.digest('SHA-256',b).then(function(h){ return Array.prototype.map.call(new Uint8Array(h),function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }); }
-function newSalt(){ var a=new Uint8Array(8); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); }
+/* the password-hashing helpers went with the store they served (31 Dec 2026): nothing in this page
+   hashes a password any more, so nothing in the bundle does either. */
 var authMode='signin';
 function setAuthMode(m){
   authMode=m;
@@ -9663,12 +9671,11 @@ document.getElementById('email-form').addEventListener('submit',function(e){
     var nm=document.getElementById('su-name').value.trim();
     if(pw.length<8){ authMsg('pw_min',false); return; }
     if(pw!==document.getElementById('pw2').value){ authMsg('pw_mismatch',false); return; }
-    if(U[em]){ authMsg('acct_exists',false); return; }
-    var salt=newSalt();
-    sha256(salt+pw).then(function(h){ U[em]={name:nm,salt:salt,hash:h,phone:'',company:'',created:Date.now()}; lsSet('pm_users',U); finishSignin(em,nm); });
+    /* the browser-side account store is gone (see usersGet); without Firebase there is no sign-up */
+    authMsg('auth_err',false); return;
   } else {
-    var u=U[em]; if(!u){ authMsg('acct_none',false); return; }
-    sha256(u.salt+pw).then(function(h){ if(h!==u.hash){ authMsg('pw_wrong',false); return; } finishSignin(em,u.name); });
+    /* the browser-side account store is gone (see usersGet), so this is the only honest answer */
+    authMsg('acct_none',false); return;
   }
 });
 function beErr(e){ var c=(e&&e.code)||''; authMsg(c==='auth/email-already-in-use'?'acct_exists':(c==='auth/weak-password'?'pw_min':((c.indexOf('credential')>-1||c==='auth/wrong-password'||c==='auth/user-not-found')?'bad_cred':'auth_err')),false); }
@@ -9680,10 +9687,8 @@ document.getElementById('forgot-form').addEventListener('submit',function(e){
   e.preventDefault();
   var em=document.getElementById('fg-em').value.trim().toLowerCase(), pw=document.getElementById('fg-pw').value, U=usersGet();
   if(BE){ BE.reset(em).then(function(){ authMsg('reset_sent',true); }).catch(beErr); return; }
-  if(!U[em]){ authMsg('acct_none',false); return; }
-  if(pw.length<8){ authMsg('pw_min',false); return; }
-  var salt=newSalt();
-  sha256(salt+pw).then(function(h){ U[em].salt=salt; U[em].hash=h; lsSet('pm_users',U); document.getElementById('fg-pw').value=''; authMsg('reset_ok',true); setTimeout(function(){ setAuthMode('signin'); authMsg('reset_ok',true); document.getElementById('em').value=em; },300); });
+  /* the browser-side account store is gone (see usersGet); without Firebase there is nothing to reset */
+  authMsg('auth_err',false); return;
 });
 var _ol=document.getElementById('owner-link'); if(_ol) _ol.addEventListener('click',function(e){ e.preventDefault(); openSignin('signin'); });
 ['profile','reqs','ads','apps'].forEach(function(m){ document.getElementById('acct-'+m).addEventListener('click',function(){ openUserDrawer(m); }); });
@@ -9784,7 +9789,7 @@ function renderAcctPanel(){
               'Ihr Profil wurde nicht gespeichert. Prüfen Sie die Verbindung und drücken Sie erneut auf Speichern.',
               'Il tuo profilo non è stato salvato. Controlla la connessione e premi di nuovo Salva.');
             try{ pmSayErr('saving your profile',e,'تعذّر حفظ الملف الشخصي حالياً. حاول مرة أخرى.','Could not save your profile just now. Please try again.'); }catch(x){} });
-      } else { lsSet('pm_users',U2); lsSet('pm_session',{name:u2.name,email:ACCT.email}); d.style.display='block'; d.textContent=siteMsg||t('saved'); }
+      } else { lsSet('pm_session',{name:u2.name,email:ACCT.email}); d.style.display='block'; d.textContent=siteMsg||t('saved'); }
       ACCT.name=u2.name;
       document.getElementById('acct-name').textContent=u2.name; document.getElementById('avatar-dot').textContent=u2.name.charAt(0).toUpperCase();
     });
