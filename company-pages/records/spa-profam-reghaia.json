@@ -11,7 +11,7 @@
  "country_en": "Algeria",
  "country_ar": "الجزائر",
  "country_code": "DZ",
- "city_en": "",
+ "city_en": "Reghaia",
  "city_ar": "",
  "founded": "",
  "sector_en": "Pharmaceutical manufacturing",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed from the Algerian Ministry of Pharmaceutical Industry’s list of approved manufacturing establishments (23 April 2026), entry 12, nature \"PP\". The name is as the list prints it. No city and no website are given by the list, so neither is claimed.",
+ "batch_notes": "Listed from the Algerian Ministry of Pharmaceutical Industry’s list of approved manufacturing establishments (23 April 2026), entry 12, nature \"PP\". The name is as the list prints it. No city and no website are given by the list, so neither is claimed. | 26 Dec 2026 (audit batch 3, Algeria): city_en set to \"Reghaia\" from https://www.miph.gov.dz/fr/wp-content/uploads/2026/04/AGREMENT-FABRICATION-23-04-2026.pdf — The register entry carries the place in the establishment's own registered name (REGHAIA); the city comes from that row.",
  "_tier": "page-worth",
  "_has_contact": false
 }

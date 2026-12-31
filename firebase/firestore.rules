@@ -1,9 +1,9 @@
 rules_version = '2';
-// Deployed to project "pharmandi" (Spark plan, me-central1/Doha) on 2026-12-17, ruleset 7182cece.
-// Before that: 2026-12-02 first release, 2026-12-05 (subscriptions, CVs), 2026-12-06 (plan_requests),
-// 2026-12-17 morning (company pages, claims, the gold seal). This line is updated on every deploy, so
-// it is the record of when the file last went live - two readers took a stale header to mean the fixes
-// were not deployed, which cost a night of doubt.
+// This file is the source of truth, and it makes no claim about what is deployed. A header naming a date
+// and a ruleset id cannot be checked by reading it: on 26 Dec 2026 this one named a deploy three days older
+// than the fixes below it, and two readers concluded those fixes were not live. What is deployed is what the
+// console says, and the honest record of a deploy is what scripts/deploy-rules.mjs prints when it releases a
+// ruleset - the id it receives back. Nothing here should be edited to describe a deploy again.
 // Rules tested in the emulator: security-tests.mjs, cv-gold-seal-test.mjs, suspension-test.mjs,
 // claim-free-domain-test.mjs, claim-manual-tests.mjs.
 // Admin = a signed-in, email-verified account whose UID has a document in /admins (created by hand in the console).
@@ -132,13 +132,20 @@ service cloud.firestore {
     // Ads: public can read only published ads. Poster sees and deletes their own. Only admin approves.
     match /ads/{adId} {
       allow read: if resource.data.status == 'published' || isSelf(resource.data.ownerUid) || isAdmin();
-      allow create: if verifiedUser() && notSuspended() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
+      /* 28 Dec 2026, the owner's badge model in his own words: nobody posts anything without blue or
+         yellow. No badge sees everything except the CVs and the APIs, can send a request, and posts
+         nothing at all; blue posts everywhere but still sees no CVs and no APIs; yellow sees and posts
+         everything. A free account that wants a marketplace ad sends a request instead, and the request
+         comes to him. This is a tightening on the marketplace path, which until today asked only for a
+         signed-in, email-verified account, and it is the first permission the blue badge has ever
+         carried - nothing in this file read it before. */
+      allow create: if verifiedUser() && notSuspended() && canPost() && okAd(request.resource.data) && pendIncOk() && adDayOk(request.resource.data) && gapOk(request.resource.data);
       // PHM-029: the admin may change the status and nothing else, and the pending counter is
       // required to move only when the ad actually leaves pending.
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && request.resource.data.status in ['published', 'rejected']
-        && (resource.data.status != 'pending' || pendDecOk());
+        && (resource.data.status != 'pending' || pendDecOk(resource.data.ownerUid));
       // D3 (10 Dec 2026): the owner renews their own published listing for another 90 days. Only the
       // two fields the page moves are accepted, the timestamp must be the server's own, and nothing
       // about the ad's text, company or status can change on this path.
@@ -146,8 +153,12 @@ service cloud.firestore {
         && notSuspended()
         && resource.data.status == 'published'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ts','day'])
-        && request.resource.data.ts == request.time
-        && request.resource.data.day is string;
+        /* 27 Dec 2026: a write that carries only part of the document made these two bare reads throw,
+           and a throw inside any statement of the block denies the whole write - so a partial write
+           looked like a broken rule instead of the refusal it is. .get() answers null for a field the
+           write did not carry, and the comparison is then simply false. */
+        && request.resource.data.get('ts', null) == request.time
+        && request.resource.data.get('day', '') is string;
       /* 13 Dec 2026, the owner's rule: a company edits the words on its own ad instead of deleting it
          and posting again. Only these fields move, only from the ad's owner, and the owner, the
          company tie, the status and the dates are not in the list, so they cannot move here. */
@@ -165,7 +176,7 @@ service cloud.firestore {
         );
       allow delete: if (isSelf(resource.data.ownerUid) || isAdmin())
         && notSuspended()
-        && (resource.data.status != 'pending' || pendDecOk());
+        && (resource.data.status != 'pending' || pendDecOk(resource.data.ownerUid));
     }
 
     function okAd(d) {
@@ -203,10 +214,21 @@ service cloud.firestore {
            card it belongs to. That card must be the poster's own and must carry the name on the ad, so
            another account can neither post under a company's name nor attach itself to its card.
            An account with no card posts exactly as before, with no companyUid at all. */
+        /* 28 Dec 2026, his rule, twice and in his own words: the yellow seal is for CVs only. Ads need no
+           seal, job ads included - any company posts what it wants during the trial period, and his
+           approval in the admin gates each post. The seal clause that used to sit here is removed, not
+           neutralised: it was not his rule. A job ad still has to name the poster's own company card, so a
+           person cannot post a job under a company that is not theirs, and it still waits as pending. */
+        && (d.kind == 'machine' || (
+              d.keys().hasAny(['companyUid'])
+           && get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.get('name', '') == d.company
+        ))
         && (!d.keys().hasAny(['companyUid']) || (
               d.companyUid == request.auth.uid
            && exists(/databases/$(database)/documents/companyCards/$(d.companyUid))
-           && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.name == d.company
+           /* 27 Dec 2026: a card with no name field made this read error, which reads in a log as a
+              broken rule rather than as the refusal it is. A missing name is simply not equal. */
+           && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.get('name', '') == d.company
         ))
         /* 13 Dec 2026, the owner's last condition: if the typed name is a company Pharmandi has
            verified, the ad must carry a companyUid of the poster's own. So an ordinary account cannot
@@ -220,8 +242,7 @@ service cloud.firestore {
            cannot derive a slug from a name; what stops that is unchanged - the ad is written pending
            and only an admin publishes it. */
         && (!d.keys().hasAny(['companySlug']) || (
-              exists(/databases/$(database)/documents/companyCards/$(request.auth.uid))
-           && d.companySlug is string && d.companySlug.size() <= 120
+              d.companySlug is string && d.companySlug.size() <= 120
            && d.companySlug == get(/databases/$(database)/documents/companyCards/$(request.auth.uid)).data.get('claimCompany', '')
         ))
         && (d.keys().hasAny(['companySlug'])
@@ -234,17 +255,26 @@ service cloud.firestore {
            An ordinary account, or a company he has not sealed, is refused at the write itself. */
         && (d.kind != 'job' || (
               d.keys().hasAny(['companyUid'])
-           && exists(/databases/$(database)/documents/companyCards/$(d.companyUid))
+           /* one get, not exists() then get(): a missing card errors into a denial, which is the answer
+              we want, and the request already sits near the ten-document-access ceiling. */
            && get(/databases/$(database)/documents/companyCards/$(d.companyUid)).data.listed == true
+           /* 28 Dec 2026: the seal check is gone from the job path as well. His rule, twice: the yellow
+              seal is for CVs only, and ads need no seal of any kind - a job ad is gated by an approved
+              company account and by his approval of the post. This line used to require
+              companies/<slug>.badge == 'yellow', so a company with no badge could not post a job at all.
+              The slug is still required, and the owner binding below still ties the poster to that
+              company: the seal was the only thing that came out. */
+           && d.keys().hasAny(['companySlug'])
            /* 22 Dec 2026, the review's finding: this trusted the existence of companies/{slug}, which
               only says the company is listed - so a company that is merely listed could post a job ad
               against another company's slug. The binding is the owner record, the same one
               ownsCompanyPage() uses: the poster must be the account the admin approved for that company.
               One get(), not exists() plus get(): the rule already sits at the ten-document-access
               ceiling, and a missing owner record errors into a denial, which is the answer we want. */
-           && (d.keys().hasAny(['companySlug'])
-                ? get(/databases/$(database)/documents/companyOwners/$(d.companySlug)).data.get('approvedUid', '') == request.auth.uid
-                : get(/databases/$(database)/documents/companyOwners/$(d.companyKey)).data.get('approvedUid', '') == request.auth.uid)
+           /* the slug is required just above, so the owner is always looked up by it; the old
+              fallback to the lowercased name is gone because the owner document is keyed by slug and
+              that branch could only ever miss. */
+           && get(/databases/$(database)/documents/companyOwners/$(d.companySlug)).data.get('approvedUid', '') == request.auth.uid
         ))
         // PHM-014: the timestamp is the server's, never the client's.
         && d.ts == request.time;
@@ -260,53 +290,68 @@ service cloud.firestore {
         && (!d.keys().hasAny(['cur']) || d.cur in ['USD','EGP'])
         && (!d.keys().hasAny(['images']) || (d.images is list && d.images.size() <= 6));
     }
-    function pendIncOk() {
-      /* PH-24 (12 Dec 2026): this required counters/pendingGlobal to exist before the batch, but the
-         same batch is what creates it. On a database where that counter had never been written - a
-         fresh project, a restored backup, the CI suite's own empty database - the very first ad was
-         refused by the rule whose only job is to count it. The count is now read from the state
-         before the batch, zero when the document does not exist yet, and the cap is unchanged. */
-      let p = /databases/$(database)/documents/counters/pendingGlobal;
-      let before = exists(p) ? get(p).data.get('count', 0) : 0;
-      return getAfter(p).data.get('count', 0) == before + 1
-        && getAfter(p).data.get('count', 0) <= 20;
+    /* 26 Dec 2026, the deep audit's queue finding: the queue is a site-wide counter with a ceiling of 20 and
+       one account's daily allowance was also 20, so a single account could fill the whole queue in an hour and
+       nobody else's ad would reach the board. The daily allowance is now 5 per account and the ceiling 60, so
+       filling the queue takes one account twelve days of posting instead of one afternoon. A per-account
+       ceiling on the queue itself needs a counter per account that the posting batch moves; that is a client
+       change and is not pretended here. */
+    /* 26 Dec 2026, his own spec: the pending cap stops being one number for the whole site and becomes
+       one per company account, 20 pending ads, and the admin can raise it for a single company when it
+       asks. The counter therefore moves from counters/pendingGlobal to adCaps/<uid>, which holds the
+       account's pending count and its own cap; a missing document means no ads yet and the trial cap. */
+    function adCapDoc() {
+      return /databases/$(database)/documents/adCaps/$(request.auth.uid);
     }
-    function pendDecOk() {
-      let p = /databases/$(database)/documents/counters/pendingGlobal;
-      return exists(p)
-        && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) - 1
-        && getAfter(p).data.get('count', 0) >= 0;
-    }
-    // PHM-041 (9 Dec 2026): a pending-counter move must name the ad it belongs to and prove it in
-    // the same batch. +1 only with an ad created here, by this account, still pending. -1 only with
-    // an ad that exists and leaves pending in this batch (approved, rejected or deleted).
-    function pendAdIncOk(adId) {
+    /* the caller's own ad that this batch brings into pending - created here, or republished from
+       something that was not pending: the only thing that may raise an account's pending count. */
+    function ownAdEntersPending(adId) {
       let a = /databases/$(database)/documents/ads/$(adId);
       return adId is string && adId.size() > 0 && adId.size() <= 100
-        && !exists(a)
         && existsAfter(a)
         && getAfter(a).data.ownerUid == request.auth.uid
-        && getAfter(a).data.status == 'pending';
+        && getAfter(a).data.status == 'pending'
+        && !(exists(a) && get(a).data.status == 'pending');
     }
-    /* PH-48 (13 Dec 2026): an edit of a published ad sends it back to pending, and the pending counter
-       has to move with it or his queue count is wrong. pendAdIncOk requires the ad to be new, so a
-       reopen needs its own proof: the same ad, the caller's own, published before and pending after. */
-    function pendAdReopenOk(adId) {
-      let a = /databases/$(database)/documents/ads/$(adId);
-      return adId is string && adId.size() > 0 && adId.size() <= 100
-        && exists(a) && existsAfter(a)
-        && get(a).data.ownerUid == request.auth.uid
-        && get(a).data.status == 'published'
-        && getAfter(a).data.ownerUid == request.auth.uid
-        && getAfter(a).data.status == 'pending';
-    }
-    function pendAdDecOk(adId) {
+    /* the caller's own ad, pending before this batch, and gone after it: the only thing that may
+       lower an account's pending count by itself. */
+    function ownAdLeavesPending(adId) {
       let a = /databases/$(database)/documents/ads/$(adId);
       return adId is string && adId.size() > 0 && adId.size() <= 100
         && exists(a)
+        && get(a).data.ownerUid == request.auth.uid
         && get(a).data.status == 'pending'
-        && (!existsAfter(a) || getAfter(a).data.status != 'pending');
+        && !existsAfter(a);
     }
+    function pendIncOk() {
+      /* 28 Dec 2026: every read of a document this batch may not have written is guarded. A rule that
+         reads a missing document raises an evaluation error instead of returning false, and the caller
+         sees an opaque permission error - the same shape that hid the admin-publish defect for a day.
+         A missing counter now fails the comparison, which is the plain denial it should be. */
+      let p = adCapDoc();
+      let before = exists(p) ? get(p).data.get('pending', 0) : 0;
+      let cap = exists(p) ? get(p).data.get('cap', 20) : 20;
+      return existsAfter(p)
+        && getAfter(p).data.get('pending', -1) == before + 1
+        && getAfter(p).data.get('pending', -1) <= cap
+        && getAfter(p).data.get('cap', 20) == cap;
+    }
+    /* 27 Dec 2026, found by isolating the emulator's "evaluation error" on the admin publish: this read
+       adCapDoc(), which is the CALLER's counter, while the client moves the counter of the ad's OWNER.
+       For an admin publishing someone else's ad those are different documents, so the proof either read
+       a document that does not exist (which errors instead of denying) or proved the wrong counter. It
+       now takes the owner the ad names, which is the document the client writes in the same batch. */
+    function pendDecOk(ownerUid) {
+      let p = /databases/$(database)/documents/adCaps/$(ownerUid);
+      return ownerUid is string && ownerUid.size() > 0
+        && exists(p)
+        && getAfter(p).data.get('pending', 0) == get(p).data.get('pending', 0) - 1
+        && getAfter(p).data.get('pending', 0) >= 0
+        && getAfter(p).data.get('cap', 20) == get(p).data.get('cap', 20);
+    }
+    /* 27 Dec 2026: pendAdIncOk, pendAdReopenOk and pendAdDecOk are gone with the pendingGlobal counter
+       they proved. The pending cap lives on adCaps/<uid> and pendIncOk proves that one; a proof function
+       with no caller is an invitation to revive a path nobody owns. */
     // Per-account daily counters (PHM caps, 8 Dec 2026): the record and its counter are written in
     // one batch, so the cap is enforced on the same atomic write and two parallel creates cannot
     // both pass. Counters live at counters/<prefix>_<uid>_<YYYY-MM-DD>.
@@ -348,8 +393,9 @@ service cloud.firestore {
     function claimDayOk(d) {
       let p = /databases/$(database)/documents/counters/$(('claimDay_' + request.auth.uid));
       let same = exists(p) && get(p).data.get('dayStart', d.dayStart) == d.dayStart;
-      return getAfter(p).data.keys().hasOnly(['count','dayStart'])
-        && getAfter(p).data.dayStart == d.dayStart
+      return existsAfter(p)
+        && getAfter(p).data.keys().hasOnly(['count','dayStart'])
+        && getAfter(p).data.get('dayStart', 0) == d.dayStart
         && counterDayOk(getAfter(p).data)
         && d.dayStart is timestamp
         && d.dayStart.toMillis() % 86400000 == 0
@@ -358,6 +404,35 @@ service cloud.firestore {
         && ((same && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1)
             || (!same && getAfter(p).data.get('count', 0) == 1))
         && getAfter(p).data.get('count', 0) <= 5;
+    }
+    /* 31 Dec 2026: the claim queue's daily cap lived in the page and nowhere else. companyClaims had
+       no counter at all, so a caller that went straight to the API could post claims without limit -
+       one per company, which is up to a thousand - and fill the admin's queue, whose list stops at
+       100. This is the same cap the card path has used since 18 Dec, in the form companyClaims needs:
+       the window comes from the server clock, the counter is raised in the same batch, and a batch
+       that does not raise it is refused. Five a day, per account. */
+    function claimDayCounterOk() {
+      let p = /databases/$(database)/documents/counters/$(('claimDay_' + request.auth.uid));
+      let day = todayUtcStart();
+      /* Every read of a document this batch may not have written is guarded by a ternary, and every
+         method call is guarded by a type test, because the engine evaluates the operands of && and ||
+         rather than stopping at the first false: `exists(p) && get(p)...` reads a missing document and
+         raises, which reaches the caller as an opaque denial. Found the hard way on this path. */
+      let has = exists(p);
+      let prev = has ? get(p).data.get('dayStart', null) : null;
+      let same = has ? (prev is timestamp ? prev.toMillis() == day : false) : false;
+      let before = same ? get(p).data.get('count', 0) : 0;
+      /* When the batch does not write the counter at all, getAfter(p).data raises on the missing
+         document instead of answering. The claim's own data stands in: it carries no dayStart, so the
+         tests below answer false, which is the honest answer and not an error. */
+      let after = existsAfter(p) ? getAfter(p).data : request.resource.data;
+      let afterDay = after.get('dayStart', null);
+      return existsAfter(p)
+        && after.keys().hasOnly(['count','dayStart'])
+        && afterDay is timestamp
+        && (afterDay is timestamp ? afterDay.toMillis() == day : false)
+        && after.get('count', 0) == before + 1
+        && after.get('count', 0) <= 5;
     }
     // PHM-042 (9 Dec 2026): the daily cap used to trust a date string the poster chose, so a
     // future date bought a fresh bucket. The window is now proved against the server clock: the ad
@@ -382,15 +457,16 @@ service cloud.firestore {
     function adDayOk(d) {
       let p = /databases/$(database)/documents/counters/$(('adDay_' + request.auth.uid));
       let same = exists(p) && get(p).data.get('dayStart', d.dayStart) == d.dayStart;
-      return getAfter(p).data.keys().hasOnly(['count','dayStart'])
-        && getAfter(p).data.dayStart == d.dayStart
+      return existsAfter(p)
+        && getAfter(p).data.keys().hasOnly(['count','dayStart'])
+        && getAfter(p).data.get('dayStart', 0) == d.dayStart
         && counterDayOk(getAfter(p).data)
         /* PH-42 (13 Dec 2026): the same alignment guard dayIncOk already carries. dayStart must be a
            real UTC midnight, so a window cannot be shifted by minutes to buy a second allowance. */
         && d.dayStart.toMillis() % 86400000 == 0
         && ((same && getAfter(p).data.get('count', 0) == get(p).data.get('count', 0) + 1)
             || (!same && getAfter(p).data.get('count', 0) == 1))
-        && getAfter(p).data.get('count', 0) <= 20;
+        && getAfter(p).data.get('count', 0) <= 5;
     }
     // PHM-015 (9 Dec 2026): the daily ad cap is per account, not per company text: the counter is
     // keyed on the uid, so renaming the company cannot buy a fresh allowance.
@@ -398,8 +474,11 @@ service cloud.firestore {
     // 60 s after the previous stamp.
     function gapOk(d) {
       let p = /databases/$(database)/documents/counters/$(('lastAd_' + request.auth.uid));
-      return getAfter(p).data.ts == request.time
-        && (!exists(p) || request.time >= get(p).data.ts + duration.value(60, 's'));
+      /* 28 Dec 2026: guarded like pendIncOk and adDayOk - a batch that does not write this stamp is
+         refused with a plain denial, not an evaluation error. */
+      return existsAfter(p)
+        && getAfter(p).data.get('ts', 0) == request.time
+        && (!exists(p) || request.time >= get(p).data.get('ts', 0) + duration.value(60, 's'));
     }
     // PHM-017 (9 Dec 2026): the per-ad counter is keyed by the ad's own id (adCounters/<adId>), so
     // it can only be created alongside that ad, in the same batch, by the account that owns it.
@@ -431,11 +510,7 @@ service cloud.firestore {
       // one document: its own ad count for the current window, nothing else in counters.
       allow read: if isAdmin() || cid == ('adDay_' + request.auth.uid) || cid == ('claimDay_' + request.auth.uid);
       allow create: if verifiedUser() && (
-        (cid == 'pendingGlobal'
-          && request.resource.data.keys().hasOnly(['count','ad'])
-          && request.resource.data.count == 1
-          && pendAdIncOk(request.resource.data.ad))
-        || (ownAdDay(cid)
+        (ownAdDay(cid)
           && request.resource.data.keys().hasOnly(['count','dayStart'])
           && request.resource.data.count == 1
           && counterDayOk(request.resource.data))
@@ -450,18 +525,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['count'])
           && request.resource.data.count == 1));
       allow update: if verifiedUser() && (
-        (cid == 'pendingGlobal'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','ad'])
-          && request.resource.data.keys().hasOnly(['count','ad'])
-          && (getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
-                == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) + 1
-              && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) <= 20
-              && (pendAdIncOk(request.resource.data.ad) || pendAdReopenOk(request.resource.data.ad))
-            || getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0)
-                == get(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) - 1
-              && getAfter(/databases/$(database)/documents/counters/pendingGlobal).data.get('count', 0) >= 0
-              && pendAdDecOk(request.resource.data.ad)))
-        || (ownAdDay(cid)
+        (ownAdDay(cid)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count','dayStart'])
           && request.resource.data.keys().hasOnly(['count','dayStart'])
           && counterDayOk(request.resource.data)
@@ -602,7 +666,14 @@ service cloud.firestore {
       return d.name is string
         && (!('verified' in d) || d.verified is bool)
         && (!('badge' in d) || d.badge in ['blue', 'yellow'])
-        && (!('approvedAt' in d) || d.approvedAt is int);
+        && (!('approvedAt' in d) || d.approvedAt is int)
+        /* 28 Dec 2026, his brief section B: the Gold Seal is one entitlement, and it has to be able to say
+           where it came from. `sealSource` is 'manual' (the owner approved this company during the trial) or
+           'subscription' (the highest paid tier will write it when subscriptions are activated - not now).
+           `sealUntil` is 0 for no expiry, or the epoch second a subscription-derived seal lapses. Both are
+           admin-only, like the badge itself, so a company can never write its own. */
+        && (!('sealSource' in d) || d.sealSource in ['manual', 'subscription'])
+        && (!('sealUntil' in d) || d.sealUntil is int);
     }
     // 16 Dec 2026, layer 1 of real editing. One document per company page, written only by the
     // company that has been approved for that page and by nobody else.
@@ -705,10 +776,10 @@ service cloud.firestore {
     match /companies/{key} {
       allow read: if true;
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'sealSource', 'sealUntil'])
         && okCompanyDoc(request.resource.data);
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'verified', 'badge', 'approvedAt', 'sealSource', 'sealUntil'])
         && okCompanyDoc(request.resource.data);
       allow delete: if isAdmin();
     }
@@ -724,7 +795,18 @@ service cloud.firestore {
          - that is what keeps a sealed company able to download its own CV file after the split. Writes
          stay admin-only, so nothing a company does can move the binding. */
       allow read: if isAdmin() || (signedIn() && resource.data.get('approvedUid', '') == request.auth.uid);
-      allow write: if isAdmin();
+      /* 27 Dec 2026, the review's finding: approving a second claim for the same page silently moved the
+         page - and the right to post its jobs - to the new account, because the write merges over the old
+         row. A binding may be created, may stay as it is, and may be cleared when the card moves to
+         another page; it may not be handed from one account to another in one write. The queue also
+         refuses that approval and says who holds the page, so nobody meets this as a bare refusal. */
+      allow write: if isAdmin()
+        && (resource == null
+            || request.resource == null
+            || !resource.data.keys().hasAny(['approvedUid'])
+            || resource.data.get('approvedUid', '') == ''
+            || resource.data.get('approvedUid', '') == request.resource.data.get('approvedUid', '')
+            || request.resource.data.get('approvedUid', '') == '');
     }
 
     // ---- Subscriptions and CVs (deployed 2026-12-05) ----
@@ -748,6 +830,23 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
         && acctDoc(request.auth.uid).get('verified', false) == true;
     }
+
+    /* 28 Dec 2026, the badge the ad rule reads. The owner's model makes the badge the posting key, and
+       the ad path is already at the document-access ceiling: companies/{slug} would cost two more reads
+       (the card's slug, then the company document) and would start refusing a badged company its own
+       post. accounts/{uid} is the one document the ad path already fetches (notSuspended and myPlan both
+       read it), so the badge is mirrored there and this costs no extra access.
+       The mirror is never the account's own to write: accounts/{uid}.badge is admin-only, exactly like
+       companies/{slug}.badge, and the admin writes both in one commit (pmSetBadge in the page, setBadge,
+       approveClaim and the claim approval in the panel). A badge removed deletes both fields.
+       The CVs and the APIs keep asking companies/{slug}.badge through goldSealed(): yellow and only
+       yellow, and blue in the mirror cannot reach them because nothing on those paths reads it. */
+    function myBadge() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        ? acctDoc(request.auth.uid).get('badge', '') : '';
+    }
+    function canPost() { return isAdmin() || myBadge() in ['blue', 'yellow']; }
 
     // The CV badge (owner decision, 10 Dec 2026): the owner grants it himself on Premium. Basic has
     // no access at all, and during the trial a badged company may open an approved CV while an
@@ -781,23 +880,34 @@ service cloud.firestore {
        twice, so a future tightening of one would have left the other behind. One predicate, and every
        call site keeps its name through the alias below. */
     function verifiedAcct() { return verifiedCompany(); }
+    /* THE GOLD SEAL, in one place. Every protected service asks this question and no other: the page asks it
+       to draw, the Upload Worker asks it before it serves a file, and the rules ask it before they hand over a
+       record. It is the owner's approval of a company page (companyOwners/{slug}.approvedUid, which only an
+       admin writes) plus a yellow badge on the same page, plus a seal that has not lapsed.
+       28 Dec 2026, his brief section B: the seal can come from a manual trial approval (sealSource 'manual',
+       sealUntil 0) or from the highest paid tier once subscriptions exist (sealSource 'subscription' with a
+       sealUntil). Both are written by an admin only - the subscription path is not activated and no code
+       writes it yet - so a company can never grant itself the seal, and the seal never carries admin rights:
+       isAdmin() reads admins/{uid} and is untouched by any of this. */
+    function sealLive() {
+      let c = get(/databases/$(database)/documents/companies/$(myClaimSlug())).data;
+      let until = c.get('sealUntil', 0);
+      return until == 0 || until > request.time.toMillis() / 1000;
+    }
     function goldSealed() {
       return ownsCompanyPage(myClaimSlug())
-        && get(/databases/$(database)/documents/companies/$(myClaimSlug())).data.get('badge', '') == 'yellow';
+        && get(/databases/$(database)/documents/companies/$(myClaimSlug())).data.get('badge', '') == 'yellow'
+        && sealLive();
     }
+    /* 28 Dec 2026, his brief (section E): the approved CV policy follows the Gold Seal and nothing else.
+       The paid-plan and cvGrant path that stood here was the paused subscription model; it is removed, so
+       the rules now make exactly the test the page and the Upload Worker make. Counts taken before the
+       change: 0 accounts on premium, 0 on plus, 0 with cvGrant true - the removed path opened nothing for
+       anyone today, and it cannot be reopened by a company because only an admin can write those fields. */
     function cvAccess() {
       return signedIn()
-        // suspend: a suspended company reads no CVs, whatever seal it carries.
         && notSuspended()
-        && (
-             // the gold seal, on its own
-             goldSealed()
-             // the older path, kept as it was: a verified company on a paid plan or with his grant
-             || (verifiedAcct()
-                 && (acctDoc(request.auth.uid).get('plan', '') == 'premium'
-                     || acctDoc(request.auth.uid).get('plan', '') == 'plus'
-                     || acctDoc(request.auth.uid).get('cvGrant', false) == true))
-           );
+        && goldSealed();
     }
     // 18 Dec 2026: the API records. Read is the owner's rule and nothing softer: signed in, not
     // suspended, and verified by hand. There is no client write path - the records are seeded from the
@@ -862,7 +972,11 @@ service cloud.firestore {
       return d.get('claimCompany', '') == '' && d.get('claimState', '') == '';
     }
     function okClaim(d) {
-      return claimShapeOk(d)
+      /* 26 Dec 2026, security review: a claim row now says on its face that the address behind it was
+         verified, so the admin queue can tell a proved claim from a guessed one. */
+      return (!('claimState' in d) || (d.get('contactVerified', false) == true
+              && d.get('claimCompany', '') is string && d.get('claimCompany', '').size() > 0))
+        && claimShapeOk(d)
         && (!('claimCompany' in d) || !freeMailDomain())
         && (!('claimState' in d) || !freeMailDomain());
     }
@@ -870,6 +984,175 @@ service cloud.firestore {
       let changed = d.get('claimCompany', '') != prev.get('claimCompany', '')
         || d.get('claimState', '') != prev.get('claimState', '');
       return claimShapeOk(d) && (!changed || !freeMailDomain() || claimCleared(d));
+    }
+    /* 26 Dec 2026, his own spec: the per-company pending cap and the request to raise it.
+       adCaps/<uid> is written only inside the same batch as the ad whose counter it moves: the account
+       may move its own pending count, never its own cap, and only the admin may raise the cap. */
+    match /adCaps/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+      /* 28 Dec 2026, the deploy-order constraint found the hard way: the page that is live today writes
+         this document as {pending: 1, ts} with no `ad` field, and the branch rule demanded one - so the
+         branch rules shipped against a cached old page would refuse the first ad of every company. The
+         shape without `ad` is accepted while old clients can still be in use. It cannot be used to reset a
+         counter: this is a create, so the document does not exist yet, and the count can only be 1. When
+         the field is present the old proof still runs. */
+      allow create: if isSelf(uid) && verifiedUser() && notSuspended()
+        && request.resource.data.keys().hasOnly(['pending','ts','ad'])
+        && request.resource.data.pending == 1
+        && (!request.resource.data.keys().hasAny(['ad']) || (
+              request.resource.data.get('ad', '') is string
+           && request.resource.data.get('ad', '').size() > 0
+           && request.resource.data.get('ad', '').size() <= 100
+           && ownAdEntersPending(request.resource.data.get('ad', ''))
+        ));
+      /* 27 Dec 2026, AUD-08: this allowed the account to set its own pending count to anything, so a
+         company could zero the counter and post past its 20-ad cap. A decrement now has to name the
+         caller's own pending ad that leaves pending in the same batch, and the counter must land
+         exactly one below where it was. An increase belongs to the ad create (pendIncOk), and a cap
+         belongs to the admin. */
+      /* Two moves, two proofs, and no free reset in either direction. An increase must be the ad the
+         same batch creates (or republishes) in the caller's own name, and must land exactly one above
+         where the counter was and inside the cap; a decrease must be the caller's own pending ad
+         leaving pending in the same batch, and must land exactly one below. Without the increase branch
+         a company could post once and never again, which is worse than the hole this closes. */
+      allow update: if isSelf(uid) && notSuspended()
+        /* 27 Dec 2026, the access ceiling: the admin's publish batch writes this document and the ad in
+           one commit, and a rule that reads this document twice more pushed the whole batch past
+           Firestore's ten-document-access limit - which arrives as "evaluation error", not as a clean
+           denial, and refused the core moderation action. The old value comes from resource.data, which
+           costs nothing, and only the value this batch lands on needs getAfter. */
+        && request.resource.data.get('cap', 20) == resource.data.get('cap', 20)
+        /* 28 Dec 2026, the same transition as the create above: the live page's increment carries no `ad`
+           field. An increase without it is accepted while old clients can be in use, and it can only hurt
+           the account itself - the pending count is that account's own queue, and a count that is too high
+           refuses its own next post rather than anyone else's. A DECREASE still has to name the caller's own
+           ad that leaves pending in the same batch, with or without the field, because a free decrement is
+           the AUD-08 reset hole. */
+        && (!request.resource.data.keys().hasAny(['ad']) || (
+              request.resource.data.get('ad', '') is string
+           && request.resource.data.get('ad', '').size() > 0
+           && request.resource.data.get('ad', '').size() <= 100
+        ))
+        && ((getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               == resource.data.get('pending', 0) + 1
+             && getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               <= resource.data.get('cap', 20)
+             && (!request.resource.data.keys().hasAny(['ad'])
+                 || ownAdEntersPending(request.resource.data.get('ad', ''))))
+            || (getAfter(/databases/$(database)/documents/adCaps/$(uid)).data.get('pending', 0)
+               == resource.data.get('pending', 0) - 1
+             && request.resource.data.keys().hasAny(['ad'])
+             && ownAdLeavesPending(request.resource.data.get('ad', ''))));
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','cap','ts']);
+      allow delete: if isAdmin();
+    }
+    /* 26 Dec 2026, his own spec: when a company is at its cap and asks for more, the request carries the
+       company name, the account and how many ads it wants, and it lands in the admin page. No email. */
+    match /capRequests/{uid} {
+      allow get: if isSelf(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSelf(uid) && verifiedUser() && notSuspended()
+        && request.resource.data.keys().hasOnly(['company','uid','want','ts','status'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.want is int && request.resource.data.want > 0 && request.resource.data.want <= 1000;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','decidedAt','decidedBy'])
+        && request.resource.data.status in ['approved','rejected'];
+      allow delete: if isAdmin();
+    }
+    /* 27 Dec 2026, his brief: a claim is its own record now, in companyClaims, written by the claimant
+       with a deterministic id (<uid>__<slug>) so a second press or a refresh cannot create a second
+       request. Only the admin moves a status, and only to approved or rejected. Nothing here grants a
+       badge: the badge and the page's owner are written by the admin path, in the same batch as the
+       approval. */
+    match /companyClaims/{cid} {
+      /* 31 Dec 2026: a get on a document that does not exist has no resource.data, and the old form
+         raised an evaluation error instead of answering false. The page's first claim used to die on
+         exactly that (27 Dec note in claimSubmit); the guard makes the answer false, which is the
+         truth, and leaves the create path to decide. */
+      allow get: if isAdmin() || (signedIn() && resource != null && resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && cid == request.auth.uid + '__' + request.resource.data.slug
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.reviewedBy == ''
+        && request.resource.data.reviewNote == ''
+        && request.resource.data.keys().hasOnly(['slug','companyName','uid','googleEmail','workEmail','workEmailDomain','name','role','status','createdAt','updatedAt','reviewedAt','reviewedBy','reviewNote'])
+        && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
+        && request.resource.data.companyName is string && request.resource.data.companyName.size() <= 160
+        && request.resource.data.googleEmail is string && request.resource.data.googleEmail.size() <= 160
+        && request.resource.data.workEmail is string && request.resource.data.workEmail.size() <= 160
+        && request.resource.data.workEmailDomain is string && request.resource.data.workEmailDomain.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.role is string && request.resource.data.role.size() <= 120
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        /* 31 Dec 2026: the cap is the server's, not the page's. */
+        && claimDayCounterOk();
+      /* 31 Dec 2026: an approval may not take a page from somebody else. The panel already refuses
+         this before it writes - claimApprove reads companyOwners first - but the panel is not the
+         control, and a caller that goes straight to the API never sees it. An approval now also
+         requires the owner row it is granting to be free or already this claimant's. */
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt','reviewedBy','reviewNote','updatedAt'])
+        && request.resource.data.status in ['approved','rejected']
+        && (request.resource.data.status == 'rejected'
+            || !exists(/databases/$(database)/documents/companyOwners/$(resource.data.slug))
+            || get(/databases/$(database)/documents/companyOwners/$(resource.data.slug)).data.get('approvedUid', '') in ['', resource.data.uid]);
+      /* 31 Dec 2026, the resubmission a rejected claimant never had. The claim is one document named
+         after the account and the company, so a second submission cannot be a second document: it is
+         this document moving back to pending. Four things make that safe. It is the claimant's own
+         claim - the id is rebuilt from the account and the slug on the record, and neither can change.
+         Only a rejected claim moves this way, so a pending or an approved one is untouched. The fields
+         a fresh claim carries are the only ones that can move, and the three decision fields can only
+         be cleared, never set. And the decision that was taken is copied into companyClaimEvents before
+         it is cleared, so the rejection survives the resubmission instead of being overwritten by it. */
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && cid == resource.data.uid + '__' + resource.data.slug
+        && resource.data.status == 'rejected'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.slug == resource.data.slug
+        && request.resource.data.googleEmail == resource.data.googleEmail
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.reviewedBy == ''
+        && request.resource.data.reviewNote == ''
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt','reviewedAt','reviewedBy','reviewNote','name','role','workEmail','workEmailDomain','companyName'])
+        && request.resource.data.keys().hasOnly(['slug','companyName','uid','googleEmail','workEmail','workEmailDomain','name','role','status','createdAt','updatedAt','reviewedAt','reviewedBy','reviewNote'])
+        && request.resource.data.companyName is string && request.resource.data.companyName.size() <= 160
+        && request.resource.data.workEmail is string && request.resource.data.workEmail.size() <= 160
+        && request.resource.data.workEmailDomain is string && request.resource.data.workEmailDomain.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+        && request.resource.data.role is string && request.resource.data.role.size() <= 120
+        /* 31 Dec 2026: a resubmission is a new place in the admin's queue, so it costs the same unit. */
+        && claimDayCounterOk();
+      allow delete: if isAdmin();
+    }
+    /* 31 Dec 2026: the record of a decision on a claim. The page writes it in the same commit that
+       moves a rejected claim back to pending, and nothing else writes here. It is append-only - no
+       update and no delete - so the rejection a claimant is resubmitting from cannot be erased by the
+       claimant, and the admin reads it beside the claim. The id carries the claim and the moment, so
+       two resubmissions leave two records. */
+    match /companyClaimEvents/{eid} {
+      allow get: if isAdmin() || (signedIn() && resource != null && resource.data.uid == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','slug','status','reviewedAt','reviewedBy','reviewNote','workEmail','name','role','recordedAt'])
+        && request.resource.data.slug is string && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
+        && request.resource.data.status in ['rejected','approved']
+        && request.resource.data.recordedAt == request.time
+        && eid.split('__')[0] == request.auth.uid
+        && eid.split('__')[1] == request.resource.data.slug
+        && get(/databases/$(database)/documents/companyClaims/$(request.auth.uid + '__' + request.resource.data.slug)).data.status == 'rejected';
+      allow update, delete: if false;
     }
     match /companyCards/{uid} {
       // PH-33 (10 Dec 2026): the directory itself is public content, but a card exists from the
@@ -886,15 +1169,21 @@ service cloud.firestore {
       // are still refused for the card's own owner.
       /* 18 Dec 2026, audit SEC-05: a suspended company could still rewrite the public half of its card -
          name, city, website, logo, and its claim - while every other write path already refused it. */
-      allow create: if isSelf(uid) && notSuspended()
-        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
+      /* 26 Dec 2026, the deep audit's finding 15: every other self-serve create in this file asks for a
+         proven email and this one did not, so a throwaway address could put a card in the directory and open
+         a claim on a company. An account that has not clicked the link now gets permission-denied here until
+         it does, and the page has to say so rather than showing a bare error. */
+      allow create: if isSelf(uid) && verifiedUser() && notSuspended()
+        && request.resource.data.keys().hasOnly(['name','country','city','ts','logoUrl','siteUrl','claimCompany','contactEmail','claimState','contactVerified','dayStart'])
         && okCard(request.resource.data)
         && okClaim(request.resource.data)
         && (request.resource.data.get('claimCompany', '') == ''
               ? !('dayStart' in request.resource.data)
               : claimDayOk(request.resource.data));
-      allow update: if isSelf(uid) && notSuspended()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','dayStart'])
+      /* 26 Dec 2026, his brief item 12: writing a company card now needs a proven email on every path,
+         the same condition create already carries, so an unverified account cannot edit a card either. */
+      allow update: if isSelf(uid) && verifiedUser() && notSuspended()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','country','city','logoUrl','siteUrl','claimCompany','contactEmail','claimState','contactVerified','dayStart'])
         && okCard(request.resource.data)
         && okClaimUpdate(request.resource.data, resource.data)
         && ((request.resource.data.get('claimCompany', '') == resource.data.get('claimCompany', '')
@@ -911,6 +1200,34 @@ service cloud.firestore {
         && request.resource.data.listed is bool;
       // 17 Dec 2026: the admin's approval closes the claim. One field, two values, admin only, so an
       // approved company leaves the queue and nothing else about the card can move this way.
+      // 27 Dec 2026: the approval also binds the card to the page it approved. Without that binding a
+      // claimed company could never post a job, because the job rule finds the seal through the slug
+      // the card carries - and nothing in the product wrote that field any more. The two fields move
+      // together and only in this one transition: the claim is approved, and the card learns which page
+      // it now owns. A rejection cannot set it.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimState','claimCompany','listed'])
+        /* listing is part of the same act: the job rule asks for a listed card, so an approval that did
+           not list it left the company sealed and still unable to post. */
+        && request.resource.data.get('listed', true) == true
+        && request.resource.data.claimState == 'approved'
+        && request.resource.data.claimCompany is string
+        && request.resource.data.claimCompany.size() > 0
+        && request.resource.data.claimCompany.size() <= 120
+        /* the slug is used as a path segment in companies/{slug} and companyOwners/{slug}, so it must
+           look like one: a value with a slash or a space makes those reads error instead of failing the
+           check cleanly. */
+        && request.resource.data.claimCompany.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        /* a company may be re-bound to another page it has an approved claim for; the approved-claim
+           check below is the real guard, and "only ever set once" would have needed a console write to
+           correct a mistake. */
+        /* the binding names the page, and the approval that won it must be on record: the claim for this
+           account and this slug exists and is approved. An admin cannot point a card at a company whose
+           claim was never approved. */
+        /* getAfter, not get: the approval writes the claim's own status in this same batch, so get()
+           would still see 'pending' and refuse the card write, taking the whole approval down with it.
+           getAfter sees the document as the batch leaves it, which is the state this rule describes. */
+        && getAfter(/databases/$(database)/documents/companyClaims/$(uid + '__' + request.resource.data.claimCompany)).data.status == 'approved';
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimState'])
         && request.resource.data.claimState in ['approved','rejected'];
@@ -926,6 +1243,17 @@ service cloud.firestore {
         && request.resource.data.verified == false
         && request.resource.data.company is string && request.resource.data.company.size() <= 120
         && request.resource.data.created is int;
+      /* 28 Dec 2026, the badge mirror (see myBadge above the CV block). The admin writes the badge on
+         the account row in the same commit as companies/{slug}.badge. A create here carries the badge
+         and nothing else, so a row made only for a badge is a free, unverified account with a badge and
+         cannot become anything else; a company's own bootstrap above still cannot name the field. */
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['badge'])
+        && request.resource.data.badge in ['blue', 'yellow'];
+      // Removing a badge deletes the field, so an absent badge is the only way back to no badge.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['badge'])
+        && (!('badge' in request.resource.data) || request.resource.data.badge in ['blue', 'yellow']);
       // Owner control (10 Dec 2026): from the admin panel he opens or closes CVs for one company at a
       // time, on any plan. Only this one field can move and only to a boolean, so the control cannot
       // change a plan, a badge, or anything else on the row.

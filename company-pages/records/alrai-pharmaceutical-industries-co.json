@@ -1,7 +1,7 @@
 {
  "slug": "alrai-pharmaceutical-industries-co",
  "name_en": "Alrai Pharmaceutical Industries Co. (L.L.C)",
- "name_ar": "",
+ "name_ar": "شركة مصنع الرأي للصناعات الدوائية",
  "legal_en": "Alrai Pharmaceutical Industries Co. (L.L.C)",
  "legal_ar": "",
  "one_line_en": "Pharmaceutical manufacturer registered with the Gulf Health Council for the Gulf market.",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed in the Gulf Health Council register of registered pharmaceutical manufacturers (August 2026 edition), registration GRC/626/21, with the plant address and the registration expiry date the register prints (Sunday, 01 November, 2026). The register gives no website, so none is claimed.",
+ "batch_notes": "Listed in the Gulf Health Council register of registered pharmaceutical manufacturers (August 2026 edition), registration GRC/626/21, with the plant address and the registration expiry date the register prints (Sunday, 01 November, 2026). The register gives no website, so none is claimed. | 26 Dec 2026 (audit batch 8, UAE/Tunisia/Morocco/Saudi): name_ar set to \"شركة مصنع الرأي للصناعات الدوائية\" from https://alraipharma.com/ar/ — The company's own site: the Arabic home page is titled \"شركة مصنع الرأي للصناعات الدوائية\", the English home page \"Alrai Pharma - Home Page\". Same site, both names.",
  "_tier": "page-worth",
  "_has_contact": true,
  "source_language": "en"

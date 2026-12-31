@@ -163,10 +163,10 @@ async function cvReader(user) {
   // is only the lookup key - the binding is approvedUid on the sealed company, which only the owner
   // writes - and the address has to be verified. Without this branch a company he seals reads the CV
   // record under the rules and then cannot download the file here.
-  if (await goldSealed(user)) return true;
-  if (!fieldBool(f, 'verified')) return false;
-  const plan = fieldStr(f, 'plan');
-  return plan === 'premium' || plan === 'plus' || fieldBool(f, 'cvGrant');
+  /* 28 Dec 2026, his brief (section E): the Gold Seal is the only CV entitlement. The plan and cvGrant
+     branches that stood here are the paused subscription model and are gone, so this answers exactly what
+     cvAccess() in the rules answers. */
+  return await goldSealed(user);
 }
 
 // The sealed company for this account, if the owner put its gold badge there and approved this uid.
@@ -191,6 +191,11 @@ async function goldSealed(user) {
     if (!co.ok) return false;
     const cf = (await co.json().catch(() => ({}))).fields;
     if (fieldStr(cf, 'badge') !== 'yellow') return false;
+    /* 28 Dec 2026, his brief section B: the same entitlement test the rules make, including the lapse. A
+       subscription-derived seal carries sealUntil (epoch seconds) and stops opening anything when it passes;
+       a manual trial seal carries 0 and never lapses. Both fields are admin-only in the rules. */
+    const until = Number((cf && cf.sealUntil && cf.sealUntil.integerValue) || 0);
+    if (until && until * 1000 <= Date.now()) return false;
     const ow = await fetch(base + 'companyOwners/' + encodeURIComponent(slug), { headers: h });
     if (!ow.ok) return false;
     const of = (await ow.json().catch(() => ({}))).fields;

@@ -1,0 +1,73 @@
+{
+ "slug": "salius-pharma-pvt-ltd",
+ "name_en": "Salius Pharma Pvt Ltd",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Active pharmaceutical ingredients (APIs)",
+ "sector_ar": "المواد الفعالة (APIs)",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Active ingredients listed",
+   "label_ar": "مواد فعالة مدرجة",
+   "value": "2"
+  },
+  {
+   "label_en": "Register checked",
+   "label_ar": "تاريخ فحص السجل",
+   "value": "2026-12-03"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "Active ingredients: Diclofenac and Ibuprofen",
+ "products_text_ar": "مواد فعالة: ديكلوفيناك، إيبوبروفين",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Pharmaoffer directory: ibuprofen",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/nsaids/ibuprofen"
+  },
+  {
+   "label_en": "Pharmaoffer directory: diclofenac-sodium",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/.../diclofenac-sodium"
+  }
+ ],
+ "roles": [
+  "API supplier",
+  "distributor / service provider"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the API supplier register the APIs section is served from (data/suppliers.json): 2 material rows, register checked 3 December 2026. Every material, CEP and DMF number is copied from that register, which sources each row to the EDQM CEP register, the FDA DMF list, Pharmatek and Pharmaoffer. The register holds no website, email, phone or city for this company, so those fields are left empty rather than guessed. The name is kept as the register prints it. Role: the register marks it as a distributor for at least one material.",
+ "_tier": "thin-needs-fill",
+ "_has_contact": false
+}

@@ -1,0 +1,17 @@
+{
+  "release": {
+    "name": "projects/pharmandi/releases/cloud.firestore",
+    "rulesetName": "projects/pharmandi/rulesets/f66041d5-4ba9-4f7b-a1a9-79a5eca3f561",
+    "createTime": "2026-12-02T07:43:11.379166Z",
+    "updateTime": "2026-12-26T22:20:17.957152Z"
+  },
+  "ruleset": {
+    "name": "projects/pharmandi/rulesets/f66041d5-4ba9-4f7b-a1a9-79a5eca3f561",
+    "createTime": "2026-12-26T22:20:17.352431Z",
+    "metadata": {
+      "services": [
+        "cloud.firestore"
+      ]
+    }
+  }
+}

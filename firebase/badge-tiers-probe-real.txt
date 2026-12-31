@@ -1,0 +1,66 @@
+
+== no badge ==
+1. no badge: post a marketplace ad | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L142:24 for 'create' @ L142, false for 'create' @ L1357, evaluation error at L145:24 for 'update' @ L145, evaluation error at L152:24 for 'update' @ L152, evaluation error at L169:24 for 'update' @ L169, false for 'update' @ L1357, false for 'create' @ L971, false for 'create' @ L1357, evaluation error at L990:24 for 'update' @ L990, evaluation
+   -> FAIL
+2. no badge: post a job ad | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L142:24 for 'create' @ L142, false for 'create' @ L1357, evaluation error at L145:24 for 'update' @ L145, evaluation error at L152:24 for 'update' @ L152, evaluation error at L169:24 for 'update' @ L169, false for 'update' @ L1357, false for 'create' @ L971, false for 'create' @ L1357, evaluation error at L990:24 for 'update' @ L990, evaluation
+   -> FAIL
+3. no badge, company owner, listed card: post a job ad | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L142:24 for 'create' @ L142, false for 'create' @ L1357, evaluation error at L145:24 for 'update' @ L145, evaluation error at L152:24 for 'update' @ L152, evaluation error at L169:24 for 'update' @ L169, false for 'update' @ L1357, false for 'create' @ L971, false for 'create' @ L1357, evaluation error at L990:24 for 'update' @ L990, evaluation
+   -> FAIL
+4. no badge, company owner, listed card: post a marketplace ad | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L142:24 for 'create' @ L142, false for 'create' @ L1357, evaluation error at L145:24 for 'update' @ L145, evaluation error at L152:24 for 'update' @ L152, evaluation error at L169:24 for 'update' @ L169, false for 'update' @ L1357, false for 'create' @ L971, false for 'create' @ L1357, evaluation error at L990:24 for 'update' @ L990, evaluation
+   -> FAIL
+
+== blue ==
+5. blue: post a marketplace ad | allowed
+   -> PASS
+6. blue: post a job ad | allowed
+   -> PASS
+7. blue: read an approved CV | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L1230:22 for 'get' @ L1230, false for 'get' @ L1357, false for 'get' @ L1230, false for 'get' @ L1357","status":"PERMISSION_DENIED"}}
+   -> FAIL
+8. blue: read an API record | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L895:22 for 'get' @ L895, false for 'get' @ L1357, false for 'get' @ L895, false for 'get' @ L1357","status":"PERMISSION_DENIED"}}
+   -> FAIL
+9. blue: post under a company it does not own (beta is yellow's) | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L142:24 for 'create' @ L142, false for 'create' @ L1357, evaluation error at L145:24 for 'update' @ L145, evaluation error at L152:24 for 'update' @ L152, evaluation error at L169:24 for 'update' @ L169, false for 'update' @ L1357, false for 'create' @ L971, false for 'create' @ L1357, evaluation error at L990:24 for 'update' @ L990, evaluation
+   -> FAIL
+
+== yellow ==
+10. yellow: post a marketplace ad | allowed
+   -> PASS
+11. yellow: post a job ad | allowed
+   -> PASS
+12. yellow: read an approved CV | allowed
+   -> PASS
+13. yellow: read an API record | allowed
+   -> PASS
+
+== admin ==
+14. admin: post a job ad for its own company | allowed
+   -> PASS
+15. admin: post a marketplace ad | allowed
+   -> PASS
+16. admin: read an approved CV | allowed
+   -> PASS
+17. admin: read an API record | allowed
+   -> PASS
+
+== the mirror ==
+18. admin: set the badge on the company and the account in one commit | allowed
+   -> PASS
+    companies/gamma: 200 badge=true | accounts/uidG: 200 badge=true
+   -> PASS
+19. an account cannot write its own badge | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nfalse for 'create' @ L1149, evaluation error at L1159:24 for 'create' @ L1159, false for 'create' @ L1198, false for 'create' @ L1357, evaluation error at L1163:24 for 'update' @ L1163, evaluation error at L1169:24 for 'update' @ L1169, evaluation error at L1180:24 for 'update' @ L1180, evaluation error at L1188:24 for 'update' @ L1188, evaluation error at L1195:2
+   -> FAIL
+20. the old removal shape (badge written as an empty string) is refused | clean denial 403
+   -> PASS
+21. admin: remove the badge on both documents in one commit | allowed
+   -> PASS
+22. that account, after its badge was removed: post a marketplace ad | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L142:24 for 'create' @ L142, false for 'create' @ L1357, evaluation error at L145:24 for 'update' @ L145, evaluation error at L152:24 for 'update' @ L152, evaluation error at L169:24 for 'update' @ L169, false for 'update' @ L1357, false for 'create' @ L971, false for 'create' @ L1357, evaluation error at L990:24 for 'update' @ L990, evaluation
+   -> FAIL
+23. that account, after its badge was removed: read an approved CV | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L1230:22 for 'get' @ L1230, false for 'get' @ L1357, false for 'get' @ L1230, false for 'get' @ L1357","status":"PERMISSION_DENIED"}}
+   -> FAIL
+
+== drift: a badge written on the company document only ==
+24. company document sealed by hand, account row not: post a marketplace ad | DENIED BY EVALUATION ERROR: {"error":{"code":403,"message":"\nevaluation error at L142:24 for 'create' @ L142, false for 'create' @ L1357, evaluation error at L145:24 for 'update' @ L145, evaluation error at L152:24 for 'update' @ L152, evaluation error at L169:24 for 'update' @ L169, false for 'update' @ L1357, false for 'create' @ L971, false for 'create' @ L1357, evaluation error at L990:24 for 'update' @ L990, evaluation
+   -> FAIL
+25. company document sealed by hand: read an approved CV (the CV rule reads the company document) | allowed
+   -> PASS
+
+15/26 raw cases as expected

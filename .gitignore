@@ -2,3 +2,4 @@ node_modules
 dist
 firebase/firestore-debug.log
 firebase/*-debug.log
+.build-copy-manifest.json

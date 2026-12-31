@@ -1,0 +1,80 @@
+{
+ "slug": "erweka",
+ "name_en": "ERWEKA",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Tablet testing equipment for the pharmaceutical industry. More than 65 years of experience and solutions for life science companies.",
+ "one_line_ar": "أجهزة اختبار الأقراص لصناعة الأدوية، بخبرة تتجاوز 65 عامًا وحلول لشركات علوم الحياة.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Germany",
+ "country_ar": "ألمانيا",
+ "country_code": "DE",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical tablet testing instruments",
+ "sector_ar": "أجهزة اختبار الأقراص الدوائية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Models on Pharmandi",
+   "label_ar": "موديلات على فارماندي",
+   "value": "2"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "TBH II Hardness Tester (Manual 5-parameter hardness tester); TAR II Friability Tester (USP / EP / JP friability testing)",
+ "products_text_ar": "TBH II Hardness Tester (Manual 5-parameter hardness tester)؛ TAR II Friability Tester (USP / EP / JP friability testing)",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.erweka.com",
+  "domain_hint": "erweka.com",
+  "phone": [],
+  "email": [
+   "info@erweka.com"
+  ],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website",
+   "label_ar": "الموقع الرسمي",
+   "url": "https://www.erweka.com/"
+  },
+  {
+   "label_en": "Product page: TBH II Hardness Tester",
+   "label_ar": "",
+   "url": "https://www.erweka.com/products/physical-testers/tablet-hardness-testers/tbh-ii/"
+  },
+  {
+   "label_en": "Product page: TAR II Friability Tester",
+   "label_ar": "",
+   "url": "https://www.erweka.com/products/physical-testers/friability-tester/tar-ii/"
+  },
+  {
+   "label_en": "Company description: its own site",
+   "label_ar": "وصف الشركة: موقعها الرسمي",
+   "url": "https://www.erweka.com/"
+  }
+ ],
+ "roles": [
+  "equipment brand",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the Quality section of the site: the brand name, country and website are that section's own entry, and the models are the ones it lists. The description is the company's own wording on its website (read 26 Dec 2026). Contact details are printed on the company's own site.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

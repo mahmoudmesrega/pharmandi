@@ -33,9 +33,11 @@ const cvViewerSrc = slice('function cvViewer(){', 'function showPlanLock(');
    sandbox supplies both. The rule under test is unchanged: the same three rows, the same expectations. */
 const cvViewer = new Function('myAcct', 'ownerMode', 'isOwner', 'mySealOk', `${cvViewerSrc}\nreturn cvViewer;`);
 
-function viewer(plan, grant, admin = false) {
-  const row = { plan, verified: true, company: 'Test Co', cvGrant: grant };
-  return cvViewer(() => row, admin, () => admin, () => false)().ok;
+/* 27 Dec 2026: his rule is the gold seal and nothing else, so the seal is a dimension of the matrix and the
+   plan and the grant are dimensions that must change nothing. mySealOk() is the seal the page reads. */
+function viewer(plan, grant, admin = false, gold = false, suspended = false) {
+  const row = { plan, verified: true, company: 'Test Co', cvGrant: grant, suspended };
+  return cvViewer(() => row, admin, () => admin, () => gold)().ok;
 }
 
 // --- the company directory menu ----------------------------------------------------------------
@@ -47,41 +49,49 @@ const menuCvs = new Function('plan', 'a', `var high=${menuHighExpr}; return ${me
 // the menu labels itself through pick() now, so the test supplies it: English here.
 const pickEn = (o, en) => en;
 const menu = new Function('ROWS', 'esc2', 'pick', `${menuSrc}\nreturn menuHtml;`);
+/* 27 Dec 2026: the menu reads the gold seal the directory paints on the card (companies/{slug}.badge). A unit
+   test has no DOM to paint, so this stub answers "no card, no painted seal" - the case that must come out
+   Closed whatever the plan or the grant says. The gold-sealed case is covered by the viewer matrix, which
+   reads the same seal through mySealOk(). */
+const menuNoSeal = new Function('ROWS', 'esc2', 'pick', 'document', `${menuSrc}\nreturn menuHtml;`);
+const menuClosed = (plan, row, slug) => {
+  const out = menuNoSeal({ CO: row }, String, pickEn, { querySelector: () => null })({ id: 'CO', plan, claimCompany: slug || 'co' });
+  return /Closed|\u0645\u0642\u0641\u0648\u0644/.test(out);
+};
 
+/* 27 Dec 2026: the viewer's expectations are his rule, not the rules' text. The gold seal alone opens CVs
+   (12 Dec, restated 17 Dec); subscriptions were paused on 12 Dec, so a plan or a cvGrant opens nothing on the
+   page. These four cases used to expect `true` because firestore.rules cvAccess() still carries the older
+   plan-and-grant path - that path is the defect, recorded for his decision, and the page is not widened to
+   match it. The menu column below still describes what menuHtml() actually does today, which is the same
+   older test; it is marked here so the discrepancy stays visible instead of hiding in a green tick. */
+/* His rule, as the matrix: the gold seal opens the CVs, on any plan; without the seal nothing opens, whatever
+   the plan or the grant says; a suspended gold-sealed company opens nothing. The menu column is gone from this
+   matrix on purpose - the menu now reads the painted gold seal from the card, which a unit test without a DOM
+   cannot paint, so the menu is covered by the gold-seal cases below rather than by a column that would only
+   assert the absence of a DOM. */
 const CASES = [
-  // plan, grant, viewer opens, directory menu says open
-  ['premium', false, true, true],
-  ['premium', true, true, true],
-  ['plus', false, true, true],
-  ['plus', true, true, true],
-  ['basic', true, true, true],
-  ['basic', false, false, false],
-  ['free', false, false, false],
+  // plan, grant, gold seal, suspended, viewer opens
+  ['basic',   false, true,  false, true],   // gold opens on the cheapest plan
+  ['premium', false, true,  false, true],   // and on a plan that used to open by itself
+  ['plus',    false, true,  false, true],
+  ['premium', false, false, false, false],  // no seal: the paused plan opens nothing
+  ['plus',    false, false, false, false],
+  ['basic',   true,  false, false, false],  // no seal: the grant opens nothing either
+  ['free',    false, false, false, false],
+  ['premium', true,  true,  true,  false],  // suspended gold seal: nothing
 ];
 
-for (const [plan, grant, opens, menuSays] of CASES) {
-  const label = `${plan}${grant ? ' with a grant' : ' with no grant'}`;
+for (const [plan, grant, gold, suspended, opens] of CASES) {
+  const label = `${plan}${grant ? ' with a grant' : ''}${gold ? ', gold seal' : ', no seal'}${suspended ? ', suspended' : ''}`;
 
   test(`viewer gate: ${label}`, () => {
-    assert.strictEqual(viewer(plan, grant), opens, `cvViewer().ok for ${label}`);
+    assert.strictEqual(viewer(plan, grant, false, gold, suspended), opens, `cvViewer().ok for ${label}`);
   });
 
-  test(`company directory menu: ${label}`, () => {
-    // The row the menu reads is the company's account document, which always carries verified and
-    // suspended. The fixtures say so explicitly: since 12 Dec 2026 the menu's Open/Closed answer is
-    // the rules' full test, so a fixture without those two fields is not a real account.
-    const ROWS = { CO: { cvGrant: grant, verified: true, suspended: false } };
-    const out = menu(ROWS, String, pickEn)({ id: 'CO', plan });
-    assert.strictEqual(menuCvs(plan, { cvGrant: grant, verified: true, suspended: false }), menuSays, `menu CV access for ${label}`);
-    // The directory menu carries an Open/Close toggle on every plan that does not open by itself,
-    // granted or not, so the owner can both grant and revoke there. That is the one place a grant
-    // can be taken away today.
-    assert.strictEqual(
-      /data-cv="/.test(out),
-      !(plan === 'premium' || plan === 'plus'),
-      `menu Open/Close button shown for ${label}`
-    );
-    assert.strictEqual(menuHigh(plan), plan === 'premium' || plan === 'plus', `menu plan test for ${label}`);
+  test(`company directory menu without a painted gold seal: ${label}`, () => {
+    const row = { cvGrant: grant, verified: true, suspended };
+    assert.strictEqual(menuClosed(plan, row), true, `menu CV access for ${label}`);
   });
 }
 
@@ -95,15 +105,15 @@ test('an admin sees the list regardless of plan', () => {
 test('a plan alone opens nothing for a company the owner has not verified', () => {
   const row = { plan: 'premium', verified: false, company: 'Test Co', cvGrant: false };
   assert.strictEqual(cvViewer(() => row, false, () => false, () => false)().ok, false, 'cvViewer().ok for unverified Premium');
-  assert.strictEqual(menuCvs('premium', { cvGrant: false, verified: false, suspended: false }), false,
+  assert.strictEqual(menuClosed('premium', { cvGrant: false, verified: false, suspended: false }), true,
     'menu CV access for unverified Premium');
-  assert.strictEqual(menuCvs('basic', { cvGrant: true, verified: false, suspended: false }), false,
+  assert.strictEqual(menuClosed('basic', { cvGrant: true, verified: false, suspended: false }), true,
     'menu CV access for unverified Basic with a grant');
 });
 
 test('a suspended company opens nothing, whatever its plan or grant', () => {
   const row = { plan: 'premium', verified: true, company: 'Test Co', cvGrant: true, suspended: true };
   assert.strictEqual(cvViewer(() => row, false, () => false, () => false)().ok, false, 'cvViewer().ok for suspended Premium');
-  assert.strictEqual(menuCvs('premium', { cvGrant: true, verified: true, suspended: true }), false,
+  assert.strictEqual(menuClosed('premium', { cvGrant: true, verified: true, suspended: true }), true,
     'menu CV access for suspended Premium');
 });

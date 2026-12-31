@@ -1,0 +1,42 @@
+{
+  "liveVsHead": {
+    "nameA": "live",
+    "nameB": "head",
+    "onlyA": [],
+    "onlyB": [],
+    "changed": [
+      {
+        "match": "/companyOwners/",
+        "removed": [
+          "write :: isAdmin();"
+        ],
+        "added": [
+          "write :: isAdmin()"
+        ]
+      }
+    ]
+  },
+  "liveVsMain": {
+    "nameA": "live",
+    "nameB": "main",
+    "onlyA": [
+      "/adCaps/",
+      "/capRequests/",
+      "/companyClaims/"
+    ],
+    "onlyB": [],
+    "changed": [
+      {
+        "match": "/companyCards/",
+        "removed": [
+          "create :: isSelf(uid) && verifiedUser() && notSuspended()",
+          "update :: isSelf(uid) && verifiedUser() && notSuspended()"
+        ],
+        "added": [
+          "create :: isSelf(uid) && notSuspended()",
+          "update :: isSelf(uid) && notSuspended()"
+        ]
+      }
+    ]
+  }
+}
