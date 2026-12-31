@@ -43,10 +43,13 @@ try {
   /* 31 Dec 2026: the list of excluded strings came from an audit artefact under /downloads, which is
      scratch and does not survive. A test that cannot run says so out loud and exits 0 rather than
      crashing, and the message names the switch that makes it run. */
-  const MAPPING = process.env.PM_MAPPING || '/downloads/mapping-62e55483.json';
+  /* 31 Dec 2026: this read /downloads/mapping-62e55483.json, a file that exists on one machine. The
+     fixture is committed at tests/fixtures/ and resolved next to this script, so the test runs
+     everywhere; PM_MAPPING still overrides it for a fresher export. */
+  const MAPPING = process.env.PM_MAPPING || new URL('../tests/fixtures/mapping-62e55483.json', import.meta.url).pathname;
   if (!existsSync(MAPPING)) {
-    console.log('SKIP  subscriptions-hidden: the excluded-strings mapping is not on this machine (' + MAPPING + ').');
-    console.log('SKIP  regenerate it or pass PM_MAPPING=<path>; this test did not run and proves nothing.');
+    console.log('SKIP  subscriptions-hidden: the excluded-strings fixture is missing from the repo (' + MAPPING + ').');
+    console.log('SKIP  restore tests/fixtures/mapping-62e55483.json or pass PM_MAPPING=<path>; this test did not run and proves nothing.');
     process.exit(0);
   }
   const rows = JSON.parse(readFileSync(MAPPING, 'utf8'))

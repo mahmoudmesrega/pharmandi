@@ -1,0 +1,3161 @@
+[
+ {
+  "key": "ap_thanks_p_be",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your CV file is stored privately with your application. It has not been sent to the company yet.",
+  "original": "ملف سيرتك الذاتية بيتحفظ بخصوصية مع تقديمك. لم يُرسل للشركة بعد.",
+  "new": "تُحفظ سيرتك الذاتية بسرية مع طلب تقديمك. لم يُرسل الطلب إلى الشركة بعد.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "nav_market",
+  "location": "dictionary I18N.ar",
+  "english_context": "Marketplace",
+  "original": "الماركت بليس",
+  "new": "السوق",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "approvals_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Companies post their own job and machine ads. Every ad is reviewed by the site admin before it appears in the public listings, whoever posts it and whatever company name it carries — and the admin can remove any ad at any time.",
+  "original": "الشركات تنشر إعلاناتها بنفسها: وظائف وماكينات. كل إعلان يراجعه الأدمن قبل ما يظهر في القوائم العامة، مهما كان اللي نشره أو اسم الشركة — والأدمن يقدر يشيل أي إعلان في أي وقت.",
+  "new": "تنشر الشركات إعلاناتها بنفسها، وظائف وماكينات. يراجع الأدمن كل إعلان قبل ظهوره في القوائم العامة، أياً كان ناشره أو اسم الشركة، وللأدمن حذف أي إعلان في أي وقت.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "flow1_t",
+  "location": "dictionary I18N.ar",
+  "english_context": "Company submits",
+  "original": "الشركة تبعت الإعلان",
+  "new": "الشركة ترسل الإعلان",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "flow1_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "A job (e.g. needs technicians) or a machine for the Marketplace — used, price in USD.",
+  "original": "وظيفة (مثلاً محتاجة فنيين) أو ماكينة مستعملة للماركت بليس، والسعر بالدولار.",
+  "new": "وظيفة (مثلاً: تحتاج الشركة إلى فنيين) أو ماكينة مستعملة تُعرض في السوق، والسعر بالدولار.",
+  "category": "defect / terminology",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "flow2_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Status: Pending approval. It stays hidden from the public until the admin checks the company is real and approves it.",
+  "original": "الحالة: بانتظار الموافقة. الإعلان يفضل مخفي عن الجمهور لحد ما الأدمن يتأكد إن الشركة حقيقية ويوافق.",
+  "new": "الحالة: بانتظار الموافقة. يبقى الإعلان مخفياً عن الجمهور إلى أن يتأكد الأدمن من أن الشركة حقيقية ويوافق عليه.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "demo_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them.",
+  "original": "نموذج تجريبي فقط: الإعلانات اللي تبعتها هنا محفوظة في جلسة الصفحة دي بس ومش بتتسجل بشكل دائم. تحديث الصفحة يمسحها.",
+  "new": "نموذج تجريبي فقط: الإعلانات التي ترسلها هنا تُحفظ في جلسة هذه الصفحة فقط ولا تُسجَّل بشكل دائم. تحديث الصفحة يمسحها.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "demo_note2",
+  "location": "dictionary I18N.ar",
+  "english_context": "Every listing is checked by the admin before it appears in the public listings.",
+  "original": "تجريبي فقط — مش بيتحفظ بشكل دائم. أول إعلان من شركة جديدة يحتاج موافقة الأدمن.",
+  "new": "للتجربة فقط، ولا يُحفظ بشكل دائم. يحتاج أول إعلان من شركة جديدة إلى موافقة الأدمن.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "pending_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Admin view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.",
+  "original": "عرض الأدمن — الإعلانات دي لسه مش ظاهرة في الوظائف ولا الماركت بليس. وافق عشان تنشر وتوثّق الشركة، أو ارفض عشان تتلغي.",
+  "new": "عرض الأدمن: هذه الإعلانات غير ظاهرة بعد في الوظائف ولا في السوق. وافق لنشرها وتوثيق الشركة، أو ارفض لإلغائها.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "published_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Published ads — admin can remove anytime",
+  "original": "الإعلانات المنشورة — الأدمن يقدر يشيل أي إعلان",
+  "new": "الإعلانات المنشورة: يمكن للأدمن حذف أي إعلان",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "published_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.",
+  "original": "كل إعلان وظيفة أو ماكينة شغال دلوقتي. الشيل من هنا يخفيه من لوحة الوظائف / الماركت بليس على طول في التجربة دي.",
+  "new": "كل إعلان وظيفة أو ماكينة منشور حالياً. الحذف من هنا يخفيه فوراً من لوحة الوظائف أو السوق في هذه التجربة.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "remove_ad",
+  "location": "dictionary I18N.ar",
+  "english_context": "Remove ad",
+  "original": "شيل الإعلان",
+  "new": "حذف الإعلان",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "no_pending",
+  "location": "dictionary I18N.ar",
+  "english_context": "No ads waiting for approval right now.",
+  "original": "مفيش إعلانات مستنية موافقة دلوقتي.",
+  "new": "لا توجد إعلانات بانتظار الموافقة حالياً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "no_published",
+  "location": "dictionary I18N.ar",
+  "english_context": "No published ads to manage.",
+  "original": "مفيش إعلانات منشورة للإدارة.",
+  "new": "لا توجد إعلانات منشورة للإدارة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "postad_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "For companies only. Jobs go to Pharmandi’s own board. Machines go to the Marketplace (machines only, price in USD).",
+  "original": "للشركات فقط. الوظائف تروح لوحة وظائف فارماندي نفسها. والماكينات تروح الماركت بليس (مكن بس، السعر بالدولار).",
+  "new": "للشركات فقط. تذهب الوظائف إلى لوحة وظائف فارماندي نفسها، وتذهب الماكينات إلى السوق (الماكينات فقط، والسعر بالدولار).",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "ad_type_machine",
+  "location": "dictionary I18N.ar",
+  "english_context": "Marketplace — machine",
+  "original": "ماركت بليس — ماكينة",
+  "new": "السوق: ماكينة",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "ad_submit",
+  "location": "dictionary I18N.ar",
+  "english_context": "Submit ad",
+  "original": "ابعت الإعلان",
+  "new": "أرسل الإعلان",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "postad_hint",
+  "location": "dictionary I18N.ar",
+  "english_context": "Tip for this demo: try a new company name to see “Pending approval”, then approve it in Approvals — post again with the same company name and it will publish instantly as Verified.",
+  "original": "جرّب في التجربة دي: اكتب اسم شركة جديدة عشان تشوف «بانتظار الموافقة»، وبعدين وافق عليها من قسم الموافقات تحت — وانشر تاني بنفس اسم الشركة وهتلاقيه نزل على طول كشركة موثقة.",
+  "new": "للتجربة: اكتب اسم شركة جديدة لتشاهد حالة «بانتظار الموافقة»، ثم وافق عليها من قسم الموافقات أدناه، وانشر إعلاناً آخر باسم الشركة نفسها لتجده منشوراً فوراً كشركة موثقة.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "pending_msg",
+  "location": "dictionary I18N.ar",
+  "english_context": "Pending approval — thank you. Every ad is reviewed by the site admin before it appears. Yours is NOT public yet. Once it is approved, it appears in the public listings, and you can follow it in My ads.",
+  "original": "بانتظار الموافقة — شكراً لك. أول إعلان من الشركة دي مستني الأدمن يوثّق الشركة. الإعلان لسه مش ظاهر للجمهور. بعد الموافقة بيظهر في القوائم العامة، وتقدر تتابعه من إعلاناتي.",
+  "new": "بانتظار الموافقة. شكراً لك. ينتظر أول إعلان من هذه الشركة توثيق الأدمن للشركة، وهو غير ظاهر للجمهور بعد. بعد الموافقة يظهر في القوائم العامة، ويمكنك متابعته من «إعلاناتي».",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "published_msg",
+  "location": "dictionary I18N.ar",
+  "english_context": "Published instantly — your company is Verified, so this ad is now live in public listings.",
+  "original": "نزل على طول — شركتك موثقة، فالإعلان ده بقى ظاهر دلوقتي في القوائم العامة.",
+  "new": "نُشر فوراً. شركتك موثقة، لذلك أصبح هذا الإعلان ظاهراً الآن في القوائم العامة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "hero_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.",
+  "original": "الماركت بليس أولاً: ماكينات الإنتاج المستعملة، والأسعار بالدولار — بالإضافة لأجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.",
+  "new": "السوق أولاً: ماكينات الإنتاج المستعملة بأسعار بالدولار أو الجنيه المصري، إضافةً إلى أجهزة المعامل وقطع الغيار والمواد الفعالة والشركات والوظائف.",
+  "category": "dialect to formal",
+  "note": "Currency: see rulings (USD or EGP)."
+ },
+ {
+  "key": "feat_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Hand-picked used machines from the Marketplace, listed directly by factories. Every card shows condition and country.",
+  "original": "مختارات من الماكينات المستعملة في الماركت بليس، معروضة مباشرة من المصانع. كل كارت فيه الحالة والدولة.",
+  "new": "مختارات من الماكينات المستعملة في السوق، تعرضها المصانع مباشرة. تعرض كل بطاقة الحالة والدولة.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "tile_supplies",
+  "location": "dictionary I18N.ar",
+  "english_context": "Wipes, bags & filters",
+  "original": "وايبس وأكياس وفلاتر",
+  "new": "مناديل تنظيف وأكياس ومرشحات",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "tile_companies",
+  "location": "dictionary I18N.ar",
+  "english_context": "Browse & learn everything about each company",
+  "original": "تصفح واعرف كل حاجة عن كل شركة",
+  "new": "تصفح الشركات وتعرّف على كل شركة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "tile_apis",
+  "location": "dictionary I18N.ar",
+  "english_context": "Supplier directory — request a quote",
+  "original": "دليل مورّدين — اطلب عرض سعر",
+  "new": "دليل الشركات المصنّعة والموزّعة، واطلب عرض سعر",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "mkt_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Marketplace: machines & spare parts",
+  "original": "الماركت بليس: ماكينات وقطع غيار",
+  "new": "السوق: ماكينات وقطع غيار",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "mkt_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Machines and spare parts, listed directly by factories and companies. Prices are shown only when a seller publishes one; otherwise ask for a quote.",
+  "original": "ماكينات وقطع غيار، معروضة مباشرة من المصانع والشركات. السعر بيظهر بس لما البائع ينشره، غير كده اطلب عرض سعر.",
+  "new": "ماكينات وقطع غيار تعرضها المصانع والشركات مباشرة. لا يظهر السعر إلا إذا نشره البائع، وإلا فاطلب عرض سعر.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "mkt_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "<b>One home for machines and parts:</b> machines and spare parts live here in the Marketplace, with photos, condition and location, so buyers find price and condition fast. Listings marked Example are placeholders, not real items for sale.",
+  "original": "<b>مكان واحد للماكينات وقطع الغيار:</b> الماكينات وقطع الغيار موجودة هنا في الماركت بليس، بصور وحالة ومكان، عشان اللي بيشتري يلاقي السعر والحالة بسرعة. الإعلانات اللي مكتوب عليها مثال مجرد نماذج مش حاجات للبيع فعلاً.",
+  "new": "<b>مكان واحد للماكينات وقطع الغيار:</b> تجد الماكينات وقطع الغيار هنا في السوق، مع الصور والحالة والموقع، ليصل المشتري إلى السعر والحالة بسرعة. الإعلانات المكتوب عليها «مثال» نماذج توضيحية وليست سلعاً معروضة للبيع.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "prod_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "To buy a used machine, head to the Marketplace.",
+  "original": "لو عاوز تشتري ماكينة مستعملة، روح الماركت بليس.",
+  "new": "لشراء ماكينة مستعملة، انتقل إلى السوق.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "qual_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Everything the quality side of a factory runs on: QC laboratory instruments in one group, and IPC — in-process control instruments used on the production floor — in its own group.",
+  "original": "كل ما تشتغل به الجودة في المصنع: أجهزة معامل مراقبة الجودة في مجموعة، والـ IPC — أجهزة القياس أثناء الإنتاج على الخط — في مجموعة لوحدها.",
+  "new": "كل ما يعتمد عليه قسم الجودة في المصنع: أجهزة معامل مراقبة الجودة في مجموعة، وأجهزة التحكم أثناء التصنيع (IPC)، وهي أجهزة القياس على خط الإنتاج، في مجموعة مستقلة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "lab_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Analytical and QC instruments — browse by type, then brand and model, the same way as production machines.",
+  "original": "أجهزة التحليل ومراقبة الجودة — تصفح حسب النوع، ثم الماركة والموديل، بنفس طريقة ماكينات الإنتاج.",
+  "new": "أجهزة التحليل ومراقبة الجودة. تصفّح حسب النوع، ثم الماركة والموديل، بالطريقة نفسها المتبعة في ماكينات الإنتاج.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ipc_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "IPC — in-process control",
+  "original": "الـ IPC — القياس أثناء الإنتاج",
+  "new": "IPC: القياس أثناء الإنتاج",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "qual_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "<b>Lab equipment lives here, in Quality:</b> laboratory instruments are browsed in this section only — they are not sold in the machines Marketplace.",
+  "original": "<b>أجهزة المعامل مكانها هنا، في الجودة:</b> أجهزة المعامل تُتصفح في هذا القسم فقط — ولا تُباع في ماركت بليس المكن.",
+  "new": "<b>مكان أجهزة المعامل هنا، في قسم الجودة:</b> تُتصفَّح أجهزة المعامل في هذا القسم فقط، ولا تُباع في سوق الماكينات.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "sup_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "The everyday consumables a factory keeps reordering: cleanroom wipes and gauze for cleaning machines, sterile bags and filters. Spare parts are in the Marketplace.",
+  "original": "المستلزمات اللي المصنع بيطلبها على طول: وايبس وشاش تنظيف الماكينات، وأكياس معقمة، وفلاتر. قطع الغيار موجودة في الماركت بليس.",
+  "new": "المستلزمات التي يعيد المصنع طلبها باستمرار: مناديل وشاش لتنظيف الماكينات، وأكياس معقمة، ومرشحات. أما قطع الغيار فتجدها في السوق.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "q3",
+  "location": "dictionary I18N.ar",
+  "english_context": "Microbiology & sterility",
+  "original": "الميكروبيولوجي والتعقيم",
+  "new": "الأحياء الدقيقة والتعقيم",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "q3s",
+  "location": "dictionary I18N.ar",
+  "english_context": "Bioburden, endotoxin and sterility testing for sterile lines.",
+  "original": "اختبارات الحمل الميكروبي والسموم والتعقيم للخطوط المعقمة.",
+  "new": "اختبارات العبء الميكروبي والسموم الداخلية (الإندوتوكسينات) والتعقيم للخطوط المعقمة.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "about_m_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "We bring used production machines, spare parts, suppliers, real manufacturers and job posts together on one simple site, so factories and professionals reach each other directly.",
+  "original": "نجمع في مكان واحد ماكينات الإنتاج المستعملة وقطع الغيار والمورّدين وشركات التصنيع الحقيقية وإعلانات الوظائف، لتصل المصانع والمتخصصون إلى بعضهم مباشرة.",
+  "new": "نجمع في مكان واحد ماكينات الإنتاج المستعملة وقطع الغيار والمصنّعين والموزّعين وشركات التصنيع الحقيقية وإعلانات الوظائف، ليصل المصانع والمتخصصون إلى بعضهم مباشرة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "comp_p2",
+  "location": "dictionary I18N.ar",
+  "english_context": "Real medicine manufacturers across 17 countries to send your CV to.",
+  "original": "شركات تصنيع حقيقية في ١٧ دولة تقدّم لها بسيرتك.",
+  "new": "شركات تصنيع حقيقية في 21 دولة يمكنك التقديم إليها بسيرتك.",
+  "category": "defect / terminology",
+  "note": "Country count 17 to 21: see rulings."
+ },
+ {
+  "key": "comp_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Real medicine manufacturers (not distributors) across 17 countries. Emails and links are taken from each company’s official website; where a company publishes no verified email, its official application or contact page is linked instead.",
+  "original": "شركات تصنيع أدوية حقيقية (مش موزعين) في ١٧ دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ ولو الشركة مش ناشرة بريد موثّق بيظهر رابط صفحة التقديم أو التواصل الرسمية.",
+  "new": "شركات تصنيع أدوية حقيقية (وليست موزّعين) في 21 دولة. البريد والروابط مأخوذة من الموقع الرسمي لكل شركة؛ وإذا لم تنشر الشركة بريداً موثّقاً يظهر رابط صفحة التقديم أو التواصل الرسمية.",
+  "category": "dialect to formal",
+  "note": "Country count changed 17 to 21: see consistency rulings."
+ },
+ {
+  "key": "comp_noemail",
+  "location": "dictionary I18N.ar",
+  "english_context": "No verified email on its website. Use its official application page.",
+  "original": "مفيش بريد موثّق على موقعها. استخدم صفحة التقديم الرسمية.",
+  "new": "لا يوجد بريد إلكتروني موثّق على موقع الشركة. استخدم صفحة التقديم الرسمية.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "comp_show_mail",
+  "location": "dictionary I18N.ar",
+  "english_context": "Show email",
+  "original": "اعرض الإيميل",
+  "new": "اعرض البريد الإلكتروني",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "comp_mail_loading",
+  "location": "dictionary I18N.ar",
+  "english_context": "Loading the address…",
+  "original": "بنجيب الإيميل…",
+  "new": "جارٍ جلب البريد الإلكتروني…",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "comp_mail_fail",
+  "location": "dictionary I18N.ar",
+  "english_context": "Could not load it. Try again.",
+  "original": "ماحصلش تحميله. جرّب تاني.",
+  "new": "تعذّر التحميل. حاول مرة أخرى.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "rfq_goes_admin",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your email app is opening with the request addressed to Pharmandi, with the supplier named inside it. We pass it to the supplier once the supplier is verified. Nothing is sent until you press Send there.",
+  "original": "تطبيق البريد بيتفتح والطلب متوجّه لفارماندي واسم المورد جواه. إحنا بنوصّله للمورد لما يتوثّق. مفيش حاجة بتتبعت غير لما تدوس إرسال هناك.",
+  "new": "سيفتح تطبيق البريد لديك وفيه الطلب موجّهاً إلى فارماندي، واسم البائع مذكور داخله. نحن نحيله إلى البائع بعد توثيقه. لا يُرسل شيء إلا بعد أن تضغط «إرسال» هناك.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "rfq_loading",
+  "location": "dictionary I18N.ar",
+  "english_context": "Reading the address from the supplier’s own page…",
+  "original": "بنجيب العنوان من صفحة المورد…",
+  "new": "جارٍ جلب العنوان من صفحة البائع…",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "comp_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "No company matches your search.",
+  "original": "مفيش شركة مطابقة لبحثك.",
+  "new": "لا توجد شركة مطابقة لبحثك.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "prod_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "No brand or machine matches your search.",
+  "original": "مفيش ماركة أو ماكينة مطابقة لبحثك.",
+  "new": "لا توجد ماركة أو ماكينة مطابقة لبحثك.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "api_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "APIs & raw materials",
+  "original": "المواد الخام (APIs)",
+  "new": "المواد الفعالة (APIs)",
+  "category": "defect / terminology",
+  "note": "Terminology: APIs = المواد الفعالة everywhere."
+ },
+ {
+  "key": "api_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Search by material name, filter by country of manufacture, and request a quote.",
+  "original": "ابحث باسم المادة الخام، وفلتر بدولة التصنيع، واطلب عرض سعر.",
+  "new": "ابحث باسم المادة الفعالة، وصفِّ حسب دولة التصنيع، واطلب عرض سعر.",
+  "category": "defect / terminology",
+  "note": "Terminology: APIs = المواد الفعالة."
+ },
+ {
+  "key": "rnd_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Formulation development, bioequivalence and technology transfer — from lab bench to production line.",
+  "original": "تطوير التركيبات والتكافؤ الحيوي ونقل التكنولوجيا — من المعمل إلى خط الإنتاج.",
+  "new": "تطوير التركيبات الدوائية والتكافؤ الحيوي ونقل التكنولوجيا، من المعمل إلى خط الإنتاج.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "news_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "The full article is on the publisher's website and opens in a new tab. Pharmandi shows only the headline, source and date.",
+  "original": "المقال الكامل على موقع الناشر ويفتح في تبويب جديد. بيانات فارماندي تعرض العنوان والمصدر والتاريخ فقط.",
+  "new": "المقال الكامل على موقع الناشر ويُفتح في تبويب جديد. تعرض فارماندي العنوان والمصدر والتاريخ فقط.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "email",
+  "location": "dictionary I18N.ar",
+  "english_context": "Email",
+  "original": "الإيميل",
+  "new": "البريد الإلكتروني",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "buy4",
+  "location": "dictionary I18N.ar",
+  "english_context": "Pay by bank transfer, then the machine is crated and shipped to your port.",
+  "original": "ادفع بتحويل بنكي، ثم تُعبّأ الماكينة وتُشحن إلى مينائك.",
+  "new": "ادفع بتحويل بنكي، ثم تُعبّأ الماكينة وتُشحن إلى ميناء الوصول.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "apply_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Demo only: your application is not sent to the company yet. No backend is connected.",
+  "original": "تجريبي فقط: طلبك لسه مابيتبعتش للشركة. مفيش سيرفر متوصل لحد دلوقتي.",
+  "new": "للتجربة فقط: لم يُرسل طلبك إلى الشركة بعد، فلا يوجد خادم متصل حتى الآن.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "part_note_hopper",
+  "location": "dictionary I18N.ar",
+  "english_context": "Feed hopper only — stainless steel, GMP finish.",
+  "original": "هوبر تغذية فقط — استانلس بتشطيب GMP.",
+  "new": "قادوس تغذية فقط، من الفولاذ المقاوم للصدأ بتشطيب يطابق متطلبات GMP.",
+  "category": "defect / terminology",
+  "note": "Meaning kept; \"استانلس\" to \"الفولاذ المقاوم للصدأ\". Check that \"القادوس\" is what his plants call a hopper; the UI label part_hopper still says الهوبر."
+ },
+ {
+  "key": "vfy_signup_sent",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your account is ready. We sent a confirmation link to this address. If it has not arrived in a few minutes, look in your spam folder, and use the button here to send it again.",
+  "original": "حسابك جاهز. بعتنا لينك تأكيد على العنوان ده. لو مجاش خلال كام دقيقة، بص في السبام واستخدم الزر اللي هنا ليبعتلك واحد تاني.",
+  "new": "حسابك جاهز. أرسلنا رابط التأكيد إلى هذا العنوان. إن لم يصلك خلال دقائق فتفقّد مجلد الرسائل غير المرغوب فيها، ثم استخدم الزر هنا لإرسال رابط جديد.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_need",
+  "location": "dictionary I18N.ar",
+  "english_context": "Confirm your email address first. Every posting on Pharmandi needs a confirmed address, and the confirmation email can be sent again from here.",
+  "original": "أكد بريدك الأول. أي نشر على فارماندي محتاج عنوان متأكد، وتقدر تبعت إيميل التأكيد تاني من هنا.",
+  "new": "أكّد بريدك الإلكتروني أولاً. يتطلب أي نشر على فارماندي عنواناً مؤكداً، ويمكنك إعادة إرسال رسالة التأكيد من هنا.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sell_title",
+  "location": "dictionary I18N.ar",
+  "english_context": "Post a Marketplace listing",
+  "original": "انشر إعلان في الماركت بليس",
+  "new": "انشر إعلاناً في السوق",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "sell_desc_ph",
+  "location": "dictionary I18N.ar",
+  "english_context": "Brand, model, year, running condition, what is included, how it can be inspected",
+  "original": "الماركة والموديل وسنة الصنع وحالة التشغيل وإيه المرفق وإزاي تتعاين",
+  "new": "الماركة والموديل وسنة الصنع وحالة التشغيل والملحقات المرفقة وكيفية المعاينة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sell_contact",
+  "location": "dictionary I18N.ar",
+  "english_context": "How buyers reach you (email or phone)",
+  "original": "إزاي المشتري يوصلك (إيميل أو تليفون)",
+  "new": "كيف يتواصل معك المشتري (بريد إلكتروني أو هاتف)",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sell_photos_hint",
+  "location": "dictionary I18N.ar",
+  "english_context": "Optional. Up to 5 pictures (PNG, JPG or WebP), 8 MB each. They are shrunk to about 900 px, and about 600 KB in total is allowed.",
+  "original": "اختياري. لحد 5 صور (PNG أو JPG أو WebP)، 8 ميجا للصورة. بتتصغر لحوالي 900 بكسل، والمجموع المسموح حوالي 600 ك.ب.",
+  "new": "اختياري. حتى 5 صور (PNG أو JPG أو WebP)، بحجم أقصاه 8 ميجابايت للصورة. تُصغَّر الصورة إلى نحو 900 بكسل، والحد الأقصى للمجموع نحو 600 كيلوبايت.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sell_submit",
+  "location": "dictionary I18N.ar",
+  "english_context": "Submit listing",
+  "original": "ابعت الإعلان",
+  "new": "أرسل الإعلان",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sell_photo_note_demo",
+  "location": "dictionary I18N.ar",
+  "english_context": "Demo: pictures stay on this device only.",
+  "original": "تجريبي: الصور بتفضل على الجهاز ده بس.",
+  "new": "تجريبي: تبقى الصور على هذا الجهاز فقط.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "st_src",
+  "location": "dictionary I18N.ar",
+  "english_context": "Where visitors come from",
+  "original": "الزوار جايين منين",
+  "new": "من أين يأتي الزوار",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "st_none_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "No data yet.",
+  "original": "مفيش بيانات لسه.",
+  "new": "لا توجد بيانات بعد.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "st_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "Counting starts once the site is live on pharmandi.com. Visits to preview or local copies are not counted, so these are not zeros.",
+  "original": "العد بيبدأ لما الموقع يشتغل على pharmandi.com. زيارات المعاينة أو النسخ المحلية مش بتتحسب، فدي مش أصفار حقيقية.",
+  "new": "يبدأ العدّ عندما يعمل الموقع على pharmandi.com. لا تُحتسب زيارات المعاينة أو النسخ المحلية، لذلك فهذه ليست أصفاراً حقيقية.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "st_nobe",
+  "location": "dictionary I18N.ar",
+  "english_context": "Visitor numbers need the live database and are only counted on pharmandi.com. Nothing is counted in this demo or preview.",
+  "original": "أرقام الزوار محتاجة قاعدة البيانات الحقيقية وبتتحسب على pharmandi.com بس. مفيش حاجة بتتحسب في النسخة التجريبية أو المعاينة.",
+  "new": "تحتاج أرقام الزوار إلى قاعدة البيانات الفعلية، وتُحتسب على pharmandi.com فقط. لا يُحتسب شيء في النسخة التجريبية أو المعاينة.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "st_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Anonymous counts only: no cookies, no IP addresses, no visitor IDs. Visits from browsers with Do Not Track on are not counted.",
+  "original": "أعداد مجهولة بس: من غير كوكيز ولا عناوين IP ولا هوية للزائر. الزيارات من متصفحات مفعّل فيها Do Not Track مش بتتحسب.",
+  "new": "أعداد مجهولة الهوية فقط: دون ملفات تعريف الارتباط (كوكيز) ولا عناوين IP ولا معرّف للزائر. لا تُحتسب الزيارات من المتصفحات المفعّل فيها خيار «عدم التتبع» (Do Not Track).",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "own_rm_q",
+  "location": "dictionary I18N.ar",
+  "english_context": "Remove this for good?",
+  "original": "تحذف ده نهائي؟",
+  "new": "هل تريد الحذف نهائياً؟",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "own_rm_yes",
+  "location": "dictionary I18N.ar",
+  "english_context": "Yes, remove",
+  "original": "أيوه، احذف",
+  "new": "نعم، احذف",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "own_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "Nothing here yet.",
+  "original": "مفيش حاجة هنا دلوقتي.",
+  "new": "لا يوجد شيء هنا حالياً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "own_ap_yes",
+  "location": "dictionary I18N.ar",
+  "english_context": "Yes, approve",
+  "original": "أيوه، وافق",
+  "new": "نعم، وافق",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "own_ap_nocard",
+  "location": "dictionary I18N.ar",
+  "english_context": "This account has no company card yet, so the plan has nowhere to go. Nothing was changed.",
+  "original": "الحساب ده لسه ماعندوش كارت شركة، فمفيش حاجة الخطة تتحط عليها. مفيش حاجة اتغيرت.",
+  "new": "لا توجد بطاقة شركة لهذا الحساب بعد، فلا يوجد ما تُسجَّل عليه الباقة. لم يتغير شيء.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "mkt_note_be",
+  "location": "dictionary I18N.ar",
+  "english_context": "<b>One home for machines and parts:</b> machines and spare parts live here in the Marketplace, with photos, condition and location, so buyers find price and condition fast.",
+  "original": "<b>مكان واحد للماكينات وقطع الغيار:</b> الماكينات وقطع الغيار موجودة هنا في الماركت بليس، بصور وحالة ومكان، عشان اللي بيشتري يلاقي السعر والحالة بسرعة.",
+  "new": "<b>مكان واحد للماكينات وقطع الغيار:</b> تجد الماكينات وقطع الغيار هنا في السوق، مع الصور والحالة والموقع، ليصل المشتري إلى السعر والحالة بسرعة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "apply_p_be",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your application is saved under My applications. It is not sent to the company automatically.",
+  "original": "تقديمك بيتحفظ في تقديماتي. مش بيتبعت للشركة تلقائياً.",
+  "new": "يُحفظ طلب تقديمك في «تقديماتي». ولا يُرسل إلى الشركة تلقائياً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "forgot_demo_be",
+  "location": "dictionary I18N.ar",
+  "english_context": "We email you a reset link if an account exists for this email.",
+  "original": "لو في حساب بهذا البريد هنبعتلك لينك لإعادة تعيين كلمة المرور.",
+  "new": "إذا وُجد حساب بهذا البريد فسنرسل إليك رابطاً لإعادة تعيين كلمة المرور.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "bell_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "Nothing new right now.",
+  "original": "مفيش جديد دلوقتي.",
+  "new": "لا توجد إشعارات جديدة حالياً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "jobs_empty",
+  "location": "dictionary I18N.ar",
+  "english_context": "Nothing listed here yet. Jobs appear here once they are posted.",
+  "original": "لا يوجد شيء هنا بعد. الوظائف بتظهر هنا أول ما تتضاف.",
+  "new": "لا يوجد شيء هنا بعد. ستظهر الوظائف هنا فور نشرها.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "qc_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "No brand or instrument matches your search.",
+  "original": "مفيش ماركة أو جهاز مطابق لبحثك.",
+  "new": "لا توجد ماركة أو جهاز مطابق لبحثك.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "dd_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Official medicine data from free public sources: the FDA in the United States, the EMA in Europe and the WHO prequalification list. Every list shows its source and the day it was taken. Manufacturers and their countries come from the FDA establishment register.",
+  "original": "بيانات أدوية رسمية من مصادر عامة مجانية: FDA في أمريكا، وEMA في أوروبا، وقائمة منظمة الصحة العالمية للتأهيل المسبق. وكل قائمة مكتوب عليها مصدرها وتاريخ أخذها. والمصنعون ودولهم من سجل منشآت FDA.",
+  "new": "بيانات أدوية رسمية من مصادر عامة مجانية: FDA في الولايات المتحدة، وEMA في أوروبا، وقائمة منظمة الصحة العالمية للتأهيل المسبق. تحمل كل قائمة اسم مصدرها وتاريخ أخذها. أما المصنّعون ودولهم فمن سجل منشآت FDA.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "dd_ema_hint",
+  "location": "dictionary I18N.ar",
+  "english_context": "Type a name, an INN or an ATC code to search the EMA list. Showing the first 25 medicines.",
+  "original": "اكتب اسم أو الاسم العلمي أو كود ATC عشان تبحث في قائمة EMA. المعروض أول 25 دواء.",
+  "new": "اكتب الاسم أو الاسم العلمي أو رمز ATC للبحث في قائمة EMA. المعروض أول 25 دواءً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "dd_fda_hint",
+  "location": "dictionary I18N.ar",
+  "english_context": "Type a brand or a generic name to search the FDA labels.",
+  "original": "اكتب الاسم التجاري أو الاسم العلمي عشان تبحث في نشرات FDA.",
+  "new": "اكتب الاسم التجاري أو الاسم العلمي للبحث في نشرات FDA.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "dd_found",
+  "location": "dictionary I18N.ar",
+  "english_context": "Results:",
+  "original": "النتايج:",
+  "new": "النتائج:",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "dd_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "Nothing found for this search.",
+  "original": "مفيش نتايج للبحث ده.",
+  "new": "لا توجد نتائج لهذا البحث.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "dd_err",
+  "location": "dictionary I18N.ar",
+  "english_context": "The source did not answer. Try again in a moment.",
+  "original": "المصدر ماردش. جرب تاني بعد لحطة.",
+  "new": "لم يستجب المصدر. حاول مرة أخرى بعد لحظة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "dd_s_adv",
+  "location": "dictionary I18N.ar",
+  "english_context": "Adverse reactions",
+  "original": "الأعراض الجانبية",
+  "new": "الآثار الجانبية",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "dd_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "The medicine texts stay in the language the authority publishes them in, which is English. Pharmandi adds nothing to them.",
+  "original": "نصوص الأدوية بتفضل باللغة اللي الجهة الرسمية بتنشرها بيها، وهي الإنجليزية. فارمادي مش بتضيف عليها حاجة.",
+  "new": "تبقى نصوص الأدوية باللغة التي تنشرها بها الجهة الرسمية، وهي الإنجليزية. ولا تضيف فارماندي عليها شيئاً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "dd_tab_whomfr",
+  "location": "dictionary I18N.ar",
+  "english_context": "WHO suppliers",
+  "original": "موردو منظمة الصحة",
+  "new": "الشركات المؤهلة لدى منظمة الصحة",
+  "category": "defect / terminology",
+  "note": "English \"WHO suppliers\". Meaning not fully certain (companies on the WHO prequalified list). Flagged."
+ },
+ {
+  "key": "dd_src_mfr",
+  "location": "dictionary I18N.ar",
+  "english_context": "Source: the FDA drug establishment registrations (DRLS), taken 6 December 2026: 8,271 registered manufacturing sites in 83 countries. Registration is not a GMP certificate; it means the site is registered with the FDA.",
+  "original": "المصدر: سجل منشآت الأدوية عند FDA (DRLS)، مأخوذ في 6 ديسمبر 2026: 8,271 موقع تصنيع مسجل في 83 دولة. التسجيل مش شهادة GMP، معناه إن الموقع مسجل عند FDA.",
+  "new": "المصدر: سجل منشآت الأدوية لدى FDA (DRLS)، بيانات مأخوذة في 6 ديسمبر 2026: 8,271 موقع تصنيع مسجلاً في 83 دولة. التسجيل ليس شهادة GMP، بل يعني أن الموقع مسجل لدى FDA.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "dd_src_whomfr",
+  "location": "dictionary I18N.ar",
+  "english_context": "Source: the WHO prequalified product lists, taken 6 December 2026: 191 companies holding prequalified products. WHO publishes no country column in those lists, so none is shown here.",
+  "original": "المصدر: قوائم منظمة الصحة العالمية للمنتجات المؤهلة، مأخوذة في 6 ديسمبر 2026: 191 شركة عندها منتجات مؤهلة. منظمة الصحة مش بتنشر عمود للدولة في القوائم دي، فمفيش دولة معروضة هنا.",
+  "new": "المصدر: قوائم منظمة الصحة العالمية للمنتجات المؤهلة، بيانات مأخوذة في 6 ديسمبر 2026: 191 شركة لديها منتجات مؤهلة. لا تنشر المنظمة عمود الدولة في هذه القوائم، لذلك لا تُعرض دولة هنا.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "dd_hint",
+  "location": "dictionary I18N.ar",
+  "english_context": "Showing the first 25. Type a name to search the whole list.",
+  "original": "المعروض أول 25. اكتب اسم عشان تبحث في القائمة كلها.",
+  "new": "المعروض أول 25. اكتب اسماً للبحث في القائمة كاملة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "comp_copy",
+  "location": "dictionary I18N.ar",
+  "english_context": "Copy email",
+  "original": "انسخ الإيميل",
+  "new": "انسخ البريد الإلكتروني",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "comp_copied",
+  "location": "dictionary I18N.ar",
+  "english_context": "Copied",
+  "original": "اتنسخ",
+  "new": "تم النسخ",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "api_sample_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Manufacturer names and counts on this page are sample data, not real companies. The API names themselves are real.",
+  "original": "أسماء المصنّعين والأعداد في الصفحة دي بيانات تجريبية، مش شركات حقيقية. أسماء المواد الخام نفسها حقيقية.",
+  "new": "أسماء المصنّعين والأعداد في هذه الصفحة بيانات تجريبية وليست شركات حقيقية. أما أسماء المواد الفعالة فهي حقيقية.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "api_search_ph",
+  "location": "dictionary I18N.ar",
+  "english_context": "Search by API name, Arabic or English",
+  "original": "ابحث باسم المادة الخام، عربي أو إنجليزي",
+  "new": "ابحث باسم المادة الفعالة، بالعربية أو الإنجليزية",
+  "category": "defect / terminology",
+  "note": "Terminology: APIs = المواد الفعالة."
+ },
+ {
+  "key": "api_by_country",
+  "location": "dictionary I18N.ar",
+  "english_context": "Suppliers by country",
+  "original": "الموردون حسب الدولة",
+  "new": "المصنّعون والموزّعون حسب الدولة",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "api_disc",
+  "location": "dictionary I18N.ar",
+  "english_context": "Pharmandi is an introduction and contact platform. It is not a party to any sale or contract.",
+  "original": "فارماندي منصة تعريف وتواصل بين الموردين والمشترين، وليست طرفًا في أي بيع أو تعاقد.",
+  "new": "فارماندي منصة تعريف وتواصل بين الشركات والمشترين، وليست طرفاً في أي عملية بيع أو تعاقد.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "api_no_sup",
+  "location": "dictionary I18N.ar",
+  "english_context": "No verified supplier in the register for this material yet.",
+  "original": "مفيش مورد متحقّق في السجل للمادة دي لحد الآن.",
+  "new": "لا توجد جهة موثّقة في السجل لهذه المادة حتى الآن.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sup_role",
+  "location": "dictionary I18N.ar",
+  "english_context": "Supplier",
+  "original": "موزع",
+  "new": "موزّع",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "rfq_dest",
+  "location": "dictionary I18N.ar",
+  "english_context": "This request goes to the Pharmandi inbox:",
+  "original": "الطلب ده بيروح على بريد فارماندي:",
+  "new": "يُرسل هذا الطلب إلى بريد فارماندي:",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "rfq_cc",
+  "location": "dictionary I18N.ar",
+  "english_context": "Goes to",
+  "original": "بيتبعت لـ",
+  "new": "يُرسل إلى",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "rfq_cc_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Pharmandi receives every request and passes it to the supplier once that supplier is verified.",
+  "original": "فارماندي بتستقبل كل طلب وبتوصّله للمورد لما المورد يتوثّق.",
+  "new": "تستقبل فارماندي كل طلب وتحيله إلى البائع بعد توثيقه.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "rfq_nomail",
+  "location": "dictionary I18N.ar",
+  "english_context": "address not collected yet",
+  "original": "البريد لسه ما اتجمعش",
+  "new": "لم يُجمع البريد بعد",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cert_legend",
+  "location": "dictionary I18N.ar",
+  "english_context": "Green: verified in an official register · Grey: not checked yet, or not found in the register we checked. Grey does not mean the company does not hold it. For GMP, green means the site was inspected for this substance, not a guarantee for the current batch.",
+  "original": "أخضر: متحقّق من سجل رسمي · رمادي: لسه ما اتفحصش، أو مش لاقينه في السجل اللي فحصناه. الرمادي مش معناه إن الشركة مش حاصل عليها. وفي GMP، الأخضر معناه إن الموقع اتفتّش للمادة دي، مش ضمان لدُفعة النهاردة.",
+  "new": "الأخضر: تم التحقق منه في سجل رسمي · الرمادي: لم يُفحص بعد، أو لم نجده في السجل الذي راجعناه. الرمادي لا يعني أن الشركة غير حاصلة عليه. وفي شهادة GMP يعني الأخضر أن الموقع فُتّش بخصوص هذه المادة، وليس ضماناً لجودة دفعة اليوم.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "deal_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "none yet",
+  "original": "لسه مفيش",
+  "new": "لا توجد بعد",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ask_sup",
+  "location": "dictionary I18N.ar",
+  "english_context": "Ask the supplier",
+  "original": "اسأل المورد",
+  "new": "اسأل الموزّع",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "deal_src",
+  "location": "dictionary I18N.ar",
+  "english_context": "Reported by buyers · preview, nothing is stored",
+  "original": "بتقييم المشترين · معاينة، مفيش حفظ",
+  "new": "بحسب تقييم المشترين · معاينة، دون حفظ",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "dl_preview",
+  "location": "dictionary I18N.ar",
+  "english_context": "Preview only: nothing was saved.",
+  "original": "دي معاينة: ما اتسجلش حاجة.",
+  "new": "هذه معاينة: لم يُسجَّل شيء.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "api_send",
+  "location": "dictionary I18N.ar",
+  "english_context": "Send request",
+  "original": "ابعت الطلب",
+  "new": "أرسل الطلب",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "api_sent",
+  "location": "dictionary I18N.ar",
+  "english_context": "Preview only: the request was not sent",
+  "original": "دي معاينة: الطلب ما اتبعتش",
+  "new": "هذه معاينة: لم يُرسل الطلب",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "api_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "No match. Try another spelling.",
+  "original": "مفيش نتيجة. جرّب كتابة تانية.",
+  "new": "لا توجد نتيجة. جرّب صيغة كتابة أخرى.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "rate_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "No ratings yet",
+  "original": "لسه مفيش تقييم",
+  "new": "لا يوجد تقييم بعد",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sup_hide",
+  "location": "dictionary I18N.ar",
+  "english_context": "Hide details",
+  "original": "اخفي التفاصيل",
+  "new": "أخفِ التفاصيل",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "mf_sup",
+  "location": "dictionary I18N.ar",
+  "english_context": "Suppliers",
+  "original": "الموردون",
+  "new": "المصنّعون والموزّعون",
+  "category": "defect / terminology",
+  "note": "Suppliers: heading. مورد dropped (his Dec 3 rule); المصنّعون والموزّعون follows his labels. Confirm where it shows."
+ },
+ {
+  "key": "lay_2",
+  "location": "dictionary I18N.ar",
+  "english_context": "2 across",
+  "original": "اتنين في صف",
+  "new": "اثنان في كل صف",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "lay_3",
+  "location": "dictionary I18N.ar",
+  "english_context": "3 across",
+  "original": "تلاتة في صف",
+  "new": "ثلاثة في كل صف",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "det_hide",
+  "location": "dictionary I18N.ar",
+  "english_context": "Hide",
+  "original": "اخفي",
+  "new": "أخفِ",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "mc_claimed",
+  "location": "dictionary I18N.ar",
+  "english_context": "Per the company, not checked",
+  "original": "حسب الشركة، مش متحقَّق منه",
+  "new": "بحسب الشركة، غير متحقَّق منه",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "mc_checked_no",
+  "location": "dictionary I18N.ar",
+  "english_context": "Checked in the register, nothing found",
+  "original": "اتفحص في السجل، ومفيش نتيجة",
+  "new": "فُحص في السجل ولم تظهر نتيجة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cd_other",
+  "location": "dictionary I18N.ar",
+  "english_context": "Other registers",
+  "original": "شهادات تانية",
+  "new": "شهادات أخرى",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sup_q_ph",
+  "location": "dictionary I18N.ar",
+  "english_context": "Search suppliers by name",
+  "original": "ابحث عن مورد بالاسم",
+  "new": "ابحث عن شركة بالاسم",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "rfq_need",
+  "location": "dictionary I18N.ar",
+  "english_context": "Please fill in your name, company and a valid email so the supplier can reply.",
+  "original": "اكتب اسمك واسم شركتك وإيميل صحيح عشان المورد يقدر يرد عليك.",
+  "new": "اكتب اسمك واسم شركتك وبريداً إلكترونياً صحيحاً ليتمكّن البائع من الرد عليك.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company carrying the gold seal can open an approved CV. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.",
+  "original": "ضيف سيرتك مرة واحدة. فارماندي بتراجع كل سيرة قبل ما أي شركة تشوفها. الشركات اللي معاها الشارة الذهبية بس هي اللي تقدر تفتح السيرة المعتمدة. مفتوح لخريجي صيدلة وطب وعلوم وهندسة وفنيين وتجارة وأي تخصص تاني.",
+  "new": "أضف سيرتك الذاتية مرة واحدة. تراجع فارماندي كل سيرة قبل أن تطّلع عليها أي شركة، ولا يستطيع فتح السيرة المعتمدة إلا الشركات الحاصلة على الشارة الصفراء. التقديم متاح لخريجي الصيدلة والطب والعلوم والهندسة والتجارة وللفنيين، ولأصحاب أي مؤهل آخر.",
+  "category": "dialect to formal",
+  "note": "Gold seal replaced by yellow seal (his decision)."
+ },
+ {
+  "key": "cvs_f_gov",
+  "location": "dictionary I18N.ar",
+  "english_context": "Where they are from",
+  "original": "منين",
+  "new": "المحافظة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_empty",
+  "location": "dictionary I18N.ar",
+  "english_context": "No CVs match these filters yet.",
+  "original": "مفيش سير مطابقة للفلتر ده.",
+  "new": "لا توجد سير ذاتية مطابقة لهذه التصفية.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_empty_all",
+  "location": "dictionary I18N.ar",
+  "english_context": "No CVs yet. Yours can be the first.",
+  "original": "لسه مفيش سير. سيرتك تبقى الأولى.",
+  "new": "لا توجد سير ذاتية بعد. كن أول من يضيف سيرته.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_load_err",
+  "location": "dictionary I18N.ar",
+  "english_context": "The CV list could not load right now. Please try again later.",
+  "original": "قايمة السير مش راضية تفتح دلوقتي. جرب تاني بعد شوية.",
+  "new": "تعذّر فتح قائمة السير الذاتية حالياً. حاول مرة أخرى بعد قليل.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_form_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Companies search this list by governorate, qualification and experience. Fill in the details, then attach your CV file.",
+  "original": "الشركات بتدور في القايمة دي بالمحافظة والمؤهل والخبرة. اكتب البيانات وبعدين ارفع ملف السيرة.",
+  "new": "تبحث الشركات في هذه القائمة بحسب المحافظة والمؤهل والخبرة. اكتب بياناتك ثم ارفع ملف السيرة الذاتية.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_pick",
+  "location": "dictionary I18N.ar",
+  "english_context": "Choose",
+  "original": "اختار",
+  "new": "اختر",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_email",
+  "location": "dictionary I18N.ar",
+  "english_context": "Email",
+  "original": "الإيميل",
+  "new": "البريد الإلكتروني",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_phone",
+  "location": "dictionary I18N.ar",
+  "english_context": "Phone (optional)",
+  "original": "الموبايل (اختياري)",
+  "new": "الهاتف المحمول (اختياري)",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_qual_other",
+  "location": "dictionary I18N.ar",
+  "english_context": "Which qualification?",
+  "original": "إيه المؤهل؟",
+  "new": "ما هو المؤهل؟",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_exp_hint",
+  "location": "dictionary I18N.ar",
+  "english_context": "Companies read this first: where you worked, what you did, and the machines or tests you handled.",
+  "original": "الشركات بتقرأ ده الأول: اشتغلت فين، عملت إيه، وإيه الماكينات أو الاختبارات اللي اشتغلت عليها.",
+  "new": "تقرأ الشركات هذا الحقل أولاً: أين عملت، وماذا أنجزت، وما الماكينات أو الاختبارات التي تعاملت معها.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_file_choose",
+  "location": "dictionary I18N.ar",
+  "english_context": "Choose your CV",
+  "original": "اختار ملف السيرة",
+  "new": "اختر ملف السيرة الذاتية",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_form_priv",
+  "location": "dictionary I18N.ar",
+  "english_context": "Who can see this: only a company Pharmandi has verified can open it. Nobody else can open it, not the public and not an unverified company. Pharmandi staff can open it to check it or to help with a problem. To take it down, sign in and press Remove my CV on the CVs page, or write to pharmandi9@gmail.com and we take it off the site and erase the stored file.",
+  "original": "مين يشوف ده: الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحها. غير كده مفيش حد يقدر يفتحها، لا الجمهور ولا أي شركة مش موثقة. فريق فارماندي يقدر يفتحها للمراجعة أو لو في مشكلة. عشان تشيلها: سجل دخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو ابعت لـ pharmandi9@gmail.com وإحنا نشيلها من الموقع ونمسح الملف.",
+  "new": "من يستطيع الاطلاع عليها: الشركات التي وثّقتها فارماندي فقط. لا يستطيع أي طرف آخر فتحها، لا الجمهور ولا أي شركة غير موثقة. ويمكن لفريق فارماندي فتحها للمراجعة أو عند وجود مشكلة. لحذفها: سجّل الدخول واضغط «احذف سيرتي» في صفحة السير الذاتية، أو راسل pharmandi9@gmail.com لنحذفها من الموقع ونمسح الملف.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_thanks_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your CV is saved",
+  "original": "سيرتك اتحفظت",
+  "new": "تم حفظ سيرتك الذاتية",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_err_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Not saved",
+  "original": "متحفظتش",
+  "new": "لم تُحفظ",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_saved_be",
+  "location": "dictionary I18N.ar",
+  "english_context": "Saved. Pharmandi reviews it before companies can see it.",
+  "original": "اتحفظت. فارماندي بتراجعها قبل ما الشركات تشوفها.",
+  "new": "تم الحفظ. تراجعها فارماندي قبل أن تراها الشركات.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_demo_saved",
+  "location": "dictionary I18N.ar",
+  "english_context": "Demo only: saved in this browser. Companies cannot see it until the CV list is connected.",
+  "original": "ديمو بس: اتحفظت في المتصفح ده. الشركات مش شايفاها لحد ما قايمة السير تتوصل.",
+  "new": "للتجربة فقط: حُفظت في هذا المتصفح. لن تراها الشركات إلى أن تُربط قائمة السير الذاتية.",
+  "category": "dialect to formal",
+  "note": "DEMO/PREVIEW copy: recommend deleting the string instead of converting."
+ },
+ {
+  "key": "cvs_err",
+  "location": "dictionary I18N.ar",
+  "english_context": "Could not save right now. Please try again.",
+  "original": "مش قادر أحفظ دلوقتي. جرب تاني.",
+  "new": "تعذّر الحفظ حالياً. حاول مرة أخرى.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_signin",
+  "location": "dictionary I18N.ar",
+  "english_context": "Sign in to see contact details and the CV",
+  "original": "سجّل دخول عشان تشوف بيانات التواصل والسيرة",
+  "new": "سجّل الدخول لعرض بيانات التواصل والسيرة الذاتية",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_no_contact",
+  "location": "dictionary I18N.ar",
+  "english_context": "No contact details added.",
+  "original": "مفيش بيانات تواصل.",
+  "new": "لا توجد بيانات تواصل.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_priv_link",
+  "location": "dictionary I18N.ar",
+  "english_context": "How we handle CVs",
+  "original": "بنعالج السير إزاي",
+  "new": "كيف نتعامل مع السير الذاتية",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cv_badge_pending",
+  "location": "dictionary I18N.ar",
+  "english_context": "Pending",
+  "original": "مستنية",
+  "new": "قيد المراجعة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cv_st_pending",
+  "location": "dictionary I18N.ar",
+  "english_context": "Waiting for Pharmandi to approve it. Companies cannot see it yet.",
+  "original": "مستنية موافقة فارماندي. الشركات مش شايفاها لسه.",
+  "new": "بانتظار موافقة فارماندي. لا تراها الشركات بعد.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cv_st_approved",
+  "location": "dictionary I18N.ar",
+  "english_context": "Approved. Only a company Pharmandi has verified can open it.",
+  "original": "مقبولة. الشركات اللي فارماندي وثّقتها بس هي اللي تقدر تفتحها.",
+  "new": "تمت الموافقة. لا يستطيع فتحها إلا الشركات التي وثّقتها فارماندي.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cv_st_rejected",
+  "location": "dictionary I18N.ar",
+  "english_context": "Not approved. Write to pharmandi9@gmail.com if you think this is a mistake.",
+  "original": "مش مقبولة. ابعت لـ pharmandi9@gmail.com لو حاسس إن ده غلط.",
+  "new": "لم تتم الموافقة. راسل pharmandi9@gmail.com إن رأيت أن في ذلك خطأً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_lock_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "The CVs open to companies that carry the gold seal. If you want them opened, write to pharmandi9@gmail.com and ask for the gold seal.",
+  "original": "السير الذاتية بتفتح للشركات اللي معاها الشارة الذهبية. لو عايز تفتحها، ابعت لـ pharmandi9@gmail.com واطلب الشارة الذهبية.",
+  "new": "يقتصر فتح السير الذاتية على الشركات الحاصلة على الشارة الصفراء. لطلب الشارة لشركتك، راسل pharmandi9@gmail.com.",
+  "category": "dialect to formal",
+  "note": "Gold to yellow. Text no longer mentions subscriptions."
+ },
+ {
+  "key": "cvs_lock_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and a company without the gold seal never sees them.",
+  "original": "المرشحين بيبعتوا سيرهم لفارماندي، مش للإنترنت المفتوح. القايمة وبيانات التواصل وملفات السير مش عامة، وأي شركة من غير الشارة الذهبية عمرها ما تشوفها.",
+  "new": "يرسل المرشحون سيرهم الذاتية إلى فارماندي وليس إلى الإنترنت المفتوح. القائمة وبيانات التواصل وملفات السير ليست عامة، ولا تراها أي شركة لا تحمل الشارة الصفراء.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_lock_unv",
+  "location": "dictionary I18N.ar",
+  "english_context": "This account is not verified. Write to pharmandi9@gmail.com and ask Pharmandi to verify your company.",
+  "original": "الحساب ده لسه مش موثق. ابعت لـ pharmandi9@gmail.com واطلب من فارماندي توثّق شركتك.",
+  "new": "هذا الحساب غير موثق بعد. راسل pharmandi9@gmail.com واطلب من فارماندي توثيق شركتك.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_mine_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Added on {d}.",
+  "original": "اتضافت في {d}.",
+  "new": "أُضيفت في {d}.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_rm_confirm",
+  "location": "dictionary I18N.ar",
+  "english_context": "Tap again to remove",
+  "original": "دوس تاني عشان تحذف",
+  "new": "اضغط مرة أخرى للحذف",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "priv_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "What we hold, who can see it, and how to have it removed. Plain words, no legal code.",
+  "original": "بنحفظ إيه، ومين يقدر يشوفه، وإزاي تطلب حذفه. بكلام بسيط من غير لغة قانونية.",
+  "new": "ما البيانات التي نحتفظ بها، ومن يمكنه الاطلاع عليها، وكيف تطلب حذفها. بلغة بسيطة ودون مصطلحات قانونية.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "priv_cv_p1",
+  "location": "dictionary I18N.ar",
+  "english_context": "When you add a CV we store the name, the city or governorate, the qualification, the years of experience, the job title, the experience text, the email on your account, the phone number if you add one, and the file you upload.",
+  "original": "لما تضيف سيرتك، بنحفظ الاسم، المدينة أو المحافظة، المؤهل، سنين الخبرة، الوظيفة، نص الخبرة، الإيميل اللي على حسابك، رقم الموبايل لو كتبته، والملف اللي رفعته.",
+  "new": "عند إضافة سيرتك الذاتية نحفظ الاسم، والمدينة أو المحافظة، والمؤهل، وسنوات الخبرة، والوظيفة، ونص الخبرة، والبريد الإلكتروني المسجل في حسابك، ورقم الهاتف المحمول إن أدخلته، والملف الذي رفعته.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "priv_cv_p2",
+  "location": "dictionary I18N.ar",
+  "english_context": "CVs are not public. Only a company carrying the gold seal can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV.",
+  "original": "السير مش عامة. الشركات اللي معاها الشارة الذهبية بس هي اللي تقدر تفتح السيرة المعتمدة وبيانات التواصل. ومفيش أي شركة بتشوف حاجة قبل ما فارماندي توافق على السيرة.",
+  "new": "السير الذاتية ليست عامة. لا تستطيع فتح السيرة المعتمدة وبيانات التواصل إلا الشركات الحاصلة على الشارة الصفراء. ولا تطّلع أي شركة على شيء قبل موافقة فارماندي على السيرة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "We sent you a link when you signed up. Open it, then come back and send this again.",
+  "original": "بعتنا لك لينك وقت التسجيل. افتحه وارجع ابعت تاني.",
+  "new": "أرسلنا إليك رابطاً عند التسجيل. افتحه ثم عد وأعد الإرسال.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_btn",
+  "location": "dictionary I18N.ar",
+  "english_context": "Send the link again",
+  "original": "ابعت اللينك تاني",
+  "new": "أعد إرسال الرابط",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_sent",
+  "location": "dictionary I18N.ar",
+  "english_context": "Link sent. Check your inbox, including the spam folder.",
+  "original": "اللينك اتبعت. بص على إيميلك، وكمان على مجلد الرسائل غير المرغوب فيها.",
+  "new": "تم إرسال الرابط. تحقق من بريدك الإلكتروني، ومن مجلد الرسائل غير المرغوب فيها أيضاً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_err",
+  "location": "dictionary I18N.ar",
+  "english_context": "That did not go through. Try again in a minute.",
+  "original": "مش عارف أبعت اللينك دلوقتي. جرّب تاني بعد شوية.",
+  "new": "تعذّر إرسال الرابط حالياً. حاول مرة أخرى بعد قليل.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "priv_cv_p3",
+  "location": "dictionary I18N.ar",
+  "english_context": "We keep your CV until you remove it or Pharmandi deletes it, and we do not delete it on a timer. You can remove it yourself from the CVs page at any time, or ask us to delete it. Removing it takes the CV off the site. To have the stored file erased as well, write to us and we will erase it.",
+  "original": "بنحتفط بسيرتك لحد ما تحذفها بنفسك أو فارماندي تحذفها، ومفيش حذف أوتوماتيك بعد مدة معينة. تقدر تحذفها من صفحة السير في أي وقت، أو تطلب مننا نحذفها. ولما تحذفها بتتشال من الموقع. ولو عايز الملف نفسه يتمسح كمان، اكتب لنا وإحنا نمسحه.",
+  "new": "نحتفظ بسيرتك الذاتية إلى أن تحذفها بنفسك أو تحذفها فارماندي، ولا يوجد حذف تلقائي بعد مدة معينة. يمكنك حذفها من صفحة السير الذاتية في أي وقت، أو أن تطلب منا حذفها. وعند حذفها تُزال من الموقع. وإن أردت مسح الملف نفسه أيضاً فراسلنا وسنمسحه.",
+  "category": "dialect to formal",
+  "note": "Faithful conversion only. Retention wording is under his decision (one year vs no timer), see the legal drafts."
+ },
+ {
+  "key": "priv_acct_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "We hold your name and email. The password is handled by Firebase Authentication and we never see it. Signing in is how the site knows which CV is yours.",
+  "original": "بنحفظ اسمك وإيميلك، والباسورد بيتعامل معاه Firebase Authentication وإحنا مش بنشوفه. تسجيل الدخول هو اللي بيخلي الموقع يعرف أي سيرة سيرتك.",
+  "new": "نحفظ اسمك وبريدك الإلكتروني. أما كلمة المرور فتتولى معالجتها خدمة Firebase Authentication ولا نطّلع عليها. وتسجيل الدخول هو ما يتيح للموقع معرفة السيرة الذاتية التي تخصك.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "priv_files_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "CV files are stored on Cloudflare R2, not on this website. Downloading a CV needs a signed-in account that is allowed to open that CV.",
+  "original": "ملفات السير محفوظة على Cloudflare R2، مش على الموقع نفسه. تنزيل أي سيرة محتاج حساب مسجل دخول ومسموح له يفتح السيرة دي.",
+  "new": "ملفات السير الذاتية مخزّنة على Cloudflare R2 وليست على الموقع نفسه. ويتطلب تنزيل أي سيرة ذاتية حساباً مسجّل الدخول ومصرّحاً له بفتح تلك السيرة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "priv_stats_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "We count page views per day, without cookies and without personal data. If your browser asks sites not to track you, we do not count the visit.",
+  "original": "بنعدّ مشاهدات الصفحات يوم بيوم، من غير كوكيز ومن غير بيانات شخصية. ولو المتصفح بيطلب من المواقع عدم التتبع، مش بنعدّ الزيارة.",
+  "new": "نحسب مشاهدات الصفحات يوماً بيوم، دون ملفات تعريف الارتباط (كوكيز) ودون بيانات شخصية. وإذا كان متصفحك يطلب من المواقع عدم التتبع فلا نحتسب الزيارة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "priv_fonts_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "The page loads its fonts from Google Fonts, so Google receives your IP address when the page opens.",
+  "original": "الصفحة بتحمّل الخطوط من Google Fonts، فجوجل بيشوف عنوان الـ IP بتاعك وقت فتح الصفحة.",
+  "new": "تحمّل الصفحة الخطوط من Google Fonts، لذا ترى Google عنوان IP الخاص بك عند فتح الصفحة.",
+  "category": "dialect to formal",
+  "note": "Faithful conversion only. The sentence is INACCURATE (fonts are self-hosted); the corrected Privacy redraft replaces it."
+ },
+ {
+  "key": "priv_contact_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Anything else",
+  "original": "أي حاجة تانية",
+  "new": "أي شيء آخر",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "priv_contact_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Write to pharmandi9@gmail.com, including to have a CV deleted.",
+  "original": "اكتب على pharmandi9@gmail.com، وكمان لو عايز تحذف سيرة.",
+  "new": "راسلنا على pharmandi9@gmail.com، بما في ذلك لطلب حذف سيرة ذاتية.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "pj_logo_failed",
+  "location": "dictionary I18N.ar",
+  "english_context": "The logo did not upload, so the post was saved without it.",
+  "original": "الشعار ما اترفعش، فالإعلان اتحفظ من غيره.",
+  "new": "تعذّر رفع الشعار، فحُفظ الإعلان من دونه.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_priv",
+  "location": "dictionary I18N.ar",
+  "english_context": "CVs are not public. Only a company carrying the gold seal can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.",
+  "original": "السير مش عامة. الشركات اللي معاها الشارة الذهبية بس هي اللي تقدر تفتح السيرة المعتمدة وبيانات التواصل. ومفيش حاجة بتظهر قبل ما فارماندي توافق على السيرة.",
+  "new": "السير الذاتية ليست عامة. لا يستطيع فتح السيرة المعتمدة وبيانات التواصل إلا الشركات الحاصلة على الشارة الصفراء، ولا يظهر شيء قبل موافقة فارماندي على السيرة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ad_expiring",
+  "location": "dictionary I18N.ar",
+  "english_context": "{n} days left",
+  "original": "فاضل {n} يوم",
+  "new": "المتبقي: {n} يوم",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ad_expiry_tip",
+  "location": "dictionary I18N.ar",
+  "english_context": "A listing stays on the board for 90 days. After that it is marked expired and its owner can renew it in one tap.",
+  "original": "الإعلان بيفضل على الموقع 90 يوم. بعدها بيتعلم منتهي، وصاحبه يقدر يجدده بضغطة.",
+  "new": "يبقى الإعلان على الموقع 90 يوماً، ثم يُوسَم بأنه منتهٍ، ويستطيع صاحبه تجديده بضغطة واحدة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ad_renewed",
+  "location": "dictionary I18N.ar",
+  "english_context": "Renewed",
+  "original": "اتجدد",
+  "new": "تم التجديد",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ad_renew_failed",
+  "location": "dictionary I18N.ar",
+  "english_context": "The renewal did not go through. Nothing changed.",
+  "original": "التجديد ما تمش. مفيش حاجة اتغيرت.",
+  "new": "تعذّر التجديد. لم يتغير شيء.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "co_unverified_tip",
+  "location": "dictionary I18N.ar",
+  "english_context": "Pharmandi has not verified this company yet. The ad was checked; the company was not.",
+  "original": "فارماندي لسه ما تحققتش من الشركة دي. الإعلان اتراجع، لكن الشركة نفسها مش موثقة.",
+  "new": "لم تتحقق فارماندي من هذه الشركة بعد. روجع الإعلان، لكن الشركة نفسها غير موثقة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "reg_empty_paid",
+  "location": "dictionary I18N.ar",
+  "english_context": "No subscribed companies yet.",
+  "original": "مفيش شركات مشتركة لسه.",
+  "new": "لا توجد شركات مشتركة بعد.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "reg_empty_none",
+  "location": "dictionary I18N.ar",
+  "english_context": "No companies have registered yet.",
+  "original": "مفيش شركات مسجلة لسه.",
+  "new": "لا توجد شركات مسجلة بعد.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "pm_action_failed",
+  "location": "dictionary I18N.ar",
+  "english_context": "That did not go through. Nothing was changed. Try again, and if it keeps failing tell Pharmandi.",
+  "original": "الحاجة دي ماتمّتش. مفيش حاجة اتغيرت. جرب تاني، ولو فضلت تفشل كلم فارماندي.",
+  "new": "تعذّر إتمام العملية. لم يتغير شيء. حاول مرة أخرى، وإن استمر الخطأ فتواصل مع فارماندي على pharmandi9@gmail.com.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cv_remove_file_failed",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your CV was not removed: its file could not be deleted just now. Try again in a moment.",
+  "original": "سيرتك ماتشالتش: الملف نفسه ماتمسحش دلوقتي. جرب تاني بعد شوية.",
+  "new": "لم تُحذف سيرتك الذاتية لأن الملف نفسه تعذّر حذفه الآن. حاول مرة أخرى بعد قليل.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "acct_profile_fail",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your account was created, but your profile could not be saved. Sign in again and it finishes on its own.",
+  "original": "حسابك اتعمل، بس بروفايلك ماتحفظش. سجل دخول تاني وهو هيكمل لوحده.",
+  "new": "أُنشئ حسابك لكن تعذّر حفظ ملفك الشخصي. سجّل الدخول مرة أخرى وسيكتمل الحفظ تلقائياً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "hr_emails_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "HR Emails",
+  "original": "إيميلات الموارد البشرية",
+  "new": "البريد الإلكتروني للموارد البشرية",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "su_co_site_bad",
+  "location": "dictionary I18N.ar",
+  "english_context": "The website must start with https://",
+  "original": "لينك الموقع لازم يبدأ بـ https://",
+  "new": "يجب أن يبدأ رابط الموقع بـ https://",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "su_co_card_fail",
+  "location": "dictionary I18N.ar",
+  "english_context": "The account is made, but the company card was not saved. Open your profile and save it again.",
+  "original": "الحساب اتعمل، بس كارت الشركة ما اتحفظش. افتح البروفايل واحفظه تاني.",
+  "new": "أُنشئ الحساب لكن تعذّر حفظ بطاقة الشركة. افتح الملف الشخصي واحفظها مرة أخرى.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "su_co_created",
+  "location": "dictionary I18N.ar",
+  "english_context": "Company account created. Pharmandi has been told and will review your card.",
+  "original": "حساب الشركة اتعمل. فارماندي عرف، وهيراجع الكارت.",
+  "new": "أُنشئ حساب الشركة. تم إخطار فارماندي وستراجع البطاقة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "own_new_cos",
+  "location": "dictionary I18N.ar",
+  "english_context": "New companies waiting",
+  "original": "شركات جديدة مستنية",
+  "new": "شركات جديدة بانتظار المراجعة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "co_waiting",
+  "location": "dictionary I18N.ar",
+  "english_context": "Waiting",
+  "original": "مستنية",
+  "new": "بانتظار المراجعة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "co_badge_give",
+  "location": "dictionary I18N.ar",
+  "english_context": "Give badge",
+  "original": "ادّي الشارة",
+  "new": "منح الشارة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "co_badge_take",
+  "location": "dictionary I18N.ar",
+  "english_context": "Remove badge",
+  "original": "شيل الشارة",
+  "new": "سحب الشارة",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ad_edit",
+  "location": "dictionary I18N.ar",
+  "english_context": "Edit",
+  "original": "عدّل",
+  "new": "تعديل",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "ad_saved",
+  "location": "dictionary I18N.ar",
+  "english_context": "Saved. Your listing is updated.",
+  "original": "اتحفظ. إعلانك اتعدّل.",
+  "new": "تم الحفظ. عُدّل إعلانك.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ad_edit_failed",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your edit was not saved. Nothing changed. Try again.",
+  "original": "التعديل ماتحفظش. مفيش حاجة اتغيرت. جرّب تاني.",
+  "new": "تعذّر حفظ التعديل. لم يتغير شيء. حاول مرة أخرى.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "ad_edit_pending",
+  "location": "dictionary I18N.ar",
+  "english_context": "Saved. The ad goes back to Pharmandi for approval before it shows again.",
+  "original": "اتحفظ. الإعلان رجع لفارماندي للموافقة قبل ما يظهر تاني.",
+  "new": "تم الحفظ. أُعيد الإعلان إلى فارماندي للموافقة قبل أن يظهر من جديد.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "kind_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Which one are you?",
+  "original": "إنت مين؟",
+  "new": "من أنت؟",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "kind_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "This decides what your account can do here.",
+  "original": "ده بيحدد حسابك يعمل إيه في الموقع.",
+  "new": "يحدد هذا ما يستطيع حسابك فعله في الموقع.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "kind_co_review",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your company card goes to Pharmandi for review before it appears in Companies.",
+  "original": "كارت شركتك بيروح لفارماندي للمراجعة قبل ما يظهر في الشركات.",
+  "new": "تُرسل بطاقة شركتك إلى فارماندي للمراجعة قبل ظهورها في قسم الشركات.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "kind_co_save",
+  "location": "dictionary I18N.ar",
+  "english_context": "Create my company card",
+  "original": "اعمل كارت شركتي",
+  "new": "أنشئ بطاقة شركتي",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "logo_too_big",
+  "location": "dictionary I18N.ar",
+  "english_context": "That picture is over 3 MB. Please choose a smaller one.",
+  "original": "الصورة أكبر من 3 ميجا. اختار صورة أصغر.",
+  "new": "حجم الصورة أكبر من 3 ميجابايت. اختر صورة أصغر.",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_view_list",
+  "location": "dictionary I18N.ar",
+  "english_context": "List",
+  "original": "بالطول",
+  "new": "قائمة",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_view_2",
+  "location": "dictionary I18N.ar",
+  "english_context": "2 per row",
+  "original": "اتنين في صف",
+  "new": "اثنان في كل صف",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_view_3",
+  "location": "dictionary I18N.ar",
+  "english_context": "3 per row",
+  "original": "تلاتة في صف",
+  "new": "ثلاثة في كل صف",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_view_4",
+  "location": "dictionary I18N.ar",
+  "english_context": "4 per row",
+  "original": "أربعة في صف",
+  "new": "أربعة في كل صف",
+  "category": "defect / terminology",
+  "note": ""
+ },
+ {
+  "key": "cvs_admin_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Admin view: every CV, approved first. A CV waiting or rejected is marked, and no company can see it.",
+  "original": "عرض الأدمن: كل السير، الموافق عليها الأول. المعلقة والمرفوضة معلمة ومفيش شركة بتشوفها.",
+  "new": "عرض الأدمن: كل السير الذاتية، والموافَق عليها أولاً. السير المعلّقة والمرفوضة موسومة ولا تراها أي شركة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_admin_pending_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Waiting: no company sees this CV until you approve it.",
+  "original": "معلقة: مفيش شركة بتشوف السيرة دي لحد ما توافق عليها.",
+  "new": "معلّقة: لا تراها أي شركة إلى أن توافق عليها.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "cvs_admin_rejected_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Rejected: no company sees this CV.",
+  "original": "مرفوضة: مفيش شركة بتشوف السيرة دي.",
+  "new": "مرفوضة: لا تراها أي شركة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "mkt_empty",
+  "location": "dictionary I18N.ar",
+  "english_context": "Nothing listed here yet. Machines and spare parts appear here once they are posted.",
+  "original": "لا يوجد شيء هنا بعد. الماكينات وقطع الغيار بتظهر هنا أول ما تتضاف.",
+  "new": "لا يوجد شيء هنا بعد. ستظهر الماكينات وقطع الغيار هنا فور نشرها.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "comp_empty",
+  "location": "dictionary I18N.ar",
+  "english_context": "Nothing listed here yet. Companies appear here once they are added.",
+  "original": "لا يوجد شيء هنا بعد. الشركات بتظهر هنا أول ما تتضاف.",
+  "new": "لا يوجد شيء هنا بعد. ستظهر الشركات هنا فور إضافتها.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "sell_contact_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "This appears on your public listing, so anyone can see it. Use an address or number you are happy to publish.",
+  "original": "الحاجة دي بتظهر في إعلانك العام، يعني أي حد يقدر يشوفها. اكتب عنوان أو رقم موافق تنشره.",
+  "new": "يظهر هذا في إعلانك العام، أي يستطيع أي شخص الاطلاع عليه. اكتب عنواناً أو رقماً توافق على نشره.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "pj_contact_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "This appears on your public job listing, so anyone can see it. Use an address or number you are happy to publish.",
+  "original": "الحاجة دي بتظهر في إعلان الوطيفة العام، يعني أي حد يقدر يشوفه. اكتب عنوان أو رقم موافق تنشره.",
+  "new": "يظهر هذا في إعلان الوظيفة العام، أي يستطيع أي شخص الاطلاع عليه. اكتب عنواناً أو رقماً توافق على نشره.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_out",
+  "location": "dictionary I18N.ar",
+  "english_context": "Sign in to your account and we will send a fresh verification link.",
+  "original": "سجّل دخول على حسابك وإحنا هنبعتلك لينك تحقق جديد.",
+  "new": "سجّل الدخول إلى حسابك وسنرسل إليك رابط تحقق جديداً.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_exp",
+  "location": "dictionary I18N.ar",
+  "english_context": "That link has expired or was already used. A verification link works once and lasts about an hour. Send a fresh one below.",
+  "original": "اللينك ده انتهت صلاحيته أو اتستخدم قبل كده. اللينك بيشتغل مرة واحدة وصلاحيته ساعة تقريبًا. ابعت واحد جديد من تحت.",
+  "new": "انتهت صلاحية هذا الرابط أو سبق استخدامه. الرابط صالح لاستخدام واحد ولمدة ساعة تقريباً. أرسل رابطاً جديداً من الأسفل.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_ok",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your email is verified. You can carry on.",
+  "original": "إيميلك اتأكد. تقدر تكمل.",
+  "new": "تم تأكيد بريدك الإلكتروني. يمكنك المتابعة.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vfy_fail",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your account was created, but the verification email could not be sent. Press the button to try again.",
+  "original": "حسابك اتعمل، بس إيميل التحقق مابعتش. دوس على الزرار وجرّب تاني.",
+  "new": "تم إنشاء حسابك، لكن تعذّر إرسال رسالة التحقق. اضغط الزر وحاول مرة أخرى.",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "buy_p_agent",
+  "location": "dictionary I18N.ar",
+  "english_context": "Buying goes through the company's agent in your country. Here is exactly how it works:",
+  "original": "الشراء بيتم من خلال وكيل الشركة في بلدك. والخطوات كالتالي:",
+  "new": "يتم الشراء عبر وكيل الشركة في بلدك. والخطوات كالتالي:",
+  "category": "dialect to formal",
+  "note": ""
+ },
+ {
+  "key": "vb_premium",
+  "location": "dictionary I18N.ar",
+  "english_context": "Verified Premium company",
+  "original": "شركة موثقة على بريميوم",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "vb_plus",
+  "location": "dictionary I18N.ar",
+  "english_context": "Verified Premium Plus company",
+  "original": "شركة موثقة على بريميوم بلس",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "cvpay_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "You need the Basic subscription to publish your CV",
+  "original": "محتاج اشتراك أساسي عشان تنشر سيرتك الذاتية",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "cvpay_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Everything you filled in is still on this form. Subscribe and press Add my CV again, or write to pharmandi9@gmail.com.",
+  "original": "كل اللي كتبته لسه موجود في الفورم. اشترك واضغط أضف سيرتي تاني، أو اكتب على pharmandi9@gmail.com",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "cvpay_cta",
+  "location": "dictionary I18N.ar",
+  "english_context": "Subscribe",
+  "original": "اشترك",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "cvpay_back",
+  "location": "dictionary I18N.ar",
+  "english_context": "Back to my CV",
+  "original": "ارجع لسيرتي",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "own_ap_q",
+  "location": "dictionary I18N.ar",
+  "english_context": "Set the company's plan to {p} and remove the request? The plan shows on the Companies page. It does not open the CVs.",
+  "original": "تحوّل خطة الشركة لـ{p} وتشيل الطلب؟ الخطة بتظهر على صفحة الشركات بس، ومش بتفتح السير.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plans_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Subscriptions",
+  "original": "الاشتراكات",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plans_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Anyone can create an account and look around. Everything else needs a subscription. Ask us for the current plan details.",
+  "original": "أي حد يعمل حساب ويتفرج. والباقي كله محتاج اشتراك. كلّمنا لمعرفة تفاصيل الخطط الحالية",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "nav_plans",
+  "location": "dictionary I18N.ar",
+  "english_context": "Subscriptions",
+  "original": "الاشتراكات",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plans_what_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "What each subscription includes",
+  "original": "كل اشتراك بياخد إيه",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plans_feature",
+  "location": "dictionary I18N.ar",
+  "english_context": "Feature",
+  "original": "الميزة",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plans_cta",
+  "location": "dictionary I18N.ar",
+  "english_context": "Create a company profile",
+  "original": "اعمل ملف شركة",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plans_cta_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "You can also create a company profile first, then pick a plan.",
+  "original": "أو اعمل ملف الشركة الأول وبعدين اختار الخطة.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plans_choose",
+  "location": "dictionary I18N.ar",
+  "english_context": "Choose",
+  "original": "اختر",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plans_choose_free",
+  "location": "dictionary I18N.ar",
+  "english_context": "Create a free account",
+  "original": "اعمل حساب مجاني",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Subscription request",
+  "original": "طلب اشتراك",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Send this request and Pharmandi contacts you to arrange the subscription.",
+  "original": "ابعت الطلب وفارمادي هيكلمك علشان نرتب الاشتراك.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_nopay",
+  "location": "dictionary I18N.ar",
+  "english_context": "There is no online payment on the site yet. Nothing is charged now.",
+  "original": "مفيش دفع أونلاين على الموقع لحد دلوقتي. مش هيتخصم منك أي حاجة دلوقتي.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_f_name",
+  "location": "dictionary I18N.ar",
+  "english_context": "Your name",
+  "original": "اسمك",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_f_co",
+  "location": "dictionary I18N.ar",
+  "english_context": "Company",
+  "original": "الشركة",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_f_email",
+  "location": "dictionary I18N.ar",
+  "english_context": "Email",
+  "original": "الإيميل",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_f_phone",
+  "location": "dictionary I18N.ar",
+  "english_context": "Phone (WhatsApp)",
+  "original": "الموبايل (واتساب)",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_f_note",
+  "location": "dictionary I18N.ar",
+  "english_context": "Anything we should know? (optional)",
+  "original": "حاجة تحب تقولها؟ (اختياري)",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_send",
+  "location": "dictionary I18N.ar",
+  "english_context": "Send request",
+  "original": "ابعت الطلب",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_done_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Request sent",
+  "original": "الطلب اتبعت",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_done_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Pharmandi will contact you to arrange the subscription and payment.",
+  "original": "فارمادي هيكلمك علشان نرتب الاشتراك والدفع.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_err",
+  "location": "dictionary I18N.ar",
+  "english_context": "The request was not sent. Try again.",
+  "original": "الطلب مابعتهوش. جرب تاني.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plan_demo",
+  "location": "dictionary I18N.ar",
+  "english_context": "Demo only — not sent.",
+  "original": "ديمو فقط — مفيش إرسال.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "own_planreqs",
+  "location": "dictionary I18N.ar",
+  "english_context": "Subscription requests",
+  "original": "طلبات الاشتراك",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "cvs_lock_plans",
+  "location": "dictionary I18N.ar",
+  "english_context": "See subscriptions",
+  "original": "شوف الاشتراكات",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plock_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Buying needs a subscription",
+  "original": "الشراء محتاج اشتراك",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plock_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "A free account can browse the site. To buy machines, parts and supplies in the Marketplace and Supplies, take the Basic subscription or higher.",
+  "original": "الحساب المجاني بيتصفح الموقع بس. عشان تشتري ماكينات أو قطع أو مستلزمات من السوق والمستلزمات، خد اشتراك أساسي أو أعلى.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plock_cv_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Adding a CV needs a subscription",
+  "original": "رفع السيرة محتاج اشتراك",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plock_cv_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "A free account can browse the site. Putting your CV on Pharmandi needs a paid account, and Pharmandi sets those up directly: there is no online payment yet. Write to pharmandi9@gmail.com. CVs are opened by companies Pharmandi has verified.",
+  "original": "الحساب المجاني بيتصفح الموقع بس. عشان تحط سيرتك على فارماندي محتاج حساب مدفوع، وفارماندي بتعمل الحسابات دي بنفسها: مفيش دفع أونلاين لسه. ابعت لـ pharmandi9@gmail.com. والسير بتفتحها الشركات اللي فارماندي وثّقتها.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "plock_cta",
+  "location": "dictionary I18N.ar",
+  "english_context": "See subscriptions",
+  "original": "شوف الاشتراكات",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "pub_lock_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "Publishing needs Premium or Premium Plus",
+  "original": "النشر محتاج بريميوم أو بريميوم بلس",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "pub_lock_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Adding your own machine, instrument or supply item to the site is part of Premium and Premium Plus. Basic does not include publishing.",
+  "original": "إضافة ماكينتك أو جهازك أو صنفك على الموقع جزء من بريميوم وبريميوم بلس. أساسي مش داخل فيه النشر.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "pubpay_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "You need a Premium or Premium Plus subscription to publish",
+  "original": "محتاج اشتراك بريميوم أو بريميوم بلس عشان تنشر",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "pubpay_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "Everything you filled in is still on this form. Subscribe and press Submit listing again, or write to pharmandi9@gmail.com.",
+  "original": "كل اللي كتبته لسه موجود في الفورم. اشترك واضغط أرسل الإعلان تاني، أو اكتب على pharmandi9@gmail.com",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "pubpay_cta",
+  "location": "dictionary I18N.ar",
+  "english_context": "Subscribe",
+  "original": "اشترك",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "pubpay_back",
+  "location": "dictionary I18N.ar",
+  "english_context": "Back to my listing",
+  "original": "ارجع لإعلاني",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "api_lock_h",
+  "location": "dictionary I18N.ar",
+  "english_context": "APIs are part of Premium Plus",
+  "original": "APIs جزء من بريميوم بلس",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "api_lock_p",
+  "location": "dictionary I18N.ar",
+  "english_context": "The APIs and raw materials directory, with supplier contacts and quote requests, is included in Premium Plus.",
+  "original": "دليل الـ APIs والمواد الخام، مع بيانات تواصل الموردين وطلب عروض السعر، داخل في بريميوم بلس.",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "api_lock_signin",
+  "location": "dictionary I18N.ar",
+  "english_context": "Sign in",
+  "original": "سجّل دخول",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "api_lock_cta",
+  "location": "dictionary I18N.ar",
+  "english_context": "See subscriptions",
+  "original": "شوف الاشتراكات",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "co_plan_cv",
+  "location": "dictionary I18N.ar",
+  "english_context": "The plan opens CVs",
+  "original": "الباقة بتفتح السير",
+  "new": "",
+  "category": "EXCLUDED (subscription/payment)",
+  "note": "He writes this himself. Must not display to any visitor. Do not convert, do not delete."
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "أنت داخل بحساب، بس مفيش صفحة شركة معتمدة للحساب ده. لو دي شركتك، ابعت طلب استلام الصفحة من قسم الشركات، ولما الإدارة توافق على الطلب وتديك شارة التوثيق تفتح اللوحة دي بالكامل.",
+  "new": "أنت مسجّل الدخول، لكن لا توجد صفحة شركة معتمدة لهذا الحساب. إن كانت هذه شركتك، فأرسل طلب ملكية الصفحة من قسم الشركات، وعندما توافق الإدارة على الطلب وتمنحك شارة التوثيق تُفتح هذه اللوحة بالكامل.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "أي تعديل بيعمله الشركة بيبان على طول، ومحدش غيرها يقدر يعدّل",
+  "new": "يظهر أي تعديل تجريه الشركة فوراً، ولا يستطيع التعديل غيرها",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "أي شركة تحب إننا نشيل شعارها أو صورتها من الصفحة، تقول لنا وتتشال في نفس اليوم.",
+  "new": "إذا رغبت أي شركة في إزالة شعارها أو صورتها من الصفحة، فيكفي أن تخبرنا وتُزال في اليوم نفسه.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "إرسال لينك التحقق",
+  "new": "إرسال رابط التحقق",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "افتح الرسالة واضغط اللينك، وبعدها ارجع للصفحة دي وكمّل.",
+  "new": "افتح الرسالة واضغط على الرابط، ثم عد إلى هذه الصفحة وأكمل.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "الإيميل لازم يكون إيميل شغل، مش إيميل مجاني زي Yahoo أو Gmail. مش شرط يكون على دومين الشركة نفسها.",
+  "new": "يجب أن يكون البريد الإلكتروني بريد عمل، وليس بريداً مجانياً مثل Yahoo أو Gmail. ولا يُشترط أن يكون على نطاق الشركة نفسها.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "التحقق من الإيميل",
+  "new": "التحقق من البريد الإلكتروني",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "الحساب ده مش معتمد على صفحة شركة",
+  "new": "هذا الحساب غير معتمد على صفحة شركة",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "الحفظ بيتسجل في بيانات الشركة. التليفون والبريد بيشوفهم صاحب الصفحة المعتمد والإدارة بس، والباقي ظاهر على صفحة الشركة.",
+  "new": "يُسجَّل الحفظ في بيانات الشركة. لا يطّلع على الهاتف والبريد الإلكتروني إلا صاحب الصفحة المعتمد والإدارة، أما بقية البيانات فتظهر على صفحة الشركة.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "السير الذاتية اللي الشركة بتستقبلها.",
+  "new": "السير الذاتية التي تستقبلها الشركة.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "الصفحة اللي بتستلمها:",
+  "new": "الصفحة التي تطلب ملكيتها:",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "العلامة الصفراء بتظهر جنب اسم الشركة في الدليل وفي صفحتها",
+  "new": "تظهر العلامة الصفراء بجانب اسم الشركة في الدليل وفي صفحتها",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "القسم ده لسه مش مبني. مفيش سير ذاتية متاحة للشركة دي، ومفيش زرار هنا بيعمل حاجة لحد ما يتبني.",
+  "new": "هذا القسم لم يُبنَ بعد. لا توجد سير ذاتية متاحة لهذه الشركة، ولا يوجد هنا زر فعّال إلى أن يكتمل بناؤه.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "القسم ده لسه مش مبني. مفيش وظائف منشورة من الشركة دي، ومفيش زرار هنا بيعمل حاجة لحد ما يتبني.",
+  "new": "هذا القسم لم يُبنَ بعد. لا توجد وظائف منشورة من هذه الشركة، ولا يوجد هنا زر فعّال إلى أن يكتمل بناؤه.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "اللوحة دي بتفتح لصاحب الصفحة المعتمد بس. سجّل الدخول بحساب الشركة، ولو الصفحة لسه مش تحت حسابك ابعت طلب استلامها من قسم الشركات.",
+  "new": "تُفتح هذه اللوحة لصاحب الصفحة المعتمد فقط. سجّل الدخول بحساب الشركة، وإن لم تكن الصفحة مرتبطة بحسابك بعد فأرسل طلب ملكيتها من قسم الشركات.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "اللي عندكم دلوقتي. اضغط على أي منتج تعدّله، أو أضف منتج جديد.",
+  "new": "المنتجات المتوفرة لديكم حالياً. اضغط على أي منتج لتعديله، أو أضف منتجاً جديداً.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "اللي هيحصل بعد الموافقة",
+  "new": "ما سيحدث بعد الموافقة",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "اللينك بيتبعت على الإيميل اللي كتبته بالظبط، ومحدش بيقدر يستلم الصفحة من غير ما يفتح الرسالة.",
+  "new": "يُرسل الرابط إلى البريد الإلكتروني الذي كتبته تماماً، ولا يستطيع أحد طلب ملكية الصفحة دون فتح الرسالة.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "اللينك صالح لمدة ساعة. لو مفيش رسالة، بص في السبام أو استنى دقيقتين.",
+  "new": "الرابط صالح لمدة ساعة. إن لم تصلك الرسالة فتفقّد مجلد الرسائل غير المرغوب فيها أو انتظر دقيقتين.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "المعدات اللي بتعرضوها للبيع أو للإيجار.",
+  "new": "المعدات التي تعرضونها للبيع أو للإيجار.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "الوظائف اللي الشركة بتنشرها.",
+  "new": "الوظائف التي تنشرها الشركة.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "بعتنالك لينك تأكيد على",
+  "new": "أرسلنا إليك رابط تأكيد على",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "بيانات كل شركة من موقعها الرسمي. الصفحات دي معاينة اتعملت من بيانات منشورة، ولسه محتاجة تأكيد الشركة. الشعار والصور بترفعها الشركة نفسها لما تستلم صفحتها.",
+  "new": "بيانات كل شركة مأخوذة من موقعها الرسمي. هذه الصفحات معاينة أُنشئت من بيانات منشورة، وما زالت تحتاج إلى تأكيد من الشركة. أما الشعار والصور فترفعها الشركة نفسها عند طلبها ملكية صفحتها.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "ثلاث خطوات: التأكيد، التحقق من الإيميل، وبعدها طلبك بيروح للإدارة.",
+  "new": "ثلاث خطوات: التأكيد، ثم التحقق من البريد الإلكتروني، ثم يُرسل طلبك إلى الإدارة.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "دي البيانات اللي كتبناها من موقعكم. عدّل أي حاجة، ولو في حاجة غلط صحّحها.",
+  "new": "هذه البيانات التي أخذناها من موقعكم. عدّلوا ما تشاؤون، وصحّحوا أي خطأ تجدونه.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "شعار الشركة والصور اللي بتظهر على صفحتها. التغيير بيتسجل لما تدوس حفظ الصور.",
+  "new": "شعار الشركة والصور التي تظهر على صفحتها. يُسجَّل التغيير عند الضغط على «حفظ الصور».",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "ضغطت اللينك — كمّل",
+  "new": "بعد الضغط على الرابط، أكمل",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "طلبك وصل ومحفوظ، وفي انتظار موافقة الإدارة قبل ما الصفحة تتفتح للتعديل. هنبلغك على نفس الإيميل.",
+  "new": "وصلنا طلبك وتم حفظه، وهو بانتظار موافقة الإدارة قبل أن تُفتح الصفحة للتعديل. سنبلغك على البريد الإلكتروني نفسه.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "ليه التأكيد على إيميل الشركة",
+  "new": "لماذا يلزم التأكيد على بريد الشركة الإلكتروني",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "مفيش صفحة للشركة دي، ومفيش بيانات منشورة عنها.",
+  "new": "لا توجد صفحة لهذه الشركة، ولا بيانات منشورة عنها.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "PNG أو SVG، 512 بكسل على الأقل. الشعار الحالي هو اللي على صفحة الشركة.",
+  "new": "PNG أو SVG، بحجم 512 بكسل على الأقل. الشعار الحالي هو الشعار الظاهر على صفحة الشركة.",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "استلم الصفحة ←",
+  "new": "اطلب ملكية الصفحة ←",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "(html)",
+  "location": "index.html markup, t-ar text",
+  "english_context": "",
+  "original": "استلام الصفحة",
+  "new": "طلب ملكية الصفحة",
+  "category": "dialect to formal (HTML)",
+  "note": "Exact text match; apply longest strings first"
+ },
+ {
+  "key": "acct_fav",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Favorites",
+  "new": "Favourites",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "fav_h",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Your favorites",
+  "new": "Your favourites",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "fav_empty",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "No favorites yet. Tap the heart on a machine or product to save it here.",
+  "new": "No favourites yet. Select the heart on a machine or product to save it here.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "qc_dist_chip",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Authorized distributors",
+  "new": "Authorised distributors",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "about_w_t",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Who are we",
+  "new": "Who we are",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "reqs_empty",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "No requests yet. Add items to your cart and tap Request a quote.",
+  "new": "No requests yet. Add items to your cart and press Request a quote.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "signin_p",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "One tap with Google, or use your email.",
+  "new": "Continue with Google, or use your email.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cvs_rm_confirm",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Tap again to remove",
+  "new": "Press again to remove",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ad_expiry_tip",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "A listing stays on the board for 90 days. After that it is marked expired and its owner can renew it in one tap.",
+  "new": "A listing stays on the board for 90 days. After that it is marked expired and its owner can renew it in one click.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ad_need_company",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Ads take the company name from your profile, so nothing can be posted under a company that is not yours. Add your company on your profile first, then post the ad again.",
+  "new": "Listings take the company name from your profile, so nothing can be posted under a company that is not yours. Add your company on your profile first, then post the listing again.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "acct_ads",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "My ads",
+  "new": "My listings",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ads_h",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "My ads",
+  "new": "My listings",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ads_empty",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "You have no ads yet. Use Post a job or Post a listing to add one.",
+  "new": "You have no listings yet. Use Post a job or Post a listing to add one.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "post_ad",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Post an ad",
+  "new": "Post a listing",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "post_machine_ad",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Post a machine ad",
+  "new": "Post a machine listing",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "approvals_h",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Post an ad — with admin approval",
+  "new": "Post a listing, with admin approval",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "approvals_p",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Companies post their own job and machine ads. Every ad is reviewed by the site admin before it appears in the public listings, whoever posts it and whatever company name it carries — and the admin can remove any ad at any time.",
+  "new": "Companies post their own job posts and machine listings. Every listing is reviewed by the site admin before it appears in the public listings, whoever posts it and whatever company name it carries, and the admin can remove any listing at any time.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "flow2_t",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Admin reviews first ad",
+  "new": "Admin reviews the first listing",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "flow3_p",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "After approval the company gets a Verified badge. Its later ads go live straight away, no waiting.",
+  "new": "After approval the company gets a Verified badge. Its later listings go live straight away, with no waiting.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "demo_note",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Prototype demo only: ads you submit here are kept in this page session only and are not saved permanently. Reloading the page clears them.",
+  "new": "Prototype demo only: listings you submit here are kept for this page session only and are not saved permanently. Reloading the page clears them.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "pending_p",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Admin view — these ads are NOT visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.",
+  "new": "Admin view: these listings are not visible in Jobs or the Marketplace yet. Approve to publish and verify the company, or reject to discard.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "published_h",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Published ads — admin can remove anytime",
+  "new": "Published listings: the admin can remove any of them at any time",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "published_p",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Every live job and machine ad. Removing here takes it off the public Jobs board / Marketplace immediately in this demo.",
+  "new": "Every live job post and machine listing. Removing one here takes it off the public Jobs board or Marketplace immediately in this demo.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "remove_ad",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Remove ad",
+  "new": "Remove listing",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "no_pending",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "No ads waiting for approval right now.",
+  "new": "No listings waiting for approval right now.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "no_published",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "No published ads to manage.",
+  "new": "No published listings to manage.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ad_type",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Ad type",
+  "new": "Listing type",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ad_type_job",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Job ad — hiring",
+  "new": "Job post: hiring",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ad_submit",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Submit ad",
+  "new": "Submit listing",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "pending_msg",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Pending approval — thank you. Every ad is reviewed by the site admin before it appears. Yours is NOT public yet. Once it is approved, it appears in the public listings, and you can follow it in My ads.",
+  "new": "Pending approval. Thank you. Every listing is reviewed by the site admin before it appears. Yours is not public yet. Once it is approved, it appears in the public listings and you can follow it in My listings.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "published_msg",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Published instantly — your company is Verified, so this ad is now live in public listings.",
+  "new": "Published instantly. Your company is Verified, so this listing is now live in the public listings.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "bell_t_ad",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Ad",
+  "new": "Listing",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "co_unverified_tip",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Pharmandi has not verified this company yet. The ad was checked; the company was not.",
+  "new": "Pharmandi has not verified this company yet. The listing was checked; the company was not.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ad_edit_pending",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Saved. The ad goes back to Pharmandi for approval before it shows again.",
+  "new": "Saved. The listing goes back to Pharmandi for approval before it shows again.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "browse_machines",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Browse Machines",
+  "new": "Browse machines",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "feat_h",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Featured Machines",
+  "new": "Featured machines",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "explore_cat",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Explore Categories",
+  "new": "Explore categories",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "join_brand",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Join as Verified Brand",
+  "new": "Join as a verified brand",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "trust_verified",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Verified Manufacturers",
+  "new": "Verified manufacturers",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "trust_gmp",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "ISO & GMP Certified",
+  "new": "ISO and GMP certified",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cat_h",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Browse Equipment Categories",
+  "new": "Browse equipment categories",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cat_mixers",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Mixers & Blenders",
+  "new": "Mixers and blenders",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cat_capsule",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Capsule Fillers",
+  "new": "Capsule fillers",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cat_presses",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Tablet Presses",
+  "new": "Tablet presses",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cat_filtration",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Sterile Filtration",
+  "new": "Sterile filtration",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cat_packaging",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Packaging Line",
+  "new": "Packaging lines",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "tile_fbd",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Fluid Bed Dryers",
+  "new": "Fluid bed dryers",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "tile_lab",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Lab Equipment",
+  "new": "Lab equipment",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "quote",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Request USD quote",
+  "new": "Request a quote in USD",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "sell_title",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Post a Marketplace listing",
+  "new": "Post a Marketplace listing",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "ap_thanks_h",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Thank you,",
+  "new": "Thank you",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "hero_p",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "A marketplace first: used production machines, priced in USD — plus lab equipment, spare parts, APIs, companies and jobs.",
+  "new": "A marketplace first: used production machines, priced in USD or EGP, plus lab equipment, spare parts, APIs, companies and jobs.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "comp_p2",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Real medicine manufacturers across 17 countries to send your CV to.",
+  "new": "Real manufacturers across 21 countries to send your CV to.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "comp_note",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Real medicine manufacturers (not distributors) across 17 countries. Emails and links are taken from each company’s official website; where a company publishes no verified email, its official application or contact page is linked instead.",
+  "new": "Real manufacturers (not distributors) across 21 countries. Emails and links are taken from each company’s official website; where a company publishes no verified email, its official application or contact page is linked instead.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cvs_lock_h",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "The CVs open to companies that carry the gold seal. If you want them opened, write to pharmandi9@gmail.com and ask for the gold seal.",
+  "new": "CVs are open to companies that carry the yellow seal. To ask for the seal for your company, write to pharmandi9@gmail.com.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cvs_lock_p",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and a company without the gold seal never sees them.",
+  "new": "Candidates send their CVs to Pharmandi, not to the open web. The list, the contact details and the CV files are not public, and a company without the yellow seal never sees them.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cvs_p",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company carrying the gold seal can open an approved CV. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.",
+  "new": "Add your CV once. Pharmandi reviews every CV before any company can see it. Only a company carrying the yellow seal can open an approved CV. Open to pharmacy, medicine, science, engineering, technical and commerce graduates and any other qualification.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cvs_priv",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "CVs are not public. Only a company carrying the gold seal can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.",
+  "new": "CVs are not public. Only a company carrying the yellow seal can open an approved CV and its contact details. Nothing is shown until Pharmandi approves it.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "priv_cv_p2",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "CVs are not public. Only a company carrying the gold seal can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV.",
+  "new": "CVs are not public. Only a company carrying the yellow seal can open an approved CV and its contact details. Nothing is shown to any company until Pharmandi approves the CV.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ },
+ {
+  "key": "cvs_lock_unv",
+  "location": "dictionary I18N.en",
+  "english_context": "",
+  "original": "This account is not verified. Write to pharmandi9@gmail.com and ask Pharmandi to verify your company.",
+  "new": "This account is not verified. Write to pharmandi9@gmail.com and ask Pharmandi to verify your company.",
+  "category": "English fix",
+  "note": "UK spelling / sentence case / listing wording"
+ }
+]

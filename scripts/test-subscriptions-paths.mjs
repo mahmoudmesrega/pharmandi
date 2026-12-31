@@ -17,7 +17,7 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
@@ -34,7 +34,11 @@ await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=' + DBG, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
 
-const rows = JSON.parse(readFileSync(process.env.PM_MAPPING || '/downloads/mapping-62e55483.json', 'utf8'))
+/* 31 Dec 2026: the fixture is committed at tests/fixtures/ and resolved next to this script, so this
+   runs everywhere; PM_MAPPING still overrides it. */
+const MAPPING = process.env.PM_MAPPING || new URL('../tests/fixtures/mapping-62e55483.json', import.meta.url).pathname;
+if (!existsSync(MAPPING)) { console.log('SKIP  subscriptions-paths: the excluded-strings fixture is missing (' + MAPPING + ')'); process.exit(0); }
+const rows = JSON.parse(readFileSync(MAPPING, 'utf8'))
   .filter(r => r.category.startsWith('EXCLUDED') && r.key !== 'nav_plans');
 const NEEDLES = rows.map(r => (r.original || '').trim()).filter(s => s.length > 25);
 const results = [];

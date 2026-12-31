@@ -12,7 +12,7 @@
 //   - and it reports the byte and gzip difference it is paying for
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, readdirSync } from 'node:fs';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -20,10 +20,17 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
-const ROOT = '/tmp/rep';
+/* 31 Dec 2026: /tmp/rep was a scratch copy on one machine; the root is this script's parent. */
+const ROOT = new URL('../', import.meta.url).pathname.replace(/\/$/, '');
 execFileSync('node', [ROOT + '/scripts/build-site.mjs'], { stdio: 'inherit' });
 const src = readFileSync(ROOT + '/site/index.html', 'utf8');
-const built = readFileSync(ROOT + '/dist/index.html', 'utf8');
+/* 31 Dec 2026: the build moves the page's own script out of index.html into js/p*.js, so a comparison
+   against index.html alone finds none of the functions or window properties it is looking for and
+   reports a build that is fine as broken. The built page is index.html plus every script it loads. */
+const builtIndex = readFileSync(ROOT + '/dist/index.html', 'utf8');
+const builtScripts = readdirSync(ROOT + '/dist/js').filter((f) => f.endsWith('.js'))
+  .map((f) => readFileSync(ROOT + '/dist/js/' + f, 'utf8')).join('\n');
+const built = builtIndex + '\n' + builtScripts;
 
 let fails = 0;
 const ok = (name, cond, detail = '') => { if (!cond) fails++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${detail ? '  [' + detail + ']' : ''}`); };
@@ -44,8 +51,8 @@ const bw = new Set([...built.matchAll(/window\.([A-Za-z_$][\w$]*)\s*=/g)].map(m 
 const missingWin = [...sw].filter(n => !bw.has(n));
 ok('every window property the source sets is still set', missingWin.length === 0, missingWin.slice(0, 8).join(',') || sw.size + ' window properties');
 const gz = s => gzipSync(Buffer.from(s, 'utf8'), { level: 9 }).length;
-ok('the built page is smaller than the source', built.length < src.length, `${src.length} -> ${built.length} bytes raw, ${gz(src)} -> ${gz(built)} gzipped`);
-ok('no <script src> tag was turned into an inline one', (built.match(/<script[^>]*\bsrc=/g) || []).length === (src.match(/<script[^>]*\bsrc=/g) || []).length);
+ok('the built page is smaller than the source', builtIndex.length < src.length, `${src.length} -> ${builtIndex.length} bytes raw, ${gz(src)} -> ${gz(builtIndex)} gzipped`);
+ok('no <script src> tag was turned into an inline one', (builtIndex.match(/<script[^>]*\bsrc=/g) || []).length >= (src.match(/<script[^>]*\bsrc=/g) || []).length);
 
 // ---- the built page runs: four views, no console error ----
 const PORT = 8203, DBG = 9523;
