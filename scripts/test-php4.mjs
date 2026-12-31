@@ -15,7 +15,7 @@ import { extname, join } from 'node:path';
 import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const label = process.argv.includes('--label') ? process.argv[process.argv.indexOf('--label') + 1] : 'build';
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/dist';
+const DIR = process.env.PM_SITE_DIR || 'dist';
 const PORT = 8204, DBG = 9524;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

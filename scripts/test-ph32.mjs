@@ -2,7 +2,9 @@
 //   node /tmp/ph32.mjs <page file> <label>
 import { readFileSync } from 'node:fs';
 
-const FILE = process.argv[2] || 'dist/index.html';
+/* 31 Dec 2026: this evaluates the page's own functions from its text, so it reads the source - the
+   build minifies it and moves it into js/*.js. It defaulted to /tmp/rep/site, a scratch copy. */
+const FILE = process.argv[2] || 'site/index.html';
 const LABEL = process.argv[3] || 'page';
 const src = readFileSync(FILE, 'utf8');
 

@@ -1,7 +1,8 @@
 // PH-S2: the page states what it is, in the shape search engines read, and says nothing it cannot prove.
 //   node scripts/test-phs2.mjs
 import { readFileSync } from 'node:fs';
-const DIR = process.env.PM_SITE_DIR || 'dist';
+/* 31 Dec 2026: static checks on the page's text, so the source; it defaulted to a scratch copy. */
+const DIR = process.env.PM_SITE_DIR || 'site';
 const page = readFileSync(DIR + '/index.html', 'utf8');
 let fails = 0;
 const ok = (n, c, d = '') => { if (!c) fails++; console.log(`${c ? 'PASS' : 'FAIL'}  ${n}${d ? '  [' + d + ']' : ''}`); };

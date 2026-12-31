@@ -16,10 +16,12 @@ import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; se
 
 const before = process.argv.includes('--before');
 const PORT = 8210, DBG = 9530;
-let DIR = 'dist';
+/* 31 Dec 2026: this drives the page and then reads its text for the shipped-code checks, and the build
+   minifies that text into js/*.js, so it reads the source. */
+let DIR = 'site';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php29c-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: process.cwd() }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

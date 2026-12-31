@@ -18,7 +18,10 @@ import { extname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
-const DIR = process.env.PM_SITE_DIR || 'dist';
+/* 31 Dec 2026: this one drives the page's own functions in a browser, so it reads the source tree,
+   which is what its second half has always done. It defaulted to /tmp/rep/site, a scratch copy that
+   only ever existed on one machine. */
+const DIR = process.env.PM_SITE_DIR || 'site';
 const PORT = 8237, OLD_PORT = 8238, DBG = 9537;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 
