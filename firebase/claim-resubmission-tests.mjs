@@ -3,7 +3,7 @@
 //     --config /tmp/emu/firebase.json "node /tmp/emu/claim-resub-patched.mjs"
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'node:fs';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, Timestamp } from 'firebase/firestore';
+import { doc, getDoc, getDocs, collection, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, Timestamp } from 'firebase/firestore';
 
 const RULES = readFileSync(process.env.RULES_FILE || 'firestore.rules', 'utf8');
 const env = await initializeTestEnvironment({ projectId: 'pharmandi-resub-patched', firestore: { rules: RULES, host: '127.0.0.1', port: 8085 } });
@@ -40,10 +40,18 @@ const as = (uid) => env.authenticatedContext(uid, { email: uid + '@example.com',
 const admin = () => env.authenticatedContext(ADMIN, { email: 'owner@pharmandi.com', email_verified: true }).firestore();
 
 // the exact write the page makes
+const DAY_START = Timestamp.fromMillis(Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z'));
+/* 31 Dec 2026: a resubmission now costs one unit of the account's daily claim counter, raised in the
+   same batch, so the page's own shape is reproduced here. */
 async function resubmit(uid, slug = SLUG, evId = null) {
   const db = as(uid);
   const cid = uid + '__' + slug;
   const b = writeBatch(db);
+  const cref = doc(db, 'counters', 'claimDay_' + uid);
+  const csnap = await getDoc(cref);
+  const cur = csnap.exists() && csnap.data().dayStart && csnap.data().dayStart.toMillis() === DAY_START.toMillis()
+    ? Number(csnap.data().count || 0) : 0;
+  b.set(cref, { count: cur + 1, dayStart: DAY_START }, { merge: true });
   b.set(doc(db, 'companyClaimEvents', evId || (cid + '__' + Date.now())), {
     uid, slug, status: 'rejected', reviewedAt: Timestamp.fromMillis(2000), reviewedBy: ADMIN,
     reviewNote: 'Domain does not match the company website', workEmail: 'ops@qa-test-pharma.com',
@@ -65,7 +73,6 @@ const afterDoc = await getDoc(doc(adminDb, 'companyClaims', A + '__' + SLUG));
 const after = { claim: afterDoc.exists() ? afterDoc.data() : null };
 rec('P-2', 'after resubmission the claim is pending and the decision fields are clear', 'clean', (after.claim.status === 'pending' && after.claim.reviewedBy === '' && after.claim.reviewNote === '' && after.claim.reviewedAt === null) ? 'clean' : JSON.stringify(after.claim).slice(0, 200));
 
-const { getDocs, collection } = await import('firebase/firestore');
 const historyKept = (await getDocs(collection(adminDb, 'companyClaimEvents'))).docs.map((d) => d.data());
 const kept = historyKept.length && historyKept[0].status === 'rejected' && historyKept[0].reviewNote ? 'kept' : 'lost';
 rec('P-3', 'the rejected decision survives as a companyClaimEvents record', 'kept', kept, historyKept.length + ' record(s)');

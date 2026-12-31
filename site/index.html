@@ -11439,9 +11439,32 @@ async function pmBootFB(){
         reviewedBy:'',
         reviewNote:''
       };
-      var res=await BE.createOnce(ref,data);
-      var d0=res.data||{};
-      return {existing:!res.created,status:String(d0.status||'pending'),claim:d0};
+      /* 31 Dec 2026, the server-side cap: the claim and its day counter go in one commit, because the
+         rules now refuse a claim that does not raise counters/claimDay_<uid> in the same batch. The
+         local check above stays as a courtesy - it turns the sixth claim of the day into a message
+         instead of a bare permission error - but it is no longer the control.
+         The claim is read first: the get rule now answers false for a document that does not exist
+         instead of raising an evaluation error, so this read is safe, and it means an existing claim
+         (pending, approved or rejected) is never overwritten by a second submission. */
+      var pre=null;
+      try{ pre=await fs.getDoc(ref); }catch(e){ pre=null; }
+      if(pre&&pre.exists()) return {existing:true,status:String((pre.data()||{}).status||'pending'),claim:pre.data()||{}};
+      var counterRef=fs.doc(db,'counters','claimDay_'+String(u.uid));
+      var csnap=null;
+      try{ csnap=await fs.getDoc(counterRef); }catch(e){ csnap=null; }
+      var dayMs=pmDayStart().ms;
+      var prevCount=(csnap&&csnap.exists()&&csnap.data()&&csnap.data().dayStart
+        && typeof csnap.data().dayStart.toMillis==='function'
+        && csnap.data().dayStart.toMillis()===dayMs) ? Number(csnap.data().count||0) : 0;
+      if(prevCount+1>CLAIM_DAY_CAP) throw Object.assign(new Error('claim-day-cap'),{code:'claim-day-cap'});
+      var wb=fs.writeBatch(db);
+      wb.set(counterRef,{count:prevCount+1,dayStart:fs.Timestamp.fromMillis(dayMs)},{merge:true});
+      wb.set(ref,data);
+      await wb.commit();
+      var back=null;
+      try{ back=await fs.getDoc(ref); }catch(e){ back=null; }
+      var d0=(back&&back.exists()?back.data():null)||data;
+      return {existing:false,status:String(d0.status||'pending'),claim:d0};
     },
     /* 31 Dec 2026: the resubmission a rejected claim never had. One commit: the decision that was
        taken is copied into companyClaimEvents, and the claim goes back to pending with the fields a
@@ -11459,7 +11482,18 @@ async function pmBootFB(){
       var d=cur.data()||{};
       if(String(d.status||'')!=='rejected') return {status:String(d.status||'pending'),claim:d};
       var work=String((o&&o.workEmail)||d.workEmail||'').trim().toLowerCase().slice(0,160);
+      /* 31 Dec 2026: a resubmission is a new place in the admin's queue, so the rules charge it the
+         same daily unit as a first claim. The counter goes in the same commit. */
+      var cRef=fs.doc(db,'counters','claimDay_'+String(u.uid));
+      var cSnap=null;
+      try{ cSnap=await fs.getDoc(cRef); }catch(e){ cSnap=null; }
+      var dayMs=pmDayStart().ms;
+      var prevN=(cSnap&&cSnap.exists()&&cSnap.data()&&cSnap.data().dayStart
+        && typeof cSnap.data().dayStart.toMillis==='function'
+        && cSnap.data().dayStart.toMillis()===dayMs) ? Number(cSnap.data().count||0) : 0;
+      if(prevN+1>CLAIM_DAY_CAP) throw Object.assign(new Error('claim-day-cap'),{code:'claim-day-cap'});
       var b=fs.writeBatch(db);
+      b.set(cRef,{count:prevN+1,dayStart:fs.Timestamp.fromMillis(dayMs)},{merge:true});
       b.set(fs.doc(db,'companyClaimEvents',cid+'__'+Date.now()),{
         uid:String(u.uid), slug:slug, status:String(d.status||'rejected'),
         reviewedAt:(d.reviewedAt&&typeof d.reviewedAt.toMillis==='function')?d.reviewedAt:null,

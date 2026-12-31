@@ -24,6 +24,16 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts', CLAIMANT), { plan: 'free', verified: false, company: 'QA Test Company', created: 1 });
 });
 
+/* 31 Dec 2026: the rules now charge every claim and every resubmission one unit of the account's
+   daily claim counter, raised in the same batch, so every write here carries it. */
+const DAY_START = Timestamp.fromMillis(Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z'));
+async function claimDay(db, uid, next) {
+  const ref = (await import('firebase/firestore')).doc(db, 'counters', 'claimDay_' + uid);
+  const snap = await (await import('firebase/firestore')).getDoc(ref);
+  const cur = snap.exists() && snap.data().dayStart && snap.data().dayStart.toMillis() === DAY_START.toMillis()
+    ? Number(snap.data().count || 0) : 0;
+  return { ref, count: next != null ? next : cur + 1 };
+}
 const as = (uid, email) => env.authenticatedContext(uid, { email, email_verified: true }).firestore();
 const claimant = () => as(CLAIMANT, 'qa.tester@qa-test-pharma.com');
 const admin = () => env.authenticatedContext(ADMIN, { email: 'owner@pharmandi.com', email_verified: true }).firestore();
@@ -31,13 +41,18 @@ const CID = CLAIMANT + '__' + SLUG;
 
 // 1. submission, in the shape the page writes it
 await step('E2E-1', 'claimant submits a claim on the test company', 'ALLOW', async () => {
-  await setDoc(doc(claimant(), 'companyClaims', CID), {
+  const db = claimant();
+  const cd = await claimDay(db, CLAIMANT);
+  const b = writeBatch(db);
+  b.set(cd.ref, { count: cd.count, dayStart: DAY_START }, { merge: true });
+  b.set(doc(db, 'companyClaims', CID), {
     slug: SLUG, companyName: 'QA Test Company (delete after test)', uid: CLAIMANT,
     googleEmail: 'qa.tester@qa-test-pharma.com', workEmail: 'qa.tester@qa-test-pharma.com',
     workEmailDomain: 'qa-test-pharma.com', name: 'QA Tester', role: 'Quality manager',
     status: 'pending', createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
     reviewedAt: null, reviewedBy: '', reviewNote: '',
   });
+  await b.commit();
   return 'written as pending';
 });
 
@@ -100,7 +115,9 @@ await step('E2E-8', 'the claimant sees the rejection reason on her own claim', '
 });
 await step('E2E-9', 'the claimant resubmits after the rejection', 'ALLOW', async () => {
   const db = claimant();
+  const cd = await claimDay(db, CLAIMANT);
   const b = writeBatch(db);
+  b.set(cd.ref, { count: cd.count, dayStart: DAY_START }, { merge: true });
   b.set(doc(db, 'companyClaimEvents', CLAIMANT + '__' + SLUG2 + '__' + Date.now()), { uid: CLAIMANT, slug: SLUG2, status: 'rejected', reviewedAt: Timestamp.fromMillis(2), reviewedBy: ADMIN, reviewNote: 'work address is not on the company domain', workEmail: 'qa.tester@qa-test-pharma.com', name: 'QA Tester', role: 'Quality manager', recordedAt: serverTimestamp() });
   b.set(doc(db, 'companyClaims', CLAIMANT + '__' + SLUG2), { status: 'pending', reviewedAt: null, reviewedBy: '', reviewNote: '', updatedAt: serverTimestamp() }, { merge: true });
   await b.commit();
