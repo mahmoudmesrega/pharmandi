@@ -2936,6 +2936,9 @@ html[lang="en"] #companies .cx .t-ar{display:none}
   }
   function boot(D){
   var rows = D.rows, CN_AR = D.cn_ar, CN_EN = D.cn_en;
+  /* 31 Dec 2026 (PH-80): the directory is fetched on demand now, so the search needs the records
+     themselves rather than the cards they become. It reads this list and indexes it. */
+  window.pmCoRows = rows;
   var V = (new URLSearchParams(location.search).get('v') || 'b').toLowerCase();
   /* 30 Dec 2026: the sidebar ships later. false = the panel stays out of the page and the country
      control moves to the top bar with the search and the sort; true = the panel comes back as built. */
@@ -3105,7 +3108,9 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     var desc = isAr()? (r.d || '') : (r.de || '');
     if(isAr() && !/[\u0600-\u06FF]/.test(desc)) desc = '';
     if(isAr()) desc = desc.replace(/^[\x20-\x7E]{12,}(?=[\u0600-\u06FF])/, '').trim();
-    return '<article class="cx-card">'+
+    /* 31 Dec 2026 (PH-80): the card carries its own slug, the way the old grid's card did, so a search
+       result can be brought to the card the reader is looking at. */
+    return '<article class="cx-card" data-slug="'+r.s+'">'+
       (cc? '<span class="cx-cc">'+cc+'</span>' : '')+
       '<div class="cx-logo">'+logo+'</div>'+
       '<h3 class="cx-name"><a href="/co/'+r.s+'.html">'+name+'</a></h3>'+
@@ -3194,6 +3199,9 @@ html[lang="en"] #companies .cx .t-ar{display:none}
   }
   window.cxRerender = paintAll;
   paintAll();
+  /* 31 Dec 2026 (PH-80): the search index was built before this data existed, so opening the directory
+     and then searching still found no company. It is built again here, from the records just arrived. */
+  try{ if(typeof buildIndex==='function') buildIndex(); }catch(e){}
   document.documentElement.classList.add('cx-ready');
   }
 })();
@@ -9241,6 +9249,19 @@ function buildIndex(){
      the grid renders the records - so eighty-one of the directory's companies were in no index at
      all, and the eighty that were pointed at a card the directory does not have. One source now:
      whatever the grid holds is what the search knows, and nothing else. */
+  /* 31 Dec 2026 (PH-80): the 30 Dec rebuild draws the directory as .cx-card inside #cx-grid, so the
+     card reading below found nothing at all and no company was ever in the search. The directory's own
+     records are the source now; the card reading stays for a page that still ships the old grid. */
+  if(window.pmCoRows && window.pmCoRows.length){
+    window.pmCoRows.forEach(function(r){
+      var slug=String(r.s||'').trim(); if(!slug) return;
+      var ar=String(r.a||''), en=String(r.e||ar);
+      if(!en && !ar) return;
+      INDEX.push({label:function(){ return LANG==='ar' ? (ar||en) : (en||ar); },
+                  tag:function(){ return LANG==='ar' ? 'شركة' : 'Company'; }, sec:'#companies',
+                  key:'d|'+slug, slug:slug, nm:en||ar, nmAr:ar||en, q:sNorm([en,ar].join(' | '))});
+    });
+  }
   var coCards=document.querySelectorAll('#co-static .cocard');
   for(var ci=0; ci<coCards.length; ci++){
     (function(card){
@@ -9291,16 +9312,19 @@ function doSearch(){
      30 Dec and are fetched when the Companies page opens, so a search typed anywhere else knew no
      company at all - "ACG" found nothing on the home page. The directory is pulled on the first search,
      the way the API names are pulled above, and the same query runs again once the cards are in. */
-  if(!document.querySelector('#co-static .cocard') && typeof window.pmStartDirectory==='function' && !window.__coLoadAsked){
+  if(!window.pmCoRows && typeof window.pmStartDirectory==='function' && !window.__coLoadAsked){
     window.__coLoadAsked=1;
     try{ window.pmStartDirectory(); }catch(e){ pmWarn('loading the directory for a search',e); }
-    (function waitCoCards(n){
-      if(document.querySelector('#co-static .cocard')){
+    (function waitCoRows(n){
+      if(window.pmCoRows && window.pmCoRows.length){
         try{ buildIndex(); }catch(e){ pmWarn('indexing the companies for a search',e); }
-        if(sNorm(searchInput.value)===q) doSearch();
+        /* 31 Dec 2026: only a search that found nothing is run again. Redrawing a list the reader is
+           already looking at made the box blink empty for a moment while the directory landed. */
+        var bx=document.getElementById('search-results');
+        if(sNorm(searchInput.value)===q && (!bx || !bx.querySelector('[data-hit]'))) doSearch();
         return;
       }
-      if(n<80) setTimeout(function(){ waitCoCards(n+1); },100);
+      if(n<80) setTimeout(function(){ waitCoRows(n+1); },100);
     })(0);
   }
   var hits=INDEX.filter(function(x){ if(BE && (x.tag==='Marketplace'||x.tag==='Spare parts'||x.tag==='Supplies')) return false; return x.q.indexOf(q)>-1; }).slice(0,7);
@@ -9358,8 +9382,18 @@ function openSearchHit(h){
     try{
       var kk=String(h.key).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
       var sl=String(h.slug||'').replace(/\\/g,'\\\\').replace(/"/g,'\\"');
-      el = sl ? document.querySelector('#co-static .cocard[data-slug="'+sl+'"]')
+      /* 31 Dec 2026 (PH-80): the directory's cards live in #cx-grid now, and that grid shows fifteen at
+         a time, so the reader's company is brought into the grid by its own name first. */
+      el = sl ? (document.querySelector('#cx-grid .cx-card[data-slug="'+sl+'"]') ||
+                 document.querySelector('#co-static .cocard[data-slug="'+sl+'"]'))
               : document.querySelector('[data-k="'+kk+'"]');
+      if(!el && sl && h.nm){
+        var cxq=document.getElementById('cx-q');
+        if(cxq && cxq.value!==h.nm){
+          cxq.value = LANG==='ar' ? (h.nmAr||h.nm) : h.nm;
+          try{ cxq.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+        }
+      }
     }catch(e){ el=null; }
     if(el){
       if(!scrolled){

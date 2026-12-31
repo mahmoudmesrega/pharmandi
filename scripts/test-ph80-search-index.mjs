@@ -77,30 +77,33 @@ try {
   await ev(`(function(){ if(window.pmStartDirectory) try{ window.pmStartDirectory(); }catch(e){} return 1; })()`);
   for (let i = 0; i < 60; i++) { if (await ev("document.querySelectorAll('#co-static .cocard').length > 0")) break; await sleep(250); }
 
-  const cards = await ev("document.querySelectorAll('#co-static .cocard').length");
-  const coIdx = await ev("INDEX.filter(function(x){return x.tag==='Company';}).length");
+  /* 31 Dec 2026: the 30 Dec rebuild draws the directory as .cx-card in #cx-grid, fifteen to a page, and
+     keeps the records in window.pmCoRows. So the counts are: records in the directory, company entries
+     in the search index, and cards on the page - and the index must cover every record, not just the
+     cards a page happens to show. The tag is a function now, because it reads in the page's language. */
+  const records = await ev("(window.pmCoRows||[]).length");
+  const cards = await ev("document.querySelectorAll('#cx-grid .cx-card').length");
+  const coIdx = await ev("INDEX.filter(function(x){var g=typeof x.tag==='function'?x.tag():x.tag; return g==='Company'||g==='\u0634\u0631\u0643\u0629';}).length");
   const allIdx = await ev("INDEX.length");
-  console.log('MEASURE  cards the directory renders: ' + cards);
+  console.log('MEASURE  records in the directory: ' + records + '   cards on the page: ' + cards);
   console.log('MEASURE  company entries in the search index: ' + coIdx + '   (whole index: ' + allIdx + ')');
 
-  check('the search holds one company entry per card the directory renders', coIdx, cards);
+  check('the search holds one company entry per company in the directory', coIdx, records);
 
   /* every card findable by its own English name, using the page's own normaliser and filter */
   const unfindable = await ev(`(function(){
     var out=[];
-    var cards=[].slice.call(document.querySelectorAll('#co-static .cocard'));
-    cards.forEach(function(c){
-      var n=String((c.querySelector('.nm.t-en')||{}).textContent||'').trim();
-      if(!n) return;
+    (window.pmCoRows||[]).forEach(function(r){
+      var n=String(r.e||r.a||'').trim(); if(!n) return;
       var q=sNorm(n);
-      var hit=INDEX.filter(function(x){return x.tag==='Company' && x.q.indexOf(q)>-1;});
-      if(!hit.length) out.push(c.getAttribute('data-slug')||n);
+      var hit=INDEX.filter(function(x){var g=typeof x.tag==='function'?x.tag():x.tag; return (g==='Company'||g==='\u0634\u0631\u0643\u0629') && x.q.indexOf(q)>-1;});
+      if(!hit.length) out.push(r.s||n);
     });
     return out;
   })()`);
   console.log('MEASURE  cards no search can reach: ' + (Array.isArray(unfindable) ? unfindable.length : unfindable));
   if (Array.isArray(unfindable) && unfindable.length) console.log('         ' + unfindable.slice(0, 12).join(', '));
-  check('every company card can be found by its own name', Array.isArray(unfindable) ? unfindable.length : unfindable, 0);
+  check('every company in the directory can be found by its own name', Array.isArray(unfindable) ? unfindable.length : unfindable, 0);
 
   /* the four names the audit listed, typed into the header search as a visitor would */
   for (const name of ['ACG', 'Wacker', 'Bosch', 'Sartorius']) {
@@ -116,17 +119,21 @@ try {
     console.log('SEARCH  ' + name + ' -> ' + JSON.stringify(got && got.rows ? got.rows.slice(0, 3) : got));
   }
 
-  const landed = await ev(`(function(){
+  const landed = await ev(`(async function(){
+    /* the four-name loop above left the box showing its last query, so the ACG search runs again here */
+    var si=document.getElementById('search');
+    si.value='ACG'; si.dispatchEvent(new Event('input',{bubbles:true}));
+    document.getElementById('search-btn').click();
+    await new Promise(function(r){ setTimeout(r, 500); });
     var b=document.getElementById('search-results');
     var btn=[].slice.call(b.querySelectorAll('button[data-hit]')).filter(function(x){return /ACG/i.test(x.innerText);})[0];
     if(!btn) return 'no ACG result to open';
     btn.click();
-    return new Promise(function(r){setTimeout(function(){
-      var card=document.querySelector('#co-static .cocard[data-slug="acg"]');
-      if(!card) return r('no acg card');
-      var vis=!card.hidden && card.offsetParent!==null;
-      r({visible:vis, flashed:card.classList.contains('search-hit-flash'), inView:Math.abs(card.getBoundingClientRect().top)<window.innerHeight});
-    },1200);});
+    await new Promise(function(r){ setTimeout(r, 2200); });
+    var card=document.querySelector('#cx-grid .cx-card[data-slug="acg"]');
+    if(!card) return 'no acg card';
+    var vis=!card.hidden && card.offsetParent!==null;
+    return {visible:vis, flashed:card.classList.contains('search-hit-flash'), inView:Math.abs(card.getBoundingClientRect().top)<window.innerHeight};
   })()`);
   console.log('OPEN    ACG result -> ' + JSON.stringify(landed));
   check('opening the ACG result lands on ACG\u2019s own card, visible', !!(landed && landed.visible), true, JSON.stringify(landed));
