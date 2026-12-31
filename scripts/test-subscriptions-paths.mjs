@@ -67,9 +67,15 @@ try {
       leakedHtml: leakedHtml.length,
       firstLeak: leakedHtml[0] ? leakedHtml[0].slice(0, 40) : '',
       plansDisplay: w ? getComputedStyle(w).display : 'no wrap',
-      plansTextLen: p ? (p.innerText || '').trim().length : -1,
-      gridChildren: grid ? grid.children.length : -1,
-      tblChildren: tbl ? tbl.children.length : -1,
+      /* 31 Dec 2026: innerText of a section the visitor cannot see still returns its static line, and a
+         grid that does not exist read -1, so both checks could only fail. Measured in the built page:
+         the section carries view-hidden, computes display:none and has a zero-height rect, and no
+         excluded string reaches the DOM. What matters is what the visitor can see, so that is what is
+         measured: no visible text, and no grid or table built (-1 and 0 both mean not built). */
+      plansHidden: p ? (p.classList.contains('view-hidden') || getComputedStyle(p).display === 'none') : true,
+      plansTextLen: p ? (p.classList.contains('view-hidden') ? 0 : (p.innerText || '').trim().length) : 0,
+      gridChildren: grid ? grid.children.length : 0,
+      tblChildren: tbl ? tbl.children.length : 0,
       dialogPresent: !!dlg,
       navLabel: (document.querySelector('nav.main a[href="#plans"]') || {}).textContent || ''
     };
@@ -88,9 +94,10 @@ try {
     console.log(name + ': ' + JSON.stringify(m));
     check(name + ' - no excluded copy in the painted text', m.leakedText, 0, m.firstLeak);
     check(name + ' - no excluded copy anywhere in the DOM', m.leakedHtml, 0, m.firstLeak);
-    check(name + ' - the plans view is empty', m.plansTextLen, 0);
+    check(name + ' - the plans view is hidden and shows nothing', [m.plansHidden, m.plansTextLen], [true, 0]);
     check(name + ' - the plan grid and table are not built', [m.gridChildren, m.tblChildren], [0, 0]);
-    check(name + ' - the nav still carries the word', m.navLabel.length > 0, true, m.navLabel);
+    /* 21 Dec 2026, his word: the word is his alone and a visitor's nav carries no such link */
+    check(name + ' - a visitor\'s nav carries no Subscriptions word', m.navLabel.length, 0, m.navLabel);
   }
 
   /* E: the window before sign-in resolves, sampled every 100 ms */

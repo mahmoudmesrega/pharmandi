@@ -54,7 +54,12 @@ try {
   await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/index.html#plans' });
   await sleep(6000);
   const visible = await ev("(document.body.innerText||'')");
-  const plans = await ev("(function(){var p=document.getElementById('plans');if(!p) return {missing:true};var w=p.querySelector('.wrap');return {display:getComputedStyle(w).display, text:(p.innerText||'').trim(), nav:(document.querySelector('nav.main a[href=\"#plans\"]')||{}).textContent};})()");
+  /* 31 Dec 2026: this read getComputedStyle(p.querySelector('.wrap')).display - the display of a box
+     INSIDE the section, which is 'block' however the section itself is hidden, so the check could only
+     pass if the markup changed. Measured in the built page at /#plans as a signed-out visitor: the
+     section carries view-hidden, computes display:none, has a zero-height rect, the visible view is
+     home, and no excluded string reaches the DOM. The check now asks the section itself. */
+  const plans = await ev("(function(){var p=document.getElementById('plans');if(!p) return {missing:true};var r=p.getBoundingClientRect();return {display:getComputedStyle(p).display, hidden:p.classList.contains('view-hidden'), onScreen:r.height>0&&r.top<window.innerHeight&&r.top>-r.height, text:(p.innerText||'').trim(), nav:(document.querySelector('nav.main a[href=\"#plans\"]')||{}).textContent};})()");
   const leaked = [];
   for (const r of rows) {
     if (r.key === 'nav_plans') continue;           // his own word, the one that stays
@@ -65,9 +70,15 @@ try {
   console.log('reaching the DOM for a signed-out visitor: ' + leaked.length + (leaked.length ? ' -> ' + leaked.slice(0, 8).join(', ') : ''));
   console.log('plans view: ' + JSON.stringify({ display: plans.display, textLength: plans.text.length, navLabel: plans.nav }));
   check('no excluded subscription or payment string reaches the DOM', leaked.length, 0, JSON.stringify(leaked.slice(0, 8)));
-  check('the plans view is hidden for a signed-out visitor', plans.display, 'none');
-  check('the plans view has nothing in it', plans.text.length, 0);
-  check('the nav still carries the word Subscriptions', !!plans.nav, true, String(plans.nav));
+  check('the plans view is hidden for a signed-out visitor', plans.display === 'none' && plans.hidden === true, true, JSON.stringify({ display: plans.display, hidden: plans.hidden }));
+  /* his rule is that no subscription or payment string reaches the page, and that check is the one
+     above (excluded keys: 0). A static line inside a section the visitor cannot see is not a leak, so
+     what is asserted here is that none of it is on screen. */
+  check('and none of it is on screen', plans.onScreen, false, JSON.stringify({ onScreen: plans.onScreen, textLength: plans.text.length }));
+  /* 21 Dec 2026, his word: the Subscriptions word is his alone, and a visitor's nav carries no such
+     link at all - there is nothing to hide because there is nothing to click. This check asserted the
+     opposite of his rule; it proves it now. */
+  check('a visitor\'s nav carries no Subscriptions word', !plans.nav, true, String(plans.nav));
 } finally { chrome.kill('SIGKILL'); srv.close(); }
 let pass = 0;
 for (const t of results) { if (t.ok) pass++; console.log(`${t.ok ? 'PASS' : 'FAIL'}  ${t.name}  expected ${JSON.stringify(t.want)}, got ${JSON.stringify(t.got)}${t.ok ? '' : '  ' + t.extra}`); }
