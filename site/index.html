@@ -3841,13 +3841,13 @@ html[lang="en"] #companies .cx .t-ar{display:none}
       </div>
     </div>
     <div class="cp-card cp-step" id="cp-s3" hidden>
-      <div class="hd"><span class="n">2</span><span class="t-ar">طلبك وصل</span><span class="t-en">Your claim was received</span></div>
+      <div class="hd"><span class="n">2</span><span class="t-ar" id="cp-s3-hd-ar">طلبك وصل</span><span class="t-en" id="cp-s3-hd-en">Your claim was received</span></div>
       <div class="cp-body">
         <div>
-          <div class="done-ic">✓</div>
-          <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar">طلبك وصل عن </span><span class="t-en">Your claim was received for </span><span id="cp-s3-co">—</span></p>
-          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9" id="cp-s3-state"><span class="t-ar">وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.</span><span class="t-en">It is waiting for Pharmandi's review. No claim is approved automatically.</span></p>
-          <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">البادج الأصفر والصفحة للتعديل يظهران بعد الموافقة فقط، وهنبلغك على بريد العمل اللي كتبته.</span><span class="t-en">The yellow badge and the right to edit appear only after the approval, and we tell you on the work address you gave us.</span></p>
+          <div class="done-ic" id="cp-s3-ic">✓</div>
+          <p style="margin:0 0 8px;font-size:16px;font-weight:700;color:var(--ink)"><span class="t-ar" id="cp-s3-lead-ar">طلبك وصل عن </span><span class="t-en" id="cp-s3-lead-en">Your claim was received for </span><span id="cp-s3-co">—</span></p>
+          <p style="margin:0;font-size:13.6px;color:var(--ink-2);line-height:1.9" id="cp-s3-state"><span class="t-ar">وهو بانتظار مراجعة فارماندي، ولا يُقبل أي طلب تلقائيًا.</span><span class="t-en">It is waiting for Pharmandi's review. No claim is approved automatically.</span></p>
+          <p style="margin:10px 0 0;font-size:13.6px;color:var(--ink);line-height:1.9"><span class="t-ar">ويظهر البادج الأصفر وحق التعديل بعد الموافقة فقط، وسنُبلغك على بريد العمل الذي كتبته.</span><span class="t-en">The yellow badge and the right to edit appear only after the approval, and we tell you on the work address you gave us.</span></p>
           <p class="cp-msg" id="cp-s3-msg"></p>
           <!-- 31 Dec 2026: a rejected claim was a dead end - the record already exists under the
                account's own name, so a second submission could not create anything, and the only
@@ -3855,10 +3855,10 @@ html[lang="en"] #companies .cx .t-ar{display:none}
                reason the admin gave, and the claim can be sent again. -->
           <p class="cp-msg" id="cp-s3-note" hidden></p>
           <div class="cp-acts" style="margin-top:14px">
-            <button class="btn" type="button" id="cp-again" hidden><span class="t-ar">ابعت الطلب تاني</span><span class="t-en">Submit the claim again</span></button>
+            <button class="btn" type="button" id="cp-again" hidden><span class="t-ar">أرسل الطلب مرة أخرى</span><span class="t-en">Submit the claim again</span></button>
           </div>
         </div>
-        <aside class="cp-side">
+        <aside class="cp-side" id="cp-s3-side">
           <h3><span class="t-ar">ما سيحدث بعد الموافقة</span><span class="t-en">What happens after approval</span></h3>
           <ul>
             <li><span class="t-ar">تظهر العلامة الصفراء بجانب اسم الشركة في الدليل وفي صفحتها</span><span class="t-en">The yellow mark appears beside the company name in the directory and on its page</span></li>
@@ -4013,18 +4013,43 @@ html[lang="en"] #companies .cx .t-ar{display:none}
     }
     function showStatus(st, claim){
       lastClaim=claim||null;
-      var co=$('cp-s3-co'); if(co) co.innerHTML='<bdi dir="ltr">'+esc(coName||slug)+'</bdi>';
+      /* 31 Dec 2026: the heading printed the slug whenever this ran before the directory lookup
+         filled coName, which it does on the first pass. The claim record carries the company name,
+         so use it when it is there and fall back to the lookup, then to the slug. */
+      var co=$('cp-s3-co');
+      var nm=(claim&&String(claim.companyName||'').trim())||coName||slug;
+      if(co) co.innerHTML='<bdi dir="ltr">'+esc(nm)+'</bdi>';
       var line=$('cp-s3-state');
       if(line){
         if(st==='approved') line.textContent=T2('Pharmandi approved this claim.','فارماندي وافقت على الطلب.');
-        else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. You can correct it and send it again.','فارماندي راجعت الطلب وماوافقتش عليه. تقدر تعدّله وتبعته تاني.');
+        else if(st==='rejected') line.textContent=T2('Pharmandi reviewed this claim and did not approve it. You can correct it and send it again.','راجعت فارماندي الطلب ولم توافق عليه. يمكنك تصحيحه وإرساله مرة أخرى.');
         else line.textContent=T2('It is waiting for Pharmandi\'s review. No claim is approved automatically.','وهو بانتظار مراجعة فارماندي. مش بنوافق تلقائيًا على أي طلب.');
       }
       /* 31 Dec 2026: the reason the admin recorded, and the button that sends the claim again.
          Both are shown only on a rejected claim; a pending or approved one keeps the plain text. */
+      /* 31 Dec 2026, his review of the rejected state: a success tick, a "your claim was received"
+         heading and an "after approval" box were all sitting above a rejection. The card now says
+         what actually happened, and the tick and the approval box belong to the states they describe. */
+      var hdAr=$('cp-s3-hd-ar'), hdEn=$('cp-s3-hd-en'), ic=$('cp-s3-ic'), side=$('cp-s3-side');
+      var hd= st==='rejected' ? ['طلبك لم يُعتمد','Your claim was not approved']
+            : st==='approved' ? ['طلبك اعتُمد','Your claim was approved']
+            : ['طلبك وصل','Your claim was received'];
+      if(hdAr) hdAr.textContent=hd[0];
+      if(hdEn) hdEn.textContent=hd[1];
+      if(ic){ var tick=(st!=='rejected'); ic.hidden=!tick; ic.style.display=tick?'':'none'; }
+      var ldAr=$('cp-s3-lead-ar'), ldEn=$('cp-s3-lead-en');
+      if(ldAr) ldAr.textContent = st==='rejected' ? 'طلبك عن ' : 'طلبك وصل عن ';
+      if(ldEn) ldEn.textContent = st==='rejected' ? 'Your claim for ' : 'Your claim was received for ';
+      if(side){ var showSide=(st!=='rejected'); side.hidden=!showSide; side.style.display=showSide?'':'none'; }
       var note=$('cp-s3-note'), again=$('cp-again');
       var rn=(claim&&String(claim.reviewNote||''))||'';
-      if(note){ note.textContent=rn?T2('What Pharmandi said: '+rn,'اللي قالته فارماندي: '+rn):''; note.hidden=!rn; if(!rn) note.style.display='none'; else note.style.display=''; }
+      if(note){
+        if(rn){
+          /* the reason is data and may be in the other language, so it is isolated from the sentence */
+          note.innerHTML=esc(T2('What Pharmandi said: ','ما ذكرته فارماندي: '))+'<bdi dir="auto">'+esc(rn)+'</bdi>';
+          note.hidden=false; note.style.display='';
+        } else { note.textContent=''; note.hidden=true; note.style.display='none'; }
+      }
       if(again){ var can=(st==='rejected'); again.hidden=!can; again.style.display=can?'':'none'; again.disabled=false; }
       step(3);
     }
@@ -10287,9 +10312,12 @@ document.addEventListener('click',function(e){
   var rj=e.target.closest&&e.target.closest('[data-claim-reject]');
   if(rj&&ownerMode){
     var id2=rj.getAttribute('data-claim-reject');
-    if(!window.confirm(pick(0,'Reject this claim? Nothing on the company changes.','رفض الطلب؟ مفيش حاجة في الشركة هتتغير.'))) return;
+    var why=window.prompt(pick(0,'Why is this claim rejected? The company sees this reason on its claim page.','اكتب سبب رفض الطلب. يظهر السبب للشركة في صفحة الطلب.'),'');
+    if(why===null) return;
+    why=String(why).trim();
+    if(!why){ try{ pmSay(pick(0,'The claim was not rejected: a reason is required.','لم يتم رفض الطلب: سبب الرفض مطلوب.')); }catch(e){} return; }
     rj.disabled=true;
-    BE.claimReject(id2).then(function(){
+    BE.claimReject(id2,why).then(function(){
       renderAdminInbox();
       try{ pmSay(pick(0,'Rejected. Nothing on the company changed.','تم الرفض. مفيش حاجة في الشركة اتغيرت.')); }catch(e){}
     }).catch(function(err){
@@ -11578,9 +11606,13 @@ async function pmBootFB(){
       if(!back.exists()||String((back.data()||{}).status)!=='approved') throw Object.assign(new Error('not-approved'),{code:'not-approved'});
       return {approved:true};
     },
-    claimReject: async function(id){
+    claimReject: async function(id,reason){
+      /* 31 Dec 2026: a rejection carries its reason. The panel asks for it, and this refuses an empty
+         one, so no path writes a rejection the company cannot read. */
+      var why=String(reason==null?'':reason).trim();
+      if(!why) throw Object.assign(new Error('reason-required'),{code:'reason-required'});
       var me=String((auth.currentUser&&auth.currentUser.uid)||'');
-      await fs.setDoc(fs.doc(db,'companyClaims',String(id)),{status:'rejected',reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
+      await fs.setDoc(fs.doc(db,'companyClaims',String(id)),{status:'rejected',reviewNote:why,reviewedAt:fs.serverTimestamp(),reviewedBy:me,updatedAt:fs.serverTimestamp()},{merge:true});
       return {rejected:true};
     },
     /* 27 Dec 2026: the page has to know whether the person in front of it already owns this company.
