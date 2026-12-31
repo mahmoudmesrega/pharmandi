@@ -209,7 +209,11 @@ service cloud.firestore {
         // company on its profile can post. What keeps it honest is unchanged and untouched: the ad
         // is created with status 'pending' above, only an admin may move it to 'published', and a
         // new company's first ad therefore waits for approval before any public listing shows it.
-        && d.companyKey == d.company.lower()
+        /* 31 Dec 2026: rules evaluate every conjunct, so a missing companyKey reached this comparison
+           and raised an evaluation error - which reaches the caller as an opaque permission error
+           instead of the clean denial it is. d.get() answers '' for a missing field, so the comparison
+           stays false and the denial is honest. Found while writing the current-shape suite. */
+        && d.get('companyKey', '') == d.company.lower()
         /* 13 Dec 2026, the owner's ownership rule: an ad posted by a company account names the company
            card it belongs to. That card must be the poster's own and must carry the name on the ad, so
            another account can neither post under a company's name nor attach itself to its card.

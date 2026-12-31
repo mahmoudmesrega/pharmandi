@@ -27,7 +27,7 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts/BLUE'), { plan: 'free', verified: true, badge: 'blue', company: 'Blue Co', created: 1 });
   // a company that owns a page and carries the yellow seal: may post and may read CVs
   await setDoc(doc(db, 'accounts/SEALED'), { plan: 'free', verified: true, badge: 'yellow', company: 'Acme', created: 1 });
-  await setDoc(doc(db, 'companyCards/SEALED'), { name: 'Acme', claimCompany: 'acme', claimState: 'approved', ts: 1 });
+  await setDoc(doc(db, 'companyCards/SEALED'), { name: 'Acme', claimCompany: 'acme', claimState: 'approved', listed: true, ts: 1 });
   await setDoc(doc(db, 'companyOwners/acme'), { approvedUid: 'SEALED', approvedAt: 1 });
   await setDoc(doc(db, 'companies/acme'), { name: 'Acme', badge: 'yellow', sealUntil: 0 });
   // a verified company with no badge at all
@@ -50,13 +50,12 @@ const blue = () => as('BLUE');
 const sealed = () => as('SEALED');
 const plain = () => as('PLAIN');
 
-/* companyKey and companySlug are in okAd's allowed keys and a rule downstream reads companyKey
-   unconditionally, so a fixture without it produces an evaluation error rather than a clean
-   denial. That is itself worth knowing: see the note in the report. */
+/* companyKey is required and must equal the company name lowercased; companySlug belongs only to an
+   account that owns a page, and the rules then require it to equal the card's claimCompany. */
 const adDoc = (over) => Object.assign({
   kind: 'machine', section: 'production', cat: 'press', company: 'Blue Co', title: 'A press',
   desc: 'desc', location: 'Cairo', contact: 'x@co.test', status: 'pending', ownerUid: 'BLUE',
-  companyKey: 'blue co', companySlug: 'blue-co',
+  companyKey: 'blue co',
   day: DAY, dayStart: DAY_START, ts: serverTimestamp(),
 }, over || {});
 
@@ -77,7 +76,7 @@ await run('CS-4', 'an increase with no ad in the batch is accepted (documented r
 // day counter - a batch missing any of them is refused, which is why the old cases failed
 async function postAd(db, uid, id, over) {
   const b = writeBatch(db);
-  b.set(doc(db, 'ads/' + id), adDoc(Object.assign({ ownerUid: uid, companyKey: String(uid).toLowerCase() + ' co', companySlug: String(uid).toLowerCase() + '-co' }, over || {})));
+  b.set(doc(db, 'ads/' + id), adDoc(Object.assign({ ownerUid: uid }, over || {})));
   b.set(doc(db, 'adCaps/' + uid), { pending: increment(1), ts: serverTimestamp(), ad: id }, { merge: true });
   b.set(doc(db, 'counters/lastAd_' + uid), { ts: serverTimestamp() }, { merge: true });
   b.set(doc(db, 'counters/adDay_' + uid), { count: increment(1), dayStart: DAY_START }, { merge: true });
@@ -101,7 +100,10 @@ await run('CS-14', 'but not a CV that is still pending', 'DENY', () => getDoc(do
 
 // ---------- posting: blue posts, plain posts nothing ----------
 await run('CS-15', 'a company with no badge cannot post an ad', 'DENY', () => postAd(plain(), 'PLAIN', 'plain-ad'));
-await run('CS-16', 'the sealed owner can post a job', 'ALLOW', () => postAd(sealed(), 'SEALED', 'sealed-job', { kind: 'job', company: 'Acme', title: 'QC analyst' }));
+/* an account that owns a page posts with companySlug (the page it owns) and companyUid, and the
+   rules require the slug to equal the card's claimCompany and the company name to match the card */
+await run('CS-16', 'the sealed owner can post a job', 'ALLOW', () => postAd(sealed(), 'SEALED', 'sealed-job',
+  { kind: 'job', company: 'Acme', companyKey: 'acme', companySlug: 'acme', companyUid: 'SEALED', title: 'QC analyst' }));
 
 console.log('\nSUMMARY ' + JSON.stringify({ total: out.length, pass: out.filter((r) => r.ok).length, fail: out.filter((r) => !r.ok).length }));
 console.log('FAILED ' + JSON.stringify(out.filter((r) => !r.ok).map((r) => r.id + ' want=' + r.want + ' got=' + r.got)));
