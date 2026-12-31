@@ -12,7 +12,7 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 
 const DIR = resolve(process.env.PM_SITE_DIR || 'dist');
@@ -39,7 +39,16 @@ try {
   const send = (m, p = {}) => new Promise(res => { const i = ++id; pend.set(i, res); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
   const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); return r.result && r.result.value; };
   await send('Page.enable'); await send('Runtime.enable');
-  const rows = JSON.parse(readFileSync(process.env.PM_MAPPING || '/downloads/mapping-62e55483.json', 'utf8'))
+  /* 31 Dec 2026: the list of excluded strings came from an audit artefact under /downloads, which is
+     scratch and does not survive. A test that cannot run says so out loud and exits 0 rather than
+     crashing, and the message names the switch that makes it run. */
+  const MAPPING = process.env.PM_MAPPING || '/downloads/mapping-62e55483.json';
+  if (!existsSync(MAPPING)) {
+    console.log('SKIP  subscriptions-hidden: the excluded-strings mapping is not on this machine (' + MAPPING + ').');
+    console.log('SKIP  regenerate it or pass PM_MAPPING=<path>; this test did not run and proves nothing.');
+    process.exit(0);
+  }
+  const rows = JSON.parse(readFileSync(MAPPING, 'utf8'))
     .filter(r => r.category.startsWith('EXCLUDED'));
   await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/index.html#plans' });
   await sleep(6000);

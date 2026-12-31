@@ -12088,13 +12088,15 @@ async function pmBootFB(){
       var res=await BE.createOnce(fs.doc(db,'capRequests',uid),{company:String(company),uid:String(uid),want:n,ts:fs.serverTimestamp(),status:'new'});
       if(!res.created){
         var st=String((res.data&&res.data.status)||'new');
-        alert(st==='rejected'
-          ? pick(0,'Your last request was not approved. Write to us if you need more ads.','طلبك الأخير مااتوافقش عليه. كلّمنا لو محتاج إعلانات أكتر.')
-          : pick(0,'A request is already waiting for review.','فيه طلب مستني المراجعة بالفعل.'));
+        /* 31 Dec 2026: PH-D2 replaced the page's alert() boxes with pmSay() and these two were missed -
+           a blocking box, and in the Egyptian dialect rather than his فصحى. */
+        pmSay(st==='rejected'
+          ? pick(0,'Your last request was not approved. Write to us if you need more ads.','لم يُوافق على طلبك الأخير. راسلنا إن كنت بحاجة إلى إعلانات أكثر.')
+          : pick(0,'A request is already waiting for review.','يوجد طلب قيد المراجعة بالفعل.'));
         return false;
       }
       try{ pmWarn('cap-request',null); }catch(e){}
-      alert(pick(0,'Request sent. You will hear back soon.','تم إرسال الطلب، وهيظهر لك رد قريب.','Anfrage gesendet. Sie erhalten bald eine Antwort.','Richiesta inviata. Riceverai presto una risposta.'));
+      pmSay(pick(0,'Request sent. You will hear back soon.','تم إرسال الطلب، وسيصلك الرد قريبًا.','Anfrage gesendet. Sie erhalten bald eine Antwort.','Richiesta inviata. Riceverai presto una risposta.'));
       return true;
     },
     /* 26 Dec 2026, his spec: approving raises the cap for that one company, rejecting leaves it where
