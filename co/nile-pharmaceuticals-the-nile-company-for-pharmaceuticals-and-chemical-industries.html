@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>شركة النيل للأدوية والصناعات الكيماوية — Nile Pharmaceuticals (The Nile Company for Pharmaceuticals and Chemical Industries) | Pharmandi</title>
+<title data-ar="شركة النيل للأدوية والصناعات الكيماوية | Pharmandi" data-en="Nile Pharmaceuticals (The Nile Company for Pharmaceuticals and Chemical Industries) | Pharmandi">شركة النيل للأدوية والصناعات الكيماوية | Pharmandi</title>
 <meta name="description" content="The Nile Company for Pharmaceuticals and Chemical Industries was established in 1962 and is a joint stock company affiliated to the public business sector." />
 <link rel="canonical" href="https://pharmandi.com/co/nile-pharmaceuticals-the-nile-company-for-pharmaceuticals-and-chemical-industries.html" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Pharmandi" />
-<meta property="og:title" content="شركة النيل للأدوية والصناعات الكيماوية — Nile Pharmaceuticals (The Nile Company for Pharmaceuticals and Chemical Industries) | Pharmandi" />
+<meta property="og:title" content="شركة النيل للأدوية والصناعات الكيماوية | Pharmandi" />
 <meta property="og:description" content="The Nile Company for Pharmaceuticals and Chemical Industries was established in 1962 and is a joint stock company affiliated to the public business sector." />
 <meta property="og:url" content="https://pharmandi.com/co/nile-pharmaceuticals-the-nile-company-for-pharmaceuticals-and-chemical-industries.html" />
 <meta property="og:image" content="https://pharmandi.com/og-cover.jpg" />
@@ -670,6 +670,10 @@ header.top #lang-dd .comp-dd-btn{color:#0a1e3c;border-color:#dfe5f0}
     b.classList.toggle('ar', l==='ar'); b.classList.toggle('en', l==='en');
     document.documentElement.lang = l; document.documentElement.dir = l==='ar'?'rtl':'ltr';
     btns.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-lang')===l); });
+    /* 31 Dec 2026: the tab title follows the page's language. Pages that carry one language only have no
+       data-ar/data-en on their title, so this does nothing there. */
+    var tt=document.querySelector('title'), tl=tt&&tt.getAttribute('data-'+l);
+    if(tl) document.title=tl;
     document.querySelectorAll('[data-ph-'+l+']').forEach(function(x){ x.setAttribute('placeholder', x.getAttribute('data-ph-'+l)); });
   }
   btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); try{ localStorage.setItem('pm_lang', JSON.stringify(x.getAttribute('data-lang'))); }catch(e){} }); });

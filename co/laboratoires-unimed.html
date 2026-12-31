@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>مخابر يونيماد — Laboratoires UNIMED | Pharmandi</title>
+<title data-ar="مخابر يونيماد | Pharmandi" data-en="Laboratoires UNIMED | Pharmandi">مخابر يونيماد | Pharmandi</title>
 <meta name="description" content="Unimed laboratories, created in 1989, are among the pioneers of the Tunisian pharmaceutical industry and maintain a high level of quality assurance in the…" />
 <link rel="canonical" href="https://pharmandi.com/co/laboratoires-unimed.html" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Pharmandi" />
-<meta property="og:title" content="مخابر يونيماد — Laboratoires UNIMED | Pharmandi" />
+<meta property="og:title" content="مخابر يونيماد | Pharmandi" />
 <meta property="og:description" content="Unimed laboratories, created in 1989, are among the pioneers of the Tunisian pharmaceutical industry and maintain a high level of quality assurance in the…" />
 <meta property="og:url" content="https://pharmandi.com/co/laboratoires-unimed.html" />
 <meta property="og:image" content="https://pharmandi.com/og-cover.jpg" />
@@ -670,6 +670,10 @@ Product ranges the site lists: Eye drops, Liquid injectables, Powder injectables
     b.classList.toggle('ar', l==='ar'); b.classList.toggle('en', l==='en');
     document.documentElement.lang = l; document.documentElement.dir = l==='ar'?'rtl':'ltr';
     btns.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-lang')===l); });
+    /* 31 Dec 2026: the tab title follows the page's language. Pages that carry one language only have no
+       data-ar/data-en on their title, so this does nothing there. */
+    var tt=document.querySelector('title'), tl=tt&&tt.getAttribute('data-'+l);
+    if(tl) document.title=tl;
     document.querySelectorAll('[data-ph-'+l+']').forEach(function(x){ x.setAttribute('placeholder', x.getAttribute('data-ph-'+l)); });
   }
   btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); try{ localStorage.setItem('pm_lang', JSON.stringify(x.getAttribute('data-lang'))); }catch(e){} }); });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>شركة عمّان للصناعات الدوائية — Amman Pharmaceutical Industries (API) | Pharmandi</title>
+<title data-ar="شركة عمّان للصناعات الدوائية | Pharmandi" data-en="Amman Pharmaceutical Industries (API) | Pharmandi">شركة عمّان للصناعات الدوائية | Pharmandi</title>
 <meta name="description" content="Amman Pharmaceutical Industries (API) was founded in 1989 by Dr. Mohammad Al-Atrash as one of the first pharmaceutical companies in the MENA region to…" />
 <link rel="canonical" href="https://pharmandi.com/co/amman-pharmaceutical-industries-api.html" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Pharmandi" />
-<meta property="og:title" content="شركة عمّان للصناعات الدوائية — Amman Pharmaceutical Industries (API) | Pharmandi" />
+<meta property="og:title" content="شركة عمّان للصناعات الدوائية | Pharmandi" />
 <meta property="og:description" content="Amman Pharmaceutical Industries (API) was founded in 1989 by Dr. Mohammad Al-Atrash as one of the first pharmaceutical companies in the MENA region to…" />
 <meta property="og:url" content="https://pharmandi.com/co/amman-pharmaceutical-industries-api.html" />
 <meta property="og:image" content="https://pharmandi.com/og-cover.jpg" />
@@ -674,6 +674,10 @@ Our products are provided in more than 30 markets globally through an establishe
     b.classList.toggle('ar', l==='ar'); b.classList.toggle('en', l==='en');
     document.documentElement.lang = l; document.documentElement.dir = l==='ar'?'rtl':'ltr';
     btns.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-lang')===l); });
+    /* 31 Dec 2026: the tab title follows the page's language. Pages that carry one language only have no
+       data-ar/data-en on their title, so this does nothing there. */
+    var tt=document.querySelector('title'), tl=tt&&tt.getAttribute('data-'+l);
+    if(tl) document.title=tl;
     document.querySelectorAll('[data-ph-'+l+']').forEach(function(x){ x.setAttribute('placeholder', x.getAttribute('data-ph-'+l)); });
   }
   btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); try{ localStorage.setItem('pm_lang', JSON.stringify(x.getAttribute('data-lang'))); }catch(e){} }); });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>شركة ممفيس للأدوية والصناعات الكيماوية — Memphis Pharmaceuticals | Pharmandi</title>
+<title data-ar="شركة ممفيس للأدوية والصناعات الكيماوية | Pharmandi" data-en="Memphis Pharmaceuticals | Pharmandi">شركة ممفيس للأدوية والصناعات الكيماوية | Pharmandi</title>
 <meta name="description" content="Since its establishment in 1940, our company has been one of the oldest and most important pharmaceutical and chemical companies in the Middle East." />
 <link rel="canonical" href="https://pharmandi.com/co/memphis-pharmaceuticals.html" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Pharmandi" />
-<meta property="og:title" content="شركة ممفيس للأدوية والصناعات الكيماوية — Memphis Pharmaceuticals | Pharmandi" />
+<meta property="og:title" content="شركة ممفيس للأدوية والصناعات الكيماوية | Pharmandi" />
 <meta property="og:description" content="Since its establishment in 1940, our company has been one of the oldest and most important pharmaceutical and chemical companies in the Middle East." />
 <meta property="og:url" content="https://pharmandi.com/co/memphis-pharmaceuticals.html" />
 <meta property="og:image" content="https://pharmandi.com/og-cover.jpg" />
@@ -674,6 +674,10 @@ Our company has distinguished itself by focusing on the development of a wide ra
     b.classList.toggle('ar', l==='ar'); b.classList.toggle('en', l==='en');
     document.documentElement.lang = l; document.documentElement.dir = l==='ar'?'rtl':'ltr';
     btns.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-lang')===l); });
+    /* 31 Dec 2026: the tab title follows the page's language. Pages that carry one language only have no
+       data-ar/data-en on their title, so this does nothing there. */
+    var tt=document.querySelector('title'), tl=tt&&tt.getAttribute('data-'+l);
+    if(tl) document.title=tl;
     document.querySelectorAll('[data-ph-'+l+']').forEach(function(x){ x.setAttribute('placeholder', x.getAttribute('data-ph-'+l)); });
   }
   btns.forEach(function(x){ x.addEventListener('click', function(){ setLang(x.getAttribute('data-lang')); try{ localStorage.setItem('pm_lang', JSON.stringify(x.getAttribute('data-lang'))); }catch(e){} }); });
