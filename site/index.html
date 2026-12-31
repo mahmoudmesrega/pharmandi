@@ -3965,13 +3965,20 @@ html[lang="en"] #companies .cx .t-ar{display:none}
       }
     }
     function resolveSlug(){
+      /* 31 Dec 2026, found on the live site: a claim draft saved for one company hijacked every other
+         claim link. resolveSlug read the draft before the address, so a visitor who had started a claim
+         for company A and then opened a shared /#claim-B link - or refreshed one - was told company B
+         "is not on Pharmandi", because the draft's slug was used instead of the address's. The address
+         is what the visitor asked for, so it wins: the query first, then the hash, and the draft only
+         when the address names no company at all. */
       var q='';
       try{ q=(new URLSearchParams(location.search).get('claim')||'').trim(); }catch(e){}
       if(q) return q;
+      var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/);
+      if(m&&m[1]) return decodeURIComponent(m[1]);
       var d=draftRead();
       if(d&&d.slug) return String(d.slug);
-      var m=(location.hash||'').replace('#','').match(/^claim-(.+)$/);
-      return m?m[1]:'';
+      return '';
     }
     function openClaim(){
       slug=resolveSlug();
@@ -3979,7 +3986,9 @@ html[lang="en"] #companies .cx .t-ar{display:none}
       /* the company may be on the page, in the published index, or nowhere: resolve before drawing */
       var card=document.querySelector('.claim[data-claim="'+slug.replace(/"/g,'')+'"]');
       if(card){ coName=card.getAttribute('data-co')||''; knownSlug=true; }
-      paint(); draftApply(draftRead()); gate(); owned=false; checkOwner();
+      /* the draft carries the fields of one company's claim, so it is applied only to that company */
+      var dd=draftRead();
+      paint(); draftApply(dd&&String(dd.slug||'')===String(slug)?dd:null); gate(); owned=false; checkOwner();
       if(!knownSlug){
         /* 27 Dec 2026, found on the live preview: the directory cards can be drawn after this runs, so a
            cold load could resolve nothing even though the company is right there. It waits a moment for
