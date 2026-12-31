@@ -61,6 +61,22 @@ try {
   await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/index.html' });
   await sleep(6000);
 
+  /* ACG: typed search returns a company result, and opening it lands on ACG's card */
+  const acgRows = await ev(`(function(){
+    var i=document.getElementById('search'); i.value='ACG'; i.dispatchEvent(new Event('input',{bubbles:true}));
+    document.getElementById('search-btn').click();
+    return new Promise(function(r){setTimeout(function(){
+      var b=document.getElementById('search-results');
+      r([].slice.call(b.querySelectorAll('button[data-hit]')).map(function(x){return x.innerText.replace(/\\s+/g,' ').trim();}));
+    },700);});
+  })()`);
+  check('a typed search for ACG returns a company result', Array.isArray(acgRows) && acgRows.some(t => /ACG/i.test(t)), true, JSON.stringify(acgRows));
+
+  /* 31 Dec 2026: the cards are fetched when the directory loads, which the first search now starts, so
+     the counts below are read after they arrive rather than measuring an empty grid. */
+  await ev(`(function(){ if(window.pmStartDirectory) try{ window.pmStartDirectory(); }catch(e){} return 1; })()`);
+  for (let i = 0; i < 60; i++) { if (await ev("document.querySelectorAll('#co-static .cocard').length > 0")) break; await sleep(250); }
+
   const cards = await ev("document.querySelectorAll('#co-static .cocard').length");
   const coIdx = await ev("INDEX.filter(function(x){return x.tag==='Company';}).length");
   const allIdx = await ev("INDEX.length");
@@ -99,17 +115,6 @@ try {
     })()`);
     console.log('SEARCH  ' + name + ' -> ' + JSON.stringify(got && got.rows ? got.rows.slice(0, 3) : got));
   }
-
-  /* ACG: typed search returns a company result, and opening it lands on ACG's card */
-  const acgRows = await ev(`(function(){
-    var i=document.getElementById('search'); i.value='ACG'; i.dispatchEvent(new Event('input',{bubbles:true}));
-    document.getElementById('search-btn').click();
-    return new Promise(function(r){setTimeout(function(){
-      var b=document.getElementById('search-results');
-      r([].slice.call(b.querySelectorAll('button[data-hit]')).map(function(x){return x.innerText.replace(/\\s+/g,' ').trim();}));
-    },700);});
-  })()`);
-  check('a typed search for ACG returns a company result', Array.isArray(acgRows) && acgRows.some(t => /ACG/i.test(t)), true, JSON.stringify(acgRows));
 
   const landed = await ev(`(function(){
     var b=document.getElementById('search-results');

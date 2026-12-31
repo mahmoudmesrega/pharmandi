@@ -5637,7 +5637,12 @@ function applyLang(){
   pmRun('renderLabIpc',renderLabIpc); pmRun('renderSupplies',renderSupplies); pmRun('renderCompanies',renderCompanies);
   pmRun('renderJobs',renderJobs); pmRun('renderApis',renderApis); pmRun('renderApiGate',renderApiGate);
   pmRun('renderCvs',renderCvs); pmRun('renderCvAdmin',renderCvAdmin); pmRun('cvStatsRender',cvStatsRender);
-  pmRun('reopenApiDetail',pmReopenApiDetail); pmRun('renderApprovals',renderApprovals);
+  pmRun('reopenApiDetail',pmReopenApiDetail);
+  /* 31 Dec 2026 (PH-31b): the approvals panel belongs to the owner. The language pass used to redraw it
+     for every reader - hidden, but built from their own ads and wired up. A non-admin's pass now does
+     not call it at all; renderApprovals itself refuses for a non-admin as well, because the sign-in
+     load reaches it by another road. */
+  if(ownerMode) pmRun('renderApprovals',renderApprovals);
   /* The admin inbox is drawn by script, not by data-i18n, so a language switch left its empty notes
      and its buttons in the previous language. Redraw it with the rest of the page. */
   if(typeof renderAdminInbox==='function') renderAdminInbox();
@@ -7518,7 +7523,14 @@ async function toggleGold(name){
   }catch(e){ pmWarn('setting the gold badge',e); pmSay(t('pm_action_failed')); }
 }
 function renderApprovals(){
-  var pl=document.getElementById('pending-list'); if(!pl) return; if(window.updateBell) updateBell();
+  var pl=document.getElementById('pending-list'); if(!pl) return;
+  /* 31 Dec 2026 (PH-31b): the language pass (applyLang) and the sign-in load both call this renderer,
+     so a non-admin had the admin approvals list built and wired into their own page - hidden, but
+     present, and drawn from their own ads. The CV panel already refuses to draw for a non-admin; this
+     panel now does the same and clears whatever an earlier owner session left in it. Every owner call
+     (sign-in, showView, approve, reject) arrives with ownerMode already set. */
+  if(!ownerMode){ pl.innerHTML=''; var pb0=document.getElementById('published-list'); if(pb0) pb0.innerHTML=''; return; }
+  if(window.updateBell) updateBell();
   var pub=document.getElementById('published-list');
   renderCompaniesAdmin();
   var pending=userAds.filter(function(a){ return a.status==='pending'; });
@@ -9275,6 +9287,22 @@ function doSearch(){
   // the APIs section, so a cold page could not find an API at all. Pull it on the first search and
   // run the same query again when it lands.
   if(!PM_SUP_READY){ loadSuppliers(function(){ if(sNorm(searchInput.value)===q) doSearch(); }); }
+  /* 31 Dec 2026 (PH-80, found in the built page): the directory's cards moved out of the document on
+     30 Dec and are fetched when the Companies page opens, so a search typed anywhere else knew no
+     company at all - "ACG" found nothing on the home page. The directory is pulled on the first search,
+     the way the API names are pulled above, and the same query runs again once the cards are in. */
+  if(!document.querySelector('#co-static .cocard') && typeof window.pmStartDirectory==='function' && !window.__coLoadAsked){
+    window.__coLoadAsked=1;
+    try{ window.pmStartDirectory(); }catch(e){ pmWarn('loading the directory for a search',e); }
+    (function waitCoCards(n){
+      if(document.querySelector('#co-static .cocard')){
+        try{ buildIndex(); }catch(e){ pmWarn('indexing the companies for a search',e); }
+        if(sNorm(searchInput.value)===q) doSearch();
+        return;
+      }
+      if(n<80) setTimeout(function(){ waitCoCards(n+1); },100);
+    })(0);
+  }
   var hits=INDEX.filter(function(x){ if(BE && (x.tag==='Marketplace'||x.tag==='Spare parts'||x.tag==='Supplies')) return false; return x.q.indexOf(q)>-1; }).slice(0,7);
   if(!hits.length){ searchBox.innerHTML='<button type="button">'+t('no_results')+'</button>'; }
   else searchBox.innerHTML=hits.map(function(h,ix){

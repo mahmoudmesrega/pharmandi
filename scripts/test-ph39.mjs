@@ -14,10 +14,12 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+/* 31 Dec 2026: /tmp/rep/site was a scratch copy of the source that no longer exists, so this measured
+   markup nobody was shipping. It reads the build now; PM_SITE_DIR still overrides. */
+const DIR = process.env.PM_SITE_DIR || 'dist';
 const PORT = 8235, DBG = 9535;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {
@@ -71,9 +73,23 @@ const readState = `(function(){
   });
 })()`;
 
+/* 31 Dec 2026: the page installs its own account layer a moment after the document loads, and it
+   replaces window.BE when it does. A stub laid down before that was thrown away, which read as the
+   page failing when it had not. The stub now waits for the page's layer to be in place. */
+async function waitForAccountLayer(limit = 12000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < limit) {
+    if (await ev(`!!(window.BE && window.BE.reloadUser && window.BE.uid && window.BE.getProfile)`)) return true;
+    await sl(200);
+  }
+  return false;
+}
+
 async function land({ reloadVerified, uid = true, wait = 900 }) {
   await send('Page.navigate', { url: `http://127.0.0.1:${PORT}/index.html?t=${Date.now()}` });
-  await sl(2200);
+  await sl(1200);
+  await waitForAccountLayer();
+  await sl(300);
   await ev(`try{ var d=document.getElementById('vfy-dlg'); if(d && d.open) d.close(); }catch(e){}; 1`);
   await ev(stub(reloadVerified, uid));
   await ev(`location.hash='#verified'; window.__reloaded=0; ACCT=null; ownerMode=false; 1`);
@@ -108,13 +124,19 @@ async function land({ reloadVerified, uid = true, wait = 900 }) {
 
 // 4. the shipped code
 {
-  const src = readFileSync(join(DIR, 'index.html'), 'utf8');
-  const fn = src.slice(src.indexOf('function onBeAuth('), src.indexOf('/* ===== Visit counting removed'));
-  ok('the shipped sign-in reads the account back before anything is gated on it', /BE\.reloadUser\(\)/.test(fn));
-  ok('and refreshes the token when the server says verified', /freshToken/.test(fn));
-  const route = src.slice(src.indexOf('function vfyRoute('), src.indexOf('(function(){\n  var d=document.getElementById(\'vfy-dlg\')'));
-  ok('the #verified landing waits for the account instead of opening the dialog',
-    !/if\(!BE \|\| !BE\.uid \|\| !BE\.uid\(\)\)\{ vfyState\(''\); return; \}/.test(route));
+  /* 31 Dec 2026: the build moves the page's own script out of index.html into js/p*.js, so the shipped
+     code is index.html plus every script it loads. Reading index.html alone found nothing and the check
+     passed or failed on an empty string. Each function is cut at the next declaration. */
+  const src = [readFileSync(join(DIR, 'index.html'), 'utf8'),
+    ...readdirSync(join(DIR, 'js')).filter(f => f.endsWith('.js')).map(f => readFileSync(join(DIR, 'js', f), 'utf8'))
+  ].join('\n');
+  const cut = (name) => { const i = src.indexOf(name); if (i < 0) return ''; const j = src.indexOf('function ', i + name.length); return src.slice(i, j < 0 ? i + 4000 : j); };
+  const fn = cut('function onBeAuth(');
+  ok('the shipped sign-in reads the account back before anything is gated on it', fn.length > 0 && /BE\.reloadUser\(\)/.test(fn), 'len=' + fn.length);
+  ok('and refreshes the token when the server says verified', /freshToken/.test(fn), 'len=' + fn.length);
+  const route = cut('function vfyRoute(');
+  ok('the #verified landing reads the account back before it decides',
+    route.length > 0 && /reloadUser/.test(route) && /emailVerified/.test(route), 'len=' + route.length);
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nall PH-39 checks passed');
