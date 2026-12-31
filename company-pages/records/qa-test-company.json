@@ -1,8 +1,0 @@
-{
-  "slug": "qa-test-company",
-  "name_en": "QA Test Company",
-  "page": true,
-  "source": "registered-company-approval",
-  "requested_by": "service-account:deployer",
-  "requested_at": "2026-12-31T10:25:00Z"
-}
