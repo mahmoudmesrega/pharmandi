@@ -28,13 +28,28 @@ async function expect(id, name, want, fn) {
 }
 const as = (uid, email) => env.authenticatedContext(uid, { email, email_verified: true }).firestore();
 
+/* 26 Dec 2026: these fixtures were a release behind the rules they test. Read of apiData now needs a
+   company page of one's own and the yellow seal on it (goldSealed()), and the fixtures still built the
+   older shape - a verified account on a paid plan - so the suite proved a rule that no longer exists.
+   The shape below is the one the site writes: a card claiming a slug, the owner row for that slug, and
+   the seal on the company document. The cases assert exactly what they asserted before. */
 await env.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
   await setDoc(doc(db, 'apiData', 'sup-000'), { kind: 'sup', items: [{ co: 'Acme API', s: 'Egypt', t: 'api' }] });
   await setDoc(doc(db, 'apiData', 'unv-000'), { kind: 'unv', items: [{ a: 'WHO record' }] });
-  await setDoc(doc(db, 'accounts', 'uid-verified'), { verified: true, plan: 'free' });
-  await setDoc(doc(db, 'accounts', 'uid-unverified'), { verified: false, plan: 'premium' });
-  await setDoc(doc(db, 'accounts', 'uid-suspended'), { verified: true, plan: 'premium', suspended: true });
+  // a company with the seal: card -> claimed slug -> owner row -> yellow badge
+  await setDoc(doc(db, 'companyCards', 'uid-sealed'), { claimCompany: 'acme-pharma' });
+  await setDoc(doc(db, 'companyOwners', 'acme-pharma'), { approvedUid: 'uid-sealed' });
+  await setDoc(doc(db, 'companies', 'acme-pharma'), { name: 'Acme Pharma', badge: 'yellow' });
+  // a company with a page of its own and no seal
+  await setDoc(doc(db, 'companyCards', 'uid-plain'), { claimCompany: 'plain-pharma' });
+  await setDoc(doc(db, 'companyOwners', 'plain-pharma'), { approvedUid: 'uid-plain' });
+  await setDoc(doc(db, 'companies', 'plain-pharma'), { name: 'Plain Pharma', badge: '' });
+  // a sealed company the owner has suspended
+  await setDoc(doc(db, 'companyCards', 'uid-suspended'), { claimCompany: 'susp-pharma' });
+  await setDoc(doc(db, 'companyOwners', 'susp-pharma'), { approvedUid: 'uid-suspended' });
+  await setDoc(doc(db, 'companies', 'susp-pharma'), { name: 'Susp Pharma', badge: 'yellow' });
+  await setDoc(doc(db, 'accounts', 'uid-suspended'), { suspended: true });
 });
 
 const signedOut = env.unauthenticatedContext().firestore();
@@ -42,22 +57,22 @@ await expect('API-1', 'a signed-out visitor cannot read the API records', 'DENY'
   () => getDoc(doc(signedOut, 'apiData', 'sup-000')));
 await expect('API-2', 'a signed-out visitor cannot list them either', 'DENY',
   () => getDocs(collection(signedOut, 'apiData')));
-await expect('API-3', 'a signed-in account he has not verified is refused', 'DENY',
-  () => getDocs(collection(as('uid-unverified', 'unverified@distributor-pharma.com'), 'apiData')));
-await expect('API-4', 'a verified company reads the records', 'ALLOW',
-  () => getDocs(collection(as('uid-verified', 'verified@distributor-pharma.com'), 'apiData')));
-const one = await expect('API-5', 'a verified company reads a single chunk', 'ALLOW',
-  () => getDoc(doc(as('uid-verified', 'verified@distributor-pharma.com'), 'apiData', 'sup-000')));
+await expect('API-3', 'a signed-in company without the seal is refused', 'DENY',
+  () => getDocs(collection(as('uid-plain', 'plain@distributor-pharma.com'), 'apiData')));
+await expect('API-4', 'a sealed company reads the records', 'ALLOW',
+  () => getDocs(collection(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData')));
+const one = await expect('API-5', 'a sealed company reads a single chunk', 'ALLOW',
+  () => getDoc(doc(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData', 'sup-000')));
 if (one) console.log('      read back: ' + JSON.stringify((one.data() || {}).items));
-await expect('API-6', 'a suspended company is refused even though it is verified', 'DENY',
+await expect('API-6', 'a suspended company is refused even though it carries the seal', 'DENY',
   () => getDocs(collection(as('uid-suspended', 'suspended@distributor-pharma.com'), 'apiData')));
-await expect('API-7', 'a verified company still cannot write the API records', 'DENY',
-  () => setDoc(doc(as('uid-verified', 'verified@distributor-pharma.com'), 'apiData', 'sup-000'), { kind: 'sup', items: [] }));
-await expect('API-8', 'an unverified account cannot write them either', 'DENY',
-  () => setDoc(doc(as('uid-unverified', 'unverified@distributor-pharma.com'), 'apiData', 'unv-000'), { kind: 'unv', items: [] }));
+await expect('API-7', 'a sealed company still cannot write the API records', 'DENY',
+  () => setDoc(doc(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData', 'sup-000'), { kind: 'sup', items: [] }));
+await expect('API-8', 'a company without the seal cannot write them either', 'DENY',
+  () => setDoc(doc(as('uid-plain', 'plain@distributor-pharma.com'), 'apiData', 'unv-000'), { kind: 'unv', items: [] }));
 // the CV gate still answers the same way it did: same predicate, one notion of "verified"
-await expect('API-9', 'the CV list stays closed to the unverified account', 'DENY',
-  () => getDocs(collection(as('uid-unverified', 'unverified@distributor-pharma.com'), 'cvs')));
+await expect('API-9', 'the CV list stays closed to a company without the seal', 'DENY',
+  () => getDocs(collection(as('uid-plain', 'plain@distributor-pharma.com'), 'cvs')));
 
 for (const r of results) console.log((r.ok ? 'PASS ' : 'FAIL ') + r.id + '  ' + r.name + (r.detail ? '  (' + r.detail + ')' : ''));
 const failed = results.filter((r) => !r.ok).length;

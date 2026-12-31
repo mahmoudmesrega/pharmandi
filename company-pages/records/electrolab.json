@@ -1,0 +1,85 @@
+{
+ "slug": "electrolab",
+ "name_en": "Electrolab",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Electrolab Group offers innovative pharmaceutical machinery solutions, ensuring quality, efficiency and precision in every product.",
+ "one_line_ar": "تقدّم مجموعة Electrolab حلولًا مبتكرة لمعدات الاختبار الدوائي، بجودة وكفاءة ودقة في كل منتج.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Pharmaceutical testing instruments",
+ "sector_ar": "أجهزة اختبار دوائية",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Models on Pharmandi",
+   "label_ar": "موديلات على فارماندي",
+   "value": "3"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "EDI-2SA Disintegration Tester (USP, IP, Ph. Eur. compliant); EDI-3X Disintegration Tester (USP, Ph. Eur., IP compliant); Auto DT Automatic Disintegration Tester (Fully automated)",
+ "products_text_ar": "EDI-2SA Disintegration Tester (USP, IP, Ph. Eur. compliant)؛ EDI-3X Disintegration Tester (USP, Ph. Eur., IP compliant)؛ Auto DT Automatic Disintegration Tester (Fully automated)",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.electrolabgroup.com",
+  "domain_hint": "electrolabgroup.com",
+  "phone": [],
+  "email": [
+   "sales@electrolabgroup.com"
+  ],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website",
+   "label_ar": "الموقع الرسمي",
+   "url": "https://www.electrolabgroup.com/"
+  },
+  {
+   "label_en": "Product page: EDI-2SA Disintegration Tester",
+   "label_ar": "",
+   "url": "https://www.electrolabgroup.com/product/edi-2sa-disintegration-tester/"
+  },
+  {
+   "label_en": "Product page: EDI-3X Disintegration Tester",
+   "label_ar": "",
+   "url": "https://www.electrolabgroup.com/product/edi-3x-disintegration-tester/"
+  },
+  {
+   "label_en": "Product page: Auto DT Automatic Disintegration Tester",
+   "label_ar": "",
+   "url": "https://www.electrolabgroup.com/automatic-disintegration-tester/"
+  },
+  {
+   "label_en": "Company description: its own site",
+   "label_ar": "وصف الشركة: موقعها الرسمي",
+   "url": "https://www.electrolabgroup.com/"
+  }
+ ],
+ "roles": [
+  "equipment brand",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the Quality section of the site: the brand name, country and website are that section's own entry, and the models are the ones it lists. The description is the company's own wording on its website (read 26 Dec 2026). Contact details are printed on the company's own site.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

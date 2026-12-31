@@ -1,0 +1,103 @@
+{
+ "slug": "apollo-healthcare-resources-singapore",
+ "name_en": "Apollo Healthcare Resources (Singapore)",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Singapore",
+ "country_ar": "سنغافورة",
+ "country_code": "SG",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Active pharmaceutical ingredients (APIs)",
+ "sector_ar": "المواد الفعالة (APIs)",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Active ingredients listed",
+   "label_ar": "مواد فعالة مدرجة",
+   "value": "18"
+  },
+  {
+   "label_en": "Register checked",
+   "label_ar": "تاريخ فحص السجل",
+   "value": "2026-12-03"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "Active ingredients: Aciclovir, Carbamazepine, Ciprofloxacin, Dexamethasone, Diclofenac, Enalapril, Glimepiride, Hydrochlorothiazide, Loratadine, Omeprazole, Pantoprazole, Rosuvastatin, Sertraline, Sildenafil, Simvastatin, Tadalafil, Tramadol and Valsartan",
+ "products_text_ar": "مواد فعالة: آسيكلوفير، كاربامازيبين، سيبروفلوكساسين، ديكساميثازون، ديكلوفيناك، إنالابريل، جليميبرايد، هيدروكلورثيازيد، لوراتادين، أوميبرازول، بانتوبرازول، رسيوفاستاتين، سيرترالين، سيلدينافيل، سيمفاستاتين، تادالافيل، ترامادول، فالسارتان",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Pharmaoffer directory: omeprazole",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/proton-pump-inhibitors/omeprazole"
+  },
+  {
+   "label_en": "Pharmaoffer directory: pantoprazole",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/proton-pump-inhibitors/pantoprazole"
+  },
+  {
+   "label_en": "Pharmaoffer directory: pantoprazole-sodium-sesquihydrate",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/proton-pump-inhibitors/pantoprazole-sodium-sesquihydrate"
+  },
+  {
+   "label_en": "Pharmaoffer directory: rosuvastatin",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/statins/rosuvastatin"
+  },
+  {
+   "label_en": "Pharmaoffer directory: valsartan",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/angiotensin-receptor-blockers/valsartan"
+  },
+  {
+   "label_en": "Pharmaoffer directory: tadalafil",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/phosphodiesterase-5-inhibitors/tadalafil"
+  },
+  {
+   "label_en": "Pharmaoffer directory: aciclovir",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/antimycotics/aciclovir"
+  },
+  {
+   "label_en": "Pharmaoffer directory: sertraline",
+   "label_ar": "",
+   "url": "https://pharmaoffer.com/api-excipient-supplier/selective-serotonin-reuptake-inhibitors-ssris/sertraline"
+  }
+ ],
+ "roles": [
+  "API supplier",
+  "distributor / service provider"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the API supplier register the APIs section is served from (data/suppliers.json): 18 material rows, register checked 3 December 2026. Every material, CEP and DMF number is copied from that register, which sources each row to the EDQM CEP register, the FDA DMF list, Pharmatek and Pharmaoffer. The register holds no website, email, phone or city for this company, so those fields are left empty rather than guessed. The name is kept as the register prints it. Role: the register marks it as a distributor for at least one material.",
+ "_tier": "thin-needs-fill",
+ "_has_contact": false
+}

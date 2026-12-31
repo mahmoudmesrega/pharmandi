@@ -1,0 +1,78 @@
+{
+ "slug": "binder",
+ "name_en": "BINDER",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "Precise environmental simulation for research and industry: incubators and climate chambers with reliable quality and expert support.",
+ "one_line_ar": "محاكاة بيئية دقيقة للبحث والصناعة: حاضنات وغرف مناخية بجودة موثوقة ودعم فني متخصص.",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "Germany",
+ "country_ar": "ألمانيا",
+ "country_code": "DE",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Laboratory incubators and climate chambers",
+ "sector_ar": "حاضنات وغرف مناخية للمعامل",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Models on Pharmandi",
+   "label_ar": "موديلات على فارماندي",
+   "value": "2"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "KBF 130 Constant Climate Chamber (0 to +70 °C, 10 to 80% RH); KBF 720 Constant Climate Chamber (10 to 80% RH)",
+ "products_text_ar": "KBF 130 Constant Climate Chamber (0 to +70 °C, 10 to 80% RH)؛ KBF 720 Constant Climate Chamber (10 to 80% RH)",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.binder-world.com",
+  "domain_hint": "binder-world.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website",
+   "label_ar": "الموقع الرسمي",
+   "url": "https://www.binder-world.com/"
+  },
+  {
+   "label_en": "Product page: KBF 130 Constant Climate Chamber",
+   "label_ar": "",
+   "url": "https://www.binder-world.com/int-en/products/climate-chambers/constant-climate-chambers/constant-climate-product-list"
+  },
+  {
+   "label_en": "Product page: KBF 720 Constant Climate Chamber",
+   "label_ar": "",
+   "url": "https://www.binder-world.com/fileadmin/shop/1.d/files/9/0/90f06b20_Data-Sheet-Model-KBF-720-en.pdf"
+  },
+  {
+   "label_en": "Company description: its own site",
+   "label_ar": "وصف الشركة: موقعها الرسمي",
+   "url": "https://www.binder-world.com/"
+  }
+ ],
+ "roles": [
+  "equipment brand",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the Quality section of the site: the brand name, country and website are that section's own entry, and the models are the ones it lists. The description is the company's own wording on its website (read 26 Dec 2026).",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

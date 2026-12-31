@@ -43,10 +43,31 @@ def _title_name_key(s):
 def _page_title(rec):
     """The one place a company page's title is built, so the pattern is fixed once, not 160 times."""
     ar = (rec.get('name_ar') or '').strip()
-    en = (rec.get('name_en') or rec.get('slug') or '').strip()
-    if not ar or _title_name_key(ar) == _title_name_key(en):
-        return f"{en or ar} | Pharmandi"
+    en = (rec.get('name_en') or '').strip()
+    # 26 Dec 2026, the owner's rule: a missing name is shown as the other language has it, never as a
+    # Latin spelling we made up. The slug used to stand in for a missing English name here, which put
+    # "ايه بي جي فارما — abg-pharma" in the tab: the slug is our URL key, not the company's name.
+    if not ar:
+        return f"{en or rec.get('slug') or ''} | Pharmandi"
+    if not en or _title_name_key(ar) == _title_name_key(en):
+        return f"{ar} | Pharmandi"
     return f"{ar} — {en} | Pharmandi"
+
+
+def _page_titles(rec):
+    """The tab title in each language, 31 Dec 2026.
+
+    His rule is one language per page, and the tab is part of the page. The title used to be built once
+    as "{Arabic} — {English} | Pharmandi" and served to both views, so the English view carried an
+    Arabic name in the tab while the page under it was English. Each view now gets its own title, and
+    build.page() swaps them with the rest of the language switch.
+    """
+    ar = (rec.get('name_ar') or '').strip()
+    en = (rec.get('name_en') or '').strip()
+    slug = (rec.get('slug') or '').strip()
+    ar_title = f"{ar or en or slug} | Pharmandi"
+    en_title = f"{en or ar or slug} | Pharmandi"
+    return ar_title, en_title
 
 
 def _two_names(rec):
@@ -176,9 +197,12 @@ def record_to_page(rec):
         if isinstance(s, dict) and s.get('url'):
             sources.append((s.get('label_ar') or s.get('label_en') or '', s.get('label_en') or '', s['url']))
 
+    _t_ar, _t_en = _page_titles(rec)
     return dict(
         slug=rec['slug'],
-        title=_page_title(rec),
+        title=_t_ar,
+        title_ar=_t_ar,
+        title_en=_t_en,
         name_ar=rec.get('name_ar') or rec.get('name_en') or '',
         name_en_short=rec.get('name_en') or '',
         name_en_full=rec.get('legal_en') or rec.get('name_en') or '',

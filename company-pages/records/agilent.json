@@ -1,0 +1,68 @@
+{
+ "slug": "agilent",
+ "name_en": "Agilent",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "United States",
+ "country_ar": "الولايات المتحدة",
+ "country_code": "US",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Laboratory analytical instruments: liquid chromatography systems",
+ "sector_ar": "أجهزة تحليل للمعامل: أنظمة كروماتوغرافيا سائلة",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Models on Pharmandi",
+   "label_ar": "موديلات على فارماندي",
+   "value": "1"
+  }
+ ],
+ "capability": {},
+ "products": [],
+ "products_text": "1260 Infinity II LC System (Analytical HPLC system)",
+ "products_text_ar": "1260 Infinity II LC System (Analytical HPLC system)",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "https://www.agilent.com",
+  "domain_hint": "agilent.com",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "Company website",
+   "label_ar": "الموقع الرسمي",
+   "url": "https://www.agilent.com/"
+  },
+  {
+   "label_en": "Product page: 1260 Infinity II LC System",
+   "label_ar": "",
+   "url": "https://www.agilent.com/en/support/liquid-chromatography/hplc-systems/analytical-hplc-systems/1260-infinity-ii-lc-system/1260-infinity-ii-lc-system-ordering-details"
+  }
+ ],
+ "roles": [
+  "equipment brand",
+  "manufacturer"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the Quality section of the site: the brand name, country and website are that section's own entry, and the models are the ones it lists. Its site could not be read for a description, so the description is left empty rather than written for it.",
+ "_tier": "page-worth",
+ "_has_contact": true
+}

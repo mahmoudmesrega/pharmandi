@@ -1,0 +1,132 @@
+{
+ "slug": "lee-pharma-ltd",
+ "name_en": "LEE PHARMA LTD",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Active pharmaceutical ingredients (APIs)",
+ "sector_ar": "المواد الفعالة (APIs)",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Active ingredients listed",
+   "label_ar": "مواد فعالة مدرجة",
+   "value": "8"
+  },
+  {
+   "label_en": "CEP registrations",
+   "label_ar": "شهادات CEP",
+   "value": "6"
+  },
+  {
+   "label_en": "US DMF registrations",
+   "label_ar": "ملفات DMF أمريكية",
+   "value": "8"
+  },
+  {
+   "label_en": "Register checked",
+   "label_ar": "تاريخ فحص السجل",
+   "value": "2026-12-03"
+  }
+ ],
+ "capability": {
+  "title_en": "Registrations and evidence",
+  "title_ar": "التسجيلات والمستندات",
+  "items": [],
+  "tags_en": [
+   "CEP 2007-006 · omeprazole",
+   "CEP 2016-284 · esomeprazole",
+   "CEP 2022-042 · sitagliptin",
+   "CEP 2022-469 · sertraline",
+   "DMF 34572 · esomeprazole",
+   "DMF 35115 · rosuvastatin",
+   "DMF 35198 · sitagliptin",
+   "DMF 37733 · sertraline",
+   "DMF 37921 · omeprazole",
+   "DMF 41276 · pantoprazole",
+   "DMF 43701 · amlodipine",
+   "DMF 44590 · atorvastatin",
+   "+2 more registrations"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "Active ingredients: Amlodipine, Atorvastatin, Esomeprazole, Omeprazole, Pantoprazole, Rosuvastatin, Sertraline and Sitagliptin",
+ "products_text_ar": "مواد فعالة: أملوديبين، أتورفاستاتين، إيزوميبرازول، أوميبرازول، بانتوبرازول، رسيوفاستاتين، سيرترالين، سيتاغلبتين",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "EDQM CEP register",
+   "label_ar": "سجل شهادات CEP في EDQM",
+   "url": "https://extranet.edqm.eu/publications/recherches_CEP.shtml"
+  },
+  {
+   "label_en": "FDA list of drug master files",
+   "label_ar": "قائمة ملفات DMF الأمريكية",
+   "url": "https://www.fda.gov/drugs/drug-master-files-dmfs/list-drug-master-files-dmfs"
+  },
+  {
+   "label_en": "Pharmatek directory: omeprazole",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/omeprazole"
+  },
+  {
+   "label_en": "Pharmatek directory: pantoprazole-sodium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/pantoprazole-sodium"
+  },
+  {
+   "label_en": "Pharmatek directory: atorvastatin-calcium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/atorvastatin-calcium"
+  },
+  {
+   "label_en": "Pharmatek directory: sitagliptin-phosphate",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/sitagliptin-phosphate"
+  },
+  {
+   "label_en": "Pharmatek directory: rosuvastatin-calcium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/rosuvastatin-calcium"
+  },
+  {
+   "label_en": "Pharmatek directory: esomeprazole",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/esomeprazole"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the API supplier register the APIs section is served from (data/suppliers.json): 8 material rows, register checked 3 December 2026. Every material, CEP and DMF number is copied from that register, which sources each row to the EDQM CEP register, the FDA DMF list, Pharmatek and Pharmaoffer. The register holds no website, email, phone or city for this company, so those fields are left empty rather than guessed. The name is kept as the register prints it.",
+ "_tier": "thin-needs-fill",
+ "_has_contact": false
+}

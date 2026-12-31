@@ -1,7 +1,7 @@
 {
  "slug": "alhayat-pharmaceutical-industries",
  "name_en": "Alhayat Pharmaceutical Industries",
- "name_ar": "",
+ "name_ar": "شركة الحياة للصناعات الدوائية",
  "legal_en": "",
  "legal_ar": "",
  "one_line_en": "Iraqi pharmaceutical manufacturer listed as a national factory by the Iraqi League for Medicine Producers (entry 23).",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed from the Iraqi League for Medicine Producers roster of national factories, entry 23. The name is as the roster prints it. The roster gives no city and no website, so neither is claimed here.",
+ "batch_notes": "Listed from the Iraqi League for Medicine Producers roster of national factories, entry 23. The name is as the roster prints it. The roster gives no city and no website, so neither is claimed here. | 26 Dec 2026 (audit batch 5, Iraq): name_ar set to \"شركة الحياة للصناعات الدوائية\" from https://www.iraq-lmp.iq/AR/factory — The Iraqi League for Medicine Producers publishes the same factory list in both languages: the Arabic page lists \"شركة الحياة للصناعات الدوائية\", the English page lists \"Alhayat Pharmaceutical Industries\", same list, same position. Record currently holds: nothing.",
  "_tier": "page-worth",
  "_has_contact": false
 }

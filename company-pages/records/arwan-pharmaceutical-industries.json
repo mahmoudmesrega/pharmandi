@@ -1,7 +1,7 @@
 {
  "slug": "arwan-pharmaceutical-industries",
  "name_en": "Arwan Pharmaceutical Industries Lebanon s.a.l.",
- "name_ar": "",
+ "name_ar": "شركة أروان للصناعات الدوائية",
  "legal_en": "",
  "legal_ar": "",
  "one_line_en": "Lebanese manufacturer of sterile injectables and critical-care products, founded in 2009 and producing since 2013.",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed from the Ministry of Public Health’s Local Manufacturing Industries page, which describes each manufacturer. The description here is a summary of that page’s own text. No official website confirmed, so none is claimed.",
+ "batch_notes": "Listed from the Ministry of Public Health’s Local Manufacturing Industries page, which describes each manufacturer. The description here is a summary of that page’s own text. No official website confirmed, so none is claimed. | 26 Dec 2026 (audit batch 7, Lebanon): name_ar set to \"شركة أروان للصناعات الدوائية\" from https://pharmacia1.com/arwan-pharmaceutical-industries-lebanon-s-a-l/ — The page prints both names: the Latin line \"Arwan Pharmaceutical Industries Lebanon s.a.l.\" and the heading \"شركة أروان للصناعات الدوائية (لبنان)\".",
  "_tier": "page-worth",
  "_has_contact": false
 }

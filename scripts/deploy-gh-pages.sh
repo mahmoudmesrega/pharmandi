@@ -77,9 +77,20 @@ if [ -d "$DIST_DIR/js" ]; then
     mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
   done
 fi
+# 28 Dec 2026: the directory's cards moved out of index.html into data/co-cards.json (the page went from
+# 1.97 MB to 482 KB), and this script shipped site/, dist/co, dist/js and the sitemap but not dist/data -
+# so data/co-cards.json 404'd on the live site, the rest of the directory never loaded, and a search fell
+# back to a bare card. Ship the generated data with the page.
+if [ -d "$DIST_DIR/data" ]; then
+  SHIPPED_DATA="$(cd "$DIST_DIR" && find data -type f ! -name '.*' | sed 's|^|./|')"
+  for f in $SHIPPED_DATA; do
+    mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
+  done
+fi
 # 19 Dec 2026: the sitemap was never shipped, so its lastmod said 2026-12-18 through six deploys - two of
 # them made on the 19th - and a new or removed company page never reached it. It travels with the page.
 if [ -f "$DIST_DIR/sitemap.xml" ]; then cp "$DIST_DIR/sitemap.xml" "$WT/sitemap.xml"; fi
+
 
 MISSING=""
 for ref in $(grep -oE '(src|href)="[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png|svg|ico)"' index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
@@ -120,6 +131,22 @@ if [ -f "$WT/sitemap.xml" ]; then git add sitemap.xml; fi
 if [ -n "$ASSETS" ]; then git add -- $ASSETS; fi
 if [ -n "$SHIPPED_CO" ]; then git add -- $SHIPPED_CO; fi
 if [ -n "$SHIPPED_JS" ]; then git add -- $SHIPPED_JS; fi
+# 30 Dec 2026: the 28 Dec change copied dist/data into the worktree but never staged it, so the data the
+# page fetches stayed at whatever the branch already held. The Companies page now reads its 1,001 cards
+# from data/companies-30dec.json, and an unstaged copy means the live page shows its load-failure line.
+if [ -n "$SHIPPED_DATA" ]; then git add -- $SHIPPED_DATA; fi
+
+# 30 Dec 2026: the page's data is a second file now, so the deploy fails loudly if a data file the page
+# fetches is not in the commit, instead of serving a page that renders its load-failure line.
+DATA_MISSING=""
+for ref in $(grep -ohE 'data/[A-Za-z0-9_.-]+\.json' index.html js/*.js 2>/dev/null | sort -u); do
+  if [ ! -f "$WT/$ref" ]; then DATA_MISSING="$DATA_MISSING $ref"; fi
+  if ! git -C "$WT" ls-files --error-unmatch "$ref" >/dev/null 2>&1; then DATA_MISSING="$DATA_MISSING [not staged: $ref]"; fi
+done
+if [ -n "$DATA_MISSING" ]; then
+  echo "refusing to deploy: the page fetches data that is not in this commit:$DATA_MISSING" >&2
+  exit 7
+fi
 git -c user.name=pharmandi-bot -c user.email=bot@pharmandi.com commit -q -m "$MSG"
 git log --oneline -1
 git push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" HEAD:gh-pages

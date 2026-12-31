@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<title>Signing you in — Pharmandi</title>
+<!-- 26 Dec 2026: the handler for a sign-in link (mode=signIn). The custom action URL is auth.html,
+     which forwards here with the whole query string untouched. This page spends the code only when it
+     can finish: with the address saved in this browser it signs in at once, and in a browser that does
+     not have the address it asks for it instead of failing. Then it sends the person on to the
+     continue URL, which is the claim page, so the claim carries on by itself. -->
+<style>
+  :root{ color-scheme: light; --ink:#0a1e3c; --ink-2:#44597a; --line:#d7e0ec; --teal:#2c3190; --teal-deep:#212263; --teal-soft:#f2f3fb; --bad:#b42318; --good:#067647; }
+  @font-face{ font-family:'Manrope'; font-style:normal; font-weight:400 800; font-display:swap; src:url('./fonts/manrope-latin.woff2') format('woff2'); }
+  @font-face{ font-family:'IBM Plex Sans Arabic'; font-style:normal; font-weight:400; font-display:swap; src:url('./fonts/plex-arabic-400-arabic.woff2') format('woff2'); }
+  @font-face{ font-family:'IBM Plex Sans Arabic'; font-style:normal; font-weight:700; font-display:swap; src:url('./fonts/plex-arabic-700-arabic.woff2') format('woff2'); }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+        background:linear-gradient(180deg,#f7f9fd,#eef2fb); color:var(--ink);
+        font:16px/1.5 'Manrope', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; }
+  html[dir="rtl"] body{ font-family:'IBM Plex Sans Arabic', 'Manrope', system-ui, Arial, sans-serif; }
+  .card{ width:100%; max-width:460px; background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 14px 40px rgba(33,34,99,.10); padding:28px; }
+  .brand{ display:flex; align-items:center; gap:10px; margin-bottom:18px; text-decoration:none; color:var(--ink); }
+  .brand img{ width:33px; height:30px; }
+  .brand span{ font-weight:800; font-size:1.15rem; letter-spacing:-.01em; }
+  h1{ font-size:1.35rem; line-height:1.25; margin:0 0 8px; letter-spacing:-.01em; }
+  p.lead{ margin:0 0 18px; color:var(--ink-2); font-size:.95rem; }
+  .foot{ margin-top:18px; font-size:.9rem; color:var(--ink-2); }
+  .foot a{ color:var(--teal-deep); font-weight:700; }
+  .hide{ display:none !important; }
+  .langs{ display:flex; gap:8px; justify-content:flex-end; margin-bottom:6px; }
+  .langs button{ padding:6px 10px; font:inherit; font-size:.82rem; font-weight:700; color:var(--teal-deep);
+                 background:var(--teal-soft); border:1px solid var(--line); border-radius:10px; cursor:pointer; }
+  .tick{ width:44px; height:44px; border-radius:50%; background:#e7f6ee; color:var(--good); display:flex;
+         align-items:center; justify-content:center; font-size:22px; font-weight:800; margin-bottom:14px; }
+  .field{ margin:0 0 12px; }
+  .field label{ display:block; font-size:.85rem; font-weight:700; color:var(--ink-2); margin-bottom:6px; }
+  .field input{ width:100%; padding:11px 12px; font:inherit; color:var(--ink); background:#fff;
+                border:1px solid var(--line); border-radius:12px; }
+  .field input:focus{ outline:2px solid var(--teal-soft); border-color:var(--teal); }
+  .go{ display:inline-flex; align-items:center; justify-content:center; width:100%; padding:12px 16px;
+       border:0; border-radius:12px; background:var(--teal-deep); color:#fff; font:inherit; font-weight:700;
+       cursor:pointer; text-decoration:none; }
+  .go:hover{ background:#1a1b52; }
+  .go:disabled{ opacity:.55; cursor:default; }
+  .msg{ margin:12px 0 0; font-weight:700; font-size:.9rem; color:var(--bad); }
+/* 29 Dec 2026, his instruction tonight: auth, signin, reset and verify stood outside the site with no
+   header, no logo, no nav and no footer. This is the site's own bar and footer at the homepage's own
+   numbers - a white 56px bar, the mark at 28px, a 28px gutter - so these pages open like the rest. */
+body{display:flex;flex-direction:column;min-height:100vh}
+body>main{flex:0 0 auto;margin:auto;width:calc(100% - 32px);max-width:460px;box-sizing:border-box}
+header.st{background:#fff;border-bottom:1px solid #d7e0ec;height:56px}
+header.st .st-w{max-width:none;margin:0;padding:0 28px;height:56px;display:flex;align-items:center;gap:24px}
+header.st .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#0a1e3c;font-weight:800;font-size:1.12rem;letter-spacing:-.02em}
+header.st .st-b img{height:28px;width:auto;flex:none}
+header.st .st-b i{font-style:normal;color:#2c3190}
+header.st nav{margin-inline-start:auto;display:flex;gap:18px;flex-wrap:wrap}
+header.st nav a{color:#44597a;text-decoration:none;font-size:14px;font-weight:600}
+footer.sf{margin-top:auto;background:#fff;border-top:1px solid #d7e0ec}
+footer.sf .sf-w{max-width:none;margin:0;padding:18px 28px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+footer.sf .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#0a1e3c;font-weight:800;font-size:1.05rem}
+footer.sf .st-b img{height:28px;width:auto;flex:none}
+footer.sf .st-b i{font-style:normal;color:#2c3190}
+footer.sf nav{display:flex;gap:16px;margin-inline-start:auto;flex-wrap:wrap}
+footer.sf nav a{color:#44597a;text-decoration:none;font-size:13px}
+footer.sf .sf-bar{padding:6px 28px 18px;color:#44597a;font-size:12px}
+@media (max-width:640px){header.st nav{display:none}}
+body{align-items:stretch}
+header.st,footer.sf{width:100%}
+header.st .st-w,footer.sf .sf-w{width:100%;box-sizing:border-box}
+/* the auth pages carried a body padding that pushed the site bar's own 28px gutter out to 52; the
+   gutter belongs to the bar, so the page padding moves to the card instead. */
+body{padding:0}
+
+
+
+</style>
+</head>
+<body>
+<header class="st"><div class="st-w"><a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a><nav aria-label="Sections"><a href="/#marketplace" data-t="nav_market">Marketplace</a><a href="/#production" data-t="nav_production">Production</a><a href="/#quality" data-t="nav_quality">Quality</a><a href="/#supplies" data-t="nav_supplies">Supplies</a><a href="/#companies" data-t="nav_companies">Companies</a><a href="/#jobs" data-t="nav_jobs">Jobs</a><a href="/#apis" data-t="nav_apis">APIs</a><a href="/#cvs" data-t="nav_cvs">CVs</a></nav></div></header>
+
+<main class="card">
+  <div class="langs">
+    <button type="button" id="lang-en" aria-pressed="true">English</button>
+    <button type="button" id="lang-ar" aria-pressed="false" lang="ar">العربية</button>
+  </div>
+  <a class="brand" href="https://pharmandi.com/"><img src="mark-gear-p-navy.png" alt="" width="33" height="30" /><span>Pharmandi</span></a>
+
+  <section id="s-check">
+    <h1 data-t="checking_h">Signing you in…</h1>
+    <p class="lead" data-t="checking_p">One moment.</p>
+  </section>
+
+  <section id="s-ask" class="hide">
+    <h1 data-t="ask_h">Type the address the link was sent to</h1>
+    <p class="lead" data-t="ask_p">This browser does not have that address saved. Type it to finish signing in. It is the address this link came to.</p>
+    <form id="f-ask" novalidate>
+      <div class="field">
+        <label for="ask-mail" data-t="email_l">Email</label>
+        <input id="ask-mail" type="email" autocomplete="email" spellcheck="false" />
+      </div>
+      <button type="submit" class="go" id="ask-go" data-t="ask_btn">Sign in</button>
+      <p class="msg hide" id="ask-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="s-ok" class="hide">
+    <div class="tick" aria-hidden="true">✓</div>
+    <h1 data-t="ok_h">You are signed in</h1>
+    <p class="lead" data-t="ok_p">Taking you back to the page you came from…</p>
+    <p class="foot"><a id="ok-go" href="https://pharmandi.com/" data-t="ok_btn">Carry on</a></p>
+  </section>
+
+  <section id="s-bad" class="hide">
+    <h1 data-t="bad_h">This link has expired or has already been used</h1>
+    <p class="lead" data-t="bad_p">A sign-in link works once, and only for an hour. Ask for a new one from the claim page and press it again.</p>
+    <p class="foot"><a href="https://pharmandi.com/" data-t="back">Back to Pharmandi</a></p>
+  </section>
+
+  <section id="s-wrong" class="hide">
+    <h1 data-t="wrong_h">The sign-in did not finish</h1>
+    <p class="lead" data-t="wrong_p">Nothing has been used up. Open the link again, or ask for a new one from the claim page.</p>
+    <p class="foot"><a href="https://pharmandi.com/" data-t="back">Back to Pharmandi</a></p>
+  </section>
+
+  <section id="s-nolink" class="hide">
+    <h1 data-t="nolink_h">Open the link from your email</h1>
+    <p class="lead" data-t="nolink_p">This page needs the sign-in link from the email we sent. Open the newest email and use its link.</p>
+    <p class="foot"><a href="https://pharmandi.com/" data-t="back">Back to Pharmandi</a></p>
+  </section>
+</main>
+<script src="signin.js"></script>
+
+<footer class="sf"><div class="sf-w"><a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a><nav aria-label="Footer"><a href="/#about" data-t="foot_about">About us</a><a href="/#contact" data-t="foot_contact">Contact us</a><a href="/#privacy" data-t="foot_privacy">Privacy</a><a href="/disclaimer.html" data-t="foot_disclaimer">Disclaimer</a></nav></div><div class="sf-bar">&copy; 2026 Pharmandi</div></footer>
+</body>
+</html>

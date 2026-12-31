@@ -1,7 +1,7 @@
 {
  "slug": "medpharma",
  "name_en": "Medpharma",
- "name_ar": "",
+ "name_ar": "ميدفارما",
  "legal_en": "",
  "legal_ar": "",
  "one_line_en": "MEDPHARMA was established in 1998 and is the 2nd founded Emirati and 7th founded GCC based pharmaceutical manufacturer.",
@@ -51,7 +51,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "The site's inner pages (products, therapeutic areas, contact/legal notice) return boilerplate text, so products, address and phone could not be taken. The only email printed on the site is a CV submission address. The city comes from the record and is not printed on the pages read. | source check: the only address printed is Medpharma-cv@valeant.com, a job-application inbox on the parent group's domain, not a company contact",
+ "batch_notes": "The site's inner pages (products, therapeutic areas, contact/legal notice) return boilerplate text, so products, address and phone could not be taken. The only email printed on the site is a CV submission address. The city comes from the record and is not printed on the pages read. | source check: the only address printed is Medpharma-cv@valeant.com, a job-application inbox on the parent group's domain, not a company contact | 26 Dec 2026 (audit batch 8, UAE/Tunisia/Morocco/Saudi): name_ar set to \"ميدفارما\" from https://pharmacia1.com/medpharma-uae/ — The page heads it \"الإمارات – ميدفارما\" and describes the Sharjah plant founded 1998, which is the record's Medpharma in Sharjah.",
  "contact.email": [],
  "_tier": "page-worth",
  "_has_contact": true,
