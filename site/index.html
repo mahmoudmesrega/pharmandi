@@ -8458,7 +8458,7 @@ function cvInitials(n){ var p=String(n||'').trim().split(/\s+/); return ((p[0]||
    person was shown, and the moment they agreed. The moment is written by the server in addCv below,
    never taken from the device, and the rules require it to equal the server's own time. */
 var CV_POLICY_VERSION='privacy-2026-12-31';
-function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,dept:c.dept||'',roleKey:c.roleKey||'',level:c.level||'',expText:c.expText,consentVersion:c.consentVersion||'',hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
+function cvPublic(c){ return {name:c.name,city:c.city,gov:c.gov,qual:c.qual,qualOther:c.qualOther||'',exp:c.exp,role:c.role,dept:c.dept||'',roleKey:c.roleKey||'',level:c.level||'',expText:c.expText,consentVersion:c.consentVersion||'',consentRef:c.consentRef||'',hasCv:!!c.cvUrl,cvUrl:c.cvUrl||'',ts:c.ts,applicantUid:c.applicantUid||'',status:c.status||'pending'}; }
 function cvOpts(sel,arr,all,cur){
   if(!sel) return;
   var h='<option value="">'+esc(all)+'</option>';
@@ -11918,7 +11918,9 @@ async function pmBootFB(){
       return BE.idemCommit(b,ref,'app'); },
     addCv:async function(pub,priv){ var b=fs.writeBatch(db), ref=fs.doc(fs.collection(db,'cvs'));
       var ds=pmDayStart(); pub.day=pmDayUTC(); pub.dayStart=ds.ts; pub.ts=fs.serverTimestamp(); if(priv) priv.ts=fs.serverTimestamp();
-      if(pub.consentVersion) pub.consentAt=fs.serverTimestamp(); var cvUid=(priv&&priv.applicantUid)||'';
+      /* 31 Dec 2026: the agreement names the record it belongs to - the CV id - so the consent and the
+         CV cannot be separated after the fact. Set here because this is where the id exists. */
+      if(pub.consentVersion){ pub.consentAt=fs.serverTimestamp(); pub.consentRef=ref.id; } var cvUid=(priv&&priv.applicantUid)||'';
       b.set(ref,pub); b.set(fs.doc(db,'cvs_private',ref.id),priv);
       if(cvUid) b.set(fs.doc(db,'counters','cvDay_'+cvUid+'_'+ds.ms),{count:fs.increment(1)},{merge:true});
       var q=(pub&&pub.qual)||'other';

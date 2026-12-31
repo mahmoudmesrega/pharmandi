@@ -1308,9 +1308,14 @@ service cloud.firestore {
            Two fields now carry it, and neither is optional: the policy version the person was shown,
            and the moment they agreed - which must be the server's own time, so a device clock cannot
            backdate a consent that was never given. */
-        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day','dayStart','dept','roleKey','level','consentVersion','consentAt'])
-        && d.consentVersion is string && d.consentVersion.size() > 0 && d.consentVersion.size() <= 40
-        && d.consentAt == request.time
+        && d.keys().hasOnly(['name','city','gov','qual','qualOther','exp','role','expText','hasCv','cvUrl','ts','applicantUid','status','day','dayStart','dept','roleKey','level','consentVersion','consentAt','consentRef'])
+        /* 31 Dec 2026, deploy A: the consent fields are accepted but not yet required. A page still in a
+           visitor's cache writes a CV with no consent at all, and refusing it would break the form for
+           them; the fields are validated whenever they are present. Deploy B, after this has been live and
+           a real CV has carried them, makes them mandatory again. */
+        && (!d.keys().hasAny(['consentVersion']) || (d.consentVersion is string && d.consentVersion.size() > 0 && d.consentVersion.size() <= 40))
+        && (!d.keys().hasAny(['consentAt']) || d.consentAt == request.time)
+        && (!d.keys().hasAny(['consentRef']) || (d.consentRef is string && d.consentRef.size() > 0 && d.consentRef.size() <= 120))
         && (!d.keys().hasAny(['dept']) || (d.dept is string && d.dept.size() <= 60))
         && (!d.keys().hasAny(['roleKey']) || (d.roleKey is string && d.roleKey.size() <= 60))
         && (!d.keys().hasAny(['level']) || d.level in ['plant-manager','manager','head','supervisor','specialist','senior-technician','technician','operator'])
