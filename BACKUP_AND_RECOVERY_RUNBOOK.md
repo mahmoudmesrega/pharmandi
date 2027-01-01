@@ -191,3 +191,26 @@ is the Worker's only clock. Version 8, one dispatch per UTC day at the 02:17Z sl
 Both days also repeated the H6-1 symptom in the run log: `the receiver recorded no hash for <dump>, so
 its bytes were not compared against a recorded value`. Until the receiver stores a hash, a good dump and
 a corrupted one look the same to the verifier.
+
+
+## The company collections, 27-29 December 2026 (record)
+
+Five collections existed briefly and are now absent from the live database: `companies`,
+`companyProfiles`, `companyContacts`, `companyOwners`, `companyCards`. Each held exactly one document,
+and all five were the same company id, `masragawy-test`. They were created 27 December 2026 07:31Z,
+last edited 28 December 07:12Z, are present in both 28 December dumps (07:17:30Z and 08:16:08Z), and
+are gone from the 29 December 07:17:33Z dump onward. `companyOwners` carried one `approvedUid`
+binding, with `approvedBy` and `approvedAt` alongside it. The site's company pages read
+`companies/{slug}` and `companyProfiles/{slug}`, so they return 404 while the collections are absent.
+
+How long the restore option lasts: the receiver deletes an object on the first successful PUT where
+`now - RETENTION_DAYS` (15 days) is later than that object's uploaded time
+(`workers/pharmandi-backup/worker.js`). The two 28 December dumps were uploaded at
+2026-12-28T07:18:04.564Z and 2026-12-28T08:16:54.604Z, so both are deleted on **12 January 2027**, by
+the first backup run after those times that day (the runs land around 07:17Z and again in the late
+morning when GitHub's own schedule fires), and at the latest by the 13 January 07:17Z run. After that
+the bucket holds no copy of those five documents.
+
+Restoring them, if that is ever wanted, means reading the five collections out of
+`firestore/firestore-2026-12-28T08-16-08-268Z.json.gz` and writing the documents back; nothing else
+in the bucket carries them.
