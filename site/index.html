@@ -1623,6 +1623,8 @@ nav.main a{white-space:nowrap}
   .hp-r-more{display:block;flex:0 0 auto;padding:9px 14px;border-top:1px solid #eef1f8;background:#fff;color:#2c3190;font-weight:600;text-decoration:none}
   .hp-r-more:hover{background:#f6f8fd}
   .hp-r-empty{padding:14px;color:#6b7280}
+  .hp-r-sum{display:block;padding:6px 14px;border-top:1px solid #eef1f8;color:#2c3190;font-weight:700;text-decoration:none}
+  .hp-r-sum:hover{background:#f6f8fd}
   .hp-r-note{padding:12px 14px;color:#8a4b00;background:#fff8ec;border-bottom:1px solid #f5e3c4;font-size:13px}
 </style>
 <style>
@@ -13399,43 +13401,78 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
           }), sec:'supplies'});
           var hpDown='<div class="hp-r-note"><span class="t-ar">البحث غير متاح الآن. أعد تحميل الصفحة ثم حاول مرة أخرى.</span>'+
                      '<span class="t-en">Search is unavailable right now. Reload the page and try again.</span></div>';
-          var body='', more='';
-          if(hpFail && !co.length && !groups.length){
-            body=hpDown;
-          } else if(!groups.length){
-            body='<div class="hp-r-empty"><span class="t-ar">لا نتائج مطابقة لـ «'+hpEsc(raw)+'».</span>'+
-                 '<span class="t-en">Nothing matches "'+hpEsc(raw)+'".</span></div>';
-          } else {
-            if(hpFail) body+=hpDown;
-            groups.forEach(function(g){
-              body+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">'+g.ar+'</span><span class="t-en">'+g.en+'</span></div>';
-              g.rows.forEach(function(rr){
+          /* 1 Jan 2027, main's ruling: a multi-type result must show the shape of the answer, not just its
+             first group. One group gets four rows, two get three, three or more get two, and every group
+             that matched keeps its heading and its see-all line on screen. If the cap still cannot hold
+             them, the surplus groups collapse to a one-line summary ("Machines · 22") rather than
+             disappearing below the fold. */
+          var hpCap=function(){
+            var b=form.getBoundingClientRect();
+            return Math.max(150, Math.min(Math.round(window.innerHeight-b.bottom-16), Math.round(window.innerHeight*0.7)));
+          };
+          var hpBuild=function(rowsPer,collapsed){
+            var out='', vis=groups.slice(0, Math.max(1, groups.length-collapsed));
+            if(hpFail) out+=hpDown;
+            vis.forEach(function(g){
+              var show=g.rows.slice(0, Math.min(rowsPer, g.rows.length));
+              out+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">'+g.ar+'</span><span class="t-en">'+g.en+'</span></div>';
+              show.forEach(function(rr){
                 var sub=rr.s? '<span class="hp-r-s">'+hpEsc(rr.s)+'</span>' : '';
-                body+='<a class="hp-r-row" data-hp-sec="'+hpEsc(rr.sec||'')+'" href="'+rr.href+'"><span class="hp-r-n">'+hpEsc(rr.n)+'</span>'+sub+'</a>';
+                out+='<a class="hp-r-row" data-hp-sec="'+hpEsc(rr.sec||'')+'" href="'+rr.href+'"><span class="hp-r-n">'+hpEsc(rr.n)+'</span>'+sub+'</a>';
               });
-              if(g.total>g.rows.length){
-                body+='<a class="hp-r-more" data-hp-all="'+hpEsc(g.sec)+'" href="#'+hpEsc(g.sec)+'">'+
-                      '<span class="t-ar">عرض كل '+g.total+' '+g.nounAr+'</span><span class="t-en">See all '+g.total+' '+g.nounEn+'</span></a>';
+              if(g.total>show.length){
+                out+='<a class="hp-r-more" data-hp-all="'+hpEsc(g.sec)+'" href="#'+hpEsc(g.sec)+'">'+
+                     '<span class="t-ar">عرض كل '+g.total+' '+g.nounAr+'</span><span class="t-en">See all '+g.total+' '+g.nounEn+'</span></a>';
               }
-              body+='</div>';
+              out+='</div>';
             });
+            groups.slice(Math.max(1, groups.length-collapsed)).forEach(function(g){
+              out+='<a class="hp-r-sum" data-hp-all="'+hpEsc(g.sec)+'" href="#'+hpEsc(g.sec)+'">'+
+                   '<span class="t-ar">'+g.ar+' · '+g.total+'</span><span class="t-en">'+g.en+' · '+g.total+'</span></a>';
+            });
+            return out;
+          };
+          var hpWire=function(){
+            var all=hpResults.querySelectorAll('[data-hp-all]');
+            for(var k=0;k<all.length;k++) all[k].addEventListener('click', function(e){
+              var sec=this.getAttribute('data-hp-all'); e.preventDefault(); hpSeeAll(raw,sec);
+            });
+            var rows=hpResults.querySelectorAll('[data-hp-sec]');
+            for(var j=0;j<rows.length;j++) rows[j].addEventListener('click', function(e){
+              var sec=this.getAttribute('data-hp-sec');
+              if(sec && this.getAttribute('href').charAt(0)==='#'){ e.preventDefault(); hpSeeAll(raw,sec); }
+            });
+          };
+          if(hpFail && !co.length && !groups.length){
+            hpResults.innerHTML='<div class="hp-r-scroll">'+hpDown+'</div>'; hpResults.hidden=false; hpFit(); return;
           }
-          hpResults.innerHTML='<div class="hp-r-scroll">'+body+'</div>'+more; hpResults.hidden=false; hpFit();
-          var all=hpResults.querySelectorAll('[data-hp-all]');
-          for(var k=0;k<all.length;k++) all[k].addEventListener('click', function(e){
-            var sec=this.getAttribute('data-hp-all'); e.preventDefault(); hpSeeAll(raw,sec);
-          });
-          var rows=hpResults.querySelectorAll('[data-hp-sec]');
-          for(var j=0;j<rows.length;j++) rows[j].addEventListener('click', function(e){
-            var sec=this.getAttribute('data-hp-sec');
-            if(sec && this.getAttribute('href').charAt(0)==='#'){ e.preventDefault(); hpSeeAll(raw,sec); }
-          });
+          if(!groups.length){
+            hpResults.innerHTML='<div class="hp-r-scroll"><div class="hp-r-empty"><span class="t-ar">لا نتائج مطابقة لـ «'+hpEsc(raw)+'».</span>'+
+                                '<span class="t-en">Nothing matches "'+hpEsc(raw)+'".</span></div></div>';
+            hpResults.hidden=false; hpFit(); return;
+          }
+          var rowsPer = groups.length===1 ? 4 : (groups.length===2 ? 3 : 2);
+          var collapsed=0, cap=hpCap();
+          for(var pass=0; pass<12; pass++){
+            hpResults.innerHTML='<div class="hp-r-scroll">'+hpBuild(rowsPer,collapsed)+'</div>';
+            hpResults.hidden=false; hpFit();
+            /* the panel itself never overflows - the list scrolls inside it - so the fit is measured on
+               the scroll area, not on the panel */
+            var sc=hpResults.querySelector('.hp-r-scroll');
+            if(!sc || sc.scrollHeight<=sc.clientHeight+1) break;
+            /* main's order: keep the row count the group count earns, and collapse surplus groups to a
+               summary line first; only a single remaining group gives up a row */
+            if(collapsed<groups.length-1){ collapsed++; continue; }
+            if(rowsPer>1){ rowsPer--; continue; }
+            break;
+          }
+          hpWire();
         });
       };
       /* the panel never runs off the bottom of the screen: it gets the room left under the box */
       var hpFit=function(){
         var r=form.getBoundingClientRect();
-        var room=window.innerHeight-r.bottom-28;
+        var room=window.innerHeight-r.bottom-16;
         hpResults.style.maxHeight=Math.max(160,Math.min(room,Math.round(window.innerHeight*0.7)))+'px';
       };
       window.addEventListener('resize', function(){ if(hpResults && !hpResults.hidden) hpFit(); });
