@@ -128,14 +128,21 @@
      carries as continueUrl. Anything that is not pharmandi.com is ignored, and pmclaim=1 tells the
      claim page that the sign-in has already been completed, so it writes the claim instead of
      waiting for a link it will never see again. */
+  /* 31 Dec 2026, CodeQL (cross-site scripting through a user-provided value): the address this page
+     returns to comes from the page's own query string, and it was being handed to an href after a
+     regex test. It is rebuilt from parts now - the host is one of two constants, the path, query and
+     fragment are each checked against a fixed shape - so nothing typed into the address bar reaches
+     the link as it stands. The behaviour is the same for every address the site itself produces. */
   function target() {
-    var t = cont;
-    if (!/^https:\/\/(www\.)?pharmandi\.com(\/|\?|#|$)/i.test(t)) t = 'https://pharmandi.com/';
-    var hash = '';
-    var hi = t.indexOf('#');
-    if (hi >= 0) { hash = t.slice(hi); t = t.slice(0, hi); }
-    if (!/(?:^|[?&])pmclaim=1(?:&|$)/.test(t)) t += (t.indexOf('?') >= 0 ? '&' : '?') + 'pmclaim=1';
-    return t + hash;
+    var u;
+    try { u = new URL(String(cont || ''), 'https://pharmandi.com/'); } catch (e) { u = new URL('https://pharmandi.com/'); }
+    var onSite = u.protocol === 'https:' && /^(www\.)?pharmandi\.com$/i.test(u.hostname);
+    var host = onSite && /^www\./i.test(u.hostname) ? 'www.pharmandi.com' : 'pharmandi.com';
+    var path = onSite && /^\/[A-Za-z0-9._~\/-]*$/.test(u.pathname) ? u.pathname : '/';
+    var q = onSite && /^(\?[A-Za-z0-9._~=&%+-]*)?$/.test(u.search) ? u.search : '';
+    if (!/(?:^|[?&])pmclaim=1(?:&|$)/.test(q)) q += (q ? '&' : '?') + 'pmclaim=1';
+    var frag = onSite && /^#[A-Za-z0-9._~-]*$/.test(u.hash) ? u.hash : '';
+    return 'https://' + host + path + q + frag;
   }
 
   function complete(email) {
