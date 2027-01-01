@@ -56,26 +56,39 @@ await env.withSecurityRulesDisabled(async (ctx) => {
   await setDoc(doc(db, 'accounts', 'uid-suspended'), { suspended: true });
 });
 
-/* 31 Dec 2026, the owner's decision (commit 2fe5d6fc, "The API catalogue is open to browse; the seal
-   gates the request"): the catalogue is browsable by everyone - a visitor sees the section and cannot
-   send a request - because the records carry no contact address to protect. The four read assertions
-   below therefore flipped from DENY to ALLOW; the write assertions did not move, and neither did the
-   CV list. API-10 is what makes the open read safe rather than merely convenient: it fails if any
-   document ever grows a field that looks like a way to reach a person. */
+/* 1 Jan 2027: the four read assertions below expect DENY again, and they expect it because that is
+   what serves. The deployed ruleset has always read
+     allow read: if isAdmin() || (signedIn() && notSuspended() && goldSealed());
+   and the branch had drifted from it: a 31 Dec comment in firestore.rules, attributed to the owner,
+   said the catalogue was open to browse, and this file was flipped from DENY to ALLOW to match it.
+   There is no record of that decision. A comment naming him is not his decision, and a looser branch
+   is the change that cannot be undone once a visitor has read the records, so the branch moves to
+   production here, never the other way round.
+   WHAT THIS REPLACED, quoted so nobody later thinks the assertions were tightened to go green:
+     expect('API-1', 'a visitor with no account reads the API records, by his 31 Dec decision', 'ALLOW', ...)
+     expect('API-2', 'a visitor with no account lists them too', 'ALLOW', ...)
+     expect('API-3', 'a signed-in company without the seal reads them as well', 'ALLOW', ...)
+     expect('API-6', 'a suspended company reads the catalogue, as anyone can', 'ALLOW', ...)
+   Making the catalogue public is a rules change: it needs his explicit approval and a deploy of those
+   rules before this file is loosened to match - never a test edit first. The empirical picture today,
+   read signed out on the live site: the APIs page shows the approved-companies gate, not the records,
+   so production has never served an open catalogue. API-10 still holds the safety property: no record
+   may carry a field that looks like a way to reach a person. */
 const signedOut = env.unauthenticatedContext().firestore();
-await expect('API-1', 'a visitor with no account reads the API records, by his 31 Dec decision', 'ALLOW',
+await expect('API-1', 'a visitor with no account cannot read the API records, as the deployed rules say', 'DENY',
   () => getDoc(doc(signedOut, 'apiData', 'sup-000')));
-await expect('API-2', 'a visitor with no account lists them too', 'ALLOW',
+await expect('API-2', 'a visitor with no account cannot list them either', 'DENY',
   () => getDocs(collection(signedOut, 'apiData')));
-await expect('API-3', 'a signed-in company without the seal reads them as well', 'ALLOW',
+await expect('API-3', 'a signed-in company without the seal cannot read them', 'DENY',
   () => getDocs(collection(as('uid-plain', 'plain@distributor-pharma.com'), 'apiData')));
 await expect('API-4', 'a sealed company reads the records', 'ALLOW',
   () => getDocs(collection(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData')));
 const one = await expect('API-5', 'a sealed company reads a single chunk', 'ALLOW',
   () => getDoc(doc(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData', 'sup-000')));
 if (one) console.log('      read back: ' + JSON.stringify((one.data() || {}).items));
-/* suspension stops a company acting on the site; it does not blind it, and the catalogue is public */
-await expect('API-6', 'a suspended company reads the catalogue, as anyone can', 'ALLOW',
+/* suspension stops a company acting on the site, and a suspended account fails the deployed rule's
+   notSuspended() term, so the catalogue stays closed to it */
+await expect('API-6', 'a suspended company cannot read the catalogue', 'DENY',
   () => getDocs(collection(as('uid-suspended', 'suspended@distributor-pharma.com'), 'apiData')));
 await expect('API-7', 'a sealed company still cannot write the API records', 'DENY',
   () => setDoc(doc(as('uid-sealed', 'sealed@distributor-pharma.com'), 'apiData', 'sup-000'), { kind: 'sup', items: [] }));

@@ -22,12 +22,18 @@ test('the rules have one seal test, and the CV read and the API read both call i
   const cv = rules.match(/function cvAccess\(\) \{[\s\S]*?\n {4}\}/);
   assert.ok(cv, 'cvAccess() is defined');
   assert.match(cv[0], /goldSealed\(\)/, 'cvAccess() reads the one seal test');
-  /* 31 Dec 2026 (2fe5d6fc), his decision: the catalogue is open to browse and the seal gates the
-     request, so the apiData read is not the seal test any more. What still holds is that the seal test
-     exists once and that the CV read uses it; the API's seal lives on the page, at the request action,
-     and the next test pins that side. */
-  assert.match(rules, /match \/apiData\/\{docId\} \{[\s\S]*?allow read: if true;/,
-    'the apiData read is open, by his 31 Dec decision');
+  /* 1 Jan 2027: the apiData read IS the seal test again, because that is what the deployed ruleset has
+     always said and the repo had drifted from it. What this replaced, quoted so nobody reads the change
+     as a tightening to go green:
+       assert.match(rules, /match \/apiData\/\{docId\} \{[\s\S]*?allow read: if true;/,
+         'the apiData read is open, by his 31 Dec decision');
+     That assertion rested on a 31 Dec comment in firestore.rules attributing the open catalogue to him.
+     There is no record of that decision, and the deployed rules never served it: read signed out on the
+     live site on 1 January, the APIs page shows the approved-companies gate, not the records. Making the
+     catalogue public is a rules change that needs his explicit approval and a deploy of those rules
+     before this test is loosened to match - never a test edit first. */
+  assert.match(rules, /match \/apiData\/\{docId\} \{[\s\S]*?allow read: if isAdmin\(\) \|\| \(signedIn\(\) && notSuspended\(\) && goldSealed\(\)\);/,
+    'the apiData read is the seal test, exactly as the deployed ruleset has it');
   assert.match(rules, /match \/apiData\/\{docId\} \{[\s\S]*?allow write: if false;/,
     'and nobody writes the API records from the page');
 });
