@@ -499,6 +499,10 @@ nav.main a{white-space:nowrap}
   .owner-drawer.open{transform:none}
   html,body{overflow-x:clip}
   .owner-page .owner-wrap{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
+  /* 1 Jan 2027: the panel is a popover, so it renders in the top layer and no ancestor's overflow,
+     transform, filter or stacking context can clip it or paint over it. The positioning stays the
+     page's own - the browser's default popover box is neutralised here so nothing moves. */
+  [popover].bell-menu{inset:auto;margin:0;padding:0}
   .bell-menu{position:fixed;z-index:300;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(33,34,99,.28);display:none;overflow:hidden;max-height:min(70vh,520px);overflow-y:auto}
   .bell-menu.open{display:block}
   .bm-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -4391,7 +4395,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
 </footer>
 
 <!-- SIGN IN -->
-<div id="bell-menu" class="bell-menu" role="menu"></div>
+<div id="bell-menu" class="bell-menu" role="menu" popover="manual"></div>
 <aside id="user-drawer" class="owner-drawer" aria-hidden="true" inert aria-labelledby="ud-title">
   <div class="od-head"><h3 id="ud-title">—</h3><button class="x" id="ud-close" aria-label="Close" type="button" style="position:static">×</button></div>
   <div id="ud-body"></div>
@@ -10556,7 +10560,19 @@ document.addEventListener('click',function(e){
     Promise.resolve(BE.deleteRecord(b.getAttribute('data-rm-yes'),b.getAttribute('data-id'))).then(function(){ renderAdminInbox(); }).catch(function(){ box.innerHTML=box.__rmKeep||''; });
   }
 });
+/* 1 Jan 2027: the panel is a manual popover - it takes the top layer, but the page keeps deciding when
+   it closes, which is the behaviour that already worked: the bell toggles it, a click outside closes it
+   (the document handler below), and Escape now closes it too. An automatic popover would light-dismiss
+   on the bell's own press and then the click would reopen it, a race for no gain. */
+document.getElementById('bell-menu').addEventListener('toggle', function(e){
+  try{ e.target.classList.toggle('open', e.newState==='open'); }catch(_){}
+});
 document.getElementById('owner-bell').addEventListener('click', function(e){ e.stopPropagation(); toggleBellMenu(); });
+document.addEventListener('keydown', function(e){
+  if(e.key!=='Escape') return;
+  var m=document.getElementById('bell-menu');
+  if(m && m.classList.contains('open')){ e.preventDefault(); toggleBellMenu(false); }
+});
 function bellItems(){
   var out=[], seen=ownerSeenTs();
   userAds.filter(function(a){ return a.status==='pending'; }).forEach(function(a){
@@ -10616,6 +10632,18 @@ function toggleBellMenu(force){
      count refresh, the position maths - used to run BEFORE the menu was opened, so one exception in any
      of them left the click with no visible effect at all. The menu opens first now, and each of the three
      runs on its own so a failure in one cannot stop the others or the open. */
+  /* 1 Jan 2027, his report that the panel opens behind the page: every measurement said the stacking
+     order was already right in Chromium, so instead of moving z-index on a guess the panel is shown as a
+     popover. A popover is painted in the top layer whatever its ancestors do, which is the mechanism
+     that exists for exactly this failure. Browsers without it keep the old fixed positioning, so the
+     panel can never end up as nothing at all. */
+  var hpPopover=!!(m.showPopover&&m.hidePopover&&m.togglePopover);
+  if(hpPopover){
+    try{
+      if(open){ if(!m.matches(':popover-open')) m.showPopover(); }
+      else { if(m.matches(':popover-open')) m.hidePopover(); }
+    }catch(e){ try{ console.warn('bell popover', e && e.message); }catch(_){} }
+  }
   m.classList.toggle('open',open);
   if(!open) return;
   /* 1 Jan 2027, his report: he presses the bell and nothing is visible where he looked. Two causes found
