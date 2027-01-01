@@ -13,6 +13,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 // The page the site actually serves. Defaulting to dist/ was wrong: dist/ is not in the repo, so a
 // fresh clone served nothing and every check failed for the wrong reason.
@@ -58,18 +59,65 @@ try {
   await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/index.html' });
   await sleep(6000);
 
-  /* ---- the header search ---- */
-  check('the header search box is on the page', await ev("!!document.getElementById('search')"), true);
-  check('typing a word and searching shows results',
-    await ev(`(function(){var i=document.getElementById('search');i.value='tablet';i.dispatchEvent(new Event('input',{bubbles:true}));
-      document.getElementById('search-btn').click();return new Promise(function(r){setTimeout(function(){
-      var b=document.getElementById('search-results');r(!!b&&b.offsetHeight>0&&(b.innerText||'').trim().length>0);},900);});})()`), true);
-  const hit = await ev("(document.getElementById('search-results')||{}).innerText||''");
-  check('  and the results name what was searched for', /tablet/i.test(hit), true, hit.slice(0, 120));
-  check('a word that matches nothing says so rather than showing an empty box',
-    await ev(`(function(){var i=document.getElementById('search');i.value='zzzqqqxyz';i.dispatchEvent(new Event('input',{bubbles:true}));
-      document.getElementById('search-btn').click();return new Promise(function(r){setTimeout(function(){
-      var b=document.getElementById('search-results');r(!!b&&(b.innerText||'').trim().length>0);},900);});})()`), true);
+  /* ---- the hero search ---- */
+  /* 1 Jan 2027: the hero box no longer copies its word into a section and changes the hash - the owner
+     called that a redirect, not a search - so the panel the box draws under itself is the thing to
+     measure now.
+     WHAT THIS REPLACED, quoted so nobody later thinks the checks were softened to go green. The three
+     checks used to be:
+       check('typing a word in the hero search and searching shows results', ...reads #search-results...)
+       check('  and the results name what was searched for', /tablet/i.test(hit), true)
+       check('a word that matches nothing says so rather than showing an empty box', ...reads #search-results...)
+     All three read #search-results, the section's own results box, which only the deleted handler
+     filled by copying the word into the section and setting location.hash. The first two were also
+     driven with "tablet", a machine: the marketplace catalogue answered that, and the panel searches
+     companies and APIs. So the old checks could only fail against the page that is actually served,
+     and they measured a handler that no longer exists.
+     The new checks are at least as strict: a real company name must produce its own row, the typed
+     word must still be in the box afterwards, the address must not move, and a miss must say so
+     instead of showing an empty panel. No word is used that the panel cannot cover. */
+  check('the home page carries the search in the hero, and the header box stays hidden there',
+    await ev(`(function(){
+      var hq=document.getElementById('hp-q'), form=document.getElementById('hp-search');
+      var hb=document.getElementById('search'); if(!hq||!form||!hb) return 'missing';
+      var box=hb.closest('.searchbox');
+      return getComputedStyle(box).display==='none';
+    })()`), true);
+  const heroSearch = async word => {
+    await ev(`(function(w){
+      var q=document.getElementById('hp-q');
+      q.value=w; q.dispatchEvent(new Event('input',{bubbles:true}));
+      document.getElementById('hp-search').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    })(${JSON.stringify(word)})`);
+    return await ev(`new Promise(function(r){
+      var p=document.getElementById('hp-results'), q=document.getElementById('hp-q'), t0=Date.now();
+      (function look(){
+        var rows=[].slice.call(p?p.querySelectorAll('.hp-r-row'):[]);
+        var text=p?(p.innerText||'').trim():'';
+        var snap={rows:rows.length,
+          first:rows.length?(rows[0].innerText||'').trim():'',
+          href:rows.length?rows[0].getAttribute('href'):'',
+          text:text, value:q?q.value:'', hash:location.hash, hidden:p?p.hidden:true, height:p?p.offsetHeight:0};
+        var settled=rows.length>0||(text.length>0&&!p.hidden);
+        if(settled||Date.now()-t0>4000){ snap.waited=Date.now()-t0; return r(snap); }
+        setTimeout(look,50);
+      })();
+    })`);
+  };
+  const startHash = await ev('location.hash');
+  const hit = await heroSearch('Zydus');
+  check('typing a company name in the hero search shows that company row under the box',
+    hit.rows > 0 && /zydus/i.test(hit.first) && /\/co\//.test(hit.href || ''), true,
+    JSON.stringify(hit).slice(0, 200));
+  check('  and the word typed stays in the box, so nothing the reader wrote is lost',
+    hit.value, 'Zydus');
+  const miss = await heroSearch('zzzqqqxyz');
+  check('a word that matches nothing says so rather than showing an empty panel',
+    miss.rows === 0 && !miss.hidden && miss.height > 0 && /zzzqqqxyz/.test(miss.text), true,
+    JSON.stringify(miss).slice(0, 200));
+  check('searching from the hero does not move the address, in either case',
+    miss.hash === startHash && hit.hash === startHash, true,
+    'start ' + JSON.stringify(startHash) + ' hit ' + JSON.stringify(hit.hash) + ' miss ' + JSON.stringify(miss.hash));
 
   /* ---- the sign-in dialog, signed out ---- */
   check('the account button opens the sign-in dialog',

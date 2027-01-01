@@ -14,8 +14,11 @@ const JAVA = process.env.PM_JAVA || (existsSync('/usr/bin/java') ? '/usr/bin/jav
 const JAR = process.env.PM_FS_JAR || homedir() + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar';
 const RULES = process.argv.includes('--rules') ? process.argv[process.argv.indexOf('--rules') + 1] : 'firebase/firestore.rules';
 
-const DAY_MS = Date.UTC(2026, 11, 12);
-const DAY = '2026-12-12';
+/* The window is today's UTC day, computed when the test runs. The rules compare a record's
+   dayStart against the server's own clock, so a pinned date only ever passes on that date - this
+   suite was pinned to 12 Dec 2026 and had been red since the 13th. */
+const DAY_MS = (() => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); })();
+const DAY = new Date(DAY_MS).toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const token = (uid, verified = true) => {
@@ -41,11 +44,16 @@ function pageBatch(uid, cvId, opts = {}) {
   const url = `https://pharmandi-upload.pharmandi9.workers.dev/file/cv/${uid}/cv-1.pdf`;
   const pub = { name: str('Test Candidate'), city: str('Cairo'), gov: str('Cairo'), qual: str(qual), qualOther: str(''),
     exp: str('3'), role: str('Production pharmacist'), expText: str('Three years on a vial line.'),
-    hasCv: bool(true), cvUrl: str(url), applicantUid: str(uid), status: str('pending'), day: str(DAY), dayStart: stamp(DAY_MS) };
+    dept: str('Quality Control'), roleKey: str('qc'), level: str('specialist'),
+    hasCv: bool(true), cvUrl: str(url), applicantUid: str(uid), status: str('approved'), day: str(DAY), dayStart: stamp(DAY_MS),
+    /* 31 Dec 2026: the page writes consentRef with the consent record - it is the new CV document's own
+       id, set at the write (site/index.html line 11979, pub.consentRef=ref.id) - so the fixture carries
+       it too, or the shape check compares a record the page no longer writes. */
+    consentVersion: str('privacy-2026-12-31'), consentRef: str(cvId) };
   const priv = { applicantUid: str(uid), email: str('candidate@example.test'), phone: str('+201000000000'), cvName: str('cv-1.pdf'), cvUrl: str(url) };
   const counter = `counters/cvDay_${uid}_${DAY_MS}`;
   const writes = [
-    { update: { ...doc('cvs/' + cvId), fields: pub }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
+    { update: { ...doc('cvs/' + cvId), fields: pub }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }, { fieldPath: 'consentAt', setToServerValue: 'REQUEST_TIME' }] },
     { update: { ...doc('cvs_private/' + cvId), fields: priv }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
     { transform: { ...tdoc(counter), fieldTransforms: [{ fieldPath: 'count', increment: int(opts.dayStep || 1) }] } },
     { transform: { ...tdoc('cv_stats/' + qual), fieldTransforms: [{ fieldPath: 'n', increment: int(1) }] } }
@@ -129,7 +137,7 @@ try {
   const cvPublic = new Function(block(pageHtml, 'function cvPublic(c){') + '\nreturn cvPublic;')();
   const pagePubKeys = Object.keys(cvPublic({ name: 'a', city: 'b', gov: 'c', qual: 'd', exp: '1', role: 'e', expText: 'f', cvUrl: '', applicantUid: 'u', status: 'pending' }));
   const addCvSrc = block(pageHtml, 'addCv:async function(pub,priv){');
-  const expectedPub = new Set(pagePubKeys.concat(addCvSrc.includes('pub.day=') ? ['day'] : [], addCvSrc.includes('pub.dayStart=') ? ['dayStart'] : []));
+  const expectedPub = new Set(pagePubKeys.concat(addCvSrc.includes('pub.day=') ? ['day'] : [], addCvSrc.includes('pub.dayStart=') ? ['dayStart'] : [], addCvSrc.includes('pub.consentAt=') ? ['consentAt'] : []));
   const call = pageHtml.match(/BE\.addCv\(cvPublic\(rec\),\s*\{([^}]*)\}/);
   const pagePrivKeys = call ? call[1].split(',').map(x => x.split(':')[0].trim()).filter(Boolean) : [];
   const batch = pageBatch('SHAPE', 'SHAPE1');

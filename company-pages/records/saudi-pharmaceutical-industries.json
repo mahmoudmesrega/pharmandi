@@ -1,7 +1,7 @@
 {
  "slug": "saudi-pharmaceutical-industries",
  "name_en": "Saudi Pharmaceutical Industries (SPI)",
- "name_ar": "",
+ "name_ar": "الشركة السعودية للصناعات الصيدلانية",
  "legal_en": "Saudi Pharmaceutical Industries (SPI)",
  "legal_ar": "",
  "one_line_en": "Pharmaceutical manufacturer registered with the Gulf Health Council for the Gulf market.",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed in the Gulf Health Council register of registered pharmaceutical manufacturers (August 2026 edition), registration GRC/393/17, with the plant address and the registration expiry date the register prints (Tuesday, 03 January, 2023). The register gives no website, so none is claimed.",
+ "batch_notes": "Listed in the Gulf Health Council register of registered pharmaceutical manufacturers (August 2026 edition), registration GRC/393/17, with the plant address and the registration expiry date the register prints (Tuesday, 03 January, 2023). The register gives no website, so none is claimed. | 26 Dec 2026 (audit batch 8, UAE/Tunisia/Morocco/Saudi): name_ar set to \"الشركة السعودية للصناعات الصيدلانية\" from https://saudi-pharma.net/ar — The company's own site: the Arabic home page is titled \"الشركة السعودية للصناعات الصيدلانية\" and carries \"SPI\", the record's Saudi Pharmaceutical Industries (SPI).",
  "_tier": "page-worth",
  "_has_contact": true,
  "source_language": "en"

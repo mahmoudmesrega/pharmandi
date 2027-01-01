@@ -1,7 +1,7 @@
 {
  "slug": "al-joud-pharmaceutical-industries",
  "name_en": "Al-Joud Pharmaceutical Industries",
- "name_ar": "",
+ "name_ar": "شركة الجود لانتاج الأدوية",
  "legal_en": "",
  "legal_ar": "",
  "one_line_en": "Iraqi pharmaceutical manufacturer listed as a national factory by the Iraqi League for Medicine Producers (entry 12).",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed from the Iraqi League for Medicine Producers roster of national factories, entry 12. The name is as the roster prints it. The roster gives no city and no website, so neither is claimed here.",
+ "batch_notes": "Listed from the Iraqi League for Medicine Producers roster of national factories, entry 12. The name is as the roster prints it. The roster gives no city and no website, so neither is claimed here. | 26 Dec 2026 (audit batch 5, Iraq): name_ar set to \"شركة الجود لانتاج الأدوية\" from https://www.iraq-lmp.iq/AR/factory — The Iraqi League for Medicine Producers publishes the same factory list in both languages: the Arabic page lists \"شركة الجود لانتاج الأدوية\", the English page lists \"Al-Joud Pharmaceutical Industries\", same list, same position. Record currently holds: nothing.",
  "_tier": "page-worth",
  "_has_contact": false
 }

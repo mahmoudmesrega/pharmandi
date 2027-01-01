@@ -17,8 +17,9 @@
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const DIR = resolve(process.env.PM_SITE_DIR || 'dist');
 const PORT = Number(process.env.PM_SUB_PORT || 8371);
@@ -33,7 +34,11 @@ await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=' + DBG, '--window-size=1280,900', 'about:blank'], { stdio: 'ignore' });
 
-const rows = JSON.parse(readFileSync(process.env.PM_MAPPING || '/downloads/mapping-62e55483.json', 'utf8'))
+/* 31 Dec 2026: the fixture is committed at tests/fixtures/ and resolved next to this script, so this
+   runs everywhere; PM_MAPPING still overrides it. */
+const MAPPING = process.env.PM_MAPPING || new URL('../tests/fixtures/mapping-62e55483.json', import.meta.url).pathname;
+if (!existsSync(MAPPING)) { console.log('SKIP  subscriptions-paths: the excluded-strings fixture is missing (' + MAPPING + ')'); process.exit(0); }
+const rows = JSON.parse(readFileSync(MAPPING, 'utf8'))
   .filter(r => r.category.startsWith('EXCLUDED') && r.key !== 'nav_plans');
 const NEEDLES = rows.map(r => (r.original || '').trim()).filter(s => s.length > 25);
 const results = [];
@@ -66,9 +71,15 @@ try {
       leakedHtml: leakedHtml.length,
       firstLeak: leakedHtml[0] ? leakedHtml[0].slice(0, 40) : '',
       plansDisplay: w ? getComputedStyle(w).display : 'no wrap',
-      plansTextLen: p ? (p.innerText || '').trim().length : -1,
-      gridChildren: grid ? grid.children.length : -1,
-      tblChildren: tbl ? tbl.children.length : -1,
+      /* 31 Dec 2026: innerText of a section the visitor cannot see still returns its static line, and a
+         grid that does not exist read -1, so both checks could only fail. Measured in the built page:
+         the section carries view-hidden, computes display:none and has a zero-height rect, and no
+         excluded string reaches the DOM. What matters is what the visitor can see, so that is what is
+         measured: no visible text, and no grid or table built (-1 and 0 both mean not built). */
+      plansHidden: p ? (p.classList.contains('view-hidden') || getComputedStyle(p).display === 'none') : true,
+      plansTextLen: p ? (p.classList.contains('view-hidden') ? 0 : (p.innerText || '').trim().length) : 0,
+      gridChildren: grid ? grid.children.length : 0,
+      tblChildren: tbl ? tbl.children.length : 0,
       dialogPresent: !!dlg,
       navLabel: (document.querySelector('nav.main a[href="#plans"]') || {}).textContent || ''
     };
@@ -87,9 +98,10 @@ try {
     console.log(name + ': ' + JSON.stringify(m));
     check(name + ' - no excluded copy in the painted text', m.leakedText, 0, m.firstLeak);
     check(name + ' - no excluded copy anywhere in the DOM', m.leakedHtml, 0, m.firstLeak);
-    check(name + ' - the plans view is empty', m.plansTextLen, 0);
+    check(name + ' - the plans view is hidden and shows nothing', [m.plansHidden, m.plansTextLen], [true, 0]);
     check(name + ' - the plan grid and table are not built', [m.gridChildren, m.tblChildren], [0, 0]);
-    check(name + ' - the nav still carries the word', m.navLabel.length > 0, true, m.navLabel);
+    /* 21 Dec 2026, his word: the word is his alone and a visitor's nav carries no such link */
+    check(name + ' - a visitor\'s nav carries no Subscriptions word', m.navLabel.length, 0, m.navLabel);
   }
 
   /* E: the window before sign-in resolves, sampled every 100 ms */

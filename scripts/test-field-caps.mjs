@@ -61,7 +61,8 @@ function adBatch(uid, adId, logo, extra = {}) {
   Object.assign(ad, extra);
   return { writes: [
     { update: { ...doc('ads/' + adId), fields: ad }, updateTransforms: REQ },
-    { update: { ...doc('counters/pendingGlobal'), fields: { ad: str(adId) } }, updateMask: { fieldPaths: ['ad'] }, updateTransforms: [{ fieldPath: 'count', increment: int(1) }] },
+    /* 28 Dec 2026: the pending counter lives on the account's own adCaps/{uid} document */
+    { update: { ...doc('adCaps/' + uid), fields: { pending: int(1), ad: str(adId) } }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
     { update: { ...doc(`counters/adDay_${uid}`), fields: { count: int(1), dayStart: stamp(DAY_MS) } } },
     { update: { ...doc('adCounters/' + adId), fields: { uid: str(uid), day: str('2026-12-18') } } },
     { transform: { ...tdoc(`counters/lastAd_${uid}`), fieldTransforms: REQ } },
@@ -80,7 +81,7 @@ const check = (name, got, want, extra = '') => { const ok = got === want; if (!o
 
 try {
   if (!(await ready())) throw new Error('emulator did not start' + (emuErr ? ': ' + emuErr.slice(0, 300) : ''));
-  await seed('accounts/CO', { plan: str('basic'), verified: bool(true) });
+  await seed('accounts/CO', { plan: str('basic'), verified: bool(true), badge: str('blue') });  // 28 Dec: posting needs a badge
   await seed('companyOwners/acg', { approvedUid: str('CO') });
 
   let r = await commit(write('companyProfiles/acg', { nameEn: str('ACG'), nameAr: str('ا'.repeat(5000)) }), 'CO');
@@ -101,6 +102,7 @@ try {
   r = await commit(adBatch('POSTER', 'ADL1', 'https://evil.example/track.gif'), 'POSTER');
   check('an ad logo from another host is refused', r.status, 403, r.body);
   await seed('counters/lastAd_POSTER2', { ts: stamp(Date.now() - 180000) });
+  await seed('accounts/POSTER2', { plan: str('basic'), verified: bool(true), badge: str('blue') });  // 28 Dec: posting needs a badge
   r = await commit(adBatch('POSTER2', 'ADL2', 'https://pharmandi-upload.pharmandi9.workers.dev/file/logo/2026/12/abc.png'), 'POSTER2');
   check('an ad logo from our own upload host is accepted', r.status, 200, r.body);
 
@@ -108,7 +110,7 @@ try {
      rules look the company up by it. A multi-word company name is the case that used to miss. */
   await seed('companies/test-pharma-co', { name: str('Test Pharma Co'), verified: bool(true), badge: str('yellow') });
   await seed('companyCards/POSTER3', { name: str('Test Pharma Co'), claimCompany: str('test-pharma-co'), listed: bool(true), ts: int(1) });
-  await seed('accounts/POSTER3', { plan: str('basic'), verified: bool(true) });
+  await seed('accounts/POSTER3', { plan: str('basic'), verified: bool(true), badge: str('blue') });
   await seed('counters/lastAd_POSTER3', { ts: stamp(Date.now() - 180000) });
   r = await commit(adBatch('POSTER3', 'ADL3', null, { companySlug: str('test-pharma-co') }), 'POSTER3');
   check('a sealed multi-word company without its own uid is refused', r.status, 403, r.body);

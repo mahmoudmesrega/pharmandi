@@ -77,9 +77,20 @@ if [ -d "$DIST_DIR/js" ]; then
     mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
   done
 fi
+# 28 Dec 2026: the directory's cards moved out of index.html into data/co-cards.json (the page went from
+# 1.97 MB to 482 KB), and this script shipped site/, dist/co, dist/js and the sitemap but not dist/data -
+# so data/co-cards.json 404'd on the live site, the rest of the directory never loaded, and a search fell
+# back to a bare card. Ship the generated data with the page.
+if [ -d "$DIST_DIR/data" ]; then
+  SHIPPED_DATA="$(cd "$DIST_DIR" && find data -type f ! -name '.*' | sed 's|^|./|')"
+  for f in $SHIPPED_DATA; do
+    mkdir -p "$WT/$(dirname "$f")"; cp "$DIST_DIR/$f" "$WT/$f"
+  done
+fi
 # 19 Dec 2026: the sitemap was never shipped, so its lastmod said 2026-12-18 through six deploys - two of
 # them made on the 19th - and a new or removed company page never reached it. It travels with the page.
 if [ -f "$DIST_DIR/sitemap.xml" ]; then cp "$DIST_DIR/sitemap.xml" "$WT/sitemap.xml"; fi
+
 
 MISSING=""
 for ref in $(grep -oE '(src|href)="[A-Za-z0-9_./-]+\.(webp|jpg|jpeg|png|svg|ico)"' index.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
@@ -111,6 +122,11 @@ done
 # 18 Dec 2026: the API data moved into Firestore behind a verified-company rule, so the public file
 # must leave gh-pages in the same deploy that stops linking it.
 if [ -f "$WT/data/suppliers.json" ]; then rm -f "$WT/data/suppliers.json"; git -C "$WT" rm --cached -q -- data/suppliers.json 2>/dev/null || true; fi
+# 31 Dec 2026: the directory's cards moved into the page, so the build stopped producing
+# data/co-cards.json - but the branch still carries the copy an older deploy put there, and the parity
+# gate compares the build with the branch, so that one stale file kept the gate red on its own. The page
+# no longer asks for it either. It leaves with this deploy.
+if [ -f "$WT/data/co-cards.json" ]; then rm -f "$WT/data/co-cards.json"; git -C "$WT" rm --cached -q -- data/co-cards.json 2>/dev/null || true; fi
 # 21 Dec 2026, his word: the supplier contact files must not be on the public host. They are out of the
 # source tree in this commit, and the copies a previous deploy already put on gh-pages leave with it,
 # because the page ships by adding files and never by deleting what the build no longer has.
@@ -120,6 +136,22 @@ if [ -f "$WT/sitemap.xml" ]; then git add sitemap.xml; fi
 if [ -n "$ASSETS" ]; then git add -- $ASSETS; fi
 if [ -n "$SHIPPED_CO" ]; then git add -- $SHIPPED_CO; fi
 if [ -n "$SHIPPED_JS" ]; then git add -- $SHIPPED_JS; fi
+# 30 Dec 2026: the 28 Dec change copied dist/data into the worktree but never staged it, so the data the
+# page fetches stayed at whatever the branch already held. The Companies page now reads its 1,001 cards
+# from data/companies-30dec.json, and an unstaged copy means the live page shows its load-failure line.
+if [ -n "$SHIPPED_DATA" ]; then git add -- $SHIPPED_DATA; fi
+
+# 30 Dec 2026: the page's data is a second file now, so the deploy fails loudly if a data file the page
+# fetches is not in the commit, instead of serving a page that renders its load-failure line.
+DATA_MISSING=""
+for ref in $(grep -ohE 'data/[A-Za-z0-9_.-]+\.json' index.html js/*.js 2>/dev/null | sort -u); do
+  if [ ! -f "$WT/$ref" ]; then DATA_MISSING="$DATA_MISSING $ref"; fi
+  if ! git -C "$WT" ls-files --error-unmatch "$ref" >/dev/null 2>&1; then DATA_MISSING="$DATA_MISSING [not staged: $ref]"; fi
+done
+if [ -n "$DATA_MISSING" ]; then
+  echo "refusing to deploy: the page fetches data that is not in this commit:$DATA_MISSING" >&2
+  exit 7
+fi
 git -c user.name=pharmandi-bot -c user.email=bot@pharmandi.com commit -q -m "$MSG"
 git log --oneline -1
 git push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" HEAD:gh-pages
@@ -145,9 +177,11 @@ fi
 echo "main contains $SOURCE_SHA, the commit gh-pages now serves"
 
 # 19 Dec 2026: release/live-source sat three commits behind main three days running, so a deploy from it
-# would have been a revert. It moves with every deploy now, so the name can never go stale. A failure
-# here does not undo the deploy - the page is already served - but it is loud, and it is the one thing
-# to fix before the next one.
+# would have been a revert. This push is best effort: when it fails the ref keeps an older commit and
+# nothing else notices, which is the state it was found in on 31 Dec (it held d92fa7d from 25 Dec while
+# gh-pages served the build of fdc69c11). So the name CAN go stale, a check that reads it proves nothing
+# until the deploy that wrote it printed the line below, and a failure here is the one thing to fix
+# before the next deploy.
 if git -C "$REPO_ROOT" push "https://x-access-token:${GH_PAT}@github.com/mahmoudmesrega/pharmandi.git" "$SOURCE_SHA:release/live-source" >/dev/null 2>&1; then
   echo "release/live-source now holds $SOURCE_SHA"
 else

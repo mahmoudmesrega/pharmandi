@@ -14,7 +14,7 @@ import { join } from 'node:path';
    the first match in this fixed order: the makers first, then the ingredient makers and suppliers,
    then the machine brands, then the distributors. The order is the directory's own question - who
    makes medicines - and it does not depend on how the array happens to be written in the record. */
-const ROLE_AR = {
+export const ROLE_AR = {
   'manufacturer': 'مُصنّع',
   'equipment brand': 'علامة معدات',
   'API supplier': 'مورّد مواد فعالة',
@@ -22,7 +22,7 @@ const ROLE_AR = {
   'distributor / service provider': 'موزّع / مقدّم خدمات'
 };
 const ROLE_ORDER = ['manufacturer', 'API manufacturer', 'API supplier', 'equipment brand', 'distributor / service provider'];
-function primaryRole(roles) {
+export function primaryRole(roles) {
   const have = (roles || []).filter((r) => ROLE_AR[r]);
   for (const r of ROLE_ORDER) if (have.includes(r)) return r;
   return '';
@@ -77,6 +77,9 @@ export function renderCards(root) {
     const rec = records[slug];
     if (!rec) { missing.push(slug); return card; }
     let out = card;
+    /* 26 Dec 2026: the kind chips filter on the record's sector as well as its role, so the card
+       carries the sector as an attribute rather than the page guessing it from the card's text. */
+    out = out.replace('<article class="cocard"', '<article class="cocard" data-sector="' + esc((rec.sector_en || '').toLowerCase()) + '"');
     const nameEn = (rec.name_en || '').trim();
     const nameAr = (rec.name_ar || rec.name_en || '').trim();
     /* 24 Dec 2026: a record whose English name is empty is one whose source lists it in Arabic only -
@@ -102,6 +105,15 @@ export function renderCards(root) {
     }
     if (lineAr) {
       if (hasAr) out = out.replace(/(<p class="t-ar"[^>]*>)[\s\S]*?(<\/p>)/, '$1' + esc(lineAr) + '$2');
+    }
+    /* 26 Dec 2026, the deep audit's source-label finding: a record with no description left the card's
+       committed paragraph in place, and every one of those paragraphs carried the same attribution -
+       "listed from the NFSA roster", Egypt's food-safety list - so 326 companies in Algeria, Morocco,
+       the Gulf and India were credited to a list they are not on. A card now carries its record's line
+       or no line at all; the build never leaves text behind that the record does not hold. */
+    if (!lineEn && !lineAr) {
+      out = out.replace(/<p class="t-ar"[^>]*>[\s\S]*?<\/p>/g, '');
+      out = out.replace(/<p class="t-en"[^>]*>[\s\S]*?<\/p>/g, '');
     }
 
     // the country and city chip
@@ -131,6 +143,15 @@ export function renderCards(root) {
     // a javascript: or data: URL in it must never become a link the page carries.
     const rawSite = ((rec.contact || {}).site || '').trim();
     const site = /^https?:\/\/[^\s"'<>]+$/i.test(rawSite) ? rawSite : '';
+    /* 26 Dec 2026, the deep audit's wrong-source finding: a card with no site kept the committed line
+       "No official website found - listed from the NFSA roster", Egypt's food-safety list, so 326
+       companies in Algeria, Morocco, the Gulf and India were credited to a list they are not on. The
+       card now says only what is true of every record without a site, and the record's own sources are
+       named on its page, where they belong. */
+    if (!site) {
+      out = out.replace(/(<div class="site">)([\s\S]*?)(<\/div>)/, (m0, open, inner, close) =>
+        open + '<span class="t-ar">لا يوجد موقع رسمي</span><span class="t-en">No official website found</span>' + close);
+    }
     if (site) {
       out = out.replace(/data-cosite="[^"]*"/, 'data-cosite="' + esc(site) + '"');
       out = out.replace(/(<div class="site">[\s\S]*?<a href=")[^"]*(")/, '$1' + esc(site) + '$2');

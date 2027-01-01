@@ -44,12 +44,14 @@ function cvBatch(id, uid, dayStartMs, counterCount, counterMs) {
       applicantUid: { stringValue: uid }, name: { stringValue: 'Candidate ' + id }, city: { stringValue: 'Cairo' },
       gov: { stringValue: 'cairo' }, qual: { stringValue: 'pharmacy' }, qualOther: { stringValue: '' },
       exp: { stringValue: '3' }, role: { stringValue: 'QC analyst' }, expText: { stringValue: 'Three years on the line.' },
-      hasCv: { booleanValue: true }, cvUrl: { stringValue: '' }, status: { stringValue: 'pending' },
+      hasCv: { booleanValue: true },
+      cvUrl: { stringValue: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/' + uid + '/cv.pdf' },
+      status: { stringValue: 'approved' }, consentVersion: { stringValue: 'privacy-2026-12-31' },
       day: { stringValue: DAY }, dayStart: T(dayStartMs),
-    }, [stamp('ts')]),
+    }, [stamp('ts'), stamp('consentAt')]),
     create(`cvs_private/${id}`, {
       applicantUid: { stringValue: uid }, email: { stringValue: 'c@example.test' }, phone: { stringValue: '+201000000000' },
-      cvName: { stringValue: 'cv.pdf' }, cvUrl: { stringValue: '' },
+      cvName: { stringValue: 'cv.pdf' }, cvUrl: { stringValue: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/' + uid + '/cv.pdf' },
     }, [stamp('ts')]),
     { update: { name: `${doc}/counters/cvDay_${uid}_${counterMs}`, fields: { count: { integerValue: String(counterCount) } } }, currentDocument: { exists: counterCount !== 1 } },
   ];

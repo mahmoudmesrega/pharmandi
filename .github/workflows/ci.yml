@@ -36,10 +36,31 @@ jobs:
           done
           echo "checked $checked files"
 
+  repo-hygiene:
+    # 28 Dec 2026, his brief section F: the repository stays public, so nothing private may enter it. This job
+    # fails on a secret-shaped string and reports contact data that appears outside the directory, against a
+    # baseline of what is already there - a new entry is a reviewed decision, not a silent addition.
+    name: Repository hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: No secrets, and no supplier data outside the directory
+        run: node scripts/check-repo-hygiene.mjs
+
   build-parity:
     # The name is a required status check in the main-protection ruleset, so it stays byte for byte:
     # renaming it would leave the required check permanently absent and block every pull request.
     name: Build matches the served artifact
+    # This job compares a build of the source against what gh-pages serves today. On a branch that
+    # changes the site that comparison can never pass - the branch is by definition ahead of the
+    # deploy - so as a required check on pull requests it blocked every site-changing PR while proving
+    # nothing about it. It therefore runs on pushes to main only, where after a deploy it proves what
+    # it was written for: that the served bytes are the build of the source that claims to be served.
+    # It stays required there.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -148,6 +169,12 @@ jobs:
       - name: Run the security suite
         working-directory: firebase
         run: npx firebase emulators:exec --only firestore --project demo-pharmandi --config firebase.json "node security-tests.mjs"
+      # 26 Dec 2026: api-gate-test.mjs proves the API and CV gate in both directions, and nothing ran it -
+      # its fixtures had drifted a release behind the gold seal. The fixtures are rebuilt in the change that
+      # adds this step, so the suite runs against the rules that ship.
+      - name: Run the API gate suite
+        working-directory: firebase
+        run: npx firebase emulators:exec --only firestore --project demo-pharmandi --config firebase.json "node api-gate-test.mjs"
 
   backup-tooling:
     name: Backup and restore tooling

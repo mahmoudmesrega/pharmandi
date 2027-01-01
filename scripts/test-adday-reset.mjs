@@ -54,7 +54,7 @@ async function commit(batch, uid) {
   const r = await fetch(`${BASE}:commit`, { method: 'POST', headers: H(token(uid)), body: JSON.stringify(batch) });
   return { status: r.status, body: r.status === 200 ? '' : (await r.text()).slice(0, 160) };
 }
-function adBatch(uid, adId, { dayCount = 1, dayStart = DAY_MS } = {}) {
+function adBatch(uid, adId, { dayCount = 1, dayStart = DAY_MS, pending } = {}) {
   const company = 'Test Pharma Co';
   const ad = {
     kind: str('machine'), section: str('production'), cat: str('Tablet press'), cond: str('used'),
@@ -65,8 +65,15 @@ function adBatch(uid, adId, { dayCount = 1, dayStart = DAY_MS } = {}) {
   };
   return { writes: [
     { update: { ...doc('ads/' + adId), fields: ad }, updateTransforms: REQ },
-    { update: { ...doc('counters/pendingGlobal'), fields: { ad: str(adId) } }, updateMask: { fieldPaths: ['ad'] },
-      updateTransforms: [{ fieldPath: 'count', increment: int(1) }] },
+    /* 28 Dec 2026: the pending counter is the account's own adCaps/{uid} document now, not a shared
+       counters/pendingGlobal row - the rules have no branch for that row, so a batch that writes it is
+       refused outright. The page writes {pending, ad} in the same batch as the ad. */
+    /* the account's own pending counter: created with the first ad, moved by +1 for a later one */
+    (pending === undefined
+      ? { update: { ...doc('adCaps/' + uid), fields: { pending: int(1), ad: str(adId) } },
+          updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] }
+      : { update: { ...doc('adCaps/' + uid), fields: { pending: int(pending), ad: str(adId) } },
+          updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] }),
     { update: { ...doc(`counters/adDay_${uid}`), fields: { count: int(dayCount), dayStart: stamp(dayStart) } } },
     { update: { ...doc('adCounters/' + adId), fields: { uid: str(uid), day: str(day(dayStart)) } } },
     { transform: { ...tdoc(`counters/lastAd_${uid}`), fieldTransforms: REQ } },
@@ -91,14 +98,15 @@ const check = (name, got, want, extra = '') => { results.push({ name, ok: got ==
 
 try {
   if (!(await ready())) throw new Error('emulator did not start' + (emuErr ? ': ' + emuErr.slice(0, 300) : ''));
-  await seed('accounts/CO', { plan: str('basic'), verified: bool(true) });
+  await seed('accounts/CO', { plan: str('basic'), verified: bool(true), badge: str('blue') });  // 28 Dec: posting needs a badge
 
   // the honest path still works: the page's own batch, first ad of the day, then a second
   let r = await commit(adBatch('CO', 'AD1'), 'CO');
   check("the page's own batch posts the first ad of the day", r.status, 200, r.body);
   // the page's one-a-minute gap: the test moves the previous stamp back instead of waiting a minute
   await seed('counters/lastAd_CO', { ts: stamp(Date.now() - 180000) });
-  r = await commit(adBatch('CO', 'AD2', { dayCount: 2 }), 'CO');
+  await seed('adCaps/CO', { pending: int(1), cap: int(20) });
+  r = await commit(adBatch('CO', 'AD2', { dayCount: 2, pending: 2 }), 'CO');
   check('a second ad the same day still posts', r.status, 200, r.body);
 
   // the attack: park the counter on a future window, so the next ad looks like the first of a new day
@@ -115,6 +123,7 @@ try {
 
   // an honest rollover after a gap of three days still works
   await seed('counters/adDay_GAP', { count: int(7), dayStart: stamp(THREE_DAYS_AGO) });
+  await seed('accounts/GAP', { plan: str('basic'), verified: bool(true), badge: str('blue') });  // 28 Dec: posting needs a badge
   r = await commit(adBatch('GAP', 'AD30'), 'GAP');
   check('an account that last posted three days ago posts today', r.status, 200, r.body);
 

@@ -1,15 +1,20 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>الصفحة غير موجودة | Pharmandi</title>
+<title>Page not found | Pharmandi</title>
 <!-- 18 Dec 2026, finding PH-65. This file used to be the React preview's shell: a navy body with an
      empty #root and a script tag pointing at ./assets/index-*.js, which this site does not ship. A
      visitor who mistyped an address, or followed a card with no page behind it, got a blank dark
      screen with no way out. It is now a real page: the site's own header, a sentence, and a way home.
      It carries noindex because a 404 has nothing to index. -->
+<!-- 30 Dec 2026, the consistency pass: the header is the site's own header, not a redrawn one - the
+     white bar, the navy wordmark at 28px, the eight sections, the language control and the sign-in
+     pill, the same as every other page. The footer is the site's own footer, with its note and its
+     four links, and the page carries the search box that hands a term to the directory as ?q= so a
+     visitor who mistyped an address lands on their own result instead of a dead end. -->
 <meta name="robots" content="noindex,follow" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" />
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -23,52 +28,114 @@ html,body{margin:0;padding:0}
 body{background:#f6f8fc;color:var(--ink);font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   min-height:100vh;display:flex;flex-direction:column;line-height:1.55}
 html[lang="ar"] body{font-family:'PlexAr','Manrope',system-ui,sans-serif}
-/* the site's own header: the same teal bar and the same wordmark markup, nothing redrawn */
-header.top{background:var(--teal)}
-header.top .wrap{max-width:1180px;margin:0 auto;padding:16px 20px;display:flex;align-items:center}
-.wordmark{color:#fff;text-decoration:none;font-weight:800;font-size:1.35rem;letter-spacing:.2px}
-.wordmark.has-mark{display:inline-flex;align-items:center;gap:9px}
-.wordmark span{color:#9ec2ec}
-.wm-mark{height:38px;width:auto;flex:none;transform:translateY(1px)}
-.wm{font-weight:inherit;position:relative;display:inline-block;padding-bottom:4px}
+
+/* the site's own header: a white 56px bar with a bottom border, the mark at 28px in a 28px gutter,
+   the eight sections, the language control and the sign-in pill. Nothing redrawn. */
+header.st{background:#fff;border-bottom:1px solid var(--line);height:56px}
+header.st .st-w{max-width:none;margin:0;padding:0 28px;height:56px;display:flex;align-items:center;gap:22px}
+header.st .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.12rem;letter-spacing:-.02em;white-space:nowrap}
+header.st .st-b img{height:28px;width:auto;flex:none}
+header.st .st-b i{font-style:normal;color:var(--teal)}
+header.st nav{margin-inline-start:auto;display:flex;gap:17px;flex-wrap:nowrap}
+header.st nav a{color:var(--ink-2);text-decoration:none;font-size:.9rem;font-weight:600;white-space:nowrap}
+header.st nav a:hover{color:var(--teal)}
+header.st .st-r{display:flex;align-items:center;gap:14px;flex:none}
+.lang{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lang:hover{border-color:var(--teal);color:var(--teal)}
+.signin{display:inline-flex;align-items:center;gap:6px;background:var(--teal);color:#fff;text-decoration:none;
+  border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;line-height:1.4;white-space:nowrap}
+.signin:hover{background:var(--teal-deep)}
+
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px}
-.box{max-width:640px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;
+.box{min-width:0;max-width:640px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;
   padding:44px 28px;box-shadow:0 10px 30px rgba(33,34,99,.08)}
 .code{font-size:clamp(56px,12vw,88px);font-weight:800;line-height:1;color:var(--teal);letter-spacing:2px;margin:0}
 h1{font-size:clamp(20px,3.6vw,26px);margin:14px 0 8px;color:var(--ink)}
 p{margin:0 0 24px;color:var(--ink-2);font-size:1rem}
+.find{display:flex;gap:8px;margin:0 auto 14px;width:100%;max-width:100%}
+.find input{flex:1 1 0;width:0;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;color:inherit;background:#fff}
+.find input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.alt{margin:0 0 16px;font-size:14px}
+.alt a{color:var(--teal-deep);font-weight:600}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;
-  background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:1rem}
+  background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--teal-deep)}
-.btn:focus-visible{outline:3px solid #7a5cff;outline-offset:3px}
-footer{padding:18px 20px 26px;text-align:center;color:var(--ink-2);font-size:.82rem}
+.btn.ghost{background:#fff;color:var(--teal-deep);border:1px solid var(--line)}
+.btn:focus-visible,.signin:focus-visible,.lang:focus-visible,.find input:focus-visible{outline:3px solid #7a5cff;outline-offset:3px}
+
+/* the site's own footer: the mark, the note, the four links that exist, and the copyright bar */
+footer.sf{background:#fff;border-top:1px solid var(--line)}
+footer.sf .sf-w{max-width:none;margin:0;padding:18px 28px 8px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+footer.sf .st-b{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.05rem}
+footer.sf .st-b img{height:28px;width:auto;flex:none}
+footer.sf .st-b i{font-style:normal;color:var(--teal)}
+footer.sf .sf-note{margin:0;color:var(--ink-2);font-size:13px;flex:1 1 260px;min-width:0}
+footer.sf nav{display:flex;gap:16px;margin-inline-start:auto;flex-wrap:wrap}
+footer.sf nav a{color:var(--ink-2);text-decoration:none;font-size:13px}
+footer.sf nav a:hover{color:var(--teal)}
+footer.sf .sf-bar{padding:6px 28px 18px;color:var(--ink-2);font-size:12px}
+
 /* one language at a time: both are in the markup, one is shown, exactly as the main page does it */
 html[lang="ar"] .t-en{display:none}
 html[lang="en"] .t-ar{display:none}
 html[lang="en"] body{font-family:'Manrope',system-ui,sans-serif}
+/* the phone keeps the sections too: the bar holds the mark, the language control and the sign-in
+   pill on one line, and the eight sections sit on their own row under it. The site's own phone
+   header does the same, with its search on a row of its own. */
+@media (max-width:860px){
+  /* 30 Dec 2026: one phone header shape across the site. The section nav moves off the bar
+     instead of wrapping it into a second row, exactly as auth.html already does. */
+  header.st nav{display:none}
+  header.st{height:56px}
+  header.st .st-w{height:56px;flex-wrap:nowrap;padding:0 28px;gap:14px}
+  header.st .st-r{margin-inline-start:auto}
+}
+@media (max-width:400px){
+  .signin{padding:6px 12px;font-size:13px}
+  main{padding:32px 12px}
+  .box{padding:32px 18px}
+}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="wordmark has-mark" href="/" aria-label="Pharmandi"><img class="wm-mark" src="/mark-gear-p-66.png" width="66" height="60" alt="" /><b class="wm">Pharma<span>ndi</span></b></a>
+<header class="st"><div class="st-w">
+  <a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a>
+  <nav aria-label="Sections"><a href="/#marketplace"><span class="t-ar">السوق</span><span class="t-en">Marketplace</span></a><a href="/#production"><span class="t-ar">الإنتاج</span><span class="t-en">Production</span></a><a href="/#quality"><span class="t-ar">الجودة</span><span class="t-en">Quality</span></a><a href="/#supplies"><span class="t-ar">المستلزمات</span><span class="t-en">Supplies</span></a><a href="/#companies"><span class="t-ar">الشركات</span><span class="t-en">Companies</span></a><a href="/#jobs"><span class="t-ar">الوظائف</span><span class="t-en">Jobs</span></a><a href="/#apis"><span class="t-ar">المواد الفعالة</span><span class="t-en">APIs</span></a><a href="/#cvs"><span class="t-ar">السير الذاتية</span><span class="t-en">CVs</span></a></nav>
+  <div class="st-r">
+    <button class="lang" id="lang" type="button" aria-label="Language: English"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></button>
+    <a class="signin" href="/#signin"><span class="t-ar">تسجيل الدخول</span><span class="t-en">Sign in</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
   </div>
-</header>
+</div></header>
 <main>
   <div class="box">
     <p class="code" aria-hidden="true">404</p>
     <h1><span class="t-ar">الصفحة غير موجودة</span><span class="t-en">Page not found</span></h1>
     <p><span class="t-ar">ربما نُقلت هذه الصفحة أو لم تعد متاحة.</span><span class="t-en">This page may have moved or is no longer available.</span></p>
-    <a class="btn" href="/"><span class="t-ar">العودة إلى الرئيسية</span><span class="t-en">Back to Home</span></a>
+    <form class="find" action="/" method="get" role="search">
+      <label class="sr-only" for="q"><span class="t-ar">ابحث في دليل الشركات</span><span class="t-en">Search the company directory</span></label>
+      <input id="q" name="q" type="search" autocomplete="off" placeholder="Search a company…" />
+      <button class="btn" type="submit"><span class="t-ar">ابحث</span><span class="t-en">Search</span></button>
+    </form>
+    <p class="alt"><a href="/#companies"><span class="t-ar">تصفح دليل الشركات</span><span class="t-en">Browse the companies directory</span></a></p>
+    <a class="btn ghost" href="/"><span class="t-ar">العودة إلى الرئيسية</span><span class="t-en">Back to Home</span></a>
   </div>
 </main>
-<footer><span class="t-ar">&copy; 2026 فارماندي</span><span class="t-en">&copy; 2026 Pharmandi</span></footer>
+<footer class="sf">
+  <div class="sf-w">
+    <a class="st-b" href="/" aria-label="Pharmandi"><img src="/mark-gear-p-navy.png" width="132" height="120" alt="" /><b>Pharma<i>ndi</i></b></a>
+    <p class="sf-note"><span class="t-ar">كل ما تحتاجه صناعة الأدوية في مكان واحد.</span><span class="t-en">Everything the pharma industry needs, in one place.</span></p>
+    <nav aria-label="Footer"><a href="/#about"><span class="t-ar">عن فارماندي</span><span class="t-en">About us</span></a><a href="/#contact"><span class="t-ar">تواصل معنا</span><span class="t-en">Contact us</span></a><a href="/#privacy"><span class="t-ar">الخصوصية</span><span class="t-en">Privacy</span></a><a href="/disclaimer.html"><span class="t-ar">إخلاء المسؤولية</span><span class="t-en">Disclaimer</span></a></nav>
+  </div>
+  <div class="sf-bar"><span class="t-ar">&copy; 2026 فارماندي</span><span class="t-en">&copy; 2026 Pharmandi</span></div>
+</footer>
 <script>
 /* The 404 is served by the host, so it has to work out the language itself: ?lang= first, then the
-   language the visitor last chose on the site, then Arabic. No other behaviour, and nothing here
-   touches the site's own state. */
+   language the visitor last chose on the site, then English, which is the language every page on the
+   site opens in. The globe switches it and reloads with ?lang=, which is the only thing it does. */
 (function(){
-  var code = 'ar';
+  var code = 'en';
   try{
     var q = /[?&]lang=(en|ar)\b/.exec(location.search);
     if(q) code = q[1];
@@ -77,6 +144,19 @@ html[lang="en"] body{font-family:'Manrope',system-ui,sans-serif}
   document.documentElement.lang = code;
   document.documentElement.dir = code==='ar' ? 'rtl' : 'ltr';
   document.title = code==='ar' ? 'الصفحة غير موجودة | Pharmandi' : 'Page not found | Pharmandi';
+  var qi = document.getElementById('q');
+  if (qi) qi.placeholder = code === 'ar' ? 'ابحث عن شركة…' : 'Search a company…';
+  var b = document.getElementById('lang');
+  if (b) {
+    b.setAttribute('aria-label', code === 'ar' ? 'اللغة: العربية' : 'Language: English');
+    b.addEventListener('click', function(){
+      var next = code === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem('pm_lang', next); } catch (e) {}
+      var u = new URL(location.href);
+      u.searchParams.set('lang', next);
+      location.href = u.toString();
+    });
+  }
 })();
 </script>
 </body>

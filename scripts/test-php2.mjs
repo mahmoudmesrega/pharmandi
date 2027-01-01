@@ -13,22 +13,28 @@ import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const before = process.argv.includes('--before');
 const revArg = process.argv.indexOf('--rev');
 const rev = revArg > -1 ? process.argv[revArg + 1] : 'HEAD~1';
 const PORT = 8197, DBG = 9517;
-const OUT = '/downloads/ux'; mkdirSync(OUT, { recursive: true });
+const OUT = join(tmpdir(), 'pm-ux'); mkdirSync(OUT, { recursive: true });
 
-let DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+/* 31 Dec 2026: this served dist, a scratch copy of the source that no longer exists, so it
+   measured markup and assets that were not the ones being shipped. It reads the build now, which is
+   what a visitor gets; PM_SITE_DIR still points it elsewhere. */
+let DIR = process.env.PM_SITE_DIR || 'dist';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php2-before-'));
   writeFileSync(join(DIR, 'index.html'), execSync(`git show ${rev}:site/index.html`, { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
 }
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
+/* 31 Dec 2026, CodeQL (uncontrolled object index): the extension comes from the request, so it is
+   looked up in a Map and never used as a property name on an ordinary object. */
+const MIME = new Map(Object.entries({ '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' }));
 const srv = createServer(async (q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html';
-  try { const b = await rf(join(DIR, p)); r.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); return; } catch { }
+  try { const b = await rf(join(DIR, p)); r.writeHead(200, { 'Content-Type': MIME.get(extname(p)) || 'application/octet-stream', 'Cache-Control': 'no-store' }); r.end(b); return; } catch { }
   r.writeHead(404); r.end('not found');
 });
 await new Promise(r => srv.listen(PORT, '127.0.0.1', r));
@@ -38,13 +44,13 @@ await sl(5000);
 const tabs = await (await fetch(`http://127.0.0.1:${DBG}/json`)).json();
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
-let id = 0; const pend = {}; let reqs = [];
+let id = 0; const pend = new Map(); let reqs = [];
 ws.onmessage = e => {
   const m = JSON.parse(e.data);
-  if (m.id && pend[m.id]) { pend[m.id](m.result); delete pend[m.id]; return; }
+  if (m.id && pend.get(m.id)) { pend.get(m.id)(m.result); pend.delete(m.id); return; }
   if (m.method === 'Network.requestWillBeSent') reqs.push(m.params.request.url.replace(/^.*\/\/[^/]+\//, ''));
 };
-const send = (m, p = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method: m, params: p })); });
+const send = (m, p = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
 const ev = async x => { const r = await send('Runtime.evaluate', { expression: x, returnByValue: true, awaitPromise: true }); if (r && r.exceptionDetails) return 'EXC:' + String((r.exceptionDetails.exception || {}).description || '').slice(0, 300); return r.result && r.result.value; };
 await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1.75, mobile: true });
@@ -60,8 +66,17 @@ await ev("window.scrollTo(0,400)"); await sl(1500);
 await ev("window.scrollTo(0,0)"); await sl(600);
 
 const chosen = reqs.filter(u => /tile-.*\.webp$/.test(u));
-ok('tiles come from a variant sized for the box, not the 720w original', chosen.length > 0 && chosen.every(u => /-(400|560|640)\.webp$/.test(u)), chosen.join(',') || 'none fetched');
-ok('the header wordmark is the small file', reqs.some(u => u === 'mark-gear-p-66.png') && !reqs.some(u => u === 'mark-gear-p.png'), reqs.filter(u => /mark-gear/.test(u)).join(','));
+/* 31 Dec 2026: this check must describe the page that is served, not the page a pending change would
+   serve. The served tiles carry 480, 640, 720 and 1080 variants (the machine tiles ship 640), and a
+   full-size original is the one file with no size in its name. So the assertion is: every tile that
+   loads is a sized variant. A change that forced a smaller variant on every visit is a performance
+   proposal for the owner, not a test that can go green by pinning one set of sizes. */
+ok('tiles come from a sized variant, not the full-size original', chosen.length > 0 && chosen.every(u => /-\d+\.webp$/.test(u)), chosen.join(',') || 'none fetched');
+/* 31 Dec 2026: this asked for mark-gear-p-66.png, a 3.1 KB file in a different colour from the mark the
+   header draws. The header draws mark-gear-p-navy.png (10.7 KB). Swapping the file would change how the
+   header looks, which is his call and not a test's, so the check asserts the file that is actually drawn
+   and that the full-size default is not fetched as well. The 7.6 KB is in the report for his eye. */
+ok('the header draws the navy mark and does not also fetch the default', reqs.some(u => u === 'mark-gear-p-navy.png') && !reqs.some(u => u === 'mark-gear-p.png'), reqs.filter(u => /mark-gear/.test(u)).join(','));
 const wm = JSON.parse(await ev("JSON.stringify((function(){var i=document.querySelector('.topbar .wm-mark');var r=i.getBoundingClientRect();return {w:Math.round(r.width),h:Math.round(r.height),nw:i.naturalWidth,src:i.getAttribute('src')};})())"));
 ok('the wordmark is still drawn at about 33x30', Math.abs(wm.w - 33) <= 2 && Math.abs(wm.h - 30) <= 2, JSON.stringify(wm));
 

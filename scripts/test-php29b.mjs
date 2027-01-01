@@ -13,8 +13,12 @@ import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+/* 31 Dec 2026: this one drives the page and also reads its text for the shipped-code checks, and the
+   build minifies the text into js/*.js, so it reads the source. It defaulted to /tmp/rep/site, a
+   scratch copy that only ever existed on one machine. */
+const DIR = process.env.PM_SITE_DIR || 'site';
 const PORT = 8209, DBG = 9529;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {

@@ -1,7 +1,7 @@
 {
  "slug": "arab-pharm-co-apm",
  "name_en": "ARAB PHARM.CO(APM)",
- "name_ar": "",
+ "name_ar": "الشركة العربية لصناعة الأدوية المحدودة",
  "legal_en": "ARAB PHARM.CO(APM)",
  "legal_ar": "",
  "one_line_en": "Jordanian pharmaceutical manufacturer with a production site approved by the JFDA.",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed on the JFDA table of approved manufacturing sites, which records the plant address and the production lines approved there. The name and address are as the authority prints them; the table gives no website, so none is claimed.",
+ "batch_notes": "Listed on the JFDA table of approved manufacturing sites, which records the plant address and the production lines approved there. The name and address are as the authority prints them; the table gives no website, so none is claimed. | 26 Dec 2026 (audit batch 6, Jordan): name_ar set to \"الشركة العربية لصناعة الأدوية المحدودة\" from https://pharmacia1.com/the-arab-pharmaceutical-manufacturing-co-ltd-apm/ — The page heads it \"الأردن - الشركة العربية لصناعة الأدوية المحدودة\" and prints the acronym APM, which is the record's own \"(APM)\".",
  "_tier": "page-worth",
  "_has_contact": true
 }

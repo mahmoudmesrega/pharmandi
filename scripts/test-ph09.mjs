@@ -2,7 +2,9 @@
 //   node /tmp/ph09.mjs <page file> <label>
 import { readFileSync } from 'node:fs';
 
-const FILE = process.argv[2] || '/tmp/rep/site/index.html';
+/* the page under test is the one in this repo; the old default pointed at a scratch copy under
+   /tmp, so a run could pass or fail on a snapshot nobody was editing */
+const FILE = process.argv[2] || 'site/index.html';
 const LABEL = process.argv[3] || 'page';
 const src = readFileSync(FILE, 'utf8');
 
@@ -22,11 +24,18 @@ console.log('found:', names.map(n => n + ':' + !!extractFn(n)).join(' '));
    blocking alerts - it shows the same sentence through pmSay() - and the check went red against
    code that does the right thing. It now asks the behavioural question: is there a guard on the
    file's result that returns before the record is deleted, and does it tell the person? */
-const removeFn = src.slice(src.indexOf('function cvRemove('), src.indexOf('function cvRemoveById('));
-const gatedRecord = /if\(!ok\)/.test(removeFn)
-  && /return null;/.test(removeFn)
-  && removeFn.indexOf('if(!ok)') < removeFn.indexOf('BE.deleteCv(c.id)')
-  && /(pmSay|window\.alert)\(t\('cv_remove_file_failed'\)\)/.test(removeFn);
+/* 27 Dec 2026 split the work: cvRemove decides which row to remove and hands it to cvRemoveWith,
+   which holds the file-then-record gate. The gate is checked against the delete call itself, so it
+   holds wherever the call lives and the check does not break when the functions are moved around. */
+/* the first deleteCv(c.id call in the page belongs to the replacement path, so the gate is looked
+   for inside the remove function itself */
+const wStart = src.indexOf('function cvRemoveWith(');
+const delAt = wStart > -1 ? src.indexOf('BE.deleteCv(c.id', wStart) : src.indexOf('BE.deleteCv(c.id');
+const gate = delAt > -1 ? src.slice(Math.max(0, delAt - 1200), delAt) : '';
+const gatedRecord = delAt > -1
+  && /if\(!ok\)/.test(gate)
+  && /return null;/.test(gate)
+  && /(pmSay|window\.alert)\(t\('cv_remove_file_failed'\)\)/.test(gate);
 const dropUsesHelper = !/deleteCvFile\(u\)\.then\(function\(ok\)\{ return ok\|\|deleteCvFile\(u\); \}\)/.test(src);
 const loadFlushes = /flushCvOrphans\(\);/.test(src);
 

@@ -12,13 +12,16 @@ import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { execSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const before = process.argv.includes('--before');
 const PORT = 8210, DBG = 9530;
-let DIR = '/tmp/rep/site';
+/* 31 Dec 2026: this drives the page and then reads its text for the shipped-code checks, and the build
+   minifies that text into js/*.js, so it reads the source. */
+let DIR = 'site';
 if (before) {
   DIR = mkdtempSync(join(tmpdir(), 'php29c-before-'));
-  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: '/tmp/rep' }));
+  writeFileSync(join(DIR, 'index.html'), execSync('git show HEAD~1:site/index.html', { maxBuffer: 1 << 28, cwd: process.cwd() }));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 const srv = createServer(async (q, r) => {
@@ -57,9 +60,14 @@ ok('switching to Arabic sets the mail language immediately', (await ev("window.P
 await send('Page.reload'); await sl(4000); await waitBE();
 ok('a returning Arabic reader gets Arabic mail without switching again', (await ev("window.PM_MAIL_LANG && window.PM_MAIL_LANG()")) === 'ar', String(await ev("window.PM_MAIL_LANG && window.PM_MAIL_LANG()")));
 
-// ---- 3. another language, to prove it is not hard-wired to Arabic ----
+// ---- 3. a language the site does not offer is refused, and the mail language stays put ----
+/* 31 Dec 2026: this asked for German, which the site stopped offering - PM_LANG_CODES and LANGS are
+   English and Arabic only. pmChooseLang('de') correctly does nothing, so the check was asserting a
+   language the menu cannot produce. It now proves the refusal, which is the behaviour that matters. */
 await ev("pmChooseLang('de')"); await sl(800);
-ok('a German reader gets German mail', (await ev("window.PM_MAIL_LANG && window.PM_MAIL_LANG()")) === 'de', String(await ev("window.PM_MAIL_LANG && window.PM_MAIL_LANG()")));
+ok('a language the site does not offer cannot change the mail language',
+  (await ev("window.PM_MAIL_LANG && window.PM_MAIL_LANG()")) === 'ar',
+  String(await ev("window.PM_MAIL_LANG && window.PM_MAIL_LANG()")) + ' | offered: ' + String(await ev("JSON.stringify(window.PM_LANG_CODES||null)")));
 await ev("pmChooseLang('en')"); await sl(600);
 
 // ---- 4. every send path refreshes it ----

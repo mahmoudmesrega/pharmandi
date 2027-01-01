@@ -3,7 +3,7 @@
  *
  * createAd() in site/index.html writes six documents in one atomic batch:
  *   ads/{id}                    the ad, status 'pending'
- *   counters/pendingGlobal      +1, naming the ad
+ *   adCaps/{uid}                the account's pending count, +1, naming the ad
  *   counters/adDay_{uid}        the day's count and its UTC-midnight dayStart
  *   adCounters/{id}             {uid, day} - proves the ad exists in this batch
  *   counters/lastAd_{uid}       the server's time, for the one-a-minute gap
@@ -23,8 +23,10 @@ const JAVA = process.env.PM_JAVA || (existsSync('/usr/bin/java') ? '/usr/bin/jav
 const JAR = process.env.PM_FS_JAR || homedir() + '/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar';
 const RULES = process.argv.includes('--rules') ? process.argv[process.argv.indexOf('--rules') + 1] : 'firebase/firestore.rules';
 
-const DAY_MS = Date.UTC(2026, 11, 12);
-const DAY = '2026-12-12';
+/* the window is today's UTC day, computed at run time: the rules compare the record's dayStart
+   against the server's clock, so a pinned date only passes on that date */
+const DAY_MS = (() => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); })();
+const DAY = new Date(DAY_MS).toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 const token = (uid, verified = true) => {
@@ -58,8 +60,11 @@ function adBatch(uid, adId, opts = {}) {
   const writes = [
     { update: { ...doc('ads/' + adId), fields: ad }, updateTransforms: REQ },
     // one write per document: a transform and an update on the same document in one batch is invalid
-    { update: { ...doc('counters/pendingGlobal'), fields: { ad: str(adId) } }, updateMask: { fieldPaths: ['ad'] },
-      updateTransforms: [{ fieldPath: 'count', increment: int(1) }] },
+    /* 28 Dec 2026: the pending counter is the account's own adCaps/{uid} document now, not a shared
+       counters/pendingGlobal row - the rules have no branch for that row, so a batch that writes it is
+       refused outright. The page writes {pending, ad} in the same batch as the ad. */
+    { update: { ...doc('adCaps/' + uid), fields: { pending: int(1), ad: str(adId) } },
+      updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] },
     { update: { ...doc(`counters/adDay_${uid}`), fields: { count: int(opts.dayCount || 1), dayStart: stamp(DAY_MS) } } },
     { update: { ...doc('adCounters/' + adId), fields: { uid: str(uid), day: str(DAY) } } },
     { transform: { ...tdoc(`counters/lastAd_${uid}`), fieldTransforms: REQ } }
@@ -95,13 +100,17 @@ const results = [];
 const check = (name, got, want, extra = '') => results.push({ name, got, want, ok: got === want, extra });
 try {
   if (!(await ready())) throw new Error('emulator did not start' + (emuErr ? ': ' + emuErr.slice(0, 300) : ''));
-  await seed('accounts/SUSP', { plan: str('basic'), verified: bool(true), suspended: bool(true) });
+  /* 28 Dec 2026: posting needs a badge now - canPost() reads accounts/<uid>.badge and asks for blue
+     or yellow. The posting accounts carry blue; the suspended one carries yellow, so its refusal is
+     proved by the suspend flag and not by a missing badge. */
+  await seed('accounts/SUSP', { plan: str('basic'), verified: bool(true), suspended: bool(true), badge: str('yellow') });
+  await seed('accounts/CO', { plan: str('basic'), verified: bool(true), badge: str('blue') });
 
   // 1. the page's own batch, verified company
   let r = await commit(adBatch('CO', 'AD1'), 'CO');
   check("a verified company posts the page's batch", r.status, 200, r.body);
   check('  the ad is on the board, pending', await exists('ads/AD1'), true);
-  check('  pendingGlobal is 1', await num('counters/pendingGlobal', 'count'), 1);
+  check('  the account pending count is 1', await num('adCaps/CO', 'pending'), 1);
   check('  the daily counter is 1', await num('counters/adDay_CO', 'count'), 1);
   check('  adCounters proves the ad', await exists('adCounters/AD1'), true);
   check('  the audit row landed', await exists('audit/AAD1'), true);
@@ -109,18 +118,18 @@ try {
   // 2. an unverified email
   r = await commit(adBatch('UNV', 'AD2'), 'UNV', false);
   check('an unverified email is refused', r.status, 403, r.body);
-  check('  and pendingGlobal did not move', await num('counters/pendingGlobal', 'count'), 1);
+  check('  and the pending count did not move', await num('adCaps/CO', 'pending'), 1);
   check('  and no ad was left behind', await exists('ads/AD2'), false);
 
   // 3. a suspended account
   r = await commit(adBatch('SUSP', 'AD3'), 'SUSP');
   check('a suspended account is refused', r.status, 403, r.body);
-  check('  and pendingGlobal did not move', await num('counters/pendingGlobal', 'count'), 1);
+  check('  and the pending count did not move', await num('adCaps/CO', 'pending'), 1);
 
   // 4. the daily cap: the page's own guard stops at 20, and the rules must stop it too
   r = await commit(adBatch('CAP', 'AD4', { dayCount: 21 }), 'CAP');
   check('a 21st ad in one day is refused', r.status, 403, r.body);
-  check('  and pendingGlobal did not move', await num('counters/pendingGlobal', 'count'), 1);
+  check('  and the pending count did not move', await num('adCaps/CO', 'pending'), 1);
 
   // 5. the one-a-minute gap: a stamp from seconds ago
   await seed('counters/lastAd_FAST', { ts: stamp(Date.now()) });
@@ -149,7 +158,7 @@ try {
   };
   const createAdSrc = block(pageHtml, 'createAd:async function(ad){');
   check('the page still writes all six documents this test sends',
-    ['ads', 'pendingGlobal', 'adDay_', 'adCounters', 'lastAd_', 'auditAppend'].every(x => createAdSrc.includes(x)), true);
+    ['ads', 'adCaps', 'adDay_', 'adCounters', 'lastAd_', 'auditAppend'].every(x => createAdSrc.includes(x)), true);
   check('the page still marks the ad pending before it posts', pageHtml.includes("ad.status='pending'"), true);
 
   // every field this test sends must still be one the rules accept on an ad

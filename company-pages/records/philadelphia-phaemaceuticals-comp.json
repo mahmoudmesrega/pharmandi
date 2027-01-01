@@ -1,7 +1,7 @@
 {
  "slug": "philadelphia-phaemaceuticals-comp",
  "name_en": "PHILADELPHIA PHAEMACEUTICALS.COMP",
- "name_ar": "",
+ "name_ar": "شركة فيلادلفيا لصناعة الأدوية",
  "legal_en": "PHILADELPHIA PHAEMACEUTICALS.COMP",
  "legal_ar": "",
  "one_line_en": "Jordanian pharmaceutical manufacturer with a production site approved by the JFDA.",
@@ -49,7 +49,7 @@
  "badge": null,
  "claimed": false,
  "public_data": true,
- "batch_notes": "Listed on the JFDA table of approved manufacturing sites, which records the plant address and the production lines approved there. The name and address are as the authority prints them; the table gives no website, so none is claimed.",
+ "batch_notes": "Listed on the JFDA table of approved manufacturing sites, which records the plant address and the production lines approved there. The name and address are as the authority prints them; the table gives no website, so none is claimed. | 26 Dec 2026 (audit batch 6, Jordan): name_ar set to \"شركة فيلادلفيا لصناعة الأدوية\" from https://pharmacia1.com/philadelphia-pharmaceuticals/ — The page heads it \"الأردن - شركة فيلادلفيا لصناعة الأدوية\" and carries \"Philadelphia pharmaceuticals\" in its caption.",
  "_tier": "page-worth",
  "_has_contact": true
 }

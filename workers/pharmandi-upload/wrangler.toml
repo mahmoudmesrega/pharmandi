@@ -1,0 +1,20 @@
+# 26 Dec 2026: this Worker had no wrangler.toml, so its route, bindings, compatibility settings and vars
+# could not be reviewed from the repository at all - only from the Cloudflare dashboard.
+#
+# Only what the code and the project's own documentation state is written here. Everything that can be
+# read only from the deployed Worker is listed below as unread rather than invented: deploying from this
+# file is not possible until those are filled in from the console, which is the honest state of it.
+name = "pharmandi-upload"
+main = "worker.js"
+
+# worker.js: "the bucket is attached as an R2 binding named BUCKET"; the mirror worker's header names the
+# source bucket pharmandi-uploads. Confirm both in Workers > pharmandi-upload > Settings > Bindings.
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "pharmandi-uploads"
+
+# NOT READ FROM THE DEPLOYED WORKER - fill these in from the dashboard before any deploy from this file:
+#   compatibility_date (and compatibility_flags, if any)
+#   [[routes]] pattern and zone (pharmandi.com is behind Cloudflare; the exact route is in the dashboard)
+#   [vars]: SUBS_PAUSED and any quota ceilings the deployed Worker sets as plain vars
+#   secrets: set with `wrangler secret put`, never written here

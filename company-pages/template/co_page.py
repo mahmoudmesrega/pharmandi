@@ -118,8 +118,8 @@ def state_block(rec):
 <div class="wrap"><div class="publicbox">
   <div class="pb-ic">{ICON["info"] if "info" in ICON else ICON["web"]}</div>
   <div class="pb-tx">
-    <b>{T("الصفحة دي مبنية من بيانات عامة", "This page was built from public data")}</b>
-    <p>{T("جمعناها من موقع الشركة الرسمي ومن بيانات منشورة، ومفيش فيها حاجة من عندنا. لو دي شركتك، استلم الصفحة وصحّح أي حاجة، والصفحة تاخد الختم وتفضل تحت إيدك.",
+    <b>{T("هذه الصفحة مبنية من بيانات عامة", "This page was built from public data")}</b>
+    <p>{T("جمعناها من موقع الشركة الرسمي ومن بيانات منشورة، وليس فيها شيء من عندنا. إن كانت هذه شركتك، استلم الصفحة وصحّح ما تشاء، فتحصل الصفحة على الختم وتبقى تحت إدارتك.",
          "It was put together from the company's own website and from published data, with nothing added by us. If this is your company, claim the page to correct anything, and it gets the verified seal and becomes yours to edit.")}</p>
   </div>
 </div></div>"""
@@ -221,9 +221,9 @@ def facts(rec):
     claimline = ""
     if not rec.get("claimed"):
         claimline = ('<div class="claimline">'
-                     + f'<span>{T("هل دي شركتك؟", "Is this your company?")}</span>'
+                     + f'<span>{T("هل هذه شركتك؟", "Is this your company?")}</span>'
                      + f'<a href="claim-ask.html">{T("استلم الصفحة وعدّلها", "Claim this page and edit it")} {T("←", "→")}</a>'
-                     + f'<small>{T("الدخول بإيميل على دومين الشركة الرسمي، والطلب بيتراجع قبل ما أي حق تعديل يتفتح.", "Sign in with an email on the company official domain; the claim is reviewed before any editing right opens.")}</small>'
+                     + f'<small>{T("الدخول ببريد عمل، وليس بريدًا مجانيًا، ويُراجع الطلب قبل فتح أي حق تعديل.", "Sign in with a work email, not a free one; the claim is reviewed before any editing right opens.")}</small>'
                      + '</div>')
     return f"""
 <div class="wrap"><div class="facts">{items}</div>
@@ -248,11 +248,23 @@ BADGE_JS = """<script>
     el.setAttribute('title',tip); el.setAttribute('aria-label',tip); el.setAttribute('role','img');
     el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 1.00 A3.60 3.60 0 0 1 18.47 3.10 A3.60 3.60 0 0 1 22.46 8.60 A3.60 3.60 0 0 1 22.46 15.40 A3.60 3.60 0 0 1 18.47 20.90 A3.60 3.60 0 0 1 12.00 23.00 A3.60 3.60 0 0 1 5.53 20.90 A3.60 3.60 0 0 1 1.54 15.40 A3.60 3.60 0 0 1 1.54 8.60 A3.60 3.60 0 0 1 5.53 3.10 A3.60 3.60 0 0 1 12.00 1.00 Z"/><path class="ck" d="M8.3 12.4l2.5 2.5 4.9-5.4"/></svg>';
   }
+  /* 27 Dec 2026: every page view used to cost one Firestore read with no cache, on a project whose free
+     tier has been hit before. The answer is now kept per tab for ten minutes: a returning visitor inside
+     that window costs nothing, and a seal that is taken away can linger in that one tab for at most ten
+     minutes - a deliberate trade, short enough that it cannot outlive the admin's correction by much.
+     Arithmetic for the report: 1,000 company-page views a day from 500 distinct tabs = 500 reads a day
+     instead of 1,000, against a 50,000-a-day free read budget. */
+  var CACHE_KEY='pmseal:'+key, TTL=10*60*1000;
+  try{
+    var raw=sessionStorage.getItem(CACHE_KEY);
+    if(raw){ var c=JSON.parse(raw); if(c&&(Date.now()-c.t)<TTL){ paint(c.v); return; } }
+  }catch(e){}
   try{
     fetch(url,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
       if(!d || !d.fields) return;
       var f=d.fields, b=f.badge && f.badge.stringValue;
       if(b!=='blue' && b!=='yellow') b=(f.verified && f.verified.booleanValue)?'yellow':'';
+      try{ sessionStorage.setItem(CACHE_KEY, JSON.stringify({v:b||'', t:Date.now()})); }catch(e){}
       paint(b);
     }).catch(function(){});
   }catch(e){}
@@ -407,24 +419,24 @@ def gallery(rec):
 def contact(rec):
     c = rec.get("contact") or {}
     if rec.get("claimed"):
-        claimbox_head = '<h3>' + T("الصفحة دي بقت تحت إيدكم", "This page is yours") + '</h3>'
+        claimbox_head = '<h3>' + T("هذه الصفحة أصبحت تحت إدارتكم", "This page is yours") + '</h3>'
         claimbox_body = '<p>' + T(
-            "كل اللي مكتوب هنا جاي من بيانات شركتكم، وتقدروا تعدّلوا أي حاجة منه، وتضيفوا منتجات وصور وإدخالات إنتاج وجودة.",
+            "كل ما هو مكتوب هنا مأخوذ من بيانات شركتكم، ويمكنكم تعديل أي منه، وإضافة منتجات وصور ومدخلات إنتاج وجودة.",
             "Everything here comes from your own data. Edit any of it, and add products, photos, and production and quality listings.") + '</p>'
         claimbox_btn = ('<a class="btn claim" href="co-edit.html">' + T("افتح لوحة الشركة", "Open the company dashboard") + '</a>'
-                        + '<div class="fine">' + T("كل تعديل بيتحفظ باسم الحساب اللي عمله ووقته.",
+                        + '<div class="fine">' + T("كل تعديل يُحفظ باسم الحساب الذي أجراه ووقت إجرائه.",
                                                    "Every edit is saved with the account that made it and when.") + '</div>')
     else:
         claimbox_head = '<h3>' + T("هذه شركتي — استلم الصفحة", "This is my company — claim this page") + '</h3>'
         claimbox_body = '<p>' + (T(
-            "الصفحة دي معمولة من بيانات شركتكم المنشورة على موقعكم الرسمي. استلموها في دقيقة، وعدّلوا أي حاجة تحبوها.",
+            "هذه الصفحة مبنية على البيانات التي تنشرها شركتكم على موقعها الرسمي. استلموها في دقيقة، وعدّلوا ما تشاؤون.",
             "This page was built from the data your company publishes on its own website. Claim it in a minute and change anything you like.")
             if (c.get("contact") or {}).get("site") else T(
-            "الصفحة دي معمولة من قائمة رسمية منشورة، والاسم زي ما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل بتاعتكم.",
+            "هذه الصفحة مبنية على قائمة رسمية منشورة، والاسم كما هو مكتوب فيها. استلموها وأضيفوا موقعكم وبيانات التواصل الخاصة بكم.",
             "This page was built from a published official roster, with the name exactly as the roster prints it. Claim it to add your website and contact details.")) + '</p>'
         # 16 Dec 2026: one claim control per page, in the header. The contact block keeps the words and
         # the fine print but not a second button.
-        claimbox_btn = ('<div class="fine">' + T("الاستلام من الزرار اللي فوق. الاستلام مجاني، والصفحة تفضل ظاهرة للجميع قبل الاستلام وبعده.",
+        claimbox_btn = ('<div class="fine">' + T("الاستلام من الزر أعلاه. الاستلام مجاني، وتبقى الصفحة ظاهرة للجميع قبل الاستلام وبعده.",
                                                    "Claim from the button at the top. Claiming is free, and the page stays visible to everyone before and after.") + '</div>')
     rows = ""
     if c.get("address_en") or c.get("address_ar"):
@@ -540,7 +552,7 @@ def render(rec):
     title = f'{rec.get("name_ar") or name} — {name} | Pharmandi'
     footer_rec = {"email_domain_hint": (rec.get("contact") or {}).get("domain_hint") or "name@company.com"}
     return f"""<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

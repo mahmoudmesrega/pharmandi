@@ -15,6 +15,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 const DIR = resolve(process.env.PM_SITE_DIR || 'dist');
 const PORT = Number(process.env.PM_A11Y_PORT || 8311);
@@ -33,9 +34,23 @@ const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disa
 const results = [];
 const check = (name, got, want, extra = '') => results.push({ name, got, want, ok: JSON.stringify(got) === JSON.stringify(want), extra });
 try {
-  let tabs = null;
-  for (let i = 0; i < 40 && !tabs; i++) { await sleep(250); try { tabs = await (await fetch('http://127.0.0.1:' + DBG + '/json')).json(); } catch { } }
-  const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
+  /* 1 Jan 2027: this crashed the whole file with "Cannot read properties of null (reading 'find')" and
+     ran zero checks, which is worse than a failing assertion because it reports nothing at all. The null
+     was the debugger's target list: Chrome had not published a page target yet, or published none. It is
+     now waited for properly, a missing target is a named failure with its own message, and the file can
+     no longer die on a TypeError in its own harness. */
+  let tabs = null, page = null;
+  for (let i = 0; i < 60 && !page; i++) {
+    await sleep(250);
+    try { tabs = await (await fetch('http://127.0.0.1:' + DBG + '/json')).json(); page = (tabs || []).find(t => t.type === 'page' && t.webSocketDebuggerUrl) || null; } catch { }
+  }
+  if (!page) {
+    check('headless Chrome exposes a page target so the page can be measured', !!page, true,
+      'no page target on 127.0.0.1:' + DBG + ' after 15s - the browser did not start, nothing was measured');
+    console.error('a11y: no page target after 15s; the browser did not start, so no check was run.');
+    throw new Error('no-page-target');
+  }
+  const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
   let id = 0; const pend = new Map(); const errors = [];
   ws.onmessage = e => { const m = JSON.parse(e.data); if (m.method === 'Runtime.exceptionThrown') errors.push(JSON.stringify(m.params.exceptionDetails).slice(0, 160)); if (m.id && pend.has(m.id)) { pend.get(m.id)(m.result); pend.delete(m.id); } };

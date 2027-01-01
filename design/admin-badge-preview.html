@@ -1,0 +1,87 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Admin badge control - preview</title>
+<style>
+  :root{--bg:#f6f8fc;--ink:#0a1e3c;--ink-2:#44597a;--line:#d7e0ec;--teal:#2c3190;--teal-deep:#212263;--teal-soft:#f2f3fb;--amber:#e8a13a;--violet:#6b3fa0;--radius:13px;--shadow:0 10px 30px rgba(33,34,99,.08)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",Tahoma,sans-serif;color:var(--ink);padding:24px}
+  .label{font-size:12px;color:var(--ink-2);margin:0 0 12px}
+  .stage{display:flex;gap:20px;align-items:flex-start}
+  /* ---- the live company card, unchanged in shape ---- */
+  .cocard{position:relative;width:400px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .ph{height:92px;background:linear-gradient(135deg,#eef1f8,#e3e8f3);display:flex;align-items:center;justify-content:center}
+  .ini{width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--teal-deep);font-size:17px}
+  .body{padding:13px 15px 15px}
+  .testmark{display:inline-block;font-size:11px;color:var(--violet);background:#f4f0fa;border:1px solid #e4dcf2;border-radius:999px;padding:2px 8px;margin-bottom:8px}
+  h3{margin:0;font-size:17px;display:flex;align-items:center;gap:7px}
+  h3 a{color:var(--ink);text-decoration:none}
+  .co-seal{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;transition:background .15s}
+  .co-seal[data-seal="yellow"]{background:var(--amber)}
+  .co-seal[data-seal="blue"]{background:#1f63c8}
+  .co-seal[data-seal="yellow"]::after,.co-seal[data-seal="blue"]::after{content:"";width:9px;height:5px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin-top:-2px}
+  .en{font-size:12.5px;color:var(--ink-2);margin:4px 0 0}
+  p.desc{font-size:12.8px;color:var(--ink-2);line-height:1.75;margin:9px 0 0}
+  .foot{display:flex;align-items:center;gap:6px;margin-top:11px;font-size:12px;color:var(--ink-2)}
+  .flag{width:16px;height:11px;border-radius:2px;background:linear-gradient(#ce1126 33%,#fff 33% 66%,#000 66%);display:inline-block;border:1px solid #e2e6ee}
+  /* ---- the arrow, top corner of the card ---- */
+  .co-admin{position:absolute;top:8px;left:8px}
+  .co-arrow{width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(10,30,60,.10)}
+  .co-arrow svg{width:14px;height:14px;stroke:var(--teal-deep);stroke-width:2.2;fill:none}
+  .co-arrow[aria-expanded="true"]{background:var(--teal);border-color:var(--teal)}
+  .co-arrow[aria-expanded="true"] svg{stroke:#fff}
+  /* ---- the menu, anchored beside the arrow so the card stays readable ---- */
+  .co-menu{width:300px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(10,30,60,.14);padding:6px;display:none}
+  .co-menu[data-open="1"]{display:block}
+  .mhead{font-size:11px;color:var(--ink-2);padding:5px 9px 7px;border-bottom:1px solid var(--line);margin-bottom:5px}
+  .mi{display:flex;align-items:center;gap:9px;padding:9px 9px;border-radius:8px;cursor:pointer}
+  .mi:hover{background:var(--teal-soft)}
+  .dot{width:14px;height:14px;border-radius:50%;flex:0 0 auto}
+  .dot.y{background:var(--amber)} .dot.b{background:#1f63c8} .dot.c{background:var(--teal)}
+  .mi .tx{display:flex;flex-direction:column;line-height:1.3}
+  .mi .ar{font-size:13px;font-weight:600;white-space:nowrap}
+  .mi .en2{font-size:10.2px;color:var(--ink-2);white-space:nowrap}
+  .st{margin-inline-start:auto;font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+  .st.on{background:#eef7ee;border-color:#cfe8cf;color:#1d6b28}
+  .sep{height:1px;background:var(--line);margin:5px 6px}
+  .note{margin-top:12px;font-size:11px;color:var(--ink-2)}
+  .hint{margin-top:14px;font-size:11.5px;color:var(--ink-2)}
+</style></head><body>
+<p class="label">Companies · admin view — معاينة</p>
+<div class="stage">
+  <article class="cocard">
+    <div class="co-admin">
+      <button class="co-arrow" id="arrow" aria-expanded="false" aria-label="Company controls">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+    <div class="ph"><span class="ini">MT</span></div>
+    <div class="body">
+      <span class="testmark">قائمة تجريبية</span>
+      <h3><a href="#">شركة مسرجاوي</a><span class="co-seal" id="seal" data-seal=""></span></h3>
+      <div class="en">Masragawy Test Company</div>
+      <p class="desc">قائمة تجريبية تستخدمها فارماندي لاختبار الموقع. ليست شركة حقيقية.</p>
+      <div class="foot"><span class="flag"></span><span>مصر · Egypt</span></div>
+    </div>
+  </article>
+
+  <div class="co-menu" id="menu" data-open="0" role="menu">
+    <div class="mhead">شركة مسرجاوي · Masragawy Test Company</div>
+    <div class="mi" role="menuitem"><span class="dot y"></span><span class="tx"><span class="ar">إعطاء الشارة الصفراء</span><span class="en2">Give the yellow badge</span></span><span class="st" id="st-y">غير مُفعّل</span></div>
+    <div class="mi" role="menuitem"><span class="dot b"></span><span class="tx"><span class="ar">إعطاء الشارة الزرقاء</span><span class="en2">Give the blue badge</span></span><span class="st" id="st-b">غير مُفعّل</span></div>
+    <div class="sep"></div>
+    <div class="mi" role="menuitem"><span class="dot c"></span><span class="tx"><span class="ar">فتح السير الذاتية لهذه الشركة</span><span class="en2">Open the CVs for this company</span></span><span class="st" id="st-c">مغلق</span></div>
+  </div>
+</div>
+<p class="note" id="note">Admin only · لا يظهر للعامة</p>
+<p class="hint" id="hint"></p>
+<script>
+  const p=new URLSearchParams(location.search), state=p.get('s')||'closed';
+  const arrow=document.getElementById('arrow'), menu=document.getElementById('menu');
+  if(state==='open'){ menu.dataset.open='1'; arrow.setAttribute('aria-expanded','true');
+    document.getElementById('hint').textContent='الضغط على السهم يفتح القائمة بثلاثة بنود، وحالة كل بند ظاهرة أمامه.'; }
+  if(state==='yellow'){
+    document.getElementById('seal').dataset.seal='yellow';
+    document.getElementById('st-y').textContent='مُفعّل'; document.getElementById('st-y').classList.add('on');
+    document.getElementById('note').textContent='الشارة الصفراء مُفعّلة · yellow badge granted — admin only';
+    document.getElementById('hint').textContent='بعد الضغط: الشارة تظهر على البطاقة فورًا، والحالة في القائمة تتغيّر إلى «مُفعّل».';
+  }
+</script>
+</body></html>

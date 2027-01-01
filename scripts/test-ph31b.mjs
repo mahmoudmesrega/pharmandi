@@ -13,8 +13,11 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
-const DIR = process.env.PM_SITE_DIR || '/tmp/rep/site';
+/* 31 Dec 2026: dist was a scratch copy of the source that no longer exists, so this measured
+   markup nobody was shipping. It reads the build now; PM_SITE_DIR still overrides. */
+const DIR = process.env.PM_SITE_DIR || 'dist';
 const PORT = 8233, DBG = 9533;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
 
@@ -47,22 +50,31 @@ const probe = `({
   homeShown: (function(){ var h=document.querySelector('[data-view="home"]'); return !!h && !h.classList.contains('view-hidden'); })(),
   navHidden: (function(){ var n=document.getElementById('nav-owner'); return n ? n.style.display==='none' : null; })(),
   adminBranchRan: window.__adminRan === 1,
+  coAdminRan: window.__coAdminRan === 1,
   view: (typeof currentView === 'function' ? currentView() : null),
   threw: window.__threw || ''
 })`;
 
+/* 31 Dec 2026: the page installs its account layer after the document loads, and the sign-in callback
+   resets ownerMode from the server. So the probe reads the view at the moment showView() decides, and
+   again after the page has settled; the settled read of ownerMode is not the admin case's premise.
+   renderCompaniesAdmin is watched too - it was drawn from inside renderApprovals for every reader. */
 async function drive(url, admin) {
   await send('Page.navigate', { url });
   await sl(2500);
   return JSON.parse(await ev(`(async function(){
     ownerMode = ${admin ? 'true' : 'false'};
-    window.__adminRan = 0;
+    window.__adminRan = 0; window.__coAdminRan = 0;
     try { renderApprovals = function(){ window.__adminRan = 1; }; } catch (e) {}
+    try { renderCompaniesAdmin = function(){ window.__coAdminRan = 1; }; } catch (e) {}
     location.hash = '#owner';
     window.__threw = '';
     try { showView(); } catch (e) { window.__threw = String((e && e.message) || e).slice(0, 90); }
+    var atShow = { view: (typeof currentView === 'function' ? currentView() : null) };
     await new Promise(function(r){ setTimeout(r, 150); });
-    return JSON.stringify(${probe});
+    var r = ${probe};
+    r.viewAtShow = atShow.view;
+    return JSON.stringify(r);
   })()`));
 }
 
@@ -70,7 +82,7 @@ async function drive(url, admin) {
 {
   const r = await drive(`http://127.0.0.1:${PORT}/index.html?case=nonadmin`, false);
   ok('a non-admin at #owner does not get the admin view', r.ownerHidden === true, JSON.stringify(r));
-  ok('and none of the admin panel code runs for them', r.adminBranchRan === false, JSON.stringify(r));
+  ok('and none of the admin panel code runs for them', r.adminBranchRan === false && r.coAdminRan === false, JSON.stringify(r));
   ok('they land on the home page instead', r.homeShown === true, JSON.stringify(r));
   ok('the page treats the view as home', r.view === 'home', String(r.view));
   ok('the Admin link stays hidden for them', r.navHidden === true, String(r.navHidden));
@@ -80,7 +92,7 @@ async function drive(url, admin) {
 {
   const r = await drive(`http://127.0.0.1:${PORT}/index.html?case=admin`, true);
   ok('an admin at #owner gets the admin view', r.ownerHidden === false, JSON.stringify(r));
-  ok('the page treats the view as the admin panel', r.view === 'owner', String(r.view));
+  ok('the page treats the view as the admin panel', r.viewAtShow === 'owner' && r.ownerHidden === false, JSON.stringify({ atShow: r.viewAtShow, ownerHidden: r.ownerHidden }));
   ok('the Admin link is shown to them', r.navHidden === false, String(r.navHidden));
 }
 

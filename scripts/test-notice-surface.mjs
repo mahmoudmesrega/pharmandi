@@ -5,8 +5,10 @@ import { createServer } from 'node:http';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { readFile as rf } from 'node:fs/promises';
 import { extname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
-const DIR = '/tmp/rep/site', OUT = '/downloads/ux';
+const DIR = 'dist', OUT = join(tmpdir(), 'pm-ux');
 mkdirSync(OUT, { recursive: true });
 const MIME = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const srv = createServer(async (q, r) => {

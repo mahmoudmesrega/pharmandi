@@ -1,0 +1,132 @@
+{
+ "slug": "lupin-limited",
+ "name_en": "Lupin Limited",
+ "name_ar": "",
+ "legal_en": "",
+ "legal_ar": "",
+ "one_line_en": "",
+ "one_line_ar": "",
+ "lead_en": "",
+ "lead_ar": "",
+ "country_en": "India",
+ "country_ar": "الهند",
+ "country_code": "IN",
+ "city_en": "",
+ "city_ar": "",
+ "founded": "",
+ "sector_en": "Active pharmaceutical ingredients (APIs)",
+ "sector_ar": "المواد الفعالة (APIs)",
+ "about_en": [],
+ "about_ar": [],
+ "facts": [
+  {
+   "label_en": "Active ingredients listed",
+   "label_ar": "مواد فعالة مدرجة",
+   "value": "12"
+  },
+  {
+   "label_en": "CEP registrations",
+   "label_ar": "شهادات CEP",
+   "value": "5"
+  },
+  {
+   "label_en": "US DMF registrations",
+   "label_ar": "ملفات DMF أمريكية",
+   "value": "11"
+  },
+  {
+   "label_en": "Register checked",
+   "label_ar": "تاريخ فحص السجل",
+   "value": "2026-12-03"
+  }
+ ],
+ "capability": {
+  "title_en": "Registrations and evidence",
+  "title_ar": "التسجيلات والمستندات",
+  "items": [],
+  "tags_en": [
+   "CEP 2013-242 · levetiracetam",
+   "CEP 2017-048 · levothyroxine",
+   "DMF 17934 · simvastatin",
+   "DMF 18239 · sertraline",
+   "DMF 18839 · amlodipine",
+   "DMF 19080 · levetiracetam",
+   "DMF 19295 · losartan",
+   "DMF 19301 · valsartan",
+   "DMF 21498 · omeprazole",
+   "DMF 26781 · rosuvastatin",
+   "DMF 30376 · levothyroxine",
+   "DMF 32624 · sitagliptin",
+   "+4 more registrations"
+  ],
+  "tags_ar": []
+ },
+ "products": [],
+ "products_text": "Active ingredients: Amlodipine, Atorvastatin, Levetiracetam, Levothyroxine, Losartan, Omeprazole, Rosuvastatin, Salbutamol, Sertraline, Simvastatin, Sitagliptin and Valsartan",
+ "products_text_ar": "مواد فعالة: أملوديبين، أتورفاستاتين، ليفيتيراسيتام، ليفوثيروكسين، لوسارتان، أوميبرازول، رسيوفاستاتين، سالبوتامول، سيرترالين، سيمفاستاتين، سيتاغلبتين، فالسارتان",
+ "photos": [],
+ "logo": "",
+ "logo_dark": false,
+ "hero": {},
+ "contact": {
+  "site": "",
+  "domain_hint": "",
+  "phone": [],
+  "email": [],
+  "address_en": "",
+  "address_ar": "",
+  "note_en": "",
+  "note_ar": ""
+ },
+ "sources": [
+  {
+   "label_en": "EDQM CEP register",
+   "label_ar": "سجل شهادات CEP في EDQM",
+   "url": "https://extranet.edqm.eu/publications/recherches_CEP.shtml"
+  },
+  {
+   "label_en": "FDA list of drug master files",
+   "label_ar": "قائمة ملفات DMF الأمريكية",
+   "url": "https://www.fda.gov/drugs/drug-master-files-dmfs/list-drug-master-files-dmfs"
+  },
+  {
+   "label_en": "Pharmatek directory: omeprazole",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/omeprazole"
+  },
+  {
+   "label_en": "Pharmatek directory: atorvastatin-calcium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/atorvastatin-calcium"
+  },
+  {
+   "label_en": "Pharmatek directory: sitagliptin-phosphate",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/sitagliptin-phosphate"
+  },
+  {
+   "label_en": "Pharmatek directory: rosuvastatin-calcium",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/rosuvastatin-calcium"
+  },
+  {
+   "label_en": "Pharmatek directory: levetiracetam",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/levetiracetam"
+  },
+  {
+   "label_en": "Pharmatek directory: valsartan",
+   "label_ar": "",
+   "url": "https://pharmatek.co.uk/directory/api/valsartan"
+  }
+ ],
+ "roles": [
+  "API supplier"
+ ],
+ "badge": null,
+ "claimed": false,
+ "public_data": true,
+ "batch_notes": "Built from the API supplier register the APIs section is served from (data/suppliers.json): 12 material rows, register checked 3 December 2026. Every material, CEP and DMF number is copied from that register, which sources each row to the EDQM CEP register, the FDA DMF list, Pharmatek and Pharmaoffer. The register holds no website, email, phone or city for this company, so those fields are left empty rather than guessed. The name is kept as the register prints it.",
+ "_tier": "thin-needs-fill",
+ "_has_contact": false
+}

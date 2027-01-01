@@ -56,43 +56,68 @@ function line(src, prefix) {
 
 const workerJs = await readFile(WORKER, 'utf8');
 const workerCvReader = block(workerJs, 'async function cvReader(user)');
+const workerGoldSealed = block(workerJs, 'async function goldSealed(user)');
 const workerIsAdmin = block(workerJs, 'async function isAdmin(user)');
 const fieldStr = line(workerJs, 'const fieldStr =');
 const fieldBool = line(workerJs, 'const fieldBool =');
-const mkCvReader = new Function('accountRow', fieldStr + '\n' + fieldBool + '\n' + workerCvReader + '\nreturn cvReader;');
+/* 31 Dec 2026: the Worker's answer is the gold seal, so cvReader() alone is no longer the whole
+   test - goldSealed() comes with it, and fetch is a fixture standing in for Firestore. */
+const mkCvReader = new Function('accountRow', 'fetch', 'PROJECT_ID',
+  fieldStr + '\n' + fieldBool + '\n' + workerGoldSealed + '\n' + workerCvReader + '\nreturn cvReader;');
 const mkIsAdmin = new Function('fetch', 'PROJECT_ID', workerIsAdmin + '\nreturn isAdmin;');
 const restFields = acct => {
   const f = {};
   for (const [k, v] of Object.entries(acct)) f[k] = typeof v === 'boolean' ? { booleanValue: v } : { stringValue: String(v) };
   return f;
 };
-const workerVerdict = async acct => (await mkCvReader(async () => (acct ? restFields(acct) : null))({ uid: 'X', token: 't' }));
+const SEAL_SLUG = 'sealed-co';
+const sealFetch = (uid, sealed) => async url => {
+  if (!sealed) return { ok: false, json: async () => ({}) };
+  const path = String(url).split('/documents/')[1] || '';
+  if (path.startsWith('companyCards/')) return { ok: true, json: async () => ({ fields: { claimCompany: { stringValue: SEAL_SLUG } } }) };
+  if (path.startsWith('companies/')) return { ok: true, json: async () => ({ fields: { badge: { stringValue: 'yellow' } } }) };
+  if (path.startsWith('companyOwners/')) return { ok: true, json: async () => ({ fields: { approvedUid: { stringValue: uid } } }) };
+  return { ok: false, json: async () => ({}) };
+};
+const workerVerdict = async (acct, sealed, uid) => (await mkCvReader(async () => (acct ? restFields(acct) : null), sealFetch(uid, sealed), PROJ)(
+  { uid: uid, emailVerified: true, token: 't' }));
 
 const pageHtml = await readFile(PAGE, 'utf8');
 const pageMyAcct = block(pageHtml, 'function myAcct()');
 const pageCvViewer = block(pageHtml, 'function cvViewer()');
-const mkCvViewer = new Function('BE', 'MYCO', 'ownerMode', pageMyAcct + '\n' + pageCvViewer + '\nreturn cvViewer;');
-const pageVerdict = (acct, isAdmin) => mkCvViewer(true, acct, !!isAdmin)().ok === true;
+const pageMySealOk = block(pageHtml, 'function mySealOk()');
+/* the seal reaches cvViewer() through mySealOk(), which reads three page globals: the owned page,
+   the slug this account's card claims, and the painted badge per slug */
+const pageIsOwner = block(pageHtml, 'function isOwner()');
+const mkCvViewer = new Function('BE', 'MYCO', 'ownerMode', 'MY_OWNED', 'MY_CLAIM', 'companyTiers',
+  pageIsOwner + '\n' + pageMyAcct + '\n' + pageMySealOk + '\n' + pageCvViewer + '\nreturn cvViewer;');
+const pageVerdict = (acct, isAdmin, sealed) => mkCvViewer(true, acct, !!isAdmin, sealed, SEAL_SLUG,
+  { [SEAL_SLUG]: sealed ? 'yellow' : 'blue' })().ok === true;
 
 /* The admin card's "CV access Open/Closed" answer: the three real lines that decide it. */
-const highLine = line(pageHtml, 'var high=(plan===\'premium\')');
+/* The admin card's "CV access Open/Closed" answer. 31 Dec 2026: cvGrant is gone from the page and
+   from the rules, so the line must answer from the gold seal - the same test the other three gates
+   make. If it ever answers from a plan or a grant again, this throws instead of agreeing by luck. */
 const cvsLine = line(pageHtml, 'var cvs=');
-if (!/cvGrant/.test(cvsLine)) throw new Error('the admin panel CV line changed shape; update this test');
-const mkAdminVerdict = new Function('c', 'a', 'var plan=String(c.plan||\'basic\');' + highLine + '\n' + cvsLine + '\nreturn cvs===true;');
-const adminVerdict = acct => mkAdminVerdict({ plan: (acct && acct.plan) || 'basic' }, acct || {});
+if (!/goldSeal/.test(cvsLine)) throw new Error('the admin panel CV line no longer answers from the gold seal; update this test');
+if (/cvGrant/.test(cvsLine)) throw new Error('the admin panel CV line still reads cvGrant, which no longer exists');
+const mkAdminVerdict = new Function('c', 'a', 'goldSeal', 'var plan=String(c.plan||\'basic\');' + cvsLine + '\nreturn cvs===true;');
+const adminVerdict = (acct, sealed) => mkAdminVerdict({ plan: (acct && acct.plan) || 'basic' }, acct || {}, !!sealed);
 
 /* ---------- the states: one company account each ---------- */
+/* 31 Dec 2026: the grant is gone, so the dimension that decides is the seal. Each state carries a
+   badge: sealed (yellow), blue, or none. A plan opens nothing on its own, which is what most of
+   these states are here to prove. */
 const STATES = [
-  { id: 'NOACCT', label: 'signed in, no account row', acct: null },
-  { id: 'UNV_PREM', label: 'not verified, Premium', acct: { plan: 'premium', verified: false } },
-  { id: 'UNV_GRANT', label: 'not verified, Basic, the grant is on', acct: { plan: 'basic', verified: false, cvGrant: true } },
-  { id: 'VER_FREE', label: 'verified, Free', acct: { plan: 'free', verified: true } },
-  { id: 'VER_BASIC', label: 'verified, Basic', acct: { plan: 'basic', verified: true } },
-  { id: 'VER_BASIC_GRANT', label: 'verified, Basic, the grant is on', acct: { plan: 'basic', verified: true, cvGrant: true } },
-  { id: 'VER_PREM', label: 'verified, Premium', acct: { plan: 'premium', verified: true } },
-  { id: 'VER_PLUS', label: 'verified, Premium Plus', acct: { plan: 'plus', verified: true } },
-  { id: 'SUSP_PREM', label: 'suspended, verified, Premium', acct: { plan: 'premium', verified: true, suspended: true } },
-  { id: 'SUSP_GRANT', label: 'suspended, verified, Basic, the grant is on', acct: { plan: 'basic', verified: true, suspended: true, cvGrant: true } }
+  { id: 'NOACCT', label: 'signed in, no account row, no seal', acct: null, seal: 'none' },
+  { id: 'BLUE_FREE', label: 'blue badge, Free', acct: { plan: 'free', verified: true }, seal: 'blue' },
+  { id: 'BLUE_PREM', label: 'blue badge, Premium', acct: { plan: 'premium', verified: true }, seal: 'blue' },
+  { id: 'GOLD_FREE', label: 'gold seal, Free', acct: { plan: 'free', verified: true }, seal: 'gold' },
+  { id: 'GOLD_BASIC', label: 'gold seal, Basic', acct: { plan: 'basic', verified: true }, seal: 'gold' },
+  { id: 'GOLD_PREM', label: 'gold seal, Premium', acct: { plan: 'premium', verified: true }, seal: 'gold' },
+  { id: 'GOLD_PLUS', label: 'gold seal, Premium Plus', acct: { plan: 'plus', verified: true }, seal: 'gold' },
+  { id: 'GOLD_SUSP', label: 'gold seal, suspended', acct: { plan: 'premium', verified: true, suspended: true }, seal: 'gold' },
+  { id: 'GOLD_UNV', label: 'gold seal, account row not marked verified', acct: { plan: 'basic', verified: false }, seal: 'gold' }
 ];
 
 /* ---------- the rules, running for real ---------- */
@@ -133,16 +158,32 @@ try {
   if (!(await ready())) throw new Error('the Firestore emulator did not start' + (emuErr ? ': ' + emuErr.slice(0, 300) : ''));
   await seed('admins/ADM', {});
   for (const s of STATES) if (s.acct) await seed('accounts/' + s.id, { company: s.label, ...s.acct });
+  /* one sealed company and one blue company, and a card on each account that claims the sealed slug -
+     a badge opens nothing without the owner binding on companyOwners, which is the rules' test */
+  await seed('companies/' + SEAL_SLUG, { badge: 'yellow' });
+  await seed('companies/blue-co', { badge: 'blue' });
+  await seed('companyOwners/' + SEAL_SLUG, { approvedUid: 'GOLD_FREE' });
+  for (const s of STATES) {
+    if (!s.acct || s.seal === 'none') continue;
+    await seed('companyCards/' + s.id, { claimCompany: s.seal === 'gold' ? SEAL_SLUG : 'blue-co' });
+  }
+  /* the owner binding is per uid in production; here every gold state points at the same company, so
+     the binding is written for each of them in turn just below before its own read */
+
   // one approved CV belonging to somebody else, with its private half
   await seed('cvs/CV1', { applicantUid: 'APPLICANT', status: 'approved', qual: 'pharmacist', ts: 1 });
   await seed('cvs_private/CV1', { applicantUid: 'APPLICANT', email: 'a@example.test', phone: '000', cvName: 'a.pdf',
     cvUrl: 'https://pharmandi-upload.pharmandi9.workers.dev/file/cv/APPLICANT/a.pdf', ts: 1 });
 
   for (const s of STATES) {
+    /* companyOwners/<slug>.approvedUid is one uid, so it is set to the state under test right before
+       the read: the rules, the Worker and the page all read that same binding */
+    if (s.seal === 'gold') await seed('companyOwners/' + SEAL_SLUG, { approvedUid: s.id });
+    const sealed = s.seal === 'gold';
     const rules = await read('cvs/CV1', s.id);
-    const worker = await workerVerdict(s.acct);
-    const page = pageVerdict(s.acct, false);
-    const admin = adminVerdict(s.acct);
+    const worker = await workerVerdict(s.acct, sealed, s.id);
+    const page = pageVerdict(s.acct, false, sealed);
+    const admin = adminVerdict(s.acct, sealed);
     const answers = { rules, worker, page, admin };
     const distinct = new Set(Object.values(answers));
     if (distinct.size > 1) failures++;
@@ -152,7 +193,7 @@ try {
   adminRow = {
     rules: await read('cvs/CV1', 'ADM'),
     worker: await mkIsAdmin(async () => ({ ok: true }), PROJ)({ uid: 'ADM', emailVerified: true, token: 't' }),
-    page: pageVerdict(null, true)
+    page: pageVerdict(null, true, false)
   };
   if (new Set(Object.values(adminRow)).size > 1) failures++;
 } finally {

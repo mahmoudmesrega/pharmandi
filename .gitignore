@@ -2,3 +2,9 @@ node_modules
 dist
 firebase/firestore-debug.log
 firebase/*-debug.log
+.build-copy-manifest.json
+
+# Python bytecode the company-page build writes into the tree (31 Dec 2026): tracked .pyc files
+# went dirty on every build and would have ridden into a commit by accident.
+__pycache__/
+*.pyc

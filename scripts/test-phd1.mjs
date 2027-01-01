@@ -1,7 +1,9 @@
 // PH-D1: a swallowed write failure is now visible to us, and stays invisible to the visitor.
 //   node /tmp/phd1.mjs <page file> <label>
 import { readFileSync } from 'node:fs';
-const FILE = process.argv[2], LABEL = process.argv[3] || 'page';
+/* 31 Dec 2026: the page came in as an argument with no default, so the behaviour suite - which runs
+   every test with no arguments - crashed here instead of testing the page in the repo. */
+const FILE = process.argv[2] || 'site/index.html', LABEL = process.argv[3] || 'page';
 const src = readFileSync(FILE, 'utf8');
 const hasWarn = /function pmWarn\(where,err\)/.test(src);
 const used = (src.match(/pmWarn\(/g) || []).length - (hasWarn ? 1 : 0);

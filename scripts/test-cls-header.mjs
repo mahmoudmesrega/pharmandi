@@ -17,6 +17,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
+import { WebSocket } from './lib/ws.mjs'; /* Node 20 has no WebSocket global; see the file */
 
 // The page the site actually serves. dist/ is not in the repository, so defaulting to it made a
 // fresh clone serve nothing.
@@ -80,9 +81,15 @@ try {
   await send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await send('Network.emulateNetworkConditions', { offline: false, latency: 150,
     downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
+  /* 31 Dec 2026: "first paint" was a fixed 1400 ms after navigate, which on a throttled phone is the
+     middle of the document still arriving - the header's later buttons and the tiles section had simply
+     not been parsed yet, and the test read that as a reflow. The snapshot is taken at DOMContentLoaded,
+     when the whole static document is parsed and before anything has settled, which is what this check
+     means: nothing that is in the markup moves once the scripts start work. */
   await send('Page.addScriptToEvaluateOnNewDocument', { source:
     "window.__shifts=[];new PerformanceObserver(function(l){l.getEntries().forEach(function(e){" +
-    "if(e.hadRecentInput)return;window.__shifts.push({v:+e.value.toFixed(4),t:Math.round(e.startTime)});});}).observe({type:'layout-shift',buffered:true});" });
+    "if(e.hadRecentInput)return;window.__shifts.push({v:+e.value.toFixed(4),t:Math.round(e.startTime)});});}).observe({type:'layout-shift',buffered:true});" +
+    "document.addEventListener('DOMContentLoaded',function(){function box(sel){var e=document.querySelector(sel);if(!e)return null;var b=e.getBoundingClientRect();return {top:Math.round(b.top),h:Math.round(b.height),w:Math.round(b.width)};}window.__domGeo=JSON.stringify({header:box('header.top'),actions:box('.top-actions'),lang:box('#lang-dd'),search:box('.searchbox'),tiles:box('.tiles')});});" });
 
   const GEO = `(function(){
     function box(sel){var e=document.querySelector(sel);if(!e)return null;var b=e.getBoundingClientRect();
@@ -91,17 +98,17 @@ try {
       search:box('.searchbox'),tiles:box('.tiles')});})()`;
 
   await send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/index.html' });
-  await sleep(1400);
-  const early = JSON.parse(await evaluate(GEO));
+  for (let i = 0; i < 60 && !(await evaluate('!!window.__domGeo')); i++) await sleep(250);
+  const early = JSON.parse(await evaluate('window.__domGeo'));
   await sleep(5200);
   const late = JSON.parse(await evaluate(GEO));
   const cls = Number(await evaluate('window.__shifts.reduce(function(a,b){return a+b.v;},0).toFixed(3)'));
   const shifts = JSON.parse(await evaluate('JSON.stringify(window.__shifts.slice(0,5))'));
 
-  console.log('  header.top   first paint ' + JSON.stringify(early.header) + '   settled ' + JSON.stringify(late.header));
+  console.log('  header.top   at DOMContentLoaded ' + JSON.stringify(early.header) + '   settled ' + JSON.stringify(late.header));
   console.log('  .top-actions first paint ' + JSON.stringify(early.actions) + '   settled ' + JSON.stringify(late.actions));
   console.log('  #lang-dd     first paint ' + JSON.stringify(early.lang) + '   settled ' + JSON.stringify(late.lang));
-  console.log('  .tiles top   first paint ' + (early.tiles && early.tiles.top) + '   settled ' + (late.tiles && late.tiles.top));
+  console.log('  .tiles top   at DOMContentLoaded ' + (early.tiles && early.tiles.top) + '   settled ' + (late.tiles && late.tiles.top));
   console.log('  layout shifts ' + JSON.stringify(shifts) + '   total ' + cls);
 
   ok(!!early.lang && early.lang.w > 0 && early.lang.h > 0, '#lang-dd is already laid out at first paint (not 0x0)');

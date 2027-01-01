@@ -1,0 +1,2641 @@
+{
+ "exported_at": "2026-12-28T07:09:14.212Z",
+ "project": "pharmandi",
+ "collections": {
+  "companies": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/companies/masragawy-test",
+    "fields": {
+     "approvedAt": {
+      "integerValue": "1798373380525"
+     },
+     "badge": {
+      "stringValue": "yellow"
+     },
+     "name": {
+      "stringValue": "Masragawy Test Company"
+     }
+    },
+    "createTime": "2026-12-27T07:31:09.263090Z",
+    "updateTime": "2026-12-27T12:09:42.304409Z"
+   }
+  ],
+  "companyOwners": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/companyOwners/masragawy-test",
+    "fields": {
+     "approvedUid": {
+      "stringValue": "nIXnDcGq35aS47qDsd0EnrWJPMP2"
+     },
+     "approvedAt": {
+      "integerValue": "1798373380525"
+     },
+     "approvedBy": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     }
+    },
+    "createTime": "2026-12-27T07:31:09.263090Z",
+    "updateTime": "2026-12-27T12:09:42.304409Z"
+   }
+  ],
+  "companyCards": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/companyCards/nIXnDcGq35aS47qDsd0EnrWJPMP2",
+    "fields": {
+     "name": {
+      "stringValue": "Masragawy Test Company"
+     },
+     "listed": {
+      "booleanValue": true
+     },
+     "ts": {
+      "integerValue": "1798375757111"
+     }
+    },
+    "createTime": "2026-12-27T12:49:17.313613Z",
+    "updateTime": "2026-12-27T12:51:16.251913Z"
+   }
+  ],
+  "companyClaims": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/companyClaims/8x3bDQg8xGeqW9h6mWwyqsMzh6l1__abg-pharma",
+    "fields": {
+     "updatedAt": {
+      "timestampValue": "2026-12-27T12:09:57.790Z"
+     },
+     "workEmail": {
+      "stringValue": "audit@example.invalid"
+     },
+     "createdAt": {
+      "timestampValue": "2026-12-27T12:09:25.612Z"
+     },
+     "slug": {
+      "stringValue": "abg-pharma"
+     },
+     "role": {
+      "stringValue": "audit"
+     },
+     "name": {
+      "stringValue": "AUDIT TEST"
+     },
+     "workEmailDomain": {
+      "stringValue": "example.invalid"
+     },
+     "reviewedAt": {
+      "timestampValue": "2026-12-27T12:09:57.790Z"
+     },
+     "companyName": {
+      "stringValue": "ABG Pharma"
+     },
+     "uid": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "googleEmail": {
+      "stringValue": "pharmandi9+mahmoud2626@gmail.com"
+     },
+     "reviewNote": {
+      "stringValue": ""
+     },
+     "status": {
+      "stringValue": "rejected"
+     },
+     "reviewedBy": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     }
+    },
+    "createTime": "2026-12-27T12:09:25.621592Z",
+    "updateTime": "2026-12-27T12:09:57.812782Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/companyClaims/JhQHwp57sogQ0K64v3VATQwmZtj1__masragawy-test",
+    "fields": {
+     "googleEmail": {
+      "stringValue": "mahmoudmesrega2026@gmail.com"
+     },
+     "updatedAt": {
+      "timestampValue": "2026-12-27T07:31:09.223Z"
+     },
+     "workEmail": {
+      "stringValue": "test@pharmandi.com"
+     },
+     "companyName": {
+      "stringValue": "Masragawy Test Company"
+     },
+     "name": {
+      "stringValue": "mahmoud mesrega"
+     },
+     "uid": {
+      "stringValue": "JhQHwp57sogQ0K64v3VATQwmZtj1"
+     },
+     "role": {
+      "stringValue": "mes"
+     },
+     "slug": {
+      "stringValue": "masragawy-test"
+     },
+     "createdAt": {
+      "timestampValue": "2026-12-27T05:03:32.747Z"
+     },
+     "reviewedAt": {
+      "timestampValue": "2026-12-27T07:31:09.223Z"
+     },
+     "reviewNote": {
+      "stringValue": ""
+     },
+     "workEmailDomain": {
+      "stringValue": "pharmandi.com"
+     },
+     "status": {
+      "stringValue": "approved"
+     },
+     "reviewedBy": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-27T05:03:32.779953Z",
+    "updateTime": "2026-12-27T07:31:09.263090Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/companyClaims/RYQnbPYazuTTcsMYCWvSklnHCH12__masragawy-test",
+    "fields": {
+     "googleEmail": {
+      "stringValue": "pharmandi9+qa.user2@gmail.com"
+     },
+     "name": {
+      "stringValue": "QA User Two"
+     },
+     "reviewedBy": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "role": {
+      "stringValue": "QA tester"
+     },
+     "workEmail": {
+      "stringValue": "qa.user2@qa.pharmandi.com"
+     },
+     "slug": {
+      "stringValue": "masragawy-test"
+     },
+     "workEmailDomain": {
+      "stringValue": "qa.pharmandi.com"
+     },
+     "reviewNote": {
+      "stringValue": ""
+     },
+     "updatedAt": {
+      "timestampValue": "2026-12-27T12:14:04.980Z"
+     },
+     "reviewedAt": {
+      "timestampValue": "2026-12-27T12:14:04.980Z"
+     },
+     "companyName": {
+      "stringValue": "Masragawy Test Company"
+     },
+     "uid": {
+      "stringValue": "RYQnbPYazuTTcsMYCWvSklnHCH12"
+     },
+     "status": {
+      "stringValue": "rejected"
+     },
+     "createdAt": {
+      "timestampValue": "2026-12-27T12:13:40.601Z"
+     }
+    },
+    "createTime": "2026-12-27T12:13:40.620946Z",
+    "updateTime": "2026-12-27T12:14:04.992740Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/companyClaims/nIXnDcGq35aS47qDsd0EnrWJPMP2__masragawy-test",
+    "fields": {
+     "reviewedAt": {
+      "timestampValue": "2026-12-27T12:09:42.292Z"
+     },
+     "companyName": {
+      "stringValue": "Masragawy Test Company"
+     },
+     "reviewedBy": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "workEmailDomain": {
+      "stringValue": "qa.pharmandi.com"
+     },
+     "googleEmail": {
+      "stringValue": "pharmandi9+qa.company@gmail.com"
+     },
+     "createdAt": {
+      "timestampValue": "2026-12-27T12:09:14.208Z"
+     },
+     "reviewNote": {
+      "stringValue": ""
+     },
+     "updatedAt": {
+      "timestampValue": "2026-12-27T12:09:42.292Z"
+     },
+     "role": {
+      "stringValue": "QA tester"
+     },
+     "workEmail": {
+      "stringValue": "qa.company@qa.pharmandi.com"
+     },
+     "name": {
+      "stringValue": "QA Company Account"
+     },
+     "slug": {
+      "stringValue": "masragawy-test"
+     },
+     "status": {
+      "stringValue": "approved"
+     },
+     "uid": {
+      "stringValue": "nIXnDcGq35aS47qDsd0EnrWJPMP2"
+     }
+    },
+    "createTime": "2026-12-27T12:09:14.231379Z",
+    "updateTime": "2026-12-27T12:09:42.304409Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/companyClaims/nIXnDcGq35aS47qDsd0EnrWJPMP2__proof-claim-test",
+    "fields": {
+     "reviewNote": {
+      "stringValue": ""
+     },
+     "updatedAt": {
+      "timestampValue": "2026-12-27T14:13:53.984Z"
+     },
+     "status": {
+      "stringValue": "rejected"
+     },
+     "workEmail": {
+      "stringValue": "qa@proof.test"
+     },
+     "reviewedBy": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "reviewedAt": {
+      "timestampValue": "2026-12-27T14:13:53.984Z"
+     },
+     "slug": {
+      "stringValue": "proof-claim-test"
+     },
+     "name": {
+      "stringValue": "QA"
+     },
+     "role": {
+      "stringValue": "QA"
+     },
+     "uid": {
+      "stringValue": "nIXnDcGq35aS47qDsd0EnrWJPMP2"
+     },
+     "companyName": {
+      "stringValue": "Proof Claim Test"
+     },
+     "workEmailDomain": {
+      "stringValue": "proof.test"
+     },
+     "googleEmail": {
+      "stringValue": "pharmandi9+qa.company@gmail.com"
+     },
+     "createdAt": {
+      "timestampValue": "2026-12-27T14:13:16.833Z"
+     }
+    },
+    "createTime": "2026-12-27T14:13:16.857693Z",
+    "updateTime": "2026-12-27T14:13:54.001738Z"
+   }
+  ],
+  "accounts": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/accounts/JWXsL2xRkaN7aTJdqDYQcywGoRz2",
+    "fields": {
+     "company": {
+      "stringValue": "Masragawy Test Company"
+     },
+     "created": {
+      "integerValue": "1798321723450"
+     },
+     "plan": {
+      "stringValue": "free"
+     },
+     "verified": {
+      "booleanValue": false
+     }
+    },
+    "createTime": "2026-12-26T21:48:45.030905Z",
+    "updateTime": "2026-12-26T21:48:45.030905Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/accounts/JhQHwp57sogQ0K64v3VATQwmZtj1",
+    "fields": {
+     "created": {
+      "integerValue": "1797228862696"
+     },
+     "plan": {
+      "stringValue": "free"
+     },
+     "company": {
+      "stringValue": ""
+     },
+     "verified": {
+      "booleanValue": false
+     }
+    },
+    "createTime": "2026-12-14T06:14:23.694844Z",
+    "updateTime": "2026-12-14T06:14:23.694844Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/accounts/RYQnbPYazuTTcsMYCWvSklnHCH12",
+    "fields": {
+     "company": {
+      "stringValue": ""
+     },
+     "plan": {
+      "stringValue": "free"
+     },
+     "created": {
+      "stringValue": "1798400186904"
+     },
+     "verified": {
+      "booleanValue": false
+     }
+    },
+    "createTime": "2026-12-27T20:22:48.605530Z",
+    "updateTime": "2026-12-27T20:22:48.605530Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/accounts/jwBfx29PDfWOYQlsqOCGvO7DQiN2",
+    "fields": {
+     "verified": {
+      "booleanValue": false
+     },
+     "created": {
+      "integerValue": "1798345481656"
+     },
+     "company": {
+      "stringValue": "Masragawy Test Company"
+     },
+     "plan": {
+      "stringValue": "free"
+     }
+    },
+    "createTime": "2026-12-27T04:24:43.703774Z",
+    "updateTime": "2026-12-27T04:24:43.703774Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/accounts/nIXnDcGq35aS47qDsd0EnrWJPMP2",
+    "fields": {
+     "plan": {
+      "stringValue": "free"
+     },
+     "company": {
+      "stringValue": "Masragawy Test Company"
+     },
+     "verified": {
+      "booleanValue": false
+     },
+     "created": {
+      "integerValue": "1798375753940"
+     }
+    },
+    "createTime": "2026-12-27T12:49:16.561842Z",
+    "updateTime": "2026-12-27T12:49:16.561842Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/accounts/sQUMv1gK1dhocmMavCl8tR3Tn9O2",
+    "fields": {
+     "verified": {
+      "booleanValue": false
+     },
+     "created": {
+      "integerValue": "1797285751931"
+     },
+     "company": {
+      "stringValue": ""
+     },
+     "plan": {
+      "stringValue": "free"
+     }
+    },
+    "createTime": "2026-12-14T22:02:32.503154Z",
+    "updateTime": "2026-12-14T22:02:32.503154Z"
+   }
+  ],
+  "users": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/users/8x3bDQg8xGeqW9h6mWwyqsMzh6l1",
+    "fields": {
+     "email": {
+      "stringValue": "pharmandi9+mahmoud2626@gmail.com"
+     },
+     "company": {
+      "stringValue": ""
+     },
+     "phone": {
+      "stringValue": ""
+     },
+     "created": {
+      "integerValue": "1798372976818"
+     },
+     "name": {
+      "stringValue": "mahmoud2626"
+     }
+    },
+    "createTime": "2026-12-27T12:03:00.107797Z",
+    "updateTime": "2026-12-27T12:03:00.107797Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/users/JhQHwp57sogQ0K64v3VATQwmZtj1",
+    "fields": {
+     "name": {
+      "stringValue": "mahmoud mesrega2026"
+     },
+     "email": {
+      "stringValue": "mahmoudmesrega2026@gmail.com"
+     },
+     "company": {
+      "stringValue": ""
+     },
+     "phone": {
+      "stringValue": ""
+     },
+     "created": {
+      "integerValue": "1798346675574"
+     }
+    },
+    "createTime": "2026-12-27T04:44:37.616441Z",
+    "updateTime": "2026-12-27T04:44:37.616441Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/users/MLlJJfXLyrdSn54SDRjvb3ywRa93",
+    "fields": {
+     "company": {
+      "stringValue": "Acme Test Co"
+     }
+    },
+    "createTime": "2026-12-08T21:32:06.608754Z",
+    "updateTime": "2026-12-08T21:32:06.608754Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/users/RYQnbPYazuTTcsMYCWvSklnHCH12",
+    "fields": {
+     "created": {
+      "integerValue": "1798373181016"
+     },
+     "email": {
+      "stringValue": "pharmandi9+qa.user2@gmail.com"
+     },
+     "company": {
+      "stringValue": ""
+     },
+     "phone": {
+      "stringValue": ""
+     },
+     "name": {
+      "stringValue": "QA User Two"
+     }
+    },
+    "createTime": "2026-12-27T12:06:23.549719Z",
+    "updateTime": "2026-12-27T12:06:23.549719Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/users/jwBfx29PDfWOYQlsqOCGvO7DQiN2",
+    "fields": {
+     "name": {
+      "stringValue": "CV Access Test"
+     },
+     "email": {
+      "stringValue": "pharmandi9+cvtest20261212@gmail.com"
+     },
+     "company": {
+      "stringValue": ""
+     },
+     "created": {
+      "integerValue": "1797094317198"
+     },
+     "phone": {
+      "stringValue": ""
+     }
+    },
+    "createTime": "2026-12-12T16:51:58.211156Z",
+    "updateTime": "2026-12-12T16:51:58.211156Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/users/nIXnDcGq35aS47qDsd0EnrWJPMP2",
+    "fields": {
+     "created": {
+      "integerValue": "1798373252955"
+     },
+     "company": {
+      "stringValue": ""
+     },
+     "name": {
+      "stringValue": "QA Company Account"
+     },
+     "phone": {
+      "stringValue": ""
+     },
+     "email": {
+      "stringValue": "pharmandi9+qa.company@gmail.com"
+     }
+    },
+    "createTime": "2026-12-27T12:07:34.602910Z",
+    "updateTime": "2026-12-27T12:07:34.602910Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/users/sQUMv1gK1dhocmMavCl8tR3Tn9O2",
+    "fields": {
+     "company": {
+      "stringValue": ""
+     },
+     "name": {
+      "stringValue": "Hassan"
+     },
+     "phone": {
+      "stringValue": ""
+     },
+     "created": {
+      "integerValue": "1797069251260"
+     },
+     "email": {
+      "stringValue": "hassanmesregaaa@gmail.com"
+     }
+    },
+    "createTime": "2026-12-12T09:54:11.946139Z",
+    "updateTime": "2026-12-12T09:54:11.946139Z"
+   }
+  ],
+  "admins": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/admins/8x3bDQg8xGeqW9h6mWwyqsMzh6l1",
+    "fields": {
+     "note": {
+      "stringValue": "QA admin for the 27 Dec audit. Remove when the testing is done."
+     }
+    },
+    "createTime": "2026-12-27T12:04:23.160738Z",
+    "updateTime": "2026-12-27T12:04:23.160738Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/admins/MLlJJfXLyrdSn54SDRjvb3ywRa93",
+    "fields": {
+     "email": {
+      "stringValue": "pharmandi9@gmail.com"
+     }
+    },
+    "createTime": "2026-12-02T08:06:23.865109Z",
+    "updateTime": "2026-12-02T08:06:23.865109Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/admins/ordpk0IwlOSR5k8HnsTHSP32lks2",
+    "fields": {
+     "email": {
+      "stringValue": "mahmoudmesreaga@gmail.com"
+     }
+    },
+    "createTime": "2026-12-11T08:41:58.159720Z",
+    "updateTime": "2026-12-11T08:41:58.159720Z"
+   }
+  ],
+  "cvs": [],
+  "cvs_private": [],
+  "cv_stats": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats/bachelor",
+    "fields": {
+     "n": {
+      "integerValue": "4"
+     }
+    },
+    "createTime": "2026-12-10T13:14:41.111213Z",
+    "updateTime": "2026-12-10T15:16:20.876810Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats/commerce",
+    "fields": {
+     "n": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2026-12-09T08:15:17.713116Z",
+    "updateTime": "2026-12-09T08:15:17.713116Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats/engineering",
+    "fields": {
+     "n": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2026-12-09T08:15:17.713116Z",
+    "updateTime": "2026-12-09T08:15:17.713116Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats/medicine",
+    "fields": {
+     "n": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2026-12-09T08:15:17.713116Z",
+    "updateTime": "2026-12-09T08:15:17.713116Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats/other",
+    "fields": {
+     "n": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2026-12-08T20:13:02.744281Z",
+    "updateTime": "2026-12-10T15:38:59.931317Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats/pharmacy",
+    "fields": {
+     "n": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-09T08:15:17.713116Z",
+    "updateTime": "2026-12-27T20:04:25.195053Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats/science",
+    "fields": {
+     "n": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2026-12-09T08:15:17.713116Z",
+    "updateTime": "2026-12-09T08:15:17.713116Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats/technical",
+    "fields": {
+     "n": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-09T08:15:17.713116Z",
+    "updateTime": "2026-12-09T20:08:15.782247Z"
+   }
+  ],
+  "cv_stats_private": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats_private/bachelor",
+    "fields": {
+     "via": {
+      "stringValue": "LFffExfyFlKtgxRRH8Un"
+     }
+    },
+    "createTime": "2026-12-10T13:14:41.111213Z",
+    "updateTime": "2026-12-10T15:16:20.876810Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats_private/pharmacy",
+    "fields": {
+     "via": {
+      "stringValue": "KD3ZVNfkLAiFTWx0YZkq"
+     }
+    },
+    "createTime": "2026-12-09T20:06:19.295850Z",
+    "updateTime": "2026-12-27T20:02:56.040758Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/cv_stats_private/technical",
+    "fields": {
+     "via": {
+      "stringValue": "9zPRZhdAQeaqLxxBHoJK"
+     }
+    },
+    "createTime": "2026-12-09T20:08:15.782247Z",
+    "updateTime": "2026-12-09T20:08:15.782247Z"
+   }
+  ],
+  "ads": [],
+  "adCaps": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCaps/8x3bDQg8xGeqW9h6mWwyqsMzh6l1",
+    "fields": {
+     "ts": {
+      "timestampValue": "2026-12-27T12:09:13.568Z"
+     },
+     "pending": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2026-12-27T12:07:01.717504Z",
+    "updateTime": "2026-12-27T12:09:13.584981Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCaps/jwBfx29PDfWOYQlsqOCGvO7DQiN2",
+    "fields": {
+     "ts": {
+      "timestampValue": "2026-12-27T09:08:47.757Z"
+     },
+     "pending": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2026-12-27T09:08:35.416115Z",
+    "updateTime": "2026-12-27T09:08:47.796394Z"
+   }
+  ],
+  "capRequests": [],
+  "counters": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/adDay_8x3bDQg8xGeqW9h6mWwyqsMzh6l1",
+    "fields": {
+     "dayStart": {
+      "timestampValue": "2026-12-27T00:00:00Z"
+     },
+     "count": {
+      "integerValue": "2"
+     }
+    },
+    "createTime": "2026-12-27T12:07:01.717504Z",
+    "updateTime": "2026-12-27T12:08:53.890311Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/adDay_JhQHwp57sogQ0K64v3VATQwmZtj1",
+    "fields": {
+     "dayStart": {
+      "timestampValue": "2026-12-09T00:00:00Z"
+     },
+     "count": {
+      "integerValue": "3"
+     }
+    },
+    "createTime": "2026-12-09T20:20:53.993611Z",
+    "updateTime": "2026-12-09T20:23:07.388522Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/adDay_MLlJJfXLyrdSn54SDRjvb3ywRa93_2026-12-08",
+    "fields": {
+     "count": {
+      "integerValue": "2"
+     }
+    },
+    "createTime": "2026-12-08T21:32:07.715148Z",
+    "updateTime": "2026-12-08T21:33:20.134952Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/adDay_MLlJJfXLyrdSn54SDRjvb3ywRa93_2026-12-09",
+    "fields": {
+     "count": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-09T09:02:44.728944Z",
+    "updateTime": "2026-12-09T09:02:44.728944Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/adDay_bDXtZAjh07QjzqS4wU2w1wRY2nI2",
+    "fields": {
+     "count": {
+      "integerValue": "1"
+     },
+     "dayStart": {
+      "timestampValue": "2026-12-09T00:00:00Z"
+     }
+    },
+    "createTime": "2026-12-09T20:22:42.700721Z",
+    "updateTime": "2026-12-09T20:22:42.700721Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/adDay_jwBfx29PDfWOYQlsqOCGvO7DQiN2",
+    "fields": {
+     "dayStart": {
+      "timestampValue": "2026-12-27T00:00:00Z"
+     },
+     "count": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-27T09:08:35.416115Z",
+    "updateTime": "2026-12-27T09:08:35.416115Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/adDay_y7yt_2026-12-02",
+    "fields": {
+     "count": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-02T19:13:43.410082Z",
+    "updateTime": "2026-12-02T19:13:43.410082Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/appDay_MLlJJfXLyrdSn54SDRjvb3ywRa93_2026-12-08",
+    "fields": {
+     "count": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-08T21:32:09.797641Z",
+    "updateTime": "2026-12-08T21:32:09.797641Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/cvDay_JhQHwp57sogQ0K64v3VATQwmZtj1_2026-12-09",
+    "fields": {
+     "count": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-09T20:06:19.295850Z",
+    "updateTime": "2026-12-09T20:06:19.295850Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/cvDay_MLlJJfXLyrdSn54SDRjvb3ywRa93_2026-12-08",
+    "fields": {
+     "count": {
+      "integerValue": "3"
+     }
+    },
+    "createTime": "2026-12-08T20:13:02.744281Z",
+    "updateTime": "2026-12-08T20:23:52.697667Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/cvDay_RYQnbPYazuTTcsMYCWvSklnHCH12_1798329600000",
+    "fields": {
+     "count": {
+      "integerValue": "4"
+     }
+    },
+    "createTime": "2026-12-27T19:35:37.873067Z",
+    "updateTime": "2026-12-27T20:02:56.040758Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/cvDay_bDXtZAjh07QjzqS4wU2w1wRY2nI2_2026-12-09",
+    "fields": {
+     "count": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-09T20:08:15.782247Z",
+    "updateTime": "2026-12-09T20:08:15.782247Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/cvDay_jwBfx29PDfWOYQlsqOCGvO7DQiN2_1798329600000",
+    "fields": {
+     "count": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-27T09:06:23.237542Z",
+    "updateTime": "2026-12-27T09:06:23.237542Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/cvDay_tEU1qu2fORRda5pUCEgEswXQ6ij2_2026-12-10",
+    "fields": {
+     "count": {
+      "integerValue": "1"
+     }
+    },
+    "createTime": "2026-12-10T05:11:43.628601Z",
+    "updateTime": "2026-12-10T05:11:43.628601Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/lastAd_8x3bDQg8xGeqW9h6mWwyqsMzh6l1",
+    "fields": {
+     "ts": {
+      "timestampValue": "2026-12-27T12:08:53.859Z"
+     }
+    },
+    "createTime": "2026-12-27T12:07:01.717504Z",
+    "updateTime": "2026-12-27T12:08:53.890311Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/lastAd_JhQHwp57sogQ0K64v3VATQwmZtj1",
+    "fields": {
+     "ts": {
+      "timestampValue": "2026-12-09T20:23:07.366Z"
+     }
+    },
+    "createTime": "2026-12-09T20:20:53.993611Z",
+    "updateTime": "2026-12-09T20:23:07.388522Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/lastAd_MLlJJfXLyrdSn54SDRjvb3ywRa93",
+    "fields": {
+     "ts": {
+      "timestampValue": "2026-12-09T09:02:44.700Z"
+     }
+    },
+    "createTime": "2026-12-08T21:32:07.715148Z",
+    "updateTime": "2026-12-09T09:02:44.728944Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/lastAd_bDXtZAjh07QjzqS4wU2w1wRY2nI2",
+    "fields": {
+     "ts": {
+      "timestampValue": "2026-12-09T20:22:42.671Z"
+     }
+    },
+    "createTime": "2026-12-09T20:22:42.700721Z",
+    "updateTime": "2026-12-09T20:22:42.700721Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/lastAd_jwBfx29PDfWOYQlsqOCGvO7DQiN2",
+    "fields": {
+     "ts": {
+      "timestampValue": "2026-12-27T09:08:35.362Z"
+     }
+    },
+    "createTime": "2026-12-27T09:08:35.416115Z",
+    "updateTime": "2026-12-27T09:08:35.416115Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/lastAd_y7yt",
+    "fields": {
+     "ts": {
+      "timestampValue": "2026-12-02T19:13:43.395Z"
+     }
+    },
+    "createTime": "2026-12-02T19:13:43.410082Z",
+    "updateTime": "2026-12-02T19:13:43.410082Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/counters/pendingGlobal",
+    "fields": {
+     "ad": {
+      "stringValue": "qW8zvuxFmU9vsL9XdEkZ"
+     },
+     "count": {
+      "integerValue": "0"
+     }
+    },
+    "createTime": "2026-12-02T08:39:14.670082Z",
+    "updateTime": "2026-12-10T15:40:05.004234Z"
+   }
+  ],
+  "adCounters": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/3mctWFRT37ukLU1nQzKk",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-09"
+     },
+     "uid": {
+      "stringValue": "JhQHwp57sogQ0K64v3VATQwmZtj1"
+     }
+    },
+    "createTime": "2026-12-09T20:23:07.388522Z",
+    "updateTime": "2026-12-09T20:23:07.388522Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/DXmEuYhGu6NRjZTfkkYF",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-27"
+     },
+     "uid": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     }
+    },
+    "createTime": "2026-12-27T12:08:53.890311Z",
+    "updateTime": "2026-12-27T12:08:53.890311Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/IPSNUJ33leTMx0RgH0wD",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-27"
+     },
+     "uid": {
+      "stringValue": "jwBfx29PDfWOYQlsqOCGvO7DQiN2"
+     }
+    },
+    "createTime": "2026-12-27T09:08:35.416115Z",
+    "updateTime": "2026-12-27T09:08:35.416115Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/Rb9SDSEL1fIEpLMtKufI",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-10"
+     },
+     "uid": {
+      "stringValue": "tEU1qu2fORRda5pUCEgEswXQ6ij2"
+     }
+    },
+    "createTime": "2026-12-10T06:14:14.866938Z",
+    "updateTime": "2026-12-10T06:14:14.866938Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/VZfOs4pwNNZoVW5XQaMP",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-09"
+     },
+     "uid": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-09T09:02:44.728944Z",
+    "updateTime": "2026-12-09T09:02:44.728944Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/diagmxf7uh2d",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-08"
+     },
+     "uid": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-08T21:33:20.134952Z",
+    "updateTime": "2026-12-08T21:33:20.134952Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/nYcdx3VUXprOOczF2gNK",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-09"
+     },
+     "uid": {
+      "stringValue": "JhQHwp57sogQ0K64v3VATQwmZtj1"
+     }
+    },
+    "createTime": "2026-12-09T20:20:53.993611Z",
+    "updateTime": "2026-12-09T20:20:53.993611Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/q7LvHJKOK433qmJkeYlN",
+    "fields": {
+     "uid": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "day": {
+      "stringValue": "2026-12-08"
+     }
+    },
+    "createTime": "2026-12-08T21:32:07.715148Z",
+    "updateTime": "2026-12-08T21:32:07.715148Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/qW8zvuxFmU9vsL9XdEkZ",
+    "fields": {
+     "uid": {
+      "stringValue": "tEU1qu2fORRda5pUCEgEswXQ6ij2"
+     },
+     "day": {
+      "stringValue": "2026-12-10"
+     }
+    },
+    "createTime": "2026-12-10T05:10:22.091823Z",
+    "updateTime": "2026-12-10T05:10:22.091823Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/wDHyUDHyvC5N2RXkf7Gl",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-27"
+     },
+     "uid": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     }
+    },
+    "createTime": "2026-12-27T12:07:01.717504Z",
+    "updateTime": "2026-12-27T12:07:01.717504Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/yEn4DMGNGehg0m27UDBD",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-09"
+     },
+     "uid": {
+      "stringValue": "JhQHwp57sogQ0K64v3VATQwmZtj1"
+     }
+    },
+    "createTime": "2026-12-09T20:22:06.545165Z",
+    "updateTime": "2026-12-09T20:22:06.545165Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/adCounters/yL9xkRnJXU2UmfO8cWfT",
+    "fields": {
+     "day": {
+      "stringValue": "2026-12-09"
+     },
+     "uid": {
+      "stringValue": "bDXtZAjh07QjzqS4wU2w1wRY2nI2"
+     }
+    },
+    "createTime": "2026-12-09T20:22:42.700721Z",
+    "updateTime": "2026-12-09T20:22:42.700721Z"
+   }
+  ],
+  "audit": [
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/0esMHHNJC5m2VkBIVzY6",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "before": {
+      "stringValue": "{\"applicantName\":\"Pharmandi9\",\"job\":\"Operator\",\"day\":\"2026-12-08\",\"applicantUid\":\"MLlJJfXLyrdSn54SDRjvb3ywRa93\",\"co\":\"Acme Test Co\",\"cvUrl\":\"\",\"applicantEmail\":\"pharmandi9@gmail.com\",\"ts\":{\"type\":\"fir"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:35.937Z"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "target": {
+      "stringValue": "v6xCGBmfMFTFcm9F061g"
+     },
+     "action": {
+      "stringValue": "application.delete"
+     }
+    },
+    "createTime": "2026-12-10T15:39:35.973283Z",
+    "updateTime": "2026-12-10T15:39:35.973283Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/38OD8qbpsHz91ytxfnOZ",
+    "fields": {
+     "before": {
+      "stringValue": "pending"
+     },
+     "after": {
+      "stringValue": "published"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "target": {
+      "stringValue": "qW8zvuxFmU9vsL9XdEkZ"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:40:04.982Z"
+     },
+     "action": {
+      "stringValue": "ad.approve"
+     }
+    },
+    "createTime": "2026-12-10T15:40:05.004234Z",
+    "updateTime": "2026-12-10T15:40:05.004234Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/3Rwk9eDLmBjEBTIZt4v3",
+    "fields": {
+     "before": {
+      "stringValue": "pending"
+     },
+     "after": {
+      "stringValue": "published"
+     },
+     "target": {
+      "stringValue": "yEn4DMGNGehg0m27UDBD"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "action": {
+      "stringValue": "ad.approve"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T20:42:10.510Z"
+     }
+    },
+    "createTime": "2026-12-09T20:42:10.532610Z",
+    "updateTime": "2026-12-09T20:42:10.532610Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/3gxsZOpgzUuuaZoya5yZ",
+    "fields": {
+     "target": {
+      "stringValue": "nYcdx3VUXprOOczF2gNK"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     },
+     "after": {
+      "stringValue": "pending"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T20:20:53.957Z"
+     },
+     "actor": {
+      "stringValue": "JhQHwp57sogQ0K64v3VATQwmZtj1"
+     },
+     "before": {
+      "stringValue": ""
+     }
+    },
+    "createTime": "2026-12-09T20:20:53.993611Z",
+    "updateTime": "2026-12-09T20:20:53.993611Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/4K9fm9RJgq86Kp3ocCeC",
+    "fields": {
+     "action": {
+      "stringValue": "ad.delete"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "target": {
+      "stringValue": "IPSNUJ33leTMx0RgH0wD"
+     },
+     "before": {
+      "stringValue": "pending"
+     },
+     "actor": {
+      "stringValue": "jwBfx29PDfWOYQlsqOCGvO7DQiN2"
+     },
+     "at": {
+      "timestampValue": "2026-12-27T09:08:47.757Z"
+     }
+    },
+    "createTime": "2026-12-27T09:08:47.796394Z",
+    "updateTime": "2026-12-27T09:08:47.796394Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/5BWuV8bE691DX2bBzVvh",
+    "fields": {
+     "target": {
+      "stringValue": "3mctWFRT37ukLU1nQzKk"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     },
+     "after": {
+      "stringValue": "pending"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T20:23:07.366Z"
+     },
+     "actor": {
+      "stringValue": "JhQHwp57sogQ0K64v3VATQwmZtj1"
+     },
+     "before": {
+      "stringValue": ""
+     }
+    },
+    "createTime": "2026-12-09T20:23:07.388522Z",
+    "updateTime": "2026-12-09T20:23:07.388522Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/5OlmSrxS2Hj6c997IE05",
+    "fields": {
+     "at": {
+      "timestampValue": "2026-12-10T06:14:14.836Z"
+     },
+     "before": {
+      "stringValue": ""
+     },
+     "actor": {
+      "stringValue": "tEU1qu2fORRda5pUCEgEswXQ6ij2"
+     },
+     "after": {
+      "stringValue": "pending"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     },
+     "target": {
+      "stringValue": "Rb9SDSEL1fIEpLMtKufI"
+     }
+    },
+    "createTime": "2026-12-10T06:14:14.866938Z",
+    "updateTime": "2026-12-10T06:14:14.866938Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/7AynGBs9egSjrYvMRszp",
+    "fields": {
+     "target": {
+      "stringValue": "yEn4DMGNGehg0m27UDBD"
+     },
+     "action": {
+      "stringValue": "ad.delete"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:14.788Z"
+     },
+     "before": {
+      "stringValue": "published"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-10T15:39:14.800429Z",
+    "updateTime": "2026-12-10T15:39:14.800429Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/7JUO6F5EbeqUz2LLYZUD",
+    "fields": {
+     "at": {
+      "timestampValue": "2026-12-10T15:40:24.175Z"
+     },
+     "before": {
+      "stringValue": "{\"day\":\"2026-12-10\",\"dayStart\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796860800,\"nanoseconds\":0},\"requesterUid\":\"tEU1qu2fORRda5pUCEgEswXQ6ij2\",\"items\":[{\"qty\":1,\"name\":\"Post-deploy proof\"}],\"req"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "action": {
+      "stringValue": "request.delete"
+     },
+     "target": {
+      "stringValue": "mxhkzu32ye9y72oe"
+     }
+    },
+    "createTime": "2026-12-10T15:40:24.189629Z",
+    "updateTime": "2026-12-10T15:40:24.189629Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/7ftlNjp4LfIe8PAXYzu2",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "target": {
+      "stringValue": "sXOWLoaGBREb6JtMNDXI"
+     },
+     "action": {
+      "stringValue": "cv.approve"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:38:59.418Z"
+     },
+     "before": {
+      "stringValue": "pending"
+     },
+     "after": {
+      "stringValue": "approved"
+     }
+    },
+    "createTime": "2026-12-10T15:38:59.465366Z",
+    "updateTime": "2026-12-10T15:38:59.465366Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/8OomNHxaTVAPR6lqFPRT",
+    "fields": {
+     "before": {
+      "stringValue": ""
+     },
+     "after": {
+      "stringValue": "pending"
+     },
+     "target": {
+      "stringValue": "qW8zvuxFmU9vsL9XdEkZ"
+     },
+     "actor": {
+      "stringValue": "tEU1qu2fORRda5pUCEgEswXQ6ij2"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T05:10:22.067Z"
+     }
+    },
+    "createTime": "2026-12-10T05:10:22.091823Z",
+    "updateTime": "2026-12-10T05:10:22.091823Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/8keBmxRaGrxvDpiWnjz3",
+    "fields": {
+     "actor": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "before": {
+      "stringValue": "unlisted"
+     },
+     "at": {
+      "timestampValue": "2026-12-27T12:51:16.237Z"
+     },
+     "target": {
+      "stringValue": "nIXnDcGq35aS47qDsd0EnrWJPMP2"
+     },
+     "after": {
+      "stringValue": "listed"
+     },
+     "action": {
+      "stringValue": "company.list"
+     }
+    },
+    "createTime": "2026-12-27T12:51:16.251913Z",
+    "updateTime": "2026-12-27T12:51:16.251913Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/ATRr2AEViTOApwWOPYAm",
+    "fields": {
+     "at": {
+      "timestampValue": "2026-12-09T20:22:06.514Z"
+     },
+     "actor": {
+      "stringValue": "JhQHwp57sogQ0K64v3VATQwmZtj1"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     },
+     "target": {
+      "stringValue": "yEn4DMGNGehg0m27UDBD"
+     },
+     "after": {
+      "stringValue": "pending"
+     },
+     "before": {
+      "stringValue": ""
+     }
+    },
+    "createTime": "2026-12-09T20:22:06.545165Z",
+    "updateTime": "2026-12-09T20:22:06.545165Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/BHA4ctjYROeMpUMC4lzk",
+    "fields": {
+     "before": {
+      "stringValue": "{\"cvUrl\":\"\",\"dayStart\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796860800,\"nanoseconds\":0},\"job\":\"QA served page job\",\"co\":\"QA Test Pharma Co\",\"day\":\"2026-12-10\",\"applicantEmail\":\"auditqa2026x@eup"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:28.312Z"
+     },
+     "action": {
+      "stringValue": "application.delete"
+     },
+     "target": {
+      "stringValue": "mxhp2x9gig5lqk9w"
+     }
+    },
+    "createTime": "2026-12-10T15:39:28.322853Z",
+    "updateTime": "2026-12-10T15:39:28.322853Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/CwGQ25gJWiF47iJIBkHQ",
+    "fields": {
+     "action": {
+      "stringValue": "ad.delete"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "target": {
+      "stringValue": "VZfOs4pwNNZoVW5XQaMP"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T09:05:20.847Z"
+     },
+     "before": {
+      "stringValue": "pending"
+     }
+    },
+    "createTime": "2026-12-09T09:05:20.873468Z",
+    "updateTime": "2026-12-09T09:05:20.873468Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/Cwfi2c1TP1hKdbiW9x7Y",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "before": {
+      "stringValue": "pending"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T20:41:55.638Z"
+     },
+     "target": {
+      "stringValue": "9zPRZhdAQeaqLxxBHoJK"
+     },
+     "after": {
+      "stringValue": "approved"
+     },
+     "action": {
+      "stringValue": "cv.approve"
+     }
+    },
+    "createTime": "2026-12-09T20:41:55.657754Z",
+    "updateTime": "2026-12-09T20:41:55.657754Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/EzoiHNWOuwzhH46enYzy",
+    "fields": {
+     "target": {
+      "stringValue": "3mctWFRT37ukLU1nQzKk"
+     },
+     "action": {
+      "stringValue": "ad.delete"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:05.451Z"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "before": {
+      "stringValue": "published"
+     }
+    },
+    "createTime": "2026-12-10T15:39:05.495462Z",
+    "updateTime": "2026-12-10T15:39:05.495462Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/FJBgqVoclpUmEBa8w4a9",
+    "fields": {
+     "target": {
+      "stringValue": "mxhp2w0vy28pvbyi"
+     },
+     "action": {
+      "stringValue": "request.delete"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:40:19.443Z"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "before": {
+      "stringValue": "{\"requesterName\":\"QA Served Page Check\",\"requesterEmail\":\"auditqa2026x@euploading.com\",\"requesterUid\":\"tEU1qu2fORRda5pUCEgEswXQ6ij2\",\"ts\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796915478,\"nanose"
+     }
+    },
+    "createTime": "2026-12-10T15:40:19.452735Z",
+    "updateTime": "2026-12-10T15:40:19.452735Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/GgnSPapZmXiYEpJp2qVg",
+    "fields": {
+     "before": {
+      "stringValue": "recount"
+     },
+     "after": {
+      "stringValue": "{\"pharmacy\":0,\"medicine\":0,\"science\":0,\"technical\":0,\"engineering\":0,\"commerce\":0,\"other\":1}"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T08:35:00.449Z"
+     },
+     "action": {
+      "stringValue": "counter.cv_stats"
+     },
+     "target": {
+      "stringValue": "pharmacy,medicine,science,technical,engineering,commerce,other"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-09T08:35:00.464897Z",
+    "updateTime": "2026-12-09T08:35:00.464897Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/GwDHVBK9xIlWJ2uE8Aba",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:16.332Z"
+     },
+     "before": {
+      "stringValue": "published"
+     },
+     "target": {
+      "stringValue": "yL9xkRnJXU2UmfO8cWfT"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "action": {
+      "stringValue": "ad.delete"
+     }
+    },
+    "createTime": "2026-12-10T15:39:16.360480Z",
+    "updateTime": "2026-12-10T15:39:16.360480Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/H9HU7NH1dTTun3UI4Nc4",
+    "fields": {
+     "actor": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "before": {
+      "stringValue": ""
+     },
+     "target": {
+      "stringValue": "wDHyUDHyvC5N2RXkf7Gl"
+     },
+     "at": {
+      "timestampValue": "2026-12-27T12:07:01.689Z"
+     },
+     "after": {
+      "stringValue": "pending"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     }
+    },
+    "createTime": "2026-12-27T12:07:01.717504Z",
+    "updateTime": "2026-12-27T12:07:01.717504Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/IXAgjW65wW0fvTqcShFb",
+    "fields": {
+     "target": {
+      "stringValue": "pharmacy,medicine,science,technical,engineering,commerce,other"
+     },
+     "action": {
+      "stringValue": "counter.cv_stats"
+     },
+     "after": {
+      "stringValue": "{\"pharmacy\":1,\"medicine\":0,\"science\":0,\"technical\":1,\"engineering\":0,\"commerce\":0,\"other\":0}"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "before": {
+      "stringValue": "recount"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:39.360Z"
+     }
+    },
+    "createTime": "2026-12-10T15:39:39.378970Z",
+    "updateTime": "2026-12-10T15:39:39.378970Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/ImxkGZBrIWAOQpTWSZ6h",
+    "fields": {
+     "before": {
+      "stringValue": "{\"dayStart\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796860800,\"nanoseconds\":0},\"day\":\"2026-12-10\",\"items\":[{\"name\":\"Ibuprofen 400mg\",\"qty\":5}],\"requesterName\":\"QA Final Check\",\"ts\":{\"type\":\"fires"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "action": {
+      "stringValue": "request.delete"
+     },
+     "target": {
+      "stringValue": "mxhp9bhmr73btrti"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:40:17.100Z"
+     }
+    },
+    "createTime": "2026-12-10T15:40:17.118019Z",
+    "updateTime": "2026-12-10T15:40:17.118019Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/LYHhlDQa6znJ5SrkW6sH",
+    "fields": {
+     "at": {
+      "timestampValue": "2026-12-10T15:40:09.737Z"
+     },
+     "before": {
+      "stringValue": "published"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "action": {
+      "stringValue": "ad.delete"
+     },
+     "target": {
+      "stringValue": "qW8zvuxFmU9vsL9XdEkZ"
+     }
+    },
+    "createTime": "2026-12-10T15:40:09.745802Z",
+    "updateTime": "2026-12-10T15:40:09.745802Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/MI6lshykkjXENAdiemdy",
+    "fields": {
+     "before": {
+      "stringValue": "pending"
+     },
+     "after": {
+      "stringValue": "approved"
+     },
+     "action": {
+      "stringValue": "cv.approve"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T20:42:05.248Z"
+     },
+     "target": {
+      "stringValue": "FUjyQoTZutAah9BK1YzY"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-09T20:42:05.263522Z",
+    "updateTime": "2026-12-09T20:42:05.263522Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/NTyyg0DpPEyaYzHFCqw4",
+    "fields": {
+     "actor": {
+      "stringValue": "TOvjVHsbQCPVZskdMaP74JMa9yw1"
+     },
+     "action": {
+      "stringValue": "request.delete"
+     },
+     "target": {
+      "stringValue": "g4jwug5SeMXNmDLlQOO7"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T20:37:57.242Z"
+     },
+     "before": {
+      "stringValue": "{\"name\":\"QA Audit Test\",\"note\":\"Served page proof\",\"status\":\"new\",\"requesterUid\":\"tEU1qu2fORRda5pUCEgEswXQ6ij2\",\"company\":\"QA Test Pharma Co\",\"day\":\"2026-12-10\",\"planName\":\"Premium\",\"email\":\"auditqa20"
+     }
+    },
+    "createTime": "2026-12-10T20:37:57.259842Z",
+    "updateTime": "2026-12-10T20:37:57.259842Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/PH6GJPsK2eQEtlBz7ZBM",
+    "fields": {
+     "before": {
+      "stringValue": "recount"
+     },
+     "after": {
+      "stringValue": "{\"pharmacy\":1,\"medicine\":0,\"science\":0,\"technical\":1,\"engineering\":0,\"commerce\":0,\"other\":0}"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:43.590Z"
+     },
+     "action": {
+      "stringValue": "counter.cv_stats"
+     },
+     "target": {
+      "stringValue": "pharmacy,medicine,science,technical,engineering,commerce,other"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-10T15:39:43.613594Z",
+    "updateTime": "2026-12-10T15:39:43.613594Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/RpltKEqoMizKlI63QSpo",
+    "fields": {
+     "target": {
+      "stringValue": "pharmacy,medicine,science,technical,engineering,commerce,other"
+     },
+     "action": {
+      "stringValue": "counter.cv_stats"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:42.249Z"
+     },
+     "after": {
+      "stringValue": "{\"pharmacy\":1,\"medicine\":0,\"science\":0,\"technical\":1,\"engineering\":0,\"commerce\":0,\"other\":0}"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "before": {
+      "stringValue": "recount"
+     }
+    },
+    "createTime": "2026-12-10T15:39:42.258867Z",
+    "updateTime": "2026-12-10T15:39:42.258867Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/SFVQf5azTiZmV8rgZJrA",
+    "fields": {
+     "before": {
+      "stringValue": "pending"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:38.344Z"
+     },
+     "after": {
+      "stringValue": "approved"
+     },
+     "target": {
+      "stringValue": "LFffExfyFlKtgxRRH8Un"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "action": {
+      "stringValue": "cv.approve"
+     }
+    },
+    "createTime": "2026-12-10T15:39:38.355008Z",
+    "updateTime": "2026-12-10T15:39:38.355008Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/SJ23V5nuOSu08H7wYAnl",
+    "fields": {
+     "target": {
+      "stringValue": "mxhkwptt8w2g27xu"
+     },
+     "action": {
+      "stringValue": "application.delete"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "before": {
+      "stringValue": "{\"cv\":\"\",\"applicantEmail\":\"auditqa2026x@euploading.com\",\"day\":\"2026-12-10\",\"ts\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796908471,\"nanoseconds\":713000000},\"applicantUid\":\"tEU1qu2fORRda5pUCEgEswXQ"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:33.551Z"
+     }
+    },
+    "createTime": "2026-12-10T15:39:33.562593Z",
+    "updateTime": "2026-12-10T15:39:33.562593Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/TWdHUDzvOEoLB8P3KtZw",
+    "fields": {
+     "before": {
+      "stringValue": "pending"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "after": {
+      "stringValue": "published"
+     },
+     "action": {
+      "stringValue": "ad.approve"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T20:42:11.592Z"
+     },
+     "target": {
+      "stringValue": "yL9xkRnJXU2UmfO8cWfT"
+     }
+    },
+    "createTime": "2026-12-09T20:42:11.613466Z",
+    "updateTime": "2026-12-09T20:42:11.613466Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/UgdUPgYPgBjWKEsyr5YZ",
+    "fields": {
+     "target": {
+      "stringValue": "DXmEuYhGu6NRjZTfkkYF"
+     },
+     "action": {
+      "stringValue": "ad.delete"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "actor": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "before": {
+      "stringValue": "pending"
+     },
+     "at": {
+      "timestampValue": "2026-12-27T12:09:13.568Z"
+     }
+    },
+    "createTime": "2026-12-27T12:09:13.584981Z",
+    "updateTime": "2026-12-27T12:09:13.584981Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/VNAA9if1m3tKVgPUHDQM",
+    "fields": {
+     "action": {
+      "stringValue": "cv.approve"
+     },
+     "after": {
+      "stringValue": "approved"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:43.179Z"
+     },
+     "target": {
+      "stringValue": "O2Xr3KLKctMFw5WuaF2k"
+     },
+     "before": {
+      "stringValue": "pending"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-10T15:39:43.188804Z",
+    "updateTime": "2026-12-10T15:39:43.188804Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/WLaGyfFMk7wGCgko7uAG",
+    "fields": {
+     "before": {
+      "stringValue": "{\"plan\":\"basic\",\"company\":\"QA audit co\",\"status\":\"new\",\"day\":\"2026-12-10\",\"planName\":\"Basic\",\"phone\":\"0000000000\",\"ts\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796908780,\"nanoseconds\":885000000},\""
+     },
+     "at": {
+      "timestampValue": "2026-12-10T20:37:32.555Z"
+     },
+     "actor": {
+      "stringValue": "TOvjVHsbQCPVZskdMaP74JMa9yw1"
+     },
+     "after": {
+      "stringValue": "approved: basic"
+     },
+     "action": {
+      "stringValue": "request.delete"
+     },
+     "target": {
+      "stringValue": "OnLR6nJKhp70JJUkobCh"
+     }
+    },
+    "createTime": "2026-12-10T20:37:32.598316Z",
+    "updateTime": "2026-12-10T20:37:32.598316Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/XLBfSfv48y1S1BKiErMk",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:11.920Z"
+     },
+     "before": {
+      "stringValue": "published"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "target": {
+      "stringValue": "nYcdx3VUXprOOczF2gNK"
+     },
+     "action": {
+      "stringValue": "ad.delete"
+     }
+    },
+    "createTime": "2026-12-10T15:39:11.937579Z",
+    "updateTime": "2026-12-10T15:39:11.937579Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/cL3uVDXfBH8HGJe6O9px",
+    "fields": {
+     "action": {
+      "stringValue": "ad.delete"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "target": {
+      "stringValue": "Rb9SDSEL1fIEpLMtKufI"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "before": {
+      "stringValue": "published"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:40:07.995Z"
+     }
+    },
+    "createTime": "2026-12-10T15:40:08.004389Z",
+    "updateTime": "2026-12-10T15:40:08.004389Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/d9qZg0A8Z1wRhTB9cxgf",
+    "fields": {
+     "at": {
+      "timestampValue": "2026-12-10T15:39:41.130Z"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "target": {
+      "stringValue": "mowMAuhRf4oWFf44WyZ4"
+     },
+     "action": {
+      "stringValue": "cv.approve"
+     },
+     "before": {
+      "stringValue": "pending"
+     },
+     "after": {
+      "stringValue": "approved"
+     }
+    },
+    "createTime": "2026-12-10T15:39:41.141093Z",
+    "updateTime": "2026-12-10T15:39:41.141093Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/f9BSz1ALJecit2UoLpWv",
+    "fields": {
+     "at": {
+      "timestampValue": "2026-12-27T12:08:53.859Z"
+     },
+     "before": {
+      "stringValue": ""
+     },
+     "after": {
+      "stringValue": "pending"
+     },
+     "target": {
+      "stringValue": "DXmEuYhGu6NRjZTfkkYF"
+     },
+     "actor": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     }
+    },
+    "createTime": "2026-12-27T12:08:53.890311Z",
+    "updateTime": "2026-12-27T12:08:53.890311Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/g9IO20dogwBhUgWkZP8w",
+    "fields": {
+     "target": {
+      "stringValue": "wDHyUDHyvC5N2RXkf7Gl"
+     },
+     "action": {
+      "stringValue": "ad.delete"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "at": {
+      "timestampValue": "2026-12-27T12:08:13.874Z"
+     },
+     "actor": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "before": {
+      "stringValue": "published"
+     }
+    },
+    "createTime": "2026-12-27T12:08:13.895869Z",
+    "updateTime": "2026-12-27T12:08:13.895869Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/gMnUDFzqvUNM8gJO4gfC",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T20:42:13.973Z"
+     },
+     "target": {
+      "stringValue": "nYcdx3VUXprOOczF2gNK"
+     },
+     "action": {
+      "stringValue": "ad.approve"
+     },
+     "after": {
+      "stringValue": "published"
+     },
+     "before": {
+      "stringValue": "pending"
+     }
+    },
+    "createTime": "2026-12-09T20:42:13.993019Z",
+    "updateTime": "2026-12-09T20:42:13.993019Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/heE8lCcEC9RrSSBNBkbS",
+    "fields": {
+     "before": {
+      "stringValue": "{\"applicantEmail\":\"qa.audit@example.com\",\"dayStart\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796860800,\"nanoseconds\":0},\"co\":\"QA audit co\",\"applicantName\":\"QA audit candidate\",\"applicantUid\":\"tEU1"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "action": {
+      "stringValue": "application.delete"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:31.431Z"
+     },
+     "target": {
+      "stringValue": "mxhl1wmhku9f5n6p"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-10T15:39:31.443694Z",
+    "updateTime": "2026-12-10T15:39:31.443694Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/jTuqwwhB70HJsGai38p0",
+    "fields": {
+     "before": {
+      "stringValue": "{\"requesterUid\":\"tEU1qu2fORRda5pUCEgEswXQ6ij2\",\"day\":\"2026-12-10\",\"requesterName\":\"QA audit\",\"dayStart\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796860800,\"nanoseconds\":0},\"items\":[\"paracetamol 50"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "action": {
+      "stringValue": "request.delete"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:40:22.050Z"
+     },
+     "target": {
+      "stringValue": "mxhl1unvniiyvqkx"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-10T15:40:22.059392Z",
+    "updateTime": "2026-12-10T15:40:22.059392Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/jXQAkKbg0o1PxqqtXhpv",
+    "fields": {
+     "after": {
+      "stringValue": "pending"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     },
+     "target": {
+      "stringValue": "IPSNUJ33leTMx0RgH0wD"
+     },
+     "before": {
+      "stringValue": ""
+     },
+     "actor": {
+      "stringValue": "jwBfx29PDfWOYQlsqOCGvO7DQiN2"
+     },
+     "at": {
+      "timestampValue": "2026-12-27T09:08:35.362Z"
+     }
+    },
+    "createTime": "2026-12-27T09:08:35.416115Z",
+    "updateTime": "2026-12-27T09:08:35.416115Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/l0pvpVHPdXcqQ0QNuDlr",
+    "fields": {
+     "action": {
+      "stringValue": "request.delete"
+     },
+     "target": {
+      "stringValue": "mxhksbh4vvaah0yx"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "before": {
+      "stringValue": "{\"requesterName\":\"QA Audit Test\",\"ts\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796908266,\"nanoseconds\":941000000},\"requesterEmail\":\"auditqa2026x@euploading.com\",\"requesterUid\":\"tEU1qu2fORRda5pUCEg"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:40:26.116Z"
+     }
+    },
+    "createTime": "2026-12-10T15:40:26.156819Z",
+    "updateTime": "2026-12-10T15:40:26.156819Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/lMCIzdVYFkBUjAYsECOX",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "target": {
+      "stringValue": "Rb9SDSEL1fIEpLMtKufI"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:40:03.297Z"
+     },
+     "action": {
+      "stringValue": "ad.approve"
+     },
+     "before": {
+      "stringValue": "pending"
+     },
+     "after": {
+      "stringValue": "published"
+     }
+    },
+    "createTime": "2026-12-10T15:40:03.315077Z",
+    "updateTime": "2026-12-10T15:40:03.315077Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/mMTAp7eggrJDaapPgpTm",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "target": {
+      "stringValue": "mxhp9d0rwopi9ti7"
+     },
+     "action": {
+      "stringValue": "application.delete"
+     },
+     "at": {
+      "timestampValue": "2026-12-10T15:39:26.218Z"
+     },
+     "before": {
+      "stringValue": "{\"applicantUid\":\"tEU1qu2fORRda5pUCEgEswXQ6ij2\",\"cv\":\"\",\"dayStart\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":1796860800,\"nanoseconds\":0},\"cvUrl\":\"\",\"ts\":{\"type\":\"firestore/timestamp/1.0\",\"seconds\":17"
+     },
+     "after": {
+      "stringValue": "deleted"
+     }
+    },
+    "createTime": "2026-12-10T15:39:26.229802Z",
+    "updateTime": "2026-12-10T15:39:26.229802Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/pqOGjPfCbfkv7HbDIvWW",
+    "fields": {
+     "at": {
+      "timestampValue": "2026-12-09T20:22:42.671Z"
+     },
+     "actor": {
+      "stringValue": "bDXtZAjh07QjzqS4wU2w1wRY2nI2"
+     },
+     "before": {
+      "stringValue": ""
+     },
+     "target": {
+      "stringValue": "yL9xkRnJXU2UmfO8cWfT"
+     },
+     "after": {
+      "stringValue": "pending"
+     },
+     "action": {
+      "stringValue": "ad.create"
+     }
+    },
+    "createTime": "2026-12-09T20:22:42.700721Z",
+    "updateTime": "2026-12-09T20:22:42.700721Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/r16s8SkuqrD9viazB551",
+    "fields": {
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     },
+     "action": {
+      "stringValue": "ad.approve"
+     },
+     "target": {
+      "stringValue": "3mctWFRT37ukLU1nQzKk"
+     },
+     "after": {
+      "stringValue": "published"
+     },
+     "before": {
+      "stringValue": "pending"
+     },
+     "at": {
+      "timestampValue": "2026-12-09T20:42:10.241Z"
+     }
+    },
+    "createTime": "2026-12-09T20:42:10.269708Z",
+    "updateTime": "2026-12-09T20:42:10.269708Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/xAZSxSWwNA3ECLxA8KMb",
+    "fields": {
+     "at": {
+      "timestampValue": "2026-12-10T15:38:59.895Z"
+     },
+     "before": {
+      "stringValue": "recount"
+     },
+     "after": {
+      "stringValue": "{\"pharmacy\":1,\"medicine\":0,\"science\":0,\"technical\":1,\"engineering\":0,\"commerce\":0,\"other\":0}"
+     },
+     "action": {
+      "stringValue": "counter.cv_stats"
+     },
+     "target": {
+      "stringValue": "pharmacy,medicine,science,technical,engineering,commerce,other"
+     },
+     "actor": {
+      "stringValue": "MLlJJfXLyrdSn54SDRjvb3ywRa93"
+     }
+    },
+    "createTime": "2026-12-10T15:38:59.931317Z",
+    "updateTime": "2026-12-10T15:38:59.931317Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/xHNzjvMR8xfLRfUXcEW1",
+    "fields": {
+     "target": {
+      "stringValue": "aJqwTPfjra57tf3gW9LA"
+     },
+     "action": {
+      "stringValue": "cv.delete"
+     },
+     "after": {
+      "stringValue": "deleted"
+     },
+     "actor": {
+      "stringValue": "jwBfx29PDfWOYQlsqOCGvO7DQiN2"
+     },
+     "before": {
+      "stringValue": "pending · pharmacy · audit test record, created and removed 27 Dec 2026"
+     },
+     "at": {
+      "timestampValue": "2026-12-27T09:07:29.934Z"
+     }
+    },
+    "createTime": "2026-12-27T09:07:29.957246Z",
+    "updateTime": "2026-12-27T09:07:29.957246Z"
+   },
+   {
+    "name": "projects/pharmandi/databases/(default)/documents/audit/zpoNonzjbgrMllvqWrcZ",
+    "fields": {
+     "before": {
+      "stringValue": "pending"
+     },
+     "actor": {
+      "stringValue": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1"
+     },
+     "after": {
+      "stringValue": "published"
+     },
+     "action": {
+      "stringValue": "ad.approve"
+     },
+     "at": {
+      "timestampValue": "2026-12-27T12:07:45.521Z"
+     },
+     "target": {
+      "stringValue": "wDHyUDHyvC5N2RXkf7Gl"
+     }
+    },
+    "createTime": "2026-12-27T12:07:45.535440Z",
+    "updateTime": "2026-12-27T12:07:45.535440Z"
+   }
+  ]
+ },
+ "auth_users": [
+  {
+   "localId": "8x3bDQg8xGeqW9h6mWwyqsMzh6l1",
+   "email": "pharmandi9+mahmoud2626@gmail.com",
+   "displayName": "mahmoud2626",
+   "passwordHash": "UkVEQUNURUQ=",
+   "emailVerified": true,
+   "passwordUpdatedAt": 1798372973480,
+   "providerUserInfo": [
+    {
+     "providerId": "password",
+     "displayName": "mahmoud2626",
+     "federatedId": "pharmandi9+mahmoud2626@gmail.com",
+     "email": "pharmandi9+mahmoud2626@gmail.com",
+     "rawId": "pharmandi9+mahmoud2626@gmail.com"
+    }
+   ],
+   "validSince": "1798372973",
+   "lastLoginAt": "1798388067670",
+   "createdAt": "1798372973480",
+   "lastRefreshAt": "2026-12-27T16:14:27.670Z"
+  },
+  {
+   "localId": "JWXsL2xRkaN7aTJdqDYQcywGoRz2",
+   "email": "test@pharmandi.com",
+   "displayName": "محمود مسرجة",
+   "passwordHash": "UkVEQUNURUQ=",
+   "emailVerified": true,
+   "passwordUpdatedAt": 1798315489923,
+   "providerUserInfo": [
+    {
+     "providerId": "password",
+     "displayName": "محمود مسرجة",
+     "federatedId": "test@pharmandi.com",
+     "email": "test@pharmandi.com",
+     "rawId": "test@pharmandi.com"
+    }
+   ],
+   "validSince": "1798315489",
+   "lastLoginAt": "1798322203891",
+   "createdAt": "1798315489923",
+   "emailLinkSignin": true,
+   "lastRefreshAt": "2026-12-27T04:44:17.882952Z"
+  },
+  {
+   "localId": "JhQHwp57sogQ0K64v3VATQwmZtj1",
+   "email": "mahmoudmesrega2026@gmail.com",
+   "displayName": "mahmoud mesrega2026",
+   "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocJzuW-US3ULfgJ-eG5-awfBGgq46fVWby9bzMJ4bqpRRyoGNg=s96-c",
+   "emailVerified": true,
+   "providerUserInfo": [
+    {
+     "providerId": "google.com",
+     "displayName": "mahmoud mesrega2026",
+     "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocJzuW-US3ULfgJ-eG5-awfBGgq46fVWby9bzMJ4bqpRRyoGNg=s96-c",
+     "federatedId": "100282853229442725213",
+     "email": "mahmoudmesrega2026@gmail.com",
+     "rawId": "100282853229442725213"
+    }
+   ],
+   "validSince": "1796846238",
+   "lastLoginAt": "1798347686532",
+   "createdAt": "1796846238256",
+   "lastRefreshAt": "2026-12-27T08:53:16.628639Z"
+  },
+  {
+   "localId": "MLlJJfXLyrdSn54SDRjvb3ywRa93",
+   "email": "pharmandi9@gmail.com",
+   "displayName": "Pharmandi9",
+   "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocJImxfywUu-AAfTTnkaz8PSCp0Vzt2AgVp9K2gcAiTfrovwWg=s96-c",
+   "emailVerified": true,
+   "providerUserInfo": [
+    {
+     "providerId": "google.com",
+     "displayName": "Pharmandi9",
+     "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocIsJg-dUYunwExKeyuElzrOYqp4-PxwZGKFXhu4anBkp8OmN_s=s96-c",
+     "federatedId": "108352879856083915934",
+     "email": "pharmandi9@gmail.com",
+     "rawId": "108352879856083915934"
+    }
+   ],
+   "validSince": "1796662477",
+   "lastLoginAt": "1798352920005",
+   "createdAt": "1795974652710",
+   "lastRefreshAt": "2026-12-27T20:39:54.704654Z"
+  },
+  {
+   "localId": "RYQnbPYazuTTcsMYCWvSklnHCH12",
+   "email": "pharmandi9+qa.user2@gmail.com",
+   "displayName": "QA User Two",
+   "passwordHash": "UkVEQUNURUQ=",
+   "emailVerified": true,
+   "passwordUpdatedAt": 1798373177720,
+   "providerUserInfo": [
+    {
+     "providerId": "password",
+     "displayName": "QA User Two",
+     "federatedId": "pharmandi9+qa.user2@gmail.com",
+     "email": "pharmandi9+qa.user2@gmail.com",
+     "rawId": "pharmandi9+qa.user2@gmail.com"
+    }
+   ],
+   "validSince": "1798373177",
+   "lastLoginAt": "1798400032295",
+   "createdAt": "1798373177720",
+   "lastRefreshAt": "2026-12-27T19:33:52.295Z"
+  },
+  {
+   "localId": "bDXtZAjh07QjzqS4wU2w1wRY2nI2",
+   "email": "nassarsara532@gmail.com",
+   "displayName": "Sara Nassar",
+   "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocJDZoyMvWCOijSYT60YIq_m9JQADtCmV8-2Y7RDnnQ7LEEoXkc=s96-c",
+   "emailVerified": true,
+   "providerUserInfo": [
+    {
+     "providerId": "google.com",
+     "displayName": "Sara Nassar",
+     "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocJDZoyMvWCOijSYT60YIq_m9JQADtCmV8-2Y7RDnnQ7LEEoXkc=s96-c",
+     "federatedId": "115299206000337117468",
+     "email": "nassarsara532@gmail.com",
+     "rawId": "115299206000337117468"
+    }
+   ],
+   "validSince": "1796238189",
+   "lastLoginAt": "1796238189466",
+   "createdAt": "1796238189466",
+   "lastRefreshAt": "2026-12-09T20:07:17.072281Z"
+  },
+  {
+   "localId": "eEkCktj04MWbLD7TDfdViq1xBb43",
+   "email": "rehabead66@gmail.com",
+   "displayName": "Rehab Ead",
+   "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocLtE_C1lYW1KWLQfrsxAEWoP1xAYXe8kSjdgeGay8MIjACp2A=s96-c",
+   "emailVerified": true,
+   "providerUserInfo": [
+    {
+     "providerId": "google.com",
+     "displayName": "Rehab Ead",
+     "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocLtE_C1lYW1KWLQfrsxAEWoP1xAYXe8kSjdgeGay8MIjACp2A=s96-c",
+     "federatedId": "107213852869524302418",
+     "email": "rehabead66@gmail.com",
+     "rawId": "107213852869524302418"
+    }
+   ],
+   "validSince": "1796201322",
+   "lastLoginAt": "1796201322549",
+   "createdAt": "1796201322549",
+   "lastRefreshAt": "2026-12-02T08:48:42.549Z"
+  },
+  {
+   "localId": "jwBfx29PDfWOYQlsqOCGvO7DQiN2",
+   "email": "pharmandi9+cvtest20261212@gmail.com",
+   "displayName": "CV Access Test",
+   "passwordHash": "UkVEQUNURUQ=",
+   "emailVerified": true,
+   "passwordUpdatedAt": 1797094314060,
+   "providerUserInfo": [
+    {
+     "providerId": "password",
+     "displayName": "CV Access Test",
+     "federatedId": "pharmandi9+cvtest20261212@gmail.com",
+     "email": "pharmandi9+cvtest20261212@gmail.com",
+     "rawId": "pharmandi9+cvtest20261212@gmail.com"
+    }
+   ],
+   "validSince": "1797094314",
+   "lastLoginAt": "1797094518253",
+   "createdAt": "1797094314060",
+   "lastRefreshAt": "2026-12-27T08:56:32.750088Z"
+  },
+  {
+   "localId": "nIXnDcGq35aS47qDsd0EnrWJPMP2",
+   "email": "pharmandi9+qa.company@gmail.com",
+   "displayName": "QA Company Account",
+   "passwordHash": "UkVEQUNURUQ=",
+   "emailVerified": true,
+   "passwordUpdatedAt": 1798373250550,
+   "providerUserInfo": [
+    {
+     "providerId": "password",
+     "displayName": "QA Company Account",
+     "federatedId": "pharmandi9+qa.company@gmail.com",
+     "email": "pharmandi9+qa.company@gmail.com",
+     "rawId": "pharmandi9+qa.company@gmail.com"
+    }
+   ],
+   "validSince": "1798373250",
+   "lastLoginAt": "1798380750959",
+   "createdAt": "1798373250550",
+   "lastRefreshAt": "2026-12-27T14:12:30.959Z"
+  },
+  {
+   "localId": "ordpk0IwlOSR5k8HnsTHSP32lks2",
+   "email": "mahmoudmesreaga@gmail.com",
+   "displayName": "mahmoud mesreaga",
+   "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocLCatDxg0-ePFJSf3p9Ru7eHgVJ7dzMWeSLrYSelW6VGeu_6bo=s96-c",
+   "emailVerified": true,
+   "providerUserInfo": [
+    {
+     "providerId": "google.com",
+     "displayName": "mahmoud mesreaga",
+     "photoUrl": "https://lh3.googleusercontent.com/a/ACg8ocLCatDxg0-ePFJSf3p9Ru7eHgVJ7dzMWeSLrYSelW6VGeu_6bo=s96-c",
+     "federatedId": "104501451907867994911",
+     "email": "mahmoudmesreaga@gmail.com",
+     "rawId": "104501451907867994911"
+    }
+   ],
+   "validSince": "1796978386",
+   "lastLoginAt": "1796978386184",
+   "createdAt": "1796978386183",
+   "lastRefreshAt": "2026-12-12T09:40:58.595912Z"
+  },
+  {
+   "localId": "sQUMv1gK1dhocmMavCl8tR3Tn9O2",
+   "email": "hassanmesregaaa@gmail.com",
+   "displayName": "Hassan",
+   "passwordHash": "UkVEQUNURUQ=",
+   "emailVerified": false,
+   "passwordUpdatedAt": 1797069249757,
+   "providerUserInfo": [
+    {
+     "providerId": "password",
+     "displayName": "Hassan",
+     "federatedId": "hassanmesregaaa@gmail.com",
+     "email": "hassanmesregaaa@gmail.com",
+     "rawId": "hassanmesregaaa@gmail.com"
+    }
+   ],
+   "validSince": "1797069249",
+   "lastLoginAt": "1797069249757",
+   "createdAt": "1797069249757",
+   "lastRefreshAt": "2026-12-27T05:30:21.266341Z"
+  }
+ ]
+}

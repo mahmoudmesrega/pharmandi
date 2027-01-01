@@ -35,7 +35,16 @@ await seed('accounts/ANY', { plan: 'basic', verified: true, suspended: false, co
 const day = new Date().toISOString().slice(0, 10);
 const statsDoc = d => ({ day: d, views: 1, visits: 1 });
 // the counter row carries a map of pages, and okShape reads its keys, so the fixture has one
-const raw = (d, dd) => ({ day: { stringValue: dd === undefined ? d : dd }, views: { integerValue: '1' }, visits: { integerValue: '1' }, pages: { mapValue: { fields: {} } } });
+/* the row carries its own window: the rules prove dayStart is a UTC midnight and that the id
+   agrees with it, so a row without dayStart is refused whatever day it names */
+const raw = (d, dd) => {
+  const name = dd === undefined ? d : dd, ms = Date.parse(name + 'T00:00:00Z');
+  const row = { day: { stringValue: name },
+    views: { integerValue: '1' }, visits: { integerValue: '1' }, pages: { mapValue: { fields: {} } } };
+  // a row that names no date still has to reach the rules without a dayStart, so the shape check is what refuses it
+  if (!Number.isNaN(ms)) row.dayStart = { timestampValue: new Date(ms).toISOString() };
+  return row;
+};
 async function putRaw(path, fields, uid) { const r = await fetch(`${BASE}/${path}`, { method: 'PATCH', headers: H(token(uid)), body: JSON.stringify({ fields }) }); return r.status; }
 
 const rows = [];
@@ -45,8 +54,8 @@ rec('a signed-in company writes today\'s visit counter', await putRaw('stats/' +
 rec('a signed-in company invents a day in the past', await putRaw('stats/2026-01-01', raw('2026-01-01'), 'ANY'), 'DENY');
 rec('a signed-in company invents a day in the future', await putRaw('stats/2027-01-01', raw('2027-01-01'), 'ANY'), 'DENY');
 rec('a signed-in company reads the counter', await get('stats/' + day, 'ANY'), 'DENY');
-rec('the admin writes a well-formed counter row', await putRaw('stats/2026-12-05', raw('2026-12-05'), 'ADM'), 'ALLOW');
-rec('the admin reads it', await get('stats/2026-12-05', 'ADM'), 'ALLOW');
+rec('the admin writes a well-formed counter row', await putRaw('stats/' + day, raw(day), 'ADM'), 'ALLOW');
+rec('the admin reads it', await get('stats/' + day, 'ADM'), 'ALLOW');
 rec('the admin writes a row whose id is not a date', await putRaw('stats/not-a-day', raw('not-a-day'), 'ADM'), 'DENY');
 rec('the admin writes a row whose day disagrees with its id', await putRaw('stats/2026-02-02', raw('2026-02-02', '2026-02-03'), 'ADM'), 'DENY');
 rec('a signed-in company deletes a counter row', await fetch(`${BASE}/stats/${day}`, { method: 'DELETE', headers: H(token('ANY')) }).then(r => r.status), 'DENY');
