@@ -2115,9 +2115,7 @@ html[lang="ar"] .hp-root .hp-sub{line-height:1.8}
 
 /* search row */
 .hp-root .hp-searchrow{margin:32px auto 0;max-width:860px;background:#fff;border-radius:14px;padding:6px;display:flex;gap:6px;box-shadow:0 20px 50px rgba(5,15,45,.4)}
-.hp-root .hp-sel{background:#f2f3fb;border-radius:10px;display:flex;align-items:center;white-space:nowrap}
-.hp-root .hp-sel select{border:0;background:transparent;font:inherit;font-weight:700;color:#212263;padding:14px 16px;cursor:pointer;outline-offset:2px}
-.hp-root .hp-inp{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:14px 12px;color:#0a1e3c;background:transparent}
+.hp-root .hp-inp{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:14px 12px 14px 18px;color:#0a1e3c;background:transparent}
 .hp-root .hp-sbtn{background:#2c3190;color:#fff;border:0;border-radius:10px;padding:14px 34px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
 .hp-root .hp-sbtn:hover{background:#212263}
 
@@ -2171,7 +2169,6 @@ html[lang="ar"] .hp-root .hp-sub{line-height:1.8}
   .hp-root .hp-hero h1{font-size:32px;letter-spacing:-1px}
   .hp-root .hp-sub{font-size:16px}
   .hp-root .hp-searchrow{flex-wrap:wrap}
-  .hp-root .hp-sel{width:100%;justify-content:center}
   .hp-root .hp-inp{flex:1 1 40%}
   .hp-root .hp-sbtn{flex:1 1 100%}
   .hp-root .hp-strip-in{grid-template-columns:repeat(4,1fr);gap:22px 4px}
@@ -2565,7 +2562,6 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
     <h1><span class="t-ar">كل ما تحتاجه صناعة الدواء، في مكان واحد.</span><span class="t-en">Everything the pharma industry needs, in one place.</span></h1>
     <div class="hp-sub"><span class="t-ar">ماكينات إنتاج جديدة ومستعملة، أجهزة معامل، قطع غيار، مواد فعالة، شركات ووظائف، مع مصدر معلن لكل إدراج، والسعر بالدولار عندما ينشره البائع.</span><span class="t-en">New and used production machines, lab equipment, spare parts, APIs, companies and jobs, each with its source named, and a price in USD only where a seller publishes one.</span></div>
     <form class="hp-searchrow" id="hp-search" role="search">
-      <div class="hp-sel"><select id="hp-sec" aria-label="Section"><option value="marketplace" data-ar="السوق" data-en="Marketplace">Marketplace</option><option value="production" data-ar="الإنتاج" data-en="Production">Production</option><option value="quality" data-ar="الجودة" data-en="Quality">Quality</option><option value="supplies" data-ar="المستلزمات" data-en="Supplies">Supplies</option><option value="companies" data-ar="الشركات" data-en="Companies">Companies</option><option value="jobs" data-ar="الوظائف" data-en="Jobs">Jobs</option><option value="apis" data-ar="المواد الفعالة" data-en="APIs">APIs</option><option value="cvs" data-ar="السير الذاتية" data-en="CVs">CVs</option></select></div>
       <input class="hp-inp" id="hp-q" type="search" autocomplete="off" data-i18n-ph="search_ph" placeholder="Search equipment, brands, machines…" />
       <button class="hp-sbtn" id="hp-go" type="submit"><span class="t-ar">ابحث</span><span class="t-en">Search</span></button>
     </form>
