@@ -1623,6 +1623,7 @@ nav.main a{white-space:nowrap}
   .hp-r-more{display:block;flex:0 0 auto;padding:9px 14px;border-top:1px solid #eef1f8;background:#fff;color:#2c3190;font-weight:600;text-decoration:none}
   .hp-r-more:hover{background:#f6f8fd}
   .hp-r-empty{padding:14px;color:#6b7280}
+  .hp-r-note{padding:12px 14px;color:#8a4b00;background:#fff8ec;border-bottom:1px solid #f5e3c4;font-size:13px}
 </style>
 <style>
   #ad-view-dlg{max-width:min(720px,94vw);width:min(720px,94vw);max-height:calc(100dvh - 16px)}
@@ -13253,11 +13254,17 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
       var hpIndex=null, hpTimer=null;
       var hpEsc=function(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
       var hpNorm=function(v){ return String(v==null?'':v).toLowerCase().replace(/[&.]/g,' ').replace(/\s+/g,' ').trim(); };
+      /* 1 Jan 2027: a failed or empty index used to look exactly like "nothing matches", which is a lie a
+         visitor cannot tell from a real answer. The box now says it cannot search, and says so in both
+         languages, instead of pretending the word matched nothing. */
+      var hpFail=false;
       var hpLoad=function(){
         if(hpIndex) return Promise.resolve(hpIndex);
-        return fetch('/data/companies-index.json').then(function(r){ return r.ok?r.json():[]; })
-          .then(function(d){ hpIndex=Array.isArray(d)?d:[]; return hpIndex; })
-          .catch(function(){ hpIndex=[]; return hpIndex; });
+        hpFail=false;
+        return fetch('/data/companies-index.json')
+          .then(function(r){ if(!r.ok) throw new Error('index '+r.status); return r.json(); })
+          .then(function(d){ if(!Array.isArray(d)) throw new Error('index shape'); hpIndex=d; return hpIndex; })
+          .catch(function(){ hpFail=true; hpIndex=null; return []; });
       };
       var hpRun=function(){
         var q=document.getElementById('hp-q');
@@ -13288,10 +13295,15 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
             return '<span class="hp-r-s"><span class="t-en">'+hpEsc(en.join(' · '))+'</span>'+
                    '<span class="t-ar">'+hpEsc(ar.join(' · '))+'</span></span>';
           };
-          if(!co.length && !ap.length){
+          var hpDown='<div class="hp-r-note"><span class="t-ar">البحث غير متاح الآن. أعد تحميل الصفحة ثم حاول مرة أخرى.</span>'+
+                     '<span class="t-en">Search is unavailable right now. Reload the page and try again.</span></div>';
+          if(hpFail && !co.length && !ap.length){
+            body=hpDown;
+          } else if(!co.length && !ap.length){
             body='<div class="hp-r-empty"><span class="t-ar">لا نتائج مطابقة لـ «'+hpEsc(raw)+'».</span>'+
                  '<span class="t-en">Nothing matches "'+hpEsc(raw)+'".</span></div>';
           } else {
+            if(hpFail) body+=hpDown;
             if(showCo.length){
               body+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">شركات</span><span class="t-en">Companies</span></div>';
               showCo.forEach(function(x){
