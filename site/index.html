@@ -499,10 +499,6 @@ nav.main a{white-space:nowrap}
   .owner-drawer.open{transform:none}
   html,body{overflow-x:clip}
   .owner-page .owner-wrap{max-width:1240px;margin:0 auto;padding:24px 16px 60px}
-  /* 1 Jan 2027: the panel is a popover, so it renders in the top layer and no ancestor's overflow,
-     transform, filter or stacking context can clip it or paint over it. The positioning stays the
-     page's own - the browser's default popover box is neutralised here so nothing moves. */
-  [popover].bell-menu{inset:auto;margin:0;padding:0}
   .bell-menu{position:fixed;z-index:300;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(33,34,99,.28);display:none;overflow:hidden;max-height:min(70vh,520px);overflow-y:auto}
   .bell-menu.open{display:block}
   .bm-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -4393,7 +4389,7 @@ html[lang="en"] #companies .cx .t-ar{display:none}
 </footer>
 
 <!-- SIGN IN -->
-<div id="bell-menu" class="bell-menu" role="menu" popover="manual"></div>
+<div id="bell-menu" class="bell-menu" role="menu"></div>
 <aside id="user-drawer" class="owner-drawer" aria-hidden="true" inert aria-labelledby="ud-title">
   <div class="od-head"><h3 id="ud-title">—</h3><button class="x" id="ud-close" aria-label="Close" type="button" style="position:static">×</button></div>
   <div id="ud-body"></div>
@@ -10558,19 +10554,7 @@ document.addEventListener('click',function(e){
     Promise.resolve(BE.deleteRecord(b.getAttribute('data-rm-yes'),b.getAttribute('data-id'))).then(function(){ renderAdminInbox(); }).catch(function(){ box.innerHTML=box.__rmKeep||''; });
   }
 });
-/* 1 Jan 2027: the panel is a manual popover - it takes the top layer, but the page keeps deciding when
-   it closes, which is the behaviour that already worked: the bell toggles it, a click outside closes it
-   (the document handler below), and Escape now closes it too. An automatic popover would light-dismiss
-   on the bell's own press and then the click would reopen it, a race for no gain. */
-document.getElementById('bell-menu').addEventListener('toggle', function(e){
-  try{ e.target.classList.toggle('open', e.newState==='open'); }catch(_){}
-});
 document.getElementById('owner-bell').addEventListener('click', function(e){ e.stopPropagation(); toggleBellMenu(); });
-document.addEventListener('keydown', function(e){
-  if(e.key!=='Escape') return;
-  var m=document.getElementById('bell-menu');
-  if(m && m.classList.contains('open')){ e.preventDefault(); toggleBellMenu(false); }
-});
 function bellItems(){
   var out=[], seen=ownerSeenTs();
   userAds.filter(function(a){ return a.status==='pending'; }).forEach(function(a){
@@ -10630,18 +10614,6 @@ function toggleBellMenu(force){
      count refresh, the position maths - used to run BEFORE the menu was opened, so one exception in any
      of them left the click with no visible effect at all. The menu opens first now, and each of the three
      runs on its own so a failure in one cannot stop the others or the open. */
-  /* 1 Jan 2027, his report that the panel opens behind the page: every measurement said the stacking
-     order was already right in Chromium, so instead of moving z-index on a guess the panel is shown as a
-     popover. A popover is painted in the top layer whatever its ancestors do, which is the mechanism
-     that exists for exactly this failure. Browsers without it keep the old fixed positioning, so the
-     panel can never end up as nothing at all. */
-  var hpPopover=!!(m.showPopover&&m.hidePopover&&m.togglePopover);
-  if(hpPopover){
-    try{
-      if(open){ if(!m.matches(':popover-open')) m.showPopover(); }
-      else { if(m.matches(':popover-open')) m.hidePopover(); }
-    }catch(e){ try{ console.warn('bell popover', e && e.message); }catch(_){} }
-  }
   m.classList.toggle('open',open);
   if(!open) return;
   /* 1 Jan 2027, his report: he presses the bell and nothing is visible where he looked. Two causes found
@@ -13330,63 +13302,134 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
           .then(function(d){ if(!Array.isArray(d)) throw new Error('index shape'); hpIndex=d; return hpIndex; })
           .catch(function(){ hpFail=true; hpIndex=null; return []; });
       };
+      /* 1 Jan 2027, his word: «خليه كل حاجه» - the box searches everything. The page's own hero line
+         promises machines, lab equipment, spare parts, APIs, companies and jobs, so a box that answered
+         only companies and APIs contradicted it. Four groups now, all from data the page already holds:
+         companies (the fetched index), APIs (APIX, the 57 the APIs section shows), machines (CATALOG for
+         Production plus QCCAT for Quality, one heading, each row saying which), and spare parts
+         (SUPPLIES plus the part lists in PARTS). Jobs and suppliers are left out on purpose: JOBS is
+         empty in the build and suppliers live in a Firestore-backed list that has no file yet, and a
+         heading that can only ever be empty is worse than no heading. */
+      var hpMachines=null, hpParts=null;
+      var hpBuildMachines=function(){
+        if(hpMachines) return hpMachines;
+        var out=[];
+        var add=function(cat,sec){
+          Object.keys(cat||{}).forEach(function(cc){
+            (cat[cc]||[]).forEach(function(b){
+              (b.models||[]).forEach(function(m){
+                if(m&&m.name) out.push({n:String(m.name), b:String(b.name||''), sec:sec});
+              });
+            });
+          });
+        };
+        try{ add(window.CATALOG,'production'); }catch(e){}
+        try{ add(window.QCCAT,'quality'); }catch(e){}
+        hpMachines=out; return out;
+      };
+      var hpBuildParts=function(){
+        if(hpParts) return hpParts;
+        var out=[];
+        try{
+          (window.SUPPLIES||[]).forEach(function(x){
+            var n=x&&x.name&&(x.name.en||x.name.ar); if(n) out.push({n:String(n), b:(x.cat==='part'?'parts':''), sec:'supplies'});
+          });
+          Object.keys(window.PARTS||{}).forEach(function(brand){
+            var rec=PARTS[brand]||{};
+            (rec.items||[]).forEach(function(it){
+              var n=it&&it[0]; if(n) out.push({n:String(n), b:brand, sec:'supplies'});
+            });
+          });
+        }catch(e){}
+        hpParts=out; return out;
+      };
+      var hpApis=function(){ try{ return window.APIX||[]; }catch(e){ return []; } };
+      /* the one place a section filter is right: the reader picked a type by pressing see-all, so the
+         word goes into that section's own box instead of being re-typed */
+      var hpSeeAll=function(word,sec){
+        location.hash=sec;
+        setTimeout(function(){
+          var el=document.getElementById(sec); if(!el) return;
+          var inp=el.querySelector('input[type=search]')||el.querySelector('input[type=text]');
+          if(inp){ inp.value=word; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new Event('change',{bubbles:true})); }
+        },350);
+      };
       var hpRun=function(){
         var q=document.getElementById('hp-q');
         var raw=(q&&q.value)||'', term=hpNorm(raw);
         if(!hpResults) return;
         if(!term){ hpResults.hidden=true; hpResults.innerHTML=''; return; }
         hpLoad().then(function(idx){
-          var co=[], ap=[], list=(window.APIS||[]), i, r, a;
+          var groups=[], i, r, a, x;
+          var co=[];
           for(i=0;i<idx.length && co.length<60;i++){
             r=idx[i];
             if(hpNorm(r.n).indexOf(term)>=0 || hpNorm(r.s).indexOf(term)>=0) co.push(r);
           }
-          for(i=0;i<list.length && ap.length<30;i++){
-            a=list[i];
-            if(hpNorm(a.name).indexOf(term)>=0 || hpNorm(a.cas).indexOf(term)>=0) ap.push(a);
+          var ap=[];
+          var apiList=hpApis();
+          for(i=0;i<apiList.length && ap.length<40;i++){
+            a=apiList[i];
+            var an=(a.en||'')+' '+(a.ar||'')+' '+(a.id||'');
+            if(hpNorm(an).indexOf(term)>=0) ap.push(a);
           }
-          var showCo=co.slice(0,6), showAp=ap.slice(0,4), body='', more='';
-          /* the second line under a company name is what a reader uses - where it is and what it does -
-             never the slug. Same five role words the cards print, in both languages. */
-          var hpSub=function(x){
-            var en=[], ar=[];
-            if(x.ce) en.push(x.ce); if(x.ca) ar.push(x.ca);
-            if(x.r) en.push(String(x.r).charAt(0).toUpperCase()+String(x.r).slice(1));
-            if(x.ra) ar.push(x.ra);
-            if(!en.length && !ar.length) return '';
-            if(!ar.length) ar=en.slice();
-            if(!en.length) en=ar.slice();
-            return '<span class="hp-r-s"><span class="t-en">'+hpEsc(en.join(' · '))+'</span>'+
-                   '<span class="t-ar">'+hpEsc(ar.join(' · '))+'</span></span>';
-          };
+          var ma=[];
+          var mach=hpBuildMachines();
+          for(i=0;i<mach.length && ma.length<40;i++){
+            x=mach[i];
+            if(hpNorm(x.n+' '+x.b).indexOf(term)>=0) ma.push(x);
+          }
+          var pa=[];
+          var parts=hpBuildParts();
+          for(i=0;i<parts.length && pa.length<40;i++){
+            x=parts[i];
+            if(hpNorm(x.n+' '+x.b).indexOf(term)>=0) pa.push(x);
+          }
+          if(co.length) groups.push({key:'companies', en:'Companies', ar:'شركات', total:co.length, nounEn:'companies', nounAr:'شركة', rows:co.slice(0,4).map(function(c){
+            return {n:c.n, s:(c.ce||'')+(c.r?(' · '+String(c.r).charAt(0).toUpperCase()+String(c.r).slice(1)):''), href:'/co/'+encodeURIComponent(c.s)+'.html'};
+          }), sec:'companies'});
+          if(ap.length) groups.push({key:'apis', en:'APIs', ar:'مواد فعالة', nounEn:'APIs', nounAr:'مادة فعالة', total:ap.length, rows:ap.slice(0,3).map(function(c){
+            return {n:c.en||c.id, s:(c.line&&c.line.en)||'', href:'#apis', sec:'apis'};
+          }), sec:'apis'});
+          if(ma.length) groups.push({key:'machines', en:'Machines', ar:'ماكينات', nounEn:'machines', nounAr:'ماكينة', total:ma.length, rows:ma.slice(0,3).map(function(c){
+            return {n:c.n, s:c.b+' · '+(c.sec==='quality'?'Quality':'Production'), href:'#'+c.sec, sec:c.sec};
+          }), sec:'production'});
+          if(pa.length) groups.push({key:'parts', en:'Spare parts', ar:'قطع غيار', nounEn:'spare parts', nounAr:'قطعة غيار', total:pa.length, rows:pa.slice(0,3).map(function(c){
+            return {n:c.n, s:c.b||'', href:'#supplies', sec:'supplies'};
+          }), sec:'supplies'});
           var hpDown='<div class="hp-r-note"><span class="t-ar">البحث غير متاح الآن. أعد تحميل الصفحة ثم حاول مرة أخرى.</span>'+
                      '<span class="t-en">Search is unavailable right now. Reload the page and try again.</span></div>';
-          if(hpFail && !co.length && !ap.length){
+          var body='', more='';
+          if(hpFail && !co.length && !groups.length){
             body=hpDown;
-          } else if(!co.length && !ap.length){
+          } else if(!groups.length){
             body='<div class="hp-r-empty"><span class="t-ar">لا نتائج مطابقة لـ «'+hpEsc(raw)+'».</span>'+
                  '<span class="t-en">Nothing matches "'+hpEsc(raw)+'".</span></div>';
           } else {
             if(hpFail) body+=hpDown;
-            if(showCo.length){
-              body+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">شركات</span><span class="t-en">Companies</span></div>';
-              showCo.forEach(function(x){
-                body+='<a class="hp-r-row" href="/co/'+encodeURIComponent(x.s)+'.html"><span class="hp-r-n">'+hpEsc(x.n)+'</span>'+hpSub(x)+'</a>';
+            groups.forEach(function(g){
+              body+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">'+g.ar+'</span><span class="t-en">'+g.en+'</span></div>';
+              g.rows.forEach(function(rr){
+                var sub=rr.s? '<span class="hp-r-s">'+hpEsc(rr.s)+'</span>' : '';
+                body+='<a class="hp-r-row" data-hp-sec="'+hpEsc(rr.sec||'')+'" href="'+rr.href+'"><span class="hp-r-n">'+hpEsc(rr.n)+'</span>'+sub+'</a>';
               });
-              body+='</div>';
-              if(co.length>showCo.length){
-                more='<a class="hp-r-more" href="#companies"><span class="t-ar">عرض كل '+co.length+' شركة</span><span class="t-en">See all '+co.length+' companies</span></a>';
+              if(g.total>g.rows.length){
+                body+='<a class="hp-r-more" data-hp-all="'+hpEsc(g.sec)+'" href="#'+hpEsc(g.sec)+'">'+
+                      '<span class="t-ar">عرض كل '+g.total+' '+g.nounAr+'</span><span class="t-en">See all '+g.total+' '+g.nounEn+'</span></a>';
               }
-            }
-            if(showAp.length){
-              body+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">مواد فعالة</span><span class="t-en">APIs</span></div>';
-              showAp.forEach(function(x){
-                body+='<a class="hp-r-row" href="#apis"><span class="hp-r-n">'+hpEsc(x.name)+'</span><span class="hp-r-s">'+hpEsc(x.cas)+'</span></a>';
-              });
               body+='</div>';
-            }
+            });
           }
           hpResults.innerHTML='<div class="hp-r-scroll">'+body+'</div>'+more; hpResults.hidden=false; hpFit();
+          var all=hpResults.querySelectorAll('[data-hp-all]');
+          for(var k=0;k<all.length;k++) all[k].addEventListener('click', function(e){
+            var sec=this.getAttribute('data-hp-all'); e.preventDefault(); hpSeeAll(raw,sec);
+          });
+          var rows=hpResults.querySelectorAll('[data-hp-sec]');
+          for(var j=0;j<rows.length;j++) rows[j].addEventListener('click', function(e){
+            var sec=this.getAttribute('data-hp-sec');
+            if(sec && this.getAttribute('href').charAt(0)==='#'){ e.preventDefault(); hpSeeAll(raw,sec); }
+          });
         });
       };
       /* the panel never runs off the bottom of the screen: it gets the room left under the box */
