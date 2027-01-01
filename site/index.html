@@ -1609,15 +1609,18 @@ nav.main a{white-space:nowrap}
   }
 
   /* 1 Jan 2027: the hero results panel, directly under the box. */
-  .hp-results{position:relative;z-index:40;margin:10px auto 0;max-width:760px;max-height:52vh;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #e3e7f2;border-radius:14px;box-shadow:0 10px 28px rgba(16,24,40,.10);text-align:start}
+  .hp-results{position:relative;z-index:40;margin:10px auto 0;max-width:760px;max-height:52vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #e3e7f2;border-radius:14px;box-shadow:0 10px 28px rgba(16,24,40,.10);text-align:start}
   .hp-results[hidden]{display:none}
+  /* 1 Jan 2027: the list scrolls inside the cap, the "see all" line sits outside that scroll, so the one
+     control that reaches the full directory is never the thing the panel hides. */
+  .hp-r-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
   .hp-r-group+.hp-r-group{border-top:1px solid #eef1f8}
   .hp-r-head{padding:10px 14px 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6b7280}
-  .hp-r-row{display:flex;gap:10px;align-items:baseline;padding:9px 14px;text-decoration:none;color:#111}
+  .hp-r-row{display:flex;gap:10px;align-items:baseline;padding:7px 14px;text-decoration:none;color:#111}
   .hp-r-row:hover,.hp-r-row:focus{background:#f6f8fd}
   .hp-r-n{font-weight:600}
   .hp-r-s{color:#8a93a6;font-size:12px}
-  .hp-r-more{display:block;padding:9px 14px;color:#2c3190;font-weight:600;text-decoration:none}
+  .hp-r-more{display:block;flex:0 0 auto;padding:9px 14px;border-top:1px solid #eef1f8;background:#fff;color:#2c3190;font-weight:600;text-decoration:none}
   .hp-r-more:hover{background:#f6f8fd}
   .hp-r-empty{padding:14px;color:#6b7280}
 </style>
@@ -13271,30 +13274,43 @@ document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='
             a=list[i];
             if(hpNorm(a.name).indexOf(term)>=0 || hpNorm(a.cas).indexOf(term)>=0) ap.push(a);
           }
-          var showCo=co.slice(0,6), showAp=ap.slice(0,4), html='';
+          var showCo=co.slice(0,6), showAp=ap.slice(0,4), body='', more='';
+          /* the second line under a company name is what a reader uses - where it is and what it does -
+             never the slug. Same five role words the cards print, in both languages. */
+          var hpSub=function(x){
+            var en=[], ar=[];
+            if(x.ce) en.push(x.ce); if(x.ca) ar.push(x.ca);
+            if(x.r) en.push(String(x.r).charAt(0).toUpperCase()+String(x.r).slice(1));
+            if(x.ra) ar.push(x.ra);
+            if(!en.length && !ar.length) return '';
+            if(!ar.length) ar=en.slice();
+            if(!en.length) en=ar.slice();
+            return '<span class="hp-r-s"><span class="t-en">'+hpEsc(en.join(' · '))+'</span>'+
+                   '<span class="t-ar">'+hpEsc(ar.join(' · '))+'</span></span>';
+          };
           if(!co.length && !ap.length){
-            html='<div class="hp-r-empty"><span class="t-ar">لا نتائج مطابقة لـ «'+hpEsc(raw)+'».</span>'+
+            body='<div class="hp-r-empty"><span class="t-ar">لا نتائج مطابقة لـ «'+hpEsc(raw)+'».</span>'+
                  '<span class="t-en">Nothing matches "'+hpEsc(raw)+'".</span></div>';
           } else {
             if(showCo.length){
-              html+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">شركات</span><span class="t-en">Companies</span></div>';
+              body+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">شركات</span><span class="t-en">Companies</span></div>';
               showCo.forEach(function(x){
-                html+='<a class="hp-r-row" href="/co/'+encodeURIComponent(x.s)+'.html"><span class="hp-r-n">'+hpEsc(x.n)+'</span><span class="hp-r-s">'+hpEsc(x.s)+'</span></a>';
+                body+='<a class="hp-r-row" href="/co/'+encodeURIComponent(x.s)+'.html"><span class="hp-r-n">'+hpEsc(x.n)+'</span>'+hpSub(x)+'</a>';
               });
+              body+='</div>';
               if(co.length>showCo.length){
-                html+='<a class="hp-r-more" href="#companies"><span class="t-ar">عرض كل '+co.length+' شركة</span><span class="t-en">See all '+co.length+' companies</span></a>';
+                more='<a class="hp-r-more" href="#companies"><span class="t-ar">عرض كل '+co.length+' شركة</span><span class="t-en">See all '+co.length+' companies</span></a>';
               }
-              html+='</div>';
             }
             if(showAp.length){
-              html+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">مواد فعالة</span><span class="t-en">APIs</span></div>';
+              body+='<div class="hp-r-group"><div class="hp-r-head"><span class="t-ar">مواد فعالة</span><span class="t-en">APIs</span></div>';
               showAp.forEach(function(x){
-                html+='<a class="hp-r-row" href="#apis"><span class="hp-r-n">'+hpEsc(x.name)+'</span><span class="hp-r-s">'+hpEsc(x.cas)+'</span></a>';
+                body+='<a class="hp-r-row" href="#apis"><span class="hp-r-n">'+hpEsc(x.name)+'</span><span class="hp-r-s">'+hpEsc(x.cas)+'</span></a>';
               });
-              html+='</div>';
+              body+='</div>';
             }
           }
-          hpResults.innerHTML=html; hpResults.hidden=false; hpFit();
+          hpResults.innerHTML='<div class="hp-r-scroll">'+body+'</div>'+more; hpResults.hidden=false; hpFit();
         });
       };
       /* the panel never runs off the bottom of the screen: it gets the room left under the box */

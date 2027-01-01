@@ -15,7 +15,7 @@ import { minify } from 'terser';
 import { checkDirectoryIntegrity } from './lib/index-integrity.mjs';
 import { readCopyManifest } from './lib/read-copy-manifest.mjs';
 import { buildCompanyPages } from './build-company-pages.mjs';
-import { renderCards } from './render-cards.mjs';
+import { renderCards, ROLE_AR, primaryRole } from './render-cards.mjs';
 import { buildSitemap } from './build-sitemap.mjs';
 /* 27 Dec 2026, his brief: a claim must work for a company that exists in the data, not only for the ones
    whose card happens to be in the directory. The records are the source of truth for every company, so
@@ -35,7 +35,15 @@ function writeCompanyIndex(root) {
          the claim would be approved for a company whose badge points at a 404. append-cards already
          skips these; the index did not, which is how one extra name got in. */
       if (r.page === false) continue;
-      if (slug && name) rows.push({ s: slug, n: name, d: String(r.website || r.site || '').trim() });
+      /* 1 Jan 2027, the owner's word on the first-screen panel: the grey line after a name was the
+         slug, which says nothing to a reader. It now carries the country and the role the record
+         already holds, in the same five role words the cards and company pages print. */
+      if (slug && name) {
+        const role = primaryRole(r.roles);
+        rows.push({ s: slug, n: name, d: String(r.website || r.site || '').trim(),
+          ce: String(r.country_en || '').trim(), ca: String(r.country_ar || '').trim(),
+          r: role, ra: role ? String(ROLE_AR[role] || '') : '' });
+      }
       /* 28 Dec 2026, the dashboard's data-loss bug: the dashboard read only companyProfiles, which is empty
          for every company that has never saved from it, so it opened with every field blank over a record
          full of content - and a save from that form wrote the blanks over fields the company never saw.

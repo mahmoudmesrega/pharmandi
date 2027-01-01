@@ -14,7 +14,7 @@ import { join } from 'node:path';
    the first match in this fixed order: the makers first, then the ingredient makers and suppliers,
    then the machine brands, then the distributors. The order is the directory's own question - who
    makes medicines - and it does not depend on how the array happens to be written in the record. */
-const ROLE_AR = {
+export const ROLE_AR = {
   'manufacturer': 'مُصنّع',
   'equipment brand': 'علامة معدات',
   'API supplier': 'مورّد مواد فعالة',
@@ -22,7 +22,7 @@ const ROLE_AR = {
   'distributor / service provider': 'موزّع / مقدّم خدمات'
 };
 const ROLE_ORDER = ['manufacturer', 'API manufacturer', 'API supplier', 'equipment brand', 'distributor / service provider'];
-function primaryRole(roles) {
+export function primaryRole(roles) {
   const have = (roles || []).filter((r) => ROLE_AR[r]);
   for (const r of ROLE_ORDER) if (have.includes(r)) return r;
   return '';
