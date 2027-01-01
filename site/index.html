@@ -10474,9 +10474,11 @@ document.addEventListener('click',function(e){
     var id=ap.getAttribute('data-claim-approve');
     if(!window.confirm(pick(0,'Approve this claim? The page and the yellow badge go to this account.','اعتماد الطلب؟ الصفحة والبادج الأصفر هيتمنحوا للحساب ده.'))) return;
     ap.disabled=true;
-    BE.claimApprove(id).then(function(){
+    BE.claimApprove(id).then(function(r){
       renderAdminInbox(); if(BE.loadVerified) return BE.loadVerified();
-      try{ pmSay(pick(0,'Approved. The yellow badge is on the company page.','تم الاعتماد. البادج الأصفر بقى على صفحة الشركة.')); }catch(e){}
+      try{ pmSay(r&&r.listed===false
+        ? pick(0,'Approved, and the yellow badge is on the company page. This account has no company card, so the company was not added to the registered directory.','تم الاعتماد، والشارة الصفراء على صفحة الشركة. لا توجد بطاقة شركة لهذا الحساب، لذلك لم تُضَف الشركة إلى دليل الشركات المسجّلة.')
+        : pick(0,'Approved. The yellow badge is on the company page.','تم الاعتماد. البادج الأصفر بقى على صفحة الشركة.')); }catch(e){}
     }).catch(function(err){
       ap.disabled=false;
       pmSayErr('approving a claim',err,'الاعتماد ما تمّش. الطلب لسه قيد الانتظار.','The approval did not go through. The claim is still waiting.');
@@ -11772,8 +11774,10 @@ async function pmBootFB(){
             the switch stays for companies that registered without claiming a page.
          Both only when the card exists: an approval must never create one, and the create rule belongs
          to the company itself. */
+      var listed=false;
       try{ var cd=await fs.getDoc(fs.doc(db,'companyCards',uid));
         if(cd.exists()){
+          listed=true;
           var was=String((cd.data()||{}).claimCompany||'');
           b.set(fs.doc(db,'companyCards',uid),{claimState:'approved',claimCompany:slug,listed:true},{merge:true});
           /* a card moved to another page must not leave the old owner row naming this account: the client
@@ -11790,7 +11794,9 @@ async function pmBootFB(){
       await b.commit();
       var back=await fs.getDoc(fs.doc(db,'companyClaims',String(id)));
       if(!back.exists()||String((back.data()||{}).status)!=='approved') throw Object.assign(new Error('not-approved'),{code:'not-approved'});
-      return {approved:true};
+      /* 1 Jan 2027, hardening: an approval with no card to list used to look exactly like one that listed
+         the company - the admin saw a success and the directory did not change. The caller says so now. */
+      return {approved:true, listed:listed};
     },
     claimReject: async function(id,reason){
       /* 31 Dec 2026: a rejection carries its reason. The panel asks for it, and this refuses an empty
@@ -12424,7 +12430,14 @@ async function pmBootFB(){
         approvedBy:(auth.currentUser&&auth.currentUser.uid)||''},{merge:true});
       /* and the claim leaves the queue in the same commit, so an approved company is not left sitting
          in front of him as if it were still waiting */
-      b.set(fs.doc(db,'companyCards',String(claimantUid)),{claimState:'approved'},{merge:true});
+      /* 1 Jan 2027, hardening: this write is only legal as an UPDATE. For an account with no card it
+         would be a create, admin creates are refused, and a refused write takes the whole batch - the
+         approval, the owner binding and the page request - down with it. The companies panel only offers
+         this button for an account that already has a card, so the case is unreachable today; the guard
+         is here so it cannot become reachable quietly. */
+      var claimCard=false;
+      try{ claimCard=(await fs.getDoc(fs.doc(db,'companyCards',String(claimantUid)))).exists(); }catch(e){ claimCard=false; }
+      if(claimCard) b.set(fs.doc(db,'companyCards',String(claimantUid)),{claimState:'approved'},{merge:true});
       /* 31 Dec 2026, his decision: the page a registered company wins is built from the repo's records
          like every other page, so the approval asks for it rather than writing it. The request goes in
          this same commit, so an approval cannot leave the site approved without a page on its way. The
