@@ -2783,6 +2783,14 @@ window.pmReady(function(){u();window.addEventListener('scroll',u,{passive:true})
         <button class="btn open-item" type="button" data-item="supplies"><span data-i18n="add_item">Add your item</span> +</button>
       </div>
       <div class="grid4" id="supply-grid"></div>
+
+      <div class="sec-head" style="margin-top:36px">
+        <div>
+          <h2 id="sup-co-h">Suppliers &amp; makers</h2>
+          <p id="sup-co-p">Companies that supply consumables and packaging to pharma factories. Each one was checked on its own website.</p>
+        </div>
+      </div>
+      <div class="grid4" id="supplier-grid"></div>
     </div>
   </section>
 
@@ -5201,6 +5209,98 @@ var SUPPLIES = [
   {cat:'part', img:'none', ex:1, name:{en:'Punches, dies, screens & hoppers', de:'Stempel, Matrizen, Siebe & Trichter', ar:'بنش ودايز وشاشات وهوبر'}, note:{en:'Press tooling and wear parts, EU / TSM standard, matched to your machine and tablet shape.', de:'Presswerkzeuge und Verschleißteile, EU- / TSM-Standard, passend zu Ihrer Maschine und Tablettenform.', ar:'أدوات المكابس وقطع التآكل، معيار EU / TSM، مطابقة لماكينتك وشكل أقراصك.'}}
 ];
 
+/* 2 Jan 2027, his word «الصبح يا معاكم بتاعت المستلزمات نزلها عادي»: the verified supplies companies.
+   Directory only - no cart, no quote button on these cards. */
+var SUPPLY_SUPPLIERS=[
+{n:{en:'Masa Pack',ar:'ماسا باك'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://masapack-eg.com/',w:{en:'Desiccant silica gel sachets, canisters and pharma primary packaging',ar:'أكياس وعلب مجففات (سيليكا جل) وتغليف دوائي أولي'}},
+{n:{en:'MCI — Metal & Plastic Caps',ar:'MCI لصناعة الأغطية المعدنية والبلاستيكية'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://mcicaps.com/',w:{en:'Pharma caps and closures: CRC, flip-off, pilfer-proof, droppers, dosing cups',ar:'أغطية وسدادات صيدلانية: أغطية مقاومة للأطفال، فليب أوف، مانعة للعبث، قطّارات، أكواب جرعات'}},
+{n:{en:'AquaCap Egypt',ar:'أكوا كاب مصر'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://aquacapegypt.com/',w:{en:'Plastic, aluminium and tinplate closures, 10th of Ramadan',ar:'أغطية بلاستيك وألومنيوم وصفيح، العاشر من رمضان'}},
+{n:{en:'Dynamic For Plastic',ar:'دايناميك للبلاستيك'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://dynamicgroupeg.com/',w:{en:'PET bottles and tamper-evident closures for pharma, 10th of Ramadan',ar:'عبوات PET وأغطية مانعة للعبث للقطاع الدوائي، العاشر من رمضان'}},
+{n:{en:'Arab Pharmaceutical Glass (APG)',ar:'الشركة العربية للزجاج الدوائي'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'http://apgglass.com/',w:{en:'Pharma glass bottles, vials, ampoules, jars, droppers',ar:'زجاجات وقوارير وأمبولات وبرطمانات وقطّارات زجاجية دوائية'}},
+{n:{en:'United Glass Company (UGC)',ar:'شركة الزجاج المتحدة'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://ugc-eg.com/',w:{en:'Glass ampoules and vials to ISO 9187-1 / DIN 58377',ar:'أمبولات وقوارير زجاجية بمعايير ISO 9187-1 وDIN 58377'}},
+{n:{en:'Medical Packaging Company (MEPA)',ar:'شركة التغليف الطبي'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://mepa.com.eg/',w:{en:'Glass ampoules 1–20 ml and vials 2R–30R for pharma',ar:'أمبولات زجاجية 1–20 مل وقوارير 2R–30R للأدوية'}},
+{n:{en:'Middle East Glass (MEG)',ar:'الشرق الأوسط للزجاج'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://meg.com.eg/pharma.php',w:{en:'Pharmaceutical glass bottles (plus food and beverage bottles)',ar:'عبوات زجاجية دوائية'}},
+{n:{en:'Ashour Pack',ar:'عاشور باك'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://www.ashourpack.com/',w:{en:'Printed and coated aluminium foil for blister packaging',ar:'رقائق ألومنيوم مطبوعة ومطلية لتغليف البليستر'}},
+{n:{en:'Flexi Pack',ar:'فليكسيباك'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'http://www.flexipack-eg.com/',w:{en:'Flexible packaging films and lacquers for pharma (base film and lidding)',ar:'أفلام وورنيشات تغليف مرن للأدوية (فيلم القاعدة ورقاقة التغطية)'}},
+{n:{en:'Trust Foil Printing',ar:'تراست فويل'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://trustfoil-eg.com/',w:{en:'Aluminium foil printing for pharmaceutical packaging',ar:'طباعة رقائق الألومنيوم لتغليف الأدوية'}},
+{n:{en:'Inkall Egypt',ar:'إنكال مصر'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://inkall.com/',w:{en:'Cold-form alu-alu and hard printed blister foil',ar:'ألو-ألو بالتشكيل البارد ورقائق بليستر مطبوعة'}},
+{n:{en:'MedPack Egypt',ar:'ميد باك مصر'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'supplier',s:'https://medpack-eg.com/',w:{en:'Blister alu-alu foil and pharma packaging materials',ar:'رقائق ألو-ألو ومواد تغليف دوائي'}},
+{n:{en:'Chempack',ar:'شيم باك'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'supplier',s:'https://chempack-eg.com/',w:{en:'Primary packaging: glass bottles, tubular vials and ampoules, PE/PP/PET containers',ar:'تغليف أولي: زجاجات، قوارير وأمبولات زجاجية أنبوبية، عبوات PE/PP/PET'}},
+{n:{en:'Etalex',ar:'إيتالكس'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://www.etalex.com/pharmaceutical/',w:{en:'GMP pharmaceutical labels (self-adhesive)',ar:'ملصقات دوائية بمعايير GMP'}},
+{n:{en:'Do Well Company',ar:'دو ويل'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://dwegypt.com/',w:{en:'Labels, shrink sleeves, tamper-evident and flexible packaging for pharma',ar:'ملصقات وأكمام انكماشية وتغليف مانع للعبث ومرن للأدوية'}},
+{n:{en:'Al Emteyaz',ar:'الامتياز'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://alemteyaz.com/en/medical-pharmaceutical-labels/',w:{en:'Medical and pharmaceutical labels (foil, multi-layer, serial numbering)',ar:'ملصقات طبية ودوائية (فويل، متعددة الطبقات، ترقيم تسلسلي)'}},
+{n:{en:'Lawaseq Egypt',ar:'لواصق مصر للطباعة والتغليف'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://lawaseq.com.eg/',w:{en:'GMP pharmaceutical labels, 9-colour flexo',ar:'ملصقات دوائية بمعايير GMP بطباعة فليكسو 9 ألوان'}},
+{n:{en:'Yoro Pack',ar:'يورو باك'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://yoropack.com/cosmetics-pharmaceuticals/',w:{en:'Shrink sleeve and self-adhesive labels for pharma and cosmetics',ar:'أكمام انكماشية وملصقات لاصقة للأدوية ومستحضرات التجميل'}},
+{n:{en:'El Sewedy Print (Medhat El Sewedy)',ar:'دار مدحت السويدي'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://elsewedyprint.com/en/product-printing/',w:{en:'Printed pharmaceutical cartons and boxes',ar:'علب وكراتين أدوية مطبوعة'}},
+{n:{en:'Noon for Printing & Packaging',ar:'نون للطباعة والتغليف'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://noonprinting.com/',w:{en:'Folding cartons and premium packaging for pharma and FMCG',ar:'كراتين مطوية وتغليف فاخر للأدوية والسلع الاستهلاكية'}},
+{n:{en:'Pack Plus',ar:'باك بلس'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://packpluseg.com/',w:{en:'Medical and pharmaceutical packaging, cartons and corrugated boxes',ar:'تغليف طبي ودوائي وكراتين وصناديق'}},
+{n:{en:'Classi Print',ar:'كلاسي برنت'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://classicprinteg.com/',w:{en:'Medicine packaging printing: offset, die-cutting, folding and gluing',ar:'طباعة علب الأدوية: أوفست، قص بالقالب، طي ولصق'}},
+{n:{en:'Tubal Egypt',ar:'تيوبال مصر'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://tubal-egypt.com/',w:{en:'Collapsible aluminium tubes and plastic caps for pharma',ar:'أنابيب ألومنيوم قابلة للطي وأغطية بلاستيك للأدوية'}},
+{n:{en:'Pharmatube Egypt',ar:'فارما تيوب'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://pharmatubeeg.com/',w:{en:'Aluminium and plastic tubes (76 million aluminium tubes a year)',ar:'أنابيب ألومنيوم وبلاستيك (76 مليون أنبوب سنوياً)'}},
+{n:{en:'Care Plus',ar:'كير بلس'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://careplusproducts.com/',w:{en:'Medical cotton, gauze and bandages',ar:'قطن طبي وشاش وأربطة ضاغطة'}},
+{n:{en:'Tabi Medical Cotton',ar:'طبي للقطن الطبي'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://tabicotton.com/',w:{en:'Absorbent medical cotton',ar:'قطن طبي ماص'}},
+{n:{en:'VitalGlove',ar:'فيتال جلوف'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://www.vitalglove.com/',w:{en:'Nitrile and latex examination gloves',ar:'قفازات فحص نيتريل ولاتكس'}},
+{n:{en:'EgyGlove',ar:'ايجي جلوف'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'maker',s:'https://egyglove.com/web/',w:{en:'Latex and nitrile gloves, Egyptian manufacturer',ar:'قفازات لاتكس ونيتريل، تصنيع مصري'}},
+{n:{en:'Pharma Deal',ar:'فارماديل'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'supplier',s:'https://pharma-deal.com/',w:{en:'Cleanroom garments, wipes, mops, sprayers and fluid-transfer tubing',ar:'ملابس غرف نظافة، مناديل (وايبس)، مماسح (مووبس)، أجهزة رش وأنابيب نقل سوائل'}},
+{n:{en:'Claris EG',ar:'كلاريس مصر'},c:'EG',cn:{en:'Egypt',ar:'مصر'},k:'supplier',s:'https://claris-eg.com/',w:{en:'Disinfectants, sterilants, detergents and cleaning tools',ar:'مطهرات ومعقمات ومنظفات وأدوات تنظيف'}},
+{n:{en:'Gerresheimer',ar:'جيريسهايمر'},c:'DE',cn:{en:'Germany',ar:'ألمانيا'},k:'maker',s:'https://www.gerresheimer.com/en',w:{en:'Glass vials, ampoules, prefillable syringes, pharma bottles',ar:'قوارير وأمبولات ومحاقن قابلة للتعبئة وزجاجات دوائية'}},
+{n:{en:'SCHOTT Pharma',ar:'شوت فارما'},c:'DE',cn:{en:'Germany',ar:'ألمانيا'},k:'maker',s:'https://www.schott-pharma.com/en',w:{en:'Vials, ampoules, cartridges, prefillable syringes',ar:'قوارير وأمبولات وخراطيش ومحاقن قابلة للتعبئة'}},
+{n:{en:'SGD Pharma',ar:'إس جي دي فارما'},c:'FR',cn:{en:'France',ar:'فرنسا'},k:'maker',s:'https://www.sgd-pharma.com/',w:{en:'Glass vials and bottles for injectables and oral liquids',ar:'قوارير وزجاجات للحقن والسوائل الفموية'}},
+{n:{en:'Sanner',ar:'سانر'},c:'DE',cn:{en:'Germany',ar:'ألمانيا'},k:'maker',s:'https://www.sanner-group.com/',w:{en:'Desiccant closures, tubes and pharma packaging',ar:'أغطية بمجفف داخلي وأنابيب وتغليف دوائي'}},
+{n:{en:'Klöckner Pentaplast (kp)',ar:'كلوكنر بينتابلاست'},c:'GB',cn:{en:'United Kingdom',ar:'المملكة المتحدة'},k:'maker',s:'https://www.kpfilms.com/en/',w:{en:'Pharma blister and barrier films',ar:'أفلام بليستر وأفلام حاجزة'}},
+{n:{en:'Schreiner MediPharm',ar:'شراينر ميدي فارم'},c:'DE',cn:{en:'Germany',ar:'ألمانيا'},k:'maker',s:'https://www.schreiner-group.com/en/company/about-us/schreiner-medipharm/',w:{en:'Pharmaceutical and medical-device labels',ar:'ملصقات للأدوية وللأجهزة الطبية'}},
+{n:{en:'Dastex',ar:'داستكس'},c:'DE',cn:{en:'Germany',ar:'ألمانيا'},k:'maker',s:'https://www.dastex.com/en/product-portfolio/cleanroom-wipes/',w:{en:'Cleanroom wipes, garments and cleanroom consumables',ar:'مناديل (وايبس) وملابس ومستلزمات غرف نظافة'}},
+{n:{en:'Sartorius',ar:'سارتوريوس'},c:'DE',cn:{en:'Germany',ar:'ألمانيا'},k:'maker',s:'https://www.sartorius.com/en',w:{en:'Single-use bags, filters and fluid-path consumables',ar:'أكياس استخدام واحد وفلاتر ومستلزمات مسار السوائل'}},
+{n:{en:'Aptar',ar:'أبتار'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.aptar.com/',w:{en:'Closures, dispensing systems and elastomer components',ar:'أغطية وأنظمة جرعات ومكونات مطاطية'}},
+{n:{en:'West Pharmaceutical Services',ar:'ويست'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.westpharma.com/',w:{en:'Vial stoppers, seals, syringe components',ar:'سدادات قوارير وأختام ومكونات محاقن'}},
+{n:{en:'Meissner',ar:'مايسنر'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.meissner.com/',w:{en:'Filters and single-use systems for biopharma',ar:'فلاتر وأنظمة استخدام واحد للبيوفارما'}},
+{n:{en:'Pall Corporation',ar:'بال'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.pall.com/',w:{en:'Filtration, separation and purification',ar:'ترشيح وفصل وتنقية'}},
+{n:{en:'Multisorb',ar:'مالتي سورب'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.multisorb.com/',w:{en:'Desiccant sachets, canisters and oxygen absorbers',ar:'أكياس وعلب مجففات وممتصات أكسجين'}},
+{n:{en:'AdvantaPure',ar:'أدفانتا بيور'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.advantapure.com/',w:{en:'High-purity tubing, hose and single-use assemblies',ar:'أنابيب عالية النقاء ووصلات استخدام واحد'}},
+{n:{en:'Contec',ar:'كونتك'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.contecinc.com/',w:{en:'Cleanroom wipes and critical-environment consumables',ar:'مناديل (وايبس) ومستلزمات البيئات الحرجة'}},
+{n:{en:'Texwipe',ar:'تكسوايب'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.texwipe.com/',w:{en:'Cleanroom wipers, swabs, mops, disinfectants',ar:'مناديل ومسحات ومماسح (مووبس) ومطهرات لغرف النظافة'}},
+{n:{en:'Berkshire Corporation',ar:'بيركشاير'},c:'US',cn:{en:'United States',ar:'الولايات المتحدة'},k:'maker',s:'https://www.berkshire.com/',w:{en:'Cleanroom wipes, gloves and cleanroom supplies',ar:'مناديل (وايبس) وقفازات ومستلزمات غرف نظافة'}},
+{n:{en:'Amcor',ar:'أمكور'},c:'CH',cn:{en:'Switzerland',ar:'سويسرا'},k:'maker',s:'https://www.amcor.com/',w:{en:'Pharma packaging: blisters, films, bottles, cartons',ar:'تغليف دوائي: بليستر وأفلام وزجاجات وكراتين'}},
+{n:{en:'Perlen Packaging',ar:'بيرلن للتغليف'},c:'CH',cn:{en:'Switzerland',ar:'سويسرا'},k:'maker',s:'https://www.perlenpackaging.com/en/',w:{en:'Blister films for pharmaceuticals',ar:'أفلام بليستر للأدوية'}},
+{n:{en:'CCL Label',ar:'سي سي إل ليبل'},c:'CA',cn:{en:'Canada',ar:'كندا'},k:'maker',s:'https://ccllabel.com/en',w:{en:'Pharma labels and shrink sleeves, with a Cairo plant',ar:'ملصقات وأكمام دوائية، ولها مصنع في القاهرة'}},
+{n:{en:'EPL (formerly Essel Propack)',ar:'إي بي إل'},c:'IN',cn:{en:'India',ar:'الهند'},k:'maker',s:'https://www.eplglobal.com/',w:{en:'Laminated tubes for pharma',ar:'أنابيب مغلفة للأدوية'}},
+{n:{en:'UFlex',ar:'يو فليكس'},c:'IN',cn:{en:'India',ar:'الهند'},k:'maker',s:'https://www.uflexltd.com/',w:{en:'Flexible packaging films and laminates',ar:'أفلام ورقائق تغليف مرن'}},
+{n:{en:'Bilcare / Caprihans India',ar:'بيلكير'},c:'IN',cn:{en:'India',ar:'الهند'},k:'maker',s:'https://www.bilcare.com/',w:{en:'Blister films (PVC/PVDC, cold-form) and lidding foils',ar:'أفلام بليستر ورقائق تغطية'}},
+{n:{en:'Ganesh Pet',ar:'جانش بت'},c:'IN',cn:{en:'India',ar:'الهند'},k:'maker',s:'https://www.ganeshpet.co.in/',w:{en:'Pharma PET bottles and plastic caps',ar:'عبوات PET دوائية وأغطية بلاستيك'}},
+{n:{en:'S J Enterprise',ar:'إس جيه إنتربرايز'},c:'IN',cn:{en:'India',ar:'الهند'},k:'supplier',s:'https://www.sjenterpriseindia.in/',w:{en:'Pharmaceutical packaging materials: foil, bottles, caps',ar:'مواد تغليف دوائي: فويل وعبوات وأغطية'}},
+{n:{en:'Yessor',ar:'يسور'},c:'IN',cn:{en:'India',ar:'الهند'},k:'maker',s:'https://yessor.com/',w:{en:'Cleanroom wipes and lint-free wipes',ar:'مناديل (وايبس) لغرف النظافة ومناديل خالية من الوبر'}},
+{n:{en:'Chun Guang Packaging',ar:'تشون جوانج'},c:'CN',cn:{en:'China',ar:'الصين'},k:'maker',s:'https://www.cypharmapacking.com/en/',w:{en:'Blister packaging materials: PVC/PVDC films, aluminium foil',ar:'مواد تغليف بليستر: أفلام PVC/PVDC وفويل'}},
+{n:{en:'Yangzhou Jerel Pharmaceutical New Material',ar:'يانجتشو جيرل'},c:'CN',cn:{en:'China',ar:'الصين'},k:'maker',s:'https://en.jerelpack.com/',w:{en:'Cold-form alu-alu foil, PTP foil, strip foil, PVC film',ar:'ألو-ألو بالتشكيل البارد وفويل PTP وفويل شريطي وفيلم PVC'}},
+{n:{en:'Zibo Zhongnan Pharmaceutical Packaging Materials',ar:'زيبو تشونجنان'},c:'CN',cn:{en:'China',ar:'الصين'},k:'maker',s:'https://www.cnbiopack.com/',w:{en:'PVC/PET films, aluminium foil, PVC/PVDC films',ar:'أفلام PVC وPET وأفلام PVC/PVDC وفويل ألومنيوم'}},
+{n:{en:'Vinder',ar:'فيندر'},c:'TR',cn:{en:'Türkiye',ar:'تركيا'},k:'supplier',s:'https://www.vinder.com.tr/',w:{en:'Primary packaging: glass, stoppers, closures, blister, desiccant',ar:'تغليف أولي: زجاج وسدادات وأغطية وبليستر ومجففات'}},
+{n:{en:'Badalli',ar:'بادالي'},c:'TR',cn:{en:'Türkiye',ar:'تركيا'},k:'maker',s:'https://www.badalli.com.tr/en/',w:{en:'Glass ampoules and vials',ar:'أمبولات وقوارير زجاجية'}},
+{n:{en:'Tabpharma',ar:'تاب فارما'},c:'TR',cn:{en:'Türkiye',ar:'تركيا'},k:'maker',s:'https://www.tabpharma.com.tr/en/',w:{en:'Blister and strip foil, aluminium tubes',ar:'فويل بليستر وشريطي وأنابيب ألومنيوم'}},
+{n:{en:'Farmapack',ar:'فارما باك'},c:'TR',cn:{en:'Türkiye',ar:'تركيا'},k:'supplier',s:'https://www.farmapack.com.tr/en/products/primary-packaging',w:{en:'Primary packaging: foils and films, closures and dosing',ar:'تغليف أولي: فويل وأفلام وأغطية وأنظمة جرعات'}},
+{n:{en:'Hartalega',ar:'هارتاليجا'},c:'MY',cn:{en:'Malaysia',ar:'ماليزيا'},k:'maker',s:'https://hartalega.com.my/',w:{en:'Nitrile examination gloves',ar:'قفازات فحص نيتريل'}},
+{n:{en:'Top Glove',ar:'توب جلوف'},c:'MY',cn:{en:'Malaysia',ar:'ماليزيا'},k:'maker',s:'https://www.topglove.com/home',w:{en:'Nitrile, latex, surgical and cleanroom gloves',ar:'قفازات نيتريل ولاتكس وجراحية ولغرف النظافة'}},
+{n:{en:'Micronclean',ar:'مايكرون كلين'},c:'GB',cn:{en:'United Kingdom',ar:'المملكة المتحدة'},k:'maker',s:'https://www.micronclean.com/',w:{en:'Cleanroom consumables, workwear and mops',ar:'مستلزمات وملابس ومماسح غرف نظافة'}},
+{n:{en:'Gekatex',ar:'جيكاتكس'},c:'FR',cn:{en:'France',ar:'فرنسا'},k:'maker',s:'https://gekatex.com/industries/life-science/',w:{en:'Cleanroom wipes and consumables',ar:'وايبس ومستلزمات غرف نظافة'}}
+];
+var SUP_H={en:{h:'Suppliers & makers',p:'Companies that supply consumables and packaging to pharma factories. Each one was checked on its own website.'},
+           ar:{h:'موردون ومصانع المستلزمات',p:'شركات تورّد المستلزمات والتغليف لمصانع الأدوية. كل شركة تحقّقنا منها على موقعها.'}};
+function renderSupplySuppliers(){
+  var box=document.getElementById('supplier-grid'); if(!box) return;
+  var S=SUP_H[LANG]||SUP_H.en;
+  var hh=document.getElementById('sup-co-h'), pp=document.getElementById('sup-co-p');
+  if(hh) hh.textContent=S.h; if(pp) pp.textContent=S.p;
+  var mk={maker:{en:'Maker',ar:'مصنع'},supplier:{en:'Supplier',ar:'موزع'}};
+  box.innerHTML=SUPPLY_SUPPLIERS.map(function(x){
+    var name=(LANG==='ar'&&x.n.ar)?x.n.ar:x.n.en, what=(LANG==='ar'&&x.w.ar)?x.w.ar:x.w.en;
+    var kind=(mk[x.k]||mk.supplier)[LANG]||(mk[x.k]||mk.supplier).en;
+    return '<article class="card co-card"><div class="bd">'
+      +'<div style="display:flex;gap:10px;align-items:center"><span style="flex:none;width:38px;height:38px;border-radius:10px;background:#eef0fb;color:#2c3178;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem">'+coInitials(x.n.en)+'</span><h3 style="margin:0">'+esc(name)+'</h3></div>'
+      +'<span class="co-sub">'+esc(what)+'</span>'
+      +'<div class="co-loc"><img src="flags/'+x.c+'.svg" alt="" loading="lazy" width="20" height="14" />'+esc((LANG==='ar'&&x.cn.ar)?x.cn.ar:x.cn.en)+' · '+kind+'</div>'
+      +'<div class="co-links"><a href="'+esc(x.s)+'" target="_blank" rel="noopener">'+t('comp_site')+'</a></div>'
+      +'</div></article>';
+  }).join('');
+}
+
 </script>
 <script>
 /* ================= I18N ================= */
@@ -6298,6 +6398,7 @@ function renderSupplies(){
   if(sec2) sec2.style.display='';
   if(BE && !html) html='<p class="mini sup-empty" style="grid-column:1/-1">'+t('sup_empty')+'</p>';
   box.innerHTML=html;
+  renderSupplySuppliers();
   var qs=box.querySelectorAll('[data-supply]');
   for(var i=0;i<qs.length;i++) qs[i].addEventListener('click', function(){
     openBuy(t('nav_supplies'), this.getAttribute('data-supply'), '');
@@ -6707,7 +6808,7 @@ function formsLine(sp,ar){
 }
 /* Company initials shown where a logo would go. No logo is used until the company allows it. */
 function coInitials(n){
-  var w=String(n||'').replace(/[(),.&]/g,' ').split(/\s+/).filter(function(x){return x && !/^(ltd|limited|co|inc|llc|pvt|private|gmbh|ag|sa|srl|spa|s\.?p\.?a|plc|corp|corporation|company|the|and|of|for|de|di|bv|nv|ab|as|oy|kg|sl|sas|ooo|jsc|pjsc)$/i.test(x);});
+  var w=String(n||'').replace(/[(),.&\u2014\u2013\-]/g,' ').split(/\s+/).filter(function(x){return x && !/^(ltd|limited|co|inc|llc|pvt|private|gmbh|ag|sa|srl|spa|s\.?p\.?a|plc|corp|corporation|company|the|and|of|for|de|di|bv|nv|ab|as|oy|kg|sl|sas|ooo|jsc|pjsc)$/i.test(x);});
   if(!w.length) w=String(n||'?').split(/\s+/);
   var a=w[0].charAt(0), b=w.length>1? w[1].charAt(0) : (w[0].charAt(1)||'');
   return (a+b).toUpperCase();
@@ -10948,7 +11049,7 @@ Object.assign(I18N.en,{"mkt_empty": "Nothing listed here yet. Machines and spare
 Object.assign(I18N.ar,{"mkt_empty": "لا يوجد شيء هنا بعد. تظهر الماكينات وقطع الغيار هنا بمجرد إضافتها.",
   "comp_empty": "لا يوجد شيء هنا بعد. تظهر الشركات هنا بمجرد إضافتها.",
   "jobs_empty": "لا يوجد شيء هنا بعد. تظهر الوظائف هنا بمجرد إضافتها."});
-Object.assign(I18N.en,{"sup_empty": "Nothing listed here yet. Use \u201cAdd your item\u201d and yours shows up here.",own_audit:"Audit trail",audit_more:"Show older entries"});
+Object.assign(I18N.en,{"sup_empty": "Nothing added by visitors yet. Use \u201cAdd your item\u201d and yours shows up here.",own_audit:"Audit trail",audit_more:"Show older entries"});
 /* 11 Dec 2026: the two forms ask for a contact answer that is published with the listing. They now
    say so, on the line where the answer is typed. */
 Object.assign(I18N.en,{
